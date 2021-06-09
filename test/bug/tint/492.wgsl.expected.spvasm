@@ -27,7 +27,7 @@
      %int_12 = OpConstant %int 12
        %main = OpFunction %void None %5
           %8 = OpLabel
-         %13 = OpAccessChain %_ptr_StorageBuffer_int %buf %uint_0
-               OpStore %13 %int_12
+         %14 = OpAccessChain %_ptr_StorageBuffer_int %buf %uint_0
+               OpStore %14 %int_12
                OpReturn
                OpFunctionEnd

@@ -1,10 +1,10 @@
 ; SPIR-V
 ; Version: 1.3
 ; Generator: Google Tint Compiler; 0
-; Bound: 1887
+; Bound: 2853
 ; Schema: 0
                OpCapability Shader
-       %1759 = OpExtInstImport "GLSL.std.450"
+       %2629 = OpExtInstImport "GLSL.std.450"
                OpMemoryModel Logical GLSL450
                OpEntryPoint Fragment %main "main" %gl_FragCoord %x_GLF_color
                OpExecutionMode %main OriginUpperLeft
@@ -84,27 +84,27 @@
          %35 = OpConstantComposite %v3float %float_1 %float_2 %float_3
      %uint_0 = OpConstant %uint 0
 %_ptr_Private_int = OpTypePointer Private %int
-        %103 = OpConstantComposite %_arr_int_uint_10 %int_0 %int_0 %int_0 %int_0 %int_0 %int_0 %int_0 %int_0 %int_0 %int_0
-        %104 = OpConstantComposite %QuicksortObject %103
-        %157 = OpTypeFunction %int %_ptr_Function_int %_ptr_Function_int
+        %121 = OpConstantComposite %_arr_int_uint_10 %int_0 %int_0 %int_0 %int_0 %int_0 %int_0 %int_0 %int_0 %int_0 %int_0
+        %122 = OpConstantComposite %QuicksortObject %121
+        %193 = OpTypeFunction %int %_ptr_Function_int %_ptr_Function_int
 %_ptr_Function_v2float = OpTypePointer Function %v2float
-        %171 = OpConstantNull %v2float
+        %207 = OpConstantNull %v2float
 %_ptr_Function_v3float = OpTypePointer Function %v3float
-        %174 = OpConstantNull %v3float
+        %210 = OpConstantNull %v3float
      %uint_1 = OpConstant %uint 1
      %int_10 = OpConstant %int 10
 %_ptr_Function_float = OpTypePointer Function %float
        %bool = OpTypeBool
       %int_1 = OpConstant %int 1
-        %426 = OpTypeFunction %void
+        %492 = OpTypeFunction %void
 %_ptr_Function__arr_int_uint_10 = OpTypePointer Function %_arr_int_uint_10
-        %436 = OpConstantNull %_arr_int_uint_10
+        %502 = OpConstantNull %_arr_int_uint_10
       %int_9 = OpConstant %int 9
      %int_n1 = OpConstant %int -1
     %float_0 = OpConstant %float 0
-        %897 = OpConstantComposite %v2float %float_0 %float_0
+       %1167 = OpConstantComposite %v2float %float_0 %float_0
        %true = OpConstantTrue %bool
-        %909 = OpConstantComposite %v3float %float_0 %float_0 %float_0
+       %1179 = OpConstantComposite %v3float %float_0 %float_0 %float_0
 %_ptr_Uniform_v2float = OpTypePointer Uniform %v2float
  %float_0_25 = OpConstant %float 0.25
   %float_0_5 = OpConstant %float 0.5
@@ -143,103 +143,121 @@
          %54 = OpLoad %int %temp
                OpStore %temp %int_0
                OpStore %temp %54
-         %58 = OpAccessChain %_ptr_Private_int %obj %uint_0 %45
-         %60 = OpLoad %int %58
-               OpStore %58 %int_0
-               OpStore %58 %60
-         %64 = OpLoad %int %58
-         %65 = OpLoad %int %temp
+         %59 = OpAccessChain %_ptr_Private_int %obj %uint_0 %45
+         %60 = OpLoad %int %59
+         %63 = OpAccessChain %_ptr_Private_int %obj %uint_0 %45
+               OpStore %63 %int_0
+         %66 = OpAccessChain %_ptr_Private_int %obj %uint_0 %45
+               OpStore %66 %60
+         %69 = OpAccessChain %_ptr_Private_int %obj %uint_0 %45
+         %70 = OpLoad %int %69
+         %71 = OpLoad %int %temp
                OpStore %temp %int_0
-               OpStore %temp %65
-               OpStore %temp %64
-         %67 = OpLoad %int %j
+               OpStore %temp %71
+               OpStore %temp %70
+         %73 = OpLoad %int %j
                OpStore %j %int_0
-               OpStore %j %67
-         %70 = OpCompositeExtract %float %39 2
-         %71 = OpCompositeExtract %float %35 0
-         %72 = OpCompositeExtract %float %39 1
-         %73 = OpCompositeConstruct %v3float %70 %71 %72
-         %75 = OpLoad %int %i
+               OpStore %j %73
+         %76 = OpCompositeExtract %float %39 2
+         %77 = OpCompositeExtract %float %35 0
+         %78 = OpCompositeExtract %float %39 1
+         %79 = OpCompositeConstruct %v3float %76 %77 %78
+         %81 = OpLoad %int %i
                OpStore %i %int_0
-               OpStore %i %75
-         %79 = OpLoad %int %i
-         %81 = OpLoad %int %58
-               OpStore %58 %int_0
-               OpStore %58 %81
-         %85 = OpLoad %int %j
-         %87 = OpLoad %int %i
+               OpStore %i %81
+         %85 = OpLoad %int %i
+         %88 = OpAccessChain %_ptr_Private_int %obj %uint_0 %45
+         %89 = OpLoad %int %88
+         %92 = OpAccessChain %_ptr_Private_int %obj %uint_0 %45
+               OpStore %92 %int_0
+         %95 = OpAccessChain %_ptr_Private_int %obj %uint_0 %45
+               OpStore %95 %89
+         %97 = OpLoad %int %j
+         %99 = OpLoad %int %i
                OpStore %i %int_0
-               OpStore %i %87
-         %90 = OpCompositeExtract %float %73 0
-         %91 = OpCompositeExtract %float %73 2
-         %92 = OpCompositeExtract %float %73 2
-         %93 = OpCompositeConstruct %v3float %90 %91 %92
-         %95 = OpLoad %int %58
-               OpStore %58 %int_0
-               OpStore %58 %95
-         %99 = OpAccessChain %_ptr_Private_int %obj %uint_0 %85
-        %101 = OpLoad %int %99
-        %102 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %102
-        %105 = OpCompositeExtract %float %93 0
-        %106 = OpCompositeExtract %float %93 0
-        %107 = OpCompositeConstruct %v2float %105 %106
-        %109 = OpAccessChain %_ptr_Private_int %obj %uint_0 %79
-        %110 = OpCompositeExtract %float %53 0
-        %111 = OpCompositeExtract %float %53 2
-        %112 = OpCompositeExtract %float %53 0
-        %113 = OpCompositeConstruct %v3float %110 %111 %112
-               OpStore %109 %101
-        %115 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %115
-        %116 = OpCompositeExtract %float %93 1
-        %117 = OpCompositeExtract %float %93 2
-        %118 = OpCompositeExtract %float %93 0
-        %119 = OpCompositeConstruct %v3float %116 %117 %118
-        %121 = OpLoad %int %i
+               OpStore %i %99
+        %102 = OpCompositeExtract %float %79 0
+        %103 = OpCompositeExtract %float %79 2
+        %104 = OpCompositeExtract %float %79 2
+        %105 = OpCompositeConstruct %v3float %102 %103 %104
+        %108 = OpAccessChain %_ptr_Private_int %obj %uint_0 %45
+        %109 = OpLoad %int %108
+        %112 = OpAccessChain %_ptr_Private_int %obj %uint_0 %45
+               OpStore %112 %int_0
+        %115 = OpAccessChain %_ptr_Private_int %obj %uint_0 %45
+               OpStore %115 %109
+        %118 = OpAccessChain %_ptr_Private_int %obj %uint_0 %97
+        %119 = OpLoad %int %118
+        %120 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %120
+        %123 = OpCompositeExtract %float %105 0
+        %124 = OpCompositeExtract %float %105 0
+        %125 = OpCompositeConstruct %v2float %123 %124
+        %126 = OpCompositeExtract %float %53 0
+        %127 = OpCompositeExtract %float %53 2
+        %128 = OpCompositeExtract %float %53 0
+        %129 = OpCompositeConstruct %v3float %126 %127 %128
+        %132 = OpAccessChain %_ptr_Private_int %obj %uint_0 %85
+               OpStore %132 %119
+        %133 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %133
+        %134 = OpCompositeExtract %float %105 1
+        %135 = OpCompositeExtract %float %105 2
+        %136 = OpCompositeExtract %float %105 0
+        %137 = OpCompositeConstruct %v3float %134 %135 %136
+        %139 = OpLoad %int %i
                OpStore %i %int_0
-               OpStore %i %121
-        %125 = OpLoad %int %j
-        %126 = OpLoad %int %temp
+               OpStore %i %139
+        %143 = OpLoad %int %j
+        %144 = OpLoad %int %temp
                OpStore %temp %int_0
-               OpStore %temp %126
-        %127 = OpCompositeExtract %float %119 2
-        %128 = OpCompositeExtract %float %119 1
-        %129 = OpCompositeConstruct %v2float %127 %128
-        %131 = OpLoad %int %99
-               OpStore %99 %int_0
-               OpStore %99 %131
-        %134 = OpLoad %int %temp
-        %136 = OpLoad %int %j
+               OpStore %temp %144
+        %145 = OpCompositeExtract %float %137 2
+        %146 = OpCompositeExtract %float %137 1
+        %147 = OpCompositeConstruct %v2float %145 %146
+        %150 = OpAccessChain %_ptr_Private_int %obj %uint_0 %97
+        %151 = OpLoad %int %150
+        %154 = OpAccessChain %_ptr_Private_int %obj %uint_0 %97
+               OpStore %154 %int_0
+        %157 = OpAccessChain %_ptr_Private_int %obj %uint_0 %97
+               OpStore %157 %151
+        %158 = OpLoad %int %temp
+        %160 = OpLoad %int %j
                OpStore %j %int_0
-               OpStore %j %136
-        %139 = OpCompositeExtract %float %107 0
-        %140 = OpCompositeExtract %float %93 1
-        %141 = OpCompositeExtract %float %93 0
-        %142 = OpCompositeConstruct %v3float %139 %140 %141
-        %144 = OpLoad %int %109
-               OpStore %109 %int_0
-               OpStore %109 %144
-        %147 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %147
-        %148 = OpCompositeExtract %float %113 0
-        %149 = OpCompositeExtract %float %113 1
-        %150 = OpCompositeExtract %float %113 0
-        %151 = OpCompositeConstruct %v3float %148 %149 %150
-        %153 = OpLoad %int %99
-               OpStore %99 %int_0
-               OpStore %99 %153
-        %156 = OpAccessChain %_ptr_Private_int %obj %uint_0 %125
-               OpStore %156 %134
+               OpStore %j %160
+        %163 = OpCompositeExtract %float %125 0
+        %164 = OpCompositeExtract %float %105 1
+        %165 = OpCompositeExtract %float %105 0
+        %166 = OpCompositeConstruct %v3float %163 %164 %165
+        %169 = OpAccessChain %_ptr_Private_int %obj %uint_0 %85
+        %170 = OpLoad %int %169
+        %173 = OpAccessChain %_ptr_Private_int %obj %uint_0 %85
+               OpStore %173 %int_0
+        %176 = OpAccessChain %_ptr_Private_int %obj %uint_0 %85
+               OpStore %176 %170
+        %177 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %177
+        %178 = OpCompositeExtract %float %129 0
+        %179 = OpCompositeExtract %float %129 1
+        %180 = OpCompositeExtract %float %129 0
+        %181 = OpCompositeConstruct %v3float %178 %179 %180
+        %184 = OpAccessChain %_ptr_Private_int %obj %uint_0 %97
+        %185 = OpLoad %int %184
+        %188 = OpAccessChain %_ptr_Private_int %obj %uint_0 %97
+               OpStore %188 %int_0
+        %191 = OpAccessChain %_ptr_Private_int %obj %uint_0 %97
+               OpStore %191 %185
+        %192 = OpAccessChain %_ptr_Private_int %obj %uint_0 %143
+               OpStore %192 %158
                OpReturn
                OpFunctionEnd
-%performPartition_i1_i1_ = OpFunction %int None %157
+%performPartition_i1_i1_ = OpFunction %int None %193
           %l = OpFunctionParameter %_ptr_Function_int
           %h = OpFunctionParameter %_ptr_Function_int
-        %161 = OpLabel
+        %197 = OpLabel
     %param_3 = OpVariable %_ptr_Function_int Function %28
         %i_1 = OpVariable %_ptr_Function_int Function %28
         %j_1 = OpVariable %_ptr_Function_int Function %28
@@ -247,1884 +265,2349 @@
     %param_1 = OpVariable %_ptr_Function_int Function %28
       %param = OpVariable %_ptr_Function_int Function %28
       %pivot = OpVariable %_ptr_Function_int Function %28
-      %x_537 = OpVariable %_ptr_Function_v2float Function %171
-      %x_538 = OpVariable %_ptr_Function_v3float Function %174
-        %176 = OpLoad %int %h
+      %x_537 = OpVariable %_ptr_Function_v2float Function %207
+      %x_538 = OpVariable %_ptr_Function_v3float Function %210
+        %212 = OpLoad %int %h
                OpStore %h %int_0
-               OpStore %h %176
-        %180 = OpLoad %int %h
-        %182 = OpLoad %int %l
-               OpStore %l %int_0
-               OpStore %l %182
-        %186 = OpAccessChain %_ptr_Private_int %obj %uint_0 %180
-        %188 = OpLoad %int %186
-               OpStore %186 %int_0
-               OpStore %186 %188
-        %192 = OpLoad %int %186
-        %193 = OpLoad %int %param_3
-               OpStore %param_3 %int_0
-               OpStore %param_3 %193
-        %194 = OpCompositeExtract %float %35 2
-        %195 = OpCompositeExtract %float %35 0
-        %196 = OpCompositeExtract %float %35 2
-        %197 = OpCompositeConstruct %v3float %194 %195 %196
-        %198 = OpLoad %int %param_1
-               OpStore %param_1 %int_0
-               OpStore %param_1 %198
-               OpStore %pivot %192
-        %200 = OpLoad %int %l
-        %202 = OpLoad %int %h
-               OpStore %h %int_0
-               OpStore %h %202
-        %205 = OpLoad %int %j_1
-               OpStore %j_1 %int_0
-               OpStore %j_1 %205
-        %206 = OpCompositeExtract %float %197 1
-        %207 = OpCompositeExtract %float %197 2
-        %208 = OpCompositeExtract %float %197 1
-        %209 = OpCompositeConstruct %v3float %206 %207 %208
-        %211 = OpLoad %int %l
-               OpStore %l %int_0
-               OpStore %l %211
-        %214 = OpBitcast %int %uint_1
-        %216 = OpISub %int %200 %214
-               OpStore %i_1 %216
+               OpStore %h %212
+        %216 = OpLoad %int %h
         %218 = OpLoad %int %l
-        %219 = OpCompositeExtract %float %197 0
-        %220 = OpCompositeExtract %float %197 2
-        %221 = OpCompositeExtract %float %209 0
-        %222 = OpCompositeConstruct %v3float %219 %220 %221
+               OpStore %l %int_0
+               OpStore %l %218
+        %223 = OpAccessChain %_ptr_Private_int %obj %uint_0 %216
+        %224 = OpLoad %int %223
+        %227 = OpAccessChain %_ptr_Private_int %obj %uint_0 %216
+               OpStore %227 %int_0
+        %230 = OpAccessChain %_ptr_Private_int %obj %uint_0 %216
+               OpStore %230 %224
+        %233 = OpAccessChain %_ptr_Private_int %obj %uint_0 %216
+        %234 = OpLoad %int %233
+        %235 = OpLoad %int %param_3
+               OpStore %param_3 %int_0
+               OpStore %param_3 %235
+        %236 = OpCompositeExtract %float %35 2
+        %237 = OpCompositeExtract %float %35 0
+        %238 = OpCompositeExtract %float %35 2
+        %239 = OpCompositeConstruct %v3float %236 %237 %238
+        %240 = OpLoad %int %param_1
+               OpStore %param_1 %int_0
+               OpStore %param_1 %240
+               OpStore %pivot %234
+        %242 = OpLoad %int %l
+        %244 = OpLoad %int %h
+               OpStore %h %int_0
+               OpStore %h %244
+        %247 = OpLoad %int %j_1
+               OpStore %j_1 %int_0
+               OpStore %j_1 %247
+        %248 = OpCompositeExtract %float %239 1
+        %249 = OpCompositeExtract %float %239 2
+        %250 = OpCompositeExtract %float %239 1
+        %251 = OpCompositeConstruct %v3float %248 %249 %250
+        %253 = OpLoad %int %l
+               OpStore %l %int_0
+               OpStore %l %253
+        %256 = OpBitcast %int %uint_1
+        %258 = OpISub %int %242 %256
+               OpStore %i_1 %258
+        %260 = OpLoad %int %l
+        %261 = OpCompositeExtract %float %239 0
+        %262 = OpCompositeExtract %float %239 2
+        %263 = OpCompositeExtract %float %251 0
+        %264 = OpCompositeConstruct %v3float %261 %262 %263
                OpStore %j_1 %int_10
-        %224 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %224
-               OpBranch %225
-        %225 = OpLabel
-               OpLoopMerge %226 %227 None
-               OpBranch %228
-        %228 = OpLabel
-        %229 = OpLoad %int %pivot
+        %266 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %266
+               OpBranch %267
+        %267 = OpLabel
+               OpLoopMerge %268 %269 None
+               OpBranch %270
+        %270 = OpLabel
+        %271 = OpLoad %int %pivot
                OpStore %pivot %int_0
-               OpStore %pivot %229
-        %230 = OpLoad %int %param_1
+               OpStore %pivot %271
+        %272 = OpLoad %int %param_1
                OpStore %param_1 %int_0
-               OpStore %param_1 %230
-        %231 = OpLoad %int %j_1
-        %232 = OpLoad %int %pivot
+               OpStore %param_1 %272
+        %273 = OpLoad %int %j_1
+        %274 = OpLoad %int %pivot
                OpStore %pivot %int_0
-               OpStore %pivot %232
-        %233 = OpCompositeExtract %float %35 1
-        %234 = OpCompositeExtract %float %35 2
-        %235 = OpCompositeConstruct %v2float %233 %234
-               OpStore %x_537 %235
-        %236 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %236
-        %238 = OpLoad %int %h
-        %240 = OpLoad %int %h
+               OpStore %pivot %274
+        %275 = OpCompositeExtract %float %35 1
+        %276 = OpCompositeExtract %float %35 2
+        %277 = OpCompositeConstruct %v2float %275 %276
+               OpStore %x_537 %277
+        %278 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %278
+        %280 = OpLoad %int %h
+        %282 = OpLoad %int %h
                OpStore %h %int_0
-               OpStore %h %240
-        %243 = OpLoad %int %param
+               OpStore %h %282
+        %285 = OpLoad %int %param
                OpStore %param %int_0
-               OpStore %param %243
-        %244 = OpLoad %int %j_1
+               OpStore %param %285
+        %286 = OpLoad %int %j_1
                OpStore %j_1 %int_0
-               OpStore %j_1 %244
-        %245 = OpCompositeExtract %float %197 0
-        %247 = OpAccessChain %_ptr_Function_float %x_537 %uint_1
-        %248 = OpLoad %float %247
-        %249 = OpCompositeExtract %float %197 2
-        %250 = OpCompositeConstruct %v3float %245 %248 %249
-               OpStore %x_538 %250
-        %251 = OpLoad %int %param
+               OpStore %j_1 %286
+        %287 = OpCompositeExtract %float %239 0
+        %289 = OpAccessChain %_ptr_Function_float %x_537 %uint_1
+        %290 = OpLoad %float %289
+        %291 = OpCompositeExtract %float %239 2
+        %292 = OpCompositeConstruct %v3float %287 %290 %291
+               OpStore %x_538 %292
+        %293 = OpLoad %int %param
                OpStore %param %int_0
-               OpStore %param %251
-        %252 = OpBitcast %int %uint_1
-        %253 = OpISub %int %238 %252
-        %254 = OpSLessThanEqual %bool %231 %253
-               OpSelectionMerge %256 None
-               OpBranchConditional %254 %257 %258
-        %257 = OpLabel
-               OpBranch %256
-        %258 = OpLabel
-               OpBranch %226
-        %256 = OpLabel
-        %259 = OpLoad %int %j_1
-        %261 = OpLoad %int %186
-               OpStore %186 %int_0
-               OpStore %186 %261
-        %265 = OpAccessChain %_ptr_Private_int %obj %uint_0 %259
-        %267 = OpLoad %int %h
+               OpStore %param %293
+        %294 = OpBitcast %int %uint_1
+        %295 = OpISub %int %280 %294
+        %296 = OpSLessThanEqual %bool %273 %295
+               OpSelectionMerge %298 None
+               OpBranchConditional %296 %299 %300
+        %299 = OpLabel
+               OpBranch %298
+        %300 = OpLabel
+               OpBranch %268
+        %298 = OpLabel
+        %301 = OpLoad %int %j_1
+        %304 = OpAccessChain %_ptr_Private_int %obj %uint_0 %216
+        %305 = OpLoad %int %304
+        %308 = OpAccessChain %_ptr_Private_int %obj %uint_0 %216
+               OpStore %308 %int_0
+        %311 = OpAccessChain %_ptr_Private_int %obj %uint_0 %216
+               OpStore %311 %305
+        %313 = OpLoad %int %h
                OpStore %h %int_0
-               OpStore %h %267
-        %270 = OpAccessChain %_ptr_Function_float %x_537 %uint_0
-        %271 = OpLoad %float %270
-        %272 = OpCompositeExtract %float %209 2
-        %273 = OpAccessChain %_ptr_Function_float %x_537 %uint_0
-        %274 = OpLoad %float %273
-        %275 = OpCompositeConstruct %v3float %271 %272 %274
-        %276 = OpLoad %int %param_1
+               OpStore %h %313
+        %316 = OpAccessChain %_ptr_Function_float %x_537 %uint_0
+        %317 = OpLoad %float %316
+        %318 = OpCompositeExtract %float %251 2
+        %319 = OpAccessChain %_ptr_Function_float %x_537 %uint_0
+        %320 = OpLoad %float %319
+        %321 = OpCompositeConstruct %v3float %317 %318 %320
+        %322 = OpLoad %int %param_1
                OpStore %param_1 %int_0
-               OpStore %param_1 %276
-        %278 = OpLoad %int %265
-        %279 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %279
-        %280 = OpLoad %int %pivot
-        %281 = OpCompositeExtract %float %35 1
-        %282 = OpCompositeExtract %float %197 2
-        %283 = OpCompositeConstruct %v2float %281 %282
-        %284 = OpLoad %int %i_1
+               OpStore %param_1 %322
+        %325 = OpAccessChain %_ptr_Private_int %obj %uint_0 %301
+        %326 = OpLoad %int %325
+        %327 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %327
+        %328 = OpLoad %int %pivot
+        %329 = OpCompositeExtract %float %35 1
+        %330 = OpCompositeExtract %float %239 2
+        %331 = OpCompositeConstruct %v2float %329 %330
+        %332 = OpLoad %int %i_1
                OpStore %i_1 %int_0
-               OpStore %i_1 %284
-        %286 = OpLoad %int %l
+               OpStore %i_1 %332
+        %334 = OpLoad %int %l
                OpStore %l %int_0
-               OpStore %l %286
-        %289 = OpCompositeExtract %float %197 1
-        %290 = OpCompositeExtract %float %197 0
-        %291 = OpCompositeExtract %float %197 1
-        %292 = OpCompositeConstruct %v3float %289 %290 %291
-        %293 = OpLoad %int %pivot
+               OpStore %l %334
+        %337 = OpCompositeExtract %float %239 1
+        %338 = OpCompositeExtract %float %239 0
+        %339 = OpCompositeExtract %float %239 1
+        %340 = OpCompositeConstruct %v3float %337 %338 %339
+        %341 = OpLoad %int %pivot
                OpStore %pivot %int_0
-               OpStore %pivot %293
-        %294 = OpSLessThanEqual %bool %278 %280
-               OpSelectionMerge %295 None
-               OpBranchConditional %294 %296 %295
-        %296 = OpLabel
-        %297 = OpCompositeExtract %float %292 2
-        %298 = OpCompositeExtract %float %292 0
-        %299 = OpCompositeExtract %float %292 0
-        %300 = OpCompositeConstruct %v3float %297 %298 %299
-        %301 = OpLoad %int %param_3
+               OpStore %pivot %341
+        %342 = OpSLessThanEqual %bool %326 %328
+               OpSelectionMerge %343 None
+               OpBranchConditional %342 %344 %343
+        %344 = OpLabel
+        %345 = OpCompositeExtract %float %340 2
+        %346 = OpCompositeExtract %float %340 0
+        %347 = OpCompositeExtract %float %340 0
+        %348 = OpCompositeConstruct %v3float %345 %346 %347
+        %349 = OpLoad %int %param_3
                OpStore %param_3 %int_0
-               OpStore %param_3 %301
-        %302 = OpLoad %int %i_1
-        %303 = OpLoad %int %pivot
+               OpStore %param_3 %349
+        %350 = OpLoad %int %i_1
+        %351 = OpLoad %int %pivot
                OpStore %pivot %int_0
-               OpStore %pivot %303
-        %304 = OpCompositeExtract %float %275 0
-        %305 = OpCompositeExtract %float %292 1
-        %306 = OpCompositeConstruct %v2float %304 %305
-        %307 = OpLoad %int %i_1
+               OpStore %pivot %351
+        %352 = OpCompositeExtract %float %321 0
+        %353 = OpCompositeExtract %float %340 1
+        %354 = OpCompositeConstruct %v2float %352 %353
+        %355 = OpLoad %int %i_1
                OpStore %i_1 %int_0
-               OpStore %i_1 %307
-        %308 = OpLoad %int %param
+               OpStore %i_1 %355
+        %356 = OpLoad %int %param
                OpStore %param %int_0
-               OpStore %param %308
-        %309 = OpBitcast %int %uint_1
-        %310 = OpIAdd %int %302 %309
-               OpStore %i_1 %310
-        %312 = OpLoad %int %l
+               OpStore %param %356
+        %357 = OpBitcast %int %uint_1
+        %358 = OpIAdd %int %350 %357
+               OpStore %i_1 %358
+        %360 = OpLoad %int %l
                OpStore %l %int_0
-               OpStore %l %312
-        %315 = OpCompositeExtract %float %35 2
-        %316 = OpCompositeExtract %float %35 1
-        %317 = OpCompositeExtract %float %283 0
-        %318 = OpCompositeConstruct %v3float %315 %316 %317
-        %319 = OpLoad %int %i_1
-        %320 = OpAccessChain %_ptr_Function_float %x_537 %uint_1
-        %321 = OpLoad %float %320
-        %322 = OpAccessChain %_ptr_Function_float %x_538 %uint_0
-        %323 = OpLoad %float %322
-        %324 = OpCompositeConstruct %v2float %321 %323
-        %325 = OpLoad %int %param
-               OpStore %param %int_0
-               OpStore %param %325
-               OpStore %param %319
-        %326 = OpLoad %int %param
-               OpStore %param %int_0
-               OpStore %param %326
-        %327 = OpCompositeExtract %float %324 0
-        %328 = OpCompositeExtract %float %324 0
-        %329 = OpCompositeConstruct %v2float %327 %328
-        %330 = OpLoad %int %i_1
-               OpStore %i_1 %int_0
-               OpStore %i_1 %330
-        %331 = OpLoad %int %j_1
-               OpStore %param_1 %331
-        %332 = OpLoad %int %param_3
-               OpStore %param_3 %int_0
-               OpStore %param_3 %332
-        %333 = OpFunctionCall %void %swap_i1_i1_ %param %param_1
-        %336 = OpLoad %int %param_1
-               OpStore %param_1 %int_0
-               OpStore %param_1 %336
-               OpBranch %295
-        %295 = OpLabel
-        %337 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %337
-               OpBranch %227
-        %227 = OpLabel
-        %339 = OpLoad %int %h
-               OpStore %h %int_0
-               OpStore %h %339
-        %342 = OpLoad %int %j_1
-        %344 = OpLoad %int %h
-               OpStore %h %int_0
-               OpStore %h %344
-        %347 = OpCompositeExtract %float %275 0
-        %348 = OpCompositeExtract %float %292 2
-        %349 = OpCompositeExtract %float %292 2
-        %350 = OpCompositeConstruct %v3float %347 %348 %349
-        %352 = OpLoad %int %265
-               OpStore %265 %int_0
-               OpStore %265 %352
-        %355 = OpLoad %int %param
-               OpStore %param %int_0
-               OpStore %param %355
-        %357 = OpIAdd %int %int_1 %342
-               OpStore %j_1 %357
-        %358 = OpLoad %int %param_1
-               OpStore %param_1 %int_0
-               OpStore %param_1 %358
-        %359 = OpCompositeExtract %float %292 1
-        %360 = OpCompositeExtract %float %292 2
-        %361 = OpCompositeExtract %float %292 0
-        %362 = OpCompositeConstruct %v3float %359 %360 %361
-        %364 = OpLoad %int %265
-               OpStore %265 %int_0
-               OpStore %265 %364
-               OpBranch %225
-        %226 = OpLabel
+               OpStore %l %360
+        %363 = OpCompositeExtract %float %35 2
+        %364 = OpCompositeExtract %float %35 1
+        %365 = OpCompositeExtract %float %331 0
+        %366 = OpCompositeConstruct %v3float %363 %364 %365
         %367 = OpLoad %int %i_1
-        %369 = OpLoad %int %186
-               OpStore %186 %int_0
-               OpStore %186 %369
-        %372 = OpCompositeExtract %float %197 0
-        %373 = OpCompositeExtract %float %197 1
-        %374 = OpCompositeConstruct %v2float %372 %373
-        %375 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %375
-        %377 = OpLoad %int %h
-               OpStore %h %int_0
-               OpStore %h %377
-        %380 = OpIAdd %int %int_1 %367
-               OpStore %i_1 %380
-        %381 = OpLoad %int %param_1
-               OpStore %param_1 %int_0
-               OpStore %param_1 %381
-        %382 = OpLoad %int %i_1
-        %383 = OpLoad %int %j_1
-               OpStore %j_1 %int_0
-               OpStore %j_1 %383
-        %384 = OpCompositeExtract %float %197 0
-        %385 = OpCompositeExtract %float %197 0
-        %386 = OpCompositeConstruct %v2float %384 %385
-        %387 = OpLoad %int %param_1
-               OpStore %param_1 %int_0
-               OpStore %param_1 %387
-               OpStore %param_2 %382
-        %388 = OpCompositeExtract %float %197 1
-        %389 = OpCompositeExtract %float %222 0
-        %390 = OpCompositeConstruct %v2float %388 %389
-        %391 = OpLoad %int %pivot
-               OpStore %pivot %int_0
-               OpStore %pivot %391
-        %393 = OpLoad %int %h
-        %394 = OpCompositeExtract %float %386 0
-        %395 = OpCompositeExtract %float %374 1
-        %396 = OpCompositeConstruct %v2float %394 %395
-        %398 = OpLoad %int %h
-               OpStore %h %int_0
-               OpStore %h %398
-               OpStore %param_3 %393
-        %401 = OpLoad %int %i_1
-               OpStore %i_1 %int_0
-               OpStore %i_1 %401
-        %402 = OpCompositeExtract %float %374 1
-        %403 = OpCompositeExtract %float %396 0
-        %404 = OpCompositeConstruct %v2float %402 %403
-        %406 = OpLoad %int %h
-               OpStore %h %int_0
-               OpStore %h %406
-        %409 = OpFunctionCall %void %swap_i1_i1_ %param_2 %param_3
-        %413 = OpLoad %int %l
-               OpStore %l %int_0
-               OpStore %l %413
-        %416 = OpCompositeExtract %float %222 2
-        %417 = OpCompositeExtract %float %35 1
-        %418 = OpCompositeConstruct %v2float %416 %417
-        %419 = OpLoad %int %param_1
-               OpStore %param_1 %int_0
-               OpStore %param_1 %419
-        %420 = OpLoad %int %i_1
-        %421 = OpLoad %int %param
+        %368 = OpAccessChain %_ptr_Function_float %x_537 %uint_1
+        %369 = OpLoad %float %368
+        %370 = OpAccessChain %_ptr_Function_float %x_538 %uint_0
+        %371 = OpLoad %float %370
+        %372 = OpCompositeConstruct %v2float %369 %371
+        %373 = OpLoad %int %param
                OpStore %param %int_0
-               OpStore %param %421
-        %422 = OpCompositeExtract %float %197 1
-        %423 = OpCompositeExtract %float %197 0
-        %424 = OpCompositeConstruct %v2float %422 %423
-        %425 = OpLoad %int %j_1
+               OpStore %param %373
+               OpStore %param %367
+        %374 = OpLoad %int %param
+               OpStore %param %int_0
+               OpStore %param %374
+        %375 = OpCompositeExtract %float %372 0
+        %376 = OpCompositeExtract %float %372 0
+        %377 = OpCompositeConstruct %v2float %375 %376
+        %378 = OpLoad %int %i_1
+               OpStore %i_1 %int_0
+               OpStore %i_1 %378
+        %379 = OpLoad %int %j_1
+               OpStore %param_1 %379
+        %380 = OpLoad %int %param_3
+               OpStore %param_3 %int_0
+               OpStore %param_3 %380
+        %381 = OpFunctionCall %void %swap_i1_i1_ %param %param_1
+        %384 = OpLoad %int %param_1
+               OpStore %param_1 %int_0
+               OpStore %param_1 %384
+               OpBranch %343
+        %343 = OpLabel
+        %385 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %385
+               OpBranch %269
+        %269 = OpLabel
+        %387 = OpLoad %int %h
+               OpStore %h %int_0
+               OpStore %h %387
+        %390 = OpLoad %int %j_1
+        %392 = OpLoad %int %h
+               OpStore %h %int_0
+               OpStore %h %392
+        %395 = OpCompositeExtract %float %321 0
+        %396 = OpCompositeExtract %float %340 2
+        %397 = OpCompositeExtract %float %340 2
+        %398 = OpCompositeConstruct %v3float %395 %396 %397
+        %401 = OpAccessChain %_ptr_Private_int %obj %uint_0 %301
+        %402 = OpLoad %int %401
+        %405 = OpAccessChain %_ptr_Private_int %obj %uint_0 %301
+               OpStore %405 %int_0
+        %408 = OpAccessChain %_ptr_Private_int %obj %uint_0 %301
+               OpStore %408 %402
+        %409 = OpLoad %int %param
+               OpStore %param %int_0
+               OpStore %param %409
+        %411 = OpIAdd %int %int_1 %390
+               OpStore %j_1 %411
+        %412 = OpLoad %int %param_1
+               OpStore %param_1 %int_0
+               OpStore %param_1 %412
+        %413 = OpCompositeExtract %float %340 1
+        %414 = OpCompositeExtract %float %340 2
+        %415 = OpCompositeExtract %float %340 0
+        %416 = OpCompositeConstruct %v3float %413 %414 %415
+        %419 = OpAccessChain %_ptr_Private_int %obj %uint_0 %301
+        %420 = OpLoad %int %419
+        %423 = OpAccessChain %_ptr_Private_int %obj %uint_0 %301
+               OpStore %423 %int_0
+        %426 = OpAccessChain %_ptr_Private_int %obj %uint_0 %301
+               OpStore %426 %420
+               OpBranch %267
+        %268 = OpLabel
+        %427 = OpLoad %int %i_1
+        %430 = OpAccessChain %_ptr_Private_int %obj %uint_0 %216
+        %431 = OpLoad %int %430
+        %434 = OpAccessChain %_ptr_Private_int %obj %uint_0 %216
+               OpStore %434 %int_0
+        %437 = OpAccessChain %_ptr_Private_int %obj %uint_0 %216
+               OpStore %437 %431
+        %438 = OpCompositeExtract %float %239 0
+        %439 = OpCompositeExtract %float %239 1
+        %440 = OpCompositeConstruct %v2float %438 %439
+        %441 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %441
+        %443 = OpLoad %int %h
+               OpStore %h %int_0
+               OpStore %h %443
+        %446 = OpIAdd %int %int_1 %427
+               OpStore %i_1 %446
+        %447 = OpLoad %int %param_1
+               OpStore %param_1 %int_0
+               OpStore %param_1 %447
+        %448 = OpLoad %int %i_1
+        %449 = OpLoad %int %j_1
                OpStore %j_1 %int_0
-               OpStore %j_1 %425
-               OpReturnValue %420
+               OpStore %j_1 %449
+        %450 = OpCompositeExtract %float %239 0
+        %451 = OpCompositeExtract %float %239 0
+        %452 = OpCompositeConstruct %v2float %450 %451
+        %453 = OpLoad %int %param_1
+               OpStore %param_1 %int_0
+               OpStore %param_1 %453
+               OpStore %param_2 %448
+        %454 = OpCompositeExtract %float %239 1
+        %455 = OpCompositeExtract %float %264 0
+        %456 = OpCompositeConstruct %v2float %454 %455
+        %457 = OpLoad %int %pivot
+               OpStore %pivot %int_0
+               OpStore %pivot %457
+        %459 = OpLoad %int %h
+        %460 = OpCompositeExtract %float %452 0
+        %461 = OpCompositeExtract %float %440 1
+        %462 = OpCompositeConstruct %v2float %460 %461
+        %464 = OpLoad %int %h
+               OpStore %h %int_0
+               OpStore %h %464
+               OpStore %param_3 %459
+        %467 = OpLoad %int %i_1
+               OpStore %i_1 %int_0
+               OpStore %i_1 %467
+        %468 = OpCompositeExtract %float %440 1
+        %469 = OpCompositeExtract %float %462 0
+        %470 = OpCompositeConstruct %v2float %468 %469
+        %472 = OpLoad %int %h
+               OpStore %h %int_0
+               OpStore %h %472
+        %475 = OpFunctionCall %void %swap_i1_i1_ %param_2 %param_3
+        %479 = OpLoad %int %l
+               OpStore %l %int_0
+               OpStore %l %479
+        %482 = OpCompositeExtract %float %264 2
+        %483 = OpCompositeExtract %float %35 1
+        %484 = OpCompositeConstruct %v2float %482 %483
+        %485 = OpLoad %int %param_1
+               OpStore %param_1 %int_0
+               OpStore %param_1 %485
+        %486 = OpLoad %int %i_1
+        %487 = OpLoad %int %param
+               OpStore %param %int_0
+               OpStore %param %487
+        %488 = OpCompositeExtract %float %239 1
+        %489 = OpCompositeExtract %float %239 0
+        %490 = OpCompositeConstruct %v2float %488 %489
+        %491 = OpLoad %int %j_1
+               OpStore %j_1 %int_0
+               OpStore %j_1 %491
+               OpReturnValue %486
                OpFunctionEnd
- %quicksort_ = OpFunction %void None %426
-        %428 = OpLabel
+ %quicksort_ = OpFunction %void None %492
+        %494 = OpLabel
     %param_4 = OpVariable %_ptr_Function_int Function %28
         %h_1 = OpVariable %_ptr_Function_int Function %28
           %p = OpVariable %_ptr_Function_int Function %28
         %l_1 = OpVariable %_ptr_Function_int Function %28
         %top = OpVariable %_ptr_Function_int Function %28
-      %stack = OpVariable %_ptr_Function__arr_int_uint_10 Function %436
+      %stack = OpVariable %_ptr_Function__arr_int_uint_10 Function %502
     %param_5 = OpVariable %_ptr_Function_int Function %28
                OpStore %l_1 %int_0
-        %438 = OpLoad %int %param_5
+        %504 = OpLoad %int %param_5
                OpStore %param_5 %int_0
-               OpStore %param_5 %438
+               OpStore %param_5 %504
                OpStore %h_1 %int_9
-        %440 = OpLoad %_arr_int_uint_10 %stack
-               OpStore %stack %103
-               OpStore %stack %440
-        %441 = OpCompositeExtract %float %35 1
-        %442 = OpCompositeExtract %float %35 1
-        %443 = OpCompositeConstruct %v2float %441 %442
-        %444 = OpLoad %int %param_5
-               OpStore %param_5 %int_0
-               OpStore %param_5 %444
-               OpStore %top %int_n1
-        %446 = OpLoad %int %p
-               OpStore %p %int_0
-               OpStore %p %446
-        %447 = OpLoad %int %top
-        %448 = OpCompositeExtract %float %35 0
-        %449 = OpCompositeExtract %float %35 0
-        %450 = OpCompositeConstruct %v2float %448 %449
-        %451 = OpLoad %int %p
-               OpStore %p %int_0
-               OpStore %p %451
-        %452 = OpBitcast %int %uint_1
-        %453 = OpIAdd %int %447 %452
-        %454 = OpLoad %int %top
-               OpStore %top %int_0
-               OpStore %top %454
-        %455 = OpCompositeExtract %float %443 1
-        %456 = OpCompositeExtract %float %450 1
-        %457 = OpCompositeConstruct %v2float %455 %456
-        %458 = OpLoad %int %param_4
-               OpStore %param_4 %int_0
-               OpStore %param_4 %458
-               OpStore %top %453
-        %459 = OpLoad %int %h_1
-               OpStore %h_1 %int_0
-               OpStore %h_1 %459
-        %460 = OpCompositeExtract %float %450 1
-        %461 = OpCompositeExtract %float %450 0
-        %462 = OpCompositeExtract %float %450 0
-        %463 = OpCompositeConstruct %v3float %460 %461 %462
-        %464 = OpLoad %int %param_4
-               OpStore %param_4 %int_0
-               OpStore %param_4 %464
-        %465 = OpLoad %int %l_1
-        %466 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %466
-        %467 = OpCompositeExtract %float %463 1
-        %468 = OpCompositeExtract %float %463 0
-        %469 = OpCompositeExtract %float %450 0
-        %470 = OpCompositeConstruct %v3float %467 %468 %469
-        %472 = OpAccessChain %_ptr_Function_int %stack %453
-        %473 = OpLoad %_arr_int_uint_10 %stack
-               OpStore %stack %103
-               OpStore %stack %473
-        %474 = OpCompositeExtract %float %443 1
-        %475 = OpCompositeExtract %float %443 1
-        %476 = OpCompositeExtract %float %443 1
-        %477 = OpCompositeConstruct %v3float %474 %475 %476
-        %478 = OpLoad %int %l_1
-               OpStore %l_1 %int_0
-               OpStore %l_1 %int_0
-               OpStore %472 %465
-        %480 = OpLoad %int %param_5
-               OpStore %param_5 %int_0
-               OpStore %param_5 %480
-        %481 = OpLoad %int %top
-        %482 = OpLoad %int %param_4
-               OpStore %param_4 %int_0
-               OpStore %param_4 %482
-        %483 = OpCompositeExtract %float %35 2
-        %484 = OpCompositeExtract %float %457 1
-        %485 = OpCompositeExtract %float %35 1
-        %486 = OpCompositeConstruct %v3float %483 %484 %485
-        %488 = OpLoad %int %472
-               OpStore %472 %int_0
-               OpStore %472 %488
-        %491 = OpIAdd %int %481 %int_1
-        %493 = OpLoad %int %472
-               OpStore %472 %int_0
-               OpStore %472 %493
-        %496 = OpCompositeExtract %float %463 0
-        %497 = OpCompositeExtract %float %463 2
-        %498 = OpCompositeExtract %float %443 1
-        %499 = OpCompositeConstruct %v3float %496 %497 %498
-               OpStore %top %491
-        %500 = OpLoad %int %param_4
-               OpStore %param_4 %int_0
-               OpStore %param_4 %500
-        %501 = OpLoad %int %h_1
-        %502 = OpLoad %int %param_4
-               OpStore %param_4 %int_0
-               OpStore %param_4 %502
-        %503 = OpCompositeExtract %float %457 0
-        %504 = OpCompositeExtract %float %477 0
-        %505 = OpCompositeExtract %float %457 1
-        %506 = OpCompositeConstruct %v3float %503 %504 %505
-        %507 = OpLoad %int %l_1
-               OpStore %l_1 %int_0
-               OpStore %l_1 %507
-        %509 = OpAccessChain %_ptr_Function_int %stack %491
+        %506 = OpLoad %_arr_int_uint_10 %stack
+               OpStore %stack %121
+               OpStore %stack %506
+        %507 = OpCompositeExtract %float %35 1
+        %508 = OpCompositeExtract %float %35 1
+        %509 = OpCompositeConstruct %v2float %507 %508
         %510 = OpLoad %int %param_5
                OpStore %param_5 %int_0
                OpStore %param_5 %510
-        %511 = OpCompositeExtract %float %506 2
-        %512 = OpCompositeExtract %float %506 2
-        %513 = OpCompositeConstruct %v2float %511 %512
-        %514 = OpLoad %int %p
+               OpStore %top %int_n1
+        %512 = OpLoad %int %p
                OpStore %p %int_0
-               OpStore %p %514
-               OpStore %509 %501
-               OpBranch %516
-        %516 = OpLabel
-               OpLoopMerge %517 %518 None
-               OpBranch %519
-        %519 = OpLabel
-        %520 = OpCompositeExtract %float %499 0
-        %521 = OpCompositeExtract %float %499 0
-        %522 = OpCompositeExtract %float %499 0
-        %523 = OpCompositeConstruct %v3float %520 %521 %522
-        %524 = OpLoad %int %h_1
-               OpStore %h_1 %int_0
-               OpStore %h_1 %524
-        %525 = OpLoad %_arr_int_uint_10 %stack
-               OpStore %stack %103
-               OpStore %stack %525
-        %526 = OpLoad %int %top
-        %527 = OpLoad %_arr_int_uint_10 %stack
-               OpStore %stack %103
-               OpStore %stack %527
-        %528 = OpCompositeExtract %float %457 0
-        %529 = OpCompositeExtract %float %506 2
-        %530 = OpCompositeConstruct %v2float %528 %529
-        %531 = OpLoad %int %param_4
+               OpStore %p %512
+        %513 = OpLoad %int %top
+        %514 = OpCompositeExtract %float %35 0
+        %515 = OpCompositeExtract %float %35 0
+        %516 = OpCompositeConstruct %v2float %514 %515
+        %517 = OpLoad %int %p
+               OpStore %p %int_0
+               OpStore %p %517
+        %518 = OpBitcast %int %uint_1
+        %519 = OpIAdd %int %513 %518
+        %520 = OpLoad %int %top
+               OpStore %top %int_0
+               OpStore %top %520
+        %521 = OpCompositeExtract %float %509 1
+        %522 = OpCompositeExtract %float %516 1
+        %523 = OpCompositeConstruct %v2float %521 %522
+        %524 = OpLoad %int %param_4
                OpStore %param_4 %int_0
-               OpStore %param_4 %531
-        %532 = OpBitcast %int %uint_0
-        %533 = OpSGreaterThanEqual %bool %526 %532
-               OpSelectionMerge %534 None
-               OpBranchConditional %533 %535 %536
-        %535 = OpLabel
-               OpBranch %534
-        %536 = OpLabel
-               OpBranch %517
-        %534 = OpLabel
-        %537 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %537
-        %538 = OpCompositeExtract %float %463 1
-        %539 = OpCompositeExtract %float %463 0
-        %540 = OpCompositeExtract %float %499 1
+               OpStore %param_4 %524
+               OpStore %top %519
+        %525 = OpLoad %int %h_1
+               OpStore %h_1 %int_0
+               OpStore %h_1 %525
+        %526 = OpCompositeExtract %float %516 1
+        %527 = OpCompositeExtract %float %516 0
+        %528 = OpCompositeExtract %float %516 0
+        %529 = OpCompositeConstruct %v3float %526 %527 %528
+        %530 = OpLoad %int %param_4
+               OpStore %param_4 %int_0
+               OpStore %param_4 %530
+        %531 = OpLoad %int %l_1
+        %532 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %532
+        %533 = OpCompositeExtract %float %529 1
+        %534 = OpCompositeExtract %float %529 0
+        %535 = OpCompositeExtract %float %516 0
+        %536 = OpCompositeConstruct %v3float %533 %534 %535
+        %537 = OpLoad %_arr_int_uint_10 %stack
+               OpStore %stack %121
+               OpStore %stack %537
+        %538 = OpCompositeExtract %float %509 1
+        %539 = OpCompositeExtract %float %509 1
+        %540 = OpCompositeExtract %float %509 1
         %541 = OpCompositeConstruct %v3float %538 %539 %540
-        %542 = OpLoad %int %param_4
-               OpStore %param_4 %int_0
-               OpStore %param_4 %542
-        %543 = OpLoad %int %top
-        %544 = OpCompositeExtract %float %513 0
-        %545 = OpCompositeExtract %float %530 1
-        %546 = OpCompositeExtract %float %513 0
-        %547 = OpCompositeConstruct %v3float %544 %545 %546
-        %548 = OpLoad %int %h_1
-               OpStore %h_1 %int_0
-               OpStore %h_1 %548
-        %549 = OpCompositeExtract %float %443 0
-        %550 = OpCompositeExtract %float %443 0
-        %551 = OpCompositeConstruct %v2float %549 %550
-        %552 = OpLoad %int %p
-               OpStore %p %int_0
-               OpStore %p %552
-        %553 = OpBitcast %int %uint_1
-        %554 = OpISub %int %543 %553
-               OpStore %top %554
-        %555 = OpLoad %int %p
-               OpStore %p %int_0
-               OpStore %p %555
-        %557 = OpAccessChain %_ptr_Function_int %stack %543
-        %559 = OpLoad %int %472
-               OpStore %472 %int_0
-               OpStore %472 %559
-        %563 = OpLoad %int %557
-        %564 = OpLoad %_arr_int_uint_10 %stack
-               OpStore %stack %103
-               OpStore %stack %564
-        %565 = OpCompositeExtract %float %463 1
-        %566 = OpCompositeExtract %float %463 0
-        %567 = OpCompositeExtract %float %506 1
-        %568 = OpCompositeConstruct %v3float %565 %566 %567
-        %569 = OpLoad %int %l_1
+        %542 = OpLoad %int %l_1
                OpStore %l_1 %int_0
-               OpStore %l_1 %569
-               OpStore %h_1 %563
-        %570 = OpLoad %_arr_int_uint_10 %stack
-               OpStore %stack %103
-               OpStore %stack %570
-        %571 = OpCompositeExtract %float %486 1
-        %572 = OpCompositeExtract %float %477 1
-        %573 = OpCompositeConstruct %v2float %571 %572
-        %574 = OpLoad %int %p
-               OpStore %p %int_0
-               OpStore %p %574
-        %575 = OpLoad %int %top
-        %576 = OpLoad %int %param_4
+               OpStore %l_1 %int_0
+        %545 = OpAccessChain %_ptr_Function_int %stack %519
+               OpStore %545 %531
+        %546 = OpLoad %int %param_5
+               OpStore %param_5 %int_0
+               OpStore %param_5 %546
+        %547 = OpLoad %int %top
+        %548 = OpLoad %int %param_4
                OpStore %param_4 %int_0
-               OpStore %param_4 %576
-        %578 = OpLoad %int %509
-               OpStore %509 %int_0
-               OpStore %509 %578
-        %581 = OpCompositeExtract %float %35 1
-        %582 = OpCompositeExtract %float %35 2
-        %583 = OpCompositeConstruct %v2float %581 %582
-        %584 = OpISub %int %575 %int_1
-               OpStore %top %584
-        %585 = OpLoad %int %param_5
+               OpStore %param_4 %548
+        %549 = OpCompositeExtract %float %35 2
+        %550 = OpCompositeExtract %float %523 1
+        %551 = OpCompositeExtract %float %35 1
+        %552 = OpCompositeConstruct %v3float %549 %550 %551
+        %555 = OpAccessChain %_ptr_Function_int %stack %519
+        %556 = OpLoad %int %555
+        %559 = OpAccessChain %_ptr_Function_int %stack %519
+               OpStore %559 %int_0
+        %562 = OpAccessChain %_ptr_Function_int %stack %519
+               OpStore %562 %556
+        %563 = OpIAdd %int %547 %int_1
+        %566 = OpAccessChain %_ptr_Function_int %stack %519
+        %567 = OpLoad %int %566
+        %570 = OpAccessChain %_ptr_Function_int %stack %519
+               OpStore %570 %int_0
+        %573 = OpAccessChain %_ptr_Function_int %stack %519
+               OpStore %573 %567
+        %574 = OpCompositeExtract %float %529 0
+        %575 = OpCompositeExtract %float %529 2
+        %576 = OpCompositeExtract %float %509 1
+        %577 = OpCompositeConstruct %v3float %574 %575 %576
+               OpStore %top %563
+        %578 = OpLoad %int %param_4
+               OpStore %param_4 %int_0
+               OpStore %param_4 %578
+        %579 = OpLoad %int %h_1
+        %580 = OpLoad %int %param_4
+               OpStore %param_4 %int_0
+               OpStore %param_4 %580
+        %581 = OpCompositeExtract %float %523 0
+        %582 = OpCompositeExtract %float %541 0
+        %583 = OpCompositeExtract %float %523 1
+        %584 = OpCompositeConstruct %v3float %581 %582 %583
+        %585 = OpLoad %int %l_1
+               OpStore %l_1 %int_0
+               OpStore %l_1 %585
+        %586 = OpLoad %int %param_5
                OpStore %param_5 %int_0
-               OpStore %param_5 %585
-        %586 = OpCompositeExtract %float %551 1
-        %587 = OpCompositeExtract %float %513 0
-        %588 = OpCompositeExtract %float %551 1
-        %589 = OpCompositeConstruct %v3float %586 %587 %588
-        %590 = OpLoad %int %h_1
-               OpStore %h_1 %int_0
-               OpStore %h_1 %590
-        %592 = OpAccessChain %_ptr_Function_int %stack %575
-        %593 = OpCompositeExtract %float %506 1
-        %594 = OpCompositeExtract %float %506 2
-        %595 = OpCompositeConstruct %v2float %593 %594
-        %597 = OpLoad %int %509
-               OpStore %509 %int_0
-               OpStore %509 %597
-        %601 = OpLoad %int %592
-        %602 = OpLoad %int %p
+               OpStore %param_5 %586
+        %587 = OpCompositeExtract %float %584 2
+        %588 = OpCompositeExtract %float %584 2
+        %589 = OpCompositeConstruct %v2float %587 %588
+        %590 = OpLoad %int %p
                OpStore %p %int_0
-               OpStore %p %602
-        %603 = OpCompositeExtract %float %583 1
-        %604 = OpCompositeExtract %float %583 1
-        %605 = OpCompositeExtract %float %513 0
-        %606 = OpCompositeConstruct %v3float %603 %604 %605
-        %607 = OpLoad %int %param_5
-               OpStore %param_5 %int_0
-               OpStore %param_5 %607
-               OpStore %l_1 %601
-        %608 = OpLoad %int %top
-               OpStore %top %int_0
-               OpStore %top %608
-        %609 = OpLoad %int %l_1
+               OpStore %p %590
+        %593 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %593 %579
+               OpBranch %594
+        %594 = OpLabel
+               OpLoopMerge %595 %596 None
+               OpBranch %597
+        %597 = OpLabel
+        %598 = OpCompositeExtract %float %577 0
+        %599 = OpCompositeExtract %float %577 0
+        %600 = OpCompositeExtract %float %577 0
+        %601 = OpCompositeConstruct %v3float %598 %599 %600
+        %602 = OpLoad %int %h_1
+               OpStore %h_1 %int_0
+               OpStore %h_1 %602
+        %603 = OpLoad %_arr_int_uint_10 %stack
+               OpStore %stack %121
+               OpStore %stack %603
+        %604 = OpLoad %int %top
+        %605 = OpLoad %_arr_int_uint_10 %stack
+               OpStore %stack %121
+               OpStore %stack %605
+        %606 = OpCompositeExtract %float %523 0
+        %607 = OpCompositeExtract %float %584 2
+        %608 = OpCompositeConstruct %v2float %606 %607
+        %609 = OpLoad %int %param_4
+               OpStore %param_4 %int_0
                OpStore %param_4 %609
-        %611 = OpLoad %int %557
-               OpStore %557 %int_0
-               OpStore %557 %611
-        %614 = OpCompositeExtract %float %547 1
-        %615 = OpCompositeExtract %float %547 2
-        %616 = OpCompositeConstruct %v2float %614 %615
-        %617 = OpLoad %int %h_1
-        %618 = OpCompositeExtract %float %457 0
-        %619 = OpCompositeExtract %float %35 1
-        %620 = OpCompositeConstruct %v2float %618 %619
-               OpStore %param_5 %617
-        %622 = OpLoad %int %509
-               OpStore %509 %int_0
-               OpStore %509 %622
-        %625 = OpFunctionCall %int %performPartition_i1_i1_ %param_4 %param_5
-        %628 = OpCompositeExtract %float %530 0
-        %629 = OpCompositeExtract %float %541 0
-        %630 = OpCompositeConstruct %v2float %628 %629
-        %631 = OpLoad %int %param_5
-               OpStore %param_5 %int_0
-               OpStore %param_5 %631
-               OpStore %p %625
-        %632 = OpLoad %int %param_4
+        %610 = OpBitcast %int %uint_0
+        %611 = OpSGreaterThanEqual %bool %604 %610
+               OpSelectionMerge %612 None
+               OpBranchConditional %611 %613 %614
+        %613 = OpLabel
+               OpBranch %612
+        %614 = OpLabel
+               OpBranch %595
+        %612 = OpLabel
+        %615 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %615
+        %616 = OpCompositeExtract %float %529 1
+        %617 = OpCompositeExtract %float %529 0
+        %618 = OpCompositeExtract %float %577 1
+        %619 = OpCompositeConstruct %v3float %616 %617 %618
+        %620 = OpLoad %int %param_4
                OpStore %param_4 %int_0
-               OpStore %param_4 %632
+               OpStore %param_4 %620
+        %621 = OpLoad %int %top
+        %622 = OpCompositeExtract %float %589 0
+        %623 = OpCompositeExtract %float %608 1
+        %624 = OpCompositeExtract %float %589 0
+        %625 = OpCompositeConstruct %v3float %622 %623 %624
+        %626 = OpLoad %int %h_1
+               OpStore %h_1 %int_0
+               OpStore %h_1 %626
+        %627 = OpCompositeExtract %float %509 0
+        %628 = OpCompositeExtract %float %509 0
+        %629 = OpCompositeConstruct %v2float %627 %628
+        %630 = OpLoad %int %p
+               OpStore %p %int_0
+               OpStore %p %630
+        %631 = OpBitcast %int %uint_1
+        %632 = OpISub %int %621 %631
+               OpStore %top %632
         %633 = OpLoad %int %p
-        %634 = OpLoad %int %h_1
-               OpStore %h_1 %int_0
-               OpStore %h_1 %634
-        %635 = OpCompositeExtract %float %541 1
-        %636 = OpCompositeExtract %float %541 1
-        %637 = OpCompositeConstruct %v2float %635 %636
-        %638 = OpLoad %int %l_1
+               OpStore %p %int_0
+               OpStore %p %633
+        %636 = OpAccessChain %_ptr_Function_int %stack %519
+        %637 = OpLoad %int %636
+        %640 = OpAccessChain %_ptr_Function_int %stack %519
+               OpStore %640 %int_0
+        %643 = OpAccessChain %_ptr_Function_int %stack %519
+               OpStore %643 %637
+        %646 = OpAccessChain %_ptr_Function_int %stack %621
+        %647 = OpLoad %int %646
+        %648 = OpLoad %_arr_int_uint_10 %stack
+               OpStore %stack %121
+               OpStore %stack %648
+        %649 = OpCompositeExtract %float %529 1
+        %650 = OpCompositeExtract %float %529 0
+        %651 = OpCompositeExtract %float %584 1
+        %652 = OpCompositeConstruct %v3float %649 %650 %651
+        %653 = OpLoad %int %l_1
                OpStore %l_1 %int_0
-               OpStore %l_1 %638
-        %639 = OpLoad %int %h_1
-               OpStore %h_1 %int_0
-               OpStore %h_1 %639
-        %640 = OpLoad %int %l_1
-        %642 = OpLoad %int %557
-               OpStore %557 %int_0
-               OpStore %557 %642
-        %645 = OpLoad %int %h_1
-               OpStore %h_1 %int_0
-               OpStore %h_1 %645
-        %646 = OpCompositeExtract %float %530 1
-        %647 = OpCompositeExtract %float %583 0
-        %648 = OpCompositeConstruct %v2float %646 %647
-        %650 = OpLoad %int %509
-               OpStore %509 %int_0
-               OpStore %509 %650
-        %653 = OpBitcast %int %uint_1
-        %654 = OpISub %int %633 %653
-        %655 = OpSGreaterThan %bool %654 %640
-               OpSelectionMerge %656 None
-               OpBranchConditional %655 %657 %656
-        %657 = OpLabel
-        %658 = OpLoad %int %param_4
-               OpStore %param_4 %int_0
-               OpStore %param_4 %658
+               OpStore %l_1 %653
+               OpStore %h_1 %647
+        %654 = OpLoad %_arr_int_uint_10 %stack
+               OpStore %stack %121
+               OpStore %stack %654
+        %655 = OpCompositeExtract %float %552 1
+        %656 = OpCompositeExtract %float %541 1
+        %657 = OpCompositeConstruct %v2float %655 %656
+        %658 = OpLoad %int %p
+               OpStore %p %int_0
+               OpStore %p %658
         %659 = OpLoad %int %top
-        %660 = OpCompositeExtract %float %568 1
-        %661 = OpCompositeExtract %float %443 1
-        %662 = OpCompositeConstruct %v2float %660 %661
-        %664 = OpLoad %int %509
-               OpStore %509 %int_0
-               OpStore %509 %664
-        %667 = OpLoad %_arr_int_uint_10 %stack
-               OpStore %stack %103
-               OpStore %stack %667
-        %668 = OpCompositeExtract %float %547 2
-        %669 = OpCompositeExtract %float %547 1
-        %670 = OpCompositeConstruct %v2float %668 %669
-        %671 = OpCompositeExtract %float %637 1
-        %672 = OpCompositeExtract %float %616 0
-        %673 = OpCompositeExtract %float %616 0
-        %674 = OpCompositeConstruct %v3float %671 %672 %673
-        %675 = OpLoad %int %l_1
-        %677 = OpLoad %int %592
-               OpStore %592 %int_0
-               OpStore %592 %677
-        %680 = OpCompositeExtract %float %506 0
-        %681 = OpCompositeExtract %float %674 0
-        %682 = OpCompositeConstruct %v2float %680 %681
-        %683 = OpLoad %int %param_5
-               OpStore %param_5 %int_0
-               OpStore %param_5 %683
-        %685 = OpIAdd %int %int_1 %659
-        %686 = OpAccessChain %_ptr_Function_int %stack %685
-        %688 = OpLoad %int %557
-               OpStore %557 %int_0
-               OpStore %557 %688
-        %691 = OpCompositeExtract %float %523 1
-        %692 = OpCompositeExtract %float %523 1
-        %693 = OpCompositeExtract %float %499 0
-        %694 = OpCompositeConstruct %v3float %691 %692 %693
-        %695 = OpLoad %int %param_5
-               OpStore %param_5 %int_0
-               OpStore %param_5 %695
-               OpStore %686 %675
-        %697 = OpLoad %int %top
-        %699 = OpLoad %int %509
-               OpStore %509 %int_0
-               OpStore %509 %699
-        %702 = OpCompositeExtract %float %595 1
-        %703 = OpCompositeExtract %float %595 0
-        %704 = OpCompositeConstruct %v2float %702 %703
-        %706 = OpLoad %int %686
-               OpStore %686 %int_0
-               OpStore %686 %706
-        %710 = OpBitcast %uint %697
-        %711 = OpIAdd %uint %uint_1 %710
-        %709 = OpBitcast %int %711
-        %713 = OpLoad %int %509
-               OpStore %509 %int_0
-               OpStore %509 %713
-        %716 = OpCompositeExtract %float %606 2
-        %717 = OpCompositeExtract %float %704 1
-        %718 = OpCompositeExtract %float %606 2
-        %719 = OpCompositeConstruct %v3float %716 %717 %718
-        %720 = OpLoad %int %h_1
-               OpStore %h_1 %int_0
-               OpStore %h_1 %720
-               OpStore %top %709
-        %721 = OpLoad %_arr_int_uint_10 %stack
-               OpStore %stack %103
-               OpStore %stack %721
-        %722 = OpLoad %int %p
-        %723 = OpCompositeExtract %float %606 0
-        %724 = OpCompositeExtract %float %583 1
-        %725 = OpCompositeConstruct %v2float %723 %724
-        %727 = OpLoad %int %592
-               OpStore %592 %int_0
-               OpStore %592 %727
-        %731 = OpAccessChain %_ptr_Function_int %stack %709
-        %733 = OpLoad %int %592
-               OpStore %592 %int_0
-               OpStore %592 %733
-        %737 = OpBitcast %int %uint_1
-        %738 = OpISub %int %722 %737
-               OpStore %731 %738
-        %740 = OpLoad %int %472
-               OpStore %472 %int_0
-               OpStore %472 %740
-        %743 = OpCompositeExtract %float %547 2
-        %744 = OpCompositeExtract %float %547 1
-        %745 = OpCompositeConstruct %v2float %743 %744
-        %747 = OpLoad %int %731
-               OpStore %731 %int_0
-               OpStore %731 %747
-               OpBranch %656
-        %656 = OpLabel
-        %751 = OpLoad %int %472
-               OpStore %472 %int_0
-               OpStore %472 %751
-        %754 = OpCompositeExtract %float %35 0
-        %755 = OpCompositeExtract %float %35 1
-        %756 = OpCompositeConstruct %v2float %754 %755
-        %757 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %757
-        %758 = OpLoad %int %p
-        %760 = OpLoad %int %592
-               OpStore %592 %int_0
-               OpStore %592 %760
-        %763 = OpCompositeExtract %float %568 2
-        %764 = OpCompositeExtract %float %443 0
-        %765 = OpCompositeExtract %float %443 1
-        %766 = OpCompositeConstruct %v3float %763 %764 %765
-        %767 = OpLoad %int %p
-               OpStore %p %int_0
-               OpStore %p %767
-        %768 = OpCompositeExtract %float %499 2
-        %769 = OpCompositeExtract %float %499 0
-        %770 = OpCompositeExtract %float %595 0
-        %771 = OpCompositeConstruct %v3float %768 %769 %770
-        %773 = OpLoad %int %592
-               OpStore %592 %int_0
-               OpStore %592 %773
-        %776 = OpLoad %int %h_1
-        %777 = OpLoad %int %top
-               OpStore %top %int_0
-               OpStore %top %777
-        %778 = OpCompositeExtract %float %470 2
-        %779 = OpCompositeExtract %float %541 0
-        %780 = OpCompositeExtract %float %470 0
-        %781 = OpCompositeConstruct %v3float %778 %779 %780
-        %783 = OpLoad %int %509
-               OpStore %509 %int_0
-               OpStore %509 %783
-        %786 = OpLoad %int %p
-               OpStore %p %int_0
-               OpStore %p %786
-        %788 = OpBitcast %uint %758
-        %789 = OpIAdd %uint %uint_1 %788
-        %787 = OpBitcast %int %789
-        %790 = OpSLessThan %bool %787 %776
-               OpSelectionMerge %791 None
-               OpBranchConditional %790 %792 %791
-        %792 = OpLabel
-        %794 = OpLoad %int %592
-               OpStore %592 %int_0
-               OpStore %592 %794
-        %797 = OpCompositeExtract %float %756 1
-        %798 = OpCompositeExtract %float %648 0
-        %799 = OpCompositeConstruct %v2float %797 %798
-        %800 = OpLoad %int %l_1
-               OpStore %l_1 %int_0
-               OpStore %l_1 %800
-        %801 = OpLoad %int %top
-        %803 = OpLoad %int %592
-               OpStore %592 %int_0
-               OpStore %592 %803
-        %806 = OpCompositeExtract %float %486 1
-        %807 = OpCompositeExtract %float %470 1
-        %808 = OpCompositeExtract %float %470 1
-        %809 = OpCompositeConstruct %v3float %806 %807 %808
-        %810 = OpIAdd %int %801 %int_1
-        %811 = OpLoad %int %param_5
-               OpStore %param_5 %int_0
-               OpStore %param_5 %811
-               OpStore %top %810
-        %813 = OpLoad %int %592
-               OpStore %592 %int_0
-               OpStore %592 %813
-        %816 = OpLoad %int %p
-        %817 = OpLoad %int %param_5
-               OpStore %param_5 %int_0
-               OpStore %param_5 %817
-        %818 = OpCompositeExtract %float %470 2
-        %819 = OpCompositeExtract %float %470 0
-        %820 = OpCompositeExtract %float %541 0
-        %821 = OpCompositeConstruct %v3float %818 %819 %820
-        %822 = OpLoad %int %p
-               OpStore %p %int_0
-               OpStore %p %822
-        %823 = OpCompositeExtract %float %443 0
-        %824 = OpCompositeExtract %float %637 0
-        %825 = OpCompositeExtract %float %637 0
-        %826 = OpCompositeConstruct %v3float %823 %824 %825
-        %828 = OpLoad %int %509
-               OpStore %509 %int_0
-               OpStore %509 %828
-        %832 = OpAccessChain %_ptr_Function_int %stack %810
-        %834 = OpLoad %int %557
-               OpStore %557 %int_0
-               OpStore %557 %834
-        %837 = OpCompositeExtract %float %499 0
-        %838 = OpCompositeExtract %float %499 1
-        %839 = OpCompositeConstruct %v2float %837 %838
-        %842 = OpBitcast %uint %816
-        %843 = OpIAdd %uint %uint_1 %842
-        %841 = OpBitcast %int %843
-               OpStore %832 %841
-        %844 = OpLoad %_arr_int_uint_10 %stack
-               OpStore %stack %103
-               OpStore %stack %844
-        %845 = OpLoad %int %top
-        %847 = OpLoad %int %592
-               OpStore %592 %int_0
-               OpStore %592 %847
-        %850 = OpCompositeExtract %float %513 1
-        %851 = OpCompositeExtract %float %821 1
-        %852 = OpCompositeConstruct %v2float %850 %851
-        %853 = OpLoad %_arr_int_uint_10 %stack
-               OpStore %stack %103
-               OpStore %stack %853
-        %854 = OpBitcast %int %uint_1
-        %855 = OpIAdd %int %845 %854
-        %857 = OpLoad %int %832
-               OpStore %832 %int_0
-               OpStore %832 %857
-               OpStore %top %855
-        %860 = OpLoad %int %param_4
+        %660 = OpLoad %int %param_4
                OpStore %param_4 %int_0
-               OpStore %param_4 %860
-        %861 = OpLoad %int %h_1
-        %863 = OpLoad %int %509
-               OpStore %509 %int_0
-               OpStore %509 %863
-        %867 = OpLoad %int %472
-               OpStore %472 %int_0
-               OpStore %472 %867
-        %870 = OpAccessChain %_ptr_Function_int %stack %855
-               OpStore %870 %861
-        %872 = OpLoad %int %592
-               OpStore %592 %int_0
-               OpStore %592 %872
-        %875 = OpCompositeExtract %float %541 1
-        %876 = OpCompositeExtract %float %506 0
-        %877 = OpCompositeExtract %float %506 0
-        %878 = OpCompositeConstruct %v3float %875 %876 %877
-        %879 = OpLoad %int %l_1
-               OpStore %l_1 %int_0
-               OpStore %l_1 %879
-               OpBranch %791
-        %791 = OpLabel
-        %881 = OpLoad %int %509
-               OpStore %509 %int_0
-               OpStore %509 %881
-               OpBranch %518
-        %518 = OpLabel
-        %884 = OpLoad %int %l_1
-               OpStore %l_1 %int_0
-               OpStore %l_1 %884
-        %885 = OpCompositeExtract %float %499 2
-        %886 = OpCompositeExtract %float %506 0
-        %887 = OpCompositeConstruct %v2float %885 %886
-        %888 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %888
-               OpBranch %516
-        %517 = OpLabel
-        %889 = OpLoad %int %h_1
+               OpStore %param_4 %660
+        %663 = OpAccessChain %_ptr_Function_int %stack %563
+        %664 = OpLoad %int %663
+        %667 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %667 %int_0
+        %670 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %670 %664
+        %671 = OpCompositeExtract %float %35 1
+        %672 = OpCompositeExtract %float %35 2
+        %673 = OpCompositeConstruct %v2float %671 %672
+        %674 = OpISub %int %659 %int_1
+               OpStore %top %674
+        %675 = OpLoad %int %param_5
+               OpStore %param_5 %int_0
+               OpStore %param_5 %675
+        %676 = OpCompositeExtract %float %629 1
+        %677 = OpCompositeExtract %float %589 0
+        %678 = OpCompositeExtract %float %629 1
+        %679 = OpCompositeConstruct %v3float %676 %677 %678
+        %680 = OpLoad %int %h_1
                OpStore %h_1 %int_0
-               OpStore %h_1 %889
+               OpStore %h_1 %680
+        %681 = OpCompositeExtract %float %584 1
+        %682 = OpCompositeExtract %float %584 2
+        %683 = OpCompositeConstruct %v2float %681 %682
+        %686 = OpAccessChain %_ptr_Function_int %stack %563
+        %687 = OpLoad %int %686
+        %690 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %690 %int_0
+        %693 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %693 %687
+        %696 = OpAccessChain %_ptr_Function_int %stack %659
+        %697 = OpLoad %int %696
+        %698 = OpLoad %int %p
+               OpStore %p %int_0
+               OpStore %p %698
+        %699 = OpCompositeExtract %float %673 1
+        %700 = OpCompositeExtract %float %673 1
+        %701 = OpCompositeExtract %float %589 0
+        %702 = OpCompositeConstruct %v3float %699 %700 %701
+        %703 = OpLoad %int %param_5
+               OpStore %param_5 %int_0
+               OpStore %param_5 %703
+               OpStore %l_1 %697
+        %704 = OpLoad %int %top
+               OpStore %top %int_0
+               OpStore %top %704
+        %705 = OpLoad %int %l_1
+               OpStore %param_4 %705
+        %708 = OpAccessChain %_ptr_Function_int %stack %621
+        %709 = OpLoad %int %708
+        %712 = OpAccessChain %_ptr_Function_int %stack %621
+               OpStore %712 %int_0
+        %715 = OpAccessChain %_ptr_Function_int %stack %621
+               OpStore %715 %709
+        %716 = OpCompositeExtract %float %625 1
+        %717 = OpCompositeExtract %float %625 2
+        %718 = OpCompositeConstruct %v2float %716 %717
+        %719 = OpLoad %int %h_1
+        %720 = OpCompositeExtract %float %523 0
+        %721 = OpCompositeExtract %float %35 1
+        %722 = OpCompositeConstruct %v2float %720 %721
+               OpStore %param_5 %719
+        %725 = OpAccessChain %_ptr_Function_int %stack %563
+        %726 = OpLoad %int %725
+        %729 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %729 %int_0
+        %732 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %732 %726
+        %733 = OpFunctionCall %int %performPartition_i1_i1_ %param_4 %param_5
+        %736 = OpCompositeExtract %float %608 0
+        %737 = OpCompositeExtract %float %619 0
+        %738 = OpCompositeConstruct %v2float %736 %737
+        %739 = OpLoad %int %param_5
+               OpStore %param_5 %int_0
+               OpStore %param_5 %739
+               OpStore %p %733
+        %740 = OpLoad %int %param_4
+               OpStore %param_4 %int_0
+               OpStore %param_4 %740
+        %741 = OpLoad %int %p
+        %742 = OpLoad %int %h_1
+               OpStore %h_1 %int_0
+               OpStore %h_1 %742
+        %743 = OpCompositeExtract %float %619 1
+        %744 = OpCompositeExtract %float %619 1
+        %745 = OpCompositeConstruct %v2float %743 %744
+        %746 = OpLoad %int %l_1
+               OpStore %l_1 %int_0
+               OpStore %l_1 %746
+        %747 = OpLoad %int %h_1
+               OpStore %h_1 %int_0
+               OpStore %h_1 %747
+        %748 = OpLoad %int %l_1
+        %751 = OpAccessChain %_ptr_Function_int %stack %621
+        %752 = OpLoad %int %751
+        %755 = OpAccessChain %_ptr_Function_int %stack %621
+               OpStore %755 %int_0
+        %758 = OpAccessChain %_ptr_Function_int %stack %621
+               OpStore %758 %752
+        %759 = OpLoad %int %h_1
+               OpStore %h_1 %int_0
+               OpStore %h_1 %759
+        %760 = OpCompositeExtract %float %608 1
+        %761 = OpCompositeExtract %float %673 0
+        %762 = OpCompositeConstruct %v2float %760 %761
+        %765 = OpAccessChain %_ptr_Function_int %stack %563
+        %766 = OpLoad %int %765
+        %769 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %769 %int_0
+        %772 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %772 %766
+        %773 = OpBitcast %int %uint_1
+        %774 = OpISub %int %741 %773
+        %775 = OpSGreaterThan %bool %774 %748
+               OpSelectionMerge %776 None
+               OpBranchConditional %775 %777 %776
+        %777 = OpLabel
+        %778 = OpLoad %int %param_4
+               OpStore %param_4 %int_0
+               OpStore %param_4 %778
+        %779 = OpLoad %int %top
+        %780 = OpCompositeExtract %float %652 1
+        %781 = OpCompositeExtract %float %509 1
+        %782 = OpCompositeConstruct %v2float %780 %781
+        %785 = OpAccessChain %_ptr_Function_int %stack %563
+        %786 = OpLoad %int %785
+        %789 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %789 %int_0
+        %792 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %792 %786
+        %793 = OpLoad %_arr_int_uint_10 %stack
+               OpStore %stack %121
+               OpStore %stack %793
+        %794 = OpCompositeExtract %float %625 2
+        %795 = OpCompositeExtract %float %625 1
+        %796 = OpCompositeConstruct %v2float %794 %795
+        %797 = OpCompositeExtract %float %745 1
+        %798 = OpCompositeExtract %float %718 0
+        %799 = OpCompositeExtract %float %718 0
+        %800 = OpCompositeConstruct %v3float %797 %798 %799
+        %801 = OpLoad %int %l_1
+        %804 = OpAccessChain %_ptr_Function_int %stack %659
+        %805 = OpLoad %int %804
+        %808 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %808 %int_0
+        %811 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %811 %805
+        %812 = OpCompositeExtract %float %584 0
+        %813 = OpCompositeExtract %float %800 0
+        %814 = OpCompositeConstruct %v2float %812 %813
+        %815 = OpLoad %int %param_5
+               OpStore %param_5 %int_0
+               OpStore %param_5 %815
+        %816 = OpIAdd %int %int_1 %779
+        %819 = OpAccessChain %_ptr_Function_int %stack %621
+        %820 = OpLoad %int %819
+        %823 = OpAccessChain %_ptr_Function_int %stack %621
+               OpStore %823 %int_0
+        %826 = OpAccessChain %_ptr_Function_int %stack %621
+               OpStore %826 %820
+        %827 = OpCompositeExtract %float %601 1
+        %828 = OpCompositeExtract %float %601 1
+        %829 = OpCompositeExtract %float %577 0
+        %830 = OpCompositeConstruct %v3float %827 %828 %829
+        %831 = OpLoad %int %param_5
+               OpStore %param_5 %int_0
+               OpStore %param_5 %831
+        %834 = OpAccessChain %_ptr_Function_int %stack %816
+               OpStore %834 %801
+        %835 = OpLoad %int %top
+        %838 = OpAccessChain %_ptr_Function_int %stack %563
+        %839 = OpLoad %int %838
+        %842 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %842 %int_0
+        %845 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %845 %839
+        %846 = OpCompositeExtract %float %683 1
+        %847 = OpCompositeExtract %float %683 0
+        %848 = OpCompositeConstruct %v2float %846 %847
+        %851 = OpAccessChain %_ptr_Function_int %stack %816
+        %852 = OpLoad %int %851
+        %855 = OpAccessChain %_ptr_Function_int %stack %816
+               OpStore %855 %int_0
+        %858 = OpAccessChain %_ptr_Function_int %stack %816
+               OpStore %858 %852
+        %860 = OpBitcast %uint %835
+        %861 = OpIAdd %uint %uint_1 %860
+        %859 = OpBitcast %int %861
+        %864 = OpAccessChain %_ptr_Function_int %stack %563
+        %865 = OpLoad %int %864
+        %868 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %868 %int_0
+        %871 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %871 %865
+        %872 = OpCompositeExtract %float %702 2
+        %873 = OpCompositeExtract %float %848 1
+        %874 = OpCompositeExtract %float %702 2
+        %875 = OpCompositeConstruct %v3float %872 %873 %874
+        %876 = OpLoad %int %h_1
+               OpStore %h_1 %int_0
+               OpStore %h_1 %876
+               OpStore %top %859
+        %877 = OpLoad %_arr_int_uint_10 %stack
+               OpStore %stack %121
+               OpStore %stack %877
+        %878 = OpLoad %int %p
+        %879 = OpCompositeExtract %float %702 0
+        %880 = OpCompositeExtract %float %673 1
+        %881 = OpCompositeConstruct %v2float %879 %880
+        %884 = OpAccessChain %_ptr_Function_int %stack %659
+        %885 = OpLoad %int %884
+        %888 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %888 %int_0
+        %891 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %891 %885
+        %894 = OpAccessChain %_ptr_Function_int %stack %659
+        %895 = OpLoad %int %894
+        %898 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %898 %int_0
+        %901 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %901 %895
+        %904 = OpAccessChain %_ptr_Function_int %stack %859
+        %905 = OpBitcast %int %uint_1
+        %906 = OpISub %int %878 %905
+               OpStore %904 %906
+        %909 = OpAccessChain %_ptr_Function_int %stack %519
+        %910 = OpLoad %int %909
+        %913 = OpAccessChain %_ptr_Function_int %stack %519
+               OpStore %913 %int_0
+        %916 = OpAccessChain %_ptr_Function_int %stack %519
+               OpStore %916 %910
+        %917 = OpCompositeExtract %float %625 2
+        %918 = OpCompositeExtract %float %625 1
+        %919 = OpCompositeConstruct %v2float %917 %918
+        %922 = OpAccessChain %_ptr_Function_int %stack %859
+        %923 = OpLoad %int %922
+        %926 = OpAccessChain %_ptr_Function_int %stack %859
+               OpStore %926 %int_0
+        %929 = OpAccessChain %_ptr_Function_int %stack %859
+               OpStore %929 %923
+               OpBranch %776
+        %776 = OpLabel
+        %932 = OpAccessChain %_ptr_Function_int %stack %519
+        %933 = OpLoad %int %932
+        %936 = OpAccessChain %_ptr_Function_int %stack %519
+               OpStore %936 %int_0
+        %939 = OpAccessChain %_ptr_Function_int %stack %519
+               OpStore %939 %933
+        %940 = OpCompositeExtract %float %35 0
+        %941 = OpCompositeExtract %float %35 1
+        %942 = OpCompositeConstruct %v2float %940 %941
+        %943 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %943
+        %944 = OpLoad %int %p
+        %947 = OpAccessChain %_ptr_Function_int %stack %659
+        %948 = OpLoad %int %947
+        %951 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %951 %int_0
+        %954 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %954 %948
+        %955 = OpCompositeExtract %float %652 2
+        %956 = OpCompositeExtract %float %509 0
+        %957 = OpCompositeExtract %float %509 1
+        %958 = OpCompositeConstruct %v3float %955 %956 %957
+        %959 = OpLoad %int %p
+               OpStore %p %int_0
+               OpStore %p %959
+        %960 = OpCompositeExtract %float %577 2
+        %961 = OpCompositeExtract %float %577 0
+        %962 = OpCompositeExtract %float %683 0
+        %963 = OpCompositeConstruct %v3float %960 %961 %962
+        %966 = OpAccessChain %_ptr_Function_int %stack %659
+        %967 = OpLoad %int %966
+        %970 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %970 %int_0
+        %973 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %973 %967
+        %974 = OpLoad %int %h_1
+        %975 = OpLoad %int %top
+               OpStore %top %int_0
+               OpStore %top %975
+        %976 = OpCompositeExtract %float %536 2
+        %977 = OpCompositeExtract %float %619 0
+        %978 = OpCompositeExtract %float %536 0
+        %979 = OpCompositeConstruct %v3float %976 %977 %978
+        %982 = OpAccessChain %_ptr_Function_int %stack %563
+        %983 = OpLoad %int %982
+        %986 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %986 %int_0
+        %989 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %989 %983
+        %990 = OpLoad %int %p
+               OpStore %p %int_0
+               OpStore %p %990
+        %992 = OpBitcast %uint %944
+        %993 = OpIAdd %uint %uint_1 %992
+        %991 = OpBitcast %int %993
+        %994 = OpSLessThan %bool %991 %974
+               OpSelectionMerge %995 None
+               OpBranchConditional %994 %996 %995
+        %996 = OpLabel
+        %999 = OpAccessChain %_ptr_Function_int %stack %659
+       %1000 = OpLoad %int %999
+       %1003 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %1003 %int_0
+       %1006 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %1006 %1000
+       %1007 = OpCompositeExtract %float %942 1
+       %1008 = OpCompositeExtract %float %762 0
+       %1009 = OpCompositeConstruct %v2float %1007 %1008
+       %1010 = OpLoad %int %l_1
+               OpStore %l_1 %int_0
+               OpStore %l_1 %1010
+       %1011 = OpLoad %int %top
+       %1014 = OpAccessChain %_ptr_Function_int %stack %659
+       %1015 = OpLoad %int %1014
+       %1018 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %1018 %int_0
+       %1021 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %1021 %1015
+       %1022 = OpCompositeExtract %float %552 1
+       %1023 = OpCompositeExtract %float %536 1
+       %1024 = OpCompositeExtract %float %536 1
+       %1025 = OpCompositeConstruct %v3float %1022 %1023 %1024
+       %1026 = OpIAdd %int %1011 %int_1
+       %1027 = OpLoad %int %param_5
+               OpStore %param_5 %int_0
+               OpStore %param_5 %1027
+               OpStore %top %1026
+       %1030 = OpAccessChain %_ptr_Function_int %stack %659
+       %1031 = OpLoad %int %1030
+       %1034 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %1034 %int_0
+       %1037 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %1037 %1031
+       %1038 = OpLoad %int %p
+       %1039 = OpLoad %int %param_5
+               OpStore %param_5 %int_0
+               OpStore %param_5 %1039
+       %1040 = OpCompositeExtract %float %536 2
+       %1041 = OpCompositeExtract %float %536 0
+       %1042 = OpCompositeExtract %float %619 0
+       %1043 = OpCompositeConstruct %v3float %1040 %1041 %1042
+       %1044 = OpLoad %int %p
+               OpStore %p %int_0
+               OpStore %p %1044
+       %1045 = OpCompositeExtract %float %509 0
+       %1046 = OpCompositeExtract %float %745 0
+       %1047 = OpCompositeExtract %float %745 0
+       %1048 = OpCompositeConstruct %v3float %1045 %1046 %1047
+       %1051 = OpAccessChain %_ptr_Function_int %stack %563
+       %1052 = OpLoad %int %1051
+       %1055 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %1055 %int_0
+       %1058 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %1058 %1052
+       %1061 = OpAccessChain %_ptr_Function_int %stack %621
+       %1062 = OpLoad %int %1061
+       %1065 = OpAccessChain %_ptr_Function_int %stack %621
+               OpStore %1065 %int_0
+       %1068 = OpAccessChain %_ptr_Function_int %stack %621
+               OpStore %1068 %1062
+       %1069 = OpCompositeExtract %float %577 0
+       %1070 = OpCompositeExtract %float %577 1
+       %1071 = OpCompositeConstruct %v2float %1069 %1070
+       %1074 = OpAccessChain %_ptr_Function_int %stack %1026
+       %1076 = OpBitcast %uint %1038
+       %1077 = OpIAdd %uint %uint_1 %1076
+       %1075 = OpBitcast %int %1077
+               OpStore %1074 %1075
+       %1078 = OpLoad %_arr_int_uint_10 %stack
+               OpStore %stack %121
+               OpStore %stack %1078
+       %1079 = OpLoad %int %top
+       %1082 = OpAccessChain %_ptr_Function_int %stack %659
+       %1083 = OpLoad %int %1082
+       %1086 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %1086 %int_0
+       %1089 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %1089 %1083
+       %1090 = OpCompositeExtract %float %589 1
+       %1091 = OpCompositeExtract %float %1043 1
+       %1092 = OpCompositeConstruct %v2float %1090 %1091
+       %1093 = OpLoad %_arr_int_uint_10 %stack
+               OpStore %stack %121
+               OpStore %stack %1093
+       %1094 = OpBitcast %int %uint_1
+       %1095 = OpIAdd %int %1079 %1094
+       %1098 = OpAccessChain %_ptr_Function_int %stack %1026
+       %1099 = OpLoad %int %1098
+       %1102 = OpAccessChain %_ptr_Function_int %stack %1026
+               OpStore %1102 %int_0
+       %1105 = OpAccessChain %_ptr_Function_int %stack %1026
+               OpStore %1105 %1099
+               OpStore %top %1095
+       %1106 = OpLoad %int %param_4
+               OpStore %param_4 %int_0
+               OpStore %param_4 %1106
+       %1107 = OpLoad %int %h_1
+       %1110 = OpAccessChain %_ptr_Function_int %stack %563
+       %1111 = OpLoad %int %1110
+       %1114 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %1114 %int_0
+       %1117 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %1117 %1111
+       %1120 = OpAccessChain %_ptr_Function_int %stack %519
+       %1121 = OpLoad %int %1120
+       %1124 = OpAccessChain %_ptr_Function_int %stack %519
+               OpStore %1124 %int_0
+       %1127 = OpAccessChain %_ptr_Function_int %stack %519
+               OpStore %1127 %1121
+       %1128 = OpAccessChain %_ptr_Function_int %stack %1095
+               OpStore %1128 %1107
+       %1131 = OpAccessChain %_ptr_Function_int %stack %659
+       %1132 = OpLoad %int %1131
+       %1135 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %1135 %int_0
+       %1138 = OpAccessChain %_ptr_Function_int %stack %659
+               OpStore %1138 %1132
+       %1139 = OpCompositeExtract %float %619 1
+       %1140 = OpCompositeExtract %float %584 0
+       %1141 = OpCompositeExtract %float %584 0
+       %1142 = OpCompositeConstruct %v3float %1139 %1140 %1141
+       %1143 = OpLoad %int %l_1
+               OpStore %l_1 %int_0
+               OpStore %l_1 %1143
+               OpBranch %995
+        %995 = OpLabel
+       %1146 = OpAccessChain %_ptr_Function_int %stack %563
+       %1147 = OpLoad %int %1146
+       %1150 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %1150 %int_0
+       %1153 = OpAccessChain %_ptr_Function_int %stack %563
+               OpStore %1153 %1147
+               OpBranch %596
+        %596 = OpLabel
+       %1154 = OpLoad %int %l_1
+               OpStore %l_1 %int_0
+               OpStore %l_1 %1154
+       %1155 = OpCompositeExtract %float %577 2
+       %1156 = OpCompositeExtract %float %584 0
+       %1157 = OpCompositeConstruct %v2float %1155 %1156
+       %1158 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1158
+               OpBranch %594
+        %595 = OpLabel
+       %1159 = OpLoad %int %h_1
+               OpStore %h_1 %int_0
+               OpStore %h_1 %1159
                OpReturn
                OpFunctionEnd
-       %main = OpFunction %void None %426
-        %891 = OpLabel
-      %color = OpVariable %_ptr_Function_v3float Function %174
+       %main = OpFunction %void None %492
+       %1161 = OpLabel
+      %color = OpVariable %_ptr_Function_v3float Function %210
         %i_2 = OpVariable %_ptr_Function_int Function %28
-         %uv = OpVariable %_ptr_Function_v2float Function %171
-        %895 = OpLoad %v2float %uv
-               OpStore %uv %897
-               OpStore %uv %895
+         %uv = OpVariable %_ptr_Function_v2float Function %207
+       %1165 = OpLoad %v2float %uv
+               OpStore %uv %1167
+               OpStore %uv %1165
                OpStore %i_2 %int_0
-        %898 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %898
-               OpSelectionMerge %900 None
-               OpBranchConditional %true %901 %900
-        %901 = OpLabel
-        %902 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %902
-        %903 = OpCompositeExtract %float %35 0
-        %904 = OpCompositeExtract %float %35 0
-        %905 = OpCompositeConstruct %v2float %903 %904
-        %906 = OpLoad %int %i_2
-        %907 = OpLoad %v2float %uv
-               OpStore %uv %897
-               OpStore %uv %907
-        %908 = OpLoad %v3float %color
-               OpStore %color %909
-               OpStore %color %908
-        %910 = OpCompositeExtract %float %905 1
-        %911 = OpCompositeExtract %float %905 1
-        %912 = OpCompositeConstruct %v2float %910 %911
-        %913 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %913
-               OpBranch %900
-        %900 = OpLabel
-        %914 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %914
-        %915 = OpCompositeExtract %float %897 0
-        %916 = OpCompositeExtract %float %897 0
-        %917 = OpCompositeConstruct %v2float %915 %916
-        %918 = OpLoad %int %i_2
-               OpStore %i_2 %int_0
-               OpStore %i_2 %918
-        %919 = OpFunctionCall %void %quicksort_
-        %920 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %920
-        %921 = OpLoad %v4float %gl_FragCoord
-        %922 = OpLoad %v2float %uv
-               OpStore %uv %897
-               OpStore %uv %922
-        %923 = OpCompositeExtract %float %897 1
-        %924 = OpCompositeExtract %float %897 1
-        %925 = OpCompositeConstruct %v2float %923 %924
-        %926 = OpLoad %v2float %uv
-               OpStore %uv %897
-               OpStore %uv %926
-        %927 = OpCompositeExtract %float %921 0
-        %928 = OpCompositeExtract %float %921 1
-        %929 = OpCompositeConstruct %v2float %927 %928
-        %930 = OpCompositeExtract %float %929 1
-        %931 = OpCompositeExtract %float %917 1
-        %932 = OpCompositeExtract %float %917 1
-        %933 = OpCompositeConstruct %v3float %930 %931 %932
-        %934 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %934
-        %935 = OpLoad %v2float %uv
-               OpStore %uv %897
-               OpStore %uv %935
-        %937 = OpAccessChain %_ptr_Uniform_v2float %x_188 %uint_0
-        %938 = OpLoad %v2float %937
-        %939 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %939
-        %940 = OpCompositeExtract %float %921 1
-        %941 = OpCompositeExtract %float %35 2
-        %942 = OpCompositeExtract %float %921 3
-        %943 = OpCompositeConstruct %v3float %940 %941 %942
-        %944 = OpLoad %v3float %color
-               OpStore %color %909
-               OpStore %color %944
-        %945 = OpFDiv %v2float %929 %938
-        %946 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %946
-        %947 = OpCompositeExtract %float %925 0
-        %948 = OpCompositeExtract %float %929 1
-        %949 = OpCompositeConstruct %v2float %947 %948
-        %950 = OpLoad %v3float %color
-               OpStore %color %909
-        %951 = OpLoad %v3float %color
-               OpStore %color %909
-               OpStore %color %951
-               OpStore %color %950
-               OpStore %uv %945
-               OpStore %color %35
-        %952 = OpLoad %v3float %color
-               OpStore %color %909
-               OpStore %color %952
-        %953 = OpCompositeExtract %float %929 0
-        %954 = OpCompositeExtract %float %929 1
-        %955 = OpCompositeExtract %float %917 1
-        %956 = OpCompositeConstruct %v3float %953 %954 %955
-        %957 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %957
-        %959 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
-        %961 = OpLoad %int %959
-               OpStore %959 %int_0
-               OpStore %959 %961
-        %965 = OpLoad %int %959
-        %966 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %966
-        %968 = OpAccessChain %_ptr_Function_float %color %uint_0
-        %970 = OpLoad %int %959
-               OpStore %959 %int_0
-               OpStore %959 %970
-        %974 = OpLoad %float %968
-        %976 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %976
-        %979 = OpCompositeExtract %float %35 2
-        %980 = OpCompositeExtract %float %35 1
-        %981 = OpCompositeConstruct %v2float %979 %980
-        %982 = OpLoad %int %i_2
-               OpStore %i_2 %int_0
-               OpStore %i_2 %982
-        %983 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %983
-        %985 = OpAccessChain %_ptr_Function_float %color %uint_0
-        %986 = OpCompositeExtract %float %956 0
-        %987 = OpCompositeExtract %float %949 0
-        %988 = OpCompositeExtract %float %949 1
-        %989 = OpCompositeConstruct %v3float %986 %987 %988
-        %991 = OpConvertSToF %float %965
-        %992 = OpFAdd %float %974 %991
-               OpStore %985 %992
-        %993 = OpLoad %v2float %uv
-               OpStore %uv %897
-               OpStore %uv %993
-        %995 = OpAccessChain %_ptr_Function_float %uv %uint_0
-        %996 = OpLoad %v2float %uv
-               OpStore %uv %897
-               OpStore %uv %996
-        %997 = OpCompositeExtract %float %921 1
-        %998 = OpCompositeExtract %float %921 1
-        %999 = OpCompositeConstruct %v2float %997 %998
-       %1001 = OpLoad %float %995
-       %1002 = OpCompositeExtract %float %945 1
-       %1003 = OpCompositeExtract %float %945 0
-       %1004 = OpCompositeConstruct %v2float %1002 %1003
-       %1006 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1006
-       %1009 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %1009
-       %1011 = OpFOrdGreaterThan %bool %1001 %float_0_25
-               OpSelectionMerge %1012 None
-               OpBranchConditional %1011 %1013 %1012
-       %1013 = OpLabel
-       %1014 = OpLoad %int %i_2
-               OpStore %i_2 %int_0
-               OpStore %i_2 %1014
-       %1016 = OpLoad %int %959
-               OpStore %959 %int_0
-               OpStore %959 %1016
-       %1019 = OpCompositeExtract %float %897 1
-       %1020 = OpCompositeExtract %float %933 1
-       %1021 = OpCompositeExtract %float %933 1
-       %1022 = OpCompositeConstruct %v3float %1019 %1020 %1021
-       %1024 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1024
-       %1027 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_1
-       %1028 = OpLoad %int %1027
-       %1029 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %1029
-       %1030 = OpCompositeExtract %float %999 0
-       %1031 = OpCompositeExtract %float %999 0
-       %1032 = OpCompositeConstruct %v2float %1030 %1031
-       %1033 = OpLoad %v2float %uv
-               OpStore %uv %897
-               OpStore %uv %1033
-       %1035 = OpAccessChain %_ptr_Function_float %color %int_0
-       %1036 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %1036
-       %1037 = OpCompositeExtract %float %35 2
-       %1038 = OpCompositeExtract %float %897 1
-       %1039 = OpCompositeConstruct %v2float %1037 %1038
-       %1040 = OpLoad %int %i_2
-               OpStore %i_2 %int_0
-               OpStore %i_2 %1040
-       %1042 = OpLoad %float %1035
-       %1044 = OpLoad %float %1035
-               OpStore %1035 %float_0
-               OpStore %1035 %1044
-       %1047 = OpLoad %v3float %color
-               OpStore %color %909
-               OpStore %color %1047
-       %1048 = OpLoad %v3float %color
-               OpStore %color %909
-               OpStore %color %1048
-       %1049 = OpCompositeExtract %float %999 1
-       %1050 = OpCompositeExtract %float %999 1
-       %1051 = OpCompositeExtract %float %925 1
-       %1052 = OpCompositeConstruct %v3float %1049 %1050 %1051
-       %1054 = OpLoad %float %1035
-               OpStore %1035 %float_0
-               OpStore %1035 %1054
-       %1057 = OpAccessChain %_ptr_Function_float %color %uint_0
-       %1058 = OpConvertSToF %float %1028
-       %1059 = OpFAdd %float %1058 %1042
-               OpStore %1057 %1059
-       %1061 = OpLoad %int %959
-               OpStore %959 %int_0
-               OpStore %959 %1061
-               OpBranch %1012
-       %1012 = OpLabel
-       %1065 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1065
-       %1069 = OpAccessChain %_ptr_Function_float %uv %uint_0
-       %1071 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1071
-       %1075 = OpLoad %float %1069
-       %1077 = OpLoad %float %1069
-               OpStore %1069 %float_0
-               OpStore %1069 %1077
-       %1080 = OpCompositeExtract %float %989 2
-       %1081 = OpCompositeExtract %float %989 1
-       %1082 = OpCompositeExtract %float %989 1
-       %1083 = OpCompositeConstruct %v3float %1080 %1081 %1082
-       %1084 = OpLoad %v2float %uv
-               OpStore %uv %897
-               OpStore %uv %1084
-       %1086 = OpLoad %float %1069
-               OpStore %1069 %float_0
-               OpStore %1069 %1086
-       %1089 = OpCompositeExtract %float %897 1
-       %1090 = OpCompositeExtract %float %897 1
-       %1091 = OpCompositeConstruct %v2float %1089 %1090
-       %1093 = OpLoad %float %1069
-               OpStore %1069 %float_0
-               OpStore %1069 %1093
-       %1097 = OpFOrdGreaterThan %bool %1075 %float_0_5
-               OpSelectionMerge %1098 None
-               OpBranchConditional %1097 %1099 %1098
-       %1099 = OpLabel
-       %1101 = OpLoad %float %1069
-               OpStore %1069 %float_0
-               OpStore %1069 %1101
-       %1104 = OpCompositeExtract %float %917 0
-       %1105 = OpCompositeExtract %float %917 0
-       %1106 = OpCompositeConstruct %v2float %1104 %1105
-       %1108 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %1108
-       %1113 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_2
-       %1115 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %1115
-       %1118 = OpCompositeExtract %float %989 0
-       %1119 = OpCompositeExtract %float %989 2
-       %1120 = OpCompositeExtract %float %1091 1
-       %1121 = OpCompositeConstruct %v3float %1118 %1119 %1120
-       %1123 = OpLoad %float %985
-               OpStore %985 %float_0
-               OpStore %985 %1123
-       %1127 = OpLoad %int %1113
-       %1129 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1129
-       %1133 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %1133
-       %1137 = OpAccessChain %_ptr_Function_float %color %uint_1
-       %1139 = OpLoad %int %1113
-               OpStore %1113 %int_0
-               OpStore %1113 %1139
-       %1142 = OpCompositeExtract %float %949 1
-       %1143 = OpCompositeExtract %float %938 0
-       %1144 = OpCompositeConstruct %v2float %1142 %1143
-       %1146 = OpLoad %float %1137
-               OpStore %1137 %float_0
-               OpStore %1137 %1146
-       %1150 = OpLoad %float %1137
-       %1152 = OpLoad %int %1113
-               OpStore %1113 %int_0
-               OpStore %1113 %1152
-       %1155 = OpCompositeExtract %float %1121 0
-       %1156 = OpCompositeExtract %float %929 0
-       %1157 = OpCompositeConstruct %v2float %1155 %1156
-       %1159 = OpLoad %float %985
-               OpStore %985 %float_0
-               OpStore %985 %1159
-       %1162 = OpLoad %int %i_2
-               OpStore %i_2 %int_0
-               OpStore %i_2 %1162
-       %1163 = OpCompositeExtract %float %1004 1
-       %1164 = OpCompositeExtract %float %897 1
-       %1165 = OpCompositeConstruct %v2float %1163 %1164
-       %1166 = OpLoad %int %i_2
-               OpStore %i_2 %int_0
-               OpStore %i_2 %1166
-       %1167 = OpAccessChain %_ptr_Function_float %color %uint_1
-       %1168 = OpConvertSToF %float %1127
-       %1169 = OpFAdd %float %1168 %1150
-               OpStore %1167 %1169
-       %1171 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1171
-               OpBranch %1098
-       %1098 = OpLabel
-       %1175 = OpAccessChain %_ptr_Function_float %uv %int_0
+       %1168 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1168
+               OpSelectionMerge %1170 None
+               OpBranchConditional %true %1171 %1170
+       %1171 = OpLabel
+       %1172 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1172
+       %1173 = OpCompositeExtract %float %35 0
+       %1174 = OpCompositeExtract %float %35 0
+       %1175 = OpCompositeConstruct %v2float %1173 %1174
        %1176 = OpLoad %int %i_2
+       %1177 = OpLoad %v2float %uv
+               OpStore %uv %1167
+               OpStore %uv %1177
+       %1178 = OpLoad %v3float %color
+               OpStore %color %1179
+               OpStore %color %1178
+       %1180 = OpCompositeExtract %float %1175 1
+       %1181 = OpCompositeExtract %float %1175 1
+       %1182 = OpCompositeConstruct %v2float %1180 %1181
+       %1183 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1183
+               OpBranch %1170
+       %1170 = OpLabel
+       %1184 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1184
+       %1185 = OpCompositeExtract %float %1167 0
+       %1186 = OpCompositeExtract %float %1167 0
+       %1187 = OpCompositeConstruct %v2float %1185 %1186
+       %1188 = OpLoad %int %i_2
                OpStore %i_2 %int_0
-               OpStore %i_2 %1176
-       %1177 = OpCompositeExtract %float %938 0
-       %1178 = OpCompositeExtract %float %938 0
-       %1179 = OpCompositeConstruct %v2float %1177 %1178
-       %1181 = OpLoad %float %1069
-               OpStore %1069 %float_0
-               OpStore %1069 %1181
-       %1185 = OpLoad %float %1175
-       %1186 = OpLoad %v3float %color
-               OpStore %color %909
-               OpStore %color %1186
-       %1188 = OpLoad %float %985
-               OpStore %985 %float_0
-               OpStore %985 %1188
-       %1192 = OpFOrdGreaterThan %bool %1185 %float_0_75
-               OpSelectionMerge %1193 None
-               OpBranchConditional %1192 %1194 %1193
-       %1194 = OpLabel
-       %1196 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %1196
-       %1200 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_3
-       %1201 = OpLoad %int %1200
-       %1203 = OpLoad %float %985
-               OpStore %985 %float_0
-               OpStore %985 %1203
-       %1206 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %1206
-       %1207 = OpCompositeExtract %float %1179 0
-       %1208 = OpCompositeExtract %float %1179 0
-       %1209 = OpCompositeExtract %float %1179 0
-       %1210 = OpCompositeConstruct %v3float %1207 %1208 %1209
-       %1212 = OpLoad %float %1175
-               OpStore %1175 %float_0
-               OpStore %1175 %1212
-       %1216 = OpAccessChain %_ptr_Function_float %color %uint_2
-       %1218 = OpLoad %float %1069
-               OpStore %1069 %float_0
-               OpStore %1069 %1218
-       %1222 = OpLoad %float %1216
-       %1223 = OpLoad %v3float %color
-               OpStore %color %909
-               OpStore %color %1223
-       %1224 = OpCompositeExtract %float %1179 0
-       %1225 = OpCompositeExtract %float %938 1
-       %1226 = OpCompositeExtract %float %1179 1
-       %1227 = OpCompositeConstruct %v3float %1224 %1225 %1226
-       %1229 = OpLoad %float %1216
-               OpStore %1216 %float_0
-               OpStore %1216 %1229
-       %1233 = OpLoad %int %959
-               OpStore %959 %int_0
-               OpStore %959 %1233
-       %1236 = OpCompositeExtract %float %897 0
-       %1237 = OpCompositeExtract %float %897 1
-       %1238 = OpCompositeConstruct %v2float %1236 %1237
-       %1240 = OpLoad %float %1216
-               OpStore %1216 %float_0
-               OpStore %1216 %1240
-       %1243 = OpAccessChain %_ptr_Function_float %color %uint_2
-       %1244 = OpConvertSToF %float %1201
-       %1245 = OpFAdd %float %1222 %1244
-               OpStore %1243 %1245
-       %1246 = OpLoad %v2float %uv
-               OpStore %uv %897
-               OpStore %uv %1246
-       %1247 = OpCompositeExtract %float %1238 1
-       %1248 = OpCompositeExtract %float %1238 1
-       %1249 = OpCompositeConstruct %v2float %1247 %1248
-               OpBranch %1193
-       %1193 = OpLabel
-       %1251 = OpLoad %float %1175
-               OpStore %1175 %float_0
-               OpStore %1175 %1251
-       %1254 = OpCompositeExtract %float %999 0
-       %1255 = OpCompositeExtract %float %999 1
-       %1256 = OpCompositeExtract %float %999 1
-       %1257 = OpCompositeConstruct %v3float %1254 %1255 %1256
-       %1260 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
-       %1262 = OpLoad %int %1260
-       %1264 = OpLoad %float %1175
-               OpStore %1175 %float_0
-               OpStore %1175 %1264
-       %1267 = OpLoad %v3float %color
-               OpStore %color %909
-               OpStore %color %1267
-       %1268 = OpCompositeExtract %float %917 1
-       %1269 = OpCompositeExtract %float %989 0
-       %1270 = OpCompositeExtract %float %989 0
-       %1271 = OpCompositeConstruct %v3float %1268 %1269 %1270
-       %1273 = OpLoad %int %1260
-               OpStore %1260 %int_0
-               OpStore %1260 %1273
-       %1277 = OpAccessChain %_ptr_Function_float %color %uint_1
-       %1278 = OpCompositeExtract %float %938 0
-       %1279 = OpCompositeExtract %float %921 2
-       %1280 = OpCompositeConstruct %v2float %1278 %1279
-       %1282 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1282
-       %1286 = OpLoad %float %1277
-       %1288 = OpLoad %float %1277
-               OpStore %1277 %float_0
-               OpStore %1277 %1288
-       %1291 = OpCompositeExtract %float %1179 0
-       %1292 = OpCompositeExtract %float %949 0
-       %1293 = OpCompositeConstruct %v2float %1291 %1292
-       %1295 = OpLoad %float %1069
-               OpStore %1069 %float_0
-               OpStore %1069 %1295
-       %1299 = OpAccessChain %_ptr_Function_float %color %uint_1
-       %1301 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %1301
-       %1304 = OpCompositeExtract %float %956 2
-       %1305 = OpCompositeExtract %float %1083 1
-       %1306 = OpCompositeConstruct %v2float %1304 %1305
-       %1308 = OpConvertSToF %float %1262
-       %1309 = OpFAdd %float %1286 %1308
-               OpStore %1299 %1309
-       %1310 = OpCompositeExtract %float %897 0
-       %1311 = OpCompositeExtract %float %1257 0
-       %1312 = OpCompositeExtract %float %897 1
-       %1313 = OpCompositeConstruct %v3float %1310 %1311 %1312
-       %1315 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1315
-       %1319 = OpAccessChain %_ptr_Function_float %uv %uint_1
-       %1321 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %1321
-       %1324 = OpCompositeExtract %float %1257 0
-       %1325 = OpCompositeExtract %float %1257 1
-       %1326 = OpCompositeConstruct %v2float %1324 %1325
-       %1328 = OpLoad %float %1319
-               OpStore %1319 %float_0
-               OpStore %1319 %1328
-       %1332 = OpLoad %float %1319
-       %1333 = OpLoad %int %i_2
+               OpStore %i_2 %1188
+       %1189 = OpFunctionCall %void %quicksort_
+       %1190 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1190
+       %1191 = OpLoad %v4float %gl_FragCoord
+       %1192 = OpLoad %v2float %uv
+               OpStore %uv %1167
+               OpStore %uv %1192
+       %1193 = OpCompositeExtract %float %1167 1
+       %1194 = OpCompositeExtract %float %1167 1
+       %1195 = OpCompositeConstruct %v2float %1193 %1194
+       %1196 = OpLoad %v2float %uv
+               OpStore %uv %1167
+               OpStore %uv %1196
+       %1197 = OpCompositeExtract %float %1191 0
+       %1198 = OpCompositeExtract %float %1191 1
+       %1199 = OpCompositeConstruct %v2float %1197 %1198
+       %1200 = OpCompositeExtract %float %1199 1
+       %1201 = OpCompositeExtract %float %1187 1
+       %1202 = OpCompositeExtract %float %1187 1
+       %1203 = OpCompositeConstruct %v3float %1200 %1201 %1202
+       %1204 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1204
+       %1205 = OpLoad %v2float %uv
+               OpStore %uv %1167
+               OpStore %uv %1205
+       %1207 = OpAccessChain %_ptr_Uniform_v2float %x_188 %uint_0
+       %1208 = OpLoad %v2float %1207
+       %1209 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1209
+       %1210 = OpCompositeExtract %float %1191 1
+       %1211 = OpCompositeExtract %float %35 2
+       %1212 = OpCompositeExtract %float %1191 3
+       %1213 = OpCompositeConstruct %v3float %1210 %1211 %1212
+       %1214 = OpLoad %v3float %color
+               OpStore %color %1179
+               OpStore %color %1214
+       %1215 = OpFDiv %v2float %1199 %1208
+       %1216 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1216
+       %1217 = OpCompositeExtract %float %1195 0
+       %1218 = OpCompositeExtract %float %1199 1
+       %1219 = OpCompositeConstruct %v2float %1217 %1218
+       %1220 = OpLoad %v3float %color
+               OpStore %color %1179
+       %1221 = OpLoad %v3float %color
+               OpStore %color %1179
+               OpStore %color %1221
+               OpStore %color %1220
+               OpStore %uv %1215
+               OpStore %color %35
+       %1222 = OpLoad %v3float %color
+               OpStore %color %1179
+               OpStore %color %1222
+       %1223 = OpCompositeExtract %float %1199 0
+       %1224 = OpCompositeExtract %float %1199 1
+       %1225 = OpCompositeExtract %float %1187 1
+       %1226 = OpCompositeConstruct %v3float %1223 %1224 %1225
+       %1227 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1227
+       %1230 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+       %1231 = OpLoad %int %1230
+       %1234 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %1234 %int_0
+       %1237 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %1237 %1231
+       %1240 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+       %1241 = OpLoad %int %1240
+       %1242 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1242
+       %1245 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+       %1246 = OpLoad %int %1245
+       %1249 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %1249 %int_0
+       %1252 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %1252 %1246
+       %1255 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1256 = OpLoad %float %1255
+       %1259 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1260 = OpLoad %float %1259
+       %1263 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1263 %float_0
+       %1266 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1266 %1260
+       %1267 = OpCompositeExtract %float %35 2
+       %1268 = OpCompositeExtract %float %35 1
+       %1269 = OpCompositeConstruct %v2float %1267 %1268
+       %1270 = OpLoad %int %i_2
                OpStore %i_2 %int_0
-               OpStore %i_2 %1333
-       %1334 = OpCompositeExtract %float %897 1
-       %1335 = OpCompositeExtract %float %999 1
-       %1336 = OpCompositeExtract %float %897 0
-       %1337 = OpCompositeConstruct %v3float %1334 %1335 %1336
-       %1339 = OpLoad %int %959
-               OpStore %959 %int_0
-               OpStore %959 %1339
-       %1343 = OpLoad %float %1299
+               OpStore %i_2 %1270
+       %1271 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1271
+       %1272 = OpCompositeExtract %float %1226 0
+       %1273 = OpCompositeExtract %float %1219 0
+       %1274 = OpCompositeExtract %float %1219 1
+       %1275 = OpCompositeConstruct %v3float %1272 %1273 %1274
+       %1278 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1279 = OpConvertSToF %float %1241
+       %1280 = OpFAdd %float %1256 %1279
+               OpStore %1278 %1280
+       %1281 = OpLoad %v2float %uv
+               OpStore %uv %1167
+               OpStore %uv %1281
+       %1282 = OpLoad %v2float %uv
+               OpStore %uv %1167
+               OpStore %uv %1282
+       %1283 = OpCompositeExtract %float %1191 1
+       %1284 = OpCompositeExtract %float %1191 1
+       %1285 = OpCompositeConstruct %v2float %1283 %1284
+       %1288 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1289 = OpLoad %float %1288
+       %1290 = OpCompositeExtract %float %1215 1
+       %1291 = OpCompositeExtract %float %1215 0
+       %1292 = OpCompositeConstruct %v2float %1290 %1291
+       %1295 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1296 = OpLoad %float %1295
+       %1299 = OpAccessChain %_ptr_Function_float %uv %uint_0
                OpStore %1299 %float_0
-               OpStore %1299 %1343
-       %1346 = OpCompositeExtract %float %917 0
-       %1347 = OpCompositeExtract %float %917 0
-       %1348 = OpCompositeExtract %float %897 1
-       %1349 = OpCompositeConstruct %v3float %1346 %1347 %1348
-       %1351 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1351
-       %1354 = OpFOrdGreaterThan %bool %1332 %float_0_25
-               OpSelectionMerge %1355 None
-               OpBranchConditional %1354 %1356 %1355
-       %1356 = OpLabel
-       %1357 = OpCompositeExtract %float %925 0
-       %1358 = OpCompositeExtract %float %1349 2
-       %1359 = OpCompositeConstruct %v2float %1357 %1358
+       %1302 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1302 %1296
+       %1303 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1303
+       %1305 = OpFOrdGreaterThan %bool %1289 %float_0_25
+               OpSelectionMerge %1306 None
+               OpBranchConditional %1305 %1307 %1306
+       %1307 = OpLabel
+       %1308 = OpLoad %int %i_2
+               OpStore %i_2 %int_0
+               OpStore %i_2 %1308
+       %1311 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+       %1312 = OpLoad %int %1311
+       %1315 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %1315 %int_0
+       %1318 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %1318 %1312
+       %1319 = OpCompositeExtract %float %1167 1
+       %1320 = OpCompositeExtract %float %1203 1
+       %1321 = OpCompositeExtract %float %1203 1
+       %1322 = OpCompositeConstruct %v3float %1319 %1320 %1321
+       %1325 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1326 = OpLoad %float %1325
+       %1329 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1329 %float_0
+       %1332 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1332 %1326
+       %1333 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_1
+       %1334 = OpLoad %int %1333
+       %1335 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1335
+       %1336 = OpCompositeExtract %float %1285 0
+       %1337 = OpCompositeExtract %float %1285 0
+       %1338 = OpCompositeConstruct %v2float %1336 %1337
+       %1339 = OpLoad %v2float %uv
+               OpStore %uv %1167
+               OpStore %uv %1339
+       %1340 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1340
+       %1341 = OpCompositeExtract %float %35 2
+       %1342 = OpCompositeExtract %float %1167 1
+       %1343 = OpCompositeConstruct %v2float %1341 %1342
+       %1344 = OpLoad %int %i_2
+               OpStore %i_2 %int_0
+               OpStore %i_2 %1344
+       %1347 = OpAccessChain %_ptr_Function_float %color %int_0
+       %1348 = OpLoad %float %1347
+       %1351 = OpAccessChain %_ptr_Function_float %color %int_0
+       %1352 = OpLoad %float %1351
+       %1355 = OpAccessChain %_ptr_Function_float %color %int_0
+               OpStore %1355 %float_0
+       %1358 = OpAccessChain %_ptr_Function_float %color %int_0
+               OpStore %1358 %1352
+       %1359 = OpLoad %v3float %color
+               OpStore %color %1179
+               OpStore %color %1359
        %1360 = OpLoad %v3float %color
-               OpStore %color %909
+               OpStore %color %1179
                OpStore %color %1360
-       %1362 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_5
-       %1363 = OpLoad %int %1362
-       %1365 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %1365
-       %1368 = OpLoad %int %i_2
-               OpStore %i_2 %int_0
-               OpStore %i_2 %1368
-       %1369 = OpLoad %int %i_2
-               OpStore %i_2 %int_0
-               OpStore %i_2 %1369
-       %1370 = OpAccessChain %_ptr_Function_float %color %uint_0
-       %1371 = OpLoad %float %1370
-       %1373 = OpLoad %float %1175
-               OpStore %1175 %float_0
-               OpStore %1175 %1373
-       %1376 = OpCompositeExtract %float %1004 0
-       %1377 = OpCompositeExtract %float %1293 1
-       %1378 = OpCompositeExtract %float %1004 1
-       %1379 = OpCompositeConstruct %v3float %1376 %1377 %1378
-       %1380 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %1380
-       %1382 = OpLoad %float %1319
-               OpStore %1319 %float_0
-               OpStore %1319 %1382
-       %1385 = OpLoad %int %i_2
-               OpStore %i_2 %int_0
-               OpStore %i_2 %1385
-       %1386 = OpCompositeExtract %float %921 3
-       %1387 = OpCompositeExtract %float %921 3
-       %1388 = OpCompositeExtract %float %945 0
-       %1389 = OpCompositeConstruct %v3float %1386 %1387 %1388
-       %1391 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1391
-       %1394 = OpAccessChain %_ptr_Function_float %color %uint_0
-       %1395 = OpConvertSToF %float %1363
-       %1396 = OpFAdd %float %1395 %1371
-               OpStore %1394 %1396
-       %1397 = OpCompositeExtract %float %999 1
-       %1398 = OpCompositeExtract %float %949 0
-       %1399 = OpCompositeExtract %float %999 1
-       %1400 = OpCompositeConstruct %v3float %1397 %1398 %1399
-       %1402 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1402
-               OpBranch %1355
-       %1355 = OpLabel
-       %1406 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %1406
-       %1409 = OpCompositeExtract %float %1179 0
-       %1410 = OpCompositeExtract %float %949 1
-       %1411 = OpCompositeExtract %float %949 0
-       %1412 = OpCompositeConstruct %v3float %1409 %1410 %1411
-       %1414 = OpLoad %float %1319
-               OpStore %1319 %float_0
-               OpStore %1319 %1414
-       %1418 = OpAccessChain %_ptr_Function_float %uv %uint_1
-       %1420 = OpLoad %int %1260
-               OpStore %1260 %int_0
-               OpStore %1260 %1420
-       %1424 = OpLoad %float %1418
-       %1426 = OpLoad %int %959
-               OpStore %959 %int_0
-               OpStore %959 %1426
-       %1429 = OpFOrdGreaterThan %bool %1424 %float_0_5
-               OpSelectionMerge %1430 None
-               OpBranchConditional %1429 %1431 %1430
-       %1431 = OpLabel
-       %1433 = OpLoad %float %1069
-               OpStore %1069 %float_0
-               OpStore %1069 %1433
-       %1436 = OpCompositeExtract %float %1349 1
-       %1437 = OpCompositeExtract %float %1004 1
-       %1438 = OpCompositeConstruct %v2float %1436 %1437
-       %1441 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_6
-       %1443 = OpLoad %float %1277
-               OpStore %1277 %float_0
-               OpStore %1277 %1443
-       %1446 = OpCompositeExtract %float %943 2
-       %1447 = OpCompositeExtract %float %943 1
-       %1448 = OpCompositeConstruct %v2float %1446 %1447
-       %1450 = OpLoad %float %1418
+       %1361 = OpCompositeExtract %float %1285 1
+       %1362 = OpCompositeExtract %float %1285 1
+       %1363 = OpCompositeExtract %float %1195 1
+       %1364 = OpCompositeConstruct %v3float %1361 %1362 %1363
+       %1367 = OpAccessChain %_ptr_Function_float %color %int_0
+       %1368 = OpLoad %float %1367
+       %1371 = OpAccessChain %_ptr_Function_float %color %int_0
+               OpStore %1371 %float_0
+       %1374 = OpAccessChain %_ptr_Function_float %color %int_0
+               OpStore %1374 %1368
+       %1375 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1376 = OpConvertSToF %float %1334
+       %1377 = OpFAdd %float %1376 %1348
+               OpStore %1375 %1377
+       %1380 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+       %1381 = OpLoad %int %1380
+       %1384 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %1384 %int_0
+       %1387 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %1387 %1381
+               OpBranch %1306
+       %1306 = OpLabel
+       %1390 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1391 = OpLoad %float %1390
+       %1394 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1394 %float_0
+       %1397 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1397 %1391
+       %1400 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1401 = OpLoad %float %1400
+       %1404 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1404 %float_0
+       %1407 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1407 %1401
+       %1410 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1411 = OpLoad %float %1410
+       %1414 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1415 = OpLoad %float %1414
+       %1418 = OpAccessChain %_ptr_Function_float %uv %uint_0
                OpStore %1418 %float_0
-               OpStore %1418 %1450
-       %1454 = OpLoad %int %1441
-       %1456 = OpLoad %float %1319
-               OpStore %1319 %float_0
-               OpStore %1319 %1456
-       %1459 = OpLoad %int %i_2
-               OpStore %i_2 %int_0
-               OpStore %i_2 %1459
-       %1461 = OpLoad %int %1260
-               OpStore %1260 %int_0
-               OpStore %1260 %1461
-       %1464 = OpCompositeExtract %float %1271 2
-       %1465 = OpCompositeExtract %float %1271 1
+       %1421 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1421 %1415
+       %1422 = OpCompositeExtract %float %1275 2
+       %1423 = OpCompositeExtract %float %1275 1
+       %1424 = OpCompositeExtract %float %1275 1
+       %1425 = OpCompositeConstruct %v3float %1422 %1423 %1424
+       %1426 = OpLoad %v2float %uv
+               OpStore %uv %1167
+               OpStore %uv %1426
+       %1429 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1430 = OpLoad %float %1429
+       %1433 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1433 %float_0
+       %1436 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1436 %1430
+       %1437 = OpCompositeExtract %float %1167 1
+       %1438 = OpCompositeExtract %float %1167 1
+       %1439 = OpCompositeConstruct %v2float %1437 %1438
+       %1442 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1443 = OpLoad %float %1442
+       %1446 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1446 %float_0
+       %1449 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1449 %1443
+       %1451 = OpFOrdGreaterThan %bool %1411 %float_0_5
+               OpSelectionMerge %1452 None
+               OpBranchConditional %1451 %1453 %1452
+       %1453 = OpLabel
+       %1456 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1457 = OpLoad %float %1456
+       %1460 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1460 %float_0
+       %1463 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1463 %1457
+       %1464 = OpCompositeExtract %float %1187 0
+       %1465 = OpCompositeExtract %float %1187 0
        %1466 = OpCompositeConstruct %v2float %1464 %1465
-       %1467 = OpAccessChain %_ptr_Function_float %color %uint_1
-       %1468 = OpLoad %float %1467
-       %1469 = OpLoad %v2float %uv
-               OpStore %uv %897
-               OpStore %uv %1469
-       %1471 = OpLoad %float %985
-               OpStore %985 %float_0
-               OpStore %985 %1471
-       %1474 = OpCompositeExtract %float %1293 1
-       %1475 = OpCompositeExtract %float %1293 0
-       %1476 = OpCompositeConstruct %v2float %1474 %1475
-       %1478 = OpLoad %int %1441
-               OpStore %1441 %int_0
-               OpStore %1441 %1478
-       %1482 = OpLoad %int %1441
-               OpStore %1441 %int_0
-               OpStore %1441 %1482
-       %1485 = OpCompositeExtract %float %1349 2
-       %1486 = OpCompositeExtract %float %1349 2
-       %1487 = OpCompositeConstruct %v2float %1485 %1486
-       %1488 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %1488
-       %1489 = OpAccessChain %_ptr_Function_float %color %uint_1
-       %1490 = OpConvertSToF %float %1454
-       %1491 = OpFAdd %float %1490 %1468
-               OpStore %1489 %1491
-       %1493 = OpLoad %float %985
-               OpStore %985 %float_0
-               OpStore %985 %1493
-       %1496 = OpCompositeExtract %float %35 1
-       %1497 = OpCompositeExtract %float %999 0
-       %1498 = OpCompositeConstruct %v2float %1496 %1497
-       %1500 = OpLoad %float %1299
-               OpStore %1299 %float_0
-               OpStore %1299 %1500
-               OpBranch %1430
-       %1430 = OpLabel
-       %1503 = OpCompositeExtract %float %1004 1
-       %1504 = OpCompositeExtract %float %1004 1
-       %1505 = OpCompositeConstruct %v2float %1503 %1504
-       %1507 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %1507
-       %1511 = OpAccessChain %_ptr_Function_float %uv %uint_1
-       %1513 = OpLoad %float %1511
-       %1514 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %1514
-       %1515 = OpCompositeExtract %float %1293 0
-       %1516 = OpCompositeExtract %float %1293 1
-       %1517 = OpCompositeConstruct %v2float %1515 %1516
-       %1519 = OpLoad %float %1175
-               OpStore %1175 %float_0
-               OpStore %1175 %1519
-       %1523 = OpLoad %float %1299
-               OpStore %1299 %float_0
-               OpStore %1299 %1523
-       %1526 = OpCompositeExtract %float %938 0
-       %1527 = OpCompositeExtract %float %938 1
-       %1528 = OpCompositeExtract %float %938 1
-       %1529 = OpCompositeConstruct %v3float %1526 %1527 %1528
-       %1531 = OpLoad %int %1260
-               OpStore %1260 %int_0
-               OpStore %1260 %1531
-       %1534 = OpFOrdGreaterThan %bool %1513 %float_0_75
-               OpSelectionMerge %1535 None
-               OpBranchConditional %1534 %1536 %1535
-       %1536 = OpLabel
-       %1537 = OpLoad %v3float %color
-               OpStore %color %909
-               OpStore %color %1537
-       %1539 = OpLoad %float %985
-               OpStore %985 %float_0
-               OpStore %985 %1539
-       %1542 = OpCompositeExtract %float %945 1
-       %1543 = OpCompositeExtract %float %945 0
-       %1544 = OpCompositeExtract %float %945 1
-       %1545 = OpCompositeConstruct %v3float %1542 %1543 %1544
-       %1546 = OpLoad %v3float %color
-               OpStore %color %909
-               OpStore %color %1546
-       %1548 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_7
-       %1549 = OpLoad %int %1548
-       %1551 = OpLoad %float %1069
-               OpStore %1069 %float_0
-               OpStore %1069 %1551
-       %1554 = OpCompositeExtract %float %1293 0
-       %1555 = OpCompositeExtract %float %1179 1
-       %1556 = OpCompositeExtract %float %1179 0
-       %1557 = OpCompositeConstruct %v3float %1554 %1555 %1556
-       %1559 = OpLoad %float %1299
-               OpStore %1299 %float_0
-               OpStore %1299 %1559
-       %1562 = OpCompositeExtract %float %1313 0
-       %1563 = OpCompositeExtract %float %1091 1
-       %1564 = OpCompositeConstruct %v2float %1562 %1563
-       %1566 = OpLoad %int %959
-               OpStore %959 %int_0
-               OpStore %959 %1566
-       %1570 = OpLoad %float %1299
-               OpStore %1299 %float_0
-               OpStore %1299 %1570
-       %1573 = OpCompositeExtract %float %1326 0
-       %1574 = OpCompositeExtract %float %1326 1
-       %1575 = OpCompositeExtract %float %1326 0
-       %1576 = OpCompositeConstruct %v3float %1573 %1574 %1575
-       %1578 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %1578
-       %1581 = OpAccessChain %_ptr_Function_float %color %uint_2
-       %1582 = OpLoad %float %1581
-       %1584 = OpLoad %float %1418
-               OpStore %1418 %float_0
-               OpStore %1418 %1584
-       %1587 = OpCompositeExtract %float %921 0
-       %1588 = OpCompositeExtract %float %921 1
-       %1589 = OpCompositeConstruct %v2float %1587 %1588
-       %1591 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1591
-       %1595 = OpLoad %float %1511
-               OpStore %1511 %float_0
-               OpStore %1511 %1595
-       %1599 = OpAccessChain %_ptr_Function_float %color %uint_2
-       %1601 = OpLoad %float %1418
-               OpStore %1418 %float_0
-               OpStore %1418 %1601
-       %1604 = OpCompositeExtract %float %1589 1
-       %1605 = OpCompositeExtract %float %1589 1
-       %1606 = OpCompositeExtract %float %1529 2
-       %1607 = OpCompositeConstruct %v3float %1604 %1605 %1606
-       %1609 = OpLoad %float %1599
-               OpStore %1599 %float_0
-               OpStore %1599 %1609
-       %1613 = OpConvertSToF %float %1549
-       %1614 = OpFAdd %float %1613 %1582
-               OpStore %1599 %1614
-       %1616 = OpLoad %float %1277
-               OpStore %1277 %float_0
-               OpStore %1277 %1616
-       %1619 = OpCompositeExtract %float %989 0
-       %1620 = OpCompositeExtract %float %989 2
-       %1621 = OpCompositeConstruct %v2float %1619 %1620
-       %1623 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %1623
-               OpBranch %1535
-       %1535 = OpLabel
-       %1626 = OpLoad %int %i_2
+       %1469 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1470 = OpLoad %float %1469
+       %1473 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1473 %float_0
+       %1476 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1476 %1470
+       %1479 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1480 = OpLoad %float %1479
+       %1483 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1483 %float_0
+       %1486 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1486 %1480
+       %1487 = OpCompositeExtract %float %1275 0
+       %1488 = OpCompositeExtract %float %1275 2
+       %1489 = OpCompositeExtract %float %1439 1
+       %1490 = OpCompositeConstruct %v3float %1487 %1488 %1489
+       %1493 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1494 = OpLoad %float %1493
+       %1497 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1497 %float_0
+       %1500 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1500 %1494
+       %1504 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_2
+       %1505 = OpLoad %int %1504
+       %1508 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1509 = OpLoad %float %1508
+       %1512 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1512 %float_0
+       %1515 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1515 %1509
+       %1518 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1519 = OpLoad %float %1518
+       %1522 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1522 %float_0
+       %1525 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1525 %1519
+       %1528 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_2
+       %1529 = OpLoad %int %1528
+       %1532 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_2
+               OpStore %1532 %int_0
+       %1535 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_2
+               OpStore %1535 %1529
+       %1536 = OpCompositeExtract %float %1219 1
+       %1537 = OpCompositeExtract %float %1208 0
+       %1538 = OpCompositeConstruct %v2float %1536 %1537
+       %1541 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %1542 = OpLoad %float %1541
+       %1545 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %1545 %float_0
+       %1548 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %1548 %1542
+       %1551 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %1552 = OpLoad %float %1551
+       %1555 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_2
+       %1556 = OpLoad %int %1555
+       %1559 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_2
+               OpStore %1559 %int_0
+       %1562 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_2
+               OpStore %1562 %1556
+       %1563 = OpCompositeExtract %float %1490 0
+       %1564 = OpCompositeExtract %float %1199 0
+       %1565 = OpCompositeConstruct %v2float %1563 %1564
+       %1568 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1569 = OpLoad %float %1568
+       %1572 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1572 %float_0
+       %1575 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1575 %1569
+       %1576 = OpLoad %int %i_2
                OpStore %i_2 %int_0
-               OpStore %i_2 %1626
-       %1627 = OpCompositeExtract %float %956 1
-       %1628 = OpCompositeExtract %float %945 1
-       %1629 = OpCompositeConstruct %v2float %1627 %1628
-       %1630 = OpLoad %v2float %uv
-               OpStore %uv %897
-               OpStore %uv %1630
-       %1633 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_8
-       %1635 = OpLoad %int %1633
-       %1636 = OpLoad %int %i_2
+               OpStore %i_2 %1576
+       %1577 = OpCompositeExtract %float %1292 1
+       %1578 = OpCompositeExtract %float %1167 1
+       %1579 = OpCompositeConstruct %v2float %1577 %1578
+       %1580 = OpLoad %int %i_2
                OpStore %i_2 %int_0
-               OpStore %i_2 %1636
-       %1637 = OpCompositeExtract %float %929 0
-       %1638 = OpCompositeExtract %float %956 2
-       %1639 = OpCompositeConstruct %v2float %1637 %1638
-       %1641 = OpLoad %int %1633
-               OpStore %1633 %int_0
-               OpStore %1633 %1641
-       %1645 = OpLoad %float %1277
-               OpStore %1277 %float_0
-               OpStore %1277 %1645
-       %1648 = OpCompositeExtract %float %989 1
-       %1649 = OpCompositeExtract %float %897 0
-       %1650 = OpCompositeConstruct %v2float %1648 %1649
-       %1652 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %1652
-       %1656 = OpAccessChain %_ptr_Function_float %color %uint_2
-       %1657 = OpCompositeExtract %float %1650 0
-       %1658 = OpCompositeExtract %float %1650 1
-       %1659 = OpCompositeExtract %float %1650 0
-       %1660 = OpCompositeConstruct %v3float %1657 %1658 %1659
-       %1662 = OpLoad %float %1656
-               OpStore %1656 %float_0
-               OpStore %1656 %1662
-       %1666 = OpLoad %float %1656
-       %1668 = OpLoad %float %985
-               OpStore %985 %float_0
-               OpStore %985 %1668
-       %1671 = OpCompositeExtract %float %1517 0
-       %1672 = OpCompositeExtract %float %1505 0
-       %1673 = OpCompositeConstruct %v2float %1671 %1672
-       %1675 = OpLoad %int %1260
-               OpStore %1260 %int_0
-               OpStore %1260 %1675
-       %1679 = OpLoad %float %1511
-               OpStore %1511 %float_0
-               OpStore %1511 %1679
-       %1682 = OpCompositeExtract %float %1091 0
-       %1683 = OpCompositeExtract %float %925 0
-       %1684 = OpCompositeConstruct %v2float %1682 %1683
-       %1686 = OpLoad %float %1299
-               OpStore %1299 %float_0
-               OpStore %1299 %1686
+               OpStore %i_2 %1580
+       %1581 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %1582 = OpConvertSToF %float %1505
+       %1583 = OpFAdd %float %1582 %1552
+               OpStore %1581 %1583
+       %1586 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1587 = OpLoad %float %1586
+       %1590 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1590 %float_0
+       %1593 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1593 %1587
+               OpBranch %1452
+       %1452 = OpLabel
+       %1594 = OpLoad %int %i_2
+               OpStore %i_2 %int_0
+               OpStore %i_2 %1594
+       %1595 = OpCompositeExtract %float %1208 0
+       %1596 = OpCompositeExtract %float %1208 0
+       %1597 = OpCompositeConstruct %v2float %1595 %1596
+       %1600 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1601 = OpLoad %float %1600
+       %1604 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1604 %float_0
+       %1607 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1607 %1601
+       %1610 = OpAccessChain %_ptr_Function_float %uv %int_0
+       %1611 = OpLoad %float %1610
+       %1612 = OpLoad %v3float %color
+               OpStore %color %1179
+               OpStore %color %1612
+       %1615 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1616 = OpLoad %float %1615
+       %1619 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1619 %float_0
+       %1622 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1622 %1616
+       %1624 = OpFOrdGreaterThan %bool %1611 %float_0_75
+               OpSelectionMerge %1625 None
+               OpBranchConditional %1624 %1626 %1625
+       %1626 = OpLabel
+       %1629 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1630 = OpLoad %float %1629
+       %1633 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1633 %float_0
+       %1636 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1636 %1630
+       %1638 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_3
+       %1639 = OpLoad %int %1638
+       %1642 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1643 = OpLoad %float %1642
+       %1646 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1646 %float_0
+       %1649 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1649 %1643
+       %1650 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1650
+       %1651 = OpCompositeExtract %float %1597 0
+       %1652 = OpCompositeExtract %float %1597 0
+       %1653 = OpCompositeExtract %float %1597 0
+       %1654 = OpCompositeConstruct %v3float %1651 %1652 %1653
+       %1657 = OpAccessChain %_ptr_Function_float %uv %int_0
+       %1658 = OpLoad %float %1657
+       %1661 = OpAccessChain %_ptr_Function_float %uv %int_0
+               OpStore %1661 %float_0
+       %1664 = OpAccessChain %_ptr_Function_float %uv %int_0
+               OpStore %1664 %1658
+       %1667 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1668 = OpLoad %float %1667
+       %1671 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1671 %float_0
+       %1674 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1674 %1668
+       %1677 = OpAccessChain %_ptr_Function_float %color %uint_2
+       %1678 = OpLoad %float %1677
+       %1679 = OpLoad %v3float %color
+               OpStore %color %1179
+               OpStore %color %1679
+       %1680 = OpCompositeExtract %float %1597 0
+       %1681 = OpCompositeExtract %float %1208 1
+       %1682 = OpCompositeExtract %float %1597 1
+       %1683 = OpCompositeConstruct %v3float %1680 %1681 %1682
+       %1686 = OpAccessChain %_ptr_Function_float %color %uint_2
+       %1687 = OpLoad %float %1686
        %1690 = OpAccessChain %_ptr_Function_float %color %uint_2
-       %1692 = OpConvertSToF %float %1635
-       %1693 = OpFAdd %float %1666 %1692
-               OpStore %1690 %1693
-       %1694 = OpLoad %v2float %uv
-               OpStore %uv %897
-               OpStore %uv %1694
-       %1696 = OpLoad %float %1069
-               OpStore %1069 %float_0
-               OpStore %1069 %1696
-       %1699 = OpCompositeExtract %float %1091 1
-       %1700 = OpCompositeExtract %float %1091 0
-       %1701 = OpCompositeExtract %float %1673 1
-       %1702 = OpCompositeConstruct %v3float %1699 %1700 %1701
-       %1704 = OpLoad %float %1069
-               OpStore %1069 %float_0
-               OpStore %1069 %1704
-       %1707 = OpAccessChain %_ptr_Function_float %uv %uint_0
-       %1708 = OpLoad %float %1707
-       %1710 = OpLoad %float %1299
-               OpStore %1299 %float_0
-               OpStore %1299 %1710
-       %1714 = OpAccessChain %_ptr_Function_float %uv %uint_1
-       %1715 = OpCompositeExtract %float %1639 1
-       %1716 = OpCompositeExtract %float %1639 0
-       %1717 = OpCompositeExtract %float %933 2
-       %1718 = OpCompositeConstruct %v3float %1715 %1716 %1717
-       %1720 = OpLoad %float %1319
-               OpStore %1319 %float_0
-               OpStore %1319 %1720
-       %1724 = OpLoad %float %1714
-       %1726 = OpLoad %float %1319
-               OpStore %1319 %float_0
-               OpStore %1319 %1726
-       %1730 = OpLoad %float %1690
                OpStore %1690 %float_0
-               OpStore %1690 %1730
-       %1733 = OpCompositeExtract %float %35 1
-       %1734 = OpCompositeExtract %float %1412 1
-       %1735 = OpCompositeExtract %float %1412 2
-       %1736 = OpCompositeConstruct %v3float %1733 %1734 %1735
-       %1738 = OpLoad %float %1690
-               OpStore %1690 %float_0
-               OpStore %1690 %1738
-       %1741 = OpLoad %int %i_2
+       %1693 = OpAccessChain %_ptr_Function_float %color %uint_2
+               OpStore %1693 %1687
+       %1696 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+       %1697 = OpLoad %int %1696
+       %1700 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %1700 %int_0
+       %1703 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %1703 %1697
+       %1704 = OpCompositeExtract %float %1167 0
+       %1705 = OpCompositeExtract %float %1167 1
+       %1706 = OpCompositeConstruct %v2float %1704 %1705
+       %1709 = OpAccessChain %_ptr_Function_float %color %uint_2
+       %1710 = OpLoad %float %1709
+       %1713 = OpAccessChain %_ptr_Function_float %color %uint_2
+               OpStore %1713 %float_0
+       %1716 = OpAccessChain %_ptr_Function_float %color %uint_2
+               OpStore %1716 %1710
+       %1717 = OpAccessChain %_ptr_Function_float %color %uint_2
+       %1718 = OpConvertSToF %float %1639
+       %1719 = OpFAdd %float %1678 %1718
+               OpStore %1717 %1719
+       %1720 = OpLoad %v2float %uv
+               OpStore %uv %1167
+               OpStore %uv %1720
+       %1721 = OpCompositeExtract %float %1706 1
+       %1722 = OpCompositeExtract %float %1706 1
+       %1723 = OpCompositeConstruct %v2float %1721 %1722
+               OpBranch %1625
+       %1625 = OpLabel
+       %1726 = OpAccessChain %_ptr_Function_float %uv %int_0
+       %1727 = OpLoad %float %1726
+       %1730 = OpAccessChain %_ptr_Function_float %uv %int_0
+               OpStore %1730 %float_0
+       %1733 = OpAccessChain %_ptr_Function_float %uv %int_0
+               OpStore %1733 %1727
+       %1734 = OpCompositeExtract %float %1285 0
+       %1735 = OpCompositeExtract %float %1285 1
+       %1736 = OpCompositeExtract %float %1285 1
+       %1737 = OpCompositeConstruct %v3float %1734 %1735 %1736
+       %1741 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+       %1742 = OpLoad %int %1741
+       %1745 = OpAccessChain %_ptr_Function_float %uv %int_0
+       %1746 = OpLoad %float %1745
+       %1749 = OpAccessChain %_ptr_Function_float %uv %int_0
+               OpStore %1749 %float_0
+       %1752 = OpAccessChain %_ptr_Function_float %uv %int_0
+               OpStore %1752 %1746
+       %1753 = OpLoad %v3float %color
+               OpStore %color %1179
+               OpStore %color %1753
+       %1754 = OpCompositeExtract %float %1187 1
+       %1755 = OpCompositeExtract %float %1275 0
+       %1756 = OpCompositeExtract %float %1275 0
+       %1757 = OpCompositeConstruct %v3float %1754 %1755 %1756
+       %1760 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+       %1761 = OpLoad %int %1760
+       %1764 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+               OpStore %1764 %int_0
+       %1767 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+               OpStore %1767 %1761
+       %1768 = OpCompositeExtract %float %1208 0
+       %1769 = OpCompositeExtract %float %1191 2
+       %1770 = OpCompositeConstruct %v2float %1768 %1769
+       %1773 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1774 = OpLoad %float %1773
+       %1777 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1777 %float_0
+       %1780 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1780 %1774
+       %1783 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %1784 = OpLoad %float %1783
+       %1787 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %1788 = OpLoad %float %1787
+       %1791 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %1791 %float_0
+       %1794 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %1794 %1788
+       %1795 = OpCompositeExtract %float %1597 0
+       %1796 = OpCompositeExtract %float %1219 0
+       %1797 = OpCompositeConstruct %v2float %1795 %1796
+       %1800 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1801 = OpLoad %float %1800
+       %1804 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1804 %float_0
+       %1807 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1807 %1801
+       %1810 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1811 = OpLoad %float %1810
+       %1814 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1814 %float_0
+       %1817 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1817 %1811
+       %1818 = OpCompositeExtract %float %1226 2
+       %1819 = OpCompositeExtract %float %1425 1
+       %1820 = OpCompositeConstruct %v2float %1818 %1819
+       %1823 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %1824 = OpConvertSToF %float %1742
+       %1825 = OpFAdd %float %1784 %1824
+               OpStore %1823 %1825
+       %1826 = OpCompositeExtract %float %1167 0
+       %1827 = OpCompositeExtract %float %1737 0
+       %1828 = OpCompositeExtract %float %1167 1
+       %1829 = OpCompositeConstruct %v3float %1826 %1827 %1828
+       %1832 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1833 = OpLoad %float %1832
+       %1836 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1836 %float_0
+       %1839 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1839 %1833
+       %1842 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1843 = OpLoad %float %1842
+       %1846 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1846 %float_0
+       %1849 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1849 %1843
+       %1850 = OpCompositeExtract %float %1737 0
+       %1851 = OpCompositeExtract %float %1737 1
+       %1852 = OpCompositeConstruct %v2float %1850 %1851
+       %1855 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %1856 = OpLoad %float %1855
+       %1859 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %1859 %float_0
+       %1862 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %1862 %1856
+       %1865 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %1866 = OpLoad %float %1865
+       %1867 = OpLoad %int %i_2
                OpStore %i_2 %int_0
-               OpStore %i_2 %1741
-       %1742 = OpCompositeExtract %float %1412 2
-       %1743 = OpCompositeExtract %float %1412 1
-       %1744 = OpCompositeConstruct %v2float %1742 %1743
-       %1745 = OpLoad %v3float %color
-               OpStore %color %909
-               OpStore %color %1745
-       %1747 = OpLoad %float %1319
-               OpStore %1319 %float_0
-               OpStore %1319 %1747
-       %1750 = OpCompositeExtract %float %1004 1
-       %1751 = OpCompositeExtract %float %1004 1
-       %1752 = OpCompositeExtract %float %1004 1
-       %1753 = OpCompositeConstruct %v3float %1750 %1751 %1752
-       %1755 = OpLoad %int %1260
-               OpStore %1260 %int_0
-               OpStore %1260 %1755
-       %1760 = OpFSub %float %1708 %1724
-       %1758 = OpExtInst %float %1759 FAbs %1760
-       %1761 = OpFOrdLessThan %bool %1758 %float_0_25
-               OpSelectionMerge %1762 None
-               OpBranchConditional %1761 %1763 %1762
-       %1763 = OpLabel
-       %1765 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1765
-       %1768 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %1768
-       %1769 = OpCompositeExtract %float %1660 2
-       %1770 = OpCompositeExtract %float %1660 0
-       %1771 = OpCompositeExtract %float %933 0
-       %1772 = OpCompositeConstruct %v3float %1769 %1770 %1771
-       %1774 = OpLoad %int %1633
-               OpStore %1633 %int_0
-               OpStore %1633 %1774
-       %1778 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_9
-       %1779 = OpLoad %int %1778
-       %1780 = OpCompositeExtract %float %1280 1
-       %1781 = OpCompositeExtract %float %1280 1
-       %1782 = OpCompositeExtract %float %1280 1
-       %1783 = OpCompositeConstruct %v3float %1780 %1781 %1782
-       %1785 = OpLoad %float %1319
-               OpStore %1319 %float_0
-               OpStore %1319 %1785
-       %1788 = OpAccessChain %_ptr_Function_float %color %uint_0
-       %1789 = OpLoad %float %1788
-       %1791 = OpLoad %float %1511
-               OpStore %1511 %float_0
-               OpStore %1511 %1791
-       %1794 = OpCompositeExtract %float %1629 0
-       %1795 = OpCompositeExtract %float %1629 1
-       %1796 = OpCompositeConstruct %v2float %1794 %1795
-       %1798 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %1798
-       %1801 = OpLoad %v3float %color
-               OpStore %color %909
-               OpStore %color %1801
-       %1802 = OpCompositeExtract %float %981 0
-       %1803 = OpCompositeExtract %float %981 0
-       %1804 = OpCompositeConstruct %v2float %1802 %1803
-       %1805 = OpLoad %v2float %uv
-               OpStore %uv %897
-               OpStore %uv %1805
-       %1807 = OpAccessChain %_ptr_Function_float %color %uint_0
-       %1809 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1809
-       %1812 = OpCompositeExtract %float %897 0
-       %1813 = OpCompositeExtract %float %897 0
-       %1814 = OpCompositeExtract %float %897 1
-       %1815 = OpCompositeConstruct %v3float %1812 %1813 %1814
-       %1817 = OpConvertSToF %float %1779
-       %1818 = OpFAdd %float %1817 %1789
-               OpStore %1807 %1818
-       %1820 = OpLoad %float %1807
-               OpStore %1807 %float_0
-               OpStore %1807 %1820
-       %1823 = OpCompositeExtract %float %1349 1
-       %1824 = OpCompositeExtract %float %1702 0
-       %1825 = OpCompositeExtract %float %1349 0
-       %1826 = OpCompositeConstruct %v3float %1823 %1824 %1825
-       %1828 = OpLoad %float %968
-               OpStore %968 %float_0
-               OpStore %968 %1828
-               OpBranch %1762
-       %1762 = OpLabel
-       %1832 = OpLoad %float %1714
-               OpStore %1714 %float_0
-               OpStore %1714 %1832
-       %1835 = OpLoad %v3float %color
-       %1837 = OpLoad %float %1175
-               OpStore %1175 %float_0
-               OpStore %1175 %1837
-       %1840 = OpCompositeExtract %float %925 0
-       %1841 = OpCompositeExtract %float %917 0
-       %1842 = OpCompositeExtract %float %917 1
-       %1843 = OpCompositeConstruct %v3float %1840 %1841 %1842
-       %1844 = OpExtInst %v3float %1759 Normalize %1835
-       %1846 = OpLoad %float %995
-               OpStore %995 %float_0
-               OpStore %995 %1846
-       %1849 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %1849
-       %1850 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %1850
-       %1852 = OpLoad %float %1299
-               OpStore %1299 %float_0
-               OpStore %1299 %1852
-       %1855 = OpCompositeExtract %float %1673 1
-       %1856 = OpCompositeExtract %float %1843 1
-       %1857 = OpCompositeConstruct %v2float %1855 %1856
-       %1859 = OpLoad %float %1299
-               OpStore %1299 %float_0
-               OpStore %1299 %1859
-       %1862 = OpCompositeExtract %float %1844 0
-       %1863 = OpCompositeExtract %float %1844 1
-       %1864 = OpCompositeExtract %float %1844 2
-       %1865 = OpCompositeConstruct %v4float %1862 %1863 %1864 %float_1
-       %1867 = OpLoad %float %1714
-               OpStore %1714 %float_0
-               OpStore %1714 %1867
-       %1870 = OpCompositeExtract %float %35 1
-       %1871 = OpCompositeExtract %float %35 1
-       %1872 = OpCompositeExtract %float %1857 1
-       %1873 = OpCompositeConstruct %v3float %1870 %1871 %1872
-       %1875 = OpLoad %float %1069
-               OpStore %1069 %float_0
-               OpStore %1069 %1875
-               OpStore %x_GLF_color %1865
-       %1878 = OpLoad %QuicksortObject %obj
-               OpStore %obj %104
-               OpStore %obj %1878
-       %1879 = OpCompositeExtract %float %1865 3
-       %1880 = OpCompositeExtract %float %1865 1
-       %1881 = OpCompositeExtract %float %1517 0
-       %1882 = OpCompositeConstruct %v3float %1879 %1880 %1881
-       %1884 = OpLoad %float %985
-               OpStore %985 %float_0
-               OpStore %985 %1884
+               OpStore %i_2 %1867
+       %1868 = OpCompositeExtract %float %1167 1
+       %1869 = OpCompositeExtract %float %1285 1
+       %1870 = OpCompositeExtract %float %1167 0
+       %1871 = OpCompositeConstruct %v3float %1868 %1869 %1870
+       %1874 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+       %1875 = OpLoad %int %1874
+       %1878 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %1878 %int_0
+       %1881 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %1881 %1875
+       %1884 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %1885 = OpLoad %float %1884
+       %1888 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %1888 %float_0
+       %1891 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %1891 %1885
+       %1892 = OpCompositeExtract %float %1187 0
+       %1893 = OpCompositeExtract %float %1187 0
+       %1894 = OpCompositeExtract %float %1167 1
+       %1895 = OpCompositeConstruct %v3float %1892 %1893 %1894
+       %1898 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1899 = OpLoad %float %1898
+       %1902 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1902 %float_0
+       %1905 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1905 %1899
+       %1906 = OpFOrdGreaterThan %bool %1866 %float_0_25
+               OpSelectionMerge %1907 None
+               OpBranchConditional %1906 %1908 %1907
+       %1908 = OpLabel
+       %1909 = OpCompositeExtract %float %1195 0
+       %1910 = OpCompositeExtract %float %1895 2
+       %1911 = OpCompositeConstruct %v2float %1909 %1910
+       %1912 = OpLoad %v3float %color
+               OpStore %color %1179
+               OpStore %color %1912
+       %1914 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_5
+       %1915 = OpLoad %int %1914
+       %1918 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1919 = OpLoad %float %1918
+       %1922 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1922 %float_0
+       %1925 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1925 %1919
+       %1926 = OpLoad %int %i_2
+               OpStore %i_2 %int_0
+               OpStore %i_2 %1926
+       %1927 = OpLoad %int %i_2
+               OpStore %i_2 %int_0
+               OpStore %i_2 %1927
+       %1928 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1929 = OpLoad %float %1928
+       %1932 = OpAccessChain %_ptr_Function_float %uv %int_0
+       %1933 = OpLoad %float %1932
+       %1936 = OpAccessChain %_ptr_Function_float %uv %int_0
+               OpStore %1936 %float_0
+       %1939 = OpAccessChain %_ptr_Function_float %uv %int_0
+               OpStore %1939 %1933
+       %1940 = OpCompositeExtract %float %1292 0
+       %1941 = OpCompositeExtract %float %1797 1
+       %1942 = OpCompositeExtract %float %1292 1
+       %1943 = OpCompositeConstruct %v3float %1940 %1941 %1942
+       %1944 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %1944
+       %1947 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %1948 = OpLoad %float %1947
+       %1951 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %1951 %float_0
+       %1954 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %1954 %1948
+       %1955 = OpLoad %int %i_2
+               OpStore %i_2 %int_0
+               OpStore %i_2 %1955
+       %1956 = OpCompositeExtract %float %1191 3
+       %1957 = OpCompositeExtract %float %1191 3
+       %1958 = OpCompositeExtract %float %1215 0
+       %1959 = OpCompositeConstruct %v3float %1956 %1957 %1958
+       %1962 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1963 = OpLoad %float %1962
+       %1966 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1966 %float_0
+       %1969 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1969 %1963
+       %1970 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1971 = OpConvertSToF %float %1915
+       %1972 = OpFAdd %float %1971 %1929
+               OpStore %1970 %1972
+       %1973 = OpCompositeExtract %float %1285 1
+       %1974 = OpCompositeExtract %float %1219 0
+       %1975 = OpCompositeExtract %float %1285 1
+       %1976 = OpCompositeConstruct %v3float %1973 %1974 %1975
+       %1979 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %1980 = OpLoad %float %1979
+       %1983 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1983 %float_0
+       %1986 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %1986 %1980
+               OpBranch %1907
+       %1907 = OpLabel
+       %1989 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %1990 = OpLoad %float %1989
+       %1993 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1993 %float_0
+       %1996 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %1996 %1990
+       %1997 = OpCompositeExtract %float %1597 0
+       %1998 = OpCompositeExtract %float %1219 1
+       %1999 = OpCompositeExtract %float %1219 0
+       %2000 = OpCompositeConstruct %v3float %1997 %1998 %1999
+       %2003 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2004 = OpLoad %float %2003
+       %2007 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2007 %float_0
+       %2010 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2010 %2004
+       %2013 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+       %2014 = OpLoad %int %2013
+       %2017 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+               OpStore %2017 %int_0
+       %2020 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+               OpStore %2020 %2014
+       %2023 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2024 = OpLoad %float %2023
+       %2027 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+       %2028 = OpLoad %int %2027
+       %2031 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %2031 %int_0
+       %2034 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %2034 %2028
+       %2035 = OpFOrdGreaterThan %bool %2024 %float_0_5
+               OpSelectionMerge %2036 None
+               OpBranchConditional %2035 %2037 %2036
+       %2037 = OpLabel
+       %2040 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %2041 = OpLoad %float %2040
+       %2044 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2044 %float_0
+       %2047 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2047 %2041
+       %2048 = OpCompositeExtract %float %1895 1
+       %2049 = OpCompositeExtract %float %1292 1
+       %2050 = OpCompositeConstruct %v2float %2048 %2049
+       %2053 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %2054 = OpLoad %float %2053
+       %2057 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2057 %float_0
+       %2060 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2060 %2054
+       %2061 = OpCompositeExtract %float %1213 2
+       %2062 = OpCompositeExtract %float %1213 1
+       %2063 = OpCompositeConstruct %v2float %2061 %2062
+       %2066 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2067 = OpLoad %float %2066
+       %2070 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2070 %float_0
+       %2073 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2073 %2067
+       %2077 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_6
+       %2078 = OpLoad %int %2077
+       %2081 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2082 = OpLoad %float %2081
+       %2085 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2085 %float_0
+       %2088 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2088 %2082
+       %2089 = OpLoad %int %i_2
+               OpStore %i_2 %int_0
+               OpStore %i_2 %2089
+       %2092 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+       %2093 = OpLoad %int %2092
+       %2096 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+               OpStore %2096 %int_0
+       %2099 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+               OpStore %2099 %2093
+       %2100 = OpCompositeExtract %float %1757 2
+       %2101 = OpCompositeExtract %float %1757 1
+       %2102 = OpCompositeConstruct %v2float %2100 %2101
+       %2103 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %2104 = OpLoad %float %2103
+       %2105 = OpLoad %v2float %uv
+               OpStore %uv %1167
+               OpStore %uv %2105
+       %2108 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %2109 = OpLoad %float %2108
+       %2112 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2112 %float_0
+       %2115 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2115 %2109
+       %2116 = OpCompositeExtract %float %1797 1
+       %2117 = OpCompositeExtract %float %1797 0
+       %2118 = OpCompositeConstruct %v2float %2116 %2117
+       %2121 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_6
+       %2122 = OpLoad %int %2121
+       %2125 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_6
+               OpStore %2125 %int_0
+       %2128 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_6
+               OpStore %2128 %2122
+       %2131 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_6
+       %2132 = OpLoad %int %2131
+       %2135 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_6
+               OpStore %2135 %int_0
+       %2138 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_6
+               OpStore %2138 %2132
+       %2139 = OpCompositeExtract %float %1895 2
+       %2140 = OpCompositeExtract %float %1895 2
+       %2141 = OpCompositeConstruct %v2float %2139 %2140
+       %2142 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %2142
+       %2143 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %2144 = OpConvertSToF %float %2078
+       %2145 = OpFAdd %float %2144 %2104
+               OpStore %2143 %2145
+       %2148 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %2149 = OpLoad %float %2148
+       %2152 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2152 %float_0
+       %2155 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2155 %2149
+       %2156 = OpCompositeExtract %float %35 1
+       %2157 = OpCompositeExtract %float %1285 0
+       %2158 = OpCompositeConstruct %v2float %2156 %2157
+       %2161 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %2162 = OpLoad %float %2161
+       %2165 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2165 %float_0
+       %2168 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2168 %2162
+               OpBranch %2036
+       %2036 = OpLabel
+       %2169 = OpCompositeExtract %float %1292 1
+       %2170 = OpCompositeExtract %float %1292 1
+       %2171 = OpCompositeConstruct %v2float %2169 %2170
+       %2174 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %2175 = OpLoad %float %2174
+       %2178 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2178 %float_0
+       %2181 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2181 %2175
+       %2184 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2185 = OpLoad %float %2184
+       %2186 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %2186
+       %2187 = OpCompositeExtract %float %1797 0
+       %2188 = OpCompositeExtract %float %1797 1
+       %2189 = OpCompositeConstruct %v2float %2187 %2188
+       %2192 = OpAccessChain %_ptr_Function_float %uv %int_0
+       %2193 = OpLoad %float %2192
+       %2196 = OpAccessChain %_ptr_Function_float %uv %int_0
+               OpStore %2196 %float_0
+       %2199 = OpAccessChain %_ptr_Function_float %uv %int_0
+               OpStore %2199 %2193
+       %2202 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %2203 = OpLoad %float %2202
+       %2206 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2206 %float_0
+       %2209 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2209 %2203
+       %2210 = OpCompositeExtract %float %1208 0
+       %2211 = OpCompositeExtract %float %1208 1
+       %2212 = OpCompositeExtract %float %1208 1
+       %2213 = OpCompositeConstruct %v3float %2210 %2211 %2212
+       %2216 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+       %2217 = OpLoad %int %2216
+       %2220 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+               OpStore %2220 %int_0
+       %2223 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+               OpStore %2223 %2217
+       %2224 = OpFOrdGreaterThan %bool %2185 %float_0_75
+               OpSelectionMerge %2225 None
+               OpBranchConditional %2224 %2226 %2225
+       %2226 = OpLabel
+       %2227 = OpLoad %v3float %color
+               OpStore %color %1179
+               OpStore %color %2227
+       %2230 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %2231 = OpLoad %float %2230
+       %2234 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2234 %float_0
+       %2237 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2237 %2231
+       %2238 = OpCompositeExtract %float %1215 1
+       %2239 = OpCompositeExtract %float %1215 0
+       %2240 = OpCompositeExtract %float %1215 1
+       %2241 = OpCompositeConstruct %v3float %2238 %2239 %2240
+       %2242 = OpLoad %v3float %color
+               OpStore %color %1179
+               OpStore %color %2242
+       %2244 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_7
+       %2245 = OpLoad %int %2244
+       %2248 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %2249 = OpLoad %float %2248
+       %2252 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2252 %float_0
+       %2255 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2255 %2249
+       %2256 = OpCompositeExtract %float %1797 0
+       %2257 = OpCompositeExtract %float %1597 1
+       %2258 = OpCompositeExtract %float %1597 0
+       %2259 = OpCompositeConstruct %v3float %2256 %2257 %2258
+       %2262 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %2263 = OpLoad %float %2262
+       %2266 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2266 %float_0
+       %2269 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2269 %2263
+       %2270 = OpCompositeExtract %float %1829 0
+       %2271 = OpCompositeExtract %float %1439 1
+       %2272 = OpCompositeConstruct %v2float %2270 %2271
+       %2275 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+       %2276 = OpLoad %int %2275
+       %2279 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %2279 %int_0
+       %2282 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_0
+               OpStore %2282 %2276
+       %2285 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %2286 = OpLoad %float %2285
+       %2289 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2289 %float_0
+       %2292 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2292 %2286
+       %2293 = OpCompositeExtract %float %1852 0
+       %2294 = OpCompositeExtract %float %1852 1
+       %2295 = OpCompositeExtract %float %1852 0
+       %2296 = OpCompositeConstruct %v3float %2293 %2294 %2295
+       %2299 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %2300 = OpLoad %float %2299
+       %2303 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2303 %float_0
+       %2306 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2306 %2300
+       %2307 = OpAccessChain %_ptr_Function_float %color %uint_2
+       %2308 = OpLoad %float %2307
+       %2311 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2312 = OpLoad %float %2311
+       %2315 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2315 %float_0
+       %2318 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2318 %2312
+       %2319 = OpCompositeExtract %float %1191 0
+       %2320 = OpCompositeExtract %float %1191 1
+       %2321 = OpCompositeConstruct %v2float %2319 %2320
+       %2324 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %2325 = OpLoad %float %2324
+       %2328 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2328 %float_0
+       %2331 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2331 %2325
+       %2334 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2335 = OpLoad %float %2334
+       %2338 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2338 %float_0
+       %2341 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2341 %2335
+       %2344 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2345 = OpLoad %float %2344
+       %2348 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2348 %float_0
+       %2351 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2351 %2345
+       %2352 = OpCompositeExtract %float %2321 1
+       %2353 = OpCompositeExtract %float %2321 1
+       %2354 = OpCompositeExtract %float %2213 2
+       %2355 = OpCompositeConstruct %v3float %2352 %2353 %2354
+       %2358 = OpAccessChain %_ptr_Function_float %color %uint_2
+       %2359 = OpLoad %float %2358
+       %2362 = OpAccessChain %_ptr_Function_float %color %uint_2
+               OpStore %2362 %float_0
+       %2365 = OpAccessChain %_ptr_Function_float %color %uint_2
+               OpStore %2365 %2359
+       %2368 = OpAccessChain %_ptr_Function_float %color %uint_2
+       %2369 = OpConvertSToF %float %2245
+       %2370 = OpFAdd %float %2369 %2308
+               OpStore %2368 %2370
+       %2373 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %2374 = OpLoad %float %2373
+       %2377 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2377 %float_0
+       %2380 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2380 %2374
+       %2381 = OpCompositeExtract %float %1275 0
+       %2382 = OpCompositeExtract %float %1275 2
+       %2383 = OpCompositeConstruct %v2float %2381 %2382
+       %2386 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %2387 = OpLoad %float %2386
+       %2390 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2390 %float_0
+       %2393 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2393 %2387
+               OpBranch %2225
+       %2225 = OpLabel
+       %2394 = OpLoad %int %i_2
+               OpStore %i_2 %int_0
+               OpStore %i_2 %2394
+       %2395 = OpCompositeExtract %float %1226 1
+       %2396 = OpCompositeExtract %float %1215 1
+       %2397 = OpCompositeConstruct %v2float %2395 %2396
+       %2398 = OpLoad %v2float %uv
+               OpStore %uv %1167
+               OpStore %uv %2398
+       %2402 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_8
+       %2403 = OpLoad %int %2402
+       %2404 = OpLoad %int %i_2
+               OpStore %i_2 %int_0
+               OpStore %i_2 %2404
+       %2405 = OpCompositeExtract %float %1199 0
+       %2406 = OpCompositeExtract %float %1226 2
+       %2407 = OpCompositeConstruct %v2float %2405 %2406
+       %2410 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_8
+       %2411 = OpLoad %int %2410
+       %2414 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_8
+               OpStore %2414 %int_0
+       %2417 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_8
+               OpStore %2417 %2411
+       %2420 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %2421 = OpLoad %float %2420
+       %2424 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2424 %float_0
+       %2427 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2427 %2421
+       %2428 = OpCompositeExtract %float %1275 1
+       %2429 = OpCompositeExtract %float %1167 0
+       %2430 = OpCompositeConstruct %v2float %2428 %2429
+       %2433 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %2434 = OpLoad %float %2433
+       %2437 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2437 %float_0
+       %2440 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2440 %2434
+       %2441 = OpCompositeExtract %float %2430 0
+       %2442 = OpCompositeExtract %float %2430 1
+       %2443 = OpCompositeExtract %float %2430 0
+       %2444 = OpCompositeConstruct %v3float %2441 %2442 %2443
+       %2447 = OpAccessChain %_ptr_Function_float %color %uint_2
+       %2448 = OpLoad %float %2447
+       %2451 = OpAccessChain %_ptr_Function_float %color %uint_2
+               OpStore %2451 %float_0
+       %2454 = OpAccessChain %_ptr_Function_float %color %uint_2
+               OpStore %2454 %2448
+       %2457 = OpAccessChain %_ptr_Function_float %color %uint_2
+       %2458 = OpLoad %float %2457
+       %2461 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %2462 = OpLoad %float %2461
+       %2465 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2465 %float_0
+       %2468 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2468 %2462
+       %2469 = OpCompositeExtract %float %2189 0
+       %2470 = OpCompositeExtract %float %2171 0
+       %2471 = OpCompositeConstruct %v2float %2469 %2470
+       %2474 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+       %2475 = OpLoad %int %2474
+       %2478 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+               OpStore %2478 %int_0
+       %2481 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+               OpStore %2481 %2475
+       %2484 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2485 = OpLoad %float %2484
+       %2488 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2488 %float_0
+       %2491 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2491 %2485
+       %2492 = OpCompositeExtract %float %1439 0
+       %2493 = OpCompositeExtract %float %1195 0
+       %2494 = OpCompositeConstruct %v2float %2492 %2493
+       %2497 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %2498 = OpLoad %float %2497
+       %2501 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2501 %float_0
+       %2504 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2504 %2498
+       %2507 = OpAccessChain %_ptr_Function_float %color %uint_2
+       %2508 = OpConvertSToF %float %2403
+       %2509 = OpFAdd %float %2458 %2508
+               OpStore %2507 %2509
+       %2510 = OpLoad %v2float %uv
+               OpStore %uv %1167
+               OpStore %uv %2510
+       %2513 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %2514 = OpLoad %float %2513
+       %2517 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2517 %float_0
+       %2520 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2520 %2514
+       %2521 = OpCompositeExtract %float %1439 1
+       %2522 = OpCompositeExtract %float %1439 0
+       %2523 = OpCompositeExtract %float %2471 1
+       %2524 = OpCompositeConstruct %v3float %2521 %2522 %2523
+       %2527 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %2528 = OpLoad %float %2527
+       %2531 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2531 %float_0
+       %2534 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2534 %2528
+       %2535 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %2536 = OpLoad %float %2535
+       %2539 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %2540 = OpLoad %float %2539
+       %2543 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2543 %float_0
+       %2546 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2546 %2540
+       %2547 = OpCompositeExtract %float %2407 1
+       %2548 = OpCompositeExtract %float %2407 0
+       %2549 = OpCompositeExtract %float %1203 2
+       %2550 = OpCompositeConstruct %v3float %2547 %2548 %2549
+       %2553 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2554 = OpLoad %float %2553
+       %2557 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2557 %float_0
+       %2560 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2560 %2554
+       %2563 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2564 = OpLoad %float %2563
+       %2567 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2568 = OpLoad %float %2567
+       %2571 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2571 %float_0
+       %2574 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2574 %2568
+       %2577 = OpAccessChain %_ptr_Function_float %color %uint_2
+       %2578 = OpLoad %float %2577
+       %2581 = OpAccessChain %_ptr_Function_float %color %uint_2
+               OpStore %2581 %float_0
+       %2584 = OpAccessChain %_ptr_Function_float %color %uint_2
+               OpStore %2584 %2578
+       %2585 = OpCompositeExtract %float %35 1
+       %2586 = OpCompositeExtract %float %2000 1
+       %2587 = OpCompositeExtract %float %2000 2
+       %2588 = OpCompositeConstruct %v3float %2585 %2586 %2587
+       %2591 = OpAccessChain %_ptr_Function_float %color %uint_2
+       %2592 = OpLoad %float %2591
+       %2595 = OpAccessChain %_ptr_Function_float %color %uint_2
+               OpStore %2595 %float_0
+       %2598 = OpAccessChain %_ptr_Function_float %color %uint_2
+               OpStore %2598 %2592
+       %2599 = OpLoad %int %i_2
+               OpStore %i_2 %int_0
+               OpStore %i_2 %2599
+       %2600 = OpCompositeExtract %float %2000 2
+       %2601 = OpCompositeExtract %float %2000 1
+       %2602 = OpCompositeConstruct %v2float %2600 %2601
+       %2603 = OpLoad %v3float %color
+               OpStore %color %1179
+               OpStore %color %2603
+       %2606 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2607 = OpLoad %float %2606
+       %2610 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2610 %float_0
+       %2613 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2613 %2607
+       %2614 = OpCompositeExtract %float %1292 1
+       %2615 = OpCompositeExtract %float %1292 1
+       %2616 = OpCompositeExtract %float %1292 1
+       %2617 = OpCompositeConstruct %v3float %2614 %2615 %2616
+       %2620 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+       %2621 = OpLoad %int %2620
+       %2624 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+               OpStore %2624 %int_0
+       %2627 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_4
+               OpStore %2627 %2621
+       %2630 = OpFSub %float %2536 %2564
+       %2628 = OpExtInst %float %2629 FAbs %2630
+       %2631 = OpFOrdLessThan %bool %2628 %float_0_25
+               OpSelectionMerge %2632 None
+               OpBranchConditional %2631 %2633 %2632
+       %2633 = OpLabel
+       %2636 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %2637 = OpLoad %float %2636
+       %2640 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2640 %float_0
+       %2643 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2643 %2637
+       %2644 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %2644
+       %2645 = OpCompositeExtract %float %2444 2
+       %2646 = OpCompositeExtract %float %2444 0
+       %2647 = OpCompositeExtract %float %1203 0
+       %2648 = OpCompositeConstruct %v3float %2645 %2646 %2647
+       %2651 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_8
+       %2652 = OpLoad %int %2651
+       %2655 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_8
+               OpStore %2655 %int_0
+       %2658 = OpAccessChain %_ptr_Private_int %obj %uint_0 %int_8
+               OpStore %2658 %2652
+       %2660 = OpAccessChain %_ptr_Private_int %obj %uint_0 %uint_9
+       %2661 = OpLoad %int %2660
+       %2662 = OpCompositeExtract %float %1770 1
+       %2663 = OpCompositeExtract %float %1770 1
+       %2664 = OpCompositeExtract %float %1770 1
+       %2665 = OpCompositeConstruct %v3float %2662 %2663 %2664
+       %2668 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2669 = OpLoad %float %2668
+       %2672 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2672 %float_0
+       %2675 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2675 %2669
+       %2676 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %2677 = OpLoad %float %2676
+       %2680 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2681 = OpLoad %float %2680
+       %2684 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2684 %float_0
+       %2687 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2687 %2681
+       %2688 = OpCompositeExtract %float %2397 0
+       %2689 = OpCompositeExtract %float %2397 1
+       %2690 = OpCompositeConstruct %v2float %2688 %2689
+       %2693 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %2694 = OpLoad %float %2693
+       %2697 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2697 %float_0
+       %2700 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2700 %2694
+       %2701 = OpLoad %v3float %color
+               OpStore %color %1179
+               OpStore %color %2701
+       %2702 = OpCompositeExtract %float %1269 0
+       %2703 = OpCompositeExtract %float %1269 0
+       %2704 = OpCompositeConstruct %v2float %2702 %2703
+       %2705 = OpLoad %v2float %uv
+               OpStore %uv %1167
+               OpStore %uv %2705
+       %2708 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %2709 = OpLoad %float %2708
+       %2712 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2712 %float_0
+       %2715 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2715 %2709
+       %2716 = OpCompositeExtract %float %1167 0
+       %2717 = OpCompositeExtract %float %1167 0
+       %2718 = OpCompositeExtract %float %1167 1
+       %2719 = OpCompositeConstruct %v3float %2716 %2717 %2718
+       %2722 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %2723 = OpConvertSToF %float %2661
+       %2724 = OpFAdd %float %2723 %2677
+               OpStore %2722 %2724
+       %2727 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %2728 = OpLoad %float %2727
+       %2731 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2731 %float_0
+       %2734 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2734 %2728
+       %2735 = OpCompositeExtract %float %1895 1
+       %2736 = OpCompositeExtract %float %2524 0
+       %2737 = OpCompositeExtract %float %1895 0
+       %2738 = OpCompositeConstruct %v3float %2735 %2736 %2737
+       %2741 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %2742 = OpLoad %float %2741
+       %2745 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2745 %float_0
+       %2748 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2748 %2742
+               OpBranch %2632
+       %2632 = OpLabel
+       %2751 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2752 = OpLoad %float %2751
+       %2755 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2755 %float_0
+       %2758 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2758 %2752
+       %2759 = OpLoad %v3float %color
+       %2762 = OpAccessChain %_ptr_Function_float %uv %int_0
+       %2763 = OpLoad %float %2762
+       %2766 = OpAccessChain %_ptr_Function_float %uv %int_0
+               OpStore %2766 %float_0
+       %2769 = OpAccessChain %_ptr_Function_float %uv %int_0
+               OpStore %2769 %2763
+       %2770 = OpCompositeExtract %float %1195 0
+       %2771 = OpCompositeExtract %float %1187 0
+       %2772 = OpCompositeExtract %float %1187 1
+       %2773 = OpCompositeConstruct %v3float %2770 %2771 %2772
+       %2774 = OpExtInst %v3float %2629 Normalize %2759
+       %2777 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %2778 = OpLoad %float %2777
+       %2781 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2781 %float_0
+       %2784 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2784 %2778
+       %2785 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %2785
+       %2786 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %2786
+       %2789 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %2790 = OpLoad %float %2789
+       %2793 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2793 %float_0
+       %2796 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2796 %2790
+       %2797 = OpCompositeExtract %float %2471 1
+       %2798 = OpCompositeExtract %float %2773 1
+       %2799 = OpCompositeConstruct %v2float %2797 %2798
+       %2802 = OpAccessChain %_ptr_Function_float %color %uint_1
+       %2803 = OpLoad %float %2802
+       %2806 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2806 %float_0
+       %2809 = OpAccessChain %_ptr_Function_float %color %uint_1
+               OpStore %2809 %2803
+       %2810 = OpCompositeExtract %float %2774 0
+       %2811 = OpCompositeExtract %float %2774 1
+       %2812 = OpCompositeExtract %float %2774 2
+       %2813 = OpCompositeConstruct %v4float %2810 %2811 %2812 %float_1
+       %2816 = OpAccessChain %_ptr_Function_float %uv %uint_1
+       %2817 = OpLoad %float %2816
+       %2820 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2820 %float_0
+       %2823 = OpAccessChain %_ptr_Function_float %uv %uint_1
+               OpStore %2823 %2817
+       %2824 = OpCompositeExtract %float %35 1
+       %2825 = OpCompositeExtract %float %35 1
+       %2826 = OpCompositeExtract %float %2799 1
+       %2827 = OpCompositeConstruct %v3float %2824 %2825 %2826
+       %2830 = OpAccessChain %_ptr_Function_float %uv %uint_0
+       %2831 = OpLoad %float %2830
+       %2834 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2834 %float_0
+       %2837 = OpAccessChain %_ptr_Function_float %uv %uint_0
+               OpStore %2837 %2831
+               OpStore %x_GLF_color %2813
+       %2838 = OpLoad %QuicksortObject %obj
+               OpStore %obj %122
+               OpStore %obj %2838
+       %2839 = OpCompositeExtract %float %2813 3
+       %2840 = OpCompositeExtract %float %2813 1
+       %2841 = OpCompositeExtract %float %2189 0
+       %2842 = OpCompositeConstruct %v3float %2839 %2840 %2841
+       %2845 = OpAccessChain %_ptr_Function_float %color %uint_0
+       %2846 = OpLoad %float %2845
+       %2849 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2849 %float_0
+       %2852 = OpAccessChain %_ptr_Function_float %color %uint_0
+               OpStore %2852 %2846
                OpReturn
                OpFunctionEnd

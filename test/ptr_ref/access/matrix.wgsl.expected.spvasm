@@ -37,7 +37,7 @@
           %4 = OpLabel
           %m = OpVariable %_ptr_Function_mat3v3float Function %23
                OpStore %m %20
-         %28 = OpAccessChain %_ptr_Function_v3float %m %int_1
-               OpStore %28 %30
+         %29 = OpAccessChain %_ptr_Function_v3float %m %int_1
+               OpStore %29 %30
                OpReturn
                OpFunctionEnd
