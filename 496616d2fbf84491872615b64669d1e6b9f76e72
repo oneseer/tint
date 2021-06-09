@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cb4215d_3cef071d",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T08:39:31Z",
+      "side": 1,
+      "message": "If we do this, I\u0027d suggest renaming the structure OverridableConstant.",
+      "parentUuid": "c34bf12f_21784e0c",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "496616d2fbf84491872615b64669d1e6b9f76e72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2256b13_224f744d",
         "filename": "src/inspector/entry_point.h",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-08T20:04:14Z",
       "side": 1,
       "message": "As mentioned above, I don\u0027t think we need to plan for this sort of expansion, unless you have uses cases in mind?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 29
+      },
+      "revId": "496616d2fbf84491872615b64669d1e6b9f76e72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c411591d_572203ef",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T08:39:31Z",
+      "side": 1,
+      "message": "Again, this field should probably be called overridable_constant.",
+      "parentUuid": "b2256b13_224f744d",
       "range": {
         "startLine": 83,
         "startChar": 0,
