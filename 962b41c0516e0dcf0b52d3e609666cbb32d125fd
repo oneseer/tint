@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80661e9a_56b68123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-06-09T03:56:58Z",
+      "side": 1,
+      "message": "Simple change. I removed other intrinsics that didn’t go into spec awhile back - I guess I missed this one.",
+      "revId": "962b41c0516e0dcf0b52d3e609666cbb32d125fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
