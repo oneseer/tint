@@ -51,6 +51,24 @@
       "parentUuid": "1adc14c7_cbf67250",
       "revId": "d777bbf0e9701332f032921f27b8d9574a2b8f28",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "655d7cb3_919f03a7",
+        "filename": "test/intrinsics/gen/frexp/fb15f9.wgsl.expected.hlsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-09T10:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f17333f_2d425158",
+      "revId": "d777bbf0e9701332f032921f27b8d9574a2b8f28",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
