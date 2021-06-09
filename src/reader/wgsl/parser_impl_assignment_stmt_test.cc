@@ -19,6 +19,23 @@ namespace reader {
 namespace wgsl {
 namespace {
 
+const diag::Formatter::Style formatter_style{
+    /* print_file: */ true, /* print_severity: */ true,
+    /* print_line: */ true, /* print_newline_at_end: */ false};
+
+TEST_F(ParserImplTest, AssignmentStmt_InvalidRHS_IntrinsicFunctionName) {
+  std::string source = "normalize = 5;";
+  std::string expected =
+      "test.wgsl:1:1 error: statement found outside of function body\n"
+      "normalize = 5;\n"
+      "^^^^^^^^^\n";
+  auto p = parser(source);
+  EXPECT_EQ(false, p->Parse());
+  auto diagnostics = p->builder().Diagnostics();
+  EXPECT_EQ(true, diagnostics.contains_errors());
+  EXPECT_EQ(expected, diag::Formatter(formatter_style).format(diagnostics));
+}
+
 TEST_F(ParserImplTest, AssignmentStmt_Parses_ToVariable) {
   auto p = parser("a = 123");
   auto e = p->assignment_stmt();
