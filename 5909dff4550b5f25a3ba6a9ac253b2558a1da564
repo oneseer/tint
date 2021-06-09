@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dede457d_9e065f1f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-09T21:58:53Z",
+      "side": 1,
+      "message": "Yeah, it was maybe a bit of a hack, and did indeed break validation some cases. I\u0027ve another resolver test so this doesn\u0027t break in the future.\n\nI\u0027ve tweaked the transform to avoid the need for this. It\u0027ll probably need another `DisableValidationDecoration` in the future when we start validating pointer storage classes on parameters.",
+      "parentUuid": "675cc2a8_510c8879",
+      "range": {
+        "startLine": 477,
+        "startChar": 6,
+        "endLine": 478,
+        "endChar": 46
+      },
+      "revId": "5909dff4550b5f25a3ba6a9ac253b2558a1da564",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00c05e81_870c8948",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-06-09T09:25:44Z",
       "side": 1,
       "message": "We seem to be missing tests for the new functionality here.",
+      "revId": "5909dff4550b5f25a3ba6a9ac253b2558a1da564",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abee108_91150be6",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-09T21:58:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00c05e81_870c8948",
       "revId": "5909dff4550b5f25a3ba6a9ac253b2558a1da564",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
