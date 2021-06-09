@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05ae215d_b2917966",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2184,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-09T20:04:34Z",
+      "side": 1,
+      "message": "Might need to make this a loop to unwrap multiple levels of indirection (or run Simplify in the sanitizer)?\n\nThis sort of thing is not working with this patch:\n```\nlet len \u003d arrayLength(\u0026*\u0026(x.a));\n```",
+      "range": {
+        "startLine": 2182,
+        "startChar": 0,
+        "endLine": 2184,
+        "endChar": 7
+      },
+      "revId": "6679d5ab49c696e03e1b147841eb3bfa879af33f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
