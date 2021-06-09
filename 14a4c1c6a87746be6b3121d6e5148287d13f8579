@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "359901d0_09f8f7b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T14:37:30Z",
+      "side": 1,
+      "message": "Ah, I see it, thanks.",
+      "parentUuid": "fa460fc3_2add2907",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "14a4c1c6a87746be6b3121d6e5148287d13f8579",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "98ffcd11_13fe573f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
