@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675cc2a8_510c8879",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T09:25:44Z",
+      "side": 1,
+      "message": "I\u0027m a little bit confused by this change.\n\n\u003e https://www.w3.org/TR/WGSL/#function-scope-variables\n\nFor a variable declared in function scope:\n* The variable is always in the function storage class.\n* The storage decoration is optional.\n* The store type must be an atomic-free plain type.\n\nSo, if my understanding is correct here, validation should prevent a texture / sampler from being placed into a function-scope var, but that\u0027s seemingly what your comment is suggesting.",
+      "range": {
+        "startLine": 477,
+        "startChar": 6,
+        "endLine": 478,
+        "endChar": 46
+      },
+      "revId": "5909dff4550b5f25a3ba6a9ac253b2558a1da564",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c05e81_870c8948",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T09:25:44Z",
+      "side": 1,
+      "message": "We seem to be missing tests for the new functionality here.",
+      "revId": "5909dff4550b5f25a3ba6a9ac253b2558a1da564",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
