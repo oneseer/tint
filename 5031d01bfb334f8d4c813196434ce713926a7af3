@@ -39,6 +39,30 @@
       },
       "revId": "5031d01bfb334f8d4c813196434ce713926a7af3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4ba06d_8afde016",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T09:11:18Z",
+      "side": 1,
+      "message": "Ah, I now see this is done in the resolving of those types.",
+      "parentUuid": "8dd39c1e_fc8155af",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 55
+      },
+      "revId": "5031d01bfb334f8d4c813196434ce713926a7af3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
