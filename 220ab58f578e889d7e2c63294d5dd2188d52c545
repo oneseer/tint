@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca7e6312_6a3180ee",
+        "filename": "src/reader/wgsl/parser_impl_assignment_stmt_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T19:54:00Z",
+      "side": 1,
+      "message": "These are good test cases, but the validation logic here is in the wrong place - it should be performed by the resolver, even if currently there\u0027s no way to trigger these with the WGSL parser.\n\nThe WGSL parser should not be attempting to track types as the single-pass approach is not going to work if we allow out-of-order declarations at the module scope (being discussed with the WG). It\u0027s also pointless duplicate work between the parser and resolver, and features in the resolver will also benefit the SPIR-V parser and fuzzing efforts.\n\nAs such, this type tracking behaviour will be removed from the WGSL parser (crbug.com/tint/888), probably after OT.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "220ab58f578e889d7e2c63294d5dd2188d52c545",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
