@@ -22,6 +22,30 @@
       },
       "revId": "6679d5ab49c696e03e1b147841eb3bfa879af33f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a6ccdcd_9cb44e5f",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2184,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T20:09:06Z",
+      "side": 1,
+      "message": "Good catch. Will fix tomorrow.",
+      "parentUuid": "05ae215d_b2917966",
+      "range": {
+        "startLine": 2182,
+        "startChar": 0,
+        "endLine": 2184,
+        "endChar": 7
+      },
+      "revId": "6679d5ab49c696e03e1b147841eb3bfa879af33f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
