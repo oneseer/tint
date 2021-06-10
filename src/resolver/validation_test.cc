@@ -703,6 +703,69 @@ TEST_F(ResolverValidationTest, OffsetAndAlignAndSizeDecoration) {
 }
 
 TEST_F(ResolverValidationTest,
+       Expr_Constructor_Array_ScalarArgumentTypeMismatch) {
+  // array<f32, 1>(1);
+  auto* tc = array<f32, 1>(
+      create<ast::ScalarConstructorExpression>(Source{{12, 34}}, Literal(1)));
+  WrapInFunction(tc);
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "Array");
+}
+
+TEST_F(ResolverValidationTest, Expr_Constructor_Array_TooFewElements) {
+  // array<i32, 4>(1, 2, 3);
+  SetSource(Source::Location({12, 34}));
+  auto* tc =
+      array<i32, 4>(create<ast::ScalarConstructorExpression>(Literal(1)),
+                    create<ast::ScalarConstructorExpression>(Literal(2)),
+                    create<ast::ScalarConstructorExpression>(Literal(3)));
+  WrapInFunction(tc);
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "12:34 error: array constructor has too few elements: expected 4, "
+            "found 3");
+}
+
+TEST_F(ResolverValidationTest, Expr_Constructor_Array_TooManyElements) {
+  // array<i32, 4>(1, 2, 3, 4, 5);
+  SetSource(Source::Location({12, 34}));
+  auto* tc =
+      array<i32, 4>(create<ast::ScalarConstructorExpression>(Literal(1)),
+                    create<ast::ScalarConstructorExpression>(Literal(2)),
+                    create<ast::ScalarConstructorExpression>(Literal(3)),
+                    create<ast::ScalarConstructorExpression>(Literal(4)),
+                    create<ast::ScalarConstructorExpression>(Literal(5)));
+  WrapInFunction(tc);
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "12:34 error: array constructor has too few "
+            "elements: expected 4, "
+            "found 5");
+}
+
+TEST_F(ResolverValidationTest, Expr_Constructor_Array_Runtime) {
+  // array<f32>(1);
+  auto* tc = array<i32>(
+      create<ast::ScalarConstructorExpression>(Source{{12, 34}}, Literal(1)));
+  WrapInFunction(tc);
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "error: cannot init a runtime-sized array");
+}
+
+TEST_F(ResolverValidationTest, Expr_Constructor_Array_RuntimeZeroValue) {
+  // array<f32>();
+  auto* tc = array<i32>();
+  WrapInFunction(tc);
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "error: cannot init a runtime-sized array");
+}
+
+TEST_F(ResolverValidationTest,
        Expr_Constructor_Vec2F32_Error_ScalarArgumentTypeMismatch) {
   auto* tc = vec2<f32>(
       create<ast::ScalarConstructorExpression>(Source{{12, 34}}, Literal(1)),
