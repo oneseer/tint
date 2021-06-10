@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b88dd0ad_db325850",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-10T17:19:51Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "d3ef2923e42b8994f1e8f12fa9db723b7b261e4a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e614e7d3_e11385a8",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-10T17:19:51Z",
+      "side": 1,
+      "message": "nit: I was puzzled why this has two cases.\n\nI guess the \"then\" clause is for user-defined functions, and the \"else\" clause is for intrinsics (or built-in functions), which themselves don\u0027t appear in function_calls_.\n\nThis could use a comment.",
+      "revId": "d3ef2923e42b8994f1e8f12fa9db723b7b261e4a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "127f894c_5009e92a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-10T17:19:51Z",
+      "side": 1,
+      "message": "nit: I\u0027d be a little more defensive, and error out with ICE if intrinsic is nullptr.",
+      "revId": "d3ef2923e42b8994f1e8f12fa9db723b7b261e4a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
