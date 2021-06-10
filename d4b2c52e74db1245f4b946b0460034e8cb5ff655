@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ea4fbb_2c24484e",
+        "filename": "src/reader/wgsl/parser_impl_assignment_stmt_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-10T11:58:27Z",
+      "side": 1,
+      "message": "All other tests that check the ^^^^ highlight ranges live in src/reader/wgsl/parser_impl_error_msg_test.cc, so this should probably go there.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "d4b2c52e74db1245f4b946b0460034e8cb5ff655",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
