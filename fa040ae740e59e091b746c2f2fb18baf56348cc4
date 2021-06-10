@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab87b7e_67f3e64d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-10T21:55:47Z",
+      "side": 1,
+      "message": "Rebased onto a slight cleanup to this transform to avoid generating unnecessary pointers. This patch now passes textures/samples by value to functions that need them, rather than as pointers.",
+      "revId": "fa040ae740e59e091b746c2f2fb18baf56348cc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
