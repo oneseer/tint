@@ -3,8 +3,8 @@
 using namespace metal;
 struct S {
 };
-struct tint_array_wrapper_0 {
-  float array[4];
+struct tint_array_wrapper {
+  float arr[4];
 };
 
 kernel void tint_symbol() {
@@ -24,8 +24,8 @@ kernel void tint_symbol() {
   thread float4* const tint_symbol_15 = &(tint_symbol_16);
   thread float2x3 tint_symbol_18 = float2x3();
   thread float2x3* const tint_symbol_17 = &(tint_symbol_18);
-  thread tint_array_wrapper_0 tint_symbol_20 = {};
-  thread tint_array_wrapper_0* const tint_symbol_19 = &(tint_symbol_20);
+  thread tint_array_wrapper tint_symbol_20 = {.arr={}};
+  thread tint_array_wrapper* const tint_symbol_19 = &(tint_symbol_20);
   thread S tint_symbol_22 = {};
   thread S* const tint_symbol_21 = &(tint_symbol_22);
   *(tint_symbol_3) = bool();
@@ -36,7 +36,7 @@ kernel void tint_symbol() {
   *(tint_symbol_13) = uint3();
   *(tint_symbol_15) = float4();
   *(tint_symbol_17) = float2x3();
-  tint_array_wrapper_0 const tint_symbol_1 = {};
+  tint_array_wrapper const tint_symbol_1 = {.arr={}};
   *(tint_symbol_19) = tint_symbol_1;
   S const tint_symbol_2 = {};
   *(tint_symbol_21) = tint_symbol_2;
