@@ -33,6 +33,24 @@
       "message": "I\u0027d have preferred these split up into smaller tests.",
       "revId": "5b3ad28a12e85163f92eba58363f7c6cfb1a7de4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17df4bf_f04aa489",
+        "filename": "test/var/splat.wgsl",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-10T13:21:50Z",
+      "side": 1,
+      "message": "Yeah, I know, but am a bit on the fence for these tests. Splitting them into physically separate files means we can\u0027t easily see all the tests at once. It also means you often repeat yourself in the tests (can\u0027t easily share code). I understand the advantage of being able to see per-file errors in the test-all.sh output, but I\u0027m still not 100% sold on the granularity. For now, I\u0027ll keep as is, and we can revisit later.",
+      "parentUuid": "152f3956_ce34d784",
+      "revId": "5b3ad28a12e85163f92eba58363f7c6cfb1a7de4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
