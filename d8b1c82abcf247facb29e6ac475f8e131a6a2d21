@@ -22,6 +22,30 @@
       },
       "revId": "d8b1c82abcf247facb29e6ac475f8e131a6a2d21",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd024ed7_78c96392",
+        "filename": "src/transform/msl_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-10T17:44:00Z",
+      "side": 1,
+      "message": "Agreed. This is an invalid test case.\n\nYou can\u0027t copy textures and samplers into let-declared constants like this.\n\nYes, you currently can do:\n    let t_ \u003d \u0026t;\n    ignore(textureDimensions(*t_))\n    \nI talked to Alan about banning even that case too. He\u0027ll raise it.\nCL C and MSL both disallow any handling of textures and samplers except at function param and function call arg. Given that we can\u0027t make arrays of these things, that would be a sensible path for WGSL MVP.",
+      "parentUuid": "1a383cc7_75d143fd",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 13
+      },
+      "revId": "d8b1c82abcf247facb29e6ac475f8e131a6a2d21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
