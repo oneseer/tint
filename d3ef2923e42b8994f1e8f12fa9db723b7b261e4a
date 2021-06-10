@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c73bfb_f4d4d7e6",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-10T17:45:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e614e7d3_e11385a8",
+      "revId": "d3ef2923e42b8994f1e8f12fa9db723b7b261e4a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "127f894c_5009e92a",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-06-10T17:19:51Z",
       "side": 1,
       "message": "nit: I\u0027d be a little more defensive, and error out with ICE if intrinsic is nullptr.",
+      "revId": "d3ef2923e42b8994f1e8f12fa9db723b7b261e4a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb263ec_a4dbc201",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-10T17:45:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "127f894c_5009e92a",
       "revId": "d3ef2923e42b8994f1e8f12fa9db723b7b261e4a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
