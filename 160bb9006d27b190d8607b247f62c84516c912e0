@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb1b2b6_79ca99fc",
+        "filename": "src/writer/hlsl/generator_impl_sanitizer_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-10T17:33:12Z",
+      "side": 1,
+      "message": "Nice. This appeared exactly as I wondered if it was going to be tested.",
+      "revId": "160bb9006d27b190d8607b247f62c84516c912e0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
