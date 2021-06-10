@@ -1,0 +1,27 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct tint_symbol {
+  float4 value [[position]];
+};
+
+void textureSampleCompareLevel_011a8f() {
+  float res = arg_0.sample_compare(arg_1, float2(), 1, 1.0f, level(0), int2());
+}
+
+vertex tint_symbol vertex_main() {
+  textureSampleCompareLevel_011a8f();
+  tint_symbol const tint_symbol_1 = {.value=float4()};
+  return tint_symbol_1;
+}
+
+fragment void fragment_main() {
+  textureSampleCompareLevel_011a8f();
+  return;
+}
+
+kernel void compute_main() {
+  textureSampleCompareLevel_011a8f();
+  return;
+}
+
