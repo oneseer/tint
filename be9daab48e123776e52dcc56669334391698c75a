@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843bd06d_23487267",
+        "filename": "src/writer/spirv/builder_constructor_expression_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-11T02:34:02Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be: array\u003cvec2\u003cf32\u003e, 2\u003e ?",
+      "range": {
+        "startLine": 1173,
+        "startChar": 16,
+        "endLine": 1173,
+        "endChar": 29
+      },
+      "revId": "be9daab48e123776e52dcc56669334391698c75a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
