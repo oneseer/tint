@@ -24,12 +24,18 @@
 #include "src/sem/function.h"
 #include "src/sem/statement.h"
 #include "src/sem/variable.h"
+#include "src/transform/array_length_from_uniform.h"
 #include "src/transform/canonicalize_entry_point_io.h"
 #include "src/transform/external_texture_transform.h"
+#include "src/transform/inline_pointer_lets.h"
 #include "src/transform/manager.h"
 #include "src/transform/pad_array_elements.h"
 #include "src/transform/promote_initializers_to_const_var.h"
+#include "src/transform/simplify.h"
 #include "src/transform/wrap_arrays_in_structs.h"
+
+TINT_INSTANTIATE_TYPEINFO(tint::transform::Msl::Config);
+TINT_INSTANTIATE_TYPEINFO(tint::transform::Msl::Result);
 
 namespace tint {
 namespace transform {
@@ -37,17 +43,44 @@ namespace transform {
 Msl::Msl() = default;
 Msl::~Msl() = default;
 
-Output Msl::Run(const Program* in, const DataMap&) {
+Output Msl::Run(const Program* in, const DataMap& inputs) {
   Manager manager;
-  DataMap data;
+  DataMap internal_inputs;
+
+  auto* cfg = inputs.Get<Config>();
+
+  // Build the config for the array length transform.
+  uint32_t array_length_ubo_index = 30;
+  if (cfg) {
+    array_length_ubo_index = cfg->array_length_ubo_index;
+  }
+  auto array_length_from_uniform_cfg = ArrayLengthFromUniform::Config(
+      sem::BindingPoint{0, array_length_ubo_index});
+
+  // Use the SSBO binding numbers as the indices for the array length lookups.
+  for (auto* var : in->AST().GlobalVariables()) {
+    auto* sem_var = in->Sem().Get(var);
+    if (sem_var->StorageClass() == ast::StorageClass::kStorage) {
+      array_length_from_uniform_cfg.bindpoint_to_length_index.emplace(
+          sem_var->BindingPoint(), sem_var->BindingPoint().binding);
+    }
+  }
+
   manager.Add<CanonicalizeEntryPointIO>();
   manager.Add<ExternalTextureTransform>();
   manager.Add<PromoteInitializersToConstVar>();
   manager.Add<WrapArraysInStructs>();
   manager.Add<PadArrayElements>();
-  data.Add<CanonicalizeEntryPointIO::Config>(
+  manager.Add<InlinePointerLets>();
+  manager.Add<Simplify>();
+  // ArrayLengthFromUniform must come after InlinePointerLets and Simplify, as
+  // it assumes that the form of the array length argument is &var.array.
+  manager.Add<ArrayLengthFromUniform>();
+  internal_inputs.Add<ArrayLengthFromUniform::Config>(
+      std::move(array_length_from_uniform_cfg));
+  internal_inputs.Add<CanonicalizeEntryPointIO::Config>(
       CanonicalizeEntryPointIO::BuiltinStyle::kParameter);
-  auto out = manager.Run(in, data);
+  auto out = manager.Run(in, internal_inputs);
   if (!out.program.IsValid()) {
     return out;
   }
@@ -58,7 +91,10 @@ Output Msl::Run(const Program* in, const DataMap&) {
   // storage class(es) as transform options.
   HandleModuleScopeVariables(ctx);
   ctx.Clone();
-  return Output{Program(std::move(builder))};
+
+  auto result = std::make_unique<Result>(
+      out.data.Get<ArrayLengthFromUniform::Result>()->needs_array_lengths);
+  return Output{Program(std::move(builder)), std::move(result)};
 }
 
 void Msl::HandleModuleScopeVariables(CloneContext& ctx) const {
@@ -169,9 +205,9 @@ void Msl::HandleModuleScopeVariables(CloneContext& ctx) const {
                   ctx.dst->ID(),
                   ast::DisabledValidation::kFunctionVarStorageClass);
           auto* constructor = ctx.Clone(var->Declaration()->constructor());
-          auto* local_var = ctx.dst->Var(new_var_symbol, store_type,
-                                   var->StorageClass(), constructor,
-                                   ast::DecorationList{disable_validation});
+          auto* local_var = ctx.dst->Var(
+              new_var_symbol, store_type, var->StorageClass(), constructor,
+              ast::DecorationList{disable_validation});
           ctx.InsertFront(func_ast->body()->statements(),
                           ctx.dst->Decl(local_var));
         }
@@ -232,6 +268,15 @@ void Msl::HandleModuleScopeVariables(CloneContext& ctx) const {
     }
   }
 }
+
+Msl::Config::Config(uint32_t array_length_ubo_idx)
+    : array_length_ubo_index(array_length_ubo_idx) {}
+Msl::Config::Config(const Config&) = default;
+Msl::Config::~Config() = default;
+
+Msl::Result::Result(bool needs_arr_len) : needs_array_lengths(needs_arr_len) {}
+Msl::Result::Result(const Result&) = default;
+Msl::Result::~Result() = default;
 
 }  // namespace transform
 }  // namespace tint
