@@ -1169,7 +1169,7 @@ TEST_F(SpvBuilderConstructorTest, CommonInitializer_Array_VecArray) {
   // different OpConstantComposite instructions.
   // crbug.com/tint/777
   auto* a1 = array<f32, 2>(1.0f, 2.0f);
-  auto* a2 = array<f32, 2>(vec2<f32>(1.0f, 2.0f), vec2<f32>(1.0f, 2.0f));
+  auto* a2 = vec2<f32>(1.0f, 2.0f);
   ast::StatementList stmts = {
       WrapInStatement(a1),
       WrapInStatement(a2),
@@ -1179,7 +1179,7 @@ TEST_F(SpvBuilderConstructorTest, CommonInitializer_Array_VecArray) {
 
   b.push_function(Function{});
   EXPECT_EQ(b.GenerateExpression(a1), 7u);
-  EXPECT_EQ(b.GenerateExpression(a2), 10u);
+  EXPECT_EQ(b.GenerateExpression(a2), 9u);
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %3 = OpTypeInt 32 0
@@ -1190,7 +1190,6 @@ TEST_F(SpvBuilderConstructorTest, CommonInitializer_Array_VecArray) {
 %7 = OpConstantComposite %1 %5 %6
 %8 = OpTypeVector %2 2
 %9 = OpConstantComposite %8 %5 %6
-%10 = OpConstantComposite %1 %9 %9
 )");
 }
 
