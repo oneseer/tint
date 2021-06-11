@@ -34,6 +34,24 @@
       "parentUuid": "86a033ba_bca9b7be",
       "revId": "ad1362fdd5f9191bcac01e6ee0c7629773ddecfd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522ebabc_fdb789de",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-11T17:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58da5b91_63cf04e5",
+      "revId": "ad1362fdd5f9191bcac01e6ee0c7629773ddecfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
