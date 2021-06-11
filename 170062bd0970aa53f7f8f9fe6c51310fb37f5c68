@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09593d0_58b9debd",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-11T16:34:48Z",
+      "side": 1,
+      "message": "The HLSL documentation doesn\u0027t clearly say the \u0026 operator works on vector-of-uint.\n\nhttps://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-operators#bitwise-operators\n\nI presume this will be validated by fxc and dxc runs.\n\nI *might* be happier writing the vector-construction directly:\n\n   uint\u003cwidth\u003e(mask)\n   \nBut fine if the existing code works.",
+      "range": {
+        "startLine": 705,
+        "startChar": 11,
+        "endLine": 705,
+        "endChar": 12
+      },
+      "revId": "170062bd0970aa53f7f8f9fe6c51310fb37f5c68",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
