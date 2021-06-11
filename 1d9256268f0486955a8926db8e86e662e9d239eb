@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f18b598_fb7eb202",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-11T21:01:15Z",
+      "side": 1,
+      "message": "This gets modified in the next CL.  Sorry for the noise.",
+      "revId": "1d9256268f0486955a8926db8e86e662e9d239eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
