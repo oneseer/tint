@@ -24,10 +24,13 @@
 #include "src/sem/function.h"
 #include "src/sem/statement.h"
 #include "src/sem/variable.h"
+#include "src/transform/array_length_from_uniform.h"
 #include "src/transform/canonicalize_entry_point_io.h"
 #include "src/transform/external_texture_transform.h"
+#include "src/transform/inline_pointer_lets.h"
 #include "src/transform/manager.h"
 #include "src/transform/promote_initializers_to_const_var.h"
+#include "src/transform/simplify.h"
 
 namespace tint {
 namespace transform {
@@ -41,6 +44,11 @@ Output Msl::Run(const Program* in, const DataMap&) {
   manager.Add<CanonicalizeEntryPointIO>();
   manager.Add<ExternalTextureTransform>();
   manager.Add<PromoteInitializersToConstVar>();
+  manager.Add<InlinePointerLets>();
+  manager.Add<Simplify>();
+  // ArrayLengthFromUniform must come after InlinePointerLets and Simplify, as
+  // it assumes that the form of the array length argument is &var.array.
+  manager.Add<ArrayLengthFromUniform>();
   data.Add<CanonicalizeEntryPointIO::Config>(
       CanonicalizeEntryPointIO::BuiltinStyle::kParameter);
   auto out = manager.Run(in, data);
@@ -165,9 +173,9 @@ void Msl::HandleModuleScopeVariables(CloneContext& ctx) const {
                   ctx.dst->ID(),
                   ast::DisabledValidation::kFunctionVarStorageClass);
           auto* constructor = ctx.Clone(var->Declaration()->constructor());
-          auto* local_var = ctx.dst->Var(new_var_symbol, store_type,
-                                   var->StorageClass(), constructor,
-                                   ast::DecorationList{disable_validation});
+          auto* local_var = ctx.dst->Var(
+              new_var_symbol, store_type, var->StorageClass(), constructor,
+              ast::DecorationList{disable_validation});
           ctx.InsertFront(func_ast->body()->statements(),
                           ctx.dst->Decl(local_var));
         }
