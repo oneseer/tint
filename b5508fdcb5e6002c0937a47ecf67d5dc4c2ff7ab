@@ -16,6 +16,24 @@
       "message": "This test fails currently. Will be fixed before Merge.",
       "revId": "b5508fdcb5e6002c0937a47ecf67d5dc4c2ff7ab",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "608835f0_5b00c42b",
+        "filename": "src/writer/spirv/builder_constructor_expression_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-11T15:04:49Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "62252aa0_8a430816",
+      "revId": "b5508fdcb5e6002c0937a47ecf67d5dc4c2ff7ab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
