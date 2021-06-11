@@ -22,6 +22,30 @@
       },
       "revId": "170062bd0970aa53f7f8f9fe6c51310fb37f5c68",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71e0027_dc5383ee",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-11T17:37:13Z",
+      "side": 1,
+      "message": "I believe this is fine:\nFXC: http://shader-playground.timjones.io/675562c99e3c7dcc0699ccea870471bc\nDXC: http://shader-playground.timjones.io/e8905a40f379e19b81b46ad25e5a300d",
+      "parentUuid": "b09593d0_58b9debd",
+      "range": {
+        "startLine": 705,
+        "startChar": 11,
+        "endLine": 705,
+        "endChar": 12
+      },
+      "revId": "170062bd0970aa53f7f8f9fe6c51310fb37f5c68",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
