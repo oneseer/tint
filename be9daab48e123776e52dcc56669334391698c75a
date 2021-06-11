@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4089d056_b0ea889e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-11T10:31:05Z",
+      "side": 1,
+      "message": "Please can we have some tests?",
+      "range": {
+        "startLine": 1858,
+        "startChar": 6,
+        "endLine": 1858,
+        "endChar": 28
+      },
+      "revId": "be9daab48e123776e52dcc56669334391698c75a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d4ad31_3c51df8e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-11T10:31:05Z",
+      "side": 1,
+      "message": "These checks should be unnecessary. If any of the element types are different, then you\u0027d have already hit the `value_type !\u003d elem_type` condition and returned false.",
+      "range": {
+        "startLine": 1866,
+        "startChar": 4,
+        "endLine": 1897,
+        "endChar": 5
+      },
+      "revId": "be9daab48e123776e52dcc56669334391698c75a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "843bd06d_23487267",
         "filename": "src/writer/spirv/builder_constructor_expression_test.cc",
         "patchSetId": 3
@@ -14,6 +60,30 @@
       "writtenOn": "2021-06-11T02:34:02Z",
       "side": 1,
       "message": "Shouldn\u0027t this be: array\u003cvec2\u003cf32\u003e, 2\u003e ?",
+      "range": {
+        "startLine": 1173,
+        "startChar": 16,
+        "endLine": 1173,
+        "endChar": 29
+      },
+      "revId": "be9daab48e123776e52dcc56669334391698c75a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d2a03b_a1110d24",
+        "filename": "src/writer/spirv/builder_constructor_expression_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-11T10:31:05Z",
+      "side": 1,
+      "message": "Possibly, but give the description, I *think* what was intended was vec2\u003cf32\u003e(1.0f, 2.0f)\n\nI\u0027ve created: https://dawn-review.googlesource.com/c/tint/+/54322",
+      "parentUuid": "843bd06d_23487267",
       "range": {
         "startLine": 1173,
         "startChar": 16,
