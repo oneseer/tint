@@ -1046,9 +1046,15 @@ bool FunctionEmitter::EmitEntryPointAsWrapper() {
           std::move(out_decos));
       return_members.push_back(return_member);
 
+      ast::Expression* return_member_value =
+          create<ast::IdentifierExpression>(source, var_sym);
+      if (forced_store_type != store_type) {
+        // We need to cast from the variable store type to the member type.
+        return_member_value = create<ast::BitcastExpression>(
+            source, forced_store_type->Build(builder_), return_member_value);
+      }
       // Save the expression.
-      return_exprs.push_back(
-          create<ast::IdentifierExpression>(source, var_sym));
+      return_exprs.push_back(return_member_value);
     }
 
     // Create and register the result type.
