@@ -537,11 +537,11 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
   if (auto* intrinsic = call->Target()->As<sem::Intrinsic>()) {
     if (intrinsic->IsTexture()) {
       return EmitTextureCall(pre, out, expr, intrinsic);
-    }
-    if (intrinsic->Type() == sem::IntrinsicType::kSelect) {
+    } else if (intrinsic->Type() == sem::IntrinsicType::kSelect) {
       return EmitSelectCall(pre, out, expr);
-    }
-    if (intrinsic->Type() == sem::IntrinsicType::kFrexp) {
+    } else if (intrinsic->Type() == sem::IntrinsicType::kFma) {
+      return EmitFmaCall(pre, out, expr);
+    } else if (intrinsic->Type() == sem::IntrinsicType::kFrexp) {
       return EmitFrexpCall(pre, out, expr, intrinsic);
     } else if (intrinsic->Type() == sem::IntrinsicType::kIsNormal) {
       return EmitIsNormalCall(pre, out, expr, intrinsic);
@@ -629,6 +629,27 @@ bool GeneratorImpl::EmitSelectCall(std::ostream& pre,
     return false;
   }
 
+  return true;
+}
+
+bool GeneratorImpl::EmitFmaCall(std::ostream& pre,
+                                std::ostream& out,
+                                ast::CallExpression* expr) {
+  // WGSL: fma(a, b, c)
+  // HLSL: mad(c, a, b)
+  out << "mad(";
+  if (!EmitExpression(pre, out, expr->params()[2])) {
+    return false;
+  }
+  out << ", ";
+  if (!EmitExpression(pre, out, expr->params()[0])) {
+    return false;
+  }
+  out << ", ";
+  if (!EmitExpression(pre, out, expr->params()[1])) {
+    return false;
+  }
+  out << ")";
   return true;
 }
 
@@ -1186,7 +1207,6 @@ std::string GeneratorImpl::generate_builtin_name(
     case sem::IntrinsicType::kExp:
     case sem::IntrinsicType::kExp2:
     case sem::IntrinsicType::kFloor:
-    case sem::IntrinsicType::kFma:
     case sem::IntrinsicType::kFrexp:
     case sem::IntrinsicType::kLdexp:
     case sem::IntrinsicType::kLength:

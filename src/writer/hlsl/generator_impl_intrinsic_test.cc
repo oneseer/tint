@@ -217,7 +217,6 @@ INSTANTIATE_TEST_SUITE_P(
         IntrinsicData{IntrinsicType::kFaceForward, ParamType::kF32,
                       "faceforward"},
         IntrinsicData{IntrinsicType::kFloor, ParamType::kF32, "floor"},
-        IntrinsicData{IntrinsicType::kFma, ParamType::kF32, "fma"},
         IntrinsicData{IntrinsicType::kFract, ParamType::kF32, "frac"},
         IntrinsicData{IntrinsicType::kFwidth, ParamType::kF32, "fwidth"},
         IntrinsicData{IntrinsicType::kFwidthCoarse, ParamType::kF32, "fwidth"},
@@ -313,6 +312,16 @@ TEST_F(HlslGeneratorImplTest_Intrinsic, Modf_Vector) {
 
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
   EXPECT_THAT(result(), HasSubstr("modf(float3(0.0f, 0.0f, 0.0f), res)"));
+}
+
+TEST_F(HlslGeneratorImplTest_Intrinsic, Fma) {
+  auto* call = Call("fma", 1.0f, 2.0f, 3.0f);
+  WrapInFunction(call);
+
+  GeneratorImpl& gen = Build();
+
+  ASSERT_TRUE(gen.EmitExpression(pre, out, call)) << gen.error();
+  EXPECT_EQ(result(), "mad(3.0f, 1.0f, 2.0f)");
 }
 
 TEST_F(HlslGeneratorImplTest_Intrinsic, Frexp_Scalar_i32) {

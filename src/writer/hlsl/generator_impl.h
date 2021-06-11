@@ -142,6 +142,14 @@ class GeneratorImpl : public TextGenerator {
   bool EmitSelectCall(std::ostream& pre,
                       std::ostream& out,
                       ast::CallExpression* expr);
+  /// Handles generating a call to the `fma()` intrinsic
+  /// @param pre the preamble of the expression stream
+  /// @param out the output of the expression stream
+  /// @param expr the call expression
+  /// @returns true if the call expression is emitted
+  bool EmitFmaCall(std::ostream& pre,
+                   std::ostream& out,
+                   ast::CallExpression* expr);
   /// Handles generating a call to the `frexp()` intrinsic
   /// @param pre the preamble of the expression stream
   /// @param out the output of the expression stream
