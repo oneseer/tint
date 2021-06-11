@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab9c7da_c09d4247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-11T17:59:13Z",
+      "side": 1,
+      "message": "Nice!  It\u0027s a direct mapping.",
+      "revId": "bb8a26d08a7443e39849c4dd8eeaf09131d4a24e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
