@@ -34,11 +34,18 @@ fn main() {
 )";
 
   auto* expect = R"(
+[[block]]
+struct tint_symbol {
+  lengths : array<u32, 32>;
+};
+
+[[group(0), binding(30)]] var<uniform> tint_symbol_1 : tint_symbol;
+
 [[stage(compute)]]
 fn main() {
-  [[internal(disable_validation__function_var_storage_class)]] var<workgroup> tint_symbol : f32;
-  [[internal(disable_validation__function_var_storage_class)]] var<private> tint_symbol_1 : f32;
-  tint_symbol = tint_symbol_1;
+  [[internal(disable_validation__function_var_storage_class)]] var<workgroup> tint_symbol_2 : f32;
+  [[internal(disable_validation__function_var_storage_class)]] var<private> tint_symbol_3 : f32;
+  tint_symbol_2 = tint_symbol_3;
 }
 )";
 
@@ -73,25 +80,32 @@ fn main() {
 )";
 
   auto* expect = R"(
+[[block]]
+struct tint_symbol {
+  lengths : array<u32, 32>;
+};
+
+[[group(0), binding(30)]] var<uniform> tint_symbol_1 : tint_symbol;
+
 fn no_uses() {
 }
 
-fn bar(a : f32, b : f32, tint_symbol : ptr<private, f32>, tint_symbol_1 : ptr<workgroup, f32>) {
-  *(tint_symbol) = a;
-  *(tint_symbol_1) = b;
+fn bar(a : f32, b : f32, tint_symbol_2 : ptr<private, f32>, tint_symbol_3 : ptr<workgroup, f32>) {
+  *(tint_symbol_2) = a;
+  *(tint_symbol_3) = b;
 }
 
-fn foo(a : f32, tint_symbol_2 : ptr<private, f32>, tint_symbol_3 : ptr<workgroup, f32>) {
+fn foo(a : f32, tint_symbol_4 : ptr<private, f32>, tint_symbol_5 : ptr<workgroup, f32>) {
   let b : f32 = 2.0;
-  bar(a, b, tint_symbol_2, tint_symbol_3);
+  bar(a, b, tint_symbol_4, tint_symbol_5);
   no_uses();
 }
 
 [[stage(compute)]]
 fn main() {
-  [[internal(disable_validation__function_var_storage_class)]] var<private> tint_symbol_4 : f32;
-  [[internal(disable_validation__function_var_storage_class)]] var<workgroup> tint_symbol_5 : f32;
-  foo(1.0, &(tint_symbol_4), &(tint_symbol_5));
+  [[internal(disable_validation__function_var_storage_class)]] var<private> tint_symbol_6 : f32;
+  [[internal(disable_validation__function_var_storage_class)]] var<workgroup> tint_symbol_7 : f32;
+  foo(1.0, &(tint_symbol_6), &(tint_symbol_7));
 }
 )";
 
@@ -112,11 +126,18 @@ fn main() {
 )";
 
   auto* expect = R"(
+[[block]]
+struct tint_symbol {
+  lengths : array<u32, 32>;
+};
+
+[[group(0), binding(30)]] var<uniform> tint_symbol_1 : tint_symbol;
+
 [[stage(compute)]]
 fn main() {
-  [[internal(disable_validation__function_var_storage_class)]] var<private> tint_symbol : f32 = 1.0;
-  [[internal(disable_validation__function_var_storage_class)]] var<private> tint_symbol_1 : f32 = f32();
-  let x : f32 = (tint_symbol + tint_symbol_1);
+  [[internal(disable_validation__function_var_storage_class)]] var<private> tint_symbol_2 : f32 = 1.0;
+  [[internal(disable_validation__function_var_storage_class)]] var<private> tint_symbol_3 : f32 = f32();
+  let x : f32 = (tint_symbol_2 + tint_symbol_3);
 }
 )";
 
@@ -140,12 +161,19 @@ fn main() {
 )";
 
   auto* expect = R"(
+[[block]]
+struct tint_symbol {
+  lengths : array<u32, 32>;
+};
+
+[[group(0), binding(30)]] var<uniform> tint_symbol_1 : tint_symbol;
+
 [[stage(compute)]]
 fn main() {
-  [[internal(disable_validation__function_var_storage_class)]] var<private> tint_symbol : f32;
-  [[internal(disable_validation__function_var_storage_class)]] var<workgroup> tint_symbol_1 : f32;
-  let p_ptr : ptr<private, f32> = &(tint_symbol);
-  let w_ptr : ptr<workgroup, f32> = &(tint_symbol_1);
+  [[internal(disable_validation__function_var_storage_class)]] var<private> tint_symbol_2 : f32;
+  [[internal(disable_validation__function_var_storage_class)]] var<workgroup> tint_symbol_3 : f32;
+  let p_ptr : ptr<private, f32> = &(tint_symbol_2);
+  let w_ptr : ptr<workgroup, f32> = &(tint_symbol_3);
   let x : f32 = (*(p_ptr) + *(w_ptr));
   *(p_ptr) = x;
 }
@@ -161,12 +189,26 @@ TEST_F(MslTest, HandleModuleScopeVariables_UnusedVariables) {
 var<private> p : f32;
 var<workgroup> w : f32;
 
+[[block]]
+struct tint_symbol {
+  lengths : array<u32, 32>;
+};
+
+[[group(0), binding(30)]] var<uniform> tint_symbol_1 : tint_symbol;
+
 [[stage(compute)]]
 fn main() {
 }
 )";
 
   auto* expect = R"(
+[[block]]
+struct tint_symbol {
+  lengths : array<u32, 32>;
+};
+
+[[group(0), binding(30)]] var<uniform> tint_symbol_1 : tint_symbol;
+
 [[stage(compute)]]
 fn main() {
 }
@@ -192,6 +234,13 @@ fn main() {
 )";
 
   auto* expect = R"(
+[[block]]
+struct tint_symbol {
+  lengths : array<u32, 32>;
+};
+
+[[group(0), binding(30)]] var<uniform> tint_symbol_1 : tint_symbol;
+
 [[block]]
 struct S {
 };
@@ -221,10 +270,17 @@ fn main() {
 )";
 
   auto* expect = R"(
+[[block]]
+struct tint_symbol {
+  lengths : array<u32, 32>;
+};
+
+[[group(0), binding(30)]] var<uniform> tint_symbol_1 : tint_symbol;
+
 [[stage(compute)]]
-fn main([[group(0), binding(0), internal(disable_validation__entry_point_parameter)]] tint_symbol : texture_2d<f32>, [[group(0), binding(1), internal(disable_validation__entry_point_parameter)]] tint_symbol_1 : sampler) {
-  ignore(tint_symbol);
-  ignore(tint_symbol_1);
+fn main([[group(0), binding(0), internal(disable_validation__entry_point_parameter)]] tint_symbol_2 : texture_2d<f32>, [[group(0), binding(1), internal(disable_validation__entry_point_parameter)]] tint_symbol_3 : sampler) {
+  ignore(tint_symbol_2);
+  ignore(tint_symbol_3);
 }
 )";
 
@@ -260,24 +316,31 @@ fn main() {
 )";
 
   auto* expect = R"(
+[[block]]
+struct tint_symbol {
+  lengths : array<u32, 32>;
+};
+
+[[group(0), binding(30)]] var<uniform> tint_symbol_1 : tint_symbol;
+
 fn no_uses() {
 }
 
-fn bar(a : f32, b : f32, tint_symbol : texture_2d<f32>, tint_symbol_1 : sampler) {
-  ignore(tint_symbol);
-  ignore(tint_symbol_1);
+fn bar(a : f32, b : f32, tint_symbol_2 : texture_2d<f32>, tint_symbol_3 : sampler) {
+  ignore(tint_symbol_2);
+  ignore(tint_symbol_3);
 }
 
-fn foo(a : f32, tint_symbol_2 : texture_2d<f32>, tint_symbol_3 : sampler) {
+fn foo(a : f32, tint_symbol_4 : texture_2d<f32>, tint_symbol_5 : sampler) {
   let b : f32 = 2.0;
-  ignore(tint_symbol_2);
-  bar(a, b, tint_symbol_2, tint_symbol_3);
+  ignore(tint_symbol_4);
+  bar(a, b, tint_symbol_4, tint_symbol_5);
   no_uses();
 }
 
 [[stage(compute)]]
-fn main([[group(0), binding(0), internal(disable_validation__entry_point_parameter)]] tint_symbol_4 : texture_2d<f32>, [[group(0), binding(1), internal(disable_validation__entry_point_parameter)]] tint_symbol_5 : sampler) {
-  foo(1.0, tint_symbol_4, tint_symbol_5);
+fn main([[group(0), binding(0), internal(disable_validation__entry_point_parameter)]] tint_symbol_6 : texture_2d<f32>, [[group(0), binding(1), internal(disable_validation__entry_point_parameter)]] tint_symbol_7 : sampler) {
+  foo(1.0, tint_symbol_6, tint_symbol_7);
 }
 )";
 
