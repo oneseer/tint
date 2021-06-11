@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e12403_5180da98",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-11T15:09:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4089d056_b0ea889e",
+      "range": {
+        "startLine": 1858,
+        "startChar": 6,
+        "endLine": 1858,
+        "endChar": 28
+      },
+      "revId": "be9daab48e123776e52dcc56669334391698c75a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61d4ad31_3c51df8e",
