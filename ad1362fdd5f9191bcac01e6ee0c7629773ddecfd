@@ -16,6 +16,24 @@
       "message": "No.  the arg order is the same.\n\nhttps://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/mad",
       "revId": "ad1362fdd5f9191bcac01e6ee0c7629773ddecfd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58da5b91_63cf04e5",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-11T16:35:50Z",
+      "side": 1,
+      "message": "Weird. I\u0027m sure I checked this a few times. Will fix.",
+      "parentUuid": "86a033ba_bca9b7be",
+      "revId": "ad1362fdd5f9191bcac01e6ee0c7629773ddecfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
