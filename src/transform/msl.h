@@ -25,6 +25,38 @@ namespace transform {
 /// behavior.
 class Msl : public Transform {
  public:
+  /// Configuration options for the Msl sanitizer transform.
+  struct Config : public Castable<Data, transform::Data> {
+    /// Constructor
+    /// @param array_length_ubo_idx the index to use for the array length UBO
+    explicit Config(uint32_t array_length_ubo_idx);
+
+    /// Copy constructor
+    Config(const Config&);
+
+    /// Destructor
+    ~Config() override;
+
+    /// The index to use when generating a UBO to hold storage buffer lengths.
+    uint32_t array_length_ubo_index;
+  };
+
+  /// Information produced by the sanitizer that users may need to act on.
+  struct Result : public Castable<Result, transform::Data> {
+    /// Constructor
+    /// @param needs_ssbo_lengths True if the module uses arrayLength() builtins
+    explicit Result(bool needs_ssbo_lengths);
+
+    /// Copy constructor
+    Result(const Result&);
+
+    /// Destructor
+    ~Result() override;
+
+    /// True if the module uses arrayLength() builtins.
+    bool const needs_storage_buffer_lengths;
+  };
+
   /// Constructor
   Msl();
   ~Msl() override;
