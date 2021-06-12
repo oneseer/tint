@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf039503_22fd278c",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "I\u0027ve added a CLI argument to decide whether we want to record mutations.",
+      "parentUuid": "45620e0c_24203ae8",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "598f34a2_a9f29c16",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-05-25T10:01:18Z",
       "side": 1,
       "message": "We should test other output formats. How do the other tint fuzzers account for this in their `LLVMFuzzerTestOneInput` function?",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c1748f_d58ccf72",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Added a CLI argument for that.",
+      "parentUuid": "598f34a2_a9f29c16",
       "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaeffd10_227cb763",
+        "filename": "fuzzers/tint_ast_fuzzer/mt_rng.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c955e722_c949d4f9",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ef80870_f48a7746",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-05-25T10:01:18Z",
       "side": 1,
       "message": "Include \u003ccassert\u003e",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1efc085_40bbc109",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ef80870_f48a7746",
       "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -103,6 +175,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1904b6e0_0018e5f5",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b38b0675_2a021fdb",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd9ab6b2_e653b236",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-05-25T10:01:18Z",
       "side": 1,
       "message": "Does having `MutationList` appear outside the class fit with what the tint codebase does elsewhere? Fine if so.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc462663_7627f971",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Yes, they have `FunctionList` and `VariableList` if I recall correctly.",
+      "parentUuid": "bd9ab6b2_e653b236",
       "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -137,6 +245,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e719c02e_637ea011",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c7d5e55_4b33726b",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "088cd5e9_b09e572b",
@@ -150,6 +276,24 @@
       "writtenOn": "2021-05-25T10:01:18Z",
       "side": 1,
       "message": "I suppose it *doesn\u0027t* make sense to combine NodeIdMap and ProbabilityContext into some kind of overall context because we need node id maps when we replay transformations. (I.e., this is good.)",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a733350c_ea5fe5e8",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Yes. We also can\u0027t put them into the `MutationContext` that would contain the fact manager etc. since the latter gradually changes from transformation to transformation while the former is rebuilt on every transformation (lifecycles of these components just seem too different).",
+      "parentUuid": "088cd5e9_b09e572b",
       "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -171,6 +315,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a28567_83c1b326",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/replace_identifiers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5297f7a4_00d08346",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60020da5_583b12ea",
@@ -184,6 +346,24 @@
       "writtenOn": "2021-05-25T10:01:18Z",
       "side": 1,
       "message": "Top-level comment for class.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "946d92ab_c1835e21",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/replace_identifiers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60020da5_583b12ea",
       "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -205,6 +385,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf865cfa_63f434a4",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cba2f95_ea2c60f3",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2d434b6_dd7e2e5a",
@@ -218,6 +416,24 @@
       "writtenOn": "2021-05-25T10:01:18Z",
       "side": 1,
       "message": "Perhaps this relates to my comment about IdentifierExpression, not sure.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862edb98_733efd43",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "In this case, IdentifierExpression can also be used in the MemberAccessorExpression (e.g. as `x` in `d.x`). Thus, it might not be a VariableUser.",
+      "parentUuid": "a2d434b6_dd7e2e5a",
       "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -239,6 +455,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec80e69a_a4f13fc7",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Replaced it with a condition.",
+      "parentUuid": "69d16efa_7eb35b86",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8600b2b7_72ad5e82",
@@ -252,6 +486,24 @@
       "writtenOn": "2021-05-25T10:01:18Z",
       "side": 1,
       "message": "Is there a good reason for this? Worth opening an issue so that we make support broader? We don\u0027t want too many issues (I think we went overkill on that with spirv-fuzz), but this seems like an important one.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a1e53c_dc13dd5d",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "I was just unsure about the semantics of other types. But I think we can support them all in this case.",
+      "parentUuid": "8600b2b7_72ad5e82",
       "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -273,6 +525,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6844a730_70eac117",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Pipeline constants are global `let` declaration, whose value can be overwritten at pipeline creation time. AFAIK, they are just regular constants for the rest of the shader.\n\nAnyway, we don\u0027t need to handle constants explicitly - we just need to check that the replaced value and the replacement have the same type. In this case, the constant can\u0027t replace the variable since the latter is always a reference while the former is not.",
+      "parentUuid": "c065289d_3701d329",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c046a20_84bc31af",
@@ -286,6 +556,24 @@
       "writtenOn": "2021-05-25T10:01:18Z",
       "side": 1,
       "message": "I think we should do what we did in spirv-fuzz and comment IsApplicable and Apply carefully. I know those comments can require some maintenance, but I think they make it easier for others to get into the code.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "065163e1_58eb54b5",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c046a20_84bc31af",
       "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -307,6 +595,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10953cdf_674c1fe4",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f15b7e2d_2d41f2f2",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb30f273_74754e8e",
@@ -324,6 +630,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "673208b4_3b874f4d",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "It will depend on whether we record mutations:\n- if we do, this will be the original program and we\u0027ll have to replay the mutations to get the final version.\n- otherwise, it\u0027s the final version of a program.\n\nAdded a comment explaining this.",
+      "parentUuid": "bb30f273_74754e8e",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ec4e206_d0dcd5b9",
@@ -337,6 +661,24 @@
       "writtenOn": "2021-05-25T10:01:18Z",
       "side": 1,
       "message": "I would add a brief comment for this field.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de03132_a01ca05e",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-12T12:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ec4e206_d0dcd5b9",
       "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
