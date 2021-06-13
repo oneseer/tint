@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b4dc45b_8a8851f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-13T20:07:55Z",
+      "side": 1,
+      "message": "The reason why this happens (I think) is because I set up some cache variables (e.g. to build the spirv-fuzz, don\u0027t build protobuf tests etc). I\u0027m not an expert on CMake, but it seems that invalidating the cache is the only way to set those options.\n\nThat being said, I think that once this CL is merged and once you invalidate the cache with TINT_BUILD_SPIRV_TOOLS_FUZZER enabled, you can disable and enable that option as much as you want without invalidating the cache. It seems that you only need to invalidate the cache after you\u0027ve invalidated it before with TINT_BUILD_SPIRV_TOOLS_FUZZER disabled (that\u0027s confusing).\n\nAs I\u0027ve said, I\u0027m not an expert on CMake so I\u0027d be great if you could point me into the right direction 😊. (Marked the comment as unresolved so that I don\u0027t forget about it).",
+      "parentUuid": "8fdd27f3_8f1a43fe",
+      "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "292cf694_33dd546f",
         "filename": "fuzzers/tint_spirv_tools_fuzzer/CMakeLists.txt",
         "patchSetId": 40
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "Ack. I did most of the hard work to get doxygen running on kokoro (one of our presubmits), but I\u0027m not 100% if it errors out on warnings. If you install doxygen-1.8.18, the CMake build should pick it up automatically, and run it when you build.",
       "parentUuid": "1ac14449_c9ab873d",
+      "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130848af_ebc5317b",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-13T20:07:55Z",
+      "side": 1,
+      "message": "Do you want me to add the usual `@param`, `@return` etc to all functions? I\u0027m a bit hesitant since most of the time these will be some trivial stuff like `@param key - a key in the map`.",
+      "parentUuid": "4cfbcd01_842834d4",
       "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },

@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ff5496a_dbc8692a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-13T20:07:55Z",
+      "side": 1,
+      "message": "Will do. (Marked the comment as unresolved so that I don\u0027t forget about it 😊).",
+      "parentUuid": "0d581cc8_8eb5ca0f",
+      "revId": "ebb8a47b17a70cadf2cc5e39b23b65ca67626560",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "796e3440_08523ebe",
         "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
         "patchSetId": 41
@@ -66,6 +84,24 @@
       "writtenOn": "2021-06-10T20:25:48Z",
       "side": 1,
       "message": "Not necessarily in this CL, but I think it would be useful to have a help statement that lists the potential CLI params and their usages, so when I inevitably mess something up, I can get a hint at what I did wrong.",
+      "revId": "ebb8a47b17a70cadf2cc5e39b23b65ca67626560",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8db213_e345574c",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-13T20:07:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "796e3440_08523ebe",
       "revId": "ebb8a47b17a70cadf2cc5e39b23b65ca67626560",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -83,6 +119,24 @@
       "writtenOn": "2021-06-10T20:25:48Z",
       "side": 1,
       "message": "I am generally leery of using a Singleton pattern, since it can cause lifetime problems and generally be a bit of a footgun.\n\nTo my understanding of why you are using it, is because the fuzzer initializer function has no way of getting state out without using some sort of static data.\n\nI think using a file local static instance of Context in fuzzer.cc would be a better pattern here, since from what I can tell Context isn\u0027t accessed via ::Get outside of this file and thus we would be localizing the global-like behaviour to a single source file.\n\nIf you need the Context outside of this file, presumably you will be able to pass it as an arguement, since something in fuzzer.cc will be invoking that code.",
+      "revId": "ebb8a47b17a70cadf2cc5e39b23b65ca67626560",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e2ff062_d492aeed",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/context.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-13T20:07:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f87cacc5_c09b622c",
       "revId": "ebb8a47b17a70cadf2cc5e39b23b65ca67626560",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -117,6 +171,30 @@
       "writtenOn": "2021-06-09T20:08:53Z",
       "side": 1,
       "message": "nit: . On",
+      "range": {
+        "startLine": 31,
+        "startChar": 64,
+        "endLine": 31,
+        "endChar": 67
+      },
+      "revId": "ebb8a47b17a70cadf2cc5e39b23b65ca67626560",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4417d5_6f1f6d76",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_opt_mutator.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-13T20:07:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4564f32d_8d8849e4",
       "range": {
         "startLine": 31,
         "startChar": 64,
