@@ -27,6 +27,8 @@
 #include "src/transform/simplify.h"
 #include "src/transform/wrap_arrays_in_structs.h"
 
+TINT_INSTANTIATE_TYPEINFO(tint::transform::Hlsl);
+
 namespace tint {
 namespace transform {
 
