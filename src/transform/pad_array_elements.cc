@@ -21,8 +21,6 @@
 #include "src/sem/expression.h"
 #include "src/utils/get_or_create.h"
 
-TINT_INSTANTIATE_TYPEINFO(tint::transform::PadArrayElements);
-
 namespace tint {
 namespace transform {
 namespace {
