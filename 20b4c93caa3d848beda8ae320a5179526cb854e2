@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e9567b_fc60adee",
+        "filename": "src/sem/array.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-14T19:53:52Z",
+      "side": 1,
+      "message": "nit: Is this always the default stride?  \nIt\u0027s a little confusing because I don\u0027t know what the value is supposed to be if the programmer did put an explicit stride annotation on the type.\n\nAh, ok, I see the spec uses \"implicit strict\" as a defined term, essentially.",
+      "revId": "20b4c93caa3d848beda8ae320a5179526cb854e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e91e7b_3b8885c2",
+        "filename": "src/transform/pad_array_elements_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-14T19:53:52Z",
+      "side": 1,
+      "message": "ack",
+      "revId": "20b4c93caa3d848beda8ae320a5179526cb854e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
