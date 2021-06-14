@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc17616c_53b5d90f",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-14T19:14:38Z",
+      "side": 1,
+      "message": "Since you are only testing against the single bit bitmasks in MutatorType, wouldn\u0027t it be sufficient to just test the result of \u0026 isn\u0027t 0?\n\nie. if (MutatorType::kOpt \u0026 cli_mutator_type) {\n\n\nI am not seeing the case where (MutatorType::kOpt \u0026 cli_mutator_type) would be !MutatorType::kOpt but also not !0.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
