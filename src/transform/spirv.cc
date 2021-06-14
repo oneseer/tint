@@ -32,6 +32,7 @@
 #include "src/transform/simplify.h"
 #include "src/transform/var_for_dynamic_index.h"
 
+TINT_INSTANTIATE_TYPEINFO(tint::transform::Spirv);
 TINT_INSTANTIATE_TYPEINFO(tint::transform::Spirv::Config);
 
 namespace tint {

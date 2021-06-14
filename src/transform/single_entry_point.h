@@ -26,7 +26,7 @@ namespace transform {
 ///
 /// All module-scope variables, types, and functions that are not used by the
 /// target entry point will also be removed.
-class SingleEntryPoint : public Transform {
+class SingleEntryPoint : public Castable<SingleEntryPoint, Transform> {
  public:
   /// Configuration options for the transform
   struct Config : public Castable<Config, Data> {
