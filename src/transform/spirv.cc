@@ -31,6 +31,7 @@
 #include "src/transform/manager.h"
 #include "src/transform/simplify.h"
 
+TINT_INSTANTIATE_TYPEINFO(tint::transform::Spirv);
 TINT_INSTANTIATE_TYPEINFO(tint::transform::Spirv::Config);
 
 namespace tint {

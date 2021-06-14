@@ -30,7 +30,7 @@ namespace transform {
 /// structure element type.
 /// This transform helps with backends that cannot directly return arrays or use
 /// them as parameters.
-class PadArrayElements : public Transform {
+class PadArrayElements : public Castable<PadArrayElements, Transform> {
  public:
   /// Constructor
   PadArrayElements();

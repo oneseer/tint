@@ -30,7 +30,8 @@ namespace transform {
 /// DecomposeStorageAccess is a transform used to replace storage buffer
 /// accesses with a combination of load, store or atomic functions on primitive
 /// types.
-class DecomposeStorageAccess : public Transform {
+class DecomposeStorageAccess
+    : public Castable<DecomposeStorageAccess, Transform> {
  public:
   /// Intrinsic is an InternalDecoration that's used to decorate a stub function
   /// so that the HLSL transforms this into calls to
