@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "806a1842_3c5d4c01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-14T15:50:25Z",
+      "side": 1,
+      "message": "Would this have fixed the problem I was having recently with substring replacement?",
+      "revId": "b2566f31481ee1d1908f737f14e65de05d873f9f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
