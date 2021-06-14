@@ -36,7 +36,7 @@ namespace transform {
 /// wrapping.
 /// This transform helps with backends that cannot directly return arrays or use
 /// them as parameters.
-class WrapArraysInStructs : public Transform {
+class WrapArraysInStructs : public Castable<WrapArraysInStructs, Transform> {
  public:
   /// Constructor
   WrapArraysInStructs();
