@@ -22,6 +22,8 @@
 #include "src/sem/expression.h"
 #include "src/sem/statement.h"
 
+TINT_INSTANTIATE_TYPEINFO(tint::transform::VarForDynamicIndex);
+
 namespace tint {
 namespace transform {
 

@@ -30,6 +30,8 @@
 #include "src/transform/promote_initializers_to_const_var.h"
 #include "src/transform/wrap_arrays_in_structs.h"
 
+TINT_INSTANTIATE_TYPEINFO(tint::transform::Msl);
+
 namespace tint {
 namespace transform {
 
@@ -167,9 +169,9 @@ void Msl::HandleModuleScopeVariables(CloneContext& ctx) const {
                   ctx.dst->ID(),
                   ast::DisabledValidation::kFunctionVarStorageClass);
           auto* constructor = ctx.Clone(var->Declaration()->constructor());
-          auto* local_var = ctx.dst->Var(new_var_symbol, store_type,
-                                   var->StorageClass(), constructor,
-                                   ast::DecorationList{disable_validation});
+          auto* local_var = ctx.dst->Var(
+              new_var_symbol, store_type, var->StorageClass(), constructor,
+              ast::DecorationList{disable_validation});
           ctx.InsertFront(func_ast->body()->statements(),
                           ctx.dst->Decl(local_var));
         }
