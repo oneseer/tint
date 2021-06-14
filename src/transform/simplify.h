@@ -28,7 +28,7 @@ namespace transform {
 /// Simplify currently optimizes the following:
 /// `&(*(expr))` => `expr`
 /// `*(&(expr))` => `expr`
-class Simplify : public Transform {
+class Simplify : public Castable<Simplify, Transform> {
  public:
   /// Constructor
   Simplify();
