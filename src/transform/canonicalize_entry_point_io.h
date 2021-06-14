@@ -68,7 +68,8 @@ namespace transform {
 ///   return retval;
 /// }
 /// ```
-class CanonicalizeEntryPointIO : public Transform {
+class CanonicalizeEntryPointIO
+    : public Castable<CanonicalizeEntryPointIO, Transform> {
  public:
   /// BuiltinStyle is an enumerator of different ways to emit builtins.
   enum class BuiltinStyle {
