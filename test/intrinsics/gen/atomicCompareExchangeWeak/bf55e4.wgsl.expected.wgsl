@@ -3,7 +3,7 @@ struct SB {
   arg_0 : atomic<u32>;
 };
 
-[[group(0), binding(0)]] var<storage, read> sb : SB;
+[[group(0), binding(0)]] var<storage, read_write> sb : SB;
 
 fn atomicCompareExchangeWeak_bf55e4() {
   var res : u32 = atomicCompareExchangeWeak(&(sb.arg_0), 1u, 1u);
