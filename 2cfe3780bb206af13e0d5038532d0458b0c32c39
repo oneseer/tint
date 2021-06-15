@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7464e8d_39248bc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-15T17:15:18Z",
+      "side": 1,
+      "message": "Looks good! Just a few minor changes requested.",
+      "revId": "2cfe3780bb206af13e0d5038532d0458b0c32c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fe0b7d_561ffbda",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-15T17:15:18Z",
+      "side": 1,
+      "message": "ubernit: Unnecessary parenthesis here.",
+      "range": {
+        "startLine": 1677,
+        "startChar": 7,
+        "endLine": 1677,
+        "endChar": 8
+      },
+      "revId": "2cfe3780bb206af13e0d5038532d0458b0c32c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "246103d5_0f18329c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1680,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-15T17:15:18Z",
+      "side": 1,
+      "message": "nit: Prefer TypeNameOf(idx) - unlike using sem::Type::FriendlyName(), it\u0027ll give the authored alias name. These are folded away by the time we get to the semantic types.",
+      "range": {
+        "startLine": 1680,
+        "startChar": 12,
+        "endLine": 1680,
+        "endChar": 71
+      },
+      "revId": "2cfe3780bb206af13e0d5038532d0458b0c32c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "331bd552_38d86566",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-15T17:15:18Z",
+      "side": 1,
+      "message": "I was wondering if you could use GetScalarConstExprValue() here - which deals with type casts, but it silently allows floats, which we don\u0027t want.\n\nFor now, please can you add a TODO that says we should expand this to allow any const_expr expression, and link to https://github.com/gpuweb/gpuweb/issues/1272 ?",
+      "range": {
+        "startLine": 1687,
+        "startChar": 6,
+        "endLine": 1687,
+        "endChar": 65
+      },
+      "revId": "2cfe3780bb206af13e0d5038532d0458b0c32c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d56deac_7fdb7a1e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-15T17:15:18Z",
+      "side": 1,
+      "message": "scalar-\u003eliteral()-\u003eIs\u003cast::IntLiteral\u003e()\n\nis sufficient. SintLiteral and UintLiteral both derive from IntLiteral.",
+      "range": {
+        "startLine": 1688,
+        "startChar": 43,
+        "endLine": 1689,
+        "endChar": 66
+      },
+      "revId": "2cfe3780bb206af13e0d5038532d0458b0c32c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e78cee_c160b17c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-15T17:15:18Z",
+      "side": 1,
+      "message": "index must be signed or unsigned integer literal\n\nThe \u0027literal\u0027 bit is important.",
+      "range": {
+        "startLine": 1690,
+        "startChar": 72,
+        "endLine": 1690,
+        "endChar": 73
+      },
+      "revId": "2cfe3780bb206af13e0d5038532d0458b0c32c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
