@@ -81,6 +81,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b13671_5604f29c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1680,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-15T17:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "246103d5_0f18329c",
+      "range": {
+        "startLine": 1680,
+        "startChar": 12,
+        "endLine": 1680,
+        "endChar": 71
+      },
+      "revId": "2cfe3780bb206af13e0d5038532d0458b0c32c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "331bd552_38d86566",
@@ -94,6 +118,30 @@
       "writtenOn": "2021-06-15T17:15:18Z",
       "side": 1,
       "message": "I was wondering if you could use GetScalarConstExprValue() here - which deals with type casts, but it silently allows floats, which we don\u0027t want.\n\nFor now, please can you add a TODO that says we should expand this to allow any const_expr expression, and link to https://github.com/gpuweb/gpuweb/issues/1272 ?",
+      "range": {
+        "startLine": 1687,
+        "startChar": 6,
+        "endLine": 1687,
+        "endChar": 65
+      },
+      "revId": "2cfe3780bb206af13e0d5038532d0458b0c32c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73347f0b_45928031",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-15T17:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "331bd552_38d86566",
       "range": {
         "startLine": 1687,
         "startChar": 6,
@@ -127,6 +175,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "381f032b_73a3d9a5",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-15T17:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d56deac_7fdb7a1e",
+      "range": {
+        "startLine": 1688,
+        "startChar": 43,
+        "endLine": 1689,
+        "endChar": 66
+      },
+      "revId": "2cfe3780bb206af13e0d5038532d0458b0c32c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95e78cee_c160b17c",
@@ -140,6 +212,30 @@
       "writtenOn": "2021-06-15T17:15:18Z",
       "side": 1,
       "message": "index must be signed or unsigned integer literal\n\nThe \u0027literal\u0027 bit is important.",
+      "range": {
+        "startLine": 1690,
+        "startChar": 72,
+        "endLine": 1690,
+        "endChar": 73
+      },
+      "revId": "2cfe3780bb206af13e0d5038532d0458b0c32c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d8faa5_28e9b852",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-15T17:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95e78cee_c160b17c",
       "range": {
         "startLine": 1690,
         "startChar": 72,
