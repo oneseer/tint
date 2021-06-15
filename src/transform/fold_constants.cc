@@ -1,0 +1,271 @@
+// Copyright 2021 The Tint Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+#include "src/transform/fold_constants.h"
+
+#include <unordered_map>
+#include <utility>
+#include <vector>
+
+#include "src/program_builder.h"
+
+namespace tint {
+
+namespace {
+
+/// A scalar value implemented as a tagged union
+struct Scalar {
+  union {
+    ProgramBuilder::i32 i32;
+    ProgramBuilder::u32 u32;
+    ProgramBuilder::f32 f32;
+    bool bool_;
+  } value;
+
+  enum class Type {
+    i32,  //
+    u32,
+    f32,
+    bool_
+  } type;
+
+  Scalar(ProgramBuilder::i32 v) : type(Type::i32) { value.i32 = v; }  // NOLINT
+  Scalar(ProgramBuilder::u32 v) : type(Type::u32) { value.u32 = v; }  // NOLINT
+  Scalar(ProgramBuilder::f32 v) : type(Type::f32) { value.f32 = v; }  // NOLINT
+  Scalar(bool v) : type(Type::bool_) { value.bool_ = v; }             // NOLINT
+};
+
+using i32 = ProgramBuilder::i32;
+using u32 = ProgramBuilder::u32;
+using f32 = ProgramBuilder::f32;
+
+/// A value is a sequence of scalars: one for a single scalar value, more than
+/// one for a vector.
+using Value = std::vector<Scalar>;
+
+/// Utility function that avoids having to switch over the tagged type of each
+/// `Scalar` in a `Value`. It Calls `func`, passing in a function
+/// `get_scalar(int index)` that can be used to retrieve `value`'s tagged value
+/// at that index. `Func`'s prototype should match: `auto func(auto&&
+/// get_value)`.
+template <typename Func>
+auto ApplyValue(const Value& value, Func&& func) {
+  Scalar::Type type = value[0].type;
+  switch (type) {
+    case Scalar::Type::i32: {
+      auto get_scalar = [&](size_t index) { return value[index].value.i32; };
+      return func(get_scalar);
+    }
+    case Scalar::Type::u32: {
+      auto get_scalar = [&](size_t index) { return value[index].value.u32; };
+      return func(get_scalar);
+    }
+    case Scalar::Type::f32: {
+      auto get_scalar = [&](size_t index) { return value[index].value.f32; };
+      return func(get_scalar);
+    }
+    case Scalar::Type::bool_: {
+      auto get_scalar = [&](size_t index) { return value[index].value.bool_; };
+      return func(get_scalar);
+    }
+  }
+  TINT_ASSERT(false);  // Unreachable
+  auto unused = [&](size_t) { return 0; };
+  return func(unused);
+}
+
+/// Type that maps `ast::Expression*` to `Value`
+using ExprToValue = std::unordered_map<const ast::Expression*, Value>;
+
+/// Adds mapping of `expr` to `value` to `expr_to_value`
+/// @returns true if add succeded
+bool AddExpr(ExprToValue& expr_to_value,
+             const ast::Expression* expr,
+             Value value) {
+  auto r = expr_to_value.emplace(expr, std::move(value));
+  return r.second;
+}
+
+/// @returns the `Value` in `expr_to_value` at `expr`, or {} if not in map
+Value TakeExpr(ExprToValue& expr_to_value, ast::Expression* expr) {
+  auto iter = expr_to_value.find(expr);
+  if (iter != expr_to_value.end()) {
+    auto result = std::move(iter->second);
+    expr_to_value.erase(iter);
+    return result;
+  }
+  return {};
+}
+
+/// Folds a `ScalarConstructorExpression` into a `Value`
+Value Fold(const ast::ScalarConstructorExpression* scalar_ctor) {
+  auto* lit = scalar_ctor->literal();
+  if (auto* int_lit = lit->As<ast::SintLiteral>()) {
+    return {int_lit->value_as_i32()};
+  } else if (auto* uint_lit = lit->As<ast::UintLiteral>()) {
+    return {uint_lit->value_as_u32()};
+  } else if (auto* float_lit = lit->As<ast::FloatLiteral>()) {
+    return {float_lit->value()};
+  } else if (auto* bool_lit = lit->As<ast::BoolLiteral>()) {
+    return {bool_lit->IsTrue() ? true : false};
+  }
+  TINT_ASSERT(false);  // Unreachable
+  return {};
+}
+
+/// Folds a `TypeConstructorExpression` into a `Value` if possible.
+/// @returns a valid `Value` with 1 element for scalars, and 2/3/4 elements for
+/// vectors.
+Value Fold(const ast::TypeConstructorExpression* type_ctor,
+           ExprToValue& expr_to_value) {
+  auto& ctor_values = type_ctor->values();
+  auto* type = type_ctor->type();
+  auto* vec = type->As<ast::Vector>();
+
+  // For now, only fold scalars and vectors
+  if (!type->is_scalar() && !vec) {
+    return {};
+  }
+
+  auto* elem_type = vec ? vec->type() : type;
+  int result_size = vec ? static_cast<int>(vec->size()) : 1;
+
+  // For zero value init, return 0s
+  if (ctor_values.empty()) {
+    if (elem_type->Is<ast::I32>()) {
+      return Value(result_size, 0);
+    } else if (elem_type->Is<ast::U32>()) {
+      return Value(result_size, 0u);
+    } else if (elem_type->Is<ast::F32>()) {
+      return Value(result_size, 0.0f);
+    } else if (elem_type->Is<ast::Bool>()) {
+      return Value(result_size, false);
+    }
+  }
+
+  Value new_value;
+  for (auto* cv : ctor_values) {
+    auto value = TakeExpr(expr_to_value, cv);
+    if (value.empty()) {
+      return {};  // Not a constant, we're done
+    }
+
+    // Cast to type
+    for (size_t i = 0; i < value.size(); ++i) {
+      auto new_scalar = ApplyValue(value, [&](auto&& get_scalar) -> Scalar {
+        if (elem_type->Is<ast::I32>()) {
+          return static_cast<i32>(get_scalar(i));
+        }
+        if (elem_type->Is<ast::U32>()) {
+          return static_cast<u32>(get_scalar(i));
+        }
+        if (elem_type->Is<ast::F32>()) {
+          return static_cast<f32>(get_scalar(i));
+        }
+        if (elem_type->Is<ast::Bool>()) {
+          return static_cast<bool>(get_scalar(i));
+        }
+        TINT_ASSERT(false);  // Unreachable
+        return {0};
+      });
+      new_value.push_back(new_scalar);
+    }
+  }
+
+  // Handle single-value initializers
+  if (new_value.size() == 1) {
+    for (int i = 0; i < result_size - 1; ++i) {
+      new_value.push_back(new_value[0]);
+    }
+  }
+
+  return new_value;
+}
+
+/// Builds and returns a `ConstructorExpression` for the input `value`
+ast::ConstructorExpression* Build(CloneContext& ctx, const Value& value) {
+  auto make_ast_type = [&]() -> ast::Type* {
+    switch (value[0].type) {
+      case Scalar::Type::i32:
+        return ctx.dst->ty.i32();
+      case Scalar::Type::u32:
+        return ctx.dst->ty.u32();
+      case Scalar::Type::f32:
+        return ctx.dst->ty.f32();
+      case Scalar::Type::bool_:
+        return ctx.dst->ty.bool_();
+    }
+    return nullptr;
+  };
+
+  auto make_ctor_expr = [&](auto&& get_scalar) -> ast::ConstructorExpression* {
+    switch (value.size()) {
+      case 1:
+        return ctx.dst->Expr(get_scalar(0));
+      case 2:
+        return ctx.dst->vec(make_ast_type(), get_scalar(0), get_scalar(1));
+      case 3:
+        return ctx.dst->vec(make_ast_type(), get_scalar(0), get_scalar(1),
+                            get_scalar(2));
+      case 4:
+        return ctx.dst->vec(make_ast_type(), get_scalar(0), get_scalar(1),
+                            get_scalar(2), get_scalar(3));
+    }
+    return nullptr;
+  };
+
+  return ApplyValue(value, make_ctor_expr);
+}
+}  // namespace
+
+namespace transform {
+
+FoldConstants::FoldConstants() = default;
+
+FoldConstants::~FoldConstants() = default;
+
+Output FoldConstants::Run(const Program* in, const DataMap&) {
+  ProgramBuilder out;
+  CloneContext ctx(&out, in);
+
+  ExprToValue expr_to_value;
+
+  // Visit inner expressions before outer expressions
+  for (auto* node : ctx.src->ASTNodes().Objects()) {
+    if (auto* scalar_ctor = node->As<ast::ScalarConstructorExpression>()) {
+      Value v = Fold(scalar_ctor);
+      if (!v.empty()) {
+        AddExpr(expr_to_value, scalar_ctor, std::move(v));
+      }
+    }
+    if (auto* type_ctor = node->As<ast::TypeConstructorExpression>()) {
+      Value v = Fold(type_ctor, expr_to_value);
+      if (!v.empty()) {
+        AddExpr(expr_to_value, type_ctor, std::move(v));
+      }
+    }
+  }
+
+  for (auto& kvp : expr_to_value) {
+    auto* ctor_expr = Build(ctx, kvp.second);
+    ctx.Replace(kvp.first, ctor_expr);
+  }
+
+  ctx.Clone();
+
+  return Output(Program(std::move(out)));
+}
+
+}  // namespace transform
+}  // namespace tint
