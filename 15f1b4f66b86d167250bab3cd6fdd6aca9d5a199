@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a29717_3742ee4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-15T20:23:43Z",
+      "side": 1,
+      "message": "+2 assuming comments are addressed.",
+      "revId": "15f1b4f66b86d167250bab3cd6fdd6aca9d5a199",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09150fa6_9859641c",
+        "filename": "src/sem/variable.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-15T20:23:43Z",
+      "side": 1,
+      "message": "Why was this needed?",
+      "revId": "15f1b4f66b86d167250bab3cd6fdd6aca9d5a199",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff603db_f83696bc",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-15T20:23:43Z",
+      "side": 1,
+      "message": "I think this can go too, along with the `global_variables_` member variable. You\u0027ve removed the only use of it.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 1
+      },
+      "revId": "15f1b4f66b86d167250bab3cd6fdd6aca9d5a199",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

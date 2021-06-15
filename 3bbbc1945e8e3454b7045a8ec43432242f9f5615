@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711d2639_66cdf297",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-15T20:23:43Z",
+      "side": 0,
+      "message": "Did you mean to remove the MSL one as well? Not a huge deal since we will soon be removing support from the MSL backend too, but I\u0027d prefer that the file itself gets removed at the same time otherwise it\u0027ll be forgotten.",
+      "revId": "3bbbc1945e8e3454b7045a8ec43432242f9f5615",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
