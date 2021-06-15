@@ -16,6 +16,23 @@
       "message": "I\u0027ve left some old-style code in place, including the boolean flag and setter and getter methods.\nI\u0027ll clean those up in a followup CL.",
       "revId": "7a364eefbdc22d9e4c22cf88670602b31a50d9d5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b481229_9eae7e49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-15T22:42:18Z",
+      "side": 1,
+      "message": "TODO: flatten matrices, structs, and arrays in pipeline IO.",
+      "revId": "7a364eefbdc22d9e4c22cf88670602b31a50d9d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
