@@ -1055,6 +1055,19 @@ class ProgramBuilder {
     return Construct(ty.Of<T>(), std::forward<ARGS>(args)...);
   }
 
+  /// @param source the variable source
+  /// @param type the type to construct
+  /// @param args the arguments for the constructor
+  /// @return an `ast::TypeConstructorExpression` of `type` constructed with the
+  /// values `args`.
+  template <typename... ARGS>
+  ast::TypeConstructorExpression* Construct(const Source& source,
+                                            ast::Type* type,
+                                            ARGS&&... args) {
+    return create<ast::TypeConstructorExpression>(
+        source, type, ExprList(std::forward<ARGS>(args)...));
+  }
+
   /// @param type the type to construct
   /// @param args the arguments for the constructor
   /// @return an `ast::TypeConstructorExpression` of `type` constructed with the
