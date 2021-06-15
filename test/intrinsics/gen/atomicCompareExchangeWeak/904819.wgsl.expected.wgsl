@@ -1,7 +1,20 @@
-SKIP: FAILED
-
-
 [[block]]
 struct SB {
-  arg_0 : 
-Failed to generate: error: unknown type in EmitType: __atomic__i32
+  arg_0 : atomic<i32>;
+};
+
+[[group(0), binding(0)]] var<storage, read> sb : SB;
+
+fn atomicCompareExchangeWeak_904819() {
+  var res : i32 = atomicCompareExchangeWeak(&(sb.arg_0), 1, 1);
+}
+
+[[stage(fragment)]]
+fn fragment_main() {
+  atomicCompareExchangeWeak_904819();
+}
+
+[[stage(compute)]]
+fn compute_main() {
+  atomicCompareExchangeWeak_904819();
+}
