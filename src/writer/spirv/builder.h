@@ -382,9 +382,11 @@ class Builder {
   /// of the right type.
   /// @param to_type the type we're casting too
   /// @param from_expr the expression to cast
+  /// @param is_global_init if this is a global initializer
   /// @returns the expression ID on success or 0 otherwise
   uint32_t GenerateCastOrCopyOrPassthrough(const sem::Type* to_type,
-                                           ast::Expression* from_expr);
+                                           ast::Expression* from_expr,
+                                           bool is_global_init);
   /// Generates a loop statement
   /// @param stmt the statement to generate
   /// @returns true on successful generation
@@ -520,6 +522,8 @@ class Builder {
   /// @returns the ID on success or 0 on failure
   uint32_t GenerateConstantIfNeeded(const ScalarConstant& constant);
 
+  uint32_t GenerateConstantZeroIfNeeded(const sem::Type* type);
+
   /// Generates a constant-null of the given type, if needed
   /// @param type the type of the constant null to generate.
   /// @returns the ID on success or 0 on failure
@@ -544,6 +548,7 @@ class Builder {
   std::unordered_map<Symbol, uint32_t> func_symbol_to_id_;
   std::unordered_map<std::string, uint32_t> type_name_to_id_;
   std::unordered_map<ScalarConstant, uint32_t> const_to_id_;
+  std::unordered_map<const sem::Type*, uint32_t> const_type_to_id_;
   std::unordered_map<std::string, uint32_t> type_constructor_to_id_;
   std::unordered_map<std::string, uint32_t> const_null_to_id_;
   std::unordered_map<std::string, uint32_t>

@@ -1,0 +1,97 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 0
+; Bound: 52
+; Schema: 0
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 1 1 1
+               OpName %main "main"
+               OpName %bool_var1 "bool_var1"
+               OpName %bool_var2 "bool_var2"
+               OpName %bool_var3 "bool_var3"
+               OpName %i32_var1 "i32_var1"
+               OpName %i32_var2 "i32_var2"
+               OpName %u32_var1 "u32_var1"
+               OpName %u32_var2 "u32_var2"
+               OpName %v3bool_var1 "v3bool_var1"
+               OpName %v3bool_var11 "v3bool_var11"
+               OpName %v3bool_var2 "v3bool_var2"
+               OpName %v3bool_var3 "v3bool_var3"
+               OpName %v3i32_var1 "v3i32_var1"
+               OpName %v3i32_var2 "v3i32_var2"
+               OpName %v3u32_var1 "v3u32_var1"
+               OpName %v3u32_var2 "v3u32_var2"
+               OpName %v3bool_var4 "v3bool_var4"
+               OpName %v4bool_var5 "v4bool_var5"
+       %void = OpTypeVoid
+          %1 = OpTypeFunction %void
+       %bool = OpTypeBool
+       %true = OpConstantTrue %bool
+%_ptr_Function_bool = OpTypePointer Function %bool
+          %9 = OpConstantNull %bool
+        %int = OpTypeInt 32 1
+    %int_123 = OpConstant %int 123
+%_ptr_Function_int = OpTypePointer Function %int
+         %16 = OpConstantNull %int
+       %uint = OpTypeInt 32 0
+   %uint_123 = OpConstant %uint 123
+%_ptr_Function_uint = OpTypePointer Function %uint
+         %22 = OpConstantNull %uint
+     %v3bool = OpTypeVector %bool 3
+         %25 = OpConstantComposite %v3bool %true %true %true
+%_ptr_Function_v3bool = OpTypePointer Function %v3bool
+         %28 = OpConstantNull %v3bool
+      %v3int = OpTypeVector %int 3
+         %33 = OpConstantComposite %v3int %int_123 %int_123 %int_123
+%_ptr_Function_v3int = OpTypePointer Function %v3int
+         %36 = OpConstantNull %v3int
+     %v3uint = OpTypeVector %uint 3
+         %39 = OpConstantComposite %v3uint %uint_123 %uint_123 %uint_123
+%_ptr_Function_v3uint = OpTypePointer Function %v3uint
+         %42 = OpConstantNull %v3uint
+         %44 = OpConstantComposite %v3bool %true %true %true
+     %v4bool = OpTypeVector %bool 4
+      %false = OpConstantFalse %bool
+         %48 = OpConstantComposite %v4bool %true %false %true %false
+%_ptr_Function_v4bool = OpTypePointer Function %v4bool
+         %51 = OpConstantNull %v4bool
+       %main = OpFunction %void None %1
+          %4 = OpLabel
+  %bool_var1 = OpVariable %_ptr_Function_bool Function %9
+  %bool_var2 = OpVariable %_ptr_Function_bool Function %9
+  %bool_var3 = OpVariable %_ptr_Function_bool Function %9
+   %i32_var1 = OpVariable %_ptr_Function_int Function %16
+   %i32_var2 = OpVariable %_ptr_Function_int Function %16
+   %u32_var1 = OpVariable %_ptr_Function_uint Function %22
+   %u32_var2 = OpVariable %_ptr_Function_uint Function %22
+%v3bool_var1 = OpVariable %_ptr_Function_v3bool Function %28
+%v3bool_var11 = OpVariable %_ptr_Function_v3bool Function %28
+%v3bool_var2 = OpVariable %_ptr_Function_v3bool Function %28
+%v3bool_var3 = OpVariable %_ptr_Function_v3bool Function %28
+ %v3i32_var1 = OpVariable %_ptr_Function_v3int Function %36
+ %v3i32_var2 = OpVariable %_ptr_Function_v3int Function %36
+ %v3u32_var1 = OpVariable %_ptr_Function_v3uint Function %42
+ %v3u32_var2 = OpVariable %_ptr_Function_v3uint Function %42
+%v3bool_var4 = OpVariable %_ptr_Function_v3bool Function %28
+%v4bool_var5 = OpVariable %_ptr_Function_v4bool Function %51
+               OpStore %bool_var1 %true
+               OpStore %bool_var2 %true
+               OpStore %bool_var3 %true
+               OpStore %i32_var1 %int_123
+               OpStore %i32_var2 %int_123
+               OpStore %u32_var1 %uint_123
+               OpStore %u32_var2 %uint_123
+               OpStore %v3bool_var1 %25
+               OpStore %v3bool_var11 %25
+               OpStore %v3bool_var2 %25
+               OpStore %v3bool_var3 %25
+               OpStore %v3i32_var1 %33
+               OpStore %v3i32_var2 %33
+               OpStore %v3u32_var1 %39
+               OpStore %v3u32_var2 %39
+               OpStore %v3bool_var4 %44
+               OpStore %v4bool_var5 %48
+               OpReturn
+               OpFunctionEnd
