@@ -214,9 +214,9 @@ TEST_F(BuilderTest, EntryPoint_SharedStruct) {
   EXPECT_EQ(DumpBuilder(b), R"(OpCapability Shader
 OpMemoryModel Logical GLSL450
 OpEntryPoint Vertex %23 "vert_main" %1 %5
-OpEntryPoint Fragment %32 "frag_main" %9 %11 %13
-OpExecutionMode %32 OriginUpperLeft
-OpExecutionMode %32 DepthReplacing
+OpEntryPoint Fragment %34 "frag_main" %9 %11 %13
+OpExecutionMode %34 OriginUpperLeft
+OpExecutionMode %34 DepthReplacing
 OpName %1 "tint_symbol_1"
 OpName %5 "tint_symbol_2"
 OpName %9 "tint_symbol_4"
@@ -228,9 +228,9 @@ OpMemberName %16 1 "pos"
 OpName %17 "tint_symbol_3"
 OpName %18 "tint_symbol"
 OpName %23 "vert_main"
-OpName %29 "tint_symbol_9"
-OpName %30 "tint_symbol_7"
-OpName %32 "frag_main"
+OpName %31 "tint_symbol_9"
+OpName %32 "tint_symbol_7"
+OpName %34 "frag_main"
 OpDecorate %1 Location 1
 OpDecorate %5 BuiltIn Position
 OpDecorate %9 Location 1
@@ -256,8 +256,10 @@ OpMemberDecorate %16 1 Offset 16
 %14 = OpTypeFunction %15 %16
 %22 = OpTypeFunction %15
 %26 = OpConstant %3 42
-%27 = OpConstantComposite %16 %26 %8
-%28 = OpTypeFunction %15 %3
+%27 = OpConstant %3 0
+%28 = OpConstantComposite %7 %27 %27 %27 %27
+%29 = OpConstantComposite %16 %26 %28
+%30 = OpTypeFunction %15 %3
 %17 = OpFunction %15 None %14
 %18 = OpFunctionParameter %16
 %19 = OpLabel
@@ -269,22 +271,22 @@ OpReturn
 OpFunctionEnd
 %23 = OpFunction %15 None %22
 %24 = OpLabel
-%25 = OpFunctionCall %15 %17 %27
+%25 = OpFunctionCall %15 %17 %29
 OpReturn
 OpFunctionEnd
-%29 = OpFunction %15 None %28
-%30 = OpFunctionParameter %3
-%31 = OpLabel
-OpStore %13 %30
-OpReturn
-OpFunctionEnd
-%32 = OpFunction %15 None %22
+%31 = OpFunction %15 None %30
+%32 = OpFunctionParameter %3
 %33 = OpLabel
-%34 = OpLoad %3 %9
-%35 = OpLoad %7 %11
-%36 = OpCompositeConstruct %16 %34 %35
-%38 = OpCompositeExtract %3 %36 0
-%37 = OpFunctionCall %15 %29 %38
+OpStore %13 %32
+OpReturn
+OpFunctionEnd
+%34 = OpFunction %15 None %22
+%35 = OpLabel
+%36 = OpLoad %3 %9
+%37 = OpLoad %7 %11
+%38 = OpCompositeConstruct %16 %36 %37
+%40 = OpCompositeExtract %3 %38 0
+%39 = OpFunctionCall %15 %31 %40
 OpReturn
 OpFunctionEnd
 )");
