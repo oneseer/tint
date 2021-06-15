@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c29610_80451c73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-15T17:25:17Z",
+      "side": 1,
+      "message": "Test cases need fixing or removing in \u003ctint\u003e/test:\n\n\nbug/tint/824.wgsl spvasm FAIL\n    /tmp/tint-src/src/writer/spirv/builder.cc:919 internal compiler error: unsupported array accessor expression\n    ********************************************************************\n    *  The tint shader compiler has encountered an unexpected error.   *\n    *                                                                  *\n    *  Please help us fix this issue by submitting a bug report at     *\n    *  crbug.com/tint with the source program that triggered the bug.  *\n    ********************************************************************\n    \n    \nbug/tint/825.wgsl spvasm FAIL\n    /tmp/tint-src/src/writer/spirv/builder.cc:919 internal compiler error: unsupported array accessor expression\n    ********************************************************************\n    *  The tint shader compiler has encountered an unexpected error.   *\n    *                                                                  *\n    *  Please help us fix this issue by submitting a bug report at     *\n    *  crbug.com/tint with the source program that triggered the bug.  *\n    ********************************************************************\n    \n    \nsamples/triangle.wgsl spvasm FAIL\n    /tmp/tint-src/src/writer/spirv/builder.cc:919 internal compiler error: unsupported array accessor expression\n    ********************************************************************\n    *  The tint shader compiler has encountered an unexpected error.   *\n    *                                                                  *\n    *  Please help us fix this issue by submitting a bug report at     *\n    *  crbug.com/tint with the source program that triggered the bug.  *\n    ********************************************************************\n",
+      "revId": "f1f57feb476f05ded6e385a0be9d55bc3bb7bbe8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
