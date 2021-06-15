@@ -26,7 +26,7 @@
 struct SB {
   arg_0: array<f32>;
 };
-[[group(0), binding(0)]] var<storage, read> sb : SB;
+[[group(0), binding(0)]] var<storage, read_write> sb : SB;
 fn arrayLength_b083be() {
   var res: u32 = arrayLength(sb.arg_0);
 }

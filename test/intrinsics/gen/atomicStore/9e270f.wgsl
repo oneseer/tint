@@ -26,7 +26,7 @@
 struct SB {
   arg_0: atomic<u32>;
 };
-[[group(0), binding(0)]] var<storage, read> sb : SB;
+[[group(0), binding(0)]] var<storage, read_write> sb : SB;
 fn atomicStore_9e270f() {
   atomicStore(&sb.arg_0, 1u);
 }

@@ -3,7 +3,7 @@ struct SB {
   arg_0 : atomic<u32>;
 };
 
-[[group(0), binding(0)]] var<storage, read> sb : SB;
+[[group(0), binding(0)]] var<storage, read_write> sb : SB;
 
 fn atomicExchange_66c90d() {
   var res : u32 = atomicExchange(&(sb.arg_0), 1u);
