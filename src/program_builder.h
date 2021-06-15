@@ -745,6 +745,12 @@ class ProgramBuilder {
       return builder->create<ast::Atomic>(source, type);
     }
 
+    /// @param type the type of the atomic
+    /// @return the atomic to `type` with the given ast::StorageClass
+    ast::Atomic* atomic(ast::Type* type) const {
+      return builder->create<ast::Atomic>(type);
+    }
+
     /// @return the atomic to type `T` with the given ast::StorageClass.
     template <typename T>
     ast::Atomic* atomic() const {
