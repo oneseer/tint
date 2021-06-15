@@ -18,6 +18,52 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fb8d21_5bafc05c",
+        "filename": "src/transform/pad_array_elements.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-15T21:01:53Z",
+      "side": 1,
+      "message": "Nit: \u003cstring\u003e not needed, and I\u0027d tend to prefer having \u003cunordered_map\u003e in the .cc if there\u0027s no usage in the header (though I don\u0027t care that much).",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "20b4c93caa3d848beda8ae320a5179526cb854e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "329f89b2_88e77d5a",
+        "filename": "src/transform/pad_array_elements_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-15T21:01:53Z",
+      "side": 1,
+      "message": "Nit: \u003cvector\u003e unused, and maybe \u003cmemory\u003e too?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "20b4c93caa3d848beda8ae320a5179526cb854e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "48e91e7b_3b8885c2",
