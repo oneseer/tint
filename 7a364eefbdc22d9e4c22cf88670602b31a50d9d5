@@ -33,6 +33,23 @@
       "message": "TODO: flatten matrices, structs, and arrays in pipeline IO.",
       "revId": "7a364eefbdc22d9e4c22cf88670602b31a50d9d5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b68e09_d4d9e880",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-15T22:53:48Z",
+      "side": 1,
+      "message": "Doing this unconditionally fixes a quality bug.",
+      "revId": "7a364eefbdc22d9e4c22cf88670602b31a50d9d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
