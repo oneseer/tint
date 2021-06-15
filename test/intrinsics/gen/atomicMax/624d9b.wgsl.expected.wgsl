@@ -3,7 +3,7 @@ struct SB {
   arg_0 : atomic<u32>;
 };
 
-[[group(0), binding(0)]] var<storage, read> sb : SB;
+[[group(0), binding(0)]] var<storage, read_write> sb : SB;
 
 fn atomicMax_624d9b() {
   var res : u32 = atomicMax(&(sb.arg_0), 1u);

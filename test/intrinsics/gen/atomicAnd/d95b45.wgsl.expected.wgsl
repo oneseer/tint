@@ -3,7 +3,7 @@ struct SB {
   arg_0 : atomic<i32>;
 };
 
-[[group(0), binding(0)]] var<storage, read> sb : SB;
+[[group(0), binding(0)]] var<storage, read_write> sb : SB;
 
 fn atomicAnd_d95b45() {
   var res : i32 = atomicAnd(&(sb.arg_0), 1);
