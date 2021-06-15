@@ -60,7 +60,7 @@ fn {{$permutation}}() {
 {{/* Build the parameters either as 'var' or inline values */ -}}
 {{-   range $i, $p := .Parameters -}}
 {{-     $class := Eval "StorageClass" $p.Type -}}
-{{-     if eq "PRIVATE" $class  -}}
+{{-     if and (eq "PRIVATE" $class) -}}
 {{-       if eq "ptr" $p.Type.Target.Name -}}
 {{- /*indent*/}}  var arg_{{$i}}: {{template "Type" index $p.Type.TemplateArguments 1}};
 {{          $args.Put $i (printf "&arg_%v" $i) -}}
@@ -115,21 +115,22 @@ fn compute_main() {
 {{- /* ------------------------------------------------------------------ */ -}}
 {{-   range $i, $p := .Parameters  }}
 {{-     $class := Eval "StorageClass" $p.Type -}}
-{{-     if eq "STORAGE_BUFFER" $class -}}1
-{{      end -}}
+{{-     if eq "STORAGE_BUFFER" $class -}}1{{- end -}}
 {{-   end -}}
 {{- end -}}
 
 
 {{- /* ------------------------------------------------------------------ */ -}}
 {{-                           define "StorageClass"                          -}}
-{{- /* Returns the storage classs STORAGE_BUFFER, RESOURCE, or PRIVATE    */ -}}
+{{- /* Returns the storage class STORAGE_BUFFER, RESOURCE, or PRIVATE     */ -}}
 {{- /* for the given Fully Qualified Name                                 */ -}}
 {{- /* ------------------------------------------------------------------ */ -}}
 {{-   $name := .Target.Name -}}
 {{-   if             eq $name "array"   -}}STORAGE_BUFFER
+{{-   else if        eq $name "atomic"  -}}STORAGE_BUFFER
 {{-   else if HasPrefix $name "texture" -}}RESOURCE
 {{-   else if HasPrefix $name "sampler" -}}RESOURCE
+{{-   else if        eq $name "ptr"     -}}{{template "StorageClass" (index $.TemplateArguments 1)}}
 {{-   else                              -}}PRIVATE
 {{-   end -}}
 {{- end -}}
