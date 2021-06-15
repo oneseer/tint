@@ -374,7 +374,7 @@ fn tint_symbol_3(tint_symbol : Interface) {
 
 [[stage(vertex)]]
 fn vert_main() {
-  tint_symbol_3(Interface(vec4<f32>(), 42.0));
+  tint_symbol_3(Interface(vec4<f32>(0.0, 0.0, 0.0, 0.0), 42.0));
   return;
 }
 
@@ -480,7 +480,7 @@ fn tint_symbol_2(tint_symbol : VertexOutput) {
 
 [[stage(vertex)]]
 fn main() {
-  tint_symbol_2(VertexOutput(vec4<f32>()));
+  tint_symbol_2(VertexOutput(vec4<f32>(0.0, 0.0, 0.0, 0.0)));
   return;
 }
 )";
@@ -594,7 +594,7 @@ fn tint_symbol_2(tint_symbol : vec4<f32>) {
 fn main() {
   tint_pointsize = 1.0;
   non_entry_point();
-  tint_symbol_2(vec4<f32>());
+  tint_symbol_2(vec4<f32>(0.0, 0.0, 0.0, 0.0));
   return;
 }
 )";
@@ -636,7 +636,7 @@ fn tint_symbol_2(tint_symbol : vec4<f32>) {
 [[stage(vertex)]]
 fn main1() {
   tint_pointsize = 1.0;
-  tint_symbol_2(vec4<f32>());
+  tint_symbol_2(vec4<f32>(0.0, 0.0, 0.0, 0.0));
   return;
 }
 
@@ -649,7 +649,7 @@ fn tint_symbol_5(tint_symbol_3 : vec4<f32>) {
 [[stage(vertex)]]
 fn main2() {
   tint_pointsize = 1.0;
-  tint_symbol_5(vec4<f32>());
+  tint_symbol_5(vec4<f32>(0.0, 0.0, 0.0, 0.0));
   return;
 }
 
@@ -662,7 +662,7 @@ fn tint_symbol_8(tint_symbol_6 : vec4<f32>) {
 [[stage(vertex)]]
 fn main3() {
   tint_pointsize = 1.0;
-  tint_symbol_8(vec4<f32>());
+  tint_symbol_8(vec4<f32>(0.0, 0.0, 0.0, 0.0));
   return;
 }
 )";
@@ -730,7 +730,7 @@ fn tint_symbol_2(tint_symbol : vec4<f32>) {
 [[stage(vertex)]]
 fn vert_main() {
   tint_pointsize = 1.0;
-  tint_symbol_2(vec4<f32>());
+  tint_symbol_2(vec4<f32>(0.0, 0.0, 0.0, 0.0));
   return;
 }
 
