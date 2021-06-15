@@ -22,6 +22,30 @@
       },
       "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a7a1103_514be833",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-15T08:20:57Z",
+      "side": 1,
+      "message": "True. The reason I\u0027m comparing it with `kOpt` is that `enum class`es are not implicitly convertible to bool. If you compare it with plain enums, they can be implicitly converted to the base type which can then be converted to bool. \n\nYou can\u0027t also define an `operator bool` for `enum class` since the former must be a non-static member function. You can use other means (e.g. overload `operator!`) but I felt at this point that just doing things explicitly would be better. \n\nWhat do you think?",
+      "parentUuid": "bc17616c_53b5d90f",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
