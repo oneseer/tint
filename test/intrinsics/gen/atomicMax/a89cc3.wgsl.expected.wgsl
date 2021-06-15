@@ -1,5 +1,15 @@
-SKIP: FAILED
+var<workgroup> arg_0 : atomic<i32>;
 
+fn atomicMax_a89cc3() {
+  var res : i32 = atomicMax(&(arg_0), 1);
+}
 
-var<workgroup> arg_0 : 
-Failed to generate: error: unknown type in EmitType: __atomic__i32
+[[stage(fragment)]]
+fn fragment_main() {
+  atomicMax_a89cc3();
+}
+
+[[stage(compute)]]
+fn compute_main() {
+  atomicMax_a89cc3();
+}

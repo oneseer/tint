@@ -1,5 +1,15 @@
-SKIP: FAILED
+var<workgroup> arg_0 : atomic<u32>;
 
+fn atomicAdd_d5db1d() {
+  var res : u32 = atomicAdd(&(arg_0), 1u);
+}
 
-var<workgroup> arg_0 : 
-Failed to generate: error: unknown type in EmitType: __atomic__u32
+[[stage(fragment)]]
+fn fragment_main() {
+  atomicAdd_d5db1d();
+}
+
+[[stage(compute)]]
+fn compute_main() {
+  atomicAdd_d5db1d();
+}
