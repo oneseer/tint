@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "205d8602_db6cde07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-15T20:40:22Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "17c409e6e2729ed343cbb26c77af0a1c09951a86",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a9e4db_c737b01b",
+        "filename": "src/transform/wrap_arrays_in_structs.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-15T20:40:22Z",
+      "side": 1,
+      "message": "Nit: Could just `return wrapper_typename(array);` ?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 7
+      },
+      "revId": "17c409e6e2729ed343cbb26c77af0a1c09951a86",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca3d1a92_df37e3b1",
+        "filename": "src/transform/wrap_arrays_in_structs_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-15T20:40:22Z",
+      "side": 1,
+      "message": "Nit: vector not needed here. Maybe not memory either?",
+      "revId": "17c409e6e2729ed343cbb26c77af0a1c09951a86",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
