@@ -348,6 +348,10 @@ TEST_F(ResolverValidationTest, StorageClass_TextureExplicitStorageClass) {
       R"(12:34 error: variables of type 'texture_1d<f32>' must not have a storage class)");
 }
 
+// ResolverValidationTestTEST_F(ResolverValidationTest, ArrayAccessorRef) {
+//
+//}
+
 TEST_F(ResolverValidationTest, Expr_MemberAccessor_VectorSwizzle_BadChar) {
   Global("my_vec", ty.vec3<f32>(), ast::StorageClass::kInput);
 
@@ -2051,7 +2055,7 @@ TEST_P(MatrixConstructorTest,
 
   const auto param = GetParam();
 
-  // Skip the test if parameters would have resuled in an invalid vec1 type.
+  // Skip the test if parameters would have resulted in an invalid vec1 type.
   if (param.rows == 2) {
     return;
   }
