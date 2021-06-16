@@ -1,4 +1,4 @@
-intrinsics/gen/arrayLength/721c9d.wgsl:31:18 warning: use of deprecated intrinsic
+intrinsics/gen/arrayLength/721c9d.wgsl:32:18 warning: use of deprecated intrinsic
   var res: u32 = arrayLength(sb.arg_0);
                  ^^^^^^^^^^^
 
@@ -7,7 +7,7 @@ struct SB {
   arg_0 : array<i32>;
 };
 
-[[group(0), binding(0)]] var<storage, read> sb : SB;
+[[group(0), binding(0)]] var<storage, read_write> sb : SB;
 
 fn arrayLength_721c9d() {
   var res : u32 = arrayLength(sb.arg_0);

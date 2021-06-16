@@ -333,8 +333,29 @@ func validate(fqn sem.FullyQualifiedName) bool {
 			return false // Not storable
 		}
 	case "ptr":
-		storage := fqn.TemplateArguments[0].(sem.FullyQualifiedName).Target.(*sem.EnumEntry)
-		return storage.Name == "function"
+		// https://gpuweb.github.io/gpuweb/wgsl/#storage-class
+		access := fqn.TemplateArguments[2].(sem.FullyQualifiedName).Target.(*sem.EnumEntry).Name
+		storageClass := fqn.TemplateArguments[0].(sem.FullyQualifiedName).Target.(*sem.EnumEntry).Name
+		switch storageClass {
+		case "function", "private", "workgroup":
+			if access != "read_write" {
+				return false
+			}
+		case "uniform":
+			if access != "read" {
+				return false
+			}
+		case "storage":
+			if access != "read_write" && access != "read" {
+				return false
+			}
+		case "handle":
+			if access != "read" {
+				return false
+			}
+		default:
+			return false
+		}
 	}
 
 	for _, arg := range fqn.TemplateArguments {

@@ -31,36 +31,83 @@ See:
 {{-   $permutation := printf "%v_%v" $function .Hash -}}
 {{-   $args        := Map -}}
 
-{{- /* Generate a storage buffer for runtime sized array parameters       */ -}}
+{{- /* Generate a storage buffer parameters */ -}}
 {{-   if (Eval "HasStorageBufferArgs" .) -}}
 [[block]]
 struct SB {
 {{-     range $i, $p := .Parameters  }}
 {{-       $class := Eval "StorageClass" $p.Type -}}
-{{-       if eq "STORAGE_BUFFER" $class }}
+{{-       if eq "storage" $class }}
+{{-         if eq "ptr" $p.Type.Target.Name  }}
+  arg_{{$i}}: {{template "Type" index $p.Type.TemplateArguments 1}};
+{{            $args.Put $i (printf "&sb.arg_%v" $i) -}}
+{{-         else  }}
   arg_{{$i}}: {{template "Type" $p.Type}};
-{{          $args.Put $i (printf "sb.arg_%v" $i) -}}
+{{            $args.Put $i (printf "sb.arg_%v" $i) -}}
+{{-         end -}}
 {{-       end -}}
 {{-     end -}}
 };
-[[group(0), binding(0)]] var<storage, read> sb : SB;
+[[group(0), binding(0)]] var<storage, read_write> sb : SB;
 {{    end -}}
 
-{{- /* Generate module-scoped resource variables (textures, samplers, etc) */ -}}
+{{- /* Generate a uniform buffer parameters */ -}}
+{{-   if (Eval "HasUniformBufferArgs" .) -}}
+[[block]]
+struct UB {
+{{-     range $i, $p := .Parameters  }}
+{{-       $class := Eval "StorageClass" $p.Type -}}
+{{-       if eq "uniform" $class }}
+{{-         if eq "ptr" $p.Type.Target.Name  }}
+  arg_{{$i}}: {{template "Type" (index $p.Type.TemplateArguments 1)}};
+{{            $args.Put $i (printf "&ub.arg_%v" $i) -}}
+{{-         else  }}
+  arg_{{$i}}: {{template "Type" $p.Type}};
+{{            $args.Put $i (printf "ub.arg_%v" $i) -}}
+{{-         end -}}
+{{-       end -}}
+{{-     end -}}
+};
+[[group(0), binding(1)]] var<uniform> ub : UB;
+{{    end -}}
+
+{{- /* Generate module-scoped handle variables */ -}}
 {{-   range $i, $p := .Parameters  }}
 {{-     $class := Eval "StorageClass" $p.Type -}}
-{{-     if eq "RESOURCE" $class -}}
-          [[group(1), binding({{$i}})]] var arg_{{$i}}: {{template "Type" $p.Type}};
-{{        $args.Put $i (printf "arg_%v" $i) -}}
+{{-     if eq "ptr" $p.Type.Target.Name -}}
+{{-       $el_type := Eval "Type" (index $p.Type.TemplateArguments 1)}}
+{{-       if eq "handle" $class -}}
+            [[group(1), binding({{$i}})]] var arg_{{$i}}: {{$el_type}};
+{{          $args.Put $i (printf "&arg_%v" $i) -}}
+{{-       else if eq "workgroup" $class -}}
+            var<workgroup> arg_{{$i}}: {{$el_type}};
+{{          $args.Put $i (printf "&arg_%v" $i) -}}
+{{-       else if eq "private" $class -}}
+            var<private> arg_{{$i}}: {{$el_type}};
+{{          $args.Put $i (printf "&arg_%v" $i) -}}
+{{-       end -}}
+{{-     else -}}
+{{-       $type := Eval "Type" $p.Type}}
+{{-       if eq "handle" $class -}}
+            [[group(1), binding({{$i}})]] var arg_{{$i}}: {{$type}};
+{{          $args.Put $i (printf "arg_%v" $i) -}}
+{{-       else if eq "workgroup" $class -}}
+            var<workgroup> arg_{{$i}}: {{$type}};
+{{          $args.Put $i (printf "arg_%v" $i) -}}
+{{-       else if eq "private" $class -}}
+            var<private> arg_{{$i}}: {{$type}};
+{{          $args.Put $i (printf "arg_%v" $i) -}}
+{{-       end -}}
 {{-     end -}}
 {{-   end -}}
 
 {{- /* Generate the function that calls the intrinsic */ -}}
+// {{$.Overload}}
 fn {{$permutation}}() {
 {{/* Build the parameters either as 'var' or inline values */ -}}
 {{-   range $i, $p := .Parameters -}}
 {{-     $class := Eval "StorageClass" $p.Type -}}
-{{-     if and (eq "PRIVATE" $class) -}}
+{{-     if eq "function" $class -}}
 {{-       if eq "ptr" $p.Type.Target.Name -}}
 {{- /*indent*/}}  var arg_{{$i}}: {{template "Type" index $p.Type.TemplateArguments 1}};
 {{          $args.Put $i (printf "&arg_%v" $i) -}}
@@ -111,27 +158,37 @@ fn compute_main() {
 {{- /* ------------------------------------------------------------------ */ -}}
 {{-                       define "HasStorageBufferArgs"                      -}}
 {{- /* Returns a non-empty string if the given overload has parameters    */ -}}
-{{- /* that are in the STORAGE_BUFFER storage class                       */ -}}
+{{- /* that are in the storage storage class                              */ -}}
 {{- /* ------------------------------------------------------------------ */ -}}
 {{-   range $i, $p := .Parameters  }}
 {{-     $class := Eval "StorageClass" $p.Type -}}
-{{-     if eq "STORAGE_BUFFER" $class -}}1{{- end -}}
+{{-     if eq "storage" $class -}}1{{- end -}}
+{{-   end -}}
+{{- end -}}
+
+
+{{- /* ------------------------------------------------------------------ */ -}}
+{{-                       define "HasUniformBufferArgs"                      -}}
+{{- /* Returns a non-empty string if the given overload has parameters    */ -}}
+{{- /* that are in the uniform storage class                              */ -}}
+{{- /* ------------------------------------------------------------------ */ -}}
+{{-   range $i, $p := .Parameters  }}
+{{-     $class := Eval "StorageClass" $p.Type -}}
+{{-     if eq "uniform" $class -}}1{{- end -}}
 {{-   end -}}
 {{- end -}}
 
 
 {{- /* ------------------------------------------------------------------ */ -}}
 {{-                           define "StorageClass"                          -}}
-{{- /* Returns the storage class STORAGE_BUFFER, RESOURCE, or PRIVATE     */ -}}
-{{- /* for the given Fully Qualified Name                                 */ -}}
+{{- /* Returns the storage class for the given Fully Qualified Name       */ -}}
 {{- /* ------------------------------------------------------------------ */ -}}
 {{-   $name := .Target.Name -}}
-{{-   if             eq $name "array"   -}}STORAGE_BUFFER
-{{-   else if        eq $name "atomic"  -}}STORAGE_BUFFER
-{{-   else if HasPrefix $name "texture" -}}RESOURCE
-{{-   else if HasPrefix $name "sampler" -}}RESOURCE
-{{-   else if        eq $name "ptr"     -}}{{template "StorageClass" (index $.TemplateArguments 1)}}
-{{-   else                              -}}PRIVATE
+{{-   if             eq $name "array"   -}}storage
+{{-   else if HasPrefix $name "texture" -}}handle
+{{-   else if HasPrefix $name "sampler" -}}handle
+{{-   else if        eq $name "ptr"     -}}{{(index .TemplateArguments 0).Target.Name}}
+{{-   else                              -}}function
 {{-   end -}}
 {{- end -}}
 

@@ -1,0 +1,15 @@
+var<workgroup> arg_0 : atomic<u32>;
+
+fn atomicLoad_361bf1() {
+  var res : u32 = atomicLoad(&(arg_0));
+}
+
+[[stage(fragment)]]
+fn fragment_main() {
+  atomicLoad_361bf1();
+}
+
+[[stage(compute)]]
+fn compute_main() {
+  atomicLoad_361bf1();
+}

@@ -1,8 +1,8 @@
-intrinsics/gen/arrayLength/721c9d.wgsl:31:18 warning: use of deprecated intrinsic
+intrinsics/gen/arrayLength/721c9d.wgsl:32:18 warning: use of deprecated intrinsic
   var res: u32 = arrayLength(sb.arg_0);
                  ^^^^^^^^^^^
 
-ByteAddressBuffer sb : register(t0, space0);
+RWByteAddressBuffer sb : register(u0, space0);
 
 void arrayLength_721c9d() {
   uint tint_symbol_2 = 0u;
