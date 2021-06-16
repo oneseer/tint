@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa4e7e42_92690f13",
+        "filename": "src/sem/variable.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-16T08:20:29Z",
+      "side": 1,
+      "message": "Some approach that I apparently didn\u0027t end up going with. Removed.",
+      "parentUuid": "09150fa6_9859641c",
+      "revId": "15f1b4f66b86d167250bab3cd6fdd6aca9d5a199",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ff603db_f83696bc",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-15T20:23:43Z",
       "side": 1,
       "message": "I think this can go too, along with the `global_variables_` member variable. You\u0027ve removed the only use of it.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 1
+      },
+      "revId": "15f1b4f66b86d167250bab3cd6fdd6aca9d5a199",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e7d84c_c82d8db3",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-16T08:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ff603db_f83696bc",
       "range": {
         "startLine": 168,
         "startChar": 0,
