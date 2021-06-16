@@ -774,6 +774,13 @@ bool Resolver::ValidateVariable(const VariableInfo* info) {
     }
   }
 
+  if (auto* r = storage_type->As<sem::Matrix>()) {
+    if (!r->is_float_matrix()) {
+      diagnostics_.add_error("matrix element type must be 'f32'",
+                             var->source());
+    }
+  }
+
   if (auto* r = storage_type->As<sem::MultisampledTexture>()) {
     if (r->dim() != ast::TextureDimension::k2d) {
       diagnostics_.add_error("only 2d multisampled textures are supported",

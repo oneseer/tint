@@ -1325,14 +1325,8 @@ static constexpr builder::ast_type_func_ptr all_create_type_funcs[] = {
     DataType<vec3<i32>>::AST,    //
     DataType<vec3<u32>>::AST,    //
     DataType<vec3<f32>>::AST,    //
-    DataType<mat3x3<i32>>::AST,  //
-    DataType<mat3x3<u32>>::AST,  //
     DataType<mat3x3<f32>>::AST,  //
-    DataType<mat2x3<i32>>::AST,  //
-    DataType<mat2x3<u32>>::AST,  //
     DataType<mat2x3<f32>>::AST,  //
-    DataType<mat3x2<i32>>::AST,  //
-    DataType<mat3x2<u32>>::AST,  //
     DataType<mat3x2<f32>>::AST   //
 };
 
