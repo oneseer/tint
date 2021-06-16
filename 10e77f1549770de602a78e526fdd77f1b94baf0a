@@ -18,6 +18,142 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3e08bd_d60e5cc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-16T22:37:23Z",
+      "side": 1,
+      "message": "This looks really great - nice work! My comments are all nits. I think it\u0027s good to go once you address them as you see fit.",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f58e78_55b878fe",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 42
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-16T22:37:23Z",
+      "side": 1,
+      "message": "Did you intend to change the indentation here? If it was done as intentional cleanup then OK, but I tend to prefer doing such things in separate CLs.",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3328aaed_332e4562",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-16T22:37:23Z",
+      "side": 1,
+      "message": "I would move this down so that it is with the other src/ includes below. The order should be:\n\n- the header file for this .cc file\n- standard library includes\n- includes from elsewhere in the project",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ca476d_f98e51ac",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-16T22:37:23Z",
+      "side": 1,
+      "message": "Order alphabetically.",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115e7729_28f43e90",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-16T22:37:23Z",
+      "side": 1,
+      "message": "I suggest putting the options in alphabetical order, unless there\u0027s a good reason not to.",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b072d4e8_724bceb5",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-16T22:37:23Z",
+      "side": 1,
+      "message": "I kind of feel like we might want to target all backends simultaneously during fuzzing. No action required for this CL, but it\u0027s something we should discuss.",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0615c36b_8a0c2c54",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-16T22:37:23Z",
+      "side": 1,
+      "message": "Similarly, I would make these alphabetical.",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfe3d466_03811c3e",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-16T22:37:23Z",
+      "side": 1,
+      "message": "Actually, if loads of the help options will be identical between the fuzzer and the mutator debugger then it would be best to extract them into a shared string constant.",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc17616c_53b5d90f",
@@ -85,6 +221,57 @@
         "endLine": 67,
         "endChar": 0
       },
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b444ac7c_8440fb9b",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator_cache.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-16T22:37:23Z",
+      "side": 1,
+      "message": "Nit: I would remove some commas: \"the element that wasn\u0027t used for the longest period of time is\"",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca447a7_a51b8675",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator_cache.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-16T22:37:23Z",
+      "side": 1,
+      "message": "Is it worth commenting that the key is intended to be a SPIR-V binary? Or perhaps that it is intended to be a buffer of bytes that is under consideration for mutation (in case we want to re-use this cache for other fuzzers that might not operate on SPIR-V binaries).\n\nMaybe there\u0027s no need to comment - just a thought.",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be75ca6a_8484277e",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-16T22:37:23Z",
+      "side": 1,
+      "message": "I would call this MaybeAddFinder, since it makes a random choice as to whether to add the finder or not.",
       "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

@@ -71,6 +71,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14ee4f2_d861ccf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-16T22:37:23Z",
+      "side": 1,
+      "message": "Would having BUILD.gn rules add value in making it easier to deploy this fuzzer elsewhere (e.g. on ClusterFuzz)?",
+      "parentUuid": "213a8057_3cf1667a",
+      "revId": "ebb8a47b17a70cadf2cc5e39b23b65ca67626560",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "796e3440_08523ebe",
