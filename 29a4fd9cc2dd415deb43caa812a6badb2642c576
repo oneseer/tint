@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd811faf_d97ee222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-16T21:26:07Z",
+      "side": 1,
+      "message": "Ok, this now successfully converts the *expected.spvasm in test/shader_io\nPTAL.",
+      "revId": "29a4fd9cc2dd415deb43caa812a6badb2642c576",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
