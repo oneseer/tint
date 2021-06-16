@@ -50,6 +50,24 @@
       "message": "Doing this unconditionally fixes a quality bug.",
       "revId": "7a364eefbdc22d9e4c22cf88670602b31a50d9d5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34babdb3_62fab95e",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-16T19:09:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "52b68e09_d4d9e880",
+      "revId": "7a364eefbdc22d9e4c22cf88670602b31a50d9d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
