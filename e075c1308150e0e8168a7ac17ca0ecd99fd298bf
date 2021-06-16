@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1f8df70_e92ee17c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-16T19:56:08Z",
+      "side": 1,
+      "message": "This fails unexpectedly for cases in test/shader_io:\n\nfragment_input_builtins.wgsl.expected.spvasm\nfragment_input_builtins_struct.wgsl.expected.spvasm\nfragment_input_mixed.wgsl.expected.spvasm\nfragment_output_builtins.wgsl.expected.spvasm\nfragment_output_builtins_struct.wgsl.expected.spvasm \n",
+      "revId": "e075c1308150e0e8168a7ac17ca0ecd99fd298bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
