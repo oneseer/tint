@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d4fa35_2a12cfc9",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-16T20:58:32Z",
+      "side": 1,
+      "message": "Scalar type is never going to vary in this vector, right?\n\nSo I\u0027d suggest taking the type out of Scalar, and placing it into Value (it would become a vector - type pair)",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 34
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04d7514_d156c419",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-16T20:58:32Z",
+      "side": 1,
+      "message": "This function makes my brain hurt, but its too late in the day for any better suggestions right now.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 50
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40970b32_c2d36a93",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-16T20:58:32Z",
+      "side": 1,
+      "message": "nit: I\u0027d consider adding a State struct that holds this map and the CloneContext reference...",
+      "range": {
+        "startLine": 93,
+        "startChar": 13,
+        "endLine": 93,
+        "endChar": 39
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee8b71c_8dd0cba3",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-16T20:58:32Z",
+      "side": 1,
+      "message": "ubernit: no need for else here, as the true block always returns. Avoids auto name collisions in the if() condition.",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e877d7a_0c25cf74",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-16T20:58:32Z",
+      "side": 1,
+      "message": "... then this can be:\n\n  TINT_UNREACHABLE(ctx.dst-\u003eDiagnostics()) \u003c\u003c \"unhandled literal type: \" \u003c\u003c lit-\u003eTypeInfo().name;",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 38
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aee29b5_3a8161a3",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-16T20:58:32Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right.\nYou\u0027re taking from expr_to_value, then aborting if not all the values are foldable. Won\u0027t this mean the first N foldable values won\u0027t be folded?",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 16
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
