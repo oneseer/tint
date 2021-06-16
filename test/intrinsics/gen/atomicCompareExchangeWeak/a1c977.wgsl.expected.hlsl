@@ -1,20 +1,18 @@
-SKIP: FAILED
+groupshared uint arg_0;
 
-
-var<workgroup> arg_0 : atomic<u32>;
-
-fn atomicCompareExchangeWeak_a1c977() {
-  var res : u32 = atomicCompareExchangeWeak(&(arg_0), 1u, 1u);
+void atomicCompareExchangeWeak_a1c977() {
+  uint atomic_result = 0;
+  InterlockedCompareExchange(arg_0, 1u, 1u, atomic_result);
+  uint res = atomic_result;
 }
 
-[[stage(fragment)]]
-fn fragment_main() {
+void fragment_main() {
   atomicCompareExchangeWeak_a1c977();
+  return;
 }
 
-[[stage(compute)]]
-fn compute_main() {
+[numthreads(1, 1, 1)]
+void compute_main() {
   atomicCompareExchangeWeak_a1c977();
+  return;
 }
-
-Failed to generate: error: unknown type in EmitType

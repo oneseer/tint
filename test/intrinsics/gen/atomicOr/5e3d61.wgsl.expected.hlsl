@@ -1,20 +1,18 @@
-SKIP: FAILED
+groupshared uint arg_0;
 
-
-var<workgroup> arg_0 : atomic<u32>;
-
-fn atomicOr_5e3d61() {
-  var res : u32 = atomicOr(&(arg_0), 1u);
+void atomicOr_5e3d61() {
+  uint atomic_result = 0;
+  InterlockedOr(arg_0, 1u, atomic_result);
+  uint res = atomic_result;
 }
 
-[[stage(fragment)]]
-fn fragment_main() {
+void fragment_main() {
   atomicOr_5e3d61();
+  return;
 }
 
-[[stage(compute)]]
-fn compute_main() {
+[numthreads(1, 1, 1)]
+void compute_main() {
   atomicOr_5e3d61();
+  return;
 }
-
-Failed to generate: error: unknown type in EmitType
