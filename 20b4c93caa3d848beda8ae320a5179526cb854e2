@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4433040f_5c4442ed",
+        "filename": "src/transform/pad_array_elements.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-16T08:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16fb8d21_5bafc05c",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "20b4c93caa3d848beda8ae320a5179526cb854e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "329f89b2_88e77d5a",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-15T21:01:53Z",
       "side": 1,
       "message": "Nit: \u003cvector\u003e unused, and maybe \u003cmemory\u003e too?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "20b4c93caa3d848beda8ae320a5179526cb854e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc43d5f_f1e96c7a",
+        "filename": "src/transform/pad_array_elements_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-16T08:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "329f89b2_88e77d5a",
       "range": {
         "startLine": 19,
         "startChar": 0,
