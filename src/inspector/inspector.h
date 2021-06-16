@@ -19,6 +19,7 @@
 #include <memory>
 #include <string>
 #include <tuple>
+#include <unordered_map>
 #include <vector>
 
 #include "src/inspector/entry_point.h"
@@ -27,6 +28,22 @@
 
 namespace tint {
 namespace inspector {
+
+typedef std::tuple<uint32_t, uint32_t> BindingPoint;
+typedef std::vector<BindingPoint> BindingPoints;
+
+struct BindingPointHash {
+  std::size_t operator()(const BindingPoint& bp) const {
+    return std::get<0>(bp) ^ std::get<1>(bp);
+  }
+};
+
+struct BindingPointEquals {
+  bool operator()(const BindingPoint& lhs, const BindingPoint& rhs) const {
+    return std::get<0>(lhs) == std::get<0>(rhs) &&
+           std::get<1>(lhs) == std::get<1>(rhs);
+  }
+};
 
 /// Container for information about how a resource is bound
 struct ResourceBinding {
@@ -107,6 +124,10 @@ struct ResourceBinding {
     kExternalTexture
   };
 
+  ResourceBinding();
+  ~ResourceBinding();
+  ResourceBinding(const ResourceBinding& rb);
+
   /// Type of resource that is bound.
   ResourceType resource_type;
   /// Bind group the binding belongs
@@ -124,6 +145,8 @@ struct ResourceBinding {
   SampledKind sampled_kind;
   /// Format of data, if defined.
   ImageFormat image_format;
+  /// Textures sampled by this sampler, if reasource is a sampler.
+  BindingPoints sampler_targets;
 };
 
 /// Extracts information from a program
@@ -218,6 +241,12 @@ class Inspector {
  private:
   const Program* program_;
   std::string error_;
+  std::unique_ptr<std::unordered_map<std::string,
+                                     std::unordered_map<BindingPoint,
+                                                        BindingPoints,
+                                                        BindingPointHash,
+                                                        BindingPointEquals>>>
+      sampler_targets_;
 
   /// @param name name of the entry point to find
   /// @returns a pointer to the entry point if it exists, otherwise returns
@@ -259,6 +288,25 @@ class Inspector {
   std::vector<ResourceBinding> GetStorageTextureResourceBindingsImpl(
       const std::string& entry_point,
       bool read_only);
+
+  /// Constructes |sampler_targets_| if it hasn't already been instantiated.
+  void GenerateSamplerTargets();
+
+  /// Adds an entry to |sampler_targets_|
+  /// @param entry_point the name of the entry point
+  /// @param sampler group, binding pair for the sampler
+  /// @param sampler group, binding pair for the texture
+  void AddSamplerTarget(std::string entry_point,
+                        BindingPoint sampler,
+                        BindingPoint texture);
+
+  /// Retrieve an entry from |sampler_targets_|
+  /// @param entry_point the name of the entry point
+  /// @param sampler group, binding pair for the sampler
+  /// @returns a vector of binding pairs for the sampled textures or an empty
+  /// vector, if there are none found.
+  BindingPoints GetSamplerTargets(std::string entry_point,
+                                  BindingPoint sampler);
 };
 
 }  // namespace inspector

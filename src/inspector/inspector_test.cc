@@ -2424,7 +2424,7 @@ TEST_F(InspectorGetReadOnlyStorageBufferResourceBindingsTest, SkipNonReadOnly) {
 TEST_F(InspectorGetSamplerResourceBindingsTest, Simple) {
   auto* sampled_texture_type =
       MakeSampledTextureType(ast::TextureDimension::k1d, ty.f32());
-  AddSampledTexture("foo_texture", sampled_texture_type, 0, 0);
+  AddSampledTexture("foo_texture", sampled_texture_type, 0, 10);
   AddSampler("foo_sampler", 0, 1);
   AddGlobalVariable("foo_coords", ty.f32());
 
@@ -2443,6 +2443,11 @@ TEST_F(InspectorGetSamplerResourceBindingsTest, Simple) {
   ASSERT_EQ(1u, result.size());
   EXPECT_EQ(0u, result[0].bind_group);
   EXPECT_EQ(1u, result[0].binding);
+
+  BindingPoints& sampler_targets = result[0].sampler_targets;
+  ASSERT_EQ(1u, sampler_targets.size());
+  EXPECT_EQ(0u, std::get<0>(sampler_targets[0]));
+  EXPECT_EQ(10u, std::get<1>(sampler_targets[0]));
 }
 
 TEST_F(InspectorGetSamplerResourceBindingsTest, NoSampler) {
@@ -2482,6 +2487,11 @@ TEST_F(InspectorGetSamplerResourceBindingsTest, InFunction) {
   ASSERT_EQ(1u, result.size());
   EXPECT_EQ(0u, result[0].bind_group);
   EXPECT_EQ(1u, result[0].binding);
+
+  BindingPoints& sampler_targets = result[0].sampler_targets;
+  ASSERT_EQ(1u, sampler_targets.size());
+  EXPECT_EQ(0u, std::get<0>(sampler_targets[0]));
+  EXPECT_EQ(0u, std::get<1>(sampler_targets[0]));
 }
 
 TEST_F(InspectorGetSamplerResourceBindingsTest, UnknownEntryPoint) {
@@ -2547,6 +2557,11 @@ TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, Simple) {
   ASSERT_EQ(1u, result.size());
   EXPECT_EQ(0u, result[0].bind_group);
   EXPECT_EQ(1u, result[0].binding);
+
+  BindingPoints& sampler_targets = result[0].sampler_targets;
+  ASSERT_EQ(1u, sampler_targets.size());
+  EXPECT_EQ(0u, std::get<0>(sampler_targets[0]));
+  EXPECT_EQ(0u, std::get<1>(sampler_targets[0]));
 }
 
 TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, NoSampler) {
@@ -2564,7 +2579,7 @@ TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, NoSampler) {
 
 TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, InFunction) {
   auto* depth_texture_type = MakeDepthTextureType(ast::TextureDimension::k2d);
-  AddDepthTexture("foo_texture", depth_texture_type, 0, 0);
+  AddDepthTexture("foo_texture", depth_texture_type, 5, 0);
   AddComparisonSampler("foo_sampler", 0, 1);
   AddGlobalVariable("foo_coords", ty.vec2<f32>());
   AddGlobalVariable("foo_depth", ty.f32());
@@ -2588,6 +2603,11 @@ TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, InFunction) {
   ASSERT_EQ(1u, result.size());
   EXPECT_EQ(0u, result[0].bind_group);
   EXPECT_EQ(1u, result[0].binding);
+
+  BindingPoints& sampler_targets = result[0].sampler_targets;
+  ASSERT_EQ(1u, sampler_targets.size());
+  EXPECT_EQ(5u, std::get<0>(sampler_targets[0]));
+  EXPECT_EQ(0u, std::get<1>(sampler_targets[0]));
 }
 
 TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, UnknownEntryPoint) {

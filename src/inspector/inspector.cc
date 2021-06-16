@@ -17,6 +17,7 @@
 #include <utility>
 
 #include "src/ast/bool_literal.h"
+#include "src/ast/call_expression.h"
 #include "src/ast/float_literal.h"
 #include "src/ast/module.h"
 #include "src/ast/override_decoration.h"
@@ -24,12 +25,14 @@
 #include "src/ast/sint_literal.h"
 #include "src/ast/uint_literal.h"
 #include "src/sem/array.h"
+#include "src/sem/call.h"
 #include "src/sem/f32_type.h"
 #include "src/sem/function.h"
 #include "src/sem/i32_type.h"
 #include "src/sem/matrix_type.h"
 #include "src/sem/multisampled_texture_type.h"
 #include "src/sem/sampled_texture_type.h"
+#include "src/sem/statement.h"
 #include "src/sem/storage_texture_type.h"
 #include "src/sem/struct.h"
 #include "src/sem/u32_type.h"
@@ -179,6 +182,12 @@ ResourceBinding::ImageFormat TypeImageFormatToResourceBindingImageFormat(
 }
 
 }  // namespace
+
+ResourceBinding::ResourceBinding() = default;
+
+ResourceBinding::~ResourceBinding() = default;
+
+ResourceBinding::ResourceBinding(const ResourceBinding& rb) = default;
 
 Inspector::Inspector(const Program* program) : program_(program) {}
 
@@ -459,6 +468,8 @@ std::vector<ResourceBinding> Inspector::GetSamplerResourceBindings(
     return {};
   }
 
+  GenerateSamplerTargets();
+
   std::vector<ResourceBinding> result;
 
   auto* func_sem = program_->Sem().Get(func);
@@ -469,6 +480,8 @@ std::vector<ResourceBinding> Inspector::GetSamplerResourceBindings(
     entry.resource_type = ResourceBinding::ResourceType::kSampler;
     entry.bind_group = binding_info.group->value();
     entry.binding = binding_info.binding->value();
+    entry.sampler_targets = GetSamplerTargets(
+        entry_point, std::make_tuple(entry.bind_group, entry.binding));
 
     result.push_back(entry);
   }
@@ -483,6 +496,8 @@ std::vector<ResourceBinding> Inspector::GetComparisonSamplerResourceBindings(
     return {};
   }
 
+  GenerateSamplerTargets();
+
   std::vector<ResourceBinding> result;
 
   auto* func_sem = program_->Sem().Get(func);
@@ -493,6 +508,8 @@ std::vector<ResourceBinding> Inspector::GetComparisonSamplerResourceBindings(
     entry.resource_type = ResourceBinding::ResourceType::kComparisonSampler;
     entry.bind_group = binding_info.group->value();
     entry.binding = binding_info.binding->value();
+    entry.sampler_targets = GetSamplerTargets(
+        entry_point, std::make_tuple(entry.bind_group, entry.binding));
 
     result.push_back(entry);
   }
@@ -756,6 +773,107 @@ std::vector<ResourceBinding> Inspector::GetStorageTextureResourceBindingsImpl(
   }
 
   return result;
+}
+
+void Inspector::GenerateSamplerTargets() {
+  if (sampler_targets_) {
+    return;
+  }
+
+  sampler_targets_ = std::make_unique<std::unordered_map<
+      std::string, std::unordered_map<BindingPoint, BindingPoints,
+                                      BindingPointHash, BindingPointEquals>>>();
+
+  // Get Sampler data
+  for (auto* node : program_->ASTNodes().Objects()) {
+    auto* c = node->As<ast::CallExpression>();
+    if (!c) {
+      continue;
+    }
+
+    auto* call = program_->Sem().Get(c);
+    TINT_ASSERT(call);
+    auto* i = call->Target()->As<sem::Intrinsic>();
+    if (!i) {
+      continue;
+    }
+
+    auto params = i->Parameters();
+    int sampler_index = sem::IndexOf(params, sem::ParameterUsage::kSampler);
+    if (sampler_index == -1) {
+      continue;
+    }
+
+    int texture_index = sem::IndexOf(params, sem::ParameterUsage::kTexture);
+    if (texture_index == -1) {
+      continue;
+    }
+
+    auto* call_func = call->Stmt()->Function();
+    std::vector<Symbol> entry_points;
+    if (call_func->IsEntryPoint()) {
+      entry_points = {call_func->symbol()};
+    } else {
+      entry_points = program_->Sem().Get(call_func)->AncestorEntryPoints();
+    }
+
+    if (entry_points.empty()) {
+      continue;
+    }
+
+    auto* s = c->params()[sampler_index];
+    auto* sampler = program_->Sem().Get(s)->As<sem::VariableUser>()->Variable();
+    uint32_t sampler_group =
+        sampler->Declaration()->binding_point().group->value();
+    uint32_t sampler_binding =
+        sampler->Declaration()->binding_point().binding->value();
+
+    auto* t = c->params()[texture_index];
+    auto* texture = program_->Sem().Get(t)->As<sem::VariableUser>()->Variable();
+    uint32_t texture_group =
+        texture->Declaration()->binding_point().group->value();
+    uint32_t texture_binding =
+        texture->Declaration()->binding_point().binding->value();
+
+    for (auto entry_point : entry_points) {
+      AddSamplerTarget(program_->Symbols().NameFor(entry_point),
+                       std::make_tuple(sampler_group, sampler_binding),
+                       std::make_tuple(texture_group, texture_binding));
+    }
+  }
+}
+
+void Inspector::AddSamplerTarget(std::string entry_point,
+                                 BindingPoint sampler,
+                                 BindingPoint texture) {
+  TINT_ASSERT(sampler_targets_);
+
+  if (sampler_targets_->find(entry_point) == sampler_targets_->end()) {
+    (*sampler_targets_)[entry_point] = {};
+  }
+
+  auto& ep = (*sampler_targets_)[entry_point];
+  if (ep.find(sampler) == ep.end()) {
+    ep[sampler] = {};
+  }
+
+  ep[sampler].push_back(texture);
+}
+
+BindingPoints Inspector::GetSamplerTargets(std::string entry_point,
+                                           BindingPoint sampler) {
+  TINT_ASSERT(sampler_targets_);
+
+  if (sampler_targets_->find(entry_point) == sampler_targets_->end()) {
+    return {};
+  }
+
+  auto& ep = (*sampler_targets_)[entry_point];
+  if (ep.find(sampler) == ep.end()) {
+    return {};
+  }
+
+  return ep[sampler];
 }
 
 }  // namespace inspector
