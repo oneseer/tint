@@ -2298,12 +2298,18 @@ TypedExpression FunctionEmitter::MakeExpression(uint32_t id) {
           << "unhandled use of a pointer to the SampleMask builtin, with ID: "
           << id;
       return {};
-    case SkipReason::kSampleMaskOutBuiltinPointer:
+    case SkipReason::kSampleMaskOutBuiltinPointer: {
       // The result type is always u32.
       auto name = namer_.Name(sample_mask_out_id);
       return TypedExpression{ty_.U32(),
                              create<ast::IdentifierExpression>(
                                  Source{}, builder_.Symbols().Register(name))};
+    }
+    case SkipReason::kLocalInvocationIndexBuiltinPointer:
+      Fail() << "unhandled use of a pointer to the LocalInvocationIndex "
+                "builtin, with ID: "
+             << id;
+      return {};
   }
   auto type_it = identifier_types_.find(id);
   if (type_it != identifier_types_.end()) {
@@ -3404,7 +3410,8 @@ bool FunctionEmitter::EmitStatement(const spvtools::opt::Instruction& inst) {
           return true;
         case SkipReason::kSampleIdBuiltinPointer:
         case SkipReason::kVertexIndexBuiltinPointer:
-        case SkipReason::kInstanceIndexBuiltinPointer: {
+        case SkipReason::kInstanceIndexBuiltinPointer:
+        case SkipReason::kLocalInvocationIndexBuiltinPointer: {
           auto name = NameForSpecialInputBuiltin(skip_reason);
           if (name.empty()) {
             return Fail() << "internal error: unhandled special input builtin "
@@ -3564,6 +3571,9 @@ std::string FunctionEmitter::NameForSpecialInputBuiltin(
       break;
     case SkipReason::kInstanceIndexBuiltinPointer:
       spv_builtin = SpvBuiltInInstanceIndex;
+      break;
+    case SkipReason::kLocalInvocationIndexBuiltinPointer:
+      spv_builtin = SpvBuiltInLocalInvocationIndex;
       break;
     default:
       // Invalid. Issue the error in the caller.
@@ -4280,6 +4290,9 @@ bool FunctionEmitter::RegisterSpecialBuiltInVariables() {
         }
         break;
       }
+      case SpvBuiltInLocalInvocationIndex:
+        def->skip = SkipReason::kLocalInvocationIndexBuiltinPointer;
+        break;
       default:
         return Fail() << "unrecognized special builtin: " << int(builtin);
     }

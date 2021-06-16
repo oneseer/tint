@@ -234,6 +234,10 @@ enum class SkipReason {
   /// `kSampleMaskOutBuiltinPointer`: the value is a pointer to the SampleMask
   /// builtin output variable.
   kSampleMaskOutBuiltinPointer,
+
+  /// `kLocalInvocationIndexPointer`: the value is a pointer to the
+  /// LocalInvocationIndex builtin variable.  Don't generate its address.
+  kLocalInvocationIndexBuiltinPointer,
 };
 
 /// Bookkeeping info for a SPIR-V ID defined in the function, or some
@@ -353,6 +357,9 @@ inline std::ostream& operator<<(std::ostream& o, const DefInfo& di) {
       break;
     case SkipReason::kSampleMaskOutBuiltinPointer:
       o << " skip:samplemaskout_pointer";
+      break;
+    case SkipReason::kLocalInvocationIndexBuiltinPointer:
+      o << " skip:localinvocationindex_pointer";
       break;
   }
   o << "}";
