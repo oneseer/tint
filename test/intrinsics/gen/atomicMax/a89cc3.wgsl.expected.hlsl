@@ -1,5 +1,18 @@
-SKIP: FAILED
+groupshared int arg_0;
 
+void atomicMax_a89cc3() {
+  int atomic_result = 0;
+  InterlockedMax(arg_0, 1, atomic_result);
+  int res = atomic_result;
+}
 
-var<workgroup> arg_0 : 
-Failed to generate: error: unknown type in EmitType
+void fragment_main() {
+  atomicMax_a89cc3();
+  return;
+}
+
+[numthreads(1, 1, 1)]
+void compute_main() {
+  atomicMax_a89cc3();
+  return;
+}
