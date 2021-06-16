@@ -16,6 +16,41 @@
       "message": "Ok, this now successfully converts the *expected.spvasm in test/shader_io\nPTAL.",
       "revId": "29a4fd9cc2dd415deb43caa812a6badb2642c576",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7acf78d3_12aaf498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-16T22:02:41Z",
+      "side": 1,
+      "message": "Great work, thank you!",
+      "revId": "29a4fd9cc2dd415deb43caa812a6badb2642c576",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de11ec82_d7037be7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-16T22:02:41Z",
+      "side": 1,
+      "message": "Since the SPIR-V outputs in test/shader_io/ proved useful for finding bugs, I\u0027d recommend adding them as tests. e.g. make a copy of all of the *.expected.spvasm files, removing the `.expected` from the names.\n\nCould be a later CL if there\u0027s still stuff not working as of this one.",
+      "parentUuid": "bd811faf_d97ee222",
+      "revId": "29a4fd9cc2dd415deb43caa812a6badb2642c576",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
