@@ -765,9 +765,10 @@ bool ParserImpl::RegisterWorkgroupSizeBuiltin() {
   info.component_type_id =
       def_use_mgr_->GetDef(info.type_id)->GetSingleWordInOperand(0);
 
-  /// Sets the ID and value of the index'th member of the composite constant.
+  /// Sets the ID, value, and potentiall specizliation ID of the index'th
+  /// member of the composite constant.
   /// Returns false and emits a diagnostic on error.
-  auto set_param = [this, composite_def](uint32_t* id_ptr, uint32_t* value_ptr,
+  auto set_param = [this, composite_def](WorkgroupSizeInfo::DimSize* dim_size,
                                          int index) -> bool {
     const auto id = composite_def->GetSingleWordInOperand(index);
     const auto* def = def_use_mgr_->GetDef(id);
@@ -779,15 +780,20 @@ bool ParserImpl::RegisterWorkgroupSizeBuiltin() {
                     << (def ? def->PrettyPrint()
                             : std::string("no definition"));
     }
-    *id_ptr = id;
+    dim_size->id = id;
     // Use the default value of a spec constant.
-    *value_ptr = def->GetSingleWordInOperand(0);
+    dim_size->value = def->GetSingleWordInOperand(0);
+    dim_size->spec_id = kInvalidSpecId;
+    for (auto& decoration : this->GetDecorationsFor(id)) {
+      if (decoration.size() == 2 && decoration[0] == SpvDecorationSpecId) {
+        dim_size->spec_id = decoration[1];
+      }
+    }
     return true;
   };
 
-  return set_param(&info.x_id, &info.x_value, 0) &&
-         set_param(&info.y_id, &info.y_value, 1) &&
-         set_param(&info.z_id, &info.z_value, 2);
+  return set_param(&info.x, 0) && set_param(&info.y, 1) &&
+         set_param(&info.z, 2);
 }
 
 bool ParserImpl::RegisterEntryPoints() {
@@ -1634,9 +1640,9 @@ bool ParserImpl::ConvertDecorationsForVariable(uint32_t id,
 
 bool ParserImpl::CanMakeConstantExpression(uint32_t id) {
   if ((id == workgroup_size_builtin_.id) ||
-      (id == workgroup_size_builtin_.x_id) ||
-      (id == workgroup_size_builtin_.y_id) ||
-      (id == workgroup_size_builtin_.z_id)) {
+      (id == workgroup_size_builtin_.x.id) ||
+      (id == workgroup_size_builtin_.y.id) ||
+      (id == workgroup_size_builtin_.z.id)) {
     return true;
   }
   const auto* inst = def_use_mgr_->GetDef(id);
@@ -1656,31 +1662,31 @@ TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
 
   // Handle the special cases for workgroup sizing.
   if (id == workgroup_size_builtin_.id) {
-    auto x = MakeConstantExpression(workgroup_size_builtin_.x_id);
-    auto y = MakeConstantExpression(workgroup_size_builtin_.y_id);
-    auto z = MakeConstantExpression(workgroup_size_builtin_.z_id);
+    auto x = MakeConstantExpression(workgroup_size_builtin_.x.id);
+    auto y = MakeConstantExpression(workgroup_size_builtin_.y.id);
+    auto z = MakeConstantExpression(workgroup_size_builtin_.z.id);
     auto* ast_type = ty_.Vector(x.type, 3);
     return {ast_type, create<ast::TypeConstructorExpression>(
                           Source{}, ast_type->Build(builder_),
                           ast::ExpressionList{x.expr, y.expr, z.expr})};
-  } else if (id == workgroup_size_builtin_.x_id) {
+  } else if (id == workgroup_size_builtin_.x.id) {
     return MakeConstantExpressionForSpirvConstant(
         Source{}, ConvertType(workgroup_size_builtin_.component_type_id),
         constant_mgr_->GetConstant(
             type_mgr_->GetType(workgroup_size_builtin_.component_type_id),
-            {workgroup_size_builtin_.x_value}));
-  } else if (id == workgroup_size_builtin_.y_id) {
+            {workgroup_size_builtin_.x.value}));
+  } else if (id == workgroup_size_builtin_.y.id) {
     return MakeConstantExpressionForSpirvConstant(
         Source{}, ConvertType(workgroup_size_builtin_.component_type_id),
         constant_mgr_->GetConstant(
             type_mgr_->GetType(workgroup_size_builtin_.component_type_id),
-            {workgroup_size_builtin_.y_value}));
-  } else if (id == workgroup_size_builtin_.z_id) {
+            {workgroup_size_builtin_.y.value}));
+  } else if (id == workgroup_size_builtin_.z.id) {
     return MakeConstantExpressionForSpirvConstant(
         Source{}, ConvertType(workgroup_size_builtin_.component_type_id),
         constant_mgr_->GetConstant(
             type_mgr_->GetType(workgroup_size_builtin_.component_type_id),
-            {workgroup_size_builtin_.z_value}));
+            {workgroup_size_builtin_.z.value}));
   }
 
   // Handle the general case where a constant is already registered
