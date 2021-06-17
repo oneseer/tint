@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c91012ee_04b9e02e",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-17T20:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e199724_9c52cb1c",
+      "revId": "033a7b5b2b00ac907c555aa5b4ac01fd86b4285a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "73d7f41f_7fbaa52e",
         "filename": "src/transform/decompose_storage_access.cc",
         "patchSetId": 14
@@ -75,6 +93,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "276bc821_af2a6b7c",
+        "filename": "src/transform/decompose_storage_access.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-17T20:51:09Z",
+      "side": 1,
+      "message": "My old English teacher would strongly disagree with you there.",
+      "parentUuid": "549e3b9c_f0c1354f",
+      "range": {
+        "startLine": 31,
+        "startChar": 49,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "033a7b5b2b00ac907c555aa5b4ac01fd86b4285a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "155c8230_d645301e",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-06-17T20:45:34Z",
       "side": 1,
       "message": "nit: \"Store\"",
+      "range": {
+        "startLine": 692,
+        "startChar": 42,
+        "endLine": 692,
+        "endChar": 47
+      },
+      "revId": "033a7b5b2b00ac907c555aa5b4ac01fd86b4285a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f4d660_50619d01",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-17T20:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "155c8230_d645301e",
       "range": {
         "startLine": 692,
         "startChar": 42,
