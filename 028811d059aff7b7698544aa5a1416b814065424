@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46f6997_34e0d2b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:56:09Z",
+      "side": 1,
+      "message": "Just a bunch of nits",
+      "revId": "028811d059aff7b7698544aa5a1416b814065424",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df9ef7a4_5b42ed71",
+        "filename": "src/resolver/control_block_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:56:09Z",
+      "side": 1,
+      "message": "UnreachableCode",
+      "range": {
+        "startLine": 113,
+        "startChar": 43,
+        "endLine": 113,
+        "endChar": 51
+      },
+      "revId": "028811d059aff7b7698544aa5a1416b814065424",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cab6967b_5bc19002",
+        "filename": "src/resolver/function_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:56:09Z",
+      "side": 1,
+      "message": "D",
+      "range": {
+        "startLine": 136,
+        "startChar": 39,
+        "endLine": 136,
+        "endChar": 40
+      },
+      "revId": "028811d059aff7b7698544aa5a1416b814065424",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab55b512_cbbb92b7",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:56:09Z",
+      "side": 1,
+      "message": "nit: IsAnyOf\u003cast::ReturnStatement, ast::BreakStatement, ast::ContinueStatement\u003e()",
+      "range": {
+        "startLine": 1416,
+        "startChar": 12,
+        "endLine": 1416,
+        "endChar": 16
+      },
+      "revId": "028811d059aff7b7698544aa5a1416b814065424",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6adc4696_779f2559",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:56:09Z",
+      "side": 1,
+      "message": "I\u0027d probably opt for \"unreachable code\"",
+      "range": {
+        "startLine": 1419,
+        "startChar": 32,
+        "endLine": 1419,
+        "endChar": 59
+      },
+      "revId": "028811d059aff7b7698544aa5a1416b814065424",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2012c9b6_cc245acd",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:56:09Z",
+      "side": 1,
+      "message": "Change to unrelated test?",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 75
+      },
+      "revId": "028811d059aff7b7698544aa5a1416b814065424",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
