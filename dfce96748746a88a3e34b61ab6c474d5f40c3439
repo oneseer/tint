@@ -197,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "505ea9ac_5c4838d2",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T08:29:38Z",
+      "side": 1,
+      "message": "For better or worse, it\u0027s what we do for the rest of the codebase, so yes please.",
+      "parentUuid": "130848af_ebc5317b",
+      "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13f5f2c8_ca34e896",
         "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator_debugger.cc",
         "patchSetId": 40
