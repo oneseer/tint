@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "283cb637_fe46030e",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-17T20:35:13Z",
+      "side": 1,
+      "message": "I have changed this to just be a sampler_targets_[ep_name].add(..) call, since the operater[] creates a default instance if key hasn\u0027t been added before. Did not know that.",
+      "range": {
+        "startLine": 723,
+        "startChar": 0,
+        "endLine": 728,
+        "endChar": 66
+      },
+      "revId": "f15a1b4c439137dad01eb3e71dbcb7abfd020e5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
