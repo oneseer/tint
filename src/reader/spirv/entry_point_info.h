@@ -24,14 +24,25 @@ namespace tint {
 namespace reader {
 namespace spirv {
 
+/// A DimSize represents one dimension of a compute shader's workgroup size.
+/// It can be a literal, or the SPIR-V ID of a scalar constant.
+struct DimSize {
+  /// The SPIR-V ID of a scalar integer constant for this dimension's
+  /// size, or 0 if there is none.
+  uint32_t id = 0u;
+  /// The literal value of this dimension's size, if there is no SPIR-V
+  /// constant.
+  uint32_t value = 0u;
+};
+
 /// The size of an integer-coordinate grid, in the x, y, and z dimensions.
 struct GridSize {
-  /// x value
-  uint32_t x = 0;
-  /// y value
-  uint32_t y = 0;
-  /// z value
-  uint32_t z = 0;
+  /// The size in the x dimension.
+  DimSize x;
+  /// The size in the y dimension.
+  DimSize y;
+  /// The size in the z dimension.
+  DimSize z;
 };
 
 /// Entry point information for a function
