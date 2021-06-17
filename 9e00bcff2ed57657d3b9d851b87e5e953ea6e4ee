@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66089d50_0d185c18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T20:36:48Z",
+      "side": 1,
+      "message": "Much nicer. Thank you for all the changes. A couple of nits, but +2 all the same.",
+      "revId": "9e00bcff2ed57657d3b9d851b87e5e953ea6e4ee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b717799_b9a22da5",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T20:36:48Z",
+      "side": 1,
+      "message": "rm",
+      "range": {
+        "startLine": 194,
+        "startChar": 26,
+        "endLine": 194,
+        "endChar": 40
+      },
+      "revId": "9e00bcff2ed57657d3b9d851b87e5e953ea6e4ee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9583a1b3_0e5bed15",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T20:36:48Z",
+      "side": 1,
+      "message": "ubernit:\n\n if (auto v \u003d Fold(scalar_ctor)) {\n\nhere and below",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 14
+      },
+      "revId": "9e00bcff2ed57657d3b9d851b87e5e953ea6e4ee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
