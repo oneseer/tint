@@ -106,6 +106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81b6cb08_16af91f1",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-17T17:20:02Z",
+      "side": 1,
+      "message": "fyi, \u0027git cl format\u0027 will run clang format with the project\u0027s config for you",
+      "parentUuid": "0ac89e6d_bf1384fc",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "115e7729_28f43e90",
         "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
         "patchSetId": 42
