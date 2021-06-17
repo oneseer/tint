@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c563913b_6a716b16",
+        "filename": "src/intrinsics.def",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-17T14:13:45Z",
+      "side": 1,
+      "message": "Returns a two-element vector. One element signals whether the comparison succeeded.",
+      "revId": "8ff5f690f14fe53e910f0ee54bfc3c2bc68afcbe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
