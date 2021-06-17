@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "48fea171_f895cfe7",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-17T18:20:36Z",
+      "side": 1,
+      "message": "PTAL.",
+      "parentUuid": "b3112bd3_895808fe",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 34
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e04d7514_d156c419",
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "I see what you mean, like:\n\n  var a : f32 \u003d f32();\n  var b : vec2\u003cf32\u003e \u003d vec2\u003cf32\u003e(f32(i32(1)), a);\n\nHere, we would end up not folding the \u0027f32(i32(1))\u0027 because \u0027a\u0027 is not a constant. I\u0027ll write a test and fix this.",
       "parentUuid": "1aee29b5_3a8161a3",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 16
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455c40d3_f3bbb1e2",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-17T18:20:36Z",
+      "side": 1,
+      "message": "Okay, I fixed this. We now properly fold as many values as possible. I also realized that this wasn\u0027t absolutely necessary to get this working for module-level since currently they _must_ be constant foldable in WGSL, which is why I hadn\u0027t run into problems with this. But I\u0027m glad it does the optimal thing for function-level.\n\nPTAL.",
+      "parentUuid": "05546a37_4c42843d",
       "range": {
         "startLine": 161,
         "startChar": 6,
