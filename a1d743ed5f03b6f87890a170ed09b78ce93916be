@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "566cec72_0537f4bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-17T21:23:27Z",
+      "side": 1,
+      "message": "PTAL, since it\u0027s been a while since your last review.",
+      "revId": "a1d743ed5f03b6f87890a170ed09b78ce93916be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
