@@ -16,6 +16,253 @@
       "message": "PTAL, I have re-written the API inline with Ben\u0027s suggestions. I have also moved some of the data containers out into their own files, since they were becoming a bit unwieldly and tha tis more in line with the style guide\u0027s one class/one file policy.",
       "revId": "17f47a5730a549459aec6af6089c12920605685f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c70360d_07578c0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:46:23Z",
+      "side": 1,
+      "message": "Looking much nicer!",
+      "revId": "17f47a5730a549459aec6af6089c12920605685f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e603d0_088fdf61",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:46:23Z",
+      "side": 1,
+      "message": "ubernit: double map lookup here.\n\n  auto it \u003d sampler_targets_.find(entry_point);\n  if (it \u003d\u003d sampler_targets_.end()) {\n    return {};\n  }\n  return it.second;",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 39
+      },
+      "revId": "17f47a5730a549459aec6af6089c12920605685f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc0a03b_74dcbe5d",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:46:23Z",
+      "side": 1,
+      "message": "not",
+      "range": {
+        "startLine": 660,
+        "startChar": 8,
+        "endLine": 660,
+        "endChar": 10
+      },
+      "revId": "17f47a5730a549459aec6af6089c12920605685f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeaf0c19_786d0886",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:46:23Z",
+      "side": 1,
+      "message": "nit: Might be worth using a unique_ptr or something here. A size() of 0 doesn\u0027t necessarily mean that this hasn\u0027t been run already.",
+      "range": {
+        "startLine": 662,
+        "startChar": 6,
+        "endLine": 662,
+        "endChar": 29
+      },
+      "revId": "17f47a5730a549459aec6af6089c12920605685f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba7539c8_95e61066",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:46:23Z",
+      "side": 1,
+      "message": "Make the variable the binding point. You\u0027re decomposing these, just to re-assemble them again below.",
+      "range": {
+        "startLine": 710,
+        "startChar": 8,
+        "endLine": 710,
+        "endChar": 47
+      },
+      "revId": "17f47a5730a549459aec6af6089c12920605685f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f396f2d4_4c139f23",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:46:23Z",
+      "side": 1,
+      "message": "Missing doxygen",
+      "range": {
+        "startLine": 124,
+        "startChar": 34,
+        "endLine": 124,
+        "endChar": 55
+      },
+      "revId": "17f47a5730a549459aec6af6089c12920605685f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f01566_5e21a8dc",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:46:23Z",
+      "side": 1,
+      "message": "unrelated changes?",
+      "range": {
+        "startLine": 2428,
+        "startChar": 0,
+        "endLine": 2442,
+        "endChar": 64
+      },
+      "revId": "17f47a5730a549459aec6af6089c12920605685f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9713a4d2_fff3d80b",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2570,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:46:23Z",
+      "side": 1,
+      "message": "unrelated change?",
+      "range": {
+        "startLine": 2570,
+        "startChar": 53,
+        "endLine": 2570,
+        "endChar": 54
+      },
+      "revId": "17f47a5730a549459aec6af6089c12920605685f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "effdfbd4_cca22037",
+        "filename": "src/inspector/resource_binding.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:46:23Z",
+      "side": 1,
+      "message": "/tmp/tint-src/src/inspector/resource_binding.h:133:12: error: parameter \u0027base_type_dim\u0027 not found in the function declaration [-Werror,-Wdocumentation]\n/// @param base_type_dim internal type to infer from",
+      "range": {
+        "startLine": 133,
+        "startChar": 11,
+        "endLine": 133,
+        "endChar": 24
+      },
+      "revId": "17f47a5730a549459aec6af6089c12920605685f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ea36f8_8da8a94e",
+        "filename": "src/inspector/sampler_texture_pair.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:46:23Z",
+      "side": 1,
+      "message": "initializer is unnecessary, as sem::BindingPoint initializes both fields",
+      "range": {
+        "startLine": 29,
+        "startChar": 42,
+        "endLine": 29,
+        "endChar": 50
+      },
+      "revId": "17f47a5730a549459aec6af6089c12920605685f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb7f557_deb1f631",
+        "filename": "src/utils/unique_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:46:23Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right. unordered_set definitely has a default constructor.\nWhat\u0027s the error you hit when you remove this?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 63
+      },
+      "revId": "17f47a5730a549459aec6af6089c12920605685f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
