@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45710d2b_540c9d02",
+        "filename": "src/resolver/function_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:58:27Z",
+      "side": 1,
+      "message": "This bug was filed recently: https://bugs.chromium.org/p/tint/issues/detail?id\u003d903\n\nI agree, this message overly generic and is quite confusing.\n\nNot needed for this change (as you\u0027re just adding another test), but ideally this would error with something like \"cannot assign to a parameter\"",
+      "range": {
+        "startLine": 339,
+        "startChar": 27,
+        "endLine": 339,
+        "endChar": 76
+      },
+      "revId": "3dfcc03fc8b3da6f378424ea5340ef26f01205e7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
