@@ -768,8 +768,7 @@ bool ParserImpl::RegisterWorkgroupSizeBuiltin() {
   /// Sets the ID, value, and potentiall specizliation ID of the index'th
   /// member of the composite constant.
   /// Returns false and emits a diagnostic on error.
-  auto set_param = [this, composite_def](WorkgroupSizeInfo::DimSize* dim_size,
-                                         int index) -> bool {
+  auto set_param = [this, composite_def](DimSize* dim_size, int index) -> bool {
     const auto id = composite_def->GetSingleWordInOperand(index);
     const auto* def = def_use_mgr_->GetDef(id);
     if (!def ||
@@ -783,12 +782,6 @@ bool ParserImpl::RegisterWorkgroupSizeBuiltin() {
     dim_size->id = id;
     // Use the default value of a spec constant.
     dim_size->value = def->GetSingleWordInOperand(0);
-    dim_size->spec_id = kInvalidSpecId;
-    for (auto& decoration : this->GetDecorationsFor(id)) {
-      if (decoration.size() == 2 && decoration[0] == SpvDecorationSpecId) {
-        dim_size->spec_id = decoration[1];
-      }
-    }
     return true;
   };
 
@@ -809,9 +802,9 @@ bool ParserImpl::RegisterEntryPoints() {
                       << inst.PrettyPrint();
       }
       uint32_t function_id = inst.GetSingleWordInOperand(0);
-      local_size[function_id] = GridSize{inst.GetSingleWordInOperand(2),
-                                         inst.GetSingleWordInOperand(3),
-                                         inst.GetSingleWordInOperand(4)};
+      local_size[function_id] = GridSize{{0u, inst.GetSingleWordInOperand(2)},
+                                         {0u, inst.GetSingleWordInOperand(3)},
+                                         {0u, inst.GetSingleWordInOperand(4)}};
     }
   }
 
@@ -874,14 +867,16 @@ bool ParserImpl::RegisterEntryPoints() {
         // Store the default values.
         // WGSL allows specializing these, but this code doesn't support that
         // yet. https://github.com/gpuweb/gpuweb/issues/1442
-        wgsize = GridSize{workgroup_size_builtin_.x_value,
-                          workgroup_size_builtin_.y_value,
-                          workgroup_size_builtin_.z_value};
+        wgsize = GridSize{workgroup_size_builtin_.x, workgroup_size_builtin_.y,
+                          workgroup_size_builtin_.z};
       } else {
         // Use the LocalSize execution mode.  This is the second choice.
         auto where = local_size.find(function_id);
         if (where != local_size.end()) {
           wgsize = where->second;
+        } else {
+          // Provide the terrible but usable default of literal (1,1,1).
+          wgsize = GridSize{{0, 1}, {0, 1}, {0, 1}};
         }
       }
     }
@@ -1655,6 +1650,16 @@ bool ParserImpl::CanMakeConstantExpression(uint32_t id) {
   return nullptr != constant_mgr_->FindDeclaredConstant(id);
 }
 
+TypedExpression ParserImpl::MakeConstantExpressionForWorkgroupDim(
+    const DimSize& dim) {
+  if (IsScalarSpecConstant(dim.id)) {
+    // Use the name of the spec ID variable.
+    return {ty_.I32(), builder_.Expr(namer_.Name(dim.id))};
+  }
+  // Workgroup sizes are i32.
+  return {ty_.I32(), builder_.Expr(static_cast<int32_t>(dim.value))};
+}
+
 TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
   if (!success_) {
     return {};
@@ -1665,28 +1670,19 @@ TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
     auto x = MakeConstantExpression(workgroup_size_builtin_.x.id);
     auto y = MakeConstantExpression(workgroup_size_builtin_.y.id);
     auto z = MakeConstantExpression(workgroup_size_builtin_.z.id);
-    auto* ast_type = ty_.Vector(x.type, 3);
-    return {ast_type, create<ast::TypeConstructorExpression>(
-                          Source{}, ast_type->Build(builder_),
-                          ast::ExpressionList{x.expr, y.expr, z.expr})};
+    if (x && y && z) {
+      auto* ast_type = ty_.Vector(x.type, 3);
+      return {ast_type, create<ast::TypeConstructorExpression>(
+                            Source{}, ast_type->Build(builder_),
+                            ast::ExpressionList{x.expr, y.expr, z.expr})};
+    }
+    return {};
   } else if (id == workgroup_size_builtin_.x.id) {
-    return MakeConstantExpressionForSpirvConstant(
-        Source{}, ConvertType(workgroup_size_builtin_.component_type_id),
-        constant_mgr_->GetConstant(
-            type_mgr_->GetType(workgroup_size_builtin_.component_type_id),
-            {workgroup_size_builtin_.x.value}));
+    return MakeConstantExpressionForWorkgroupDim(workgroup_size_builtin_.x);
   } else if (id == workgroup_size_builtin_.y.id) {
-    return MakeConstantExpressionForSpirvConstant(
-        Source{}, ConvertType(workgroup_size_builtin_.component_type_id),
-        constant_mgr_->GetConstant(
-            type_mgr_->GetType(workgroup_size_builtin_.component_type_id),
-            {workgroup_size_builtin_.y.value}));
+    return MakeConstantExpressionForWorkgroupDim(workgroup_size_builtin_.y);
   } else if (id == workgroup_size_builtin_.z.id) {
-    return MakeConstantExpressionForSpirvConstant(
-        Source{}, ConvertType(workgroup_size_builtin_.component_type_id),
-        constant_mgr_->GetConstant(
-            type_mgr_->GetType(workgroup_size_builtin_.component_type_id),
-            {workgroup_size_builtin_.z.value}));
+    return MakeConstantExpressionForWorkgroupDim(workgroup_size_builtin_.z);
   }
 
   // Handle the general case where a constant is already registered
