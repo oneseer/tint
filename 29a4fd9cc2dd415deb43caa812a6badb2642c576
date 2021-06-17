@@ -51,6 +51,23 @@
       "parentUuid": "bd811faf_d97ee222",
       "revId": "29a4fd9cc2dd415deb43caa812a6badb2642c576",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ea4a9c_58f6d9a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T09:08:09Z",
+      "side": 1,
+      "message": "Looks good to me - submitting.\nJames has one unresolved comment, which could be done as a followup.",
+      "revId": "29a4fd9cc2dd415deb43caa812a6badb2642c576",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
