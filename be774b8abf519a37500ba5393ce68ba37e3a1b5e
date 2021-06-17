@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eaa62ba_54f1d0d8",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T08:35:34Z",
+      "side": 1,
+      "message": "I think this is probably in the wrong place. We also want to error if you try to construct a matrix value.\n\nPlease add a Resolver::ValidateMatrix() method, put this check in it, and call it from Resolver::Type()",
+      "range": {
+        "startLine": 777,
+        "startChar": 0,
+        "endLine": 782,
+        "endChar": 3
+      },
+      "revId": "be774b8abf519a37500ba5393ce68ba37e3a1b5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
