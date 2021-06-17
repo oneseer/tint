@@ -24,11 +24,17 @@ namespace tint {
 namespace reader {
 namespace spirv {
 
+struct DimSize {
+  // The SPIR-V ID of a scalar integer constant for this dimension's
+  // size, or 0 if there is none.
+  uint32_t id = 0u;
+  // The literal value of this dimension's size, if there is no SPIR-V constant.
+  uint32_t value = 0u;
+};
+
 /// The size of an integer-coordinate grid, in the x, y, and z dimensions.
 struct GridSize {
-  uint32_t x = 0;
-  uint32_t y = 0;
-  uint32_t z = 0;
+  DimSize x, y, z;
 };
 
 /// Entry point information for a function
