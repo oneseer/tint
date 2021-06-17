@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1894831_b46c3b39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-17T18:49:54Z",
+      "side": 1,
+      "message": "PTAL, I have re-written the API inline with Ben\u0027s suggestions. I have also moved some of the data containers out into their own files, since they were becoming a bit unwieldly and tha tis more in line with the style guide\u0027s one class/one file policy.",
+      "revId": "17f47a5730a549459aec6af6089c12920605685f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

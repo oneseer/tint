@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce97712_0fae8599",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-17T18:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59db08eb_dc5f3815",
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e0f88b0_7d266349",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-06-17T09:01:52Z",
       "side": 1,
       "message": "Could be:\n\n  utils::UniqueVector\u003cSamplerTexturePair\u003e",
+      "range": {
+        "startLine": 784,
+        "startChar": 19,
+        "endLine": 785,
+        "endChar": 76
+      },
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78a18ee_9b6e268a",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-17T18:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e0f88b0_7d266349",
       "range": {
         "startLine": 784,
         "startChar": 19,
@@ -98,6 +140,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b856b7_b975ca1d",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-17T18:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c41013_53bf1503",
+      "range": {
+        "startLine": 801,
+        "startChar": 4,
+        "endLine": 801,
+        "endChar": 8
+      },
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93392492_a0596b6b",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-06-17T09:01:52Z",
       "side": 1,
       "message": "nit: Can be simplfied to program_-\u003eSem().Get\u003csem::VariableUser\u003e()",
+      "range": {
+        "startLine": 825,
+        "startChar": 20,
+        "endLine": 825,
+        "endChar": 67
+      },
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a61c6f3_298352c6",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-17T18:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93392492_a0596b6b",
       "range": {
         "startLine": 825,
         "startChar": 20,
@@ -144,6 +234,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a176c15_91c961b8",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-17T18:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cebd21cc_b2ec6cef",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 51
+      },
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38ac9b34_b650fc09",
@@ -157,6 +271,30 @@
       "writtenOn": "2021-06-17T09:01:52Z",
       "side": 1,
       "message": "resource",
+      "range": {
+        "startLine": 148,
+        "startChar": 43,
+        "endLine": 148,
+        "endChar": 52
+      },
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1120fb50_f20a97fc",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-17T18:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38ac9b34_b650fc09",
       "range": {
         "startLine": 148,
         "startChar": 43,
@@ -204,6 +342,30 @@
       "side": 1,
       "message": "Either APIs would work for Dawn\u0027s validation purpose.",
       "parentUuid": "f0d33b67_e3109492",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 32
+      },
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3fd27a_72cd5a12",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-17T18:49:54Z",
+      "side": 1,
+      "message": "I have changed the API",
+      "parentUuid": "ce38be2b_e623ef4d",
       "range": {
         "startLine": 149,
         "startChar": 2,
