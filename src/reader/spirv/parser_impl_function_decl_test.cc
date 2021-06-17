@@ -256,6 +256,9 @@ TEST_F(
     EmitFunctions_Function_EntryPoint_WorkgroupSizeBuiltin_SpecConstant_Only) {
   std::string input = Caps() +
                       R"(OpEntryPoint GLCompute %main "comp_main"
+OpName %uint_3 "x3"
+OpName %uint_5 "x5"
+OpName %uint_7 "x7"
 OpDecorate %wgsize BuiltIn WorkgroupSize
 OpDecorate %uint_3 SpecId 0
 OpDecorate %uint_5 SpecId 1
@@ -272,22 +275,70 @@ OpReturn
 OpFunctionEnd)";
 
   auto p = parser(test::Assemble(input));
-  ASSERT_TRUE(p->BuildAndParseInternalModule());
+  ASSERT_TRUE(p->Parse());
   ASSERT_TRUE(p->error().empty()) << p->error();
   Program program = p->program();
-  const auto program_ast = program.to_str(false);
-  EXPECT_THAT(program_ast, HasSubstr(R"(
-  Function )" + program.Symbols().Get("comp_main").to_str() +
-                                     R"( -> __void
+  const auto program_ast = program.to_str();
+  const char* expected = R"(Module{
+  VariableConst{
+    Decorations{
+      OverrideDecoration{0}
+    }
+    x3
+    none
+    undefined
+    __u32
+    {
+      ScalarConstructor[not set]{3u}
+    }
+  }
+  VariableConst{
+    Decorations{
+      OverrideDecoration{1}
+    }
+    x5
+    none
+    undefined
+    __u32
+    {
+      ScalarConstructor[not set]{5u}
+    }
+  }
+  VariableConst{
+    Decorations{
+      OverrideDecoration{2}
+    }
+    x7
+    none
+    undefined
+    __u32
+    {
+      ScalarConstructor[not set]{7u}
+    }
+  }
+  Function comp_main_1 -> __void
+  ()
+  {
+    Return{}
+  }
+  Function comp_main -> __void
   StageDecoration{compute}
   WorkgroupDecoration{
-    ScalarConstructor[not set]{3}
-    ScalarConstructor[not set]{5}
-    ScalarConstructor[not set]{7}
+    Identifier[not set]{x3}
+    Identifier[not set]{x5}
+    Identifier[not set]{x7}
   }
   ()
-  {)"))
-      << program_ast;
+  {
+    Call[not set]{
+      Identifier[not set]{comp_main_1}
+      (
+      )
+    }
+  }
+}
+)";
+  EXPECT_EQ(program_ast, expected) << program_ast;
 }
 
 TEST_F(
@@ -296,14 +347,14 @@ TEST_F(
   std::string input = Caps() +
                       R"(OpEntryPoint GLCompute %main "comp_main"
 OpDecorate %wgsize BuiltIn WorkgroupSize
-OpDecorate %uint_3 SpecId 0
-OpDecorate %uint_7 SpecId 2
+OpDecorate %3 SpecId 0
+OpDecorate %7 SpecId 2
 )" + CommonTypes() + R"(
 %uvec3 = OpTypeVector %uint 3
-%uint_3 = OpSpecConstant %uint 3
-%uint_5 = OpConstant %uint 5
-%uint_7 = OpSpecConstant %uint 7
-%wgsize = OpSpecConstantComposite %uvec3 %uint_3 %uint_5 %uint_7
+%3 = OpSpecConstant %uint 3
+%5 = OpConstant %uint 5
+%7 = OpSpecConstant %uint 7
+%wgsize = OpSpecConstantComposite %uvec3 %3 %5 %7
 %main = OpFunction %void None %voidfn
 %entry = OpLabel
 OpReturn
@@ -313,19 +364,55 @@ OpFunctionEnd)";
   ASSERT_TRUE(p->BuildAndParseInternalModule());
   ASSERT_TRUE(p->error().empty()) << p->error();
   Program program = p->program();
-  const auto program_ast = program.to_str(false);
-  EXPECT_THAT(program_ast, HasSubstr(R"(
-  Function )" + program.Symbols().Get("comp_main").to_str() +
-                                     R"( -> __void
+  const auto program_ast = program.to_str();
+  const char* expected = R"(Module{
+  VariableConst{
+    Decorations{
+      OverrideDecoration{0}
+    }
+    x_3
+    none
+    undefined
+    __u32
+    {
+      ScalarConstructor[not set]{3u}
+    }
+  }
+  VariableConst{
+    Decorations{
+      OverrideDecoration{2}
+    }
+    x_7
+    none
+    undefined
+    __u32
+    {
+      ScalarConstructor[not set]{7u}
+    }
+  }
+  Function comp_main_1 -> __void
+  ()
+  {
+    Return{}
+  }
+  Function comp_main -> __void
   StageDecoration{compute}
   WorkgroupDecoration{
-    ScalarConstructor[not set]{3}
+    Identifier[not set]{x_3}
     ScalarConstructor[not set]{5}
-    ScalarConstructor[not set]{7}
+    Identifier[not set]{x_7}
   }
   ()
-  {)"))
-      << program_ast;
+  {
+    Call[not set]{
+      Identifier[not set]{comp_main_1}
+      (
+      )
+    }
+  }
+}
+)";
+  EXPECT_EQ(program_ast, expected) << program_ast;
 }
 
 TEST_F(
@@ -337,15 +424,15 @@ TEST_F(
                       R"(OpEntryPoint GLCompute %main "comp_main"
 OpExecutionMode %main LocalSize 2 4 8
 OpDecorate %wgsize BuiltIn WorkgroupSize
-OpDecorate %uint_3 SpecId 0
-OpDecorate %uint_5 SpecId 1
-OpDecorate %uint_7 SpecId 2
+OpDecorate %3 SpecId 0
+OpDecorate %5 SpecId 1
+OpDecorate %7 SpecId 2
 )" + CommonTypes() + R"(
 %uvec3 = OpTypeVector %uint 3
-%uint_3 = OpSpecConstant %uint 3
-%uint_5 = OpSpecConstant %uint 5
-%uint_7 = OpSpecConstant %uint 7
-%wgsize = OpSpecConstantComposite %uvec3 %uint_3 %uint_5 %uint_7
+%3 = OpSpecConstant %uint 3
+%5 = OpSpecConstant %uint 5
+%7 = OpSpecConstant %uint 7
+%wgsize = OpSpecConstantComposite %uvec3 %3 %5 %7
 %main = OpFunction %void None %voidfn
 %entry = OpLabel
 OpReturn
@@ -355,19 +442,156 @@ OpFunctionEnd)";
   ASSERT_TRUE(p->BuildAndParseInternalModule());
   ASSERT_TRUE(p->error().empty()) << p->error();
   Program program = p->program();
-  const auto program_ast = program.to_str(false);
-  EXPECT_THAT(program_ast, HasSubstr(R"(
-  Function )" + program.Symbols().Get("comp_main").to_str() +
-                                     R"( -> __void
+  const auto program_ast = program.to_str();
+  const char* expected = R"(Module{
+  VariableConst{
+    Decorations{
+      OverrideDecoration{0}
+    }
+    x_3
+    none
+    undefined
+    __u32
+    {
+      ScalarConstructor[not set]{3u}
+    }
+  }
+  VariableConst{
+    Decorations{
+      OverrideDecoration{1}
+    }
+    x_5
+    none
+    undefined
+    __u32
+    {
+      ScalarConstructor[not set]{5u}
+    }
+  }
+  VariableConst{
+    Decorations{
+      OverrideDecoration{2}
+    }
+    x_7
+    none
+    undefined
+    __u32
+    {
+      ScalarConstructor[not set]{7u}
+    }
+  }
+  Function comp_main_1 -> __void
+  ()
+  {
+    Return{}
+  }
+  Function comp_main -> __void
   StageDecoration{compute}
   WorkgroupDecoration{
-    ScalarConstructor[not set]{3}
-    ScalarConstructor[not set]{5}
-    ScalarConstructor[not set]{7}
+    Identifier[not set]{x_3}
+    Identifier[not set]{x_5}
+    Identifier[not set]{x_7}
   }
   ()
-  {)"))
-      << program_ast;
+  {
+    Call[not set]{
+      Identifier[not set]{comp_main_1}
+      (
+      )
+    }
+  }
+}
+)";
+  EXPECT_EQ(program_ast, expected) << program_ast;
+}
+
+TEST_F(SpvParserTest,
+       // I had to shorten the name to pass the linter.
+       EmitFunctions_Function_EntryPoint_Signed) {
+  // WorkgroupSize builtin wins.
+  std::string input = Caps() +
+                      R"(OpEntryPoint GLCompute %main "comp_main"
+OpExecutionMode %main LocalSize 2 4 8
+OpDecorate %wgsize BuiltIn WorkgroupSize
+OpDecorate %3 SpecId 0
+OpDecorate %5 SpecId 1
+OpDecorate %7 SpecId 2
+)" + CommonTypes() + R"(
+%ivec3 = OpTypeVector %int 3
+%3 = OpSpecConstant %int 3
+%5 = OpSpecConstant %int 5
+%7 = OpSpecConstant %int 7
+%wgsize = OpSpecConstantComposite %ivec3 %3 %5 %7
+%main = OpFunction %void None %voidfn
+%entry = OpLabel
+OpReturn
+OpFunctionEnd)";
+
+  auto p = parser(test::Assemble(input));
+  ASSERT_TRUE(p->BuildAndParseInternalModule());
+  ASSERT_TRUE(p->error().empty()) << p->error();
+  Program program = p->program();
+  const auto program_ast = program.to_str();
+  const char* expected = R"(Module{
+  VariableConst{
+    Decorations{
+      OverrideDecoration{0}
+    }
+    x_3
+    none
+    undefined
+    __i32
+    {
+      ScalarConstructor[not set]{3}
+    }
+  }
+  VariableConst{
+    Decorations{
+      OverrideDecoration{1}
+    }
+    x_5
+    none
+    undefined
+    __i32
+    {
+      ScalarConstructor[not set]{5}
+    }
+  }
+  VariableConst{
+    Decorations{
+      OverrideDecoration{2}
+    }
+    x_7
+    none
+    undefined
+    __i32
+    {
+      ScalarConstructor[not set]{7}
+    }
+  }
+  Function comp_main_1 -> __void
+  ()
+  {
+    Return{}
+  }
+  Function comp_main -> __void
+  StageDecoration{compute}
+  WorkgroupDecoration{
+    Identifier[not set]{x_3}
+    Identifier[not set]{x_5}
+    Identifier[not set]{x_7}
+  }
+  ()
+  {
+    Call[not set]{
+      Identifier[not set]{comp_main_1}
+      (
+      )
+    }
+  }
+}
+)";
+  EXPECT_EQ(program_ast, expected) << program_ast;
 }
 
 TEST_F(SpvParserTest, EmitFunctions_VoidFunctionWithoutParams) {
