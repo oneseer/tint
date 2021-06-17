@@ -2146,6 +2146,13 @@ uint32_t Builder::GenerateIntrinsic(ast::CallExpression* call,
     return result_id;
   }
 
+  if (intrinsic->IsAtomic()) {
+    if (!GenerateAtomicIntrinsic(intrinsic)) {
+      return 0;
+    }
+    return result_id;
+  }
+
   // Generates the SPIR-V ID for the expression for the indexed call parameter,
   // and loads it if necessary. Returns 0 on error.
   auto get_param_as_value_id = [&](size_t i) -> uint32_t {
@@ -2873,6 +2880,85 @@ bool Builder::GenerateControlBarrierIntrinsic(const sem::Intrinsic* intrinsic) {
                                 });
 }
 
+bool Builder::GenerateAtomicIntrinsic(const sem::Intrinsic* intrinsic) {
+  spv::Op op;
+
+  auto is_value_signed = [&] {
+    return intrinsic->Parameters()[1].type->Is<sem::I32>();
+  };
+
+  auto storage_class =
+      intrinsic->Parameters()[0].type->As<sem::Pointer>()->StorageClass();
+
+  uint32_t memory = 0;
+  uint32_t semantics = 0;
+  switch (intrinsic->Parameters()[0].type->As<sem::Pointer>()->StorageClass()) {
+    case ast::StorageClass::kStorage:
+      memory = static_cast<uint32_t>(spv::Scope::Workgroup);
+      semantics =
+          static_cast<uint32_t>(spv::MemorySemanticsMask::AcquireRelease) |
+          static_cast<uint32_t>(spv::MemorySemanticsMask::WorkgroupMemory);
+      break;
+    case ast::StorageClass::kWorkgroup:
+      memory = static_cast<uint32_t>(spv::Scope::Device);
+      semantics =
+          static_cast<uint32_t>(spv::MemorySemanticsMask::AcquireRelease) |
+          static_cast<uint32_t>(spv::MemorySemanticsMask::UniformMemory);
+      break;
+    default:
+      TINT_UNREACHABLE(builder_.Diagnostics())
+          << "unhandled atomic storage class " << storage_class;
+      return false;
+  }
+
+  auto semantics_id = GenerateConstantIfNeeded(ScalarConstant::U32(semantics));
+  auto memory_id = GenerateConstantIfNeeded(ScalarConstant::U32(memory));
+  if (semantics_id == 0 || memory_id == 0) {
+    return false;
+  }
+
+  switch (intrinsic->Type()) {
+    case sem::IntrinsicType::kAtomicLoad:
+      op = spv::Op::OpAtomicLoad;
+      break;
+    case sem::IntrinsicType::kAtomicStore:
+      op = spv::Op::OpAtomicStore;
+      break;
+    case sem::IntrinsicType::kAtomicAdd:
+      op = spv::Op::OpAtomicIAdd;
+      break;
+    case sem::IntrinsicType::kAtomicMax:
+      op = is_value_signed() ? spv::Op::OpAtomicSMax : spv::Op::OpAtomicUMax;
+      break;
+    case sem::IntrinsicType::kAtomicMin:
+      op = is_value_signed() ? spv::Op::OpAtomicSMin : spv::Op::OpAtomicUMin;
+      break;
+    case sem::IntrinsicType::kAtomicAnd:
+      op = spv::Op::OpAtomicAnd;
+      break;
+    case sem::IntrinsicType::kAtomicOr:
+      op = spv::Op::OpAtomicOr;
+      break;
+    case sem::IntrinsicType::kAtomicXor:
+      op = spv::Op::OpAtomicXor;
+      break;
+    case sem::IntrinsicType::kAtomicExchange:
+      op = spv::Op::OpAtomicExchange;
+      break;
+    case sem::IntrinsicType::kAtomicCompareExchangeWeak:
+      op = spv::Op::OpAtomicCompareExchangeWeak;
+      break;
+    default:
+      TINT_UNREACHABLE(builder_.Diagnostics())
+          << "unhandled atomic intrinsic " << intrinsic->Type();
+      return false;
+  }
+
+  return push_function_inst(op, {
+                                    Operand::Int(memory_id),
+                                    Operand::Int(semantics_id),
+                                });
+}
 uint32_t Builder::GenerateSampledImage(const sem::Type* texture_type,
                                        Operand texture_operand,
                                        Operand sampler_operand) {
