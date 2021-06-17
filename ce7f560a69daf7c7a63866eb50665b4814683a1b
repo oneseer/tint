@@ -46,6 +46,30 @@
       },
       "revId": "ce7f560a69daf7c7a63866eb50665b4814683a1b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ae44be_aa0138d4",
+        "filename": "test/intrinsics/gen/abs/002533.wgsl",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-17T19:33:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60e6e53d_108170e1",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "ce7f560a69daf7c7a63866eb50665b4814683a1b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
