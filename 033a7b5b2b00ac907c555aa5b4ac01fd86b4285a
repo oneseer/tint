@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a359bde3_43651002",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-17T20:45:34Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "033a7b5b2b00ac907c555aa5b4ac01fd86b4285a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e199724_9c52cb1c",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-17T20:45:34Z",
+      "side": 1,
+      "message": "nit: the compare-exchange case returns a 2-elem vector",
+      "revId": "033a7b5b2b00ac907c555aa5b4ac01fd86b4285a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d7f41f_7fbaa52e",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-17T20:45:34Z",
+      "side": 1,
+      "message": "Ok, this handles the vec2 case in a data-driven way.\nNice!",
+      "revId": "033a7b5b2b00ac907c555aa5b4ac01fd86b4285a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "549e3b9c_f0c1354f",
+        "filename": "src/transform/decompose_storage_access.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-17T20:45:34Z",
+      "side": 1,
+      "message": "nit: Prefer the serial comma, or Oxford comma.  :-)",
+      "range": {
+        "startLine": 31,
+        "startChar": 49,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "033a7b5b2b00ac907c555aa5b4ac01fd86b4285a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155c8230_d645301e",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-17T20:45:34Z",
+      "side": 1,
+      "message": "nit: \"Store\"",
+      "range": {
+        "startLine": 692,
+        "startChar": 42,
+        "endLine": 692,
+        "endChar": 47
+      },
+      "revId": "033a7b5b2b00ac907c555aa5b4ac01fd86b4285a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6cc5f0_f4b5044c",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-17T20:45:34Z",
+      "side": 1,
+      "message": "Good.",
+      "revId": "033a7b5b2b00ac907c555aa5b4ac01fd86b4285a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
