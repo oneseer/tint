@@ -89,6 +89,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a805e93a_bcacd42e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-17T13:51:17Z",
+      "side": 1,
+      "message": "Yes it would. Currently Tint\u0027s other fuzzers run by being picked up by the general Chromium infrastructure, so a fuzzer_test for this in the BUILD.gn would get automatically run without much additional work.",
+      "parentUuid": "c14ee4f2_d861ccf3",
+      "revId": "ebb8a47b17a70cadf2cc5e39b23b65ca67626560",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "796e3440_08523ebe",
