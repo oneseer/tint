@@ -457,7 +457,8 @@ class InspectorHelper : public ProgramBuilder {
            });
   }
 
-  /// Generates a function that references a specific sampler variable
+  /// Generates a function that references a specific sampler variable, that
+  /// samples a single textures.
   /// @param func_name name of the function created
   /// @param texture_name name of the texture to be sampled
   /// @param sampler_name name of the sampler to use
@@ -475,11 +476,10 @@ class InspectorHelper : public ProgramBuilder {
     std::string result_name = "sampler_result";
 
     ast::StatementList stmts;
-    stmts.emplace_back(Decl(Var("sampler_result", ty.vec(base_type, 4))));
+    stmts.emplace_back(Decl(Var(result_name, ty.vec(base_type, 4))));
 
-    stmts.emplace_back(
-        Assign("sampler_result",
-               Call("textureSample", texture_name, sampler_name, coords_name)));
+    stmts.emplace_back(Assign(result_name, Call("textureSample", texture_name,
+                                                sampler_name, coords_name)));
     stmts.emplace_back(Return());
 
     return Func(func_name, ast::VariableList(), ty.void_(), stmts, decorations);
@@ -736,6 +736,9 @@ class InspectorGetStorageTextureResourceBindingsTestWithParam
 
 class InspectorGetExternalTextureResourceBindingsTest : public InspectorHelper,
                                                         public testing::Test {};
+
+class InspectorGetSamplerTextureUsesTest : public InspectorHelper,
+                                           public testing::Test {};
 
 TEST_F(InspectorGetEntryPointTest, NoFunctions) {
   Inspector& inspector = Build();
@@ -2424,11 +2427,11 @@ TEST_F(InspectorGetReadOnlyStorageBufferResourceBindingsTest, SkipNonReadOnly) {
 TEST_F(InspectorGetSamplerResourceBindingsTest, Simple) {
   auto* sampled_texture_type =
       MakeSampledTextureType(ast::TextureDimension::k1d, ty.f32());
-  AddSampledTexture("foo_texture", sampled_texture_type, 0, 0);
+  AddSampledTexture("foo_texture", sampled_texture_type, 0, 10);
   AddSampler("foo_sampler", 0, 1);
   AddGlobalVariable("foo_coords", ty.f32());
 
-  MakeSamplerReferenceBodyFunction("ep", "foo_texture", "foo_sampler",
+  MakeSamplerReferenceBodyFunction("ep_func", "foo_texture", "foo_sampler",
                                    "foo_coords", ty.f32(),
                                    ast::DecorationList{
                                        Stage(ast::PipelineStage::kFragment),
@@ -2436,7 +2439,7 @@ TEST_F(InspectorGetSamplerResourceBindingsTest, Simple) {
 
   Inspector& inspector = Build();
 
-  auto result = inspector.GetSamplerResourceBindings("ep");
+  auto result = inspector.GetSamplerResourceBindings("ep_func");
   ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
   EXPECT_EQ(ResourceBinding::ResourceType::kSampler, result[0].resource_type);
@@ -2564,7 +2567,7 @@ TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, NoSampler) {
 
 TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, InFunction) {
   auto* depth_texture_type = MakeDepthTextureType(ast::TextureDimension::k2d);
-  AddDepthTexture("foo_texture", depth_texture_type, 0, 0);
+  AddDepthTexture("foo_texture", depth_texture_type, 5, 0);
   AddComparisonSampler("foo_sampler", 0, 1);
   AddGlobalVariable("foo_coords", ty.vec2<f32>());
   AddGlobalVariable("foo_depth", ty.f32());
@@ -3071,6 +3074,96 @@ TEST_F(InspectorGetExternalTextureResourceBindingsTest, Simple) {
   ASSERT_EQ(1u, result.size());
   EXPECT_EQ(0u, result[0].bind_group);
   EXPECT_EQ(0u, result[0].binding);
+}
+
+TEST_F(InspectorGetSamplerTextureUsesTest, None) {
+  MakeEmptyBodyFunction("ep_func", ast::DecorationList{
+                                       Stage(ast::PipelineStage::kFragment),
+                                   });
+
+  Inspector& inspector = Build();
+
+  auto result = inspector.GetSamplerTextureUses("ep_func");
+  ASSERT_FALSE(inspector.has_error()) << inspector.error();
+
+  ASSERT_EQ(0u, result.size());
+}
+
+TEST_F(InspectorGetSamplerTextureUsesTest, Simple) {
+  auto* sampled_texture_type =
+      MakeSampledTextureType(ast::TextureDimension::k1d, ty.f32());
+  AddSampledTexture("foo_texture", sampled_texture_type, 0, 10);
+  AddSampler("foo_sampler", 0, 1);
+  AddGlobalVariable("foo_coords", ty.f32());
+
+  MakeSamplerReferenceBodyFunction("ep_func", "foo_texture", "foo_sampler",
+                                   "foo_coords", ty.f32(),
+                                   ast::DecorationList{
+                                       Stage(ast::PipelineStage::kFragment),
+                                   });
+
+  Inspector& inspector = Build();
+
+  auto result = inspector.GetSamplerTextureUses("ep_func");
+  ASSERT_FALSE(inspector.has_error()) << inspector.error();
+
+  ASSERT_EQ(1u, result.size());
+
+  EXPECT_EQ(0u, result[0].sampler_binding_point.group);
+  EXPECT_EQ(1u, result[0].sampler_binding_point.binding);
+  EXPECT_EQ(0u, result[0].texture_binding_point.group);
+  EXPECT_EQ(10u, result[0].texture_binding_point.binding);
+}
+
+TEST_F(InspectorGetSamplerTextureUsesTest, MultipleCalls) {
+  auto* sampled_texture_type =
+      MakeSampledTextureType(ast::TextureDimension::k1d, ty.f32());
+  AddSampledTexture("foo_texture", sampled_texture_type, 0, 10);
+  AddSampler("foo_sampler", 0, 1);
+  AddGlobalVariable("foo_coords", ty.f32());
+
+  MakeSamplerReferenceBodyFunction("ep_func", "foo_texture", "foo_sampler",
+                                   "foo_coords", ty.f32(),
+                                   ast::DecorationList{
+                                       Stage(ast::PipelineStage::kFragment),
+                                   });
+
+  Inspector& inspector = Build();
+
+  auto result_0 = inspector.GetSamplerTextureUses("ep_func");
+  ASSERT_FALSE(inspector.has_error()) << inspector.error();
+
+  auto result_1 = inspector.GetSamplerTextureUses("ep_func");
+  ASSERT_FALSE(inspector.has_error()) << inspector.error();
+
+  EXPECT_EQ(result_0, result_1);
+}
+
+TEST_F(InspectorGetSamplerTextureUsesTest, InFunction) {
+  auto* sampled_texture_type =
+      MakeSampledTextureType(ast::TextureDimension::k1d, ty.f32());
+  AddSampledTexture("foo_texture", sampled_texture_type, 0, 0);
+  AddSampler("foo_sampler", 0, 1);
+  AddGlobalVariable("foo_coords", ty.f32());
+
+  MakeSamplerReferenceBodyFunction("foo_func", "foo_texture", "foo_sampler",
+                                   "foo_coords", ty.f32(), {});
+
+  MakeCallerBodyFunction("ep_func", {"foo_func"},
+                         ast::DecorationList{
+                             Stage(ast::PipelineStage::kFragment),
+                         });
+
+  Inspector& inspector = Build();
+
+  auto result = inspector.GetSamplerTextureUses("ep_func");
+  ASSERT_FALSE(inspector.has_error()) << inspector.error();
+
+  ASSERT_EQ(1u, result.size());
+  EXPECT_EQ(0u, result[0].sampler_binding_point.group);
+  EXPECT_EQ(1u, result[0].sampler_binding_point.binding);
+  EXPECT_EQ(0u, result[0].texture_binding_point.group);
+  EXPECT_EQ(0u, result[0].texture_binding_point.binding);
 }
 
 }  // namespace

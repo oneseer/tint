@@ -24,6 +24,10 @@ namespace tint {
 /// Attempting to add a duplicate is a no-op.
 template <typename T>
 struct UniqueVector {
+  /// Default constructor needs to be explicit, since std::unordered_set does
+  /// not have a default constructor.
+  UniqueVector() : vector({}), set(std::unordered_set<T>(0)) {}
+
   /// The iterator returned by begin() and end()
   using ConstIterator = typename std::vector<T>::const_iterator;
 
