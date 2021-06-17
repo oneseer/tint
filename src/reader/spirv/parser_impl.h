@@ -97,15 +97,19 @@ struct WorkgroupSizeInfo {
   uint32_t type_id = 0u;
   /// The SPIR-V type IDs of the x, y, and z components.
   uint32_t component_type_id = 0u;
-  /// The SPIR-V IDs of the X, Y, and Z components of the workgroup size
-  /// builtin.
-  uint32_t x_id = 0u;
-  uint32_t y_id = 0u;
-  uint32_t z_id = 0u;
-  /// The effective workgroup size, if this is a compute shader.
-  uint32_t x_value = 0u;
-  uint32_t y_value = 0u;
-  uint32_t z_value = 0u;
+  // WGSL override IDs must be between 0 and 65535.
+  // Use a value beyond that for the invalid value sentinel.
+  enum : uint32_t { kInvalidSpecId = 65536 };
+  struct DimSize {
+    // The SPIR-V ID of the workgroup size for this dimension.
+    uint32_t id = 0u;
+    // The value of the workgroup size for this dimension.
+    uint32_t value = 0u;
+    // The SpecID of the workgroup size for this dimension, if it has one,
+    // or kInvalidSpecId if it didn't.
+    uint32_t spec_id = kInvalidSpecId;
+  };
+  DimSize x, y, z;
 };
 
 /// Parser implementation for SPIR-V.
