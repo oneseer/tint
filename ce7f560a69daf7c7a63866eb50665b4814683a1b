@@ -22,6 +22,30 @@
       },
       "revId": "ce7f560a69daf7c7a63866eb50665b4814683a1b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e6e53d_108170e1",
+        "filename": "test/intrinsics/gen/abs/002533.wgsl",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T14:16:30Z",
+      "side": 1,
+      "message": "This is the intrinsic-gen\u0027s view of things. I could get it to pretty print, but that\u0027s a lot of work for just a comment to help better understand the particular overload being tested",
+      "parentUuid": "5638dbc1_d27ae713",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "ce7f560a69daf7c7a63866eb50665b4814683a1b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
