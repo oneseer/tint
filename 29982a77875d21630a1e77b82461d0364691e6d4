@@ -119,6 +119,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b77b77_4eefdc21",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:04:34Z",
+      "side": 1,
+      "message": "I tried out alternatives in https://dawn-review.googlesource.com/c/tint/+/55080, but mine has more type switches. So meh.",
+      "parentUuid": "4be6ae6a_f6d4d241",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 50
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40970b32_c2d36a93",
@@ -250,6 +274,30 @@
       "side": 1,
       "message": "Not sure what \"... then\" refers to here, was this about passing in a State to these functions, allowing me to have access to the ctx? I think I\u0027ll do the member function thing and see how that goes.",
       "parentUuid": "9e877d7a_0c25cf74",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 38
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff5bac14_dbbd165e",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T19:04:34Z",
+      "side": 1,
+      "message": "The ... was a continuation from L157, where I suggested putting all of this as members of a struct in the anonymous namespace. Removes the need to pass the same stuff around everywhere, and keeps the implementation details out of the header.",
+      "parentUuid": "95e94fed_d27fa129",
       "range": {
         "startLine": 123,
         "startChar": 2,
