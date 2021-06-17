@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff5f95e_507e3a2a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2059,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T08:48:41Z",
+      "side": 1,
+      "message": "what\u0027s initial about these? Suggest removing.",
+      "range": {
+        "startLine": 2059,
+        "startChar": 30,
+        "endLine": 2059,
+        "endChar": 37
+      },
+      "revId": "1e4badd946298a5ef67ed529a4381291f784bfe1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bad89c_846e6f05",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T08:48:41Z",
+      "side": 1,
+      "message": "We\u0027ll need to go and remove most, if not all calls to FriendlyName() in this file, as we should nearly always be calling TypeNameOf() instead.",
+      "range": {
+        "startLine": 2081,
+        "startChar": 31,
+        "endLine": 2081,
+        "endChar": 49
+      },
+      "revId": "1e4badd946298a5ef67ed529a4381291f784bfe1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f25b6dd7_bc3b5794",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T08:48:41Z",
+      "side": 1,
+      "message": "be nice to future-tint-team and include the transform name. Seems trivial right now, but I bet in 6 months time this will lead to some ???",
+      "range": {
+        "startLine": 1478,
+        "startChar": 45,
+        "endLine": 1478,
+        "endChar": 46
+      },
+      "revId": "1e4badd946298a5ef67ed529a4381291f784bfe1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae55e6f_e457df8f",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T08:48:41Z",
+      "side": 1,
+      "message": "Actual SPIR-V emission here is looks identical based on scalar or vector-element type. I think it would be nice to have a sem::Type::ElemType() (don\u0027t particularly care about the name) that returns itself for a scalar or the element type for a vector, then it would be simple to fold these together.",
+      "range": {
+        "startLine": 1527,
+        "startChar": 0,
+        "endLine": 1557,
+        "endChar": 4
+      },
+      "revId": "1e4badd946298a5ef67ed529a4381291f784bfe1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fe3eb5_812eb2bd",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T08:48:41Z",
+      "side": 1,
+      "message": "Doesn\u0027t GenerateConstantNullIfNeeded() work as an existing replacement for this function?",
+      "range": {
+        "startLine": 1686,
+        "startChar": 18,
+        "endLine": 1686,
+        "endChar": 46
+      },
+      "revId": "1e4badd946298a5ef67ed529a4381291f784bfe1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62060172_9708aad9",
+        "filename": "src/writer/spirv/builder_constructor_expression_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T08:48:41Z",
+      "side": 1,
+      "message": "Does the test work if you sawn Build() with SanitizeAndBuild()?",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 10
+      },
+      "revId": "1e4badd946298a5ef67ed529a4381291f784bfe1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
