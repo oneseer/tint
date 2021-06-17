@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eea6948_1ad4905d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-17T13:02:08Z",
+      "side": 1,
+      "message": "LGTM, with some nits that are likely copy-pastas.",
+      "revId": "1ba724f2451fa96217a5d2c0027a676c400d3ed5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d13124_7f69b68e",
+        "filename": "src/ast/atomic_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-17T13:02:08Z",
+      "side": 1,
+      "message": "This test is identical to the one above?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "1ba724f2451fa96217a5d2c0027a676c400d3ed5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f2c7a6_ea54c147",
+        "filename": "src/ast/atomic_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-17T13:02:08Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "1ba724f2451fa96217a5d2c0027a676c400d3ed5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae81e904_13fa57cf",
+        "filename": "src/program_builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-17T13:02:08Z",
+      "side": 1,
+      "message": "IIUC the atomic type itself does not have a storage class?",
+      "range": {
+        "startLine": 743,
+        "startChar": 37,
+        "endLine": 743,
+        "endChar": 69
+      },
+      "revId": "1ba724f2451fa96217a5d2c0027a676c400d3ed5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a04d7c8_63591660",
+        "filename": "src/program_builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-17T13:02:08Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 748,
+        "startChar": 39,
+        "endLine": 748,
+        "endChar": 72
+      },
+      "revId": "1ba724f2451fa96217a5d2c0027a676c400d3ed5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
