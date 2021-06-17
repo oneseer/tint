@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7939de7d_45fe1720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-17T20:29:06Z",
+      "side": 1,
+      "message": "Before James gets too affected by your leading comment here, he should know that the latest version I uploaded is something you said was a good compromise 😊",
+      "parentUuid": "9953f6d9_f3d2844f",
+      "revId": "323211d8f0e64e2c8b5f68e72bba92b7f62a5ecb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa3890e_881ba35d",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-17T19:04:34Z",
       "side": 1,
       "message": "weird and inconsistent newlines here",
+      "revId": "323211d8f0e64e2c8b5f68e72bba92b7f62a5ecb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e12c38e_af337512",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-17T20:29:06Z",
+      "side": 1,
+      "message": "Yeah, sorry, I saw that afterwards. This code is gone now.",
+      "parentUuid": "baa3890e_881ba35d",
       "revId": "323211d8f0e64e2c8b5f68e72bba92b7f62a5ecb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

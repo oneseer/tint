@@ -190,6 +190,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b6b9770_601ab0fa",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-17T20:29:06Z",
+      "side": 1,
+      "message": "I decided to leave this as is. I tried slicing it a few different ways, but wasn\u0027t super happy with the results. We can revisit later.",
+      "parentUuid": "16024b14_d820bde1",
+      "range": {
+        "startLine": 93,
+        "startChar": 13,
+        "endLine": 93,
+        "endChar": 39
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fee8b71c_8dd0cba3",
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "Yeah, I had it that way at one point, but clang-format makes the code less compressed 😊. Maybe I\u0027ll do it.",
       "parentUuid": "fee8b71c_8dd0cba3",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b02b0e5f_e1e8a586",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-17T20:29:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69f14b6f_1f7f8840",
       "range": {
         "startLine": 116,
         "startChar": 4,
@@ -308,6 +356,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0e32ac_3b7b7afa",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-17T20:29:06Z",
+      "side": 1,
+      "message": "Going to leave as is as I\u0027m not wrapping up in a State class for now.",
+      "parentUuid": "95e94fed_d27fa129",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 38
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aee29b5_3a8161a3",
@@ -369,6 +441,30 @@
       "side": 1,
       "message": "Okay, I fixed this. We now properly fold as many values as possible. I also realized that this wasn\u0027t absolutely necessary to get this working for module-level since currently they _must_ be constant foldable in WGSL, which is why I hadn\u0027t run into problems with this. But I\u0027m glad it does the optimal thing for function-level.\n\nPTAL.",
       "parentUuid": "05546a37_4c42843d",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 16
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d04ab911_2ef4bbb9",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-17T20:29:06Z",
+      "side": 1,
+      "message": "Forgot to mention that I added a test for this case: TEST_F(FoldConstantsTest, Function_Vector_ConstantWithNonConstant)",
+      "parentUuid": "455c40d3_f3bbb1e2",
       "range": {
         "startLine": 161,
         "startChar": 6,
