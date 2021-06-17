@@ -119,7 +119,7 @@ cmake --build . --config %BUILD_TYPE% || goto :error
 
 call :status "Running tint_unittests"
 @echo on
-%BUILD_TYPE%\tint_unittests.exe || goto :error
+%BUILD_TYPE%\tint_unittests.exe --gtest_filter=*StorageBufferAtomics* || goto :error
 @echo off
 
 call :status "Testing test/test-all.sh"

@@ -16,7 +16,7 @@
 
 /// If set to 1 then the transform::Manager will dump the WGSL of the program
 /// before and after each transform. Helpful for debugging bad output.
-#define PRINT_PROGRAM_FOR_EACH_TRANSFORM 0
+#define PRINT_PROGRAM_FOR_EACH_TRANSFORM 1
 
 #if PRINT_PROGRAM_FOR_EACH_TRANSFORM
 #if TINT_BUILD_WGSL_WRITER

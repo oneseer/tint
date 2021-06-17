@@ -111,7 +111,7 @@ if [ "$BUILD_SYSTEM" == "cmake" ]; then
 
     status "Running tint_unittests"
     show_cmds
-        ./tint_unittests
+        ./tint_unittests --gtest_filter=*StorageBufferAtomics*
     hide_cmds
 
     status "Testing test/test-all.sh"
