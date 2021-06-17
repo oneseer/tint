@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1229adb2_655f084b",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-17T20:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48fea171_f895cfe7",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 34
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e04d7514_d156c419",
         "filename": "src/transform/fold_constants.cc",
         "patchSetId": 5
@@ -465,6 +489,30 @@
       "side": 1,
       "message": "Forgot to mention that I added a test for this case: TEST_F(FoldConstantsTest, Function_Vector_ConstantWithNonConstant)",
       "parentUuid": "455c40d3_f3bbb1e2",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 16
+      },
+      "revId": "29982a77875d21630a1e77b82461d0364691e6d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53095015_073cb259",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-17T20:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d04ab911_2ef4bbb9",
       "range": {
         "startLine": 161,
         "startChar": 6,
