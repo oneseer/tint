@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8483920_95f820cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T20:54:48Z",
+      "side": 1,
+      "message": "LGTM, but please can we hold off submitting this until the tint -\u003e dawn autoroller is green?\nWe\u0027ve now got 2-3 days of backlog, and I\u0027d rather not risk another breakage.\nOnce we\u0027ve flushed through what\u0027s pending, feel free to submit.",
+      "revId": "190320e7e2666a09457483795aafd30c658baa07",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
