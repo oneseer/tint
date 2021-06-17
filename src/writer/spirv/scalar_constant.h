@@ -65,6 +65,15 @@ struct ScalarConstant {
     return c;
   }
 
+  /// @param value the value of the constant
+  /// @returns a new ScalarConstant with the provided value and kind Kind::kU32
+  static inline ScalarConstant I32(int32_t value) {
+    ScalarConstant c;
+    c.value.i32 = value;
+    c.kind = Kind::kI32;
+    return c;
+  }
+
   /// Equality operator
   /// @param rhs the ScalarConstant to compare against
   /// @returns true if this ScalarConstant is equal to `rhs`
