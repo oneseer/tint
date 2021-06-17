@@ -16,6 +16,24 @@
       "message": "If reviewers are happy with this function, I\u0027ll add more cases for other builtins.",
       "revId": "4e67b3ae4fc0f267d6e03edfad6ac65a9f6f7d3d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97da77d7_2560fa11",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-17T20:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65363eca_1c297faf",
+      "revId": "4e67b3ae4fc0f267d6e03edfad6ac65a9f6f7d3d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
