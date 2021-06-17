@@ -1133,15 +1133,14 @@ bool FunctionEmitter::EmitEntryPointAsWrapper() {
 
   if (ep_info_->stage == ast::PipelineStage::kCompute) {
     auto& size = ep_info_->workgroup_size;
-    if (size.x != 0 && size.y != 0 && size.z != 0) {
-      ast::Expression* x = builder_.Expr(static_cast<int>(size.x));
-      ast::Expression* y =
-          size.y ? builder_.Expr(static_cast<int>(size.y)) : nullptr;
-      ast::Expression* z =
-          size.z ? builder_.Expr(static_cast<int>(size.z)) : nullptr;
-      fn_decos.emplace_back(
-          create<ast::WorkgroupDecoration>(Source{}, x, y, z));
-    }
+    auto dim = [&](const DimSize& dim_size) -> ast::Expression* {
+      if (dim_size.id) {
+        return parser_impl_.MakeConstantExpression(dim_size.id).expr;
+      }
+      return builder_.Expr(static_cast<int>(dim_size.value));
+    };
+    fn_decos.emplace_back(create<ast::WorkgroupDecoration>(
+        Source{}, dim(size.x), dim(size.y), dim(size.z)));
   }
 
   builder_.AST().AddFunction(
@@ -1149,7 +1148,7 @@ bool FunctionEmitter::EmitEntryPointAsWrapper() {
                             std::move(decl.params), return_type, body,
                             std::move(fn_decos), ast::DecorationList{}));
 
-  return true;
+  return success();
 }
 
 bool FunctionEmitter::ParseFunctionDeclaration(FunctionDeclaration* decl) {
