@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3411c4b_39f791a7",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-17T20:46:08Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "2b717799_b9a22da5",
+      "range": {
+        "startLine": 194,
+        "startChar": 26,
+        "endLine": 194,
+        "endChar": 40
+      },
+      "revId": "9e00bcff2ed57657d3b9d851b87e5e953ea6e4ee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9583a1b3_0e5bed15",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-17T20:36:48Z",
       "side": 1,
       "message": "ubernit:\n\n if (auto v \u003d Fold(scalar_ctor)) {\n\nhere and below",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 14
+      },
+      "revId": "9e00bcff2ed57657d3b9d851b87e5e953ea6e4ee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c363dcb_e484fd11",
+        "filename": "src/transform/fold_constants.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-17T20:46:08Z",
+      "side": 1,
+      "message": "Done. I actually saw this and made a mental note to change it to this form. Thanks.",
+      "parentUuid": "9583a1b3_0e5bed15",
       "range": {
         "startLine": 331,
         "startChar": 6,
