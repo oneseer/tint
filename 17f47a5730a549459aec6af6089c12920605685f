@@ -223,6 +223,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44da7f9_56b041ab",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T20:43:42Z",
+      "side": 1,
+      "message": "Oh - sorry - I had assumed that sem::Variable has a BindingPoint field, but apparently not. We should add that (no change needed here)",
+      "parentUuid": "0b4575b9_23d2a704",
+      "range": {
+        "startLine": 710,
+        "startChar": 8,
+        "endLine": 710,
+        "endChar": 47
+      },
+      "revId": "17f47a5730a549459aec6af6089c12920605685f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f396f2d4_4c139f23",
