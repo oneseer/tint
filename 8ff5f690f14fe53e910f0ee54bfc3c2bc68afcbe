@@ -34,6 +34,41 @@
       "parentUuid": "c563913b_6a716b16",
       "revId": "8ff5f690f14fe53e910f0ee54bfc3c2bc68afcbe",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c786f558_8da0de52",
+        "filename": "src/intrinsics.def",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-17T16:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88dd7c9c_09fe8b2e",
+      "revId": "8ff5f690f14fe53e910f0ee54bfc3c2bc68afcbe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd40dfa_60397e29",
+        "filename": "src/intrinsics.def",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-17T16:49:25Z",
+      "side": 1,
+      "message": "Sorry, this is the one that returns a two-elem vector.",
+      "revId": "8ff5f690f14fe53e910f0ee54bfc3c2bc68afcbe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
