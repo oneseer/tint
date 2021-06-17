@@ -1572,7 +1572,7 @@ OpFunctionEnd
 
 // TODO(crbug.com/tint/806): Remove
 TEST_F(IntrinsicBuilderTest, Call_ArrayLength_DEPRECATED) {
-  auto* s = Structure("my_struct", {Member(0, "a", ty.array<f32>(4))},
+  auto* s = Structure("my_struct", {Member("a", ty.array<f32>(4))},
                       {create<ast::StructBlockDecoration>()});
   Global("b", ty.Of(s), ast::StorageClass::kStorage, ast::Access::kRead,
          ast::DecorationList{
@@ -1620,7 +1620,7 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength_DEPRECATED) {
 TEST_F(IntrinsicBuilderTest, Call_ArrayLength_OtherMembersInStruct_DEPRECATED) {
   auto* s = Structure("my_struct",
                       {
-                          Member(0, "z", ty.f32()),
+                          Member("z", ty.f32()),
                           Member(4, "a", ty.array<f32>(4)),
                       },
                       {create<ast::StructBlockDecoration>()});
@@ -1667,7 +1667,7 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength_OtherMembersInStruct_DEPRECATED) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_ArrayLength) {
-  auto* s = Structure("my_struct", {Member(0, "a", ty.array<f32>(4))},
+  auto* s = Structure("my_struct", {Member("a", ty.array<f32>(4))},
                       {create<ast::StructBlockDecoration>()});
   Global("b", ty.Of(s), ast::StorageClass::kStorage, ast::Access::kRead,
          ast::DecorationList{
@@ -1714,7 +1714,7 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength) {
 TEST_F(IntrinsicBuilderTest, Call_ArrayLength_OtherMembersInStruct) {
   auto* s = Structure("my_struct",
                       {
-                          Member(0, "z", ty.f32()),
+                          Member("z", ty.f32()),
                           Member(4, "a", ty.array<f32>(4)),
                       },
                       {create<ast::StructBlockDecoration>()});
@@ -1761,7 +1761,7 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength_OtherMembersInStruct) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_ArrayLength_ViaLets) {
-  auto* s = Structure("my_struct", {Member(0, "a", ty.array<f32>(4))},
+  auto* s = Structure("my_struct", {Member("a", ty.array<f32>(4))},
                       {create<ast::StructBlockDecoration>()});
   Global("b", ty.Of(s), ast::StorageClass::kStorage, ast::Access::kRead,
          ast::DecorationList{
@@ -1810,9 +1810,10 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength_ViaLets) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_ArrayLength_ViaLets_WithPtrNoise) {
-  // struct my_struct {
+  // [[block]] struct my_struct {
   //   a : [[stride(4)]] array<f32>;
-  // }
+  // };
+  // [[binding(1), group(2)]] var<storage, read> b : my_struct;
   //
   // fn a_func() {
   //   let p = &*&b;
@@ -1820,7 +1821,7 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength_ViaLets_WithPtrNoise) {
   //   let p3 = &((*p).a);
   //   arrayLength(&*p3);
   // }
-  auto* s = Structure("my_struct", {Member(0, "a", ty.array<f32>(4))},
+  auto* s = Structure("my_struct", {Member("a", ty.array<f32>(4))},
                       {create<ast::StructBlockDecoration>()});
   Global("b", ty.Of(s), ast::StorageClass::kStorage, ast::Access::kRead,
          ast::DecorationList{
@@ -1870,6 +1871,71 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength_ViaLets_WithPtrNoise) {
   Validate(b);
 }
 
+TEST_F(IntrinsicBuilderTest, Call_AtomicLoad) {
+  // [[block]] struct S {
+  //   u : u32;
+  //   i : i32;
+  // }
+  //
+  // [[binding(1), group(2)]] var<storage, read_write> b : S;
+  //
+  // fn a_func() {
+  //   let u = atomicLoad(&b.u);
+  //   let i = atomicLoad(&b.i);
+  // }
+  auto* s = Structure("S",
+                      {
+                          Member("u", ty.atomic<u32>()),
+                          Member("i", ty.atomic<i32>()),
+                      },
+                      {create<ast::StructBlockDecoration>()});
+  Global("b", ty.Of(s), ast::StorageClass::kStorage, ast::Access::kReadWrite,
+         ast::DecorationList{
+             create<ast::BindingDecoration>(1),
+             create<ast::GroupDecoration>(2),
+         });
+
+  Func("a_func", ast::VariableList{}, ty.void_(),
+       ast::StatementList{
+           Decl(Const("u", ty.u32(),
+                      Call("atomicLoad", AddressOf(MemberAccessor("b", "u"))))),
+           Decl(Const("i", ty.i32(),
+                      Call("atomicLoad", AddressOf(MemberAccessor("b", "i"))))),
+       },
+       ast::DecorationList{Stage(ast::PipelineStage::kFragment)});
+
+  spirv::Builder& b = Build();
+
+  ASSERT_TRUE(b.Build()) << b.error();
+
+  ASSERT_EQ(b.functions().size(), 1u);
+
+  auto* expected_types = R"(%4 = OpTypeInt 32 0
+%5 = OpTypeInt 32 1
+%3 = OpTypeStruct %4 %5
+%2 = OpTypePointer StorageBuffer %3
+%1 = OpVariable %2 StorageBuffer
+%7 = OpTypeVoid
+%6 = OpTypeFunction %7
+%11 = OpConstant %4 2
+%12 = OpConstant %4 0
+%14 = OpTypePointer StorageBuffer %4
+%18 = OpConstant %4 1
+%19 = OpTypePointer StorageBuffer %5
+)";
+  auto got_types = DumpInstructions(b.types());
+  EXPECT_EQ(expected_types, got_types);
+
+  auto* expected_instructions = R"(%15 = OpAccessChain %14 %1 %12
+%10 = OpAtomicLoad %4 %15 %11 %12
+%20 = OpAccessChain %19 %1 %18
+%16 = OpAtomicLoad %5 %20 %11 %12
+)";
+  auto got_instructions = DumpInstructions(b.functions()[0].instructions());
+  EXPECT_EQ(expected_instructions, got_instructions);
+
+  Validate(b);
+}
 using Intrinsic_Builtin_DataPacking_Test =
     IntrinsicBuilderTestWithParam<IntrinsicData>;
 TEST_P(Intrinsic_Builtin_DataPacking_Test, Binary) {
