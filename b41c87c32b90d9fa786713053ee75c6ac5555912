@@ -16,6 +16,178 @@
       "message": "PTAL",
       "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9d56ad_126305a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T09:01:52Z",
+      "side": 1,
+      "message": "Looks great. Some suggestions for a slightly nicer public API. Moving over to sem::BindingPoint will reduce some of the code too.",
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59db08eb_dc5f3815",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T09:01:52Z",
+      "side": 1,
+      "message": "nit: I\u0027d suggest putting:\n\n  auto\u0026 s \u003d program_-\u003eSem();\n\nat the top here, so you can reduce the noise of this function.",
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e0f88b0_7d266349",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T09:01:52Z",
+      "side": 1,
+      "message": "Could be:\n\n  utils::UniqueVector\u003cSamplerTexturePair\u003e",
+      "range": {
+        "startLine": 784,
+        "startChar": 19,
+        "endLine": 785,
+        "endChar": 76
+      },
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23c41013_53bf1503",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T09:01:52Z",
+      "side": 1,
+      "message": "nit: const auto\u0026",
+      "range": {
+        "startLine": 801,
+        "startChar": 4,
+        "endLine": 801,
+        "endChar": 8
+      },
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93392492_a0596b6b",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T09:01:52Z",
+      "side": 1,
+      "message": "nit: Can be simplfied to program_-\u003eSem().Get\u003csem::VariableUser\u003e()",
+      "range": {
+        "startLine": 825,
+        "startChar": 20,
+        "endLine": 825,
+        "endChar": 67
+      },
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cebd21cc_b2ec6cef",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T09:01:52Z",
+      "side": 1,
+      "message": "Dawn is already using sem::BindingPoint. I\u0027d just use that instead.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 51
+      },
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ac9b34_b650fc09",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T09:01:52Z",
+      "side": 1,
+      "message": "resource",
+      "range": {
+        "startLine": 148,
+        "startChar": 43,
+        "endLine": 148,
+        "endChar": 52
+      },
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0d33b67_e3109492",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-17T09:01:52Z",
+      "side": 1,
+      "message": "Feels odd to have this on each and every ResourceBinding, when it\u0027s specific to samplers.\n\nI think a slightly friendlier API would be:\n\n  struct SamplerTexturePair {\n    sem::BindingPoint sampler_binding_point;\n    sem::BindingPoint texture_binding_point;\n  };\n  \n  SamplerTexturePair Inspector::GetSamplerTextureUses(std::string entry_point);",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 32
+      },
+      "revId": "b41c87c32b90d9fa786713053ee75c6ac5555912",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
