@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4a9b3d_2daf893e",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-18T19:34:54Z",
+      "side": 1,
+      "message": "Maybe worth a comment that this transform must come *before* CanonicalizeEntryPointIO? Same for MSL.",
+      "revId": "292b09b8aaade3f43209b27b1a7f0e3b2b2b75fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54141f12_e2a841eb",
+        "filename": "test/ptr_ref/load/local/ptr_workgroup.wgsl.expected.msl",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-18T19:34:54Z",
+      "side": 1,
+      "message": "We should probably remove this automatic zero-initialization from the backend if we\u0027re using this transform. I added it for some reason when I added support for workgroup variables to the MSL backend. Just need to remove one clause from the constructor emission in GeneratorImpl::EmitVariable().",
+      "revId": "292b09b8aaade3f43209b27b1a7f0e3b2b2b75fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
