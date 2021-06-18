@@ -22,6 +22,30 @@
       },
       "revId": "3dfcc03fc8b3da6f378424ea5340ef26f01205e7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcad1b23_283dca74",
+        "filename": "src/resolver/function_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-18T14:52:56Z",
+      "side": 1,
+      "message": "I agree. I assigned the bug to myself.",
+      "parentUuid": "45710d2b_540c9d02",
+      "range": {
+        "startLine": 339,
+        "startChar": 27,
+        "endLine": 339,
+        "endChar": 76
+      },
+      "revId": "3dfcc03fc8b3da6f378424ea5340ef26f01205e7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
