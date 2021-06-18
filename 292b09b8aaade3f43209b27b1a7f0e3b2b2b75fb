@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c521fa6_62796ebd",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-18T20:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d4a9b3d_2daf893e",
+      "revId": "292b09b8aaade3f43209b27b1a7f0e3b2b2b75fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54141f12_e2a841eb",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-18T19:34:54Z",
       "side": 1,
       "message": "We should probably remove this automatic zero-initialization from the backend if we\u0027re using this transform. I added it for some reason when I added support for workgroup variables to the MSL backend. Just need to remove one clause from the constructor emission in GeneratorImpl::EmitVariable().",
+      "revId": "292b09b8aaade3f43209b27b1a7f0e3b2b2b75fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d4555f_2f8dee53",
+        "filename": "test/ptr_ref/load/local/ptr_workgroup.wgsl.expected.msl",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-18T20:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54141f12_e2a841eb",
       "revId": "292b09b8aaade3f43209b27b1a7f0e3b2b2b75fb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
