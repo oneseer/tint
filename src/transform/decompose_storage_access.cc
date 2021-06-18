@@ -745,12 +745,14 @@ Output DecomposeStorageAccess::Run(const Program* in, const DataMap&) {
           // reference.
           auto* arg = call_expr->params()[0];
 
-          // TODO(crbug.com/tint/806): Once the deprecated arrayLength()
-          // overload is removed,  this can safely assume a pointer arg.
-          if (auto* address_of = arg->As<ast::UnaryOpExpression>()) {
-            arg = address_of->expr();
+          auto* address_of = arg->As<ast::UnaryOpExpression>();
+          if (!address_of || address_of->op() != ast::UnaryOp::kAddressOf) {
+            TINT_ICE(ctx.dst->Diagnostics())
+                << "arrayLength() expected pointer to member access, got "
+                << address_of->TypeInfo().name;
           }
-          state.TakeAccess(arg);
+
+          state.TakeAccess(address_of->expr());
         }
       }
     }
