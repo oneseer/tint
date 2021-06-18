@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "843bb5e3_9fc41a36",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-18T13:59:47Z",
+      "side": 1,
+      "message": "Good catch. Fixed, added test.",
+      "parentUuid": "61422d00_25826692",
+      "revId": "05149db2c440e03543d8e0b965b281c8c584b301",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c41eee6_c7021cb8",
@@ -58,6 +76,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38948f9f_9290ac9e",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-18T13:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c41eee6_c7021cb8",
+      "range": {
+        "startLine": 84,
+        "startChar": 60,
+        "endLine": 84,
+        "endChar": 75
+      },
+      "revId": "05149db2c440e03543d8e0b965b281c8c584b301",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e4a4a99_6caa7a95",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-06-18T13:42:23Z",
       "side": 1,
       "message": "nit: this shouldn\u0027t be present for the InjectedLocalIndex test.",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 37
+      },
+      "revId": "05149db2c440e03543d8e0b965b281c8c584b301",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139f415b_a752d1c2",
+        "filename": "src/transform/zero_init_workgroup_memory_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-18T13:59:47Z",
+      "side": 1,
+      "message": "This is a different builtin to the one that\u0027s being injected (id: vec3\u003cu32\u003e, index: u32), so this is correct.",
+      "parentUuid": "8e4a4a99_6caa7a95",
       "range": {
         "startLine": 193,
         "startChar": 4,
