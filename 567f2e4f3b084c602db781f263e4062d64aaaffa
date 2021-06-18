@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "845eb9d2_0e036a3e",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-18T15:44:53Z",
+      "side": 0,
+      "message": "I think this error message is clearer than the new one for this specific case. Is there a way for us to hit this first in the resolver?\n\nOtherwise, if we think we shouldn\u0027t output this message, maybe this validation code should be removed?",
+      "range": {
+        "startLine": 426,
+        "startChar": 13,
+        "endLine": 427,
+        "endChar": 29
+      },
+      "revId": "567f2e4f3b084c602db781f263e4062d64aaaffa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e966b8_7b55fab6",
+        "filename": "src/resolver/function_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-18T15:44:53Z",
+      "side": 1,
+      "message": "I think \"code is unreachable\" might be a better error message?",
+      "range": {
+        "startLine": 151,
+        "startChar": 40,
+        "endLine": 151,
+        "endChar": 67
+      },
+      "revId": "53f08b8c9ff11ed470a705f8d33337d37a30df8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
