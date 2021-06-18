@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f4e665_7520f3dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-18T14:05:39Z",
+      "side": 1,
+      "message": "One nit, otherwise looks ace!",
+      "revId": "44f83b7a302fa6f967e5ac5a6bbfe41930bd8946",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471ba677_ea93eab3",
+        "filename": "src/resolver/type_constructor_validation_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-18T14:05:39Z",
+      "side": 1,
+      "message": "Why are these commented out? Can we just remove them?",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 41
+      },
+      "revId": "44f83b7a302fa6f967e5ac5a6bbfe41930bd8946",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
