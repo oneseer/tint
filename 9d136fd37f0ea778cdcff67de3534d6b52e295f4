@@ -247,6 +247,30 @@
       },
       "revId": "9d136fd37f0ea778cdcff67de3534d6b52e295f4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51323937_4c45c878",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-18T21:37:21Z",
+      "side": 1,
+      "message": "Ack. I don\u0027t mind either way, but random hardcoded and non-visible indices bothered me.",
+      "parentUuid": "2e17cd25_b12cc518",
+      "range": {
+        "startLine": 54,
+        "startChar": 36,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "9d136fd37f0ea778cdcff67de3534d6b52e295f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
