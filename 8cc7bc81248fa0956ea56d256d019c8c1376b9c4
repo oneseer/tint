@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b6a081_a1842681",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-18T14:26:05Z",
+      "side": 1,
+      "message": "Can the IO structures be contain other structures or must they be flat?",
+      "revId": "8cc7bc81248fa0956ea56d256d019c8c1376b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
