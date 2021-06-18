@@ -415,16 +415,15 @@ TEST_F(ResolverValidationTest,
   // }
 
   auto error_loc = Source{Source::Location{12, 34}};
-  auto* body = Block(create<ast::ContinueStatement>(),
-                     Decl(Var("z", ty.i32(), ast::StorageClass::kNone)));
-  auto* continuing = Block(Assign(Expr(error_loc, "z"), 2));
+  auto* body =
+      Block(create<ast::ContinueStatement>(),
+            Decl(error_loc, Var("z", ty.i32(), ast::StorageClass::kNone)));
+  auto* continuing = Block(Assign(Expr("z"), 2));
   auto* loop_stmt = Loop(body, continuing);
   WrapInFunction(loop_stmt);
 
   EXPECT_FALSE(r()->Resolve()) << r()->error();
-  EXPECT_EQ(r()->error(),
-            "12:34 error: continue statement bypasses declaration of 'z' in "
-            "continuing block");
+  EXPECT_EQ(r()->error(), "12:34 error: code is unreachable");
 }
 
 TEST_F(ResolverValidationTest,
@@ -440,17 +439,16 @@ TEST_F(ResolverValidationTest,
   // }
 
   auto error_loc = Source{Source::Location{12, 34}};
-  auto* body = Block(create<ast::ContinueStatement>(),
-                     Decl(Var("z", ty.i32(), ast::StorageClass::kNone)),
-                     create<ast::ContinueStatement>());
-  auto* continuing = Block(Assign(Expr(error_loc, "z"), 2));
+  auto* body =
+      Block(create<ast::ContinueStatement>(),
+            Decl(error_loc, Var("z", ty.i32(), ast::StorageClass::kNone)),
+            create<ast::ContinueStatement>());
+  auto* continuing = Block(Assign(Expr("z"), 2));
   auto* loop_stmt = Loop(body, continuing);
   WrapInFunction(loop_stmt);
 
   EXPECT_FALSE(r()->Resolve()) << r()->error();
-  EXPECT_EQ(r()->error(),
-            "12:34 error: continue statement bypasses declaration of 'z' in "
-            "continuing block");
+  EXPECT_EQ(r()->error(), "12:34 error: code is unreachable");
 }
 
 TEST_F(ResolverValidationTest,
