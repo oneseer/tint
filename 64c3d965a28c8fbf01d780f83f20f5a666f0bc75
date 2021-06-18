@@ -39,6 +39,30 @@
       },
       "revId": "64c3d965a28c8fbf01d780f83f20f5a666f0bc75",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ed0ea2_ace7a609",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-18T20:19:01Z",
+      "side": 1,
+      "message": "Done (code was removed in a rebase)",
+      "parentUuid": "2436dfe3_5ded61aa",
+      "range": {
+        "startLine": 132,
+        "startChar": 41,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "64c3d965a28c8fbf01d780f83f20f5a666f0bc75",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
