@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2657fb3a_1d396c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T17:45:28Z",
+      "side": 1,
+      "message": "LGTM with nit for followup for atomics.",
+      "revId": "8cc7bc81248fa0956ea56d256d019c8c1376b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c3ce84_f749bef7",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T17:45:28Z",
+      "side": 1,
+      "message": "This isn\u0027t valid if the variable store type is atomic, or contains an atomic.\n\nvar\u003cworkgroup\u003e w : atomic\u003ci32\u003e;\n\nThat would have to be initialized with atomicStore(\u0026w,0);\n\nIt gets uglier if the atomic is embedded in an aggregate. (yuck).\n\nSuggest adding a TODO and filing a followup issue.",
+      "revId": "8cc7bc81248fa0956ea56d256d019c8c1376b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86b6a081_a1842681",
@@ -14,6 +48,24 @@
       "writtenOn": "2021-06-18T14:26:05Z",
       "side": 1,
       "message": "Can the IO structures be contain other structures or must they be flat?",
+      "revId": "8cc7bc81248fa0956ea56d256d019c8c1376b9c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7527fb3_d0db2ca8",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T17:45:28Z",
+      "side": 1,
+      "message": "Structures can\u0027t contain other structures.\nhttps://gpuweb.github.io/gpuweb/wgsl/#pipeline-inputs-outputs",
+      "parentUuid": "86b6a081_a1842681",
       "revId": "8cc7bc81248fa0956ea56d256d019c8c1376b9c4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
