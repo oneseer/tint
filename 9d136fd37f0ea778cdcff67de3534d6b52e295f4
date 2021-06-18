@@ -95,6 +95,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68129501_631573fa",
+        "filename": "src/transform/array_length_from_uniform.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-18T19:39:56Z",
+      "side": 1,
+      "message": "It\u0027s a good point. I got the impression we wanted to only replace the size of the root descriptor bindings, but I agree, that seems a bit silly.\nLet\u0027s land this as is. It\u0027s easy enough to fix up the conditional error if we really need it.",
+      "parentUuid": "46651e08_134267f7",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 118,
+        "endChar": 75
+      },
+      "revId": "9d136fd37f0ea778cdcff67de3534d6b52e295f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9056d44_35dba220",
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "592062ed_6c690055",
+      "range": {
+        "startLine": 54,
+        "startChar": 36,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "9d136fd37f0ea778cdcff67de3534d6b52e295f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d5d976_86b8713a",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-18T19:39:56Z",
+      "side": 1,
+      "message": "Can it be moved to the header, so there\u0027s some way of knowing the default if a config isn\u0027t supplied?",
+      "parentUuid": "893d560f_bf045291",
       "range": {
         "startLine": 54,
         "startChar": 36,
