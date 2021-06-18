@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f6e8b3_72847094",
+        "filename": "src/transform/array_length_from_uniform.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-18T16:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0e4e89a_9e0092c3",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "9d136fd37f0ea778cdcff67de3534d6b52e295f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "312ff907_2777529e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-18T09:45:03Z",
       "side": 1,
       "message": "This should just be a continue for HLSL\u0027s use case.\nIf we want to error if there was a missing binding point for MSL, then please can we lower this to and error and add a flag to the Config to control this error/no-error behavior?",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 118,
+        "endChar": 75
+      },
+      "revId": "9d136fd37f0ea778cdcff67de3534d6b52e295f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46651e08_134267f7",
+        "filename": "src/transform/array_length_from_uniform.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-18T16:24:03Z",
+      "side": 1,
+      "message": "I\u0027ve made it an error instead of an ICE and added a test.\n\nBut I don\u0027t understand why this wouldn\u0027t also be an error for HLSL? I thought the plan was to always use this transform for HLSL too (instead of CalculateArrayLength), so if we hit a binding that is missing from the map then surely that\u0027s an error?",
+      "parentUuid": "312ff907_2777529e",
       "range": {
         "startLine": 118,
         "startChar": 6,
@@ -64,6 +112,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b8ac4e_49459ca6",
+        "filename": "src/transform/array_length_from_uniform.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-18T16:24:03Z",
+      "side": 1,
+      "message": "Done.\nI also renamed a bunch of variables/members to make it clearer that the UBO contains the size of the buffer, not the length of the array itself.",
+      "parentUuid": "b9056d44_35dba220",
+      "revId": "9d136fd37f0ea778cdcff67de3534d6b52e295f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "592062ed_6c690055",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-06-18T09:45:03Z",
       "side": 1,
       "message": "Random. If we\u0027re going to have an arbitrary constant, can be pull this out to the header?",
+      "range": {
+        "startLine": 54,
+        "startChar": 36,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "9d136fd37f0ea778cdcff67de3534d6b52e295f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893d560f_bf045291",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-18T16:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "592062ed_6c690055",
       "range": {
         "startLine": 54,
         "startChar": 36,
