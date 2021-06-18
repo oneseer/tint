@@ -223,6 +223,30 @@
       },
       "revId": "9d136fd37f0ea778cdcff67de3534d6b52e295f4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e17cd25_b12cc518",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-18T20:01:42Z",
+      "side": 1,
+      "message": "Done.\nI was kinda thinking of making the Msl transform config a required thing (after Dawn starts using it). So there wouldn\u0027t be a default at all here, it\u0027d be in the Tint executable instead, which would provide a command-line option to set it and show the default via --help. But I don\u0027t care enough to do this soon.",
+      "parentUuid": "d0d5d976_86b8713a",
+      "range": {
+        "startLine": 54,
+        "startChar": 36,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "9d136fd37f0ea778cdcff67de3534d6b52e295f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
