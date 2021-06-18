@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a826b7b_eaa885ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T20:02:08Z",
+      "side": 1,
+      "message": "Hard to believe you did this in a day.\nThis is great work!",
+      "revId": "a5035c81bf48eda3b87528cfb833848dc9a1fa8d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "044fd595_7c0d2c4b",
+        "filename": "src/transform/decompose_memory_access_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T20:02:08Z",
+      "side": 1,
+      "message": "Nice. this gets the 8byte alignment.",
+      "range": {
+        "startLine": 387,
+        "startChar": 40,
+        "endLine": 387,
+        "endChar": 43
+      },
+      "revId": "a5035c81bf48eda3b87528cfb833848dc9a1fa8d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7423cd_dfa43270",
+        "filename": "src/transform/decompose_memory_access_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T20:02:08Z",
+      "side": 1,
+      "message": "Nice. This gets the 16 byte alignment.",
+      "range": {
+        "startLine": 389,
+        "startChar": 40,
+        "endLine": 389,
+        "endChar": 43
+      },
+      "revId": "a5035c81bf48eda3b87528cfb833848dc9a1fa8d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60cdb442_c59aa365",
+        "filename": "src/transform/decompose_memory_access_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T20:02:08Z",
+      "side": 1,
+      "message": "Nice. This gets the 16 byte alignment.",
+      "range": {
+        "startLine": 390,
+        "startChar": 40,
+        "endLine": 390,
+        "endChar": 43
+      },
+      "revId": "a5035c81bf48eda3b87528cfb833848dc9a1fa8d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "793e759a_e1cf5b70",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T20:02:08Z",
+      "side": 1,
+      "message": "nit: I know compilers are good, and will notice this is only assigned to once.\nBut it might be nice to declare this as a const.",
+      "revId": "a5035c81bf48eda3b87528cfb833848dc9a1fa8d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "704946c7_4c60ba1b",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T20:02:08Z",
+      "side": 1,
+      "message": "This is some pretty nifty whiz-bang chaining of lambdas.",
+      "range": {
+        "startLine": 542,
+        "startChar": 38,
+        "endLine": 542,
+        "endChar": 49
+      },
+      "revId": "a5035c81bf48eda3b87528cfb833848dc9a1fa8d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407d82a2_9eff75a8",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2751,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T20:02:08Z",
+      "side": 1,
+      "message": "This is a nice cleanup.",
+      "revId": "a5035c81bf48eda3b87528cfb833848dc9a1fa8d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
