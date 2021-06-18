@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "208be4fb_c1e8edd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T21:20:29Z",
+      "side": 1,
+      "message": "LGTM with nits.\nAgain, done amazingly quickly, and with high quality.",
+      "revId": "f55a8adac35f7a09cd987644da350630d74ece9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9633b20e_15a2fe12",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T21:20:29Z",
+      "side": 1,
+      "message": "If array sizes become pipeline-overridable then this will need to emit code for a loop.\nSee https://github.com/gpuweb/gpuweb/pull/1792\nnit: Please add a TODO.",
+      "range": {
+        "startLine": 69,
+        "startChar": 34,
+        "endLine": 69,
+        "endChar": 41
+      },
+      "revId": "f55a8adac35f7a09cd987644da350630d74ece9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "634f9779_a90df409",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T21:20:29Z",
+      "side": 1,
+      "message": "nit: suggest \"simple zero-value expression in the form of a type constructor without operands\"",
+      "range": {
+        "startLine": 82,
+        "startChar": 58,
+        "endLine": 82,
+        "endChar": 74
+      },
+      "revId": "f55a8adac35f7a09cd987644da350630d74ece9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b6582a_2eb3beff",
+        "filename": "src/transform/zero_init_workgroup_memory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T21:20:29Z",
+      "side": 1,
+      "message": "Well this is new to me.... I\u0027m intrigued.\nI guess this means that ZeroInitWorkgroupMemory is not a complete definition at this point.",
+      "revId": "f55a8adac35f7a09cd987644da350630d74ece9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
