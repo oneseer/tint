@@ -39,6 +39,30 @@
       },
       "revId": "44f83b7a302fa6f967e5ac5a6bbfe41930bd8946",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1712f2_775abcf6",
+        "filename": "src/resolver/type_constructor_validation_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-18T14:26:52Z",
+      "side": 1,
+      "message": "I wanted to show which conversions were illegal, but I\u0027ll just remove.",
+      "parentUuid": "471ba677_ea93eab3",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 41
+      },
+      "revId": "44f83b7a302fa6f967e5ac5a6bbfe41930bd8946",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
