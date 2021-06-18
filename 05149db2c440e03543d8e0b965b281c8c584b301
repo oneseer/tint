@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6665fffd_fa1051f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-18T13:42:23Z",
+      "side": 1,
+      "message": "LGTM but I didn\u0027t really check proper usage of Tint\u0027s internal APIs.",
+      "revId": "05149db2c440e03543d8e0b965b281c8c584b301",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61422d00_25826692",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-18T13:42:23Z",
+      "side": 1,
+      "message": "What if it is in an input structure?",
+      "revId": "05149db2c440e03543d8e0b965b281c8c584b301",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c41eee6_c7021cb8",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-18T13:42:23Z",
+      "side": 1,
+      "message": "nit: with the first?",
+      "range": {
+        "startLine": 84,
+        "startChar": 60,
+        "endLine": 84,
+        "endChar": 75
+      },
+      "revId": "05149db2c440e03543d8e0b965b281c8c584b301",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e4a4a99_6caa7a95",
+        "filename": "src/transform/zero_init_workgroup_memory_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-18T13:42:23Z",
+      "side": 1,
+      "message": "nit: this shouldn\u0027t be present for the InjectedLocalIndex test.",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 37
+      },
+      "revId": "05149db2c440e03543d8e0b965b281c8c584b301",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
