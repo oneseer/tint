@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72f53b9_d18d1315",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-18T21:33:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9633b20e_15a2fe12",
+      "range": {
+        "startLine": 69,
+        "startChar": 34,
+        "endLine": 69,
+        "endChar": 41
+      },
+      "revId": "f55a8adac35f7a09cd987644da350630d74ece9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "634f9779_a90df409",
@@ -64,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea5338c_0e8a3b23",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-18T21:33:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "634f9779_a90df409",
+      "range": {
+        "startLine": 82,
+        "startChar": 58,
+        "endLine": 82,
+        "endChar": 74
+      },
+      "revId": "f55a8adac35f7a09cd987644da350630d74ece9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4b6582a_2eb3beff",
@@ -77,6 +125,24 @@
       "writtenOn": "2021-06-18T21:20:29Z",
       "side": 1,
       "message": "Well this is new to me.... I\u0027m intrigued.\nI guess this means that ZeroInitWorkgroupMemory is not a complete definition at this point.",
+      "revId": "f55a8adac35f7a09cd987644da350630d74ece9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ea8d9d_6089a400",
+        "filename": "src/transform/zero_init_workgroup_memory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-18T21:33:05Z",
+      "side": 1,
+      "message": "\u003e I guess this means that ZeroInitWorkgroupMemory is not a complete definition at this point.\n\nNo, it\u0027s just a nested class declaration. As it\u0027s not used as a field of the transform, this is fine.\nThe reason I did this instead of a class in an anonymous namespace of the .cc file is that this grants the State access to the protected static method Transform::CreateASTTypeFor.",
+      "parentUuid": "a4b6582a_2eb3beff",
       "revId": "f55a8adac35f7a09cd987644da350630d74ece9c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
