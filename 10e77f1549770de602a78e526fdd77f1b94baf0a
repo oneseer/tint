@@ -35,6 +35,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffb278f_a63107cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T20:56:17Z",
+      "side": 1,
+      "message": "This will be really cool!\nI\u0027ve got two requests for fixes: exit codes, and assumptions about aligned data from the fuzzer caller.",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4f58e78_55b878fe",
@@ -192,6 +209,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa2e1905_b87eac6e",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T20:56:17Z",
+      "side": 1,
+      "message": "Process exit codes are inverted from C\u0027s internal convention.\n0 means success, non-zero means failure (but don\u0027t go beyond 7 bits).",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74292e12_cb803c07",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T20:56:17Z",
+      "side": 1,
+      "message": "It\u0027s too bad std::string doesn\u0027t get starts_with until C++20 (!)\n\nnit: A locally written helper function like \"match_prefix\" that yields the suffix could improve readability.",
+      "range": {
+        "startLine": 323,
+        "startChar": 8,
+        "endLine": 324,
+        "endChar": 53
+      },
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc17616c_53b5d90f",
         "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
         "patchSetId": 42
@@ -256,6 +313,29 @@
         "startChar": 0,
         "endLine": 67,
         "endChar": 0
+      },
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8fb8d8_d12d87de",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T20:56:17Z",
+      "side": 1,
+      "message": "We don\u0027t really know if the data is actually 4-byte aligned.\n\nInstead of doing this cast, create the vector (with empty data), then do std::memcpy into the contents.\nYes, it writes the vector memory twice, but I would expect the binaries to be small and so it\u0027s all in cache anyway.",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 62
       },
       "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
