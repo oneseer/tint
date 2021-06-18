@@ -22,6 +22,30 @@
       },
       "revId": "a49253295be06200de9a36a0dfff4cca5af90373",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a21ba7e_36900351",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-18T19:21:18Z",
+      "side": 1,
+      "message": "I know, but I always spell it wrong (e.g. \"Fix\"), and then am pissed when it doesn\u0027t update the bug.",
+      "parentUuid": "28d4bb41_de3ad46e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "a49253295be06200de9a36a0dfff4cca5af90373",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
