@@ -16,6 +16,24 @@
       "message": "nit: suggest \"Just emit the type inside the atomic\". \n\n?",
       "revId": "9b9bd16ba38dc5594be3f12bf19f731be5a9430e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86eb30ae_913586ed",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3514,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-18T20:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0166cdf1_fd7e52bb",
+      "revId": "9b9bd16ba38dc5594be3f12bf19f731be5a9430e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
