@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eea4f2a_5ff3956e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T17:32:51Z",
+      "side": 1,
+      "message": "LGTM with nit about stale comment.",
+      "revId": "64c3d965a28c8fbf01d780f83f20f5a666f0bc75",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2436dfe3_5ded61aa",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-18T17:32:51Z",
+      "side": 1,
+      "message": "nit: can delete this part of the comment.",
+      "range": {
+        "startLine": 132,
+        "startChar": 41,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "64c3d965a28c8fbf01d780f83f20f5a666f0bc75",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
