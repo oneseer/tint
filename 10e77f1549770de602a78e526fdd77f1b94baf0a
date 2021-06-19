@@ -69,6 +69,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67142277_54861e8c",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 42
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-19T18:20:52Z",
+      "side": 1,
+      "message": "I don\u0027t remember now whether this was intentional 😊. Let\u0027s leave it in this CL this time though.",
+      "parentUuid": "e4f58e78_55b878fe",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3328aaed_332e4562",
@@ -82,6 +100,24 @@
       "writtenOn": "2021-06-16T22:37:23Z",
       "side": 1,
       "message": "I would move this down so that it is with the other src/ includes below. The order should be:\n\n- the header file for this .cc file\n- standard library includes\n- includes from elsewhere in the project",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f2173e5_aa1a7b3b",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-19T18:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3328aaed_332e4562",
       "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -139,6 +175,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45637a11_1d048b1c",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-19T18:20:52Z",
+      "side": 1,
+      "message": "Done. Thanks for the suggestion.",
+      "parentUuid": "81b6cb08_16af91f1",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "115e7729_28f43e90",
@@ -152,6 +206,24 @@
       "writtenOn": "2021-06-16T22:37:23Z",
       "side": 1,
       "message": "I suggest putting the options in alphabetical order, unless there\u0027s a good reason not to.",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9b8bf4_8474c704",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-19T18:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "115e7729_28f43e90",
       "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -173,6 +245,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8547c19_9c9d75f6",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-19T18:20:52Z",
+      "side": 1,
+      "message": "It might be worth discussing indeed.",
+      "parentUuid": "b072d4e8_724bceb5",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0615c36b_8a0c2c54",
@@ -186,6 +276,24 @@
       "writtenOn": "2021-06-16T22:37:23Z",
       "side": 1,
       "message": "Similarly, I would make these alphabetical.",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ed8b0e_50520318",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-19T18:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0615c36b_8a0c2c54",
       "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -207,6 +315,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6650a998_e9d97784",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-19T18:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfe3d466_03811c3e",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa2e1905_b87eac6e",
@@ -224,6 +350,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5016a90_c748f81a",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-19T18:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa2e1905_b87eac6e",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74292e12_cb803c07",
@@ -237,6 +381,30 @@
       "writtenOn": "2021-06-18T20:56:17Z",
       "side": 1,
       "message": "It\u0027s too bad std::string doesn\u0027t get starts_with until C++20 (!)\n\nnit: A locally written helper function like \"match_prefix\" that yields the suffix could improve readability.",
+      "range": {
+        "startLine": 323,
+        "startChar": 8,
+        "endLine": 324,
+        "endChar": 53
+      },
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4987fe9_99fccd2b",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-19T18:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74292e12_cb803c07",
       "range": {
         "startLine": 323,
         "startChar": 8,
@@ -343,6 +511,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f3d18fa_80a756c8",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-19T18:20:52Z",
+      "side": 1,
+      "message": "Fixed. It seems I\u0027ve got some gaps in my knowledge related to alignment etc. Can you point me to some resources that would explain why this change is required?",
+      "parentUuid": "9a8fb8d8_d12d87de",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 62
+      },
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b444ac7c_8440fb9b",
         "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator_cache.h",
         "patchSetId": 42
@@ -354,6 +546,24 @@
       "writtenOn": "2021-06-16T22:37:23Z",
       "side": 1,
       "message": "Nit: I would remove some commas: \"the element that wasn\u0027t used for the longest period of time is\"",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcba5437_d53a5929",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator_cache.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-19T18:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b444ac7c_8440fb9b",
       "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -375,6 +585,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba6e2061_b1534d39",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator_cache.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-19T18:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cca447a7_a51b8675",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be75ca6a_8484277e",
@@ -388,6 +616,24 @@
       "writtenOn": "2021-06-16T22:37:23Z",
       "side": 1,
       "message": "I would call this MaybeAddFinder, since it makes a random choice as to whether to add the finder or not.",
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9934785_e2737405",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-19T18:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be75ca6a_8484277e",
       "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
