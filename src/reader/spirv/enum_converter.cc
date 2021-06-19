@@ -88,6 +88,8 @@ ast::Builtin EnumConverter::ToBuiltin(SpvBuiltIn b) {
       return ast::Builtin::kGlobalInvocationId;
     case SpvBuiltInWorkgroupId:
       return ast::Builtin::kWorkgroupId;
+    case SpvBuiltInNumWorkgroups:
+      return ast::Builtin::kNumWorkgroups;
     case SpvBuiltInSampleId:
       return ast::Builtin::kSampleIndex;
     case SpvBuiltInSampleMask:

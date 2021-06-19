@@ -2350,6 +2350,10 @@ bool GeneratorImpl::EmitStructType(std::ostream& out, const sem::Struct* str) {
           TINT_ICE(diagnostics_) << "invalid use of location decoration";
         }
       } else if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
+        // https://bugs.chromium.org/p/tint/issues/detail?id=752
+        if (builtin->value() == ast::Builtin::kNumWorkgroups) {
+          TINT_ICE(diagnostics_) << "builtin(num_workgroups) is not supported";
+        }
         auto attr = builtin_to_attribute(builtin->value());
         if (attr.empty()) {
           diagnostics_.add_error("unsupported builtin");

@@ -74,6 +74,7 @@ INSTANTIATE_TEST_SUITE_P(
         WgslBuiltinData{ast::Builtin::kGlobalInvocationId,
                         "global_invocation_id"},
         WgslBuiltinData{ast::Builtin::kWorkgroupId, "workgroup_id"},
+        WgslBuiltinData{ast::Builtin::kNumWorkgroups, "num_workgroups"},
         WgslBuiltinData{ast::Builtin::kSampleIndex, "sample_index"}));
 
 }  // namespace
