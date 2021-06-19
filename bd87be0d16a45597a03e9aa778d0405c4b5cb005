@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a2df1b9_be1f4dfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "This looks really good.\n\nAside from comments on comments, I only have two concerns:\n\n- should the probability context have a method that gives out the rng?\n- when determining which variables are in scope, do we need to account for the order in which globals are defined? In particular, can globals be defined between functions in WGSL?",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a6aae2_ad14dc4c",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "As per my comment on the SPIR-V Tools fuzzer, I feel like we might want a mode where we try all the back-ends simultaneously.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89bd28fd_915dca06",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/replace_identifiers.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "I\u0027d opt for a tad more commentary in the body of this loop.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d42567_26b3d612",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "I would re-phrase this to say that the `program` must be valid, and mutations are required to produce valid programs when applied to valid programs, so the returned program is guaranteed to be valid. If this guarantee is broken it indicates that the `mutation` has not been implemented correctly.\n\nI would perhaps even get rid of the \"If this guarantee is broken it indicates that ...\", because it could actually indicate that there\u0027s something wrong with the provided `node_id_map`.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e4bf49_7390fa3d",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "Is there a good reason for making this a publicly visible method? I would have thought that it would only be called by `Replay` or `Mutate`, and thus might be better restricted to the .cc file.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23aaf24_66e73d5f",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "Analogous comment here.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6020c769_7313d4ae",
+        "filename": "fuzzers/tint_ast_fuzzer/probability_context.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "Is it a good idea to give out a pointer to the rng?\n\nThis can make it possible (and tempting) to have parts of the fuzzer use the rng in a raw fashion, so that they make undocumented random choices. It\u0027s a bit laborious adding a method to ProbabilityContext to give every random decision a name, but I think I\u0027m still sold on the idea that it\u0027s worth it, to make it easier to play with different random choices later.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74979582_1127723f",
+        "filename": "fuzzers/tint_ast_fuzzer/random_number_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "\"when the `percentage \u003d\u003d 100`\" -\u003e \"when `percentage \u003d\u003d 100` holds\"",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34db1f05_257874e5",
+        "filename": "fuzzers/tint_ast_fuzzer/random_number_generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "Nit: \"Contains only some simple functionality\" is a bit ambiguous: does it mean that the interface specifies just a few methods, or that a little bit of functionality is concretely implemented (in terms of other interface methods)?\n\nPerhaps just remove the text.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74fcdc2a_99ffdbb2",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "\"The predicate has a type\" -\u003e \"The predicate is a function of type\"",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7825c8b8_438bd7e1",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "Before this loop I would add a comment along the lines of \"Walk up the hierarchy of blocks in which `curr_stmt` is contained\"",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a9466e1_0fb60f41",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "This is a really helpful comment, thanks.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa6d5b11_1b1110b7",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "In SPIR-V, global variables are always declared at the start of the module.\n\nBut in WGSL, I think it\u0027s possible to have global variables be declared in between functions, so that if `curr_stmt` is in function `foo`, a global declared after `foo` would not be in scope. Can you check whether this is indeed the case? If it is then you could either work out how to handle it (I don\u0027t know how easy that would be), or add a TODO to handle it in the future.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95686c51_c6932782",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "The reason for this change in includes isn\u0027t apparent to me. I\u0027m sure you have a good reason - if so, fine - but thought I\u0027d flag it up just in case it was unintentional.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6502d1_ba2ae85b",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-06-19T20:35:25Z",
+      "side": 1,
+      "message": "The purpose of this change to includes isn\u0027t apparent to me, but I assume it\u0027s because you\u0027re including more specific dependencies than the whole of tint.h? (Which sounds good if so.)",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
