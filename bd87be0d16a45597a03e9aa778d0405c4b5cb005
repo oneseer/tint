@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c5977d_f03066bb",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-20T12:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5a6aae2_ad14dc4c",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89bd28fd_915dca06",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-06-19T20:35:25Z",
       "side": 1,
       "message": "I\u0027d opt for a tad more commentary in the body of this loop.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b56ccc_3b999e63",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/replace_identifiers.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-20T12:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89bd28fd_915dca06",
       "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b150f16_63c6e444",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-20T12:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1d42567_26b3d612",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e4bf49_7390fa3d",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-06-19T20:35:25Z",
       "side": 1,
       "message": "Is there a good reason for making this a publicly visible method? I would have thought that it would only be called by `Replay` or `Mutate`, and thus might be better restricted to the .cc file.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f671d3b0_90e56a0f",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-20T12:45:39Z",
+      "side": 1,
+      "message": "We also reuse this method in unit tests.",
+      "parentUuid": "52e4bf49_7390fa3d",
       "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -103,6 +175,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "196b2ee2_5ef82bae",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-20T12:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c23aaf24_66e73d5f",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6020c769_7313d4ae",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-06-19T20:35:25Z",
       "side": 1,
       "message": "Is it a good idea to give out a pointer to the rng?\n\nThis can make it possible (and tempting) to have parts of the fuzzer use the rng in a raw fashion, so that they make undocumented random choices. It\u0027s a bit laborious adding a method to ProbabilityContext to give every random decision a name, but I think I\u0027m still sold on the idea that it\u0027s worth it, to make it easier to play with different random choices later.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b955d1c_87decf0b",
+        "filename": "fuzzers/tint_ast_fuzzer/probability_context.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-20T12:45:39Z",
+      "side": 1,
+      "message": "Fixed. My initial motivation was that some parts of the fuzzer might need to use some low-level methods provided by the generator (e.g. `ChoosePercentage`).",
+      "parentUuid": "6020c769_7313d4ae",
       "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -137,6 +245,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ddd6000_df35185c",
+        "filename": "fuzzers/tint_ast_fuzzer/random_number_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-20T12:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74979582_1127723f",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34db1f05_257874e5",
@@ -150,6 +276,24 @@
       "writtenOn": "2021-06-19T20:35:25Z",
       "side": 1,
       "message": "Nit: \"Contains only some simple functionality\" is a bit ambiguous: does it mean that the interface specifies just a few methods, or that a little bit of functionality is concretely implemented (in terms of other interface methods)?\n\nPerhaps just remove the text.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73753246_14f3c454",
+        "filename": "fuzzers/tint_ast_fuzzer/random_number_generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-20T12:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34db1f05_257874e5",
       "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -171,6 +315,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc93b806_a81d9abb",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-20T12:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74fcdc2a_99ffdbb2",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7825c8b8_438bd7e1",
@@ -184,6 +346,24 @@
       "writtenOn": "2021-06-19T20:35:25Z",
       "side": 1,
       "message": "Before this loop I would add a comment along the lines of \"Walk up the hierarchy of blocks in which `curr_stmt` is contained\"",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6d34a7_599c5a98",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-20T12:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7825c8b8_438bd7e1",
       "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -205,6 +385,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b873e4_5781f2eb",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-20T12:45:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4a9466e1_0fb60f41",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa6d5b11_1b1110b7",
@@ -218,6 +416,24 @@
       "writtenOn": "2021-06-19T20:35:25Z",
       "side": 1,
       "message": "In SPIR-V, global variables are always declared at the start of the module.\n\nBut in WGSL, I think it\u0027s possible to have global variables be declared in between functions, so that if `curr_stmt` is in function `foo`, a global declared after `foo` would not be in scope. Can you check whether this is indeed the case? If it is then you could either work out how to handle it (I don\u0027t know how easy that would be), or add a TODO to handle it in the future.",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24bf8642_0be0ee71",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-20T12:45:39Z",
+      "side": 1,
+      "message": "Yes. It seems variables can be declared anywhere in the program. If they are declared below some function, they won\u0027t be visible in that function. Fixed it in a similar way to what we do with `curr_stmt` - check if the current global declaration is our function. If it is, break the loop.",
+      "parentUuid": "aa6d5b11_1b1110b7",
       "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -239,6 +455,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ac8a17_60761de7",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-20T12:45:39Z",
+      "side": 1,
+      "message": "This is because I was getting lots of compiler errors.\n\nTint has a public interface file in `include/tint/tint.h`. That file doesn\u0027t include some necessary components like `tint::ProgramBuilder` since they are private to the project. There was a change upstream that added `#error` directive if any private file is included together with the public file. For example, if some header has `#include \"tint/tint.h\"` and then I include that header and `#include \"src/program_builder.h\"`, I\u0027ll get a compiler error since I\u0027m trying to use a private class. Thus, the only solution was to get rid of `tint/tint.h` and include all its dependencies manually.",
+      "parentUuid": "95686c51_c6932782",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f6502d1_ba2ae85b",
@@ -252,6 +486,24 @@
       "writtenOn": "2021-06-19T20:35:25Z",
       "side": 1,
       "message": "The purpose of this change to includes isn\u0027t apparent to me, but I assume it\u0027s because you\u0027re including more specific dependencies than the whole of tint.h? (Which sounds good if so.)",
+      "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fbb2da3_d3239591",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-20T12:45:39Z",
+      "side": 1,
+      "message": "The reason is explained in the previous comment.",
+      "parentUuid": "0f6502d1_ba2ae85b",
       "revId": "bd87be0d16a45597a03e9aa778d0405c4b5cb005",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
