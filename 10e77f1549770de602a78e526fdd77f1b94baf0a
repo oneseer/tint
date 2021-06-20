@@ -551,6 +551,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b461abd7_4b8b4ab6",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-20T20:03:01Z",
+      "side": 1,
+      "message": "This is a good place to start:\nhttps://en.wikipedia.org/wiki/Data_structure_alignment#Typical_alignment_of_C_structs_on_x86 \n\nThere it says that char (and so an array of char) is 1-byte aligned; the same holds for uint8_t.\nAnd normally int is 4-byte aligned, and also the buffer data for a vector of ints.\n\nOn x86, mis-aligned int accesses still work, but are slower.\nOther architectures are not so forgiving, and an unaligned access produces an unrecoverable exception often known as a \"bus error\". https://en.wikipedia.org/wiki/Bus_error#Unaligned_access \n\n\nIn this function the incoming data is pointer-to-char, without any more promises. So we have to assume it\u0027s not necessarily going to be 4-byte aligned.",
+      "parentUuid": "9f3d18fa_80a756c8",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 62
+      },
+      "revId": "10e77f1549770de602a78e526fdd77f1b94baf0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b444ac7c_8440fb9b",
