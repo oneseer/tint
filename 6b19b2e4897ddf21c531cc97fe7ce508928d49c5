@@ -46,6 +46,30 @@
       },
       "revId": "6b19b2e4897ddf21c531cc97fe7ce508928d49c5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "473a323b_e46e5240",
+        "filename": "src/resolver/decoration_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-21T20:20:34Z",
+      "side": 1,
+      "message": "Ignore me. I can\u0027t read.",
+      "parentUuid": "1c662a13_e1374ae7",
+      "range": {
+        "startLine": 343,
+        "startChar": 7,
+        "endLine": 343,
+        "endChar": 23
+      },
+      "revId": "6b19b2e4897ddf21c531cc97fe7ce508928d49c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
