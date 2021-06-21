@@ -33,6 +33,24 @@
       "message": "This scoped-assignment captures the functionality when a loop-with-continue can be nested inside a loop-with-continue.\n\nnit: this case is not tested.",
       "revId": "2593b6936d43379028d5f84b75a59efb312836ad",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8faf70ec_a71a34c9",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-21T08:22:53Z",
+      "side": 1,
+      "message": "I believe this is tested with MslGeneratorImplTest.Emit_LoopNestedWithContinuing.\n\nAdded some more e2e tests with:\nhttps://dawn-review.googlesource.com/c/tint/+/55249",
+      "parentUuid": "f0dd176e_34b847c8",
+      "revId": "2593b6936d43379028d5f84b75a59efb312836ad",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
