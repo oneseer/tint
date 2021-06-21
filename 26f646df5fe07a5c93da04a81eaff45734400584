@@ -34,6 +34,24 @@
       "parentUuid": "15c7bc58_abf9323d",
       "revId": "26f646df5fe07a5c93da04a81eaff45734400584",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84103ae9_9cff074f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-21T19:47:18Z",
+      "side": 1,
+      "message": "That\u0027s fair, but you haven\u0027t addressed the other part of my comment: \"However, we also have `test\\types\\module_scope_let.wgsl` that declares these at module scope, which I think we should have for all of these as well, what do you think?\"",
+      "parentUuid": "e8b8e89f_6b956274",
+      "revId": "26f646df5fe07a5c93da04a81eaff45734400584",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
