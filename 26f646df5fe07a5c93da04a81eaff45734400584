@@ -105,6 +105,24 @@
       "message": "Giving this a +2 and letting you decide what you want to do about module-level or not.",
       "revId": "26f646df5fe07a5c93da04a81eaff45734400584",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dcdf7bf_79652767",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-21T20:24:05Z",
+      "side": 1,
+      "message": "I don\u0027t disagree, but you\u0027re simply asking for module scope / function scope testing, which is simply a different set of tests that we may or may not have.\n\nKeep the tests focused to a single aspect.\nAdd more overlapping tests if we need to.\nDon\u0027t try to test the whole world in a single test.",
+      "parentUuid": "251fd77f_02e933ba",
+      "revId": "26f646df5fe07a5c93da04a81eaff45734400584",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
