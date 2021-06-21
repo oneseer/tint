@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e19348_cb717f56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002721
+      },
+      "writtenOn": "2021-06-21T20:56:49Z",
+      "side": 1,
+      "message": "55441: Add test case for dawn:947 | https://dawn-review.googlesource.com/c/tint/+/55441",
+      "revId": "a05669ae71887047383b05e6d0d9e07107adbdfb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
