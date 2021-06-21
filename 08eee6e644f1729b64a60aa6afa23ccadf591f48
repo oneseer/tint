@@ -46,6 +46,30 @@
       },
       "revId": "08eee6e644f1729b64a60aa6afa23ccadf591f48",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af316b8b_86134d59",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-21T19:42:37Z",
+      "side": 1,
+      "message": "Hmm, yeah, the more I think of it, the more I think we\u0027ll just need to keep this here. We\u0027d want to store \"contains_non_atomic_free_plan_types_\", actually, and to do that, we\u0027d probably want to call `IsAtomicFreePlain` on each member. I\u0027ll just leave this as-is, and delete the TODO.",
+      "parentUuid": "3725d025_7b710e39",
+      "range": {
+        "startLine": 201,
+        "startChar": 6,
+        "endLine": 201,
+        "endChar": 66
+      },
+      "revId": "08eee6e644f1729b64a60aa6afa23ccadf591f48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
