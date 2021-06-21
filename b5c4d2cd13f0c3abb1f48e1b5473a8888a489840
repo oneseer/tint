@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7b4e60_1d1a4ffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-21T16:52:29Z",
+      "side": 1,
+      "message": "Thank you for volunteering to take this work on, Sarah. I think we might want to add an error diagnostic to the resolver if num_workgroups is used, as having this error for just one backend is probably worse than having it error for all backends.",
+      "revId": "b5c4d2cd13f0c3abb1f48e1b5473a8888a489840",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
