@@ -22,6 +22,30 @@
       },
       "revId": "6b19b2e4897ddf21c531cc97fe7ce508928d49c5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c662a13_e1374ae7",
+        "filename": "src/resolver/decoration_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-21T19:41:45Z",
+      "side": 1,
+      "message": "I\u0027m probably being dense, but I don\u0027t understand what the requested change is.\n\nThere\u0027s nothing to \"and\" here: the SPIR-V sanitizer is the only thing that is allowed to generate these storage classes.",
+      "parentUuid": "05f64981_119dee32",
+      "range": {
+        "startLine": 343,
+        "startChar": 7,
+        "endLine": 343,
+        "endChar": 23
+      },
+      "revId": "6b19b2e4897ddf21c531cc97fe7ce508928d49c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
