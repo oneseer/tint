@@ -16,6 +16,23 @@
       "message": "Thank you for volunteering to take this work on, Sarah. I think we might want to add an error diagnostic to the resolver if num_workgroups is used, as having this error for just one backend is probably worse than having it error for all backends.",
       "revId": "b5c4d2cd13f0c3abb1f48e1b5473a8888a489840",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e758136_4d5fc9ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-21T19:34:22Z",
+      "side": 1,
+      "message": "LGTM, though see Ben\u0027s comment.\n\nPlease also enable the `num_workgroups` part of the `compute_input_builtins.wgsl` and `compute_input_builtins_struct.wgsl` E2E tests (and regenerate expected outputs), and there\u0027s also a TODO for testing this in `reader/spirv/parser_impl_module_var_test.cc`.",
+      "revId": "b5c4d2cd13f0c3abb1f48e1b5473a8888a489840",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
