@@ -50,6 +50,24 @@
       "message": "Please can you rebase and run ./tools/intrinsic-gen ?",
       "revId": "962b41c0516e0dcf0b52d3e609666cbb32d125fd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c31f696_505bc2f3",
+        "filename": "src/intrinsics.def",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-06-21T17:27:54Z",
+      "side": 1,
+      "message": "Sorry, I can\u0027t get intrinsic-gen to finish. I see the error: \n     while processing \u0027/mnt/c/Projects/tint/test/intrinsics/intrinsics.wgsl.tmpl\u0027: \n     template: \u003ctemplate\u003e:35: unclosed action",
+      "parentUuid": "09e2a50c_01a3aff7",
+      "revId": "962b41c0516e0dcf0b52d3e609666cbb32d125fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
