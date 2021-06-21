@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c7bc58_abf9323d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-21T15:32:47Z",
+      "side": 1,
+      "message": "This is similar to what we already have in `test\\types\\function_scope_declarations.wgsl` but more complete, which is great. However, we also have `test\\types\\module_scope_let.wgsl` that declares these at module scope, which I think we should have for all of these as well, what do you think?",
+      "revId": "26f646df5fe07a5c93da04a81eaff45734400584",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
