@@ -70,6 +70,24 @@
       "parentUuid": "84103ae9_9cff074f",
       "revId": "26f646df5fe07a5c93da04a81eaff45734400584",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "251fd77f_02e933ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-21T20:21:35Z",
+      "side": 1,
+      "message": "Because spir-v has special rules for module-level anything vs function-level, I\u0027ve learned the hard way that testing module-level is important (e.g. conversion constructors built from other variables).\n\nThe spir-v backend emits different ops for module-level vs function-level in many cases. I think, though, in this specific case, module and function-level end up looking the same, so it\u0027s _probably_ alright, though since module-level code is generally more restrictive, I\u0027d default to test doing things at module-level if we\u0027re not also going to do it at function-level.",
+      "parentUuid": "3ab53107_26608851",
+      "revId": "26f646df5fe07a5c93da04a81eaff45734400584",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
