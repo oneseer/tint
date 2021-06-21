@@ -16,6 +16,40 @@
       "message": "Simple change. I removed other intrinsics that didn’t go into spec awhile back - I guess I missed this one.",
       "revId": "962b41c0516e0dcf0b52d3e609666cbb32d125fd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9303b98_d3ef2fef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-21T08:11:46Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t see this as I only really check my @google.com account.",
+      "revId": "962b41c0516e0dcf0b52d3e609666cbb32d125fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09e2a50c_01a3aff7",
+        "filename": "src/intrinsics.def",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-21T08:11:46Z",
+      "side": 1,
+      "message": "Please can you rebase and run ./tools/intrinsic-gen ?",
+      "revId": "962b41c0516e0dcf0b52d3e609666cbb32d125fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
