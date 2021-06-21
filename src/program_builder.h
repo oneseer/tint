@@ -1480,6 +1480,16 @@ class ProgramBuilder {
     return create<ast::CallStatement>(Call("ignore", Expr(expr)));
   }
 
+  /// @param lhs the left hand argument to the binary operation
+  /// @param rhs the right hand argument to the binary operation
+  /// @param op the binary operation
+  /// @returns a `ast::BinaryExpression` with the arguments `lhs` and `rhs`
+  template <typename LHS, typename RHS>
+  ast::BinaryExpression* BinaryOp(LHS&& lhs, RHS&& rhs, ast::BinaryOp op) {
+    return create<ast::BinaryExpression>(op, Expr(std::forward<LHS>(lhs)),
+                                         Expr(std::forward<RHS>(rhs)));
+  }
+
   /// @param lhs the left hand argument to the addition operation
   /// @param rhs the right hand argument to the addition operation
   /// @returns a `ast::BinaryExpression` summing the arguments `lhs` and `rhs`
