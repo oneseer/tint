@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9addc8c8_e99c7bca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-21T18:54:04Z",
+      "side": 1,
+      "message": "Thanks for the nesting with continuing.  :-)",
+      "revId": "71c6e4dc9e54b8a19e97cd7737926967ad72fedc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
