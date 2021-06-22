@@ -123,9 +123,17 @@ endif()
 if(${TINT_BUILD_DOCS})
   find_package(Doxygen)
   if(DOXYGEN_FOUND)
+    # If DOXYGEN_WARN_AS_ERROR is set as env var, use that, otherwise default to NO
+    set(DOXYGEN_WARN_AS_ERROR NO)
+    if ($ENV{DOXYGEN_WARN_AS_ERROR})
+        set(DOXYGEN_WARN_AS_ERROR $ENV{DOXYGEN_WARN_AS_ERROR})
+    endif()
+
     add_custom_target(tint-docs ALL
         COMMAND ${CMAKE_COMMAND}
-          -E env "DOXYGEN_OUTPUT_DIRECTORY=${CMAKE_BINARY_DIR}/docs"
+          -E env
+          "DOXYGEN_OUTPUT_DIRECTORY=${CMAKE_BINARY_DIR}/docs"
+          "DOXYGEN_WARN_AS_ERROR=${DOXYGEN_WARN_AS_ERROR}"
           ${DOXYGEN_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile
         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
         COMMENT "Generating API documentation"
