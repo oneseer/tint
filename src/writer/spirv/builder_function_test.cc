@@ -219,9 +219,8 @@ TEST_F(BuilderTest, Emit_Multiple_EntryPoint_With_Same_ModuleVar) {
              Decl(var),
              Return(),
          },
-         ast::DecorationList{
-             Stage(ast::PipelineStage::kCompute),
-         });
+         ast::DecorationList{Stage(ast::PipelineStage::kCompute),
+                             WorkgroupSize(1)});
   }
 
   {

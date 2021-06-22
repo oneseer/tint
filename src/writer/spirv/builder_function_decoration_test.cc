@@ -185,9 +185,8 @@ TEST_F(BuilderTest, Decoration_ExecutionMode_Fragment_OriginUpperLeft) {
 
 TEST_F(BuilderTest, Decoration_ExecutionMode_WorkgroupSize_Default) {
   auto* func = Func("main", {}, ty.void_(), ast::StatementList{},
-                    ast::DecorationList{
-                        Stage(ast::PipelineStage::kCompute),
-                    });
+                    ast::DecorationList{Stage(ast::PipelineStage::kCompute),
+                                        WorkgroupSize(1)});
 
   spirv::Builder& b = Build();
 
