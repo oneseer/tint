@@ -86,6 +86,8 @@ if [ "$BUILD_SYSTEM" == "cmake" ]; then
 
     COMMON_CMAKE_FLAGS=""
     COMMON_CMAKE_FLAGS+=" -DCMAKE_BUILD_TYPE=${BUILD_TYPE}"
+    COMMON_CMAKE_FLAGS+=" -DTINT_QUIET=OFF"
+    COMMON_CMAKE_FLAGS+=" -DTINT_DOCS_WARN_AS_ERROR=OFF
 
     if [ "$BUILD_TOOLCHAIN" == "clang" ]; then
         using clang-10.0.0
@@ -103,10 +105,24 @@ if [ "$BUILD_SYSTEM" == "cmake" ]; then
 
     cd ${BUILD_DIR}
 
+    status "Running Doxygen"
+    show_cmds
+        # Run once without warn as error to get a list of all warnings, then run again with it
+        # enabled to fail if any warnings.
+        # NOTE: If we upgrade Doxygen to a more recent version, we can simply set
+        # DOXYGEN_WARN_AS_ERROR to "FAIL_ON_WARNINGS" instead of "YES" in our CMakeLists.txt. See
+        # https://www.doxygen.nl/manual/config.html#cfg_warn_as_error
+        cmake ${SRC_DIR} ${CMAKE_FLAGS} ${COMMON_CMAKE_FLAGS} -DTINT_QUIET=ON -DTINT_DOCS_WARN_AS_ERROR=OFF
+        cmake --build ${SRC_DIR} --target tint-docs
+
+        cmake ${SRC_DIR} ${CMAKE_FLAGS} ${COMMON_CMAKE_FLAGS} -DTINT_QUIET=ON -DTINT_DOCS_WARN_AS_ERROR=ON
+        cmake --build ${SRC_DIR} --target tint-docs
+    hide_cmds
+
     status "Building tint"
     show_cmds
         cmake ${SRC_DIR} ${CMAKE_FLAGS} ${COMMON_CMAKE_FLAGS}
-        make --jobs=$(nproc)
+        cmake --build ${SRC_DIR} -- --jobs=$(nproc)
     hide_cmds
 
     status "Running tint_unittests"
