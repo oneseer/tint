@@ -109,6 +109,17 @@ if [ "$BUILD_SYSTEM" == "cmake" ]; then
         make --jobs=$(nproc)
     hide_cmds
 
+    status "Running Doxygen"
+    show_cmds
+        # Doxygen was already run as part of the ALL build above, but warnings get lost in the shuffle.
+        # Let's run it again to see all warnings, then run once more with warnings as errors to fail
+        # the build if there are any.
+        # NOTE: If we upgrade Doxygen to a more recent version, we can simply set DOXYGEN_WARN_AS_ERROR
+        # to "FAIL_ON_WARNINGS" instead of "YES" in our CMakeLists.txt. See https://www.doxygen.nl/manual/config.html#cfg_warn_as_error
+        cmake --build . --target tint-docs
+        cmake -DTINT_DOCS_WARN_AS_ERROR=ON .. && cmake --build . --target tint-docs
+    hide_cmds
+
     status "Running tint_unittests"
     show_cmds
         ./tint_unittests
