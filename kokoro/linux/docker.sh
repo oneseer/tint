@@ -103,6 +103,19 @@ if [ "$BUILD_SYSTEM" == "cmake" ]; then
 
     cd ${BUILD_DIR}
 
+    status "Running Doxygen"
+    show_cmds
+        # Build only the doxygen target to fail asap. We run once to see all warnings, then once
+        # more with warnings as errors to fail the build if there are any.
+        # NOTE: If we upgrade Doxygen to a more recent version, we can simply set
+        # DOXYGEN_WARN_AS_ERROR to "FAIL_ON_WARNINGS" instead of "YES" in our CMakeLists.txt. See
+        # https://www.doxygen.nl/manual/config.html#cfg_warn_as_error
+        cmake ${SRC_DIR} ${CMAKE_FLAGS} ${COMMON_CMAKE_FLAGS}
+        cmake --build . --target tint-docs
+        cmake ${SRC_DIR} ${CMAKE_FLAGS} ${COMMON_CMAKE_FLAGS} -DTINT_DOCS_WARN_AS_ERROR=ON
+        cmake --build . --target tint-docs
+    hide_cmds
+
     status "Building tint"
     show_cmds
         cmake ${SRC_DIR} ${CMAKE_FLAGS} ${COMMON_CMAKE_FLAGS}
