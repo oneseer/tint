@@ -1276,6 +1276,15 @@ bool Resolver::ValidateEntryPoint(const ast::Function* func,
     }
   }
 
+  if (func->pipeline_stage() == ast::PipelineStage::kCompute) {
+    if (!ast::GetDecoration<ast::WorkgroupDecoration>(func->decorations())) {
+      diagnostics_.add_error(
+          "a compute shader must include 'workgroup_size' in its "
+          "attributes");
+      return false;
+    }
+  }
+
   // Validate there are no resource variable binding collisions
   std::unordered_map<sem::BindingPoint, const ast::Variable*> binding_points;
   for (auto* var_info : info->referenced_module_vars) {
