@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4b0153_1ef2d17e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-22T12:22:07Z",
+      "side": 1,
+      "message": "Kokoro failure was a flake. I\u0027ve re-kicked it.",
+      "revId": "9e9ba4222d4a3ff024124f966d4f8bb37a19f99e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
