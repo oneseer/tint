@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88d94ba_fef10e6c",
+        "filename": "src/program_builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-22T11:43:40Z",
+      "side": 1,
+      "message": "Any reason you\u0027ve decided to reorder the parameters so the op is last, unlike the BinaryExpression constructor arguments?\n\nI\u0027m not opposed to having this helper, but it does seem like you could have just added an And() method, which would have complemented all the others.\n\nIf you do want to go with this, please can we have op first (it\u0027ll cause less overload confusion if/when we want a Source), and then fix up the methods below to use this new method?",
+      "range": {
+        "startLine": 1488,
+        "startChar": 34,
+        "endLine": 1488,
+        "endChar": 72
+      },
+      "revId": "9cf0ce636e02d22d87dbeed4c256d7d2e664137a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e4c33ac_ddd8551b",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-22T11:43:40Z",
+      "side": 1,
+      "message": "This method has grown pretty unwieldily. It would be good to create a task to try splitting this up into smaller methods, as it\u0027s now very hard to keep track of what\u0027s going on.",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 36
+      },
+      "revId": "9cf0ce636e02d22d87dbeed4c256d7d2e664137a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aecbef4_dd8208ac",
+        "filename": "src/transform/canonicalize_entry_point_io.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-22T11:43:40Z",
+      "side": 1,
+      "message": "Please can you make these fields const?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "revId": "9cf0ce636e02d22d87dbeed4c256d7d2e664137a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
