@@ -13,7 +13,7 @@ fn fragment_main() {
   fwidthCoarse_1e59d9();
 }
 
-[[stage(compute)]]
+[[stage(compute), workgroup_size(1)]]
 fn compute_main() {
   fwidthCoarse_1e59d9();
 }

@@ -39,7 +39,7 @@ fn fragment_main() {
   fwidth_d2ab9a();
 }
 
-[[stage(compute)]]
+[[stage(compute), workgroup_size(1)]]
 fn compute_main() {
   fwidth_d2ab9a();
 }

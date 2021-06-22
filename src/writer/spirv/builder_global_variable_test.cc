@@ -709,9 +709,8 @@ TEST_F(BuilderTest, SampleMask) {
        ast::StatementList{
            Assign("mask_out", "mask_in"),
        },
-       ast::DecorationList{
-           Stage(ast::PipelineStage::kCompute),
-       });
+       ast::DecorationList{Stage(ast::PipelineStage::kCompute),
+                           WorkgroupSize(1)});
 
   spirv::Builder& b = SanitizeAndBuild();
 
