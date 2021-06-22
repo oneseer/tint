@@ -13,7 +13,7 @@ fn fragment_main() {
   fwidthFine_523fdc();
 }
 
-[[stage(compute)]]
+[[stage(compute), workgroup_size(1)]]
 fn compute_main() {
   fwidthFine_523fdc();
 }

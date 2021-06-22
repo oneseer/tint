@@ -131,7 +131,8 @@ TEST_P(FunctionReturnTypeDecorationTest, IsValid) {
   auto& params = GetParam();
 
   Func("main", ast::VariableList{}, ty.f32(), ast::StatementList{Return(1.f)},
-       ast::DecorationList{Stage(ast::PipelineStage::kCompute)},
+       ast::DecorationList{Stage(ast::PipelineStage::kCompute),
+                           WorkgroupSize(1)},
        createDecorations({}, *this, params.kind));
 
   if (params.should_pass) {
@@ -161,7 +162,8 @@ INSTANTIATE_TEST_SUITE_P(
 
 TEST_F(FunctionReturnTypeDecorationTest, DuplicateDecoration) {
   Func("main", ast::VariableList{}, ty.f32(), ast::StatementList{Return(1.f)},
-       ast::DecorationList{Stage(ast::PipelineStage::kCompute)},
+       ast::DecorationList{Stage(ast::PipelineStage::kCompute),
+                           WorkgroupSize(1)},
        ast::DecorationList{
            Location(Source{{12, 34}}, 2),
            Location(Source{{56, 78}}, 3),
