@@ -5,7 +5,7 @@ fn atomicOr_d09248(tint_symbol : ptr<workgroup, atomic<i32>>) {
   var res : i32 = atomicOr(&(*(tint_symbol)), 1);
 }
 
-[[stage(compute)]]
+[[stage(compute), workgroup_size(1)]]
 fn compute_main() {
   [[internal(disable_validation__function_var_storage_class)]] var<workgroup> tint_symbol_1 : atomic<i32>;
   atomicOr_d09248(&(tint_symbol_1));
