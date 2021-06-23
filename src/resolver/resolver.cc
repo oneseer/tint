@@ -2713,9 +2713,22 @@ bool Resolver::UnaryOp(ast::UnaryOpExpression* unary) {
   const sem::Type* type = nullptr;
 
   switch (unary->op()) {
+    case ast::UnaryOp::kNot:
+      // Result type matches the deref'd inner type.
+      type_name = TypeNameOf(unary->expr());
+      type = expr_type->UnwrapRef();
+      if (!type->Is<sem::Bool>() && !type->is_bool_vector()) {
+        std::stringstream op_name;
+        op_name << unary->op();
+        diagnostics_.add_error("cannot logical negate expression of type '" +
+                                   TypeNameOf(unary->expr()),
+                               unary->expr()->source());
+        return false;
+      }
+      break;
+
     case ast::UnaryOp::kComplement:
     case ast::UnaryOp::kNegation:
-    case ast::UnaryOp::kNot:
       // Result type matches the deref'd inner type.
       type_name = TypeNameOf(unary->expr());
       type = expr_type->UnwrapRef();
