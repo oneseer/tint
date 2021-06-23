@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "90139302_1d0919dd",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-23T15:32:33Z",
+      "side": 1,
+      "message": "I see it now! Sorry about that.",
+      "parentUuid": "0a1ef55b_1279545e",
+      "revId": "71f6c6e85b26c727595308aa9c773d84a95af395",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "007a7f0f_de1b9c1d",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 1
@@ -49,6 +67,29 @@
       "writtenOn": "2021-06-23T14:22:43Z",
       "side": 1,
       "message": "It\u0027s a good thing we know i is at most 2.",
+      "revId": "71f6c6e85b26c727595308aa9c773d84a95af395",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98d982c7_581c4270",
+        "filename": "src/writer/hlsl/generator_impl_intrinsic_texture_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-23T15:32:33Z",
+      "side": 1,
+      "message": "I see it now!\nI was lost in the sea of new semicolons.",
+      "range": {
+        "startLine": 199,
+        "startChar": 69,
+        "endLine": 199,
+        "endChar": 71
+      },
       "revId": "71f6c6e85b26c727595308aa9c773d84a95af395",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
