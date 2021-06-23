@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b9ed20_30330391",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-23T15:14:04Z",
+      "side": 1,
+      "message": "One minor comment. +1 from me, will let Ben +2.",
+      "revId": "5b21efb3f1c87aad6f0520b160d674f5026af5d9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38284f33_8d651191",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-23T15:14:04Z",
+      "side": 1,
+      "message": "Use `HasDecorations` instead",
+      "range": {
+        "startLine": 1280,
+        "startChar": 14,
+        "endLine": 1280,
+        "endChar": 27
+      },
+      "revId": "5b21efb3f1c87aad6f0520b160d674f5026af5d9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
