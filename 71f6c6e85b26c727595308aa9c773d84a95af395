@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0a1ef55b_1279545e",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2021-06-23T14:29:20Z",
+      "side": 1,
+      "message": "Yes, it is.",
+      "parentUuid": "3fa56350_2cbd06fc",
+      "revId": "71f6c6e85b26c727595308aa9c773d84a95af395",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "007a7f0f_de1b9c1d",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 1
