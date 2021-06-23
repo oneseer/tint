@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6706c85c_c03cd452",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-23T16:26:53Z",
+      "side": 1,
+      "message": "this must go in first: https://dawn-review.googlesource.com/c/dawn/+/55685",
+      "revId": "c17c068f3a66248978b7ea5ea2931017422c33ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
