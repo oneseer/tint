@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa56350_2cbd06fc",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-23T14:22:43Z",
+      "side": 1,
+      "message": "This new functionality isn\u0027t tested in the unit tests.",
+      "revId": "71f6c6e85b26c727595308aa9c773d84a95af395",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "007a7f0f_de1b9c1d",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-23T14:22:43Z",
+      "side": 1,
+      "message": "It\u0027s a good thing we know i is at most 2.",
+      "revId": "71f6c6e85b26c727595308aa9c773d84a95af395",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
