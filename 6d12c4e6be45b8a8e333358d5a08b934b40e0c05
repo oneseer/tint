@@ -49,6 +49,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "79a0056c_715714c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-23T16:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c84fbedf_cae4f07c",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "6d12c4e6be45b8a8e333358d5a08b934b40e0c05",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb43e507_749820f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-23T16:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbc45f96_9d6c3d93",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "6d12c4e6be45b8a8e333358d5a08b934b40e0c05",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2ea2fc2e_f71ff2fa",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -77,6 +125,30 @@
       "writtenOn": "2021-06-23T15:23:43Z",
       "side": 1,
       "message": "nit: this comment is a copy of the one from WorkgroupMemoryUsedInFragmentStage below. It doesn\u0027t reflect the code here.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 5
+      },
+      "revId": "6d12c4e6be45b8a8e333358d5a08b934b40e0c05",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "505e17ea_643fbb15",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-23T16:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f3eb11f_55c9a854",
       "range": {
         "startLine": 67,
         "startChar": 2,
