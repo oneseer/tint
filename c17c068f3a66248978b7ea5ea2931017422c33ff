@@ -16,6 +16,29 @@
       "message": "this must go in first: https://dawn-review.googlesource.com/c/dawn/+/55685",
       "revId": "c17c068f3a66248978b7ea5ea2931017422c33ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f4b823_a89ec873",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-24T08:30:38Z",
+      "side": 1,
+      "message": "nit: I\u0027d have probably used \"compute entry point missing [[workgroup_size]] decoration\" as the error message.",
+      "range": {
+        "startLine": 1282,
+        "startChar": 11,
+        "endLine": 1283,
+        "endChar": 21
+      },
+      "revId": "c17c068f3a66248978b7ea5ea2931017422c33ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
