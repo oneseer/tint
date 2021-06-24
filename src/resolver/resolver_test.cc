@@ -2190,7 +2190,6 @@ TEST_F(ResolverTest, ASTNodeReachedTwice) {
       "internal compiler error: AST node 'tint::ast::IdentifierExpression' was "
       "encountered twice in the same AST of a Program");
 }
-
 }  // namespace
 }  // namespace resolver
 }  // namespace tint

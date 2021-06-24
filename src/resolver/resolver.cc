@@ -932,7 +932,7 @@ bool Resolver::ValidateVariable(const VariableInfo* info) {
   return true;
 }
 
-bool Resolver::ValidateParameter(const VariableInfo* info) {
+bool Resolver::ValidateFunctionParameter(const VariableInfo* info) {
   if (!ValidateVariable(info)) {
     return false;
   }
@@ -943,6 +943,30 @@ bool Resolver::ValidateParameter(const VariableInfo* info) {
       }
     }
   }
+
+  if (auto* ref = info->type->As<sem::Pointer>()) {
+    auto sc = ref->StorageClass();
+    if (!(sc == ast::StorageClass::kFunction ||
+          sc == ast::StorageClass::kPrivate ||
+          sc == ast::StorageClass::kWorkgroup)) {
+      std::stringstream ss;
+      ss << sc;
+      diagnostics_.add_error(
+          "function parameter of pointer type cannot be in '" + ss.str() +
+              "' storage class",
+          info->declaration->source());
+      return false;
+    }
+  }
+
+  if (!(IsAtomicFreePlain(info->type) ||
+        info->type->IsAnyOf<sem::Texture, sem::Sampler, sem::Pointer>())) {
+    diagnostics_.add_error("store type of function parameter cannot be " +
+                               info->type->FriendlyName(builder_->Symbols()),
+                           info->declaration->source());
+    return false;
+  }
+
   return true;
 }
 
@@ -1054,7 +1078,7 @@ bool Resolver::ValidateFunction(const ast::Function* func,
   }
 
   for (auto* param : func->params()) {
-    if (!ValidateParameter(variable_to_info_.at(param))) {
+    if (!ValidateFunctionParameter(variable_to_info_.at(param))) {
       return false;
     }
   }
