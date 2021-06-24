@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d603abbf_a4c0db17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-24T19:57:41Z",
+      "side": 1,
+      "message": "LGTM, happy for you to land as is if you\u0027re not concerned about the hypothetical issue that I noted.\n\nSide note: this mechanism could also be used to ensure a given transform isn\u0027t run more than once. There\u0027s some cases where that would probably break stuff, and others where it\u0027d be benign. No action needed here.",
+      "revId": "f8ba0969af8794bfd34d5880513915b08579e7c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f2eed3_c8f689f2",
+        "filename": "src/transform/array_length_from_uniform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-24T19:57:41Z",
+      "side": 1,
+      "message": "This isn\u0027t watertight, since another transform could\u0027ve been run after them, or they could\u0027ve been run in the wrong order. What we\u0027d /really/ want is to have an ordered list, and to test that these transforms were run immediately prior to this one. But maybe that\u0027s more effort than it\u0027s worth.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "f8ba0969af8794bfd34d5880513915b08579e7c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e5837b_39a29beb",
+        "filename": "src/transform/transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-24T19:57:41Z",
+      "side": 1,
+      "message": "Nit: template",
+      "revId": "f8ba0969af8794bfd34d5880513915b08579e7c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba7f9bb6_3fbc6c3d",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-24T19:57:41Z",
+      "side": 1,
+      "message": "Similar to the InlinePointerLets+Simplify dependency comment - the real requirement is that the sanitizer is run immediately before the generator. Anything else in between is likely to break things.\n\nI\u0027m not super concerned about this one though, since I\u0027m increasingly of the opinion that we should just run the sanitizers from inside the generators anyway.",
+      "revId": "f8ba0969af8794bfd34d5880513915b08579e7c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
