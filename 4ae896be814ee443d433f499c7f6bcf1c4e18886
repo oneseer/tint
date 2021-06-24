@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbcf5e4_58cfe75d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-24T18:53:36Z",
+      "side": 1,
+      "message": "Here\u0027s an attempt of cleaning up the `pre` mess in the HLSL writer.\n\nJames - if you like this, I\u0027ll make similar changes to the MSL writer so I can implement atomics.",
+      "revId": "4ae896be814ee443d433f499c7f6bcf1c4e18886",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
