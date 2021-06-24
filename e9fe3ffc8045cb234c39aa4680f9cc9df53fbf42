@@ -22,6 +22,30 @@
       },
       "revId": "e9fe3ffc8045cb234c39aa4680f9cc9df53fbf42",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2340ec3e_2de3d017",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-24T14:58:18Z",
+      "side": 1,
+      "message": "Just until we sort out the issue with Dawn running the Inspector after running the SPIR-V sanitizer. I wanted to get this landed to fix our tests and stop other uses of the input/output storage classes creeping in. Getting rid of this stuff from the Inspector is still on my TODO list.",
+      "parentUuid": "3550d7f1_3820d4fe",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 42
+      },
+      "revId": "e9fe3ffc8045cb234c39aa4680f9cc9df53fbf42",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

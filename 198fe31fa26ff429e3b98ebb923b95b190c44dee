@@ -22,6 +22,30 @@
       },
       "revId": "198fe31fa26ff429e3b98ebb923b95b190c44dee",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c1eaffc_85f88d16",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-24T14:58:18Z",
+      "side": 0,
+      "message": "These builtins all have coverage in the E2E suite, so these are exactly the kind of unit tests that I don\u0027t think add any value. The interesting part of the SampleMask test (change of type) is covered by the SPIR-V sanitizer tests too.\n\nThat said, the SampleIndex test here is specifically checking that we generate the SampleRateShading capability, which might get missed in a big \"regenerate expected\" update to the E2E tests, so I\u0027ve re-added and fixed this one (in a different file, since it\u0027s no longer a global variable).",
+      "parentUuid": "b08759ad_d9d8fb64",
+      "range": {
+        "startLine": 664,
+        "startChar": 0,
+        "endLine": 664,
+        "endChar": 34
+      },
+      "revId": "198fe31fa26ff429e3b98ebb923b95b190c44dee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
