@@ -92,6 +92,30 @@
       },
       "revId": "71f6c6e85b26c727595308aa9c773d84a95af395",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f91923_563b0c85",
+        "filename": "src/writer/hlsl/generator_impl_intrinsic_texture_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-24T08:44:52Z",
+      "side": 1,
+      "message": "np. The semicolons were needed as the test does a substr match, and without the trailing terminator token, these passed with or without the expected swizzle!",
+      "parentUuid": "98d982c7_581c4270",
+      "range": {
+        "startLine": 199,
+        "startChar": 69,
+        "endLine": 199,
+        "endChar": 71
+      },
+      "revId": "71f6c6e85b26c727595308aa9c773d84a95af395",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
