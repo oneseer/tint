@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08759ad_d9d8fb64",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-24T08:18:30Z",
+      "side": 0,
+      "message": "So are we just removing tests here without any sort of replacement? This doesn\u0027t seem good.",
+      "range": {
+        "startLine": 664,
+        "startChar": 0,
+        "endLine": 664,
+        "endChar": 34
+      },
+      "revId": "198fe31fa26ff429e3b98ebb923b95b190c44dee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
