@@ -68,6 +68,24 @@
       "parentUuid": "09e2a50c_01a3aff7",
       "revId": "962b41c0516e0dcf0b52d3e609666cbb32d125fd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7309c5f6_de184ca9",
+        "filename": "src/intrinsics.def",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-24T08:57:52Z",
+      "side": 1,
+      "message": "Ah, I hit that. I think you need to update your version of go.",
+      "parentUuid": "3c31f696_505bc2f3",
+      "revId": "962b41c0516e0dcf0b52d3e609666cbb32d125fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
