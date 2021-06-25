@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30182546_c548f7d4",
+        "filename": "fuzzers/tint_ast_fuzzer/cli.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-25T10:26:36Z",
+      "side": 1,
+      "message": "nit: We have utils::EnumSet which may be slightly cleaner than dealing with bits yourself.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "82adc543330843d2556a82beb6b19cb47dc0f174",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1332a654_1f5e9542",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-25T10:26:36Z",
+      "side": 1,
+      "message": "There\u0027s quite a lot to this expression that might result in nullptrs or OOB array indexing. The ASSERTs are only checking part of this.",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 69
+      },
+      "revId": "82adc543330843d2556a82beb6b19cb47dc0f174",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bbbe028_601f0d4c",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-25T10:26:36Z",
+      "side": 1,
+      "message": "nit: it\u0027s preferable to use ASSERT_NE(a_var, nullptr) when dealing with pointers.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "82adc543330843d2556a82beb6b19cb47dc0f174",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
