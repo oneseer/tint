@@ -69,15 +69,6 @@ struct State {
     });
   }
 
-  /// Lazily generates the pulling position symbol
-  Symbol GetPullingPositionName() {
-    if (!pulling_position_name.IsValid()) {
-      static const char kPullingPosVarName[] = "tint_pulling_pos";
-      pulling_position_name = ctx.dst->Symbols().New(kPullingPosVarName);
-    }
-    return pulling_position_name;
-  }
-
   /// Lazily generates the structure buffer symbol
   Symbol GetStructBufferName() {
     if (!struct_buffer_name.IsValid()) {
@@ -89,9 +80,6 @@ struct State {
 
   /// Adds storage buffer decorated variables for the vertex buffers
   void AddVertexStorageBuffers() {
-    // TODO(idanr): Make this readonly
-    // https://github.com/gpuweb/gpuweb/issues/935
-
     // Creating the struct type
     static const char kStructName[] = "TintVertexData";
     auto* struct_type = ctx.dst->Structure(
@@ -122,10 +110,6 @@ struct State {
 
     ast::StatementList stmts;
 
-    // Declare the pulling position variable in the shader
-    stmts.emplace_back(ctx.dst->Decl(
-        ctx.dst->Var(GetPullingPositionName(), ctx.dst->ty.u32())));
-
     for (uint32_t i = 0; i < cfg.vertex_state.size(); ++i) {
       const VertexBufferLayoutDescriptor& buffer_layout = cfg.vertex_state[i];
 
@@ -147,13 +131,16 @@ struct State {
                          static_cast<uint32_t>(buffer_layout.array_stride)),
             static_cast<uint32_t>(attribute_desc.offset));
 
-        // Update position of the read
-        auto* set_pos_expr =
-            ctx.dst->Assign(ctx.dst->Expr(GetPullingPositionName()), pos_value);
-        stmts.emplace_back(set_pos_expr);
+        auto offset = ctx.dst->Symbols().New(
+            "tint_pulling_offset_" +
+            std::to_string(attribute_desc.shader_location));
 
+        // let tint_pulling_offset_n = <offset>
         stmts.emplace_back(
-            ctx.dst->Assign(ident, AccessByFormat(i, attribute_desc.format)));
+            ctx.dst->Decl(ctx.dst->Const(offset, nullptr, pos_value)));
+
+        stmts.emplace_back(ctx.dst->Assign(
+            ident, AccessByFormat(offset, i, attribute_desc.format)));
       }
     }
 
@@ -165,7 +152,9 @@ struct State {
   /// of the read.
   /// @param buffer the index of the vertex buffer
   /// @param format the format to read
-  ast::Expression* AccessByFormat(uint32_t buffer, VertexFormat format) {
+  ast::Expression* AccessByFormat(Symbol offset,
+                                  uint32_t buffer,
+                                  VertexFormat format) {
     // TODO(idanr): this doesn't account for the format of the attribute in the
     // shader. ex: vec<u32> in shader, and attribute claims VertexFormat::Float4
     // right now, we would try to assign a vec4<f32> to this attribute, but we
@@ -174,27 +163,71 @@ struct State {
     // into int/uint/float1-4/etc, then convert that variable to a var<in> with
     // the conversion defined in the WebGPU spec.
     switch (format) {
+      // Basic primitives
       case VertexFormat::kU32:
-        return AccessU32(buffer, ctx.dst->Expr(GetPullingPositionName()));
       case VertexFormat::kI32:
-        return AccessI32(buffer, ctx.dst->Expr(GetPullingPositionName()));
       case VertexFormat::kF32:
-        return AccessF32(buffer, ctx.dst->Expr(GetPullingPositionName()));
+        return AccessPrimitive(buffer, ctx.dst->Expr(offset), format);
+
+        // Vectors of basic primitives
+      case VertexFormat::kVec2U32:
+        return AccessVec(buffer, offset, 4, ctx.dst->ty.u32(),
+                         VertexFormat::kU32, 2);
+      case VertexFormat::kVec3U32:
+        return AccessVec(buffer, offset, 4, ctx.dst->ty.u32(),
+                         VertexFormat::kU32, 3);
+      case VertexFormat::kVec4U32:
+        return AccessVec(buffer, offset, 4, ctx.dst->ty.u32(),
+                         VertexFormat::kU32, 4);
+      case VertexFormat::kVec2I32:
+        return AccessVec(buffer, offset, 4, ctx.dst->ty.i32(),
+                         VertexFormat::kI32, 2);
+      case VertexFormat::kVec3I32:
+        return AccessVec(buffer, offset, 4, ctx.dst->ty.i32(),
+                         VertexFormat::kI32, 3);
+      case VertexFormat::kVec4I32:
+        return AccessVec(buffer, offset, 4, ctx.dst->ty.i32(),
+                         VertexFormat::kI32, 4);
       case VertexFormat::kVec2F32:
-        return AccessVec(buffer, 4, ctx.dst->ty.f32(), VertexFormat::kF32, 2);
+        return AccessVec(buffer, offset, 4, ctx.dst->ty.f32(),
+                         VertexFormat::kF32, 2);
       case VertexFormat::kVec3F32:
-        return AccessVec(buffer, 4, ctx.dst->ty.f32(), VertexFormat::kF32, 3);
+        return AccessVec(buffer, offset, 4, ctx.dst->ty.f32(),
+                         VertexFormat::kF32, 3);
       case VertexFormat::kVec4F32:
-        return AccessVec(buffer, 4, ctx.dst->ty.f32(), VertexFormat::kF32, 4);
+        return AccessVec(buffer, offset, 4, ctx.dst->ty.f32(),
+                         VertexFormat::kF32, 4);
+
+      case VertexFormat::kVec2U8:
+      case VertexFormat::kVec4U8:
+      case VertexFormat::kVec2I8:
+      case VertexFormat::kVec4I8:
+      case VertexFormat::kVec2U8Norm:
+      case VertexFormat::kVec4U8Norm:
+      case VertexFormat::kVec2I8Norm:
+      case VertexFormat::kVec4I8Norm:
+      case VertexFormat::kVec2U16:
+      case VertexFormat::kVec4U16:
+      case VertexFormat::kVec2I16:
+      case VertexFormat::kVec4I16:
+      case VertexFormat::kVec2U16Norm:
+      case VertexFormat::kVec4U16Norm:
+      case VertexFormat::kVec2I16Norm:
+      case VertexFormat::kVec4I16Norm:
+      case VertexFormat::kVec2F16:
+      case VertexFormat::kVec4F16:
       default:
-        return nullptr;
+        break;  // TODO
     }
+
+    TINT_UNREACHABLE(Transform, ctx.dst->Diagnostics())
+        << "format " << static_cast<int>(format);
+    return nullptr;
   }
 
   /// Generates an expression reading a uint32 from a vertex buffer
   /// @param buffer the index of the vertex buffer
-  /// @param pos an expression for the position of the access, in bytes
-  ast::Expression* AccessU32(uint32_t buffer, ast::Expression* pos) {
+  ast::Expression* AccessU32(uint32_t buffer, ast::Expression* offset) {
     // Here we divide by 4, since the buffer is uint32 not uint8. The input
     // buffer has byte offsets for each attribute, and we will convert it to u32
     // indexes by dividing. Then, that element is going to be read, and if
@@ -203,46 +236,39 @@ struct State {
     return ctx.dst->create<ast::ArrayAccessorExpression>(
         ctx.dst->MemberAccessor(GetVertexBufferName(buffer),
                                 GetStructBufferName()),
-        ctx.dst->Div(pos, 4u));
+        ctx.dst->Div(offset, 4u));
   }
 
   /// Generates an expression reading an int32 from a vertex buffer
   /// @param buffer the index of the vertex buffer
-  /// @param pos an expression for the position of the access, in bytes
-  ast::Expression* AccessI32(uint32_t buffer, ast::Expression* pos) {
+  ast::Expression* AccessI32(uint32_t buffer, ast::Expression* offset) {
     // as<T> reinterprets bits
     return ctx.dst->create<ast::BitcastExpression>(ctx.dst->ty.i32(),
-                                                   AccessU32(buffer, pos));
+                                                   AccessU32(buffer, offset));
   }
 
   /// Generates an expression reading a float from a vertex buffer
   /// @param buffer the index of the vertex buffer
-  /// @param pos an expression for the position of the access, in bytes
-  ast::Expression* AccessF32(uint32_t buffer, ast::Expression* pos) {
+  ast::Expression* AccessF32(uint32_t buffer, ast::Expression* offset) {
     // as<T> reinterprets bits
     return ctx.dst->create<ast::BitcastExpression>(ctx.dst->ty.f32(),
-                                                   AccessU32(buffer, pos));
+                                                   AccessU32(buffer, offset));
   }
 
   /// Generates an expression reading a basic type (u32, i32, f32) from a
   /// vertex buffer
   /// @param buffer the index of the vertex buffer
-  /// @param pos an expression for the position of the access, in bytes
   /// @param format the underlying vertex format
   ast::Expression* AccessPrimitive(uint32_t buffer,
-                                   ast::Expression* pos,
+                                   ast::Expression* offset,
                                    VertexFormat format) {
-    // This function uses a position expression to read, rather than using the
-    // position variable. This allows us to read from offset positions relative
-    // to |kPullingPosVarName|. We can't call AccessByFormat because it reads
-    // only from the position variable.
     switch (format) {
       case VertexFormat::kU32:
-        return AccessU32(buffer, pos);
+        return AccessU32(buffer, offset);
       case VertexFormat::kI32:
-        return AccessI32(buffer, pos);
+        return AccessI32(buffer, offset);
       case VertexFormat::kF32:
-        return AccessF32(buffer, pos);
+        return AccessF32(buffer, offset);
       default:
         return nullptr;
     }
@@ -257,6 +283,7 @@ struct State {
   /// @param base_format underlying vertex format
   /// @param count how many elements the vector has
   ast::Expression* AccessVec(uint32_t buffer,
+                             Symbol offset,
                              uint32_t element_stride,
                              ast::Type* base_type,
                              VertexFormat base_format,
@@ -264,9 +291,9 @@ struct State {
     ast::ExpressionList expr_list;
     for (uint32_t i = 0; i < count; ++i) {
       // Offset read position by element_stride for each component
-      auto* cur_pos =
-          ctx.dst->Add(GetPullingPositionName(), element_stride * i);
-      expr_list.push_back(AccessPrimitive(buffer, cur_pos, base_format));
+      auto* primitive_offset = ctx.dst->Add(offset, element_stride * i);
+      expr_list.push_back(
+          AccessPrimitive(buffer, primitive_offset, base_format));
     }
 
     return ctx.dst->create<ast::TypeConstructorExpression>(

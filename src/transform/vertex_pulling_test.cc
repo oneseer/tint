@@ -91,7 +91,6 @@ struct TintVertexData {
 [[stage(vertex)]]
 fn main() -> [[builtin(position)]] vec4<f32> {
   {
-    var tint_pulling_pos : u32;
   }
   return vec4<f32>();
 }
@@ -127,9 +126,8 @@ struct TintVertexData {
 fn main([[builtin(vertex_index)]] tint_pulling_vertex_index : u32) -> [[builtin(position)]] vec4<f32> {
   var var_a : f32;
   {
-    var tint_pulling_pos : u32;
-    tint_pulling_pos = ((tint_pulling_vertex_index * 4u) + 0u);
-    var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_pos / 4u)]);
+    let tint_pulling_offset_0 = ((tint_pulling_vertex_index * 4u) + 0u);
+    var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_offset_0 / 4u)]);
   }
   return vec4<f32>(var_a, 0.0, 0.0, 1.0);
 }
@@ -167,9 +165,8 @@ struct TintVertexData {
 fn main([[builtin(instance_index)]] tint_pulling_instance_index : u32) -> [[builtin(position)]] vec4<f32> {
   var var_a : f32;
   {
-    var tint_pulling_pos : u32;
-    tint_pulling_pos = ((tint_pulling_instance_index * 4u) + 0u);
-    var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_pos / 4u)]);
+    let tint_pulling_offset_0 = ((tint_pulling_instance_index * 4u) + 0u);
+    var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_offset_0 / 4u)]);
   }
   return vec4<f32>(var_a, 0.0, 0.0, 1.0);
 }
@@ -207,9 +204,8 @@ struct TintVertexData {
 fn main([[builtin(vertex_index)]] tint_pulling_vertex_index : u32) -> [[builtin(position)]] vec4<f32> {
   var var_a : f32;
   {
-    var tint_pulling_pos : u32;
-    tint_pulling_pos = ((tint_pulling_vertex_index * 4u) + 0u);
-    var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_pos / 4u)]);
+    let tint_pulling_offset_0 = ((tint_pulling_vertex_index * 4u) + 0u);
+    var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_offset_0 / 4u)]);
   }
   return vec4<f32>(var_a, 0.0, 0.0, 1.0);
 }
@@ -257,9 +253,8 @@ struct Inputs {
 fn main([[builtin(vertex_index)]] tint_pulling_vertex_index : u32) -> [[builtin(position)]] vec4<f32> {
   var inputs : Inputs;
   {
-    var tint_pulling_pos : u32;
-    tint_pulling_pos = ((tint_pulling_vertex_index * 4u) + 0u);
-    inputs.var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_pos / 4u)]);
+    let tint_pulling_offset_0 = ((tint_pulling_vertex_index * 4u) + 0u);
+    inputs.var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_offset_0 / 4u)]);
   }
   return vec4<f32>(inputs.var_a, 0.0, 0.0, 1.0);
 }
@@ -305,11 +300,10 @@ fn main([[builtin(vertex_index)]] custom_vertex_index : u32, [[builtin(instance_
   var var_a : f32;
   var var_b : f32;
   {
-    var tint_pulling_pos : u32;
-    tint_pulling_pos = ((custom_vertex_index * 4u) + 0u);
-    var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_pos / 4u)]);
-    tint_pulling_pos = ((custom_instance_index * 4u) + 0u);
-    var_b = bitcast<f32>(tint_pulling_vertex_buffer_1.tint_vertex_data[(tint_pulling_pos / 4u)]);
+    let tint_pulling_offset_0 = ((custom_vertex_index * 4u) + 0u);
+    var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_offset_0 / 4u)]);
+    let tint_pulling_offset_1 = ((custom_instance_index * 4u) + 0u);
+    var_b = bitcast<f32>(tint_pulling_vertex_buffer_1.tint_vertex_data[(tint_pulling_offset_1 / 4u)]);
   }
   return vec4<f32>(var_a, var_b, 0.0, 1.0);
 }
@@ -386,11 +380,10 @@ fn main(tint_symbol_1 : tint_symbol) -> [[builtin(position)]] vec4<f32> {
   inputs.custom_vertex_index = tint_symbol_1.custom_vertex_index;
   inputs.custom_instance_index = tint_symbol_1.custom_instance_index;
   {
-    var tint_pulling_pos : u32;
-    tint_pulling_pos = ((inputs.custom_vertex_index * 4u) + 0u);
-    inputs.var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_pos / 4u)]);
-    tint_pulling_pos = ((inputs.custom_instance_index * 4u) + 0u);
-    inputs.var_b = bitcast<f32>(tint_pulling_vertex_buffer_1.tint_vertex_data[(tint_pulling_pos / 4u)]);
+    let tint_pulling_offset_0 = ((inputs.custom_vertex_index * 4u) + 0u);
+    inputs.var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_offset_0 / 4u)]);
+    let tint_pulling_offset_1 = ((inputs.custom_instance_index * 4u) + 0u);
+    inputs.var_b = bitcast<f32>(tint_pulling_vertex_buffer_1.tint_vertex_data[(tint_pulling_offset_1 / 4u)]);
   }
   return vec4<f32>(inputs.var_a, inputs.var_b, 0.0, 1.0);
 }
@@ -464,11 +457,10 @@ struct Indices {
 fn main(indices : Indices) -> [[builtin(position)]] vec4<f32> {
   var inputs : Inputs;
   {
-    var tint_pulling_pos : u32;
-    tint_pulling_pos = ((indices.custom_vertex_index * 4u) + 0u);
-    inputs.var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_pos / 4u)]);
-    tint_pulling_pos = ((indices.custom_instance_index * 4u) + 0u);
-    inputs.var_b = bitcast<f32>(tint_pulling_vertex_buffer_1.tint_vertex_data[(tint_pulling_pos / 4u)]);
+    let tint_pulling_offset_0 = ((indices.custom_vertex_index * 4u) + 0u);
+    inputs.var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_offset_0 / 4u)]);
+    let tint_pulling_offset_1 = ((indices.custom_instance_index * 4u) + 0u);
+    inputs.var_b = bitcast<f32>(tint_pulling_vertex_buffer_1.tint_vertex_data[(tint_pulling_offset_1 / 4u)]);
   }
   return vec4<f32>(inputs.var_a, inputs.var_b, 0.0, 1.0);
 }
@@ -518,11 +510,10 @@ fn main([[builtin(vertex_index)]] tint_pulling_vertex_index : u32) -> [[builtin(
   var var_a : f32;
   var var_b : vec4<f32>;
   {
-    var tint_pulling_pos : u32;
-    tint_pulling_pos = ((tint_pulling_vertex_index * 16u) + 0u);
-    var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_pos / 4u)]);
-    tint_pulling_pos = ((tint_pulling_vertex_index * 16u) + 0u);
-    var_b = vec4<f32>(bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[((tint_pulling_pos + 0u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[((tint_pulling_pos + 4u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[((tint_pulling_pos + 8u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[((tint_pulling_pos + 12u) / 4u)]));
+    let tint_pulling_offset_0 = ((tint_pulling_vertex_index * 16u) + 0u);
+    var_a = bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[(tint_pulling_offset_0 / 4u)]);
+    let tint_pulling_offset_1 = ((tint_pulling_vertex_index * 16u) + 0u);
+    var_b = vec4<f32>(bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[((tint_pulling_offset_1 + 0u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[((tint_pulling_offset_1 + 4u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[((tint_pulling_offset_1 + 8u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[((tint_pulling_offset_1 + 12u) / 4u)]));
   }
   return vec4<f32>();
 }
@@ -571,13 +562,12 @@ fn main([[builtin(vertex_index)]] tint_pulling_vertex_index : u32) -> [[builtin(
   var var_b : vec3<f32>;
   var var_c : vec4<f32>;
   {
-    var tint_pulling_pos : u32;
-    tint_pulling_pos = ((tint_pulling_vertex_index * 8u) + 0u);
-    var_a = vec2<f32>(bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[((tint_pulling_pos + 0u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[((tint_pulling_pos + 4u) / 4u)]));
-    tint_pulling_pos = ((tint_pulling_vertex_index * 12u) + 0u);
-    var_b = vec3<f32>(bitcast<f32>(tint_pulling_vertex_buffer_1.tint_vertex_data[((tint_pulling_pos + 0u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_1.tint_vertex_data[((tint_pulling_pos + 4u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_1.tint_vertex_data[((tint_pulling_pos + 8u) / 4u)]));
-    tint_pulling_pos = ((tint_pulling_vertex_index * 16u) + 0u);
-    var_c = vec4<f32>(bitcast<f32>(tint_pulling_vertex_buffer_2.tint_vertex_data[((tint_pulling_pos + 0u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_2.tint_vertex_data[((tint_pulling_pos + 4u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_2.tint_vertex_data[((tint_pulling_pos + 8u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_2.tint_vertex_data[((tint_pulling_pos + 12u) / 4u)]));
+    let tint_pulling_offset_0 = ((tint_pulling_vertex_index * 8u) + 0u);
+    var_a = vec2<f32>(bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[((tint_pulling_offset_0 + 0u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_0.tint_vertex_data[((tint_pulling_offset_0 + 4u) / 4u)]));
+    let tint_pulling_offset_1 = ((tint_pulling_vertex_index * 12u) + 0u);
+    var_b = vec3<f32>(bitcast<f32>(tint_pulling_vertex_buffer_1.tint_vertex_data[((tint_pulling_offset_1 + 0u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_1.tint_vertex_data[((tint_pulling_offset_1 + 4u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_1.tint_vertex_data[((tint_pulling_offset_1 + 8u) / 4u)]));
+    let tint_pulling_offset_2 = ((tint_pulling_vertex_index * 16u) + 0u);
+    var_c = vec4<f32>(bitcast<f32>(tint_pulling_vertex_buffer_2.tint_vertex_data[((tint_pulling_offset_2 + 0u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_2.tint_vertex_data[((tint_pulling_offset_2 + 4u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_2.tint_vertex_data[((tint_pulling_offset_2 + 8u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_2.tint_vertex_data[((tint_pulling_offset_2 + 12u) / 4u)]));
   }
   return vec4<f32>();
 }
@@ -624,11 +614,10 @@ fn main([[builtin(vertex_index)]] tint_pulling_vertex_index_1 : u32) -> [[builti
   var var_a : f32;
   var var_b : vec4<f32>;
   {
-    var tint_pulling_pos_1 : u32;
-    tint_pulling_pos_1 = ((tint_pulling_vertex_index_1 * 16u) + 0u);
-    var_a = bitcast<f32>(tint_pulling_vertex_buffer_0_1.tint_vertex_data_1[(tint_pulling_pos_1 / 4u)]);
-    tint_pulling_pos_1 = ((tint_pulling_vertex_index_1 * 16u) + 0u);
-    var_b = vec4<f32>(bitcast<f32>(tint_pulling_vertex_buffer_0_1.tint_vertex_data_1[((tint_pulling_pos_1 + 0u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_0_1.tint_vertex_data_1[((tint_pulling_pos_1 + 4u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_0_1.tint_vertex_data_1[((tint_pulling_pos_1 + 8u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_0_1.tint_vertex_data_1[((tint_pulling_pos_1 + 12u) / 4u)]));
+    let tint_pulling_offset_0 = ((tint_pulling_vertex_index_1 * 16u) + 0u);
+    var_a = bitcast<f32>(tint_pulling_vertex_buffer_0_1.tint_vertex_data_1[(tint_pulling_offset_0 / 4u)]);
+    let tint_pulling_offset_1 = ((tint_pulling_vertex_index_1 * 16u) + 0u);
+    var_b = vec4<f32>(bitcast<f32>(tint_pulling_vertex_buffer_0_1.tint_vertex_data_1[((tint_pulling_offset_1 + 0u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_0_1.tint_vertex_data_1[((tint_pulling_offset_1 + 4u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_0_1.tint_vertex_data_1[((tint_pulling_offset_1 + 8u) / 4u)]), bitcast<f32>(tint_pulling_vertex_buffer_0_1.tint_vertex_data_1[((tint_pulling_offset_1 + 12u) / 4u)]));
   }
   var tint_pulling_vertex_index : i32;
   var tint_pulling_vertex_buffer_0 : i32;
