@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d39c37_3b33d082",
+        "filename": "src/transform/array_length_from_uniform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-25T09:05:30Z",
+      "side": 1,
+      "message": "Agreed, it\u0027s not water tight, but checking that the transform happened immediately before sounds like a receipt for more dependency headaches.\nWhile not perfect, this is much better than what we had before.",
+      "parentUuid": "a9f2eed3_c8f689f2",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "f8ba0969af8794bfd34d5880513915b08579e7c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4e5837b_39a29beb",
@@ -58,6 +82,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a5c9ec_77a001c1",
+        "filename": "src/transform/transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-25T09:05:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4e5837b_39a29beb",
+      "revId": "f8ba0969af8794bfd34d5880513915b08579e7c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba7f9bb6_3fbc6c3d",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-06-24T19:57:41Z",
       "side": 1,
       "message": "Similar to the InlinePointerLets+Simplify dependency comment - the real requirement is that the sanitizer is run immediately before the generator. Anything else in between is likely to break things.\n\nI\u0027m not super concerned about this one though, since I\u0027m increasingly of the opinion that we should just run the sanitizers from inside the generators anyway.",
+      "revId": "f8ba0969af8794bfd34d5880513915b08579e7c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6175c9a8_86779d6b",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-25T09:05:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba7f9bb6_3fbc6c3d",
       "revId": "f8ba0969af8794bfd34d5880513915b08579e7c9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
