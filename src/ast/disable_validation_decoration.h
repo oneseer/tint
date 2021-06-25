@@ -37,6 +37,13 @@ enum class DisabledValidation {
   /// When applied to an entry-point function parameter, the validator will not
   /// check for entry IO decorations.
   kEntryPointParameter,
+  /// When applied to a function parameter, the validator will not
+  /// check if parameter type is one of the following types:
+  /// - atomic-free plain type
+  /// - a pointer type
+  /// - a texture type
+  /// - a sampler type
+  kFunctionParameterType,
 };
 
 /// An internal decoration used to tell the validator to ignore specific

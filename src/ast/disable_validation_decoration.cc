@@ -38,6 +38,8 @@ std::string DisableValidationDecoration::InternalName() const {
       return "disable_validation__ignore_storage_class";
     case DisabledValidation::kEntryPointParameter:
       return "disable_validation__entry_point_parameter";
+    case DisabledValidation::kFunctionParameterType:
+      return "disable_validation__function_parameter_type";
   }
   return "<invalid>";
 }
