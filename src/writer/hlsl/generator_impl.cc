@@ -17,6 +17,7 @@
 #include <algorithm>
 #include <iomanip>
 #include <iosfwd>
+#include <set>
 #include <utility>
 #include <vector>
 
@@ -26,19 +27,23 @@
 #include "src/ast/interpolate_decoration.h"
 #include "src/ast/override_decoration.h"
 #include "src/ast/variable_decl_statement.h"
+#include "src/debug.h"
 #include "src/sem/array.h"
 #include "src/sem/atomic_type.h"
+#include "src/sem/block_statement.h"
 #include "src/sem/call.h"
 #include "src/sem/depth_texture_type.h"
 #include "src/sem/function.h"
 #include "src/sem/member_accessor_expression.h"
 #include "src/sem/multisampled_texture_type.h"
 #include "src/sem/sampled_texture_type.h"
+#include "src/sem/statement.h"
 #include "src/sem/storage_texture_type.h"
 #include "src/sem/struct.h"
 #include "src/sem/variable.h"
 #include "src/transform/calculate_array_length.h"
 #include "src/transform/hlsl.h"
+#include "src/utils/get_or_create.h"
 #include "src/utils/scoped_assignment.h"
 #include "src/writer/append_vector.h"
 #include "src/writer/float_to_string.h"
@@ -120,6 +125,11 @@ bool GeneratorImpl::Generate() {
   const TypeInfo* last_kind = nullptr;
   std::streampos last_padding_pos;
 
+  if (!(FindVectorAssignmentsInLoops() &&
+        EmitVectorAssignmentInLoopFunctions())) {
+    return false;
+  }
+
   for (auto* decl : builder_.AST().GlobalDeclarations()) {
     if (decl->Is<ast::Alias>()) {
       continue;  // Ignore aliases.
@@ -164,6 +174,133 @@ bool GeneratorImpl::Generate() {
   return true;
 }
 
+bool GeneratorImpl::FindVectorAssignmentsInLoops() {
+  auto is_in_loop = [](const sem::Expression* expr) {
+    auto* block = expr->Stmt()->Block();
+    if (!block) {
+      return false;
+    }
+    return block->FindFirstParent<sem::LoopBlockStatement>() != nullptr;
+  };
+
+  // Find vector assignments via an accessor expression (index) within loops so
+  // that we can replace them later with calls to setter functions. We do this
+  // to avoid having FCX fail to unroll loops with "error X3511: forced to
+  // unroll loop, but unrolling failed." See crbug.com/tint/534.
+
+  for (auto* ast_node : program_->ASTNodes().Objects()) {
+    auto* ast_assign = ast_node->As<ast::AssignmentStatement>();
+    if (!ast_assign) {
+      continue;
+    }
+
+    auto* ast_access_expr =
+        ast_assign->lhs()->As<ast::ArrayAccessorExpression>();
+    if (!ast_access_expr) {
+      continue;
+    }
+
+    auto* array_expr = builder_.Sem().Get(ast_access_expr->array());
+    auto* vec = array_expr->Type()->UnwrapRef()->As<sem::Vector>();
+
+    // Skip non-vectors
+    if (!vec) {
+      continue;
+    }
+
+    // Skip if not part of a loop
+    if (!is_in_loop(array_expr)) {
+      continue;
+    }
+
+    // Save this assignment along with the vector type
+    vector_assignments_in_loops_.emplace(ast_assign, vec);
+  }
+
+  return true;
+}
+
+bool GeneratorImpl::EmitVectorAssignmentInLoopFunctions() {
+  std::unordered_set<const sem::Vector*> emitted_vector_types;
+  // Ordered map to deterministically output functions in order
+  std::set<std::string> emitted_functions;
+
+  for (auto& kvp : vector_assignments_in_loops_) {
+    auto* vec = kvp.second;
+
+    // Emit one function per vector type assigned to
+    auto iter = emitted_vector_types.emplace(vec);
+    if (!iter.second) {
+      continue;  // Already emitted for this type
+    }
+
+    auto to_string = [this](const sem::Type* ty) {
+      std::ostringstream ss;
+      EmitType(ss, ty, tint::ast::StorageClass::kInvalid,
+               ast::Access::kUndefined, "");
+      return ss.str();
+    };
+
+    std::ostringstream ss;
+    ss << "void " << GetVectorAssignmentInLoopFuncNameFor(vec) << "(inout "
+       << to_string(vec) << " vec, int idx, " << to_string(vec->type())
+       << " val) {\n";
+    ss << "  switch(idx) {\n";
+    for (size_t i = 0; i < vec->size(); ++i) {
+      auto si = std::to_string(i);
+      ss << "    case " + si + ": vec[" + si + "] = val; break;\n";
+    }
+    ss << "  }\n";
+    ss << "}\n";
+
+    emitted_functions.emplace(ss.str());
+  }
+
+  // Emit them now in order
+  for (auto& f : emitted_functions) {
+    line() << f;
+  }
+
+  return true;
+}
+
+bool GeneratorImpl::EmitVectorAssignmentInLoopCall(
+    const ast::AssignmentStatement* stmt,
+    const sem::Vector* vec) {
+  auto* ast_access_expr = stmt->lhs()->As<ast::ArrayAccessorExpression>();
+
+  std::ostringstream array_expr_out;
+  if (!EmitExpression(array_expr_out, ast_access_expr->array())) {
+    return false;
+  }
+
+  std::ostringstream idx_expr_out;
+  if (!EmitExpression(idx_expr_out, ast_access_expr->idx_expr())) {
+    return false;
+  }
+
+  std::ostringstream rhs_expr_out;
+  if (!EmitExpression(rhs_expr_out, stmt->rhs())) {
+    return false;
+  }
+
+  line() << GetVectorAssignmentInLoopFuncNameFor(vec) << "("
+         << array_expr_out.str() << ", " << idx_expr_out.str() << ", "
+         << rhs_expr_out.str() << ");";
+
+  return true;
+}
+
+std::string GeneratorImpl::GetVectorAssignmentInLoopFuncNameFor(
+    const sem::Vector* vec) {
+  return utils::GetOrCreate(vector_assignment_in_loop_funcs_, vec, [&] {
+    std::ostringstream ss;
+    EmitType(ss, vec, tint::ast::StorageClass::kInvalid,
+             ast::Access::kUndefined, "");
+    return UniqueIdentifier("Set_" + ss.str());
+  });
+}
+
 bool GeneratorImpl::EmitArrayAccessor(std::ostream& out,
                                       ast::ArrayAccessorExpression* expr) {
   if (!EmitExpression(out, expr->array())) {
@@ -202,6 +339,11 @@ bool GeneratorImpl::EmitBitcast(std::ostream& out,
 }
 
 bool GeneratorImpl::EmitAssign(ast::AssignmentStatement* stmt) {
+  auto iter = vector_assignments_in_loops_.find(stmt);
+  if (iter != vector_assignments_in_loops_.end()) {
+    return EmitVectorAssignmentInLoopCall(iter->first, iter->second);
+  }
+
   auto out = line();
   if (!EmitExpression(out, stmt->lhs())) {
     return false;

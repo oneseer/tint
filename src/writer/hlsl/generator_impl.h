@@ -344,6 +344,28 @@ class GeneratorImpl : public TextGenerator {
   /// @returns true if the variable was emitted
   bool EmitProgramConstVariable(const ast::Variable* var);
 
+  /// Finds vector assignments via an accessor expression within loops, storing
+  /// the assignment/vector node pair in `vector_assignments_in_loops`. Required
+  /// to work around an FXC bug, see crbug.com/tint/534.
+  /// @returns true on success
+  bool FindVectorAssignmentsInLoops();
+  /// Emits function definitions per vector type for assignments found during
+  /// call to `FindVectorAssignments()`
+  /// @returns true on success
+  bool EmitVectorAssignmentInLoopFunctions();
+  /// Emits call to vector assignment function for the input assignment
+  /// statement and vector type.
+  /// @param stmt assignment statement that corresponds to a vector assingment
+  /// via an accessor expression
+  /// @param vec the vector type being assigned to
+  /// @returns true on success
+  bool EmitVectorAssignmentInLoopCall(const ast::AssignmentStatement* stmt,
+                                      const sem::Vector* vec);
+  ///@param vec the vector type being assigned to
+  ///@returns the unique name of the vector assignment function name for the
+  /// input vector type.
+  std::string GetVectorAssignmentInLoopFuncNameFor(const sem::Vector* vec);
+
   /// Handles generating a builtin method name
   /// @param intrinsic the semantic info for the intrinsic
   /// @returns the name or "" if not valid
@@ -373,6 +395,10 @@ class GeneratorImpl : public TextGenerator {
 
   std::function<bool()> emit_continuing_;
   std::unordered_map<const sem::Struct*, std::string> structure_builders_;
+  std::unordered_map<const ast::AssignmentStatement*, const sem::Vector*>
+      vector_assignments_in_loops_;
+  std::unordered_map<const sem::Vector*, std::string>
+      vector_assignment_in_loop_funcs_;
 };
 
 }  // namespace hlsl
