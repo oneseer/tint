@@ -16,6 +16,24 @@
       "message": "Here\u0027s an attempt of cleaning up the `pre` mess in the HLSL writer.\n\nJames - if you like this, I\u0027ll make similar changes to the MSL writer so I can implement atomics.",
       "revId": "4ae896be814ee443d433f499c7f6bcf1c4e18886",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ff9a6ba_e6c9dc3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-25T18:43:22Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "7cbcf5e4_58cfe75d",
+      "revId": "4ae896be814ee443d433f499c7f6bcf1c4e18886",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
