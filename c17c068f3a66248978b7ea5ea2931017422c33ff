@@ -39,6 +39,30 @@
       },
       "revId": "c17c068f3a66248978b7ea5ea2931017422c33ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c46068_d1996539",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-25T18:42:20Z",
+      "side": 1,
+      "message": "There is a similar error message for position and vertex shader. I\u0027ll update them both in another CL.",
+      "parentUuid": "d3f4b823_a89ec873",
+      "range": {
+        "startLine": 1282,
+        "startChar": 11,
+        "endLine": 1283,
+        "endChar": 21
+      },
+      "revId": "c17c068f3a66248978b7ea5ea2931017422c33ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
