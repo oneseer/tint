@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa5e692_17a9e801",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-25T20:15:21Z",
+      "side": 1,
+      "message": "LGTM, but needs rebase + Doxygen fixes found by Kokoro.",
+      "revId": "da150255257aa5a17fac394388ed9aebfae22e15",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ddd899_5d7270bd",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-25T20:15:21Z",
+      "side": 1,
+      "message": "Nit: potentially specialization",
+      "revId": "da150255257aa5a17fac394388ed9aebfae22e15",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
