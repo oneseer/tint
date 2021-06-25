@@ -5,7 +5,7 @@ fn atomicXor_c8e6be(tint_symbol : ptr<workgroup, atomic<u32>>) {
   var res : u32 = atomicXor(&(*(tint_symbol)), 1u);
 }
 
-[[stage(compute)]]
+[[stage(compute), workgroup_size(1)]]
 fn compute_main() {
   [[internal(disable_validation__function_var_storage_class)]] var<workgroup> tint_symbol_1 : atomic<u32>;
   atomicXor_c8e6be(&(tint_symbol_1));
