@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc6361a1_7519d4da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-25T10:19:44Z",
+      "side": 1,
+      "message": "I would put +2 if I could 😊. Probably related to permissions somehow.",
+      "revId": "526cdaab713247da5ec6332aed4426682ecb59bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
