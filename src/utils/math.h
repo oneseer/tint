@@ -38,6 +38,17 @@ inline bool IsPowerOfTwo(T value) {
   return (value & (value - 1)) == 0;
 }
 
+/// @param value the input value
+/// @returns the largest power of two that `value` is a multiple of
+inline uint32_t MaxAlignOf(uint32_t value) {
+  uint32_t pot = 1;
+  while (value && ((value & 1u) == 0)) {
+    pot <<= 1;
+    value >>= 1;
+  }
+  return pot;
+}
+
 }  // namespace utils
 }  // namespace tint
 
