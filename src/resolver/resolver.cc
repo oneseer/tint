@@ -932,47 +932,51 @@ bool Resolver::ValidateFunctionParameter(const ast::Function* func,
   if (!ValidateVariable(info)) {
     return false;
   }
-  for (auto* deco : info->declaration->decorations()) {
-    if (!func->IsEntryPoint()) {
-      AddError("decoration is not valid for function parameters",
-               deco->source());
-      return false;
-    }
-
-    if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
-      if (!ValidateBuiltinDecoration(builtin, info->type)) {
+  if (!IsValidationDisabled(info->declaration->decorations(),
+                            ast::DisabledValidation::kEntryPointParameter)) {
+    for (auto* deco : info->declaration->decorations()) {
+      if (!func->IsEntryPoint()) {
+        AddError("decoration is not valid for function parameters",
+                 deco->source());
         return false;
       }
-    } else if (!deco->IsAnyOf<ast::LocationDecoration,
-                              ast::InternalDecoration>() &&
-               !IsValidationDisabled(
-                   info->declaration->decorations(),
-                   ast::DisabledValidation::kEntryPointParameter)) {
-      AddError("decoration is not valid for function parameters",
-               deco->source());
+
+      if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
+        if (!ValidateBuiltinDecoration(builtin, info->type)) {
+          return false;
+        }
+      } else if (!deco->IsAnyOf<ast::LocationDecoration,
+                                ast::InternalDecoration>() &&
+                 !IsValidationDisabled(
+                     info->declaration->decorations(),
+                     ast::DisabledValidation::kEntryPointParameter)) {
+        AddError("decoration is not valid for function parameters",
+                 deco->source());
+        return false;
+      }
+    }
+
+    if (auto* ref = info->type->As<sem::Pointer>()) {
+      auto sc = ref->StorageClass();
+      if (!(sc == ast::StorageClass::kFunction ||
+            sc == ast::StorageClass::kPrivate ||
+            sc == ast::StorageClass::kWorkgroup)) {
+        std::stringstream ss;
+        ss << "function parameter of pointer type cannot be in '" << sc
+           << "' storage class";
+        AddError(ss.str(), info->declaration->source());
+        return false;
+      }
+    }
+
+    if (!(IsAtomicFreePlain(info->type) ||
+          info->type->IsAnyOf<sem::Texture, sem::Sampler, sem::Pointer>())) {
+      AddError("store type of function parameter cannot be " +
+                   builder_->Symbols().NameFor(func->symbol()) + "'" +
+                   info->type->FriendlyName(builder_->Symbols()),
+               info->declaration->source());
       return false;
     }
-  }
-
-  if (auto* ref = info->type->As<sem::Pointer>()) {
-    auto sc = ref->StorageClass();
-    if (!(sc == ast::StorageClass::kFunction ||
-          sc == ast::StorageClass::kPrivate ||
-          sc == ast::StorageClass::kWorkgroup)) {
-      std::stringstream ss;
-      ss << "function parameter of pointer type cannot be in '" << sc
-         << "' storage class";
-      AddError(ss.str(), info->declaration->source());
-      return false;
-    }
-  }
-
-  if (!(IsAtomicFreePlain(info->type) ||
-        info->type->IsAnyOf<sem::Texture, sem::Sampler, sem::Pointer>())) {
-    AddError("store type of function parameter cannot be " +
-                 info->type->FriendlyName(builder_->Symbols()),
-             info->declaration->source());
-    return false;
   }
 
   return true;
