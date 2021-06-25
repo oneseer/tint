@@ -386,9 +386,11 @@ class GeneratorImpl : public TextGenerator {
     return builder_.TypeOf(type_decl);
   }
 
+  Program const* program_;
   ProgramBuilder builder_;
   std::function<bool()> emit_continuing_;
   std::unordered_map<const sem::Struct*, std::string> structure_builders_;
+  std::unordered_set<ast::AssignmentStatement*> vector_assignments_;
 };
 
 }  // namespace hlsl
