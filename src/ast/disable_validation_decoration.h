@@ -34,6 +34,9 @@ enum class DisabledValidation {
   /// When applied to a variable, the validator will not complain about the
   /// declared storage class.
   kIgnoreStorageClass,
+  /// When applied to an atomic variable, the validator will not complain about
+  /// the atomic being declared in a function scope.
+  kIgnoreAtomicScoping,
   /// When applied to an entry-point function parameter, the validator will not
   /// check for entry IO decorations.
   kEntryPointParameter,
