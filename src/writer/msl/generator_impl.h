@@ -103,6 +103,15 @@ class GeneratorImpl : public TextGenerator {
   bool EmitIntrinsicCall(std::ostream& out,
                          ast::CallExpression* expr,
                          const sem::Intrinsic* intrinsic);
+  /// Handles generating a call to an atomic function (`atomicAdd`,
+  /// `atomicMax`, etc)
+  /// @param out the output of the expression stream
+  /// @param expr the call expression
+  /// @param intrinsic the semantic information for the atomic intrinsic
+  /// @returns true if the call expression is emitted
+  bool EmitAtomicCall(std::ostream& out,
+                      ast::CallExpression* expr,
+                      const sem::Intrinsic* intrinsic);
   /// Handles generating a call to a texture function (`textureSample`,
   /// `textureSampleGrad`, etc)
   /// @param out the output of the expression stream
