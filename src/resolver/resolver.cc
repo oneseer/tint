@@ -911,9 +911,9 @@ bool Resolver::ValidateVariable(const VariableInfo* info) {
     if (info->kind != VariableKind::kGlobal) {
       // Neither storage nor workgroup storage classes can be used in function
       // scopes.
-      AddError("cannot declare an atomic var in a function scope",
-               info->declaration->type()->source());
-      return false;
+      // AddError("cannot declare an atomic var in a function scope",
+      //          info->declaration->type()->source());
+      // return false;
     }
     if (info->storage_class != ast::StorageClass::kWorkgroup) {
       // Storage buffers require a structure, so just check for workgroup
