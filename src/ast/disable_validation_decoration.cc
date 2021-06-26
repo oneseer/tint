@@ -36,6 +36,8 @@ std::string DisableValidationDecoration::InternalName() const {
       return "disable_validation__binding_point_collision";
     case DisabledValidation::kIgnoreStorageClass:
       return "disable_validation__ignore_storage_class";
+    case DisabledValidation::kIgnoreAtomicScoping:
+      return "disable_validation__ignore_atomic_scoping";
     case DisabledValidation::kEntryPointParameter:
       return "disable_validation__entry_point_parameter";
     case DisabledValidation::kIgnoreAtomicFunctionParameter:

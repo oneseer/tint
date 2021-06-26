@@ -211,14 +211,18 @@ void Msl::HandleModuleScopeVariables(CloneContext& ctx) const {
           ctx.InsertFront(func_ast->params(), param);
         } else {
           // For a private or workgroup variable, redeclare it at function
-          // scope. Disable storage class validation on this variable.
-          auto* disable_validation =
+          // scope. Disable storage class and atomic scoping validation on this
+          // variable.
+          ast::DecorationList disable_validation{
               ctx.dst->ASTNodes().Create<ast::DisableValidationDecoration>(
-                  ctx.dst->ID(), ast::DisabledValidation::kIgnoreStorageClass);
+                  ctx.dst->ID(), ast::DisabledValidation::kIgnoreStorageClass),
+              ctx.dst->ASTNodes().Create<ast::DisableValidationDecoration>(
+                  ctx.dst->ID(), ast::DisabledValidation::kIgnoreAtomicScoping),
+          };
           auto* constructor = ctx.Clone(var->Declaration()->constructor());
           auto* local_var = ctx.dst->Var(
               new_var_symbol, store_type, var->StorageClass(), constructor,
-              ast::DecorationList{disable_validation});
+              disable_validation);
           ctx.InsertFront(func_ast->body()->statements(),
                           ctx.dst->Decl(local_var));
         }

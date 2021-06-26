@@ -908,7 +908,9 @@ bool Resolver::ValidateVariable(const VariableInfo* info) {
   // Atomic types may only be instantiated by variables in the workgroup storage
   // class or by storage buffer variables with a read_write access mode.
   if (info->type->UnwrapRef()->Is<sem::Atomic>()) {
-    if (info->kind != VariableKind::kGlobal) {
+    if (!IsValidationDisabled(var->decorations(),
+                              ast::DisabledValidation::kIgnoreAtomicScoping) &&
+        info->kind != VariableKind::kGlobal) {
       // Neither storage nor workgroup storage classes can be used in function
       // scopes.
       AddError("cannot declare an atomic var in a function scope",
