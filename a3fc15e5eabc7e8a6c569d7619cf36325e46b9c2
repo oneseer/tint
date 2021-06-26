@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95461b16_4ab1302e",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-26T09:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92091269_1967901a",
+      "revId": "a3fc15e5eabc7e8a6c569d7619cf36325e46b9c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29c7085e_76b0b932",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-06-25T18:14:45Z",
       "side": 1,
       "message": "nit: I\u0027m not sure if Chromium checks will require the destructor to be homed in a .cc file.",
+      "revId": "a3fc15e5eabc7e8a6c569d7619cf36325e46b9c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b70766bd_cacc3f7f",
+        "filename": "src/writer/text_generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-26T09:42:19Z",
+      "side": 1,
+      "message": "I don\u0027t think it does, as it doesn\u0027t hit the magic complexity threshold. Done anyway, for consistency\u0027s sake.",
+      "parentUuid": "29c7085e_76b0b932",
       "revId": "a3fc15e5eabc7e8a6c569d7619cf36325e46b9c2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
