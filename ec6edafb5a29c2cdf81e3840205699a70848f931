@@ -34,6 +34,24 @@
       "parentUuid": "7c19358c_0472198a",
       "revId": "ec6edafb5a29c2cdf81e3840205699a70848f931",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1699e879_2ef17ee1",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-28T14:05:00Z",
+      "side": 1,
+      "message": "I\u0027ll fix it in: https://bugs.chromium.org/p/tint/issues/detail?id\u003d930",
+      "parentUuid": "8a529a22_bd72b223",
+      "revId": "ec6edafb5a29c2cdf81e3840205699a70848f931",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
