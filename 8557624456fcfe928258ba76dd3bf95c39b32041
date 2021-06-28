@@ -71,6 +71,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "276dd9c4_9002d3dc",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-28T18:09:11Z",
+      "side": 1,
+      "message": "Ack. Makes things even more fiddly. Let\u0027s leave that for another day, if this is passing CTS.",
+      "parentUuid": "affe176e_ae00ff10",
+      "revId": "8557624456fcfe928258ba76dd3bf95c39b32041",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cd8024b0_da25b95f",
         "filename": "src/utils/math.h",
         "patchSetId": 10
