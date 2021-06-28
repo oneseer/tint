@@ -279,6 +279,9 @@ class Resolver {
   bool ValidateMatrix(const sem::Matrix* matirx_type, const Source& source);
   bool ValidateMatrixConstructor(const ast::TypeConstructorExpression* ctor,
                                  const sem::Matrix* matrix_type);
+  bool ValidateNoDuplicateDefinition(Symbol sym,
+                                     const Source& source,
+                                     bool check_global_scope = false);
   bool ValidateParameter(const ast::Function* func, const VariableInfo* info);
   bool ValidateReturn(const ast::ReturnStatement* ret);
   bool ValidateStatements(const ast::StatementList& stmts);
