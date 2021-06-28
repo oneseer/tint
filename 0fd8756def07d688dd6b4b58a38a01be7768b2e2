@@ -39,6 +39,53 @@
       },
       "revId": "0fd8756def07d688dd6b4b58a38a01be7768b2e2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "844453dc_c8606cb3",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-28T15:56:37Z",
+      "side": 1,
+      "message": "Usually, no, this is invalid. However we clone the AST with resolving disabled to clean up disjoint nodes:\n\nhttps://dawn.googlesource.com/tint/+/refs/heads/main/src/reader/spirv/parser.cc#38\n\nCloning a node will make an entirely new copy of the node and its children, so this should be fine.\n\nPlease can you add a comment so that the one day we decide to make the SPIR-V reader emit a resolver-correct AST, this issue can be tracked / fixed?",
+      "parentUuid": "74e9b61e_93a1b93a",
+      "range": {
+        "startLine": 985,
+        "startChar": 62,
+        "endLine": 985,
+        "endChar": 68
+      },
+      "revId": "0fd8756def07d688dd6b4b58a38a01be7768b2e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3d3ed4_e3f92fb2",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-28T15:56:37Z",
+      "side": 1,
+      "message": "nit: You could write this as:\n\n  for (auto*\u0026 deco : decos) {\n    if (auto* loc_deco \u003d deco-\u003eAs\u003cast::LocationDecoration()) {\n      deco \u003d builder_.Location(loc_deco-\u003esource(), loc_deco-\u003evalue() + 1);\n    }\n  }\n  \nwhich is slightly less hard on the eyes.",
+      "range": {
+        "startLine": 1014,
+        "startChar": 0,
+        "endLine": 1015,
+        "endChar": 70
+      },
+      "revId": "0fd8756def07d688dd6b4b58a38a01be7768b2e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
