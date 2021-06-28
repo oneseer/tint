@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "068934bb_24edb83c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T16:48:18Z",
+      "side": 1,
+      "message": "Also the current patchset fails a lot of the VertexFormat tests",
+      "revId": "6a6ec8860abd6e71eb5ef4666599f3d1afe571a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4652253e_ea6893eb",
