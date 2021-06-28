@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f05620_4ab40dcb",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-28T19:24:30Z",
+      "side": 1,
+      "message": "This is ok.\nAlternately, you could have done the tail-recursion optimization (convert to a while loop)",
+      "revId": "8772fb7cb455cca5b159200fae7f46925987e898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
