@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4a9733_1cf0904d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T15:52:28Z",
+      "side": 1,
+      "message": "nit: I think there must be no space between tint: and 927 in Bug: tint:927. Bugdroid just posted this CL in an unrelated Dawn issue.",
+      "revId": "ac5dbd2d0f7a249d75a6eaee42f34f83f711ce55",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
