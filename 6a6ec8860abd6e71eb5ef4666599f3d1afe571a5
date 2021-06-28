@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4652253e_ea6893eb",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T16:31:07Z",
+      "side": 1,
+      "message": "WebGPU guarantees this is at least 4. Not sure if you\u0027d like to take advantage of that.",
+      "revId": "6a6ec8860abd6e71eb5ef4666599f3d1afe571a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8007efb8_18ddbf90",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T16:31:07Z",
+      "side": 1,
+      "message": "nit: I think the H variant can be replaced by doing larger shifts in the callers.",
+      "revId": "6a6ec8860abd6e71eb5ef4666599f3d1afe571a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c18363b_54b3039a",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T16:31:07Z",
+      "side": 1,
+      "message": "I\u0027m surprised that all the offset computations are done at runtime when we know the offsets at compilation time: arrayStride is always aligned to 4 so the misalignment is only the misalignment of attrib.offset.\n\nThis method could take the additional per-attrib offset and a length of data in bytes requested and do one or two loads depending on what\u0027s needed and take some of the complexity of load_16_h and load_16_l\n\nThis would also help avoid the emission of the second load and potential shift UB.",
+      "revId": "6a6ec8860abd6e71eb5ef4666599f3d1afe571a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58180d39_51161997",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T16:31:07Z",
+      "side": 1,
+      "message": "Is a shift by 32 defined in WGSL?",
+      "revId": "6a6ec8860abd6e71eb5ef4666599f3d1afe571a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

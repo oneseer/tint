@@ -217,6 +217,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d3b164_8a816de7",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T16:31:07Z",
+      "side": 1,
+      "message": "Oh I didn\u0027t notice it.",
+      "parentUuid": "3755b4eb_af467934",
+      "revId": "5ae301c30280e311e71d12e9420c265147f587f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "979899c8_13c16c80",
