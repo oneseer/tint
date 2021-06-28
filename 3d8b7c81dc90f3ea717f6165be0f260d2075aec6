@@ -46,6 +46,30 @@
       },
       "revId": "3d8b7c81dc90f3ea717f6165be0f260d2075aec6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8533d5c2_36030d50",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-28T14:25:42Z",
+      "side": 1,
+      "message": "Erm, yes. That\u0027s better 😊",
+      "parentUuid": "fb011072_bc20e5fc",
+      "range": {
+        "startLine": 982,
+        "startChar": 52,
+        "endLine": 982,
+        "endChar": 67
+      },
+      "revId": "3d8b7c81dc90f3ea717f6165be0f260d2075aec6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
