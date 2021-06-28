@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c19358c_0472198a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-28T13:55:27Z",
+      "side": 1,
+      "message": "It must be me, but I don\u0027t understand what kIgnoreAtomicFunctionParameter has to do with this validation check here.",
+      "revId": "ec6edafb5a29c2cdf81e3840205699a70848f931",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
