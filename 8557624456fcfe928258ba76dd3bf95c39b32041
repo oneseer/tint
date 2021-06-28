@@ -16,6 +16,29 @@
       "message": "Local testing of the relevant Dawn tests came back green.\nStill haven\u0027t been able to test the unaligned cases.",
       "revId": "8557624456fcfe928258ba76dd3bf95c39b32041",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8024b0_da25b95f",
+        "filename": "src/utils/math.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-28T17:50:14Z",
+      "side": 1,
+      "message": "I\u0027m aware this isn\u0027t used any more, but is a useful little utility function.\nCan move this out to a standalone CL if it offends anyone.",
+      "range": {
+        "startLine": 45,
+        "startChar": 55,
+        "endLine": 45,
+        "endChar": 65
+      },
+      "revId": "8557624456fcfe928258ba76dd3bf95c39b32041",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
