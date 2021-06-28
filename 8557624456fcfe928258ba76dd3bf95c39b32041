@@ -37,6 +37,40 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cc8666be_6b530f52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T18:00:54Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "8557624456fcfe928258ba76dd3bf95c39b32041",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "affe176e_ae00ff10",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T18:00:54Z",
+      "side": 1,
+      "message": "u-nit: We could detect whether we need to load the next primitive based on the size of the format. Probably doesn\u0027t matter though.",
+      "revId": "8557624456fcfe928258ba76dd3bf95c39b32041",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cd8024b0_da25b95f",
         "filename": "src/utils/math.h",
         "patchSetId": 10
