@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85d67dbe_7bbc3313",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2221,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-28T18:00:47Z",
+      "side": 1,
+      "message": "Well, this is confusing!",
+      "range": {
+        "startLine": 2220,
+        "startChar": 33,
+        "endLine": 2221,
+        "endChar": 29
+      },
+      "revId": "de75e93e8b4f9e3b12a361cf1fb2e78768b50b4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
