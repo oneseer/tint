@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8a078e_cb5599f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-28T19:18:58Z",
+      "side": 1,
+      "message": "Looks great. Made a couple of suggestions, but feel free to ignore.",
+      "revId": "c04ed273d6d2b5c1efc887715eec7f4109852937",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a99c3b6_bd6ee7da",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-28T19:18:58Z",
+      "side": 1,
+      "message": "This is redundant. The spec rule is that non-struct atomic vars must have workgroup storage, which is fully captured by the validation check below. The fact that they cannot be declared at function scope falls out of that naturally, and I think the below error message is more useful for somebody that wrongly used a function var. We wouldn\u0027t need this new kIgnoreAtomicScoping attribute if we just relied on the below rule either.",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 919,
+        "endChar": 5
+      },
+      "revId": "c04ed273d6d2b5c1efc887715eec7f4109852937",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4524a579_ea77d96b",
+        "filename": "test/intrinsics/gen/atomicCompareExchangeWeak/12871c.wgsl.expected.msl",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-28T19:18:58Z",
+      "side": 1,
+      "message": "Nit: Seems like we don\u0027t really need the `expected` variable. Can we either get rid of it, or at least mark it `const`?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "c04ed273d6d2b5c1efc887715eec7f4109852937",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
