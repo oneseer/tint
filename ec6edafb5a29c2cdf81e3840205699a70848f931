@@ -16,6 +16,24 @@
       "message": "It must be me, but I don\u0027t understand what kIgnoreAtomicFunctionParameter has to do with this validation check here.",
       "revId": "ec6edafb5a29c2cdf81e3840205699a70848f931",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a529a22_bd72b223",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-28T14:00:45Z",
+      "side": 1,
+      "message": "This is being a bit specific. It should probably just be checking for ast::InternalDecoration. Given that this is the same error message as below, this could probably be simplified considerably.",
+      "parentUuid": "7c19358c_0472198a",
+      "revId": "ec6edafb5a29c2cdf81e3840205699a70848f931",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
