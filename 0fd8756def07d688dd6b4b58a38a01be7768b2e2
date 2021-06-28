@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e274d812_cc252eb6",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-28T22:09:02Z",
+      "side": 1,
+      "message": "Hm. Should have been \n\n  tip_type \u003d ref_type-\u003etype;\n  \n  (Although it means I didn\u0027t really exercise the case?!)",
+      "parentUuid": "a1fe8469_406ca1fa",
+      "range": {
+        "startLine": 947,
+        "startChar": 0,
+        "endLine": 949,
+        "endChar": 3
+      },
+      "revId": "0fd8756def07d688dd6b4b58a38a01be7768b2e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49f5ab51_58f0d3c8",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-06-28T20:37:16Z",
       "side": 1,
       "message": "Does SPIR-V allow the array size for pipeline IO to be a spec constant? If so, is this already a failure condition somewhere, or do we need to do that here?",
+      "revId": "0fd8756def07d688dd6b4b58a38a01be7768b2e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "055bc9db_836d2066",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-28T22:09:02Z",
+      "side": 1,
+      "message": "It\u0027s not handled.\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d934 for followup.\nHandling of spec constants lags the WGSL spec, eg. to limit to cases permitted by WGSL.",
+      "parentUuid": "49f5ab51_58f0d3c8",
       "revId": "0fd8756def07d688dd6b4b58a38a01be7768b2e2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -105,6 +147,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe17b059_a6961f6c",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-28T22:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "844453dc_c8606cb3",
+      "range": {
+        "startLine": 985,
+        "startChar": 62,
+        "endLine": 985,
+        "endChar": 68
+      },
+      "revId": "0fd8756def07d688dd6b4b58a38a01be7768b2e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b3d3ed4_e3f92fb2",
@@ -118,6 +184,30 @@
       "writtenOn": "2021-06-28T15:56:37Z",
       "side": 1,
       "message": "nit: You could write this as:\n\n  for (auto*\u0026 deco : decos) {\n    if (auto* loc_deco \u003d deco-\u003eAs\u003cast::LocationDecoration()) {\n      deco \u003d builder_.Location(loc_deco-\u003esource(), loc_deco-\u003evalue() + 1);\n    }\n  }\n  \nwhich is slightly less hard on the eyes.",
+      "range": {
+        "startLine": 1014,
+        "startChar": 0,
+        "endLine": 1015,
+        "endChar": 70
+      },
+      "revId": "0fd8756def07d688dd6b4b58a38a01be7768b2e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda4afc8_bb278acd",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-28T22:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3d3ed4_e3f92fb2",
       "range": {
         "startLine": 1014,
         "startChar": 0,
