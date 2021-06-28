@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43258291_b02d8af2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T13:30:53Z",
+      "side": 1,
+      "message": "LGTM overall",
+      "revId": "5ae301c30280e311e71d12e9420c265147f587f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1439760b_0c104e9a",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T13:30:53Z",
+      "side": 1,
+      "message": "u-nit: DataType looks tied with operator\u003c\u003c right now with the lack of empty line.",
+      "revId": "5ae301c30280e311e71d12e9420c265147f587f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619ea490_66fccaa5",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T13:30:53Z",
+      "side": 1,
+      "message": "nit: I think this comment needs to be updated.",
+      "range": {
+        "startLine": 402,
+        "startChar": 37,
+        "endLine": 402,
+        "endChar": 55
+      },
+      "revId": "5ae301c30280e311e71d12e9420c265147f587f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "533630c6_ffb321e3",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T13:30:53Z",
+      "side": 1,
+      "message": "If word_shift is 0, how do the high bits get cleared to 0?",
+      "revId": "5ae301c30280e311e71d12e9420c265147f587f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09d4b133_50def44a",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T13:30:53Z",
+      "side": 1,
+      "message": "nit: 16",
+      "range": {
+        "startLine": 442,
+        "startChar": 23,
+        "endLine": 442,
+        "endChar": 24
+      },
+      "revId": "5ae301c30280e311e71d12e9420c265147f587f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d87ab1c_76a69d1d",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T13:30:53Z",
+      "side": 1,
+      "message": "nit: Maybe we could explain somewhere that we do the shift this way to take advantage of sign extension?",
+      "revId": "5ae301c30280e311e71d12e9420c265147f587f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979899c8_13c16c80",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T13:30:53Z",
+      "side": 1,
+      "message": "As mentioned offline, I think we need to change this method to handle unaligned offset (at compile time, in addition to the runtime offset) so that we can easily implement unaligned loads for vertex formats with bytesPerComponent \u003c\u003d 16.",
+      "revId": "5ae301c30280e311e71d12e9420c265147f587f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19aefdaa_27db2288",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T13:30:53Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 630,
+        "startChar": 37,
+        "endLine": 630,
+        "endChar": 55
+      },
+      "revId": "5ae301c30280e311e71d12e9420c265147f587f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e87c584_b155dc26",
+        "filename": "src/transform/vertex_pulling_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T13:30:53Z",
+      "side": 1,
+      "message": "not sure if it matters for Tint tests, but we\u0027re technically limited to 16 attributes in WebGPU.",
+      "revId": "5ae301c30280e311e71d12e9420c265147f587f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
