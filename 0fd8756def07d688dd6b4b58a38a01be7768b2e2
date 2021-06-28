@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "794a1d22_f98422a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-28T13:58:12Z",
+      "side": 1,
+      "message": "Adding Ben to review, particularly for the question about the potential to reuse AST nodes. ",
+      "revId": "0fd8756def07d688dd6b4b58a38a01be7768b2e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e9b61e_93a1b93a",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-28T13:58:12Z",
+      "side": 1,
+      "message": "When there is nesting, and decorations *other* than location, this reuses AST nodes.  I\u0027m not sure if that\u0027s valid.",
+      "range": {
+        "startLine": 985,
+        "startChar": 62,
+        "endLine": 985,
+        "endChar": 68
+      },
+      "revId": "0fd8756def07d688dd6b4b58a38a01be7768b2e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
