@@ -20,6 +20,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1fe8469_406ca1fa",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-28T20:37:16Z",
+      "side": 1,
+      "message": "This looks like a no-op?",
+      "range": {
+        "startLine": 947,
+        "startChar": 0,
+        "endLine": 949,
+        "endChar": 3
+      },
+      "revId": "0fd8756def07d688dd6b4b58a38a01be7768b2e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f5ab51_58f0d3c8",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-28T20:37:16Z",
+      "side": 1,
+      "message": "Does SPIR-V allow the array size for pipeline IO to be a spec constant? If so, is this already a failure condition somewhere, or do we need to do that here?",
+      "revId": "0fd8756def07d688dd6b4b58a38a01be7768b2e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74e9b61e_93a1b93a",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 2
