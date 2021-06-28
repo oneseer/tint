@@ -16,6 +16,24 @@
       "message": "Nit: double if",
       "revId": "49362ddf9bbc0d4583be00fbd154b17fa59b3a9e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26463a4a_d31719d1",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-28T13:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd353a14_53dd172e",
+      "revId": "49362ddf9bbc0d4583be00fbd154b17fa59b3a9e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
