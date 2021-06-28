@@ -88,6 +88,24 @@
       "parentUuid": "8d3ffb5b_f28b0c82",
       "revId": "ec6edafb5a29c2cdf81e3840205699a70848f931",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5656951_5fe180ef",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-28T14:52:33Z",
+      "side": 1,
+      "message": "Thanks, Sarah!",
+      "parentUuid": "c3c78b69_24428e4e",
+      "revId": "ec6edafb5a29c2cdf81e3840205699a70848f931",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
