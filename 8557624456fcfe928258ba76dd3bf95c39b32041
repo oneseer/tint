@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f73d65f1_a26cbe2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T17:53:38Z",
+      "side": 1,
+      "message": "The CL passes the WebGPU CTS tests for offset stuff.",
+      "revId": "8557624456fcfe928258ba76dd3bf95c39b32041",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cd8024b0_da25b95f",
         "filename": "src/utils/math.h",
         "patchSetId": 10
@@ -31,6 +48,30 @@
       "writtenOn": "2021-06-28T17:50:14Z",
       "side": 1,
       "message": "I\u0027m aware this isn\u0027t used any more, but is a useful little utility function.\nCan move this out to a standalone CL if it offends anyone.",
+      "range": {
+        "startLine": 45,
+        "startChar": 55,
+        "endLine": 45,
+        "endChar": 65
+      },
+      "revId": "8557624456fcfe928258ba76dd3bf95c39b32041",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2535c4_117003dc",
+        "filename": "src/utils/math.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-28T17:53:38Z",
+      "side": 1,
+      "message": "Dawn has this https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/common/Math.cpp;l\u003d28;bpv\u003d0;bpt\u003d1 which is a bit more efficient I\u0027d imagine.",
+      "parentUuid": "cd8024b0_da25b95f",
       "range": {
         "startLine": 45,
         "startChar": 55,
