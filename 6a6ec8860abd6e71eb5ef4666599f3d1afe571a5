@@ -36,6 +36,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3f65b1_387735d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-28T17:41:16Z",
+      "side": 1,
+      "message": "Switching over to mac to test the Dawn tests again...",
+      "revId": "6a6ec8860abd6e71eb5ef4666599f3d1afe571a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4652253e_ea6893eb",
@@ -49,6 +66,24 @@
       "writtenOn": "2021-06-28T16:31:07Z",
       "side": 1,
       "message": "WebGPU guarantees this is at least 4. Not sure if you\u0027d like to take advantage of that.",
+      "revId": "6a6ec8860abd6e71eb5ef4666599f3d1afe571a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04447dd4_c49bbceb",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-28T17:41:16Z",
+      "side": 1,
+      "message": "Yes, this simplifies things massively.",
+      "parentUuid": "4652253e_ea6893eb",
       "revId": "6a6ec8860abd6e71eb5ef4666599f3d1afe571a5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
