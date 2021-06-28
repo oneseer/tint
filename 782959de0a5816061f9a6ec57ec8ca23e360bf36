@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dffee11c_3d65d76b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-28T09:13:35Z",
+      "side": 1,
+      "message": "Antonio for +2, as he\u0027s done a lot of work on operators.",
+      "revId": "782959de0a5816061f9a6ec57ec8ca23e360bf36",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
