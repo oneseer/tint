@@ -88,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc46b31c_397f3dfd",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-28T17:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04447dd4_c49bbceb",
+      "revId": "6a6ec8860abd6e71eb5ef4666599f3d1afe571a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8007efb8_18ddbf90",
@@ -101,6 +119,24 @@
       "writtenOn": "2021-06-28T16:31:07Z",
       "side": 1,
       "message": "nit: I think the H variant can be replaced by doing larger shifts in the callers.",
+      "revId": "6a6ec8860abd6e71eb5ef4666599f3d1afe571a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b7a36f_856e0d5f",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-28T17:48:17Z",
+      "side": 1,
+      "message": "Yes, I could, but in order to combine these I either have to inline this function in the call sites, or return values with some undefined bits. Neither are nice.\nI\u0027d really hope that two consecutive shifts would be folded by the backend optimizers.",
+      "parentUuid": "8007efb8_18ddbf90",
       "revId": "6a6ec8860abd6e71eb5ef4666599f3d1afe571a5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -122,6 +158,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31fa042a_a4fe28e2",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-28T17:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c18363b_54b3039a",
+      "revId": "6a6ec8860abd6e71eb5ef4666599f3d1afe571a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58180d39_51161997",
@@ -135,6 +189,24 @@
       "writtenOn": "2021-06-28T16:31:07Z",
       "side": 1,
       "message": "Is a shift by 32 defined in WGSL?",
+      "revId": "6a6ec8860abd6e71eb5ef4666599f3d1afe571a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "def9f517_f57210af",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-28T17:48:17Z",
+      "side": 1,
+      "message": "It actually says modulo, which I\u0027m sure isn\u0027t actually the behavior of any of the backends. Removed.",
+      "parentUuid": "58180d39_51161997",
       "revId": "6a6ec8860abd6e71eb5ef4666599f3d1afe571a5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
