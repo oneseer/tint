@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47713b59_c1c06311",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-28T13:49:04Z",
+      "side": 1,
+      "message": "FYI.  GLSL doesn\u0027t allow vertex shaders to have struct pipeline inputs.",
+      "revId": "bd5710be442fb0b409aa3f57b28cdaff0e349d5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
