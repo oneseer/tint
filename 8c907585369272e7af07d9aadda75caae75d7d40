@@ -183,6 +183,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd094cee_2a238c14",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-29T21:30:15Z",
+      "side": 1,
+      "message": "Oops, done for realz.",
+      "parentUuid": "1f796ce4_ef61c5d1",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 20
+      },
+      "revId": "8c907585369272e7af07d9aadda75caae75d7d40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b90e41a6_db55bb24",
