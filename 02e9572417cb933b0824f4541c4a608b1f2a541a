@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ea0c59_a9861ebe",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-29T06:46:47Z",
+      "side": 1,
+      "message": "I realised in the middle of the night that this no longer made any sense.\nReworked, which also addresses your comment about only loading the next u32 if required.",
+      "range": {
+        "startLine": 443,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 6
+      },
+      "revId": "02e9572417cb933b0824f4541c4a608b1f2a541a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
