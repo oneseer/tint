@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "085eb02c_1ad97e22",
+        "filename": "src/resolver/function_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-29T15:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a697f228_69f3aecb",
+      "range": {
+        "startLine": 45,
+        "startChar": 56,
+        "endLine": 45,
+        "endChar": 65
+      },
+      "revId": "57250a7e9b6f48fa37c7b2469a4c0a5593291533",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f369a021_734f7577",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-06-29T15:43:05Z",
       "side": 1,
       "message": "nit: please can you put a /* check_global_scope */ comment before the boolean argument? Bool literals are impossible to guess when just reading the code.",
+      "revId": "57250a7e9b6f48fa37c7b2469a4c0a5593291533",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff40dc66_74e8dbca",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-29T15:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f369a021_734f7577",
       "revId": "57250a7e9b6f48fa37c7b2469a4c0a5593291533",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
