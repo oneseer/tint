@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29516bb5_b8ef8060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-29T18:40:44Z",
+      "side": 1,
+      "message": "The Kokoro failure is a network failure unrelated to my CL.",
+      "revId": "f357d5633f763cc6d1868fea6b08a2fd47589cfe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
