@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9242e580_48bcb22d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-29T10:30:02Z",
+      "side": 1,
+      "message": "Good spot. Done.",
+      "parentUuid": "2a99c3b6_bd6ee7da",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 919,
+        "endChar": 5
+      },
+      "revId": "c04ed273d6d2b5c1efc887715eec7f4109852937",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4524a579_ea77d96b",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-28T19:18:58Z",
       "side": 1,
       "message": "Nit: Seems like we don\u0027t really need the `expected` variable. Can we either get rid of it, or at least mark it `const`?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "c04ed273d6d2b5c1efc887715eec7f4109852937",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab478d5e_55ff0039",
+        "filename": "test/intrinsics/gen/atomicCompareExchangeWeak/12871c.wgsl.expected.msl",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-29T10:30:02Z",
+      "side": 1,
+      "message": "Good spot. This was left over from a previous implementation (before I realised that atomic_compare_exchange_weak_explicit returned the bool).\nDone.",
+      "parentUuid": "4524a579_ea77d96b",
       "range": {
         "startLine": 9,
         "startChar": 0,
