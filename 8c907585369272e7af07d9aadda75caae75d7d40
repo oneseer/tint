@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9620b16_70728647",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-29T17:53:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2543e177_c07ab78d",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 129,
+        "endChar": 45
+      },
+      "revId": "8c907585369272e7af07d9aadda75caae75d7d40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51c953f0_06eb37b9",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-29T17:12:08Z",
       "side": 1,
       "message": "This stringstream seems a little pointless, given that you\u0027re printing to one below.\nI\u0027d probably just inline the call to EmitType.",
+      "range": {
+        "startLine": 238,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 28
+      },
+      "revId": "8c907585369272e7af07d9aadda75caae75d7d40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39fb7122_63cbbd33",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-29T17:53:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51c953f0_06eb37b9",
       "range": {
         "startLine": 238,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f7932e8_f0ce2e36",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-29T17:53:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29999831_51e52c57",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 20
+      },
+      "revId": "8c907585369272e7af07d9aadda75caae75d7d40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b90e41a6_db55bb24",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-06-29T17:12:08Z",
       "side": 1,
       "message": "FindVectorAssignmentsInLoops",
+      "range": {
+        "startLine": 353,
+        "startChar": 15,
+        "endLine": 353,
+        "endChar": 36
+      },
+      "revId": "8c907585369272e7af07d9aadda75caae75d7d40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae616055_818719da",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-29T17:53:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b90e41a6_db55bb24",
       "range": {
         "startLine": 353,
         "startChar": 15,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d141bfb7_d41e819d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-29T17:53:53Z",
+      "side": 1,
+      "message": "I managed to simplify it even further and got rid of `GetVectorAssignmentInLoopFuncNameFor` as well.",
+      "revId": "38056e77a866e744de35827f0458b6ac525f45e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
