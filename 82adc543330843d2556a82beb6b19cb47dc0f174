@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e21780c_85118ce6",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-29T18:16:02Z",
+      "side": 1,
+      "message": "For CQ, you need a build target in test/BUILD.gn that builds the test, and there is a python script in LUCI\u0027s repos that specifies how to build and test Tint that may need to be updated.\n\nFor getting a build target, you could either add the test to the existing tint_unittests target with any needed dependencies, assuming you are fine with using the same main function that we have in there. Or you could add a new test target that is for the fuzzer tests only if you need a seperate binary.",
+      "parentUuid": "f301dfc7_80941fbf",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 69
+      },
+      "revId": "82adc543330843d2556a82beb6b19cb47dc0f174",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bbbe028_601f0d4c",
         "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier_test.cc",
         "patchSetId": 13
