@@ -86,6 +86,24 @@
       "parentUuid": "3c31f696_505bc2f3",
       "revId": "962b41c0516e0dcf0b52d3e609666cbb32d125fd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09880d07_cd6f5813",
+        "filename": "src/intrinsics.def",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-06-29T21:37:43Z",
+      "side": 1,
+      "message": "Good call. It ran successfully after updating.",
+      "parentUuid": "7309c5f6_de184ca9",
+      "revId": "962b41c0516e0dcf0b52d3e609666cbb32d125fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
