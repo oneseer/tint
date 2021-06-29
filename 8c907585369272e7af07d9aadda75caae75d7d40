@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "734258b5_f0ee1c14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T17:12:08Z",
+      "side": 1,
+      "message": "All nits, but I think you can reduce the code quite a bit.",
+      "revId": "8c907585369272e7af07d9aadda75caae75d7d40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2543e177_c07ab78d",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T17:12:08Z",
+      "side": 1,
+      "message": "Do these need to be separate functions?\nSeems like you can easily fold away all the \u0027emitted_vector_types\u0027 stuff, if you just emitted the functions as you\u0027re iterating the AST.\nThe functions will be in usage order instead of lexicographically sorted, but that\u0027s not important.",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 129,
+        "endChar": 45
+      },
+      "revId": "8c907585369272e7af07d9aadda75caae75d7d40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c953f0_06eb37b9",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T17:12:08Z",
+      "side": 1,
+      "message": "This stringstream seems a little pointless, given that you\u0027re printing to one below.\nI\u0027d probably just inline the call to EmitType.",
+      "range": {
+        "startLine": 238,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 28
+      },
+      "revId": "8c907585369272e7af07d9aadda75caae75d7d40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29999831_51e52c57",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T17:12:08Z",
+      "side": 1,
+      "message": "Didn\u0027t you point out to me last week that we could fold away these sorts of stringstreams by just writing directly to the `auto out \u003d line()` var?",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 20
+      },
+      "revId": "8c907585369272e7af07d9aadda75caae75d7d40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b90e41a6_db55bb24",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T17:12:08Z",
+      "side": 1,
+      "message": "FindVectorAssignmentsInLoops",
+      "range": {
+        "startLine": 353,
+        "startChar": 15,
+        "endLine": 353,
+        "endChar": 36
+      },
+      "revId": "8c907585369272e7af07d9aadda75caae75d7d40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
