@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "526b5391_ad0e31cf",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T14:13:14Z",
+      "side": 1,
+      "message": "Why do you want to look for FunctionBlockStatements?",
+      "parentUuid": "515ba15e_e894c999",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 7
+      },
+      "revId": "dfa77b04e7d328b7999c5b0b2b41dcbe56acd12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "483f1318_0fda8f32",
         "filename": "src/writer/hlsl/generator_impl.h",
         "patchSetId": 3
