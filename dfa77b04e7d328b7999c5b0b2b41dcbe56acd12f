@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf12ca4d_17b1aa8c",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-29T15:57:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f086a001_677a3c5b",
+      "range": {
+        "startLine": 110,
+        "startChar": 12,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "dfa77b04e7d328b7999c5b0b2b41dcbe56acd12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4b716c4_b56d5c9c",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Right, so I\u0027ll need to maintain a map of sem::Vector* to the unique name in that case so that I can get the same name in both places. I\u0027ll do that.",
       "parentUuid": "b4b716c4_b56d5c9c",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 1
+      },
+      "revId": "dfa77b04e7d328b7999c5b0b2b41dcbe56acd12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab6b9f3_ce3fd449",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-29T15:57:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e5ccb11_4904e1fa",
       "range": {
         "startLine": 135,
         "startChar": 0,
@@ -156,6 +204,30 @@
       "side": 1,
       "message": "... I... don\u0027t know! I think I must\u0027ve thought that the code for a function call would be a child node in the AST, but this certainly not the case. I\u0027ll definitely fix this, thanks.",
       "parentUuid": "526b5391_ad0e31cf",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 7
+      },
+      "revId": "dfa77b04e7d328b7999c5b0b2b41dcbe56acd12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c4da0e_8cef3111",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-29T15:57:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42a3ef8e_bb715e5b",
       "range": {
         "startLine": 213,
         "startChar": 4,
