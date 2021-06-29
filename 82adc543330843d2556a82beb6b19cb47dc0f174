@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9637bfee_014cd388",
+        "filename": "fuzzers/tint_ast_fuzzer/cli.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T15:58:59Z",
+      "side": 1,
+      "message": "I\u0027m more than happy for contributions to the core codebase!\nIf you\u0027re happy with the code you currently have, I\u0027m fine with that too.",
+      "parentUuid": "1742e907_47f1ca1d",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "82adc543330843d2556a82beb6b19cb47dc0f174",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1332a654_1f5e9542",
