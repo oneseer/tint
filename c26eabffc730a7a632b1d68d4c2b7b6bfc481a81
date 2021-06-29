@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7237b196_d6d49866",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T15:37:53Z",
+      "side": 1,
+      "message": "Please can we add defaults to these POD types (and the uint32_t)?\nFloating values scare me.",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 23
+      },
+      "revId": "c26eabffc730a7a632b1d68d4c2b7b6bfc481a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75e4c54_0bb4cd32",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T15:37:53Z",
+      "side": 1,
+      "message": "You can just return true at the first member that contains a sample mask",
+      "range": {
+        "startLine": 550,
+        "startChar": 6,
+        "endLine": 550,
+        "endChar": 16
+      },
+      "revId": "c26eabffc730a7a632b1d68d4c2b7b6bfc481a81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
