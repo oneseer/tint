@@ -16,6 +16,24 @@
       "message": "This is ok.\nAlternately, you could have done the tail-recursion optimization (convert to a while loop)",
       "revId": "8772fb7cb455cca5b159200fae7f46925987e898",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06758664_79809a4c",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-29T10:21:49Z",
+      "side": 1,
+      "message": "Ack. I\u0027d actually expect the compiler to tail-call optimize this anyway.",
+      "parentUuid": "76f05620_4ab40dcb",
+      "revId": "8772fb7cb455cca5b159200fae7f46925987e898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
