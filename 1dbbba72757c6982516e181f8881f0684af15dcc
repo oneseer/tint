@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "234c5445_011bb1cc",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-29T18:09:12Z",
+      "side": 1,
+      "message": "nit: I would name this \"check_global_scope_only\" as \"check_global_scope\" gives me the impression that we\u0027ll check global scope _as_well_ as local.",
+      "range": {
+        "startLine": 288,
+        "startChar": 42,
+        "endLine": 288,
+        "endChar": 60
+      },
+      "revId": "1dbbba72757c6982516e181f8881f0684af15dcc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
