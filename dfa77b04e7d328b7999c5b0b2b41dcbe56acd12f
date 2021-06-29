@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42a3ef8e_bb715e5b",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-29T14:56:48Z",
+      "side": 1,
+      "message": "... I... don\u0027t know! I think I must\u0027ve thought that the code for a function call would be a child node in the AST, but this certainly not the case. I\u0027ll definitely fix this, thanks.",
+      "parentUuid": "526b5391_ad0e31cf",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 7
+      },
+      "revId": "dfa77b04e7d328b7999c5b0b2b41dcbe56acd12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "483f1318_0fda8f32",
         "filename": "src/writer/hlsl/generator_impl.h",
         "patchSetId": 3
@@ -189,6 +213,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ebbedb_18f0c68a",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-29T14:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc164e19_629855df",
+      "range": {
+        "startLine": 351,
+        "startChar": 7,
+        "endLine": 351,
+        "endChar": 28
+      },
+      "revId": "dfa77b04e7d328b7999c5b0b2b41dcbe56acd12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "217c702e_6d87e348",
@@ -212,6 +260,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b17631_d34caef5",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-29T14:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "217c702e_6d87e348",
+      "range": {
+        "startLine": 362,
+        "startChar": 7,
+        "endLine": 362,
+        "endChar": 31
+      },
+      "revId": "dfa77b04e7d328b7999c5b0b2b41dcbe56acd12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53a54298_71866718",
@@ -225,6 +297,30 @@
       "writtenOn": "2021-06-29T13:28:22Z",
       "side": 1,
       "message": "vector_assignments_in_loops_",
+      "range": {
+        "startLine": 412,
+        "startChar": 6,
+        "endLine": 412,
+        "endChar": 25
+      },
+      "revId": "dfa77b04e7d328b7999c5b0b2b41dcbe56acd12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "319bcb80_3bee093f",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-29T14:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53a54298_71866718",
       "range": {
         "startLine": 412,
         "startChar": 6,
