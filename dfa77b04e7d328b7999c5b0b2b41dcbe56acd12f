@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f086a001_677a3c5b",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T13:28:22Z",
+      "side": 1,
+      "message": "Why don\u0027t you use EmitType to a stringstream?",
+      "range": {
+        "startLine": 110,
+        "startChar": 12,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "dfa77b04e7d328b7999c5b0b2b41dcbe56acd12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b716c4_b56d5c9c",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T13:28:22Z",
+      "side": 1,
+      "message": "use UniqueIdentifier",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 1
+      },
+      "revId": "dfa77b04e7d328b7999c5b0b2b41dcbe56acd12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5225db2b_eca8e044",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T13:28:22Z",
+      "side": 1,
+      "message": "block-\u003eFindFirstParent\u003csem::LoopBlockStatement\u003e() ?",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 7
+      },
+      "revId": "dfa77b04e7d328b7999c5b0b2b41dcbe56acd12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483f1318_0fda8f32",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T13:28:22Z",
+      "side": 1,
+      "message": "nit: The method name is missing the loop aspect. \nI suggest FindVectorAssignmentsInLoops()",
+      "range": {
+        "startLine": 351,
+        "startChar": 7,
+        "endLine": 351,
+        "endChar": 28
+      },
+      "revId": "dfa77b04e7d328b7999c5b0b2b41dcbe56acd12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "217c702e_6d87e348",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T13:28:22Z",
+      "side": 1,
+      "message": "ditto EmitVectorAssignmentInLoopCall",
+      "range": {
+        "startLine": 362,
+        "startChar": 7,
+        "endLine": 362,
+        "endChar": 31
+      },
+      "revId": "dfa77b04e7d328b7999c5b0b2b41dcbe56acd12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a54298_71866718",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T13:28:22Z",
+      "side": 1,
+      "message": "vector_assignments_in_loops_",
+      "range": {
+        "startLine": 412,
+        "startChar": 6,
+        "endLine": 412,
+        "endChar": 25
+      },
+      "revId": "dfa77b04e7d328b7999c5b0b2b41dcbe56acd12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
