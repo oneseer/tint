@@ -16,6 +16,46 @@
       "message": "I managed to simplify it even further and got rid of `GetVectorAssignmentInLoopFuncNameFor` as well.",
       "revId": "38056e77a866e744de35827f0458b6ac525f45e1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7917bb0e_a6f160ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T20:25:09Z",
+      "side": 1,
+      "message": "Much cleaner. I think it can still be simplified further, but these are nits.",
+      "revId": "38056e77a866e744de35827f0458b6ac525f45e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5eafd03_a391a3df",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-29T20:25:09Z",
+      "side": 1,
+      "message": "GetOrCreate only calls the callback if the map doesn\u0027t already contain the key, so emit_function_once can be:\n\n    utils::GetOrCreate(vector_assignment_in_loop_funcs_, vec, [\u0026] {\n      std::ostringstream ss;\n      EmitType(ss, vec, tint::ast::StorageClass::kInvalid,\n              ast::Access::kUndefined, \"\");\n      auto func_name \u003d UniqueIdentifier(\"Set_\" + ss.str());\n\n      { // void Set_int2(inout int2 vec, int idx, vec2 val) {\n        auto out \u003d line();\n        out \u003c\u003c \"void \" \u003c\u003c func_name \u003c\u003c \"(inout \";\n        EmitType(out, vec, ast::StorageClass::kInvalid, ast::Access::kUndefined, \"\");\n        out \u003c\u003c \" vec, int idx, \";\n        EmitType(out, vec-\u003etype(), ast::StorageClass::kInvalid,\n            ast::Access::kUndefined, \"\");\n        out \u003c\u003c \" val) {\";\n      }\n      {\n        ScopedIndent si(this);\n        line() \u003c\u003c \"switch(idx) {\";\n        {\n          ScopedIndet si2(this);\n          for (size_t i \u003d 0; i \u003c vec-\u003esize(); ++i) {\n            auto si \u003d std::to_string(i);\n            line() \u003c\u003c \"case \" + si + \": vec[\" + si + \"] \u003d val; break;\";\n          }\n        }\n        line() \u003c\u003c \"}\";\n      }\n      line() \u003c\u003c \"}\";\n\n      return func_name;\n    });\n\n\n\nI think this is fine to inline in the single callsite of emit_function_once (L249)\n\nNote, my example uses line() instead of \"\\n\", and ScopedIndents instead of literal indentation. Your version is more compact, but doesn\u0027t really fit with the rest of the file.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 4
+      },
+      "revId": "38056e77a866e744de35827f0458b6ac525f45e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
