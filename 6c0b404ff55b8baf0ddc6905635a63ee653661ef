@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84cbfcc8_11a2e3ac",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-30T15:31:39Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think it does assume this (and the previous sentence says it\u0027s a no-op).",
+      "range": {
+        "startLine": 472,
+        "startChar": 2,
+        "endLine": 472,
+        "endChar": 64
+      },
+      "revId": "6c0b404ff55b8baf0ddc6905635a63ee653661ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226ef2da_fa765031",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-30T15:31:39Z",
+      "side": 1,
+      "message": "Nit: As above, this isn\u0027t accurate.",
+      "range": {
+        "startLine": 479,
+        "startChar": 2,
+        "endLine": 479,
+        "endChar": 64
+      },
+      "revId": "6c0b404ff55b8baf0ddc6905635a63ee653661ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
