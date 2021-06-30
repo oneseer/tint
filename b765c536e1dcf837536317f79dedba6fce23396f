@@ -97,6 +97,24 @@
       "message": "Changes to this file LGTM assuming the 3 is the sampleIndex for multisampled textures.",
       "revId": "b765c536e1dcf837536317f79dedba6fce23396f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf82d7fa_df8ccfe5",
+        "filename": "src/writer/hlsl/generator_impl_intrinsic_texture_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-30T08:38:28Z",
+      "side": 1,
+      "message": "Correct: https://dawn.googlesource.com/tint/+/refs/heads/main/src/ast/intrinsic_texture_helper_test.cc#1808",
+      "parentUuid": "414f03f6_3ceeaf33",
+      "revId": "b765c536e1dcf837536317f79dedba6fce23396f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
