@@ -106,6 +106,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ffd9cb_f46c6bed",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-30T09:15:11Z",
+      "side": 1,
+      "message": "pack_level_in_coords will pack the provided level, if there\u0027s a level argument, or 0 if there is not.\nAs setting pack_level_in_coords to true will pack *something*, and HLSL does not expect a level packed in coords, we cannot remove this conditional.",
+      "parentUuid": "1a7b4d9a_3498efe1",
+      "range": {
+        "startLine": 1573,
+        "startChar": 8,
+        "endLine": 1573,
+        "endChar": 28
+      },
+      "revId": "b765c536e1dcf837536317f79dedba6fce23396f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "414f03f6_3ceeaf33",
