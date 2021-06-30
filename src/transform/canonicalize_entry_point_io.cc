@@ -70,7 +70,7 @@ void CanonicalizeEntryPointIO::Run(CloneContext& ctx,
   if (cfg == nullptr) {
     ctx.dst->Diagnostics().add_error(
         diag::System::Transform,
-        "missing transform data for CanonicalizeEntryPointIO");
+        "missing transform data for " + std::string(TypeInfo().name));
     return;
   }
 

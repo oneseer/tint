@@ -844,8 +844,7 @@ Renamer::Config::Config(Target t) : target(t) {}
 Renamer::Config::Config(const Config&) = default;
 Renamer::Config::~Config() = default;
 
-Renamer::Renamer() : deprecated_cfg_(Target::kAll) {}
-Renamer::Renamer(const Config& config) : deprecated_cfg_(config) {}
+Renamer::Renamer() = default;
 Renamer::~Renamer() = default;
 
 Output Renamer::Run(const Program* in, const DataMap& inputs) {
@@ -883,7 +882,10 @@ Output Renamer::Run(const Program* in, const DataMap& inputs) {
 
   auto* cfg = inputs.Get<Config>();
   if (!cfg) {
-    cfg = &deprecated_cfg_;
+    ctx.dst->Diagnostics().add_error(
+        diag::System::Transform,
+        "missing transform data for " + std::string(TypeInfo().name));
+    return Output(Program(std::move(out)));
   }
 
   ctx.ReplaceAll([&](Symbol sym_in) {
