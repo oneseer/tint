@@ -33,6 +33,24 @@
       "message": "Isn\u0027t it a bit weird that the global private variable is declared inside the function? How does it become visible to other functions?",
       "revId": "7a1d20d90d9d49c727eedef2d3a558b5e5af0a72",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfca21c8_2c66d7a6",
+        "filename": "test/var/initialization/private/struct.wgsl.expected.msl",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-30T15:35:27Z",
+      "side": 1,
+      "message": "In metal only constants can be global variables. We instead have to pass these down as pointer parameters.\nExample: https://dawn.googlesource.com/tint/+/f24b37e12257dfff75f6f95fcc0c252340720468/test/var/workgroup.wgsl.expected.msl",
+      "parentUuid": "2f4a3807_4a4a072a",
+      "revId": "7a1d20d90d9d49c727eedef2d3a558b5e5af0a72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
