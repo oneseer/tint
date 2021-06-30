@@ -68,6 +68,24 @@
       "message": "This looks great, but is there not a cost to always calling clamp? If the argument is a literal, couldn\u0027t we at least validate that it\u0027s \u003e 0, in which case, emit `min(val, textureDimensions(val))`? Is it possible to know the texture dimensions and avoid clamping altogether?",
       "revId": "d8a6c8cb8991e0acca773eb3fa08105c71945419",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b743e5_bc19778e",
+        "filename": "src/transform/robustness.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-30T14:08:11Z",
+      "side": 1,
+      "message": "You\u0027re asking for constant folding, which does not belong here.\n\n\u003e This looks great, but is there not a cost to always calling clamp? \n\nWe know that FXC, DXC and Metal all implement fairly aggressive constant folding, so, *if the compiler is working correctly*, no, there should be no cost. I do not believe we run SPIR-V opt in dawn on our generated SPIR-V, but again, the ISA-level code will be fairly aggressively optimized.\n\n\u003e Is it possible to know the texture dimensions and avoid clamping altogether?\n\nAgain, this type of optimization does not belong here, especially for something that is written for security purposes.",
+      "parentUuid": "6b4775b3_b197261d",
+      "revId": "d8a6c8cb8991e0acca773eb3fa08105c71945419",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
