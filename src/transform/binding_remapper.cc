@@ -46,7 +46,7 @@ void BindingRemapper::Run(CloneContext& ctx, const DataMap& inputs, DataMap&) {
   if (!remappings) {
     ctx.dst->Diagnostics().add_error(
         diag::System::Transform,
-        "BindingRemapper did not find the remapping data");
+        "missing transform data for " + std::string(TypeInfo().name));
     return;
   }
 
