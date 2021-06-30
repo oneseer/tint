@@ -1436,6 +1436,9 @@ bool FunctionEmitter::EmitBody() {
   if (!RegisterSpecialBuiltInVariables()) {
     return false;
   }
+  if (!RegisterInvalidPointerRoots()) {
+    return false;
+  }
   if (!RegisterLocallyDefinedValues()) {
     return false;
   }
@@ -2525,6 +2528,9 @@ TypedExpression FunctionEmitter::MakeExpression(uint32_t id) {
                              create<ast::IdentifierExpression>(
                                  Source{}, builder_.Symbols().Register(name))};
     }
+    case SkipReason::kInvalidPointer:
+      Fail() << "unhandled use of invalid pointer with ID: " << id;
+      return {};
   }
   auto type_it = identifier_types_.find(id);
   if (type_it != identifier_types_.end()) {
@@ -3581,6 +3587,9 @@ bool FunctionEmitter::EmitStatement(const spvtools::opt::Instruction& inst) {
           }
           TINT_ASSERT(Reader, lhs.type);
           break;
+        case SkipReason::kInvalidPointer:
+          // Don't emit the store.
+          return true;
         default:
           break;
       }
@@ -3635,6 +3644,14 @@ bool FunctionEmitter::EmitStatement(const spvtools::opt::Instruction& inst) {
           auto expr = TypedExpression{loaded_type, id_expr};
           return EmitConstDefinition(inst, expr);
         }
+        case SkipReason::kInvalidPointer: {
+          // Instead of propagating skips through the result, pretend
+          // the result is a zero value.
+          auto* loaded_type = parser_impl_.ConvertType(inst.type_id());
+          auto expr = TypedExpression{loaded_type,
+                                      parser_impl_.MakeNullValue(loaded_type)};
+          return EmitConstDefinition(inst, expr);
+        }
         default:
           break;
       }
@@ -3657,6 +3674,14 @@ bool FunctionEmitter::EmitStatement(const spvtools::opt::Instruction& inst) {
     }
 
     case SpvOpCopyMemory: {
+      const auto lhs_id = inst.GetSingleWordInOperand(0);
+      const auto rhs_id = inst.GetSingleWordInOperand(1);
+      if (GetSkipReason(lhs_id) == SkipReason::kInvalidPointer ||
+          GetSkipReason(rhs_id) == SkipReason::kInvalidPointer) {
+        // Skip the copy.
+        return true;
+      }
+
       // Generate an assignment.
       auto lhs = MakeOperand(inst, 0);
       auto rhs = MakeOperand(inst, 1);
@@ -4027,7 +4052,8 @@ TypedExpression FunctionEmitter::MakeAccessChain(
   const auto base_id = inst.GetSingleWordInOperand(0);
   const auto base_skip = GetSkipReason(base_id);
   if (base_skip != SkipReason::kDontSkip) {
-    // This can occur for AccessChain with no indices.
+    // This can occur for AccessChain with no indices, or where the base
+    // pointer is an invalid memory reference.
     GetDefInfo(inst.result_id())->skip = base_skip;
     return {};
   }
@@ -4479,6 +4505,34 @@ bool FunctionEmitter::RegisterSpecialBuiltInVariables() {
   return true;
 }
 
+bool FunctionEmitter::RegisterInvalidPointerRoots() {
+  size_t index = def_info_.size();
+  auto save_as_invalid = [&](const spvtools::opt::Instruction& def_inst) {
+    const auto id = def_inst.result_id();
+    def_info_[id] = std::make_unique<DefInfo>(def_inst, 0, index);
+    ++index;
+    auto& def = def_info_[id];
+    def->skip = SkipReason::kInvalidPointer;
+  };
+
+  for (const auto& type_value : ir_context_.module()->types_values()) {
+    if (const auto* type = type_mgr_->GetType(type_value.type_id())) {
+      if (!type->AsPointer()) {
+        continue;
+      }
+      switch (type_value.opcode()) {
+        case SpvOpUndef:
+        case SpvOpConstantNull:
+          save_as_invalid(type_value);
+          break;
+        default:
+          break;
+      }
+    }
+  }
+  return true;
+}
+
 bool FunctionEmitter::RegisterLocallyDefinedValues() {
   // Create a DefInfo for each value definition in this function.
   size_t index = def_info_.size();
@@ -4509,6 +4563,10 @@ bool FunctionEmitter::RegisterLocallyDefinedValues() {
           }
           switch (inst.opcode()) {
             case SpvOpUndef:
+              // Keep the default decision based on the result type.
+              // But remember that this is an invalid root.
+              info->skip = SkipReason::kInvalidPointer;
+              break;
             case SpvOpVariable:
               // Keep the default decision based on the result type.
               break;
@@ -4595,9 +4653,33 @@ void FunctionEmitter::FindValuesNeedingNamedOrHoistedDefinition() {
     const auto block_pos = block_info->pos;
     for (const auto& inst : *(block_info->basic_block)) {
       // Update bookkeeping for locally-defined IDs used by this instruction.
-      inst.ForEachInId([this, block_pos, block_info](const uint32_t* id_ptr) {
+      // Also propagate invalid-pointer info from input pointers to results.
+      inst.ForEachInId([this, &inst, block_pos,
+                        block_info](const uint32_t* id_ptr) {
         auto* def_info = GetDefInfo(*id_ptr);
         if (def_info) {
+          // Propagate invalid pointer info from operands to result.
+          if (def_info->skip == SkipReason::kInvalidPointer) {
+            switch (inst.opcode()) {
+              // These are the only instructions that take a logical pointer and
+              // produce a logical pointer.
+              case SpvOpAccessChain:
+              case SpvOpInBoundsAccessChain:
+              case SpvOpCopyObject:
+                GetDefInfo(inst.result_id())->skip =
+                    SkipReason::kInvalidPointer;
+                // Since instructions producing an invalid pointer won't result
+                // in emitted code, don't update usage info for other
+                // parameters. For these instructions, the pointer operand
+                // always comes first, so we'll process the pointer parameter
+                // before updating usage bookkeeping for their remaining
+                // operands.
+                return;
+              default:
+                break;
+            }
+          }
+
           // Update usage count.
           def_info->num_uses++;
           // Update usage span.

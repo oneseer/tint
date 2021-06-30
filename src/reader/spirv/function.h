@@ -221,6 +221,11 @@ enum class SkipReason {
   /// `kSampleMaskOutBuiltinPointer`: the value is a pointer to the SampleMask
   /// builtin output variable.
   kSampleMaskOutBuiltinPointer,
+
+  /// `kInvalidPointer`: the pointer is known to be an invalid reference, either
+  /// directly or indirectly computed from an OpUndef or OpConstantNull base
+  /// pointer.
+  kInvalidPointer,
 };
 
 /// Bookkeeping info for a SPIR-V ID defined in the function, or some
@@ -331,6 +336,9 @@ inline std::ostream& operator<<(std::ostream& o, const DefInfo& di) {
       break;
     case SkipReason::kSampleMaskOutBuiltinPointer:
       o << " skip:samplemaskout_pointer";
+      break;
+    case SkipReason::kInvalidPointer:
+      o << " skip:invalid_pointer";
       break;
   }
   o << "}";
@@ -546,6 +554,12 @@ class FunctionEmitter {
   /// Populates the `def_info_` mapping for such IDs.
   /// @returns false on failure
   bool RegisterSpecialBuiltInVariables();
+
+  /// Creates a DefInfo record for each module-scope pointer value that is
+  /// not an OpVariable. These are invalid to dereference.
+  /// Populates the `def_info_` mapping with basic results for such IDs.
+  /// @returns false on failure
+  bool RegisterInvalidPointerRoots();
 
   /// Creates a DefInfo record for each locally defined SPIR-V ID.
   /// Populates the `def_info_` mapping with basic results for such IDs.
