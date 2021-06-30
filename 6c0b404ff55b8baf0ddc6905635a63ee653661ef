@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e881bec7_7caf33aa",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-30T19:16:07Z",
+      "side": 1,
+      "message": "Right, the code happens to work if there are multiple location decorations. But that\u0027s an accident. It could have returned inside the body.\nI prefer to keep this narrow contract.\nWGSL has a rule that an attribute can only appear once, so it\u0027s already going to be an error if the original code violates the contract.",
+      "parentUuid": "84cbfcc8_11a2e3ac",
+      "range": {
+        "startLine": 472,
+        "startChar": 2,
+        "endLine": 472,
+        "endChar": 64
+      },
+      "revId": "6c0b404ff55b8baf0ddc6905635a63ee653661ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "226ef2da_fa765031",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-30T15:31:39Z",
       "side": 1,
       "message": "Nit: As above, this isn\u0027t accurate.",
+      "range": {
+        "startLine": 479,
+        "startChar": 2,
+        "endLine": 479,
+        "endChar": 64
+      },
+      "revId": "6c0b404ff55b8baf0ddc6905635a63ee653661ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d94841b2_e9535839",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-30T19:16:07Z",
+      "side": 1,
+      "message": "This one returns as soon as it finds and replaces the first location decoration.  It doesn\u0027t touch any that may exist later. \nSo I prefer to keep this comment. It narrows the contract.",
+      "parentUuid": "226ef2da_fa765031",
       "range": {
         "startLine": 479,
         "startChar": 2,
