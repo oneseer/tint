@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "616f3f8e_2e094fe9",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-30T08:37:11Z",
+      "side": 1,
+      "message": "The multi-sampled textures do not expect the level in coords:\n\nhttps://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/sm5-object-texture2dms-load\nhttps://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/sm5-object-texture2dmsarray-load\n\nThey do not appear to support levels at all.",
+      "parentUuid": "04d4776f_69e757cf",
+      "range": {
+        "startLine": 1573,
+        "startChar": 8,
+        "endLine": 1573,
+        "endChar": 28
+      },
+      "revId": "b765c536e1dcf837536317f79dedba6fce23396f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "414f03f6_3ceeaf33",
