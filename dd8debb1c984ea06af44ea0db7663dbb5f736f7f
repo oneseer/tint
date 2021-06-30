@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "dd8debb1c984ea06af44ea0db7663dbb5f736f7f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab224d9_05b5f114",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-30T18:30:43Z",
+      "side": 1,
+      "message": "Nit: Kokoro will probably complain that ast_type is not the right parameter name.",
+      "revId": "dd8debb1c984ea06af44ea0db7663dbb5f736f7f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82962238_612c3528",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-30T18:30:43Z",
+      "side": 1,
+      "message": "This is the correct default for floating point types, but for integers the interpolation is always (Flat, None).\n\nMight not matter for Dawn since it may just ignore the interpolation for integers, but probably worth fixing anyway.",
+      "revId": "dd8debb1c984ea06af44ea0db7663dbb5f736f7f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
