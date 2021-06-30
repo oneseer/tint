@@ -1,10 +1,239 @@
-SKIP: FAILED
+#include <metal_stdlib>
 
-../src/ast/array_accessor_expression.cc:29 internal compiler error: TINT_ASSERT(array_)
-********************************************************************
-*  The tint shader compiler has encountered an unexpected error.   *
-*                                                                  *
-*  Please help us fix this issue by submitting a bug report at     *
-*  crbug.com/tint with the source program that triggered the bug.  *
-********************************************************************
+using namespace metal;
+struct buf0 {
+  /* 0x0000 */ packed_float2 resolution;
+};
+struct tint_array_wrapper {
+  int arr[256];
+};
+struct main_out {
+  float4 x_GLF_color_1;
+};
+struct tint_symbol_2 {
+  float4 x_GLF_color_1 [[color(0)]];
+};
+
+void main_1(constant buf0& x_17, thread float4* const tint_symbol_5, thread int2* const tint_symbol_6, thread float4* const tint_symbol_7) {
+  tint_array_wrapper map = {};
+  bool x_51 = false;
+  int x_448_phi = 0;
+  int2 x_623_phi = 0;
+  bool x_500_phi = false;
+  int x_449_phi = 0;
+  bool x_501_phi = false;
+  switch(0u) {
+    default: {
+      float4 const x_13 = *(tint_symbol_5);
+      float2 const x_22 = x_17.resolution;
+      float2 const x_23 = (float2(x_13.x, x_13.y) / x_22);
+      int const x_34 = int((x_23.x * 16.0f));
+      int const x_757_save = select(0, 1, (as_type<uint>(0) <= 1u));
+      int const x_39 = int((16.0f * x_23.y));
+      x_448_phi = 0;
+      while (true) {
+        int x_61 = 0;
+        int const x_448 = x_448_phi;
+        x_51 = (x_448 < as_type<int>(256u));
+        if (x_51) {
+        } else {
+          break;
+        }
+        {
+          map.arr[x_448] = 0;
+          uint const x_762_save = select(0u, 3u, (as_type<uint>(0) <= as_type<uint>(3)));
+          x_61 = as_type<int>((1u + as_type<uint>(x_448)));
+          x_448_phi = x_61;
+        }
+      }
+      int const x_767_save = select(141, 255, (as_type<uint>(141) <= as_type<uint>(255)));
+      x_623_phi = int2(0, 0);
+      x_500_phi = true;
+      x_449_phi = 0;
+      int2 x_623 = 0;
+      int x_449 = 0;
+      bool x_91 = false;
+      bool x_111 = false;
+      int x_116 = 0;
+      bool x_132 = false;
+      int x_137 = 0;
+      bool x_152 = false;
+      int x_157 = 0;
+      int2 x_642 = 0;
+      bool x_479 = false;
+      bool x_92_phi = false;
+      bool x_112_phi = false;
+      int x_454_phi = 0;
+      bool x_133_phi = false;
+      int x_456_phi = 0;
+      bool x_153_phi = false;
+      int x_457_phi = 0;
+      int2 x_642_phi = 0;
+      bool x_479_phi = false;
+      int x_477_phi = 0;
+      int2 x_644_phi = 0;
+      int x_529_phi = 0;
+      bool x_478_phi = false;
+      x_623 = x_623_phi;
+      bool const x_500 = x_500_phi;
+      x_449 = x_449_phi;
+      x_501_phi = false;
+      if (true) {
+        int const x_73 = (1 + as_type<int>(x_449));
+        int const x_76 = x_623.x;
+        bool const x_77 = (x_76 > as_type<int>(0u));
+        x_92_phi = x_77;
+        if (x_77) {
+          int const x_90 = map.arr[((x_76 - as_type<int>(2u)) + as_type<int>((16u * as_type<uint>(x_623.y))))];
+          x_91 = (x_90 == as_type<int>(0u));
+          x_92_phi = x_91;
+        }
+        bool const x_92 = x_92_phi;
+        int const x_551 = select(1, 0, x_92);
+        int const x_98 = x_623.y;
+        bool const x_99 = (x_98 > as_type<int>(0u));
+        x_112_phi = x_99;
+        if (x_99) {
+          int const x_775_save = select(0, 1, (0u <= as_type<uint>(1)));
+          int const x_776 = map.arr[x_767_save];
+          int const x_110 = map.arr[(x_76 + ((x_98 - as_type<int>(2u)) * as_type<int>(16u)))];
+          x_111 = (x_110 == as_type<int>(0u));
+          x_112_phi = x_111;
+        }
+        bool const x_112 = x_112_phi;
+        x_454_phi = x_551;
+        if (x_112) {
+          x_116 = (x_551 + as_type<int>(1u));
+          float2 const x_782 = x_17.resolution;
+          x_454_phi = x_116;
+        }
+        int const x_454 = x_454_phi;
+        bool const x_120 = (x_76 < as_type<int>(14u));
+        x_133_phi = x_120;
+        if (x_120) {
+          int const x_784 = (*(tint_symbol_6))[x_757_save];
+          int const x_131 = map.arr[((x_98 * as_type<int>(16u)) + (x_76 + 2))];
+          x_132 = (0u == as_type<uint>(x_131));
+          int const x_787_save = select(0, 1, (as_type<uint>(0) <= as_type<uint>(1)));
+          x_133_phi = x_132;
+        }
+        bool const x_133 = x_133_phi;
+        x_456_phi = x_454;
+        if (x_133) {
+          uint const x_790_save = select(1u, 1u, (as_type<uint>(1) <= 1u));
+          x_137 = (x_454 + as_type<int>(1u));
+          uint const x_791_save = select(1u, 3u, (as_type<uint>(1) <= as_type<uint>(3)));
+          x_456_phi = x_137;
+        }
+        int const x_456 = x_456_phi;
+        bool const x_140 = (x_98 < as_type<int>(14u));
+        x_153_phi = x_140;
+        if (x_140) {
+          int const x_151 = map.arr[(x_76 + as_type<int>((16u * as_type<uint>(as_type<int>((2u + as_type<uint>(x_98)))))))];
+          x_152 = (0u == as_type<uint>(x_151));
+          int const x_792 = (*(tint_symbol_6))[x_757_save];
+          x_153_phi = x_152;
+        }
+        bool const x_153 = x_153_phi;
+        int const x_795_save = select(0, 1, (0u <= 1u));
+        x_457_phi = x_456;
+        if (x_153) {
+          x_157 = (x_456 + 1);
+          x_457_phi = x_157;
+        }
+        int const x_457 = x_457_phi;
+        int const x_798_save = select(0, 1, (as_type<uint>(0) <= 1u));
+        x_642_phi = x_623;
+        x_479_phi = false;
+        x_477_phi = 0;
+        while (true) {
+          int x_199 = 0;
+          int2 x_643_phi = 0;
+          int x_526_phi = 0;
+          bool x_545_phi = false;
+          x_642 = x_642_phi;
+          x_479 = x_479_phi;
+          int const x_477 = x_477_phi;
+          if ((x_477 < as_type<int>(8u))) {
+          } else {
+            break;
+          }
+          x_643_phi = x_642;
+          x_526_phi = 0;
+          x_545_phi = x_479;
+          int2 x_643 = 0;
+          int x_526 = 0;
+          bool x_545 = false;
+          int2 x_646_phi = 0;
+          x_643 = x_643_phi;
+          x_526 = x_526_phi;
+          x_545 = x_545_phi;
+          if ((x_526 < 8)) {
+            int const x_803_save = select(1, 1, (as_type<uint>(1) <= 1u));
+            int const x_180 = as_type<int>((2u * as_type<uint>(x_526)));
+            int const x_807_save = select(1, 3, (1u <= as_type<uint>(3)));
+            int const x_811_save = select(33, 255, (33u <= as_type<uint>(255)));
+            int const x_812 = map.arr[x_767_save];
+            int const x_186 = map.arr[(x_180 + (32 * x_477))];
+            bool const x_187 = (x_186 == as_type<int>(0u));
+            x_646_phi = x_643;
+            if (x_187) {
+              int2 x_568_1 = x_643;
+              x_568_1.x = x_180;
+              int2 const x_568 = x_568_1;
+              int const x_815_save = select(1, 3, (as_type<uint>(1) <= as_type<uint>(3)));
+              int2 x_570_1 = x_568;
+              x_570_1.y = (x_477 * as_type<int>(2u));
+              int2 const x_570 = x_570_1;
+              x_646_phi = int2(0, 0);
+            }
+            int2 const x_646 = x_646_phi;
+            bool const x_552 = select(true, x_545, x_187);
+          }
+          {
+            x_199 = (1 + x_477);
+            x_642_phi = x_643;
+            x_479_phi = x_545;
+            x_477_phi = x_199;
+          }
+        }
+        uint const x_818_save = select(0u, 1u, (as_type<uint>(0) <= as_type<uint>(1)));
+        int const x_820 = (*(tint_symbol_6))[x_757_save];
+        map.arr[(x_642.x + (16 * x_642.y))] = 1;
+        x_644_phi = x_642;
+        x_529_phi = x_73;
+        x_478_phi = x_479;
+        int2 const x_644 = x_644_phi;
+        int const x_529 = x_529_phi;
+        bool const x_478 = x_478_phi;
+        uint const x_823_save = select(0u, 1u, (0u <= as_type<uint>(1)));
+        int const x_430 = map.arr[((x_39 * 16) + x_34)];
+        bool const x_431 = (x_430 == as_type<int>(1u));
+        if (x_51) {
+          *(tint_symbol_7) = float4(1.0f, 1.0f, 1.0f, 1.0f);
+          uint const x_826_save = select(0u, 3u, (as_type<uint>(0) <= 3u));
+        }
+        x_501_phi = false;
+      }
+      bool const x_501 = x_501_phi;
+      if (x_501) {
+        break;
+      }
+      *(tint_symbol_7) = float4(0.0f, 0.0f, 0.0f, 1.0f);
+      break;
+    }
+  }
+  return;
+}
+
+fragment tint_symbol_2 tint_symbol(float4 gl_FragCoord_param [[position]], constant buf0& x_17 [[buffer(0)]]) {
+  thread float4 tint_symbol_8 = 0.0f;
+  thread int2 tint_symbol_9 = int2(0, 0);
+  thread float4 tint_symbol_10 = 0.0f;
+  tint_symbol_8 = gl_FragCoord_param;
+  main_1(x_17, &(tint_symbol_8), &(tint_symbol_9), &(tint_symbol_10));
+  main_out const tint_symbol_3 = {.x_GLF_color_1=tint_symbol_10};
+  tint_symbol_2 const tint_symbol_4 = {.x_GLF_color_1=tint_symbol_3.x_GLF_color_1};
+  return tint_symbol_4;
+}
 

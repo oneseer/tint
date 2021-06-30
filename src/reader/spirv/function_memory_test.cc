@@ -1280,12 +1280,11 @@ Return{}
 }
 
 TEST_F(SpvParserMemoryTest, DISABLED_RemapStorageBuffer_ThroughFunctionCall) {
-  // TODO(dneto): Blocked on OpFunctionCall support.
-  // We might need this for passing pointers into atomic builtins.
+  // WGSL does not support pointer-to-storage-buffer as function parameter
 }
 TEST_F(SpvParserMemoryTest,
        DISABLED_RemapStorageBuffer_ThroughFunctionParameter) {
-  // TODO(dneto): Blocked on OpFunctionCall support.
+  // WGSL does not support pointer-to-storage-buffer as function parameter
 }
 
 std::string RuntimeArrayPreamble() {
@@ -1357,6 +1356,349 @@ TEST_F(SpvParserMemoryTest, ArrayLength) {
   }
 }
 )")) << body_str;
+}
+
+std::string InvalidPointerPreamble() {
+  return R"(
+OpCapability Shader
+OpMemoryModel Logical Simple
+OpEntryPoint Fragment %main "main"
+OpExecutionMode %main OriginUpperLeft
+
+%uint = OpTypeInt 32 0
+%ptr_ty = OpTypePointer Function %uint
+
+  %void = OpTypeVoid
+%voidfn = OpTypeFunction %void
+)";
+}
+
+TEST_F(SpvParserMemoryTest, InvalidPointer_Undef_ModuleScope_NoGeneratedCode) {
+  // CopyObject, AccessChain, InBoundsAccessChain generate no code.
+  const std::string assembly = InvalidPointerPreamble() + R"(
+ %ptr = OpUndef %ptr_ty
+
+  %main = OpFunction %void None %voidfn
+ %entry = OpLabel
+     %1 = OpCopyObject %ptr_ty %ptr
+     %2 = OpAccessChain %ptr_ty %ptr
+     %3 = OpInBoundsAccessChain %ptr_ty %ptr
+; now show the invalid pointer propagates
+     %10 = OpCopyObject %ptr_ty %1
+     %20 = OpAccessChain %ptr_ty %2
+     %30 = OpInBoundsAccessChain %ptr_ty %3
+          OpReturn
+          OpFunctionEnd
+)";
+  auto p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModule()) << assembly;
+  const auto got = p->program().to_str();
+  const std::string expected = R"(Module{
+  Function main_1 -> __void
+  ()
+  {
+    Return{}
+  }
+  Function main -> __void
+  StageDecoration{fragment}
+  ()
+  {
+    Call[not set]{
+      Identifier[not set]{main_1}
+      (
+      )
+    }
+  }
+}
+)";
+  EXPECT_EQ(got, expected) << got;
+}
+
+TEST_F(SpvParserMemoryTest,
+       InvalidPointer_Undef_FunctionScope_NoGeneratedCode) {
+  // CopyObject, AccessChain, InBoundsAccessChain generate no code.
+  const std::string assembly = InvalidPointerPreamble() + R"(
+
+  %main = OpFunction %void None %voidfn
+ %entry = OpLabel
+   %ptr = OpUndef %ptr_ty
+     %1 = OpCopyObject %ptr_ty %ptr
+     %2 = OpAccessChain %ptr_ty %ptr
+     %3 = OpInBoundsAccessChain %ptr_ty %ptr
+; now show the invalid pointer propagates
+     %10 = OpCopyObject %ptr_ty %1
+     %20 = OpAccessChain %ptr_ty %2
+     %30 = OpInBoundsAccessChain %ptr_ty %3
+          OpReturn
+          OpFunctionEnd
+)";
+  auto p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModule()) << assembly;
+  const auto got = p->program().to_str();
+  const std::string expected = R"(Module{
+  Function main_1 -> __void
+  ()
+  {
+    Return{}
+  }
+  Function main -> __void
+  StageDecoration{fragment}
+  ()
+  {
+    Call[not set]{
+      Identifier[not set]{main_1}
+      (
+      )
+    }
+  }
+}
+)";
+  EXPECT_EQ(got, expected) << got;
+}
+
+TEST_F(SpvParserMemoryTest, InvalidPointer_ConstantNull_NoGeneratedCode) {
+  // OpConstantNull on logical pointer requires variable-pointers, which
+  // is not (yet) supported by WGSL features. But handle it anyway.
+  // CopyObject, AccessChain, InBoundsAccessChain generate no code.
+  const std::string assembly = InvalidPointerPreamble() + R"(
+ %ptr = OpConstantNull %ptr_ty
+
+  %main = OpFunction %void None %voidfn
+ %entry = OpLabel
+     %1 = OpCopyObject %ptr_ty %ptr
+     %2 = OpAccessChain %ptr_ty %ptr
+     %3 = OpInBoundsAccessChain %ptr_ty %ptr
+; now show the invalid pointer propagates
+     %10 = OpCopyObject %ptr_ty %1
+     %20 = OpAccessChain %ptr_ty %2
+     %30 = OpInBoundsAccessChain %ptr_ty %3
+          OpReturn
+          OpFunctionEnd
+)";
+  auto p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModule()) << assembly << p->error();
+  const auto got = p->program().to_str();
+  const std::string expected = R"(Module{
+  Function main_1 -> __void
+  ()
+  {
+    Return{}
+  }
+  Function main -> __void
+  StageDecoration{fragment}
+  ()
+  {
+    Call[not set]{
+      Identifier[not set]{main_1}
+      (
+      )
+    }
+  }
+}
+)";
+  EXPECT_EQ(got, expected) << got;
+}
+
+TEST_F(SpvParserMemoryTest, InvalidPointer_Undef_LoadYieldsZero) {
+  const std::string assembly = InvalidPointerPreamble() + R"(
+ %ptr = OpUndef %ptr_ty
+
+  %main = OpFunction %void None %voidfn
+ %entry = OpLabel
+     %1 = OpLoad %uint %ptr
+          OpReturn
+          OpFunctionEnd
+)";
+  auto p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModule()) << assembly;
+  const auto got = p->program().to_str();
+  const std::string expected = R"(Module{
+  Function main_1 -> __void
+  ()
+  {
+    VariableDeclStatement{
+      VariableConst{
+        x_1
+        none
+        undefined
+        __u32
+        {
+          ScalarConstructor[not set]{0u}
+        }
+      }
+    }
+    Return{}
+  }
+  Function main -> __void
+  StageDecoration{fragment}
+  ()
+  {
+    Call[not set]{
+      Identifier[not set]{main_1}
+      (
+      )
+    }
+  }
+}
+)";
+  EXPECT_EQ(got, expected) << got;
+}
+
+TEST_F(SpvParserMemoryTest, InvalidPointer_Undef_StoreSkipped) {
+  const std::string assembly = InvalidPointerPreamble() + R"(
+ %ptr = OpUndef %ptr_ty
+ %uint_0 = OpConstant %uint 0
+
+  %main = OpFunction %void None %voidfn
+ %entry = OpLabel
+          OpStore %ptr %uint_0
+          OpReturn
+          OpFunctionEnd
+)";
+  auto p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModule()) << assembly;
+  const auto got = p->program().to_str();
+  const std::string expected = R"(Module{
+  Function main_1 -> __void
+  ()
+  {
+    Return{}
+  }
+  Function main -> __void
+  StageDecoration{fragment}
+  ()
+  {
+    Call[not set]{
+      Identifier[not set]{main_1}
+      (
+      )
+    }
+  }
+}
+)";
+  EXPECT_EQ(got, expected) << got;
+}
+
+TEST_F(SpvParserMemoryTest, InvalidPointer_Undef_CopyMemorySkipped_InvalidSrc) {
+  const std::string assembly = InvalidPointerPreamble() + R"(
+ %ptr = OpUndef %ptr_ty
+ %uint_0 = OpConstant %uint 0
+
+  %main = OpFunction %void None %voidfn
+ %entry = OpLabel
+%10 = OpVariable %ptr_ty Function
+          OpCopyMemory %ptr %10
+          OpReturn
+          OpFunctionEnd
+)";
+  auto p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModule()) << assembly;
+  const auto got = p->program().to_str();
+  const std::string expected = R"(Module{
+  Function main_1 -> __void
+  ()
+  {
+    VariableDeclStatement{
+      Variable{
+        x_10
+        none
+        undefined
+        __u32
+      }
+    }
+    Return{}
+  }
+  Function main -> __void
+  StageDecoration{fragment}
+  ()
+  {
+    Call[not set]{
+      Identifier[not set]{main_1}
+      (
+      )
+    }
+  }
+}
+)";
+  EXPECT_EQ(got, expected) << got;
+}
+
+TEST_F(SpvParserMemoryTest,
+       InvalidPointer_Undef_CopyMemorySkipped_InvalidDest) {
+  const std::string assembly = InvalidPointerPreamble() + R"(
+ %ptr = OpUndef %ptr_ty
+ %uint_0 = OpConstant %uint 0
+
+  %main = OpFunction %void None %voidfn
+ %entry = OpLabel
+%10 = OpVariable %ptr_ty Function
+          OpCopyMemory %10 %ptr
+          OpReturn
+          OpFunctionEnd
+)";
+  auto p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModule()) << assembly;
+  const auto got = p->program().to_str();
+  const std::string expected = R"(Module{
+  Function main_1 -> __void
+  ()
+  {
+    VariableDeclStatement{
+      Variable{
+        x_10
+        none
+        undefined
+        __u32
+      }
+    }
+    Return{}
+  }
+  Function main -> __void
+  StageDecoration{fragment}
+  ()
+  {
+    Call[not set]{
+      Identifier[not set]{main_1}
+      (
+      )
+    }
+  }
+}
+)";
+  EXPECT_EQ(got, expected) << got;
+}
+
+TEST_F(SpvParserMemoryTest, InvalidPointer_Undef_FunctionCallParam_Invalid) {
+  // Try passing an Undef pointer to a function call.
+  // It's invalid for Shader SPIR-V without variable pointers.
+  // The same thing would happen for other instructions that can take a pointer
+  // argument:
+  //   - OpAtomic*
+  //   - OpImageTexelPointer (functionalty isn't supported by WGSL anyway)
+  //   - extended instructions like Frexp and Modf
+  const std::string assembly = InvalidPointerPreamble() + R"(
+ %ptr = OpUndef %ptr_ty
+
+%ptrfn = OpTypeFunction %void %ptr_ty
+
+%helper = OpFunction %void None %ptrfn
+ %param = OpFunctionParameter %ptr_ty
+%hentry = OpLabel
+          OpReturn
+          OpFunctionEnd
+
+  %main = OpFunction %void None %voidfn
+ %entry = OpLabel
+   %res = OpFunctionCall %void %helper %ptr
+          OpReturn
+          OpFunctionEnd
+)";
+  auto p = parser(test::Assemble(assembly));
+  EXPECT_FALSE(p->Parse());
+  const auto* expected =
+      "line:18: Pointer operand 6[%6] must be a memory object "
+      "declaration\n  %12 = OpFunctionCall %void %8 %6\n";
+  EXPECT_EQ(p->error(), expected);
 }
 
 }  // namespace
