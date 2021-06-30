@@ -16,6 +16,23 @@
       "message": "Not sure if you feel other parameters should be clamped (mip level, perhaps?)\nBut this is a good start.",
       "revId": "d8a6c8cb8991e0acca773eb3fa08105c71945419",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab2a0115_1f1d81bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-30T10:55:00Z",
+      "side": 1,
+      "message": "LGTM but I don\u0027t know Tint\u0027s internal types enough.\n\nQ: Are we sure we need to do this robustness?\nA: Vulkan has the concept of Invalid Texel for OOB texels, but they are UB unless they come from a buffer and robustBufferAccess is enabled. So we can\u0027t rely on it.",
+      "revId": "d8a6c8cb8991e0acca773eb3fa08105c71945419",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
