@@ -33,6 +33,24 @@
       "message": "LGTM but I don\u0027t know Tint\u0027s internal types enough.\n\nQ: Are we sure we need to do this robustness?\nA: Vulkan has the concept of Invalid Texel for OOB texels, but they are UB unless they come from a buffer and robustBufferAccess is enabled. So we can\u0027t rely on it.",
       "revId": "d8a6c8cb8991e0acca773eb3fa08105c71945419",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ab2655_45448b70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-30T11:38:28Z",
+      "side": 1,
+      "message": "\u003e Q: Are we sure we need to do this robustness?\n\nI\u0027d definitely lean towards using robustness liberally, and then *carefully* disabling it when we are absolutely sure it is not needed. It\u0027s also a great way to boast about X% performance wins later ;)",
+      "parentUuid": "ab2a0115_1f1d81bf",
+      "revId": "d8a6c8cb8991e0acca773eb3fa08105c71945419",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
