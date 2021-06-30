@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dec7451_4114ac2b",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-30T19:24:31Z",
+      "side": 1,
+      "message": "Ack - I somehow missed the \"at most\" part of this sentence, so ignore me. Sorry for the noise.",
+      "parentUuid": "e881bec7_7caf33aa",
+      "range": {
+        "startLine": 472,
+        "startChar": 2,
+        "endLine": 472,
+        "endChar": 64
+      },
+      "revId": "6c0b404ff55b8baf0ddc6905635a63ee653661ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "226ef2da_fa765031",
