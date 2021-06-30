@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c929f71_6187618b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-30T15:24:40Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "7a1d20d90d9d49c727eedef2d3a558b5e5af0a72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f4a3807_4a4a072a",
+        "filename": "test/var/initialization/private/struct.wgsl.expected.msl",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-30T15:24:40Z",
+      "side": 1,
+      "message": "Isn\u0027t it a bit weird that the global private variable is declared inside the function? How does it become visible to other functions?",
+      "revId": "7a1d20d90d9d49c727eedef2d3a558b5e5af0a72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
