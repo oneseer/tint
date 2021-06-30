@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb993b2_c6415e2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-30T10:40:45Z",
+      "side": 1,
+      "message": "Not sure if you feel other parameters should be clamped (mip level, perhaps?)\nBut this is a good start.",
+      "revId": "d8a6c8cb8991e0acca773eb3fa08105c71945419",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
