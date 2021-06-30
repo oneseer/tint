@@ -1,0 +1,498 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7554dce_f7656275",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "High-level nit: \u0027We\u0027 shouldn\u0027t be used in comments, since it can be ambigious about who/what is being referred to, i.e. the programmer vs the program in general vs the sepecific code vs user.\n\nI have dropped in comments through the CL where I noticed \u0027we\u0027 being used and gave a concrete example of how to rewrite one of the occurences.\n",
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b8fc6b_4c047a49",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 12
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da4100ec_c931d6df",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "032b9ceb_b8d18da4",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 113,
+        "startChar": 10,
+        "endLine": 113,
+        "endChar": 12
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4840142f_e0551e33",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finder.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 36,
+        "startChar": 46,
+        "endLine": 36,
+        "endChar": 48
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6dab0c9_ede830a3",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finder.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 46,
+        "startChar": 35,
+        "endLine": 46,
+        "endChar": 37
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd04386_60513a1e",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 121,
+        "startChar": 5,
+        "endLine": 121,
+        "endChar": 7
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4983c88b_e11543f8",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 133,
+        "startChar": 21,
+        "endLine": 133,
+        "endChar": 23
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f96e6d4_93f40387",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 137,
+        "startChar": 34,
+        "endLine": 137,
+        "endChar": 36
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94529036_55a873ef",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 152,
+        "endChar": 13
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43828392_545f4fc2",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 171,
+        "startChar": 9,
+        "endLine": 171,
+        "endChar": 11
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d182f4da_da0c9e6d",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 77,
+        "startChar": 29,
+        "endLine": 77,
+        "endChar": 31
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf22145c_66054040",
+        "filename": "fuzzers/tint_ast_fuzzer/node_id_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48d15efb_e05c97b0",
+        "filename": "fuzzers/tint_ast_fuzzer/node_id_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 38,
+        "startChar": 40,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ddee681_fc3a782f",
+        "filename": "fuzzers/tint_ast_fuzzer/probability_context.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "Is this actually introducing non-deterministic behaviour, or is it just introducing variance?\n\nGiven that Mersenne Twister is a pseudo random nubmer generator, I think you are just introducing variance between different seeds, as opposed to having a truly non-deterministic system.\n\nI think variance is what you want/intended, since different seeds would give you different behaviours to the mutator, but you still can reproduce a specific run by re-running with the original seed.\n\nI just wanted to clarify this, in case I was misunderstanding something and there was true non-determinism going.",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6652efe0_de3ccdf1",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "Just confirming we don\u0027t need to care about gcc flags, since the fuzzers are llvm based.",
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb73b49_52d86593",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 32,
+        "startChar": 29,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd958de_4ad5573e",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 36
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97262226_bf0bee73",
+        "filename": "fuzzers/tint_ast_fuzzer/random_number_generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments\n\nThe beginning \u0027We use 100 as a bound instead ...\u0027 can be re-written as \u0027100 is used as a bound instead ...\u0027.",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 7
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f10aa17_1ac02292",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b0e4bd_12fed517",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 58,
+        "startChar": 32,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c5b3a87_54e6e55b",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-30T18:51:40Z",
+      "side": 1,
+      "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 76,
+        "startChar": 53,
+        "endLine": 76,
+        "endChar": 58
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
