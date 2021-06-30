@@ -51,6 +51,23 @@
       "parentUuid": "ab2a0115_1f1d81bf",
       "revId": "d8a6c8cb8991e0acca773eb3fa08105c71945419",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b4775b3_b197261d",
+        "filename": "src/transform/robustness.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-30T13:39:04Z",
+      "side": 1,
+      "message": "This looks great, but is there not a cost to always calling clamp? If the argument is a literal, couldn\u0027t we at least validate that it\u0027s \u003e 0, in which case, emit `min(val, textureDimensions(val))`? Is it possible to know the texture dimensions and avoid clamping altogether?",
+      "revId": "d8a6c8cb8991e0acca773eb3fa08105c71945419",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
