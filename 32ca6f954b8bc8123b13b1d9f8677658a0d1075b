@@ -22,6 +22,30 @@
       },
       "revId": "32ca6f954b8bc8123b13b1d9f8677658a0d1075b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7a64c3_47ca884e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-01T21:15:04Z",
+      "side": 1,
+      "message": "Not dense.\nI had posted a SPIRV-Tools update to add this case to error validation, but then a debate erupted about whether Undef pointers are allowed for variable-pointers.  So that hung up the PR.\n\nYou\u0027re right the variable pointers feature is not available for flows targeting WebGPU, so perhaps the right path is to simplify the SPIR-V validator update to error out on the non-controversial subset.\nI can do that.",
+      "parentUuid": "76e474c0_1df6d35e",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "32ca6f954b8bc8123b13b1d9f8677658a0d1075b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
