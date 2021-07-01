@@ -667,8 +667,123 @@ bool Resolver::GlobalVariable(ast::Variable* var) {
     return false;
   }
 
+  if (!ValidateStorageClassLayout(info)) {
+    return false;
+  }
+
   return true;
 }
+
+bool Resolver::ValidateStorageClassLayout(const sem::Struct* str,
+                                          ast::StorageClass sc) {
+  auto is_uniform_struct_or_array = [sc](const sem::Type* ty) {
+    return sc == ast::StorageClass::kUniform &&
+           ty->IsAnyOf<sem::Array, sem::Struct>();
+  };
+
+  auto is_uniform_struct = [sc](const sem::Type* ty) {
+    return sc == ast::StorageClass::kUniform && ty->Is<sem::Struct>();
+  };
+
+  auto required_alignment_of = [&](const sem::Type* ty) {
+    uint32_t actual_align, actual_size;
+    DefaultAlignAndSize(ty, actual_align, actual_size);
+    uint32_t required_align = actual_align;
+    if (is_uniform_struct_or_array(ty)) {
+      required_align = utils::RoundUp(16u, actual_align);
+    }
+    return required_align;
+  };
+
+  const sem::StructMember* prev_member = nullptr;
+  uint32_t prev_required_align = 0;
+
+  for (auto* m : str->Members()) {
+    uint32_t required_align = required_alignment_of(m->Type());
+
+    if (auto* arr = m->Type()->As<sem::Array>()) {
+      // Validate stride
+      if (arr->Stride() % required_align != 0) {
+        AddError("array stride of '" + std::to_string(arr->Stride()) +
+                     "' must be a multiple of required alignment '" +
+                     std::to_string(required_align) + "'",
+                 m->Declaration()->source());
+        return false;
+      }
+    }
+
+    // Validate that member is at a valid byte offset
+    if (!(m->Offset() == 0 || m->Offset() % required_align == 0)) {
+      AddError("struct member's byte offset of '" +
+                   std::to_string(m->Offset()) + "' must be a multiple of '" +
+                   std::to_string(required_align) +
+                   "', which is the required alignment for storage class '" +
+                   ast::str(sc) + "'",
+               m->Declaration()->source());
+      return false;
+    }
+
+    // Validate that member doesn't overlap padding of previous struct member
+    // (which can only happen for uniform buffers)
+    if (prev_member && is_uniform_struct(prev_member->Type())) {
+      uint32_t min_offset = utils::RoundUp(prev_required_align, m->Offset());
+
+      if (m->Offset() < min_offset) {
+        AddError("Struct member BLAH overlaps...", m->Declaration()->source());
+        return false;
+      }
+    }
+
+    // If member is struct, recurse
+    if (auto* str2 = m->Type()->As<sem::Struct>()) {
+      // TODO: cache result of ValidateStorageClassLayout on struct members
+      if (!ValidateStorageClassLayout(str2, sc)) {
+        return false;
+      }
+    }
+
+    prev_member = m;
+    prev_required_align = required_align;
+  }
+
+  return true;
+}
+
+bool Resolver::ValidateStorageClassLayout(const VariableInfo* info) {
+  // https://gpuweb.github.io/gpuweb/wgsl/#storage-class-layout-constraints
+
+  if (!ast::IsHostShareable(info->storage_class)) {
+    return true;
+  }
+
+  auto* str = info->type->UnwrapRef()->As<sem::Struct>();
+  if (!str) {
+    return true;
+  }
+
+  return ValidateStorageClassLayout(str, info->storage_class);
+
+  //             auto AlignOf = [this](const sem::Type* ty) {
+  //               uint32_t align, size;
+  //               DefaultAlignAndSize(ty, align, size);
+  //               return size;
+  //             };
+  //
+  //  auto RequiredAlignOf = [&](const sem::Type* ty, ast::StorageClass) {
+  //    if (ty->IsAnyOf<sem::I32, sem::U32, sem::F32, sem::Vector>())
+  //      return AlignOf(ty);
+  //  } if (ast)
+  //};
+  //
+  // uint32_t byteOffset = 0;
+  // for (auto& m : str->Members()) {
+  //  byteOffset += m->Size();
+  //
+  //  uint32_t reqAlign = RequiredAlignOf(m->Type(), info->storage_class);
+  //}
+  //
+  // return true;
+}  // namespace resolver
 
 bool Resolver::ValidateGlobalVariable(const VariableInfo* info) {
   if (!ValidateNoDuplicateDecorations(info->declaration->decorations())) {
@@ -3444,7 +3559,6 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
   // Validation of storage-class rules requires analysing the actual variable
   // usage of the structure, and so is performed as part of the variable
   // validation.
-  // TODO(crbug.com/tint/628): Actually implement storage-class validation.
   uint32_t struct_size = 0;
   uint32_t struct_align = 1;
 

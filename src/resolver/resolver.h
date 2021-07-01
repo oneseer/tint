@@ -121,6 +121,9 @@ class Resolver {
     const sem::Intrinsic* intrinsic;
   };
 
+  bool ValidateStorageClassLayout(const sem::Struct* type, ast::StorageClass sc);
+  bool ValidateStorageClassLayout(const VariableInfo* info);
+
   /// Structure holding semantic information about a function.
   /// Used to build the sem::Function nodes at the end of resolving.
   struct FunctionInfo {
