@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e474c0_1df6d35e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-01T09:02:58Z",
+      "side": 1,
+      "message": "I\u0027m being dense, but why are we trying to emit WGSL for these invalid-pointer cases? Why aren\u0027t we just erroring and rejecting the SPIR-V?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "32ca6f954b8bc8123b13b1d9f8677658a0d1075b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
