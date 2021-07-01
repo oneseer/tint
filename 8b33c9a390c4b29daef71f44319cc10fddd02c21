@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbac4f9_80ee52f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-01T20:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f8088f1_a31cfdd0",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "8b33c9a390c4b29daef71f44319cc10fddd02c21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "571c532c_0bae49c9",
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "aaaaaaaaand now I see you\u0027ve done this in the next change up. Ignore me.",
       "parentUuid": "0c2c0c70_27ad82f1",
+      "range": {
+        "startLine": 911,
+        "startChar": 36,
+        "endLine": 911,
+        "endChar": 54
+      },
+      "revId": "8b33c9a390c4b29daef71f44319cc10fddd02c21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579fa01b_ddc60602",
+        "filename": "src/reader/spirv/function_memory_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-01T20:59:26Z",
+      "side": 1,
+      "message": "Yeah, I thought about it after the fact. At least now we\u0027re in sync.",
+      "parentUuid": "3e001e3e_65401ca9",
       "range": {
         "startLine": 911,
         "startChar": 36,
