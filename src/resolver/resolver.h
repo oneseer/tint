@@ -20,6 +20,7 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
+#include <set>
 
 #include "src/intrinsic_table.h"
 #include "src/program_builder.h"
@@ -120,6 +121,11 @@ class Resolver {
     const ast::CallExpression* call;
     const sem::Intrinsic* intrinsic;
   };
+
+  bool ValidateStorageClassLayout(const sem::Struct* type, ast::StorageClass sc);
+  bool ValidateStorageClassLayout(const VariableInfo* info);
+
+  std::set<std::pair<const sem::Struct*, ast::StorageClass>> valid_struct_storage_layouts_;
 
   /// Structure holding semantic information about a function.
   /// Used to build the sem::Function nodes at the end of resolving.

@@ -15,6 +15,7 @@
 #include "src/resolver/resolver.h"
 
 #include <algorithm>
+#include <iomanip>
 #include <utility>
 
 #include "src/ast/alias.h"
@@ -46,6 +47,7 @@
 #include "src/ast/variable_decl_statement.h"
 #include "src/ast/vector.h"
 #include "src/ast/workgroup_decoration.h"
+#include "src/demangler.h"
 #include "src/sem/array.h"
 #include "src/sem/atomic_type.h"
 #include "src/sem/call.h"
@@ -665,6 +667,215 @@ bool Resolver::GlobalVariable(ast::Variable* var) {
                 builder_->Symbols().NameFor(var->symbol()),
             var->source());
     return false;
+  }
+
+  if (!ValidateStorageClassLayout(info)) {
+    return false;
+  }
+
+  return true;
+}
+
+bool Resolver::ValidateStorageClassLayout(const sem::Struct* str,
+                                          ast::StorageClass sc) {
+  // https://gpuweb.github.io/gpuweb/wgsl/#storage-class-layout-constraints
+
+  auto is_uniform_struct_or_array = [sc](const sem::Type* ty) {
+    return sc == ast::StorageClass::kUniform &&
+           ty->IsAnyOf<sem::Array, sem::Struct>();
+  };
+
+  auto is_uniform_struct = [sc](const sem::Type* ty) {
+    return sc == ast::StorageClass::kUniform && ty->Is<sem::Struct>();
+  };
+
+  auto required_alignment_of = [&](const sem::Type* ty) {
+    uint32_t actual_align, actual_size;
+    DefaultAlignAndSize(ty, actual_align, actual_size);
+    uint32_t required_align = actual_align;
+    if (is_uniform_struct_or_array(ty)) {
+      required_align = utils::RoundUp(16u, actual_align);
+    }
+    return required_align;
+  };
+
+  auto get_struct_layout_string = [&](const sem::Struct* str) -> std::string {
+    std::stringstream ss;
+
+    const auto* const last_member = str->Members().back();
+
+    // Compute max widths to align output
+    const size_t offset_w =
+        ::log10(last_member->Offset() + last_member->Size()) + 1;
+    const size_t size_w = ::log10(str->Size()) + 1;
+    const size_t align_w = ::log10(str->Align()) + 1;
+
+    auto print_struct_line = [&](size_t align, size_t size, std::string s) {
+      ss << "/*          " << std::setw(offset_w) << " "
+         << "align(" << std::setw(align_w) << align << ") size("
+         << std::setw(size_w) << size << ") */ " << s << "\n";
+    };
+
+    auto print_member_line = [&](size_t offset, size_t align, size_t size,
+                                 std::string s) {
+      ss << "/* offset(" << std::setw(offset_w) << offset << ") align("
+         << std::setw(align_w) << align << ") size(" << std::setw(size_w)
+         << size << ") */   " << s << "\n";
+    };
+
+    print_struct_line(str->Align(), str->Size(),
+                      "struct " + str->FriendlyName(builder_->Symbols()));
+
+    const sem::StructMember* prev_member = nullptr;
+    for (auto* m : str->Members()) {
+      // Output field alignment padding, if any
+      if (prev_member) {
+        uint32_t padding =
+            m->Offset() - (prev_member->Offset() + prev_member->Size());
+        if (padding > 0) {
+          size_t padding_offset = m->Offset() - padding;
+          print_member_line(padding_offset, 1, padding,
+                            "-- implicit field alignment padding --");
+        }
+      }
+
+      // Output member
+      std::string member_name =
+          builder_->Symbols().NameFor(m->Declaration()->symbol());
+      std::string member_type = m->Type()->FriendlyName(builder_->Symbols());
+      print_member_line(m->Offset(), m->Align(), m->Size(),
+                        member_name + " : " + member_type);
+      prev_member = m;
+    }
+
+    // Output struct size padding, if any
+    uint32_t struct_padding =
+        str->Size() - (last_member->Offset() + last_member->Size());
+    if (struct_padding > 0) {
+      uint32_t struct_padding_offset =
+          last_member->Offset() + last_member->Size();
+      print_member_line(struct_padding_offset, 1, struct_padding,
+                        "-- implicit struct size padding --");
+    }
+
+    return ss.str();
+  };
+
+  if (!ast::IsHostShareable(sc)) {
+    return true;
+  }
+
+  const sem::StructMember* prev_member = nullptr;
+  uint32_t prev_required_align = 0;
+
+  for (auto* m : str->Members()) {
+    uint32_t required_align = required_alignment_of(m->Type());
+
+    // Validate stride
+    if (auto* arr = m->Type()->As<sem::Array>()) {
+      if (arr->Stride() % required_align != 0) {
+        AddError("array stride of '" + std::to_string(arr->Stride()) +
+                     "' must be a multiple of '" +
+                     std::to_string(required_align) +
+                     "', which is the required alignment for storage class '" +
+                     ast::str(sc) + "'",
+                 m->Declaration()->source());
+        AddNote(
+            "see layout of struct:\n" + get_struct_layout_string(str),
+            str->Declaration()->source());
+        return false;
+      }
+    }
+
+    // Validate that member is at a valid byte offset
+    if (!(m->Offset() == 0 || m->Offset() % required_align == 0)) {
+      AddError("struct member's byte offset of '" +
+                   std::to_string(m->Offset()) + "' must be a multiple of '" +
+                   std::to_string(required_align) +
+                   "', which is the required alignment for storage class '" +
+                   ast::str(sc) + "'",
+               m->Declaration()->source());
+      AddNote("see layout of struct:\n" + get_struct_layout_string(str),
+              str->Declaration()->source());
+      return false;
+    }
+
+    // Validate that member doesn't overlap padding of previous struct member
+    // (which can only happen for uniform buffers)
+    if (prev_member && is_uniform_struct(prev_member->Type())) {
+      // Determine where the previous member _should_ start, and what size it
+      // _should_ have. The problem is that if the previous member was the first
+      // member, it may not be 16-byte aligned, as required for uniform buffers,
+      // and thus its pre-computed alignment and offset are not useful.
+      auto* prev_L = prev_member->Type()
+                         ->As<sem::Struct>()
+                         ->Members()
+                         .back();  // Struct can't be empty
+      uint32_t prev_member_required_size = utils::RoundUp(
+          prev_required_align, prev_L->Offset() + prev_L->Size());
+      uint32_t min_offset = prev_member->Offset() + prev_member_required_size;
+
+      if (m->Offset() < min_offset) {
+        AddError("struct member overlaps padding of previous member",
+                 m->Declaration()->source());
+        AddNote("member should be at least " +
+                    std::to_string(min_offset - m->Offset()) +
+                    " bytes offset from previous member here",
+                prev_member->Declaration()->source());
+        AddNote(
+            "see layout of struct:\n" + get_struct_layout_string(str),
+            str->Declaration()->source());
+
+        auto* prev_member_str = prev_member->Type()->As<sem::Struct>();
+        AddNote("and layout of previous member struct:\n" +
+                    get_struct_layout_string(prev_member_str),
+                prev_member_str->Declaration()->source());
+        return false;
+      }
+    }
+
+    // if (prev_member && is_uniform_struct(prev_member->Type())) {
+    //  // Determine where the previous member *should* start. This is normally
+    //  // the same as prev_member->Offset(), except when it is the first member
+    //  // of the struct, in which case it may not be aligned as required.
+    //  uint32_t prev_member_required_offset =
+    //      utils::RoundUp(prev_required_align, prev_member->Offset());
+    //  uint32_t min_offset = prev_member_required_offset + prev_member->Size();
+
+    //  //uint32_t min_offset = utils::RoundUp(prev_required_align,
+    //  m->Offset());
+
+    //  if (m->Offset() < min_offset) {
+    //    AddError("struct member overlaps padding of previous member",
+    //             m->Declaration()->source());
+    //    AddNote("member should be at least " +
+    //                std::to_string(min_offset - m->Offset()) +
+    //                " bytes offset from previous member here",
+    //            prev_member->Declaration()->source());
+    //    return false;
+    //  }
+    //}
+
+    // If member is struct, recurse
+    if (auto* str_member = m->Type()->As<sem::Struct>()) {
+      // Cache result of struct + storage class pair
+      if (valid_struct_storage_layouts_.emplace(str_member, sc).second) {
+        if (!ValidateStorageClassLayout(str_member, sc)) {
+          return false;
+        }
+      }
+    }
+
+    prev_member = m;
+    prev_required_align = required_align;
+  }
+
+  return true;
+}
+
+bool Resolver::ValidateStorageClassLayout(const VariableInfo* info) {
+  if (auto* str = info->type->UnwrapRef()->As<sem::Struct>()) {
+    return ValidateStorageClassLayout(str, info->storage_class);
   }
 
   return true;
@@ -3444,7 +3655,6 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
   // Validation of storage-class rules requires analysing the actual variable
   // usage of the structure, and so is performed as part of the variable
   // validation.
-  // TODO(crbug.com/tint/628): Actually implement storage-class validation.
   uint32_t struct_size = 0;
   uint32_t struct_align = 1;
 
