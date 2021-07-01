@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d94d7f5c_2a383241",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-01T21:00:48Z",
+      "side": 1,
+      "message": "I had trouble naming this one.  Maybe InferFunctionStorageClass is better. Because it only happens when there was a default.",
+      "parentUuid": "571c532c_0bae49c9",
+      "range": {
+        "startLine": 955,
+        "startChar": 18,
+        "endLine": 955,
+        "endChar": 35
+      },
+      "revId": "8b33c9a390c4b29daef71f44319cc10fddd02c21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27189e12_95ad952b",
         "filename": "src/reader/spirv/function_memory_test.cc",
         "patchSetId": 2
