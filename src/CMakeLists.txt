@@ -98,6 +98,8 @@ set(TINT_LIB_SRCS
   ast/fallthrough_statement.h
   ast/float_literal.cc
   ast/float_literal.h
+  ast/for_loop_statement.cc
+  ast/for_loop_statement.h
   ast/function.cc
   ast/function.h
   ast/group_decoration.cc
@@ -291,8 +293,12 @@ set(TINT_LIB_SRCS
   transform/first_index_offset.h
   transform/fold_constants.cc
   transform/fold_constants.h
+  transform/fold_trivial_single_use_lets.cc
+  transform/fold_trivial_single_use_lets.h
   transform/inline_pointer_lets.cc
   transform/inline_pointer_lets.h
+  transform/loop_to_for_loop.cc
+  transform/loop_to_for_loop.h
   transform/manager.cc
   transform/manager.h
   transform/pad_array_elements.cc
@@ -550,6 +556,7 @@ if(${TINT_BUILD_TESTS})
     ast/f32_test.cc
     ast/fallthrough_statement_test.cc
     ast/float_literal_test.cc
+    ast/for_loop_statement_test.cc
     ast/function_test.cc
     ast/group_decoration_test.cc
     ast/i32_test.cc
@@ -872,7 +879,9 @@ if(${TINT_BUILD_TESTS})
       transform/external_texture_transform_test.cc
       transform/first_index_offset_test.cc
       transform/fold_constants_test.cc
+      transform/fold_trivial_single_use_lets.cc
       transform/inline_pointer_lets_test.cc
+      transform/loop_to_for_loop_test.cc
       transform/pad_array_elements_test.cc
       transform/promote_initializers_to_const_var_test.cc
       transform/renamer_test.cc

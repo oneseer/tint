@@ -623,7 +623,7 @@ bool GeneratorImpl::EmitUniformBufferAccess(
   std::string scalar_offset = UniqueIdentifier("scalar_offset");
   {
     auto pre = line();
-    pre << "const int " << scalar_offset << " = (";
+    pre << "const uint " << scalar_offset << " = (";
     if (!EmitExpression(pre, params[1])) {  // offset
       return false;
     }
@@ -2508,38 +2508,13 @@ bool GeneratorImpl::EmitZeroValue(std::ostream& out, const sem::Type* type) {
         return false;
       }
     }
-  } else if (auto* str = type->As<sem::Struct>()) {
-    auto it = structure_builders_.find(str);
-    if (it != structure_builders_.end()) {
-      out << it->second << "(";
-    } else {
-      out << "{";
+  } else if (type->IsAnyOf<sem::Struct, sem::Array>()) {
+    out << "(";
+    if (!EmitType(out, type, ast::StorageClass::kNone, ast::Access::kUndefined,
+                  "")) {
+      return false;
     }
-
-    bool first = true;
-    for (auto* member : str->Members()) {
-      if (!first) {
-        out << ", ";
-      }
-      first = false;
-      if (!EmitZeroValue(out, member->Type())) {
-        return false;
-      }
-    }
-
-    out << (it != structure_builders_.end() ? ")" : "}");
-  } else if (auto* arr = type->As<sem::Array>()) {
-    out << "{";
-    auto* elem = arr->ElemType();
-    for (size_t i = 0; i < arr->Count(); i++) {
-      if (i > 0) {
-        out << ", ";
-      }
-      if (!EmitZeroValue(out, elem)) {
-        return false;
-      }
-    }
-    out << "}";
+    out << ")0";
   } else {
     diagnostics_.add_error(
         diag::System::Writer,
@@ -2568,6 +2543,94 @@ bool GeneratorImpl::EmitLoop(ast::LoopStatement* stmt) {
     }
     if (!emit_continuing()) {
       return false;
+    }
+  }
+  line() << "}";
+
+  return true;
+}
+
+bool GeneratorImpl::EmitForLoop(ast::ForLoopStatement* stmt) {
+  auto* initializer = As<ast::AssignmentStatement>(stmt->initializer());
+  auto* condition = stmt->condition();
+  auto* continuing = As<ast::AssignmentStatement>(stmt->continuing());
+
+  if ((stmt->initializer() && !initializer) ||
+      (stmt->continuing() && !continuing)) {
+    // To keep this logic simple, to emit a for-loop, we require:
+    //  * initializer: no statement, or an assignment statement.
+    //  * condition:   no expression, or any expression.
+    //  * continuing:  no statement, or an assignment statement.
+    // The for-loop did not meet this criteria, so we need to emit as a loop.
+    line() << "{";
+    {
+      // Emit the initializer as a statement.
+      ScopedIndent si(this);
+      if (initializer) {
+        if (!EmitStatement(initializer)) {
+          line() << initializer;
+        }
+      }
+      // Emit the rest as a loop
+      ast::BlockStatement* continuing_block =
+          As<ast::BlockStatement>(stmt->continuing());
+      if (!continuing_block && stmt->continuing()) {
+        continuing_block = builder_.Block(stmt->continuing());
+      }
+      auto* loop =
+          builder_.create<ast::LoopStatement>(stmt->body(), continuing_block);
+      if (!EmitStatement(loop)) {
+        return false;
+      }
+    }
+    line() << "}";
+    return true;
+  }
+
+  {
+    auto out = line();
+    out << "for(";
+    if (initializer) {
+      if (!EmitExpression(out, initializer->lhs())) {
+        return false;
+      }
+      out << " = ";
+      if (!EmitExpression(out, initializer->rhs())) {
+        return false;
+      }
+    }
+
+    out << "; ";
+
+    if (condition) {
+      if (!EmitExpression(out, condition)) {
+        return false;
+      }
+    }
+
+    out << "; ";
+
+    if (continuing) {
+      if (!EmitExpression(out, continuing->lhs())) {
+        return false;
+      }
+      out << " = ";
+      if (!EmitExpression(out, continuing->rhs())) {
+        return false;
+      }
+    }
+    out << ") {";
+  }
+
+  {
+    auto emit_continuing = [] { return true; };
+    TINT_SCOPED_ASSIGNMENT(emit_continuing_, emit_continuing);
+
+    ScopedIndent si(this);
+    for (auto* s : stmt->body()->statements()) {
+      if (!EmitStatement(s)) {
+        return false;
+      }
     }
   }
   line() << "}";
@@ -2642,6 +2705,9 @@ bool GeneratorImpl::EmitStatement(ast::Statement* stmt) {
   }
   if (auto* l = stmt->As<ast::LoopStatement>()) {
     return EmitLoop(l);
+  }
+  if (auto* l = stmt->As<ast::ForLoopStatement>()) {
+    return EmitForLoop(l);
   }
   if (auto* r = stmt->As<ast::ReturnStatement>()) {
     return EmitReturn(r);
