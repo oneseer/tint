@@ -1104,6 +1104,7 @@ const Type* ParserImpl::ConvertType(
           break;
         case SpvDecorationLocation:
         case SpvDecorationFlat:
+        case SpvDecorationNoPerspective:
           // IO decorations are handled when emitting the entry point.
           break;
         default: {
@@ -1571,6 +1572,9 @@ bool ParserImpl::ConvertDecorationsForVariable(uint32_t id,
                                                const Type** store_type,
                                                ast::DecorationList* decorations,
                                                bool transfer_pipeline_io) {
+  bool has_interpolate_no_perspective = false;
+  bool has_interpolate_sampling_centroid = false;
+  bool has_interpolate_sampling_sample = false;
   for (auto& deco : GetDecorationsFor(id)) {
     if (deco.empty()) {
       return Fail() << "malformed decoration on ID " << id << ": it is empty";
@@ -1654,6 +1658,35 @@ bool ParserImpl::ConvertDecorationsForVariable(uint32_t id,
         }
       }
     }
+    if (deco[0] == SpvDecorationNoPerspective) {
+      if (transfer_pipeline_io) {
+        if ((*store_type)->IsIntegerScalarOrVector()) {
+          // This doesn't capture the array or struct case.
+          return Fail() << "NoPerspective is invalid on integral IO";
+        }
+        has_interpolate_no_perspective = true;
+      }
+    }
+    if (deco[0] == SpvDecorationCentroid) {
+      if (transfer_pipeline_io) {
+        if ((*store_type)->IsIntegerScalarOrVector()) {
+          // This doesn't capture the array or struct case.
+          return Fail()
+                 << "Centroid interpolation sampling is invalid on integral IO";
+        }
+        has_interpolate_sampling_centroid = true;
+      }
+    }
+    if (deco[0] == SpvDecorationSample) {
+      if (transfer_pipeline_io) {
+        if ((*store_type)->IsIntegerScalarOrVector()) {
+          // This doesn't capture the array or struct case.
+          return Fail()
+                 << "Sample interpolation sampling is invalid on integral IO";
+        }
+        has_interpolate_sampling_sample = true;
+      }
+    }
     if (deco[0] == SpvDecorationDescriptorSet) {
       if (deco.size() == 1) {
         return Fail() << "malformed DescriptorSet decoration on ID " << id
@@ -1671,6 +1704,29 @@ bool ParserImpl::ConvertDecorationsForVariable(uint32_t id,
           create<ast::BindingDecoration>(Source{}, deco[1]));
     }
   }
+
+  // Apply non-integral interpolation.
+  if (has_interpolate_no_perspective || has_interpolate_sampling_centroid ||
+      has_interpolate_sampling_sample) {
+    const ast::InterpolationType type =
+        has_interpolate_no_perspective ? ast::InterpolationType::kLinear
+                                       : ast::InterpolationType::kPerspective;
+    const ast::InterpolationSampling sampling =
+        has_interpolate_sampling_centroid
+            ? ast::InterpolationSampling::kCentroid
+            : (has_interpolate_sampling_sample
+                   ? ast::InterpolationSampling::kSample
+                   : ast::InterpolationSampling::
+                         kNone /* Center is the default */);
+    if (type == ast::InterpolationType::kPerspective &&
+        sampling == ast::InterpolationSampling::kNone) {
+      // This is the default. Don't add a decoration.
+    } else {
+      decorations->emplace_back(
+          create<ast::InterpolateDecoration>(type, sampling));
+    }
+  }
+
   return success();
 }
 
