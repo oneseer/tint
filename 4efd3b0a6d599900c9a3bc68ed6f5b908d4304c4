@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d8f20c_a896a3fd",
+        "filename": "src/transform/loop_to_for_loop.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-02T17:22:42Z",
+      "side": 1,
+      "message": "What if the continuing construct uses a declaration made in the body of the for loop?",
+      "revId": "4efd3b0a6d599900c9a3bc68ed6f5b908d4304c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
