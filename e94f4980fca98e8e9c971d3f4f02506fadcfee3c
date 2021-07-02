@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee5abd7_5dc0638d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-02T17:29:20Z",
+      "side": 1,
+      "message": "Also fails the build. :-)",
+      "revId": "e94f4980fca98e8e9c971d3f4f02506fadcfee3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c5f12a_b6699d93",
+        "filename": "src/writer/text_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-02T17:29:20Z",
+      "side": 1,
+      "message": "Arguably it\u0027s an error if decrementing would have dropped the indentation below zero.\nBut fine this way.",
+      "revId": "e94f4980fca98e8e9c971d3f4f02506fadcfee3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
