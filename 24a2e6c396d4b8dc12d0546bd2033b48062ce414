@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4ba7c1e_b0ca962c",
+        "filename": "src/transform/fold_trivial_single_use_lets.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-02T17:18:06Z",
+      "side": 1,
+      "message": "It\u0027s really nice that that \u0027let\u0027s truly are constant, so this deduction holds!",
+      "revId": "24a2e6c396d4b8dc12d0546bd2033b48062ce414",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cea1307_187a2ab8",
+        "filename": "src/transform/fold_trivial_single_use_lets_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-02T17:18:06Z",
+      "side": 1,
+      "message": "Please add a test case:  NoFold_MultipleUses.",
+      "revId": "24a2e6c396d4b8dc12d0546bd2033b48062ce414",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
