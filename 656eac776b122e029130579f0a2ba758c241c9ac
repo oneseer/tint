@@ -16,6 +16,24 @@
       "message": "Its slightly weird to have \"complex\" mean \"multiple statements\" but then determine that by counting lines.\nI guess that\u0027s always true but strikes me as theoretically fragile.\n\nNo request to change.",
       "revId": "656eac776b122e029130579f0a2ba758c241c9ac",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "745b64d2_248ec315",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-02T20:28:33Z",
+      "side": 1,
+      "message": "Renamed, here and in tests.",
+      "parentUuid": "57921fd9_88f0df3c",
+      "revId": "656eac776b122e029130579f0a2ba758c241c9ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
