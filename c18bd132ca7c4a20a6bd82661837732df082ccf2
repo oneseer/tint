@@ -16,6 +16,24 @@
       "message": "Ok, this is a much simpler defensive check the only rejects the bad cases.\nIt doesn\u0027t rely on the updated SPIRV-Tools.",
       "revId": "c18bd132ca7c4a20a6bd82661837732df082ccf2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df8a5d6_10169497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-02T20:31:36Z",
+      "side": 1,
+      "message": "Much simpler. Thanks!",
+      "parentUuid": "d2ed2160_b03aec4b",
+      "revId": "c18bd132ca7c4a20a6bd82661837732df082ccf2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
