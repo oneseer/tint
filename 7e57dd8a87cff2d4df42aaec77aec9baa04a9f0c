@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42238a7a_ae9f1597",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002757
+      },
+      "writtenOn": "2021-07-02T03:25:27Z",
+      "side": 1,
+      "message": "Hi Ben, could you please take a look?\n\nFirst contribution to Tint. I\u0027m not *entirely sure* this is the right approach here, or even the right interpretation of the bug description, but it was quick and simple enough to put together as a first pass. WDYT?",
+      "revId": "7e57dd8a87cff2d4df42aaec77aec9baa04a9f0c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
