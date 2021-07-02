@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ed2160_b03aec4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-02T15:56:33Z",
+      "side": 1,
+      "message": "Ok, this is a much simpler defensive check the only rejects the bad cases.\nIt doesn\u0027t rely on the updated SPIRV-Tools.",
+      "revId": "c18bd132ca7c4a20a6bd82661837732df082ccf2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
