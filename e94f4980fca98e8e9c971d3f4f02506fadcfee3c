@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bef62fdb_9255db88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-02T20:14:10Z",
+      "side": 1,
+      "message": "Done (I think!)",
+      "parentUuid": "aee5abd7_5dc0638d",
+      "revId": "e94f4980fca98e8e9c971d3f4f02506fadcfee3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "81c5f12a_b6699d93",
         "filename": "src/writer/text_generator.cc",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2021-07-02T17:29:20Z",
       "side": 1,
       "message": "Arguably it\u0027s an error if decrementing would have dropped the indentation below zero.\nBut fine this way.",
+      "revId": "e94f4980fca98e8e9c971d3f4f02506fadcfee3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c54bcfe6_418b8468",
+        "filename": "src/writer/text_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-02T20:14:10Z",
+      "side": 1,
+      "message": "The guard was there originally. I saw no harm in keeping it.",
+      "parentUuid": "81c5f12a_b6699d93",
       "revId": "e94f4980fca98e8e9c971d3f4f02506fadcfee3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
