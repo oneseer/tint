@@ -5,7 +5,7 @@ struct QuicksortObject {
   tint_array_wrapper numbers;
 };
 
-static QuicksortObject obj = {{{0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}};
+static QuicksortObject obj = (QuicksortObject) 0;
 static float4 gl_FragCoord = float4(0.0f, 0.0f, 0.0f, 0.0f);
 cbuffer cbuffer_x_188 : register(b0, space0) {
   uint4 x_188[1];
@@ -255,8 +255,7 @@ int performPartition_i1_i1_(inout int l, inout int h) {
       const int x_983 = i_1;
       i_1 = 0;
       i_1 = x_983;
-      const int x_72 = j_1;
-      param_1 = x_72;
+      param_1 = j_1;
       const int x_984 = param_3;
       param_3 = 0;
       param_3 = x_984;
@@ -363,7 +362,7 @@ void quicksort_() {
   int p = 0;
   int l_1 = 0;
   int top = 0;
-  tint_array_wrapper stack = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+  tint_array_wrapper stack = (tint_array_wrapper) 0;
   int param_5 = 0;
   l_1 = 0;
   const int x_1007 = param_5;
@@ -556,8 +555,7 @@ void quicksort_() {
     const int x_1049 = top;
     top = 0;
     top = x_1049;
-    const int x_118 = l_1;
-    param_4 = x_118;
+    param_4 = l_1;
     const int x_1050 = stack.arr[x_110_save];
     stack.arr[x_110_save] = 0;
     stack.arr[x_110_save] = x_1050;
@@ -866,7 +864,7 @@ void main_1() {
   const float2 x_762 = uv;
   uv = float2(0.0f, 0.0f);
   uv = x_762;
-  const int scalar_offset = (0u) / 4;
+  const uint scalar_offset = (0u) / 4;
   uint4 ubo_load = x_188[scalar_offset / 4];
   const float2 x_191 = asfloat(((scalar_offset & 2) ? ubo_load.zw : ubo_load.xy));
   const QuicksortObject x_763 = obj;
