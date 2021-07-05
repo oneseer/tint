@@ -16,6 +16,24 @@
       "message": "Friendly ping",
       "revId": "16432f5238f0696d117630fbdfbdb9ea19275f18",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6cbdb6_1687902d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-05T18:56:42Z",
+      "side": 1,
+      "message": "I was waiting for the WGSL PR to land, but I guess that\u0027s overly cautious for this one.",
+      "parentUuid": "5a02138e_8af01efa",
+      "revId": "16432f5238f0696d117630fbdfbdb9ea19275f18",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
