@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf6875cd_ac4a3f08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-05T19:48:29Z",
+      "side": 1,
+      "message": "LGTM, but the test case added doesn\u0027t cover NaN, so maybe worth also having a targeted E2E test for float literals? Not major, so could just be a bug to add this later.",
+      "revId": "b551b3958f803a604ab90654914c74a56dcc6630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
