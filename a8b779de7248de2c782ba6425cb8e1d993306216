@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3a78d74_cc9261db",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-05T15:42:05Z",
+      "side": 1,
+      "message": "nit: consider naming it \"ShouldEmitForLoop\". I thought this actually emitted the loop at first, probably because of precedence in Resolver and other places of using non-predicate bool returning functions.",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 21
+      },
+      "revId": "a8b779de7248de2c782ba6425cb8e1d993306216",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
