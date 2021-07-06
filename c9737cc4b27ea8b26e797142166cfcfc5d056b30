@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30bcc57d_48b2cd57",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2478,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-07-06T06:46:22Z",
+      "side": 1,
+      "message": "drive-by: What about -infinity? Do we know that it will always be infinity plus the unary - operator? (it seems in the SPIRV input path it could be directly a -infinity)",
+      "revId": "c9737cc4b27ea8b26e797142166cfcfc5d056b30",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
