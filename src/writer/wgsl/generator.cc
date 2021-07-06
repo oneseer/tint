@@ -19,6 +19,18 @@ namespace tint {
 namespace writer {
 namespace wgsl {
 
+std::unique_ptr<Result> Generate(const Program* program, const Options&) {
+  auto result = std::make_unique<Result>();
+
+  // Generate the WGSL code.
+  auto impl = std::make_unique<GeneratorImpl>(program);
+  result->success = impl->Generate();
+  result->error = impl->error();
+  result->wgsl = impl->result();
+
+  return result;
+}
+
 Generator::Generator(const Program* program)
     : impl_(std::make_unique<GeneratorImpl>(program)) {}
 
