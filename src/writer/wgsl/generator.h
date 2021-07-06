@@ -26,6 +26,25 @@ namespace wgsl {
 
 class GeneratorImpl;
 
+/// Configuration options used for generating WGSL.
+struct Options {};
+
+/// The result produced when generating WGSL.
+struct Result : public writer::Result {
+  /// The generated WGSL.
+  std::string wgsl = "";
+};
+
+/// Generate WGSL for a program, according to a set of configuration options.
+/// The result will contain the WGSL, as well as success status and diagnostic
+/// information.
+/// @param program the program to translate to WGSL
+/// @param options the configuration options to use when generating WGSL
+/// @returns the resulting WGSL and supplementary information
+std::unique_ptr<Result> Generate(const Program* program,
+                                 const Options& options);
+
+// TODO(jrprice): Remove this once Dawn is using the new interface.
 /// Class to generate WGSL source
 class Generator : public Text {
  public:
