@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b72cbedd_7bbb7081",
+        "filename": "src/writer/hlsl/generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-06T20:13:49Z",
+      "side": 1,
+      "message": "Sure, will do this. The other reason I returned a pointer instead of plain is because I always forget that compilers are good at copy elision these days.\n\nIf we did get rid of the base class as per that other comment thread, we wouldn\u0027t need the make_unique either.",
+      "parentUuid": "51178775_c6d8ce88",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "e51256e7a4d91140f9a58dc0d54e02e1d4d2291f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b55e704f_db4e9cad",
         "filename": "src/writer/wgsl/generator.h",
         "patchSetId": 5

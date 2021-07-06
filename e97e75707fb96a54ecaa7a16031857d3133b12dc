@@ -133,6 +133,30 @@
       },
       "revId": "e97e75707fb96a54ecaa7a16031857d3133b12dc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e70d2b_2354528b",
+        "filename": "src/writer/writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-06T20:13:49Z",
+      "side": 1,
+      "message": "For SPIR-V the output is not a string, it\u0027s a vector\u003cuint32_t\u003e. That doesn\u0027t stop us from having a `string output;` in the base class, but means we\u0027d still need a cast for SPIR-V. Or we put both options in the base class and rely on the user to know which has the actual data in it.\n\nOr, we get rid of the base class altogether and have the user use different code paths, which means no casting at all. Dawn already does this, Tint EXE would need some tweaks, but it might be an overall improvement in the end (fewer ifdefs and switches).",
+      "parentUuid": "af6e1bc5_d59d30cd",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "e97e75707fb96a54ecaa7a16031857d3133b12dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
