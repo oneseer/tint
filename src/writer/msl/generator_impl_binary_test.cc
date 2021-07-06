@@ -74,6 +74,29 @@ INSTANTIATE_TEST_SUITE_P(
         BinaryData{"(left / right)", ast::BinaryOp::kDivide},
         BinaryData{"(left % right)", ast::BinaryOp::kModulo}));
 
+TEST_F(MslBinaryTest, F32_Modulo) {
+  WrapInFunction(create<ast::BinaryExpression>(ast::BinaryOp::kModulo,
+                                               Expr(1.0f), Expr(2.0f)));
+
+  GeneratorImpl& gen = Build();
+
+  EXPECT_TRUE(gen.Generate()) << gen.error();
+  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+
+using namespace metal;
+template<typename T>
+inline T tint_fmod(T lhs, T rhs) {
+  return lhs - rhs * floor(lhs / rhs);
+}
+
+kernel void test_function() {
+  float const tint_symbol = tint_fmod(1.0f, 2.0f);
+  return;
+}
+
+)");
+}
+
 }  // namespace
 }  // namespace msl
 }  // namespace writer

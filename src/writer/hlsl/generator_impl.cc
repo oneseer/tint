@@ -170,6 +170,10 @@ bool GeneratorImpl::Generate() {
     }
   }
 
+  if (!helpers_.lines.empty()) {
+    current_buffer_->Insert(helpers_, 0, 0);
+  }
+
   return true;
 }
 
@@ -372,6 +376,54 @@ bool GeneratorImpl::EmitBinary(std::ostream& out, ast::BinaryExpression* expr) {
 
   auto* lhs_type = TypeOf(expr->lhs())->UnwrapRef();
   auto* rhs_type = TypeOf(expr->rhs())->UnwrapRef();
+
+  if (expr->op() == ast::BinaryOp::kModulo) {
+    auto const* ty = TypeOf(expr);
+    if (ty->is_float_scalar_or_vector()) {
+      bool ok = true;
+      auto fmod = utils::GetOrCreate(fmod_, ty, [&] {
+        // HLSL's operator % (x, y) is calculated as `x - y * trunc(x / y)`, but
+        // WGSL's operator % (x, y) is calculated as `x - y * floor(x / y)`.
+        // See: https://github.com/gpuweb/gpuweb/issues/1696
+        auto name = UniqueIdentifier("tint_fmod");
+        {
+          auto emit_ty = [&](std::ostream& s) {
+            ok = ok && EmitType(s, ty, ast::StorageClass::kNone,
+                                ast::Access::kUndefined, "");
+          };
+          auto fn = line(&helpers_);
+          emit_ty(fn);
+          fn << " " << name << "(";
+          emit_ty(fn);
+          fn << " lhs, ";
+          emit_ty(fn);
+          fn << " rhs) {";
+        }
+        {
+          ScopedIndent si(&helpers_);
+          line(&helpers_) << "return lhs - rhs * floor(lhs / rhs);";
+        }
+        line(&helpers_) << "}";
+        line(&helpers_);
+        return name;
+      });
+      if (!ok) {
+        return false;
+      }
+
+      out << fmod << "(";
+      if (!EmitExpression(out, expr->lhs())) {
+        return false;
+      }
+      out << ", ";
+      if (!EmitExpression(out, expr->rhs())) {
+        return false;
+      }
+      out << ")";
+      return true;
+    }
+  }
+
   // Multiplying by a matrix requires the use of `mul` in order to get the
   // type of multiply we desire.
   if (expr->op() == ast::BinaryOp::kMultiply &&

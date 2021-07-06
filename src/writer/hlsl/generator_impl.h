@@ -391,8 +391,10 @@ class GeneratorImpl : public TextGenerator {
 
   std::string get_buffer_name(ast::Expression* expr);
 
+  TextBuffer helpers_;  // Helper functions emitted at the top of the output
   std::function<bool()> emit_continuing_;
   std::unordered_map<const sem::Struct*, std::string> structure_builders_;
+  std::unordered_map<const sem::Type*, std::string> fmod_;
   std::unordered_map<const ast::AssignmentStatement*, const sem::Vector*>
       vector_assignments_in_loops_;
   std::unordered_map<const sem::Vector*, std::string>

@@ -36,11 +36,12 @@ using HlslBinaryTest = TestParamHelper<BinaryData>;
 TEST_P(HlslBinaryTest, Emit_f32) {
   auto params = GetParam();
 
-  // Skip ops that are illegal for this type
+  // Skip ops that are illegal or handled differently for this type
   if (params.op == ast::BinaryOp::kAnd || params.op == ast::BinaryOp::kOr ||
       params.op == ast::BinaryOp::kXor ||
       params.op == ast::BinaryOp::kShiftLeft ||
-      params.op == ast::BinaryOp::kShiftRight) {
+      params.op == ast::BinaryOp::kShiftRight ||
+      params.op == ast::BinaryOp::kModulo) {
     return;
   }
 
@@ -548,6 +549,25 @@ if (tint_tmp_2) {
   tint_tmp_2 = (tint_tmp_4);
 }
 foo((tint_tmp), (tint_tmp_1), (tint_tmp_2));
+)");
+}
+
+TEST_F(HlslGeneratorImplTest_Binary, F32_Modulo) {
+  WrapInFunction(create<ast::BinaryExpression>(ast::BinaryOp::kModulo,
+                                               Expr(1.0f), Expr(2.0f)));
+
+  GeneratorImpl& gen = Build();
+
+  EXPECT_TRUE(gen.Generate()) << gen.error();
+  EXPECT_EQ(gen.result(), R"(float tint_fmod(float lhs, float rhs) {
+  return lhs - rhs * floor(lhs / rhs);
+}
+
+[numthreads(1, 1, 1)]
+void test_function() {
+  const float tint_symbol = tint_fmod(1.0f, 2.0f);
+  return;
+}
 )");
 }
 

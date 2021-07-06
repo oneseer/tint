@@ -283,6 +283,8 @@ class GeneratorImpl : public TextGenerator {
   SizeAndAlign MslPackedTypeSizeAndAlign(const sem::Type* ty);
 
   std::function<bool()> emit_continuing_;
+  TextBuffer helpers_;  // Helper functions emitted at the top of the output
+  std::string fmod_;
 };
 
 }  // namespace msl

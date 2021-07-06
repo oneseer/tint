@@ -90,6 +90,8 @@ bool GeneratorImpl::Generate() {
   line();
   line() << "using namespace metal;";
 
+  auto helpers_insertion_point_ = current_buffer_->lines.size();
+
   for (auto* const type_decl : program_->AST().TypeDecls()) {
     if (!type_decl->Is<ast::Alias>()) {
       if (!EmitTypeDecl(TypeOf(type_decl))) {
@@ -134,6 +136,10 @@ bool GeneratorImpl::Generate() {
       }
     }
     line();
+  }
+
+  if (!helpers_.lines.empty()) {
+    current_buffer_->Insert(helpers_, helpers_insertion_point_, 0);
   }
 
   return true;
@@ -216,6 +222,36 @@ bool GeneratorImpl::EmitAssign(ast::AssignmentStatement* stmt) {
 }
 
 bool GeneratorImpl::EmitBinary(std::ostream& out, ast::BinaryExpression* expr) {
+  if (expr->op() == ast::BinaryOp::kModulo) {
+    auto* ty = TypeOf(expr)->UnwrapRef();
+    if (ty->is_float_scalar_or_vector()) {
+      if (fmod_.empty()) {
+        // MSL's fmod(x, y) is calculated as `x - y * trunc(x / y)`, but
+        // WGSL's operator % (x, y) is calculated as `x - y * floor(x / y)`.
+        // See: https://github.com/gpuweb/gpuweb/issues/1696
+        fmod_ = UniqueIdentifier("tint_fmod");
+        line(&helpers_) << "template<typename T>";
+        line(&helpers_) << "inline T " << fmod_ << "(T lhs, T rhs) {";
+        {
+          ScopedIndent si(&helpers_);
+          line(&helpers_) << "return lhs - rhs * floor(lhs / rhs);";
+        }
+        line(&helpers_) << "}";
+        line(&helpers_);
+      }
+      out << fmod_ << "(";
+      if (!EmitExpression(out, expr->lhs())) {
+        return false;
+      }
+      out << ", ";
+      if (!EmitExpression(out, expr->rhs())) {
+        return false;
+      }
+      out << ")";
+      return true;
+    }
+  }
+
   out << "(";
 
   if (!EmitExpression(out, expr->lhs())) {
