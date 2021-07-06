@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01aef409_db25715a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-06T18:05:36Z",
+      "side": 1,
+      "message": "Here\u0027s the corresponding Dawn change (some failures need investigating, may be unrelated):\nhttps://dawn-review.googlesource.com/c/dawn/+/57103",
+      "revId": "e97e75707fb96a54ecaa7a16031857d3133b12dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d3b4a7_884daeb9",
+        "filename": "samples/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-06T18:05:36Z",
+      "side": 1,
+      "message": "One caveat with this new approach is that the WGSL printed would be for the unsanitized program. I don\u0027t think that\u0027s a huge deal since we now have flags for dumping the program before/after every transform though.",
+      "revId": "e97e75707fb96a54ecaa7a16031857d3133b12dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91731e7_6c466cf1",
+        "filename": "src/writer/wgsl/generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-06T18:05:36Z",
+      "side": 1,
+      "message": "Added this mostly just for consistency, although it does make it easy to add options in the future without breaking the API. Happy to remove it for now if preferred though.\n\nAlso I\u0027m generally interested in your thoughts on the use of a structure versus just function parameters for the generator options. Main reason I chose structure was again so that we can add options in a backwards compatible way.",
+      "revId": "e97e75707fb96a54ecaa7a16031857d3133b12dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3dab75_2b30c35b",
+        "filename": "src/writer/writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-06T18:05:36Z",
+      "side": 1,
+      "message": "I\u0027m not in love with this generic base Result structure, so we could just replicate these two fields in the backend-specific Result structures instead. This makes no difference to Dawn, but would require a bit of code duplication in the Tint EXE code.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "e97e75707fb96a54ecaa7a16031857d3133b12dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
