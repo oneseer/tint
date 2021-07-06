@@ -16,9 +16,107 @@
 #include "src/resolver/resolver_test_helper.h"
 
 namespace tint {
+namespace resolver {
 namespace {
+
+// Helpers and typedefs
+template <typename T>
+using DataType = builder::DataType<T>;
+template <typename T>
+using vec2 = builder::vec2<T>;
+template <typename T>
+using vec3 = builder::vec3<T>;
+template <typename T>
+using vec4 = builder::vec4<T>;
+template <typename T>
+using mat2x2 = builder::mat2x2<T>;
+template <typename T>
+using mat3x3 = builder::mat3x3<T>;
+template <typename T>
+using mat4x4 = builder::mat4x4<T>;
+template <int N, typename T>
+using array = builder::array<N, T>;
+template <typename T>
+using alias = builder::alias<T>;
+template <typename T>
+using alias1 = builder::alias1<T>;
+template <typename T>
+using alias2 = builder::alias2<T>;
+template <typename T>
+using alias3 = builder::alias3<T>;
+using f32 = builder::f32;
+using i32 = builder::i32;
+using u32 = builder::u32;
+
 class ResolverBuiltinsValidationTest : public resolver::TestHelper,
                                        public testing::Test {};
+namespace TypeTemp {
+struct Params {
+  builder::ast_type_func_ptr type;
+  bool is_valid;
+};
+
+template <typename T>
+constexpr Params ParamsFor(bool is_valid) {
+  return Params{DataType<T>::AST, is_valid};
+}
+
+static constexpr Params cases[] = {
+    ParamsFor<bool>(false),
+    ParamsFor<i32>(false),
+    ParamsFor<u32>(false),
+    ParamsFor<f32>(false),
+
+    ParamsFor<alias<bool>>(false),
+    ParamsFor<alias<i32>>(false),
+    ParamsFor<alias<u32>>(false),
+    ParamsFor<alias<f32>>(false),
+
+    ParamsFor<vec2<f32>>(false),
+    ParamsFor<vec3<f32>>(false),
+    ParamsFor<vec4<f32>>(true),
+    ParamsFor<vec2<i32>>(false),
+    ParamsFor<vec3<i32>>(false),
+    ParamsFor<vec4<i32>>(false),
+    ParamsFor<vec2<u32>>(false),
+    ParamsFor<vec3<u32>>(false),
+    ParamsFor<vec4<u32>>(false),
+
+    ParamsFor<mat2x2<f32>>(false),
+    ParamsFor<mat3x3<f32>>(false),
+    ParamsFor<mat4x4<f32>>(false),
+
+    ParamsFor<alias<vec4<f32>>>(true),
+    ParamsFor<alias<vec3<f32>>>(false),
+    ParamsFor<alias<mat3x3<f32>>>(false),
+};
+
+using ValidMatrixT = ResolverTestWithParam<Params>;
+TEST_P(ValidMatrixT, hello) {
+  auto& params = GetParam();
+  Global("a", params.type(*this), ast::StorageClass::kPrivate);
+
+  auto* m = Member(
+      "position", params.type(*this),
+      ast::DecorationList{Builtin(Source{{12, 34}}, ast::Builtin::kPosition)});
+
+  auto* s = Structure("MyInputs", {m});
+  Func("fragShader", {Param("arg", ty.Of(s))}, ty.void_(), {},
+       {Stage(ast::PipelineStage::kFragment)}, {});
+
+  if (params.is_valid) {
+    EXPECT_TRUE(r()->Resolve()) << r()->error();
+  } else {
+    EXPECT_FALSE(r()->Resolve());
+    EXPECT_EQ(
+        r()->error(),
+        "12:34 error: store type of builtin(position) must be 'vec4<f32>'");
+  }
+}
+INSTANTIATE_TEST_SUITE_P(ResolverTypeValidationTest,
+                         ValidMatrixT,
+                         testing::ValuesIn(cases));
+}  // namespace TypeTemp
 
 TEST_F(ResolverBuiltinsValidationTest, PositionNotF32_Struct_Fail) {
   // struct MyInputs {
@@ -168,17 +266,31 @@ TEST_F(ResolverBuiltinsValidationTest, PositionIsNotF32_Fail) {
             "12:34 error: store type of builtin(position) must be 'vec4<f32>'");
 }
 
-TEST_F(ResolverBuiltinsValidationTest, FragDepthIsNotF32_Fail) {
+TEST_F(ResolverBuiltinsValidationTest, FragDepthIsInput_Fail) {
   // [[stage(fragment)]]
   // fn fs_main(
   //   [[builtin(kFragDepth)]] fd: f32,
   // ) -> [[location(0)]] f32 { return 1.0; }
   auto* fd = Param(
-      "fd", ty.i32(),
+      "fd", ty.f32(),
       ast::DecorationList{Builtin(Source{{12, 34}}, ast::Builtin::kFragDepth)});
   Func("fs_main", ast::VariableList{fd}, ty.f32(), {Return(1.0f)},
        ast::DecorationList{Stage(ast::PipelineStage::kFragment)},
        {Location(0)});
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "12:34 error: builtin(frag_depth) cannot be used in fragment "
+            "stage input");
+}
+
+TEST_F(ResolverBuiltinsValidationTest, FragDepthIsNotF32_Fail) {
+  // [[stage(fragment)]]
+  // fn fs_main() -> [[builtin(kFragDepth)]] f32 { var fd: i32; return fd; }
+  auto* fd = Var("fd", ty.i32());
+  Func(
+      "fs_main", {}, ty.i32(), {Decl(fd), Return(fd)},
+      ast::DecorationList{Stage(ast::PipelineStage::kFragment)},
+      ast::DecorationList{Builtin(Source{{12, 34}}, ast::Builtin::kFragDepth)});
   EXPECT_FALSE(r()->Resolve());
   EXPECT_EQ(r()->error(),
             "12:34 error: store type of builtin(frag_depth) must be 'f32'");
@@ -224,47 +336,46 @@ TEST_F(ResolverBuiltinsValidationTest, InstanceIndexIsNotU32) {
 
 TEST_F(ResolverBuiltinsValidationTest, FragmentBuiltin_Pass) {
   // [[stage(fragment)]]
-  // fn fs_main(
+  // fn fs_main -> (
   //   [[builtin(kPosition)]] p: vec4<f32>,
   //   [[builtin(front_facing)]] ff: bool,
-  //   [[builtin(frag_depth)]] fd: f32,
   //   [[builtin(sample_index)]] si: u32,
   //   [[builtin(sample_mask)]] sm : u32
-  // ) -> [[location(0)]] f32 { return 1.0; }
+  // ) -> [[builtin(frag_depth)]] f32 { var fd: f32; return fd; }
   auto* p = Param("p", ty.vec4<f32>(),
                   ast::DecorationList{Builtin(ast::Builtin::kPosition)});
   auto* ff = Param("ff", ty.bool_(),
                    ast::DecorationList{Builtin(ast::Builtin::kFrontFacing)});
-  auto* fd = Param("fd", ty.f32(),
-                   ast::DecorationList{Builtin(ast::Builtin::kFragDepth)});
   auto* si = Param("si", ty.u32(),
                    ast::DecorationList{Builtin(ast::Builtin::kSampleIndex)});
   auto* sm = Param("sm", ty.u32(),
                    ast::DecorationList{Builtin(ast::Builtin::kSampleMask)});
-  Func(
-      "fs_main", ast::VariableList{p, ff, fd, si, sm}, ty.f32(), {Return(1.0f)},
-      ast::DecorationList{Stage(ast::PipelineStage::kFragment)}, {Location(0)});
+  auto* var_fd = Var("fd", ty.f32());
+  Func("fs_main", ast::VariableList{p, ff, si, sm}, ty.f32(),
+       {Decl(var_fd), Return(var_fd)},
+       ast::DecorationList{Stage(ast::PipelineStage::kFragment)},
+       ast::DecorationList{Builtin(ast::Builtin::kFragDepth)});
   EXPECT_TRUE(r()->Resolve()) << r()->error();
 }
 
 TEST_F(ResolverBuiltinsValidationTest, VertexBuiltin_Pass) {
   // [[stage(vertex)]]
   // fn main(
-  //   [[builtin(kVertexIndex)]] vi : u32,
-  //   [[builtin(kInstanceIndex)]] ii : u32,
-  //   [[builtin(kPosition)]] p :vec4<f32>
-  // ) {}
+  //   [[builtin(vertex_index)]] vi : u32,
+  //   [[builtin(instance_index)]] ii : u32,
+  // ) -> [[builtin(position)]] vec4<f32> { var p :vec4<f32>; return p; }
   auto* vi = Param("vi", ty.u32(),
                    ast::DecorationList{
                        Builtin(Source{{12, 34}}, ast::Builtin::kVertexIndex)});
-  auto* p = Param("p", ty.vec4<f32>(),
-                  ast::DecorationList{Builtin(ast::Builtin::kPosition)});
+
   auto* ii = Param("ii", ty.u32(),
                    ast::DecorationList{Builtin(Source{{12, 34}},
                                                ast::Builtin::kInstanceIndex)});
-  Func("main", ast::VariableList{vi, ii, p}, ty.vec4<f32>(),
+  auto* p = Var("p", ty.vec4<f32>());
+  Func("main", ast::VariableList{vi, ii}, ty.vec4<f32>(),
        {
-           Return(Expr(p)),
+           Decl(p),
+           Return(p),
        },
        ast::DecorationList{Stage(ast::PipelineStage::kVertex)},
        ast::DecorationList{Builtin(ast::Builtin::kPosition)});
@@ -1006,4 +1117,5 @@ INSTANTIATE_TEST_SUITE_P(ResolverBuiltinsValidationTest,
                                            "pack2x16float"));
 
 }  // namespace
+}  // namespace resolver
 }  // namespace tint
