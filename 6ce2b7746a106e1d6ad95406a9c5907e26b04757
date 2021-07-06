@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c228dff4_391ac895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-06T22:21:51Z",
+      "side": 1,
+      "message": "Why can\u0027t HLSL just do what it\u0027s told?",
+      "revId": "6ce2b7746a106e1d6ad95406a9c5907e26b04757",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb865ac_472d0652",
+        "filename": "test/expressions/literals/-zero.spvasm",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-06T22:21:51Z",
+      "side": 1,
+      "message": "Nit: Filenames starting with `-` make me a bit nervous, as they often require extra care when passing them as arguments to shell commands.",
+      "revId": "6ce2b7746a106e1d6ad95406a9c5907e26b04757",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
