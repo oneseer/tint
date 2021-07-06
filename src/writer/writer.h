@@ -43,6 +43,15 @@ class Writer {
   std::string error_;
 };
 
+/// The result produced when generating code.
+struct Result {
+  /// True if generation was successful.
+  bool success;
+
+  /// The errors generated during code generation, if any.
+  std::string error;
+};
+
 }  // namespace writer
 }  // namespace tint
 
