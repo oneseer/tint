@@ -1,0 +1,176 @@
+#include <metal_stdlib>
+
+using namespace metal;
+template<typename T>
+inline T tint_fmod(T lhs, T rhs) {
+  return lhs - rhs * floor(lhs / rhs);
+}
+
+struct Uniforms {
+  /* 0x0000 */ float tint_symbol;
+  /* 0x0004 */ int8_t tint_pad[4];
+  /* 0x0008 */ packed_int2 aShape;
+  /* 0x0010 */ packed_int2 bShape;
+  /* 0x0018 */ packed_int2 outShape;
+  /* 0x0020 */ int outShapeStrides;
+  /* 0x0024 */ int size;
+};
+struct ssbOut {
+  /* 0x0000 */ float result[1];
+};
+struct ssbA {
+  /* 0x0000 */ float A[1];
+};
+struct ssbB {
+  /* 0x0000 */ int B[1];
+};
+
+int2 getCoordsFromFlatIndex_i1_(constant Uniforms& x_30, thread int* const index) {
+  int d0 = 0;
+  int d1 = 0;
+  int const x_38 = *(index);
+  int const x_45 = x_30.outShapeStrides;
+  d0 = (x_38 / x_45);
+  int const x_48 = *(index);
+  int const x_49 = d0;
+  int const x_51 = x_30.outShapeStrides;
+  d1 = (x_48 - (x_49 * x_51));
+  int const x_54 = d0;
+  int const x_55 = d1;
+  return int2(x_54, x_55);
+}
+
+int getOutputFlatIndex_vi2_(constant Uniforms& x_30, thread int2* const coords) {
+  int2 const x_68 = *(coords);
+  int const x_72 = x_30.outShapeStrides;
+  return int(dot(float2(x_68), float2(int2(x_72, 1))));
+}
+
+float getAAtOutCoords_vi2_(constant Uniforms& x_30, const device ssbA& x_39, thread int2* const coords_1) {
+  int2 param = 0;
+  int2 const x_85 = *(coords_1);
+  param = x_85;
+  int const x_86 = getOutputFlatIndex_vi2_(x_30, &(param));
+  float const x_88 = x_39.A[x_86];
+  return x_88;
+}
+
+float getBAtOutCoords_vi2_(constant Uniforms& x_30, const device ssbB& x_42, thread int2* const coords_2) {
+  int2 param_1 = 0;
+  int2 const x_96 = *(coords_2);
+  param_1 = x_96;
+  int const x_97 = getOutputFlatIndex_vi2_(x_30, &(param_1));
+  int const x_99 = x_42.B[x_97];
+  return float(x_99);
+}
+
+float binaryOperation_f1_f1_(constant Uniforms& x_30, thread float* const a, thread float* const b) {
+  float x_130 = 0.0f;
+  bool x_112 = false;
+  bool x_113_phi = false;
+  float const x_104 = *(a);
+  bool const x_106 = (x_104 < 0.0f);
+  x_113_phi = x_106;
+  if (x_106) {
+    float const x_109 = *(b);
+    float const x_111 = *(b);
+    x_112 = (floor(x_109) < x_111);
+    x_113_phi = x_112;
+  }
+  bool const x_113 = x_113_phi;
+  if (x_113) {
+    float const x_117 = x_30.tint_symbol;
+    return x_117;
+  }
+  float const x_119 = *(b);
+  if ((x_119 == 0.0f)) {
+    return 1.0f;
+  }
+  float const x_125 = *(b);
+  if (!((rint(tint_fmod(x_125, 2.0f)) == 1.0f))) {
+    float const x_133 = *(a);
+    float const x_135 = *(b);
+    x_130 = pow(fabs(x_133), x_135);
+  } else {
+    float const x_138 = *(a);
+    float const x_140 = *(a);
+    float const x_142 = *(b);
+    x_130 = (sign(x_138) * pow(fabs(x_140), x_142));
+  }
+  float const x_145 = x_130;
+  return x_145;
+}
+
+void setOutput_i1_f1_(device ssbOut& x_35, thread int* const flatIndex, thread float* const value) {
+  int const x_64 = *(flatIndex);
+  float const x_65 = *(value);
+  x_35.result[x_64] = x_65;
+  return;
+}
+
+void main_1(constant Uniforms& x_30, const device ssbA& x_39, const device ssbB& x_42, device ssbOut& x_35, thread uint3* const tint_symbol_3) {
+  int index_1 = 0;
+  int i = 0;
+  int flatIndex_1 = 0;
+  int2 coords_3 = 0;
+  int param_2 = 0;
+  float a_1 = 0.0f;
+  int2 param_3 = 0;
+  float b_1 = 0.0f;
+  int2 param_4 = 0;
+  float param_5 = 0.0f;
+  float param_6 = 0.0f;
+  int param_7 = 0;
+  float param_8 = 0.0f;
+  uint const x_156 = (*(tint_symbol_3)).x;
+  index_1 = as_type<int>(x_156);
+  i = 0;
+  while (true) {
+    int const x_164 = i;
+    if ((x_164 < 2)) {
+    } else {
+      break;
+    }
+    int const x_168 = index_1;
+    int const x_170 = i;
+    flatIndex_1 = ((x_168 * 2) + x_170);
+    int const x_172 = flatIndex_1;
+    int const x_175 = x_30.size;
+    if ((x_172 < x_175)) {
+      int const x_181 = flatIndex_1;
+      param_2 = x_181;
+      int2 const x_182 = getCoordsFromFlatIndex_i1_(x_30, &(param_2));
+      coords_3 = x_182;
+      int2 const x_185 = coords_3;
+      param_3 = x_185;
+      float const x_186 = getAAtOutCoords_vi2_(x_30, x_39, &(param_3));
+      a_1 = x_186;
+      int2 const x_189 = coords_3;
+      param_4 = x_189;
+      float const x_190 = getBAtOutCoords_vi2_(x_30, x_42, &(param_4));
+      b_1 = x_190;
+      float const x_192 = a_1;
+      param_5 = x_192;
+      float const x_194 = b_1;
+      param_6 = x_194;
+      float const x_195 = binaryOperation_f1_f1_(x_30, &(param_5), &(param_6));
+      int const x_197 = flatIndex_1;
+      param_7 = x_197;
+      param_8 = x_195;
+      setOutput_i1_f1_(x_35, &(param_7), &(param_8));
+    }
+    {
+      int const x_200 = i;
+      i = (x_200 + 1);
+    }
+  }
+  return;
+}
+
+kernel void tint_symbol_1(uint3 gl_GlobalInvocationID_param [[thread_position_in_grid]], constant Uniforms& x_30 [[buffer(3)]], const device ssbA& x_39 [[buffer(1)]], const device ssbB& x_42 [[buffer(2)]], device ssbOut& x_35 [[buffer(0)]]) {
+  thread uint3 tint_symbol_4 = 0u;
+  tint_symbol_4 = gl_GlobalInvocationID_param;
+  main_1(x_30, x_39, x_42, x_35, &(tint_symbol_4));
+  return;
+}
+

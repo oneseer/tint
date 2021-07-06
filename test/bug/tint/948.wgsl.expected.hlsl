@@ -1,3 +1,7 @@
+float tint_fmod(float lhs, float rhs) {
+  return lhs - rhs * floor(lhs / rhs);
+}
+
 cbuffer cbuffer_x_20 : register(b9, space2) {
   uint4 x_20[8];
 };
@@ -101,7 +105,7 @@ void main_1() {
       const uint scalar_offset_7 = (0u) / 4;
       const float x_181 = asfloat(x_20[scalar_offset_7 / 4][scalar_offset_7 % 4]);
       const float x_184 = animationData.z;
-      mt = ((x_181 * x_184) % 1.0f);
+      mt = tint_fmod((x_181 * x_184), 1.0f);
       f = 0.0f;
       for(; (f < 8.0f); f = (f + 1.0f)) {
         const float x_197 = animationData.y;

@@ -1,0 +1,365 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 0
+; Bound: 235
+; Schema: 0
+               OpCapability Shader
+        %116 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %tint_symbol
+               OpExecutionMode %main LocalSize 128 1 1
+               OpName %Uniforms "Uniforms"
+               OpMemberName %Uniforms 0 "NAN"
+               OpMemberName %Uniforms 1 "aShape"
+               OpMemberName %Uniforms 2 "bShape"
+               OpMemberName %Uniforms 3 "outShape"
+               OpMemberName %Uniforms 4 "outShapeStrides"
+               OpMemberName %Uniforms 5 "size"
+               OpName %x_30 "x_30"
+               OpName %ssbOut "ssbOut"
+               OpMemberName %ssbOut 0 "result"
+               OpName %x_35 "x_35"
+               OpName %ssbA "ssbA"
+               OpMemberName %ssbA 0 "A"
+               OpName %x_39 "x_39"
+               OpName %ssbB "ssbB"
+               OpMemberName %ssbB 0 "B"
+               OpName %x_42 "x_42"
+               OpName %gl_GlobalInvocationID "gl_GlobalInvocationID"
+               OpName %tint_symbol "tint_symbol"
+               OpName %getCoordsFromFlatIndex_i1_ "getCoordsFromFlatIndex_i1_"
+               OpName %index "index"
+               OpName %d0 "d0"
+               OpName %d1 "d1"
+               OpName %getOutputFlatIndex_vi2_ "getOutputFlatIndex_vi2_"
+               OpName %coords "coords"
+               OpName %getAAtOutCoords_vi2_ "getAAtOutCoords_vi2_"
+               OpName %coords_1 "coords_1"
+               OpName %param "param"
+               OpName %getBAtOutCoords_vi2_ "getBAtOutCoords_vi2_"
+               OpName %coords_2 "coords_2"
+               OpName %param_1 "param_1"
+               OpName %binaryOperation_f1_f1_ "binaryOperation_f1_f1_"
+               OpName %a "a"
+               OpName %b "b"
+               OpName %x_130 "x_130"
+               OpName %x_112 "x_112"
+               OpName %x_113_phi "x_113_phi"
+               OpName %setOutput_i1_f1_ "setOutput_i1_f1_"
+               OpName %flatIndex "flatIndex"
+               OpName %value "value"
+               OpName %main_1 "main_1"
+               OpName %index_1 "index_1"
+               OpName %i "i"
+               OpName %flatIndex_1 "flatIndex_1"
+               OpName %coords_3 "coords_3"
+               OpName %param_2 "param_2"
+               OpName %a_1 "a_1"
+               OpName %param_3 "param_3"
+               OpName %b_1 "b_1"
+               OpName %param_4 "param_4"
+               OpName %param_5 "param_5"
+               OpName %param_6 "param_6"
+               OpName %param_7 "param_7"
+               OpName %param_8 "param_8"
+               OpName %main "main"
+               OpDecorate %Uniforms Block
+               OpMemberDecorate %Uniforms 0 Offset 0
+               OpMemberDecorate %Uniforms 1 Offset 8
+               OpMemberDecorate %Uniforms 2 Offset 16
+               OpMemberDecorate %Uniforms 3 Offset 24
+               OpMemberDecorate %Uniforms 4 Offset 32
+               OpMemberDecorate %Uniforms 5 Offset 36
+               OpDecorate %x_30 NonWritable
+               OpDecorate %x_30 DescriptorSet 0
+               OpDecorate %x_30 Binding 3
+               OpDecorate %ssbOut Block
+               OpMemberDecorate %ssbOut 0 Offset 0
+               OpDecorate %_runtimearr_float ArrayStride 4
+               OpDecorate %x_35 DescriptorSet 0
+               OpDecorate %x_35 Binding 0
+               OpDecorate %ssbA Block
+               OpMemberDecorate %ssbA 0 Offset 0
+               OpDecorate %x_39 NonWritable
+               OpDecorate %x_39 DescriptorSet 0
+               OpDecorate %x_39 Binding 1
+               OpDecorate %ssbB Block
+               OpMemberDecorate %ssbB 0 Offset 0
+               OpDecorate %_runtimearr_int ArrayStride 4
+               OpDecorate %x_42 NonWritable
+               OpDecorate %x_42 DescriptorSet 0
+               OpDecorate %x_42 Binding 2
+               OpDecorate %tint_symbol BuiltIn GlobalInvocationId
+      %float = OpTypeFloat 32
+        %int = OpTypeInt 32 1
+      %v2int = OpTypeVector %int 2
+   %Uniforms = OpTypeStruct %float %v2int %v2int %v2int %int %int
+%_ptr_Uniform_Uniforms = OpTypePointer Uniform %Uniforms
+       %x_30 = OpVariable %_ptr_Uniform_Uniforms Uniform
+%_runtimearr_float = OpTypeRuntimeArray %float
+     %ssbOut = OpTypeStruct %_runtimearr_float
+%_ptr_StorageBuffer_ssbOut = OpTypePointer StorageBuffer %ssbOut
+       %x_35 = OpVariable %_ptr_StorageBuffer_ssbOut StorageBuffer
+       %ssbA = OpTypeStruct %_runtimearr_float
+%_ptr_StorageBuffer_ssbA = OpTypePointer StorageBuffer %ssbA
+       %x_39 = OpVariable %_ptr_StorageBuffer_ssbA StorageBuffer
+%_runtimearr_int = OpTypeRuntimeArray %int
+       %ssbB = OpTypeStruct %_runtimearr_int
+%_ptr_StorageBuffer_ssbB = OpTypePointer StorageBuffer %ssbB
+       %x_42 = OpVariable %_ptr_StorageBuffer_ssbB StorageBuffer
+       %uint = OpTypeInt 32 0
+     %v3uint = OpTypeVector %uint 3
+%_ptr_Private_v3uint = OpTypePointer Private %v3uint
+         %22 = OpConstantNull %v3uint
+%gl_GlobalInvocationID = OpVariable %_ptr_Private_v3uint Private %22
+%_ptr_Input_v3uint = OpTypePointer Input %v3uint
+%tint_symbol = OpVariable %_ptr_Input_v3uint Input
+%_ptr_Function_int = OpTypePointer Function %int
+         %25 = OpTypeFunction %v2int %_ptr_Function_int
+         %31 = OpConstantNull %int
+     %uint_4 = OpConstant %uint 4
+%_ptr_Uniform_int = OpTypePointer Uniform %int
+%_ptr_Function_v2int = OpTypePointer Function %v2int
+         %50 = OpTypeFunction %int %_ptr_Function_v2int
+    %v2float = OpTypeVector %float 2
+      %int_1 = OpConstant %int 1
+         %66 = OpTypeFunction %float %_ptr_Function_v2int
+         %71 = OpConstantNull %v2int
+     %uint_0 = OpConstant %uint 0
+%_ptr_StorageBuffer_float = OpTypePointer StorageBuffer %float
+%_ptr_StorageBuffer_int = OpTypePointer StorageBuffer %int
+%_ptr_Function_float = OpTypePointer Function %float
+         %92 = OpTypeFunction %float %_ptr_Function_float %_ptr_Function_float
+         %99 = OpConstantNull %float
+       %bool = OpTypeBool
+%_ptr_Function_bool = OpTypePointer Function %bool
+        %103 = OpConstantNull %bool
+    %float_0 = OpConstant %float 0
+%_ptr_Uniform_float = OpTypePointer Uniform %float
+    %float_1 = OpConstant %float 1
+    %float_2 = OpConstant %float 2
+       %void = OpTypeVoid
+        %158 = OpTypeFunction %void %_ptr_Function_int %_ptr_Function_float
+        %169 = OpTypeFunction %void
+%_ptr_Private_uint = OpTypePointer Private %uint
+      %int_0 = OpConstant %int 0
+      %int_2 = OpConstant %int 2
+     %uint_5 = OpConstant %uint 5
+%getCoordsFromFlatIndex_i1_ = OpFunction %v2int None %25
+      %index = OpFunctionParameter %_ptr_Function_int
+         %29 = OpLabel
+         %d0 = OpVariable %_ptr_Function_int Function %31
+         %d1 = OpVariable %_ptr_Function_int Function %31
+         %34 = OpLoad %int %index
+         %37 = OpAccessChain %_ptr_Uniform_int %x_30 %uint_4
+         %38 = OpLoad %int %37
+         %39 = OpSDiv %int %34 %38
+               OpStore %d0 %39
+         %41 = OpLoad %int %index
+         %42 = OpLoad %int %d0
+         %43 = OpAccessChain %_ptr_Uniform_int %x_30 %uint_4
+         %44 = OpLoad %int %43
+         %45 = OpIMul %int %42 %44
+         %46 = OpISub %int %41 %45
+               OpStore %d1 %46
+         %47 = OpLoad %int %d0
+         %48 = OpLoad %int %d1
+         %49 = OpCompositeConstruct %v2int %47 %48
+               OpReturnValue %49
+               OpFunctionEnd
+%getOutputFlatIndex_vi2_ = OpFunction %int None %50
+     %coords = OpFunctionParameter %_ptr_Function_v2int
+         %54 = OpLabel
+         %56 = OpLoad %v2int %coords
+         %57 = OpAccessChain %_ptr_Uniform_int %x_30 %uint_4
+         %58 = OpLoad %int %57
+         %61 = OpConvertSToF %v2float %56
+         %65 = OpCompositeConstruct %v2int %58 %int_1
+         %63 = OpConvertSToF %v2float %65
+         %60 = OpDot %float %61 %63
+         %59 = OpConvertFToS %int %60
+               OpReturnValue %59
+               OpFunctionEnd
+%getAAtOutCoords_vi2_ = OpFunction %float None %66
+   %coords_1 = OpFunctionParameter %_ptr_Function_v2int
+         %69 = OpLabel
+      %param = OpVariable %_ptr_Function_v2int Function %71
+         %73 = OpLoad %v2int %coords_1
+               OpStore %param %73
+         %74 = OpFunctionCall %int %getOutputFlatIndex_vi2_ %param
+         %78 = OpAccessChain %_ptr_StorageBuffer_float %x_39 %uint_0 %74
+         %79 = OpLoad %float %78
+               OpReturnValue %79
+               OpFunctionEnd
+%getBAtOutCoords_vi2_ = OpFunction %float None %66
+   %coords_2 = OpFunctionParameter %_ptr_Function_v2int
+         %82 = OpLabel
+    %param_1 = OpVariable %_ptr_Function_v2int Function %71
+         %85 = OpLoad %v2int %coords_2
+               OpStore %param_1 %85
+         %86 = OpFunctionCall %int %getOutputFlatIndex_vi2_ %param_1
+         %89 = OpAccessChain %_ptr_StorageBuffer_int %x_42 %uint_0 %86
+         %90 = OpLoad %int %89
+         %91 = OpConvertSToF %float %90
+               OpReturnValue %91
+               OpFunctionEnd
+%binaryOperation_f1_f1_ = OpFunction %float None %92
+          %a = OpFunctionParameter %_ptr_Function_float
+          %b = OpFunctionParameter %_ptr_Function_float
+         %97 = OpLabel
+      %x_130 = OpVariable %_ptr_Function_float Function %99
+      %x_112 = OpVariable %_ptr_Function_bool Function %103
+  %x_113_phi = OpVariable %_ptr_Function_bool Function %103
+        %106 = OpLoad %float %a
+        %108 = OpFOrdLessThan %bool %106 %float_0
+               OpStore %x_113_phi %108
+               OpSelectionMerge %109 None
+               OpBranchConditional %108 %110 %109
+        %110 = OpLabel
+        %112 = OpLoad %float %b
+        %114 = OpLoad %float %b
+        %115 = OpExtInst %float %116 Floor %112
+        %117 = OpFOrdLessThan %bool %115 %114
+               OpStore %x_112 %117
+        %118 = OpLoad %bool %x_112
+               OpStore %x_113_phi %118
+               OpBranch %109
+        %109 = OpLabel
+        %119 = OpLoad %bool %x_113_phi
+               OpSelectionMerge %120 None
+               OpBranchConditional %119 %121 %120
+        %121 = OpLabel
+        %123 = OpAccessChain %_ptr_Uniform_float %x_30 %uint_0
+        %124 = OpLoad %float %123
+               OpReturnValue %124
+        %120 = OpLabel
+        %126 = OpLoad %float %b
+        %127 = OpFOrdEqual %bool %126 %float_0
+               OpSelectionMerge %128 None
+               OpBranchConditional %127 %129 %128
+        %129 = OpLabel
+               OpReturnValue %float_1
+        %128 = OpLabel
+        %132 = OpLoad %float %b
+        %136 = OpFMod %float %132 %float_2
+        %134 = OpExtInst %float %116 RoundEven %136
+        %137 = OpFOrdEqual %bool %134 %float_1
+        %133 = OpLogicalNot %bool %137
+               OpSelectionMerge %138 None
+               OpBranchConditional %133 %139 %140
+        %139 = OpLabel
+        %142 = OpLoad %float %a
+        %144 = OpLoad %float %b
+        %146 = OpExtInst %float %116 FAbs %142
+        %145 = OpExtInst %float %116 Pow %146 %144
+               OpStore %x_130 %145
+               OpBranch %138
+        %140 = OpLabel
+        %148 = OpLoad %float %a
+        %150 = OpLoad %float %a
+        %152 = OpLoad %float %b
+        %153 = OpExtInst %float %116 FSign %148
+        %155 = OpExtInst %float %116 FAbs %150
+        %154 = OpExtInst %float %116 Pow %155 %152
+        %156 = OpFMul %float %153 %154
+               OpStore %x_130 %156
+               OpBranch %138
+        %138 = OpLabel
+        %157 = OpLoad %float %x_130
+               OpReturnValue %157
+               OpFunctionEnd
+%setOutput_i1_f1_ = OpFunction %void None %158
+  %flatIndex = OpFunctionParameter %_ptr_Function_int
+      %value = OpFunctionParameter %_ptr_Function_float
+        %163 = OpLabel
+        %165 = OpLoad %int %flatIndex
+        %167 = OpLoad %float %value
+        %168 = OpAccessChain %_ptr_StorageBuffer_float %x_35 %uint_0 %165
+               OpStore %168 %167
+               OpReturn
+               OpFunctionEnd
+     %main_1 = OpFunction %void None %169
+        %171 = OpLabel
+    %index_1 = OpVariable %_ptr_Function_int Function %31
+          %i = OpVariable %_ptr_Function_int Function %31
+%flatIndex_1 = OpVariable %_ptr_Function_int Function %31
+   %coords_3 = OpVariable %_ptr_Function_v2int Function %71
+    %param_2 = OpVariable %_ptr_Function_int Function %31
+        %a_1 = OpVariable %_ptr_Function_float Function %99
+    %param_3 = OpVariable %_ptr_Function_v2int Function %71
+        %b_1 = OpVariable %_ptr_Function_float Function %99
+    %param_4 = OpVariable %_ptr_Function_v2int Function %71
+    %param_5 = OpVariable %_ptr_Function_float Function %99
+    %param_6 = OpVariable %_ptr_Function_float Function %99
+    %param_7 = OpVariable %_ptr_Function_int Function %31
+    %param_8 = OpVariable %_ptr_Function_float Function %99
+        %186 = OpAccessChain %_ptr_Private_uint %gl_GlobalInvocationID %uint_0
+        %187 = OpLoad %uint %186
+        %188 = OpBitcast %int %187
+               OpStore %index_1 %188
+               OpStore %i %int_0
+               OpBranch %190
+        %190 = OpLabel
+               OpLoopMerge %191 %192 None
+               OpBranch %193
+        %193 = OpLabel
+        %194 = OpLoad %int %i
+        %196 = OpSLessThan %bool %194 %int_2
+               OpSelectionMerge %197 None
+               OpBranchConditional %196 %198 %199
+        %198 = OpLabel
+               OpBranch %197
+        %199 = OpLabel
+               OpBranch %191
+        %197 = OpLabel
+        %200 = OpLoad %int %index_1
+        %201 = OpLoad %int %i
+        %202 = OpIMul %int %200 %int_2
+        %203 = OpIAdd %int %202 %201
+               OpStore %flatIndex_1 %203
+        %204 = OpLoad %int %flatIndex_1
+        %206 = OpAccessChain %_ptr_Uniform_int %x_30 %uint_5
+        %207 = OpLoad %int %206
+        %208 = OpSLessThan %bool %204 %207
+               OpSelectionMerge %209 None
+               OpBranchConditional %208 %210 %209
+        %210 = OpLabel
+        %211 = OpLoad %int %flatIndex_1
+               OpStore %param_2 %211
+        %212 = OpFunctionCall %v2int %getCoordsFromFlatIndex_i1_ %param_2
+               OpStore %coords_3 %212
+        %214 = OpLoad %v2int %coords_3
+               OpStore %param_3 %214
+        %215 = OpFunctionCall %float %getAAtOutCoords_vi2_ %param_3
+               OpStore %a_1 %215
+        %217 = OpLoad %v2int %coords_3
+               OpStore %param_4 %217
+        %218 = OpFunctionCall %float %getBAtOutCoords_vi2_ %param_4
+               OpStore %b_1 %218
+        %220 = OpLoad %float %a_1
+               OpStore %param_5 %220
+        %221 = OpLoad %float %b_1
+               OpStore %param_6 %221
+        %222 = OpFunctionCall %float %binaryOperation_f1_f1_ %param_5 %param_6
+        %225 = OpLoad %int %flatIndex_1
+               OpStore %param_7 %225
+               OpStore %param_8 %222
+        %226 = OpFunctionCall %void %setOutput_i1_f1_ %param_7 %param_8
+               OpBranch %209
+        %209 = OpLabel
+               OpBranch %192
+        %192 = OpLabel
+        %229 = OpLoad %int %i
+        %230 = OpIAdd %int %229 %int_1
+               OpStore %i %230
+               OpBranch %190
+        %191 = OpLabel
+               OpReturn
+               OpFunctionEnd
+       %main = OpFunction %void None %169
+        %232 = OpLabel
+        %233 = OpLoad %v3uint %tint_symbol
+               OpStore %gl_GlobalInvocationID %233
+        %234 = OpFunctionCall %void %main_1
+               OpReturn
+               OpFunctionEnd
