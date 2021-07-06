@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95a135e2_70d36480",
+        "filename": "src/writer/text_generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-06T21:43:20Z",
+      "side": 1,
+      "message": "Nit: to to",
+      "revId": "f2dec3cde3a442ffafde368e5e7ed109f56a08df",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
