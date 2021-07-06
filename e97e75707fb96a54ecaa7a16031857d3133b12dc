@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c82dfb8_111199cc",
+        "filename": "samples/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-06T19:38:47Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t think that\u0027s a huge deal since we now have flags for dumping the program before/after every transform though.\n\nWell, we would if that change landed. I still haven\u0027t gathered the energy to fight GN yet though.",
+      "parentUuid": "03d3b4a7_884daeb9",
+      "revId": "e97e75707fb96a54ecaa7a16031857d3133b12dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e91731e7_6c466cf1",
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fe2393_60ba13d9",
+        "filename": "src/writer/wgsl/generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-06T19:38:47Z",
+      "side": 1,
+      "message": "I like it.\n\n\u003e Main reason I chose structure was again so that we can add options in a backwards compatible way.\n\nYes, this has saved a lot of faff for the transforms. It\u0027s a great idea.",
+      "parentUuid": "e91731e7_6c466cf1",
+      "revId": "e97e75707fb96a54ecaa7a16031857d3133b12dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a3dab75_2b30c35b",
@@ -65,6 +101,30 @@
       "writtenOn": "2021-07-06T18:05:36Z",
       "side": 1,
       "message": "I\u0027m not in love with this generic base Result structure, so we could just replicate these two fields in the backend-specific Result structures instead. This makes no difference to Dawn, but would require a bit of code duplication in the Tint EXE code.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "e97e75707fb96a54ecaa7a16031857d3133b12dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6e1bc5_d59d30cd",
+        "filename": "src/writer/writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-06T19:38:47Z",
+      "side": 1,
+      "message": "I\u0027m not a massive fan of all the static_cast\u003c\u003es in the exe, just to get the output string.\nWhy not include a `std::string output` in this base class?",
+      "parentUuid": "6a3dab75_2b30c35b",
       "range": {
         "startLine": 46,
         "startChar": 0,

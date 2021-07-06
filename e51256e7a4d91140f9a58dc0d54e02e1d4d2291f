@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51178775_c6d8ce88",
+        "filename": "src/writer/hlsl/generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-06T19:38:47Z",
+      "side": 1,
+      "message": "The need to use a unique_ptr here appears to stem from the sample exe\u0027s use case. It seems like a pointless pointer for Dawn\u0027s usages.\n\nCan\u0027t you just return a plain Result here, and then in main.cpp do: \n\n  gen_result \u003d make_unique\u003ctint::writer::xxx::Result\u003e(tint::writer::xxx::Generate(program, options)).",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "e51256e7a4d91140f9a58dc0d54e02e1d4d2291f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55e704f_db4e9cad",
+        "filename": "src/writer/wgsl/generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-06T19:38:47Z",
+      "side": 1,
+      "message": "nit: I usually use [DEPRECATED] to quickly find all the bits that need to be removed, but I\u0027m not overly fussed on the marker, so long as this eventually gets removed.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "e51256e7a4d91140f9a58dc0d54e02e1d4d2291f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
