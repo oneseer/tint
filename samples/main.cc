@@ -729,19 +729,11 @@ int main(int argc, const char** argv) {
   }
 
   switch (options.format) {
-#if TINT_BUILD_SPV_WRITER
-    case Format::kSpirv:
-    case Format::kSpvAsm:
-      transform_manager.Add<tint::transform::Spirv>();
-      transform_inputs.Add<tint::transform::Spirv::Config>(true);
-      break;
-#endif  // TINT_BUILD_SPV_WRITER
 #if TINT_BUILD_MSL_WRITER
     case Format::kMsl: {
       transform_inputs.Add<tint::transform::Renamer::Config>(
           tint::transform::Renamer::Target::kMslKeywords);
       transform_manager.Add<tint::transform::Renamer>();
-      transform_manager.Add<tint::transform::Msl>();
       break;
     }
 #endif  // TINT_BUILD_MSL_WRITER
@@ -750,7 +742,6 @@ int main(int argc, const char** argv) {
       transform_inputs.Add<tint::transform::Renamer::Config>(
           tint::transform::Renamer::Target::kHlslKeywords);
       transform_manager.Add<tint::transform::Renamer>();
-      transform_manager.Add<tint::transform::Hlsl>();
       break;
     }
 #endif  // TINT_BUILD_HLSL_WRITER
@@ -801,54 +792,67 @@ int main(int argc, const char** argv) {
     std::cout << std::string(80, '-') << std::endl;
   }
 
-  std::unique_ptr<tint::writer::Writer> writer;
+  std::unique_ptr<tint::writer::Result> gen_result;
 
   switch (options.format) {
     case Format::kSpirv:
-    case Format::kSpvAsm:
+    case Format::kSpvAsm: {
 #if TINT_BUILD_SPV_WRITER
-      writer = std::make_unique<tint::writer::spirv::Generator>(program.get());
+      // TODO(jrprice): Provide a way for the user to set non-default options.
+      tint::writer::spirv::Options options;
+      gen_result = tint::writer::spirv::Generate(program.get(), options);
       break;
+
 #else
       std::cerr << "SPIR-V writer not enabled in tint build" << std::endl;
       return 1;
 #endif  // TINT_BUILD_SPV_WRITER
+    }
 
-    case Format::kWgsl:
+    case Format::kWgsl: {
 #if TINT_BUILD_WGSL_WRITER
-      writer = std::make_unique<tint::writer::wgsl::Generator>(program.get());
+      // TODO(jrprice): Provide a way for the user to set non-default options.
+      tint::writer::wgsl::Options options;
+      gen_result = tint::writer::wgsl::Generate(program.get(), options);
       break;
 #else
       std::cerr << "WGSL writer not enabled in tint build" << std::endl;
       return 1;
 #endif  // TINT_BUILD_WGSL_WRITER
+    }
 
-    case Format::kMsl:
+    case Format::kMsl: {
 #if TINT_BUILD_MSL_WRITER
-      writer = std::make_unique<tint::writer::msl::Generator>(program.get());
+      // TODO(jrprice): Provide a way for the user to set non-default options.
+      tint::writer::msl::Options options;
+      gen_result = tint::writer::msl::Generate(program.get(), options);
       break;
 #else
       std::cerr << "MSL writer not enabled in tint build" << std::endl;
       return 1;
 #endif  // TINT_BUILD_MSL_WRITER
+    }
 
-    case Format::kHlsl:
+    case Format::kHlsl: {
 #if TINT_BUILD_HLSL_WRITER
-      writer = std::make_unique<tint::writer::hlsl::Generator>(program.get());
+      // TODO(jrprice): Provide a way for the user to set non-default options.
+      tint::writer::hlsl::Options options;
+      gen_result = tint::writer::hlsl::Generate(program.get(), options);
       break;
 #else
       std::cerr << "HLSL writer not enabled in tint build" << std::endl;
       return 1;
 #endif  // TINT_BUILD_HLSL_WRITER
+    }
 
     default:
       std::cerr << "Unknown output format specified" << std::endl;
       return 1;
   }
 
-  if (!writer->Generate()) {
+  if (!gen_result->success) {
     PrintWGSL(std::cerr, *program);
-    std::cerr << "Failed to generate: " << writer->error() << std::endl;
+    std::cerr << "Failed to generate: " << gen_result->error << std::endl;
     return 1;
   }
 
@@ -868,8 +872,10 @@ int main(int argc, const char** argv) {
               validation_msgs << (pos.line + 1) << ":" << (pos.column + 1)
                               << ": " << msg << std::endl;
             });
-        auto* w = static_cast<tint::writer::spirv::Generator*>(writer.get());
-        if (!tools.Validate(w->result().data(), w->result().size(),
+        auto* spirv_result =
+            static_cast<tint::writer::spirv::Result*>(gen_result.get());
+        if (!tools.Validate(spirv_result->spirv.data(),
+                            spirv_result->spirv.size(),
                             spvtools::ValidatorOptions())) {
           validation_failed = true;
         }
@@ -878,13 +884,14 @@ int main(int argc, const char** argv) {
 #endif
 #if TINT_BUILD_HLSL_WRITER
       case Format::kHlsl: {
-        auto* w = static_cast<tint::writer::Text*>(writer.get());
-        auto hlsl = w->result();
+        auto* hlsl_result =
+            static_cast<tint::writer::hlsl::Result*>(gen_result.get());
+        auto hlsl = hlsl_result->hlsl;
 
         tint::val::Result res;
         if (options.use_fxc) {
 #ifdef _WIN32
-          res = tint::val::HlslUsingFXC(hlsl, program.get());
+          res = tint::val::HlslUsingFXC(hlsl, hlsl_result->entry_points);
 #else
           res.failed = true;
           res.output = "FXC can only be used on Windows. Sorry :X";
@@ -893,7 +900,8 @@ int main(int argc, const char** argv) {
           auto dxc = tint::utils::Command::LookPath(
               options.dxc_path.empty() ? "dxc" : options.dxc_path);
           if (dxc.Found()) {
-            res = tint::val::HlslUsingDXC(dxc.Path(), hlsl, program.get());
+            res = tint::val::HlslUsingDXC(dxc.Path(), hlsl,
+                                          hlsl_result->entry_points);
           } else {
             res.failed = true;
             res.output = "DXC executable not found. Cannot validate";
@@ -909,8 +917,8 @@ int main(int argc, const char** argv) {
 #endif  // TINT_BUILD_HLSL_WRITER
 #if TINT_BUILD_MSL_WRITER
       case Format::kMsl: {
-        auto* w = static_cast<tint::writer::Text*>(writer.get());
-        auto msl = w->result();
+        auto msl =
+            static_cast<tint::writer::msl::Result*>(gen_result.get())->msl;
 #ifdef TINT_ENABLE_MSL_VALIDATION_USING_METAL_API
         auto res = tint::val::MslUsingMetalAPI(msl);
         if (res.failed) {
@@ -950,15 +958,17 @@ int main(int argc, const char** argv) {
 
 #if TINT_BUILD_SPV_WRITER
   if (options.format == Format::kSpvAsm) {
-    auto* w = static_cast<tint::writer::spirv::Generator*>(writer.get());
-    auto str = Disassemble(w->result());
+    auto* spirv_result =
+        static_cast<tint::writer::spirv::Result*>(gen_result.get());
+    auto str = Disassemble(spirv_result->spirv);
     if (!WriteFile(options.output_file, "w", str)) {
       return 1;
     }
   }
   if (options.format == Format::kSpirv) {
-    auto* w = static_cast<tint::writer::spirv::Generator*>(writer.get());
-    if (!WriteFile(options.output_file, "wb", w->result())) {
+    auto* spirv_result =
+        static_cast<tint::writer::spirv::Result*>(gen_result.get());
+    if (!WriteFile(options.output_file, "wb", spirv_result->spirv)) {
       return 1;
     }
   }
@@ -971,8 +981,29 @@ int main(int argc, const char** argv) {
   }
 
   if (options.format != Format::kSpvAsm && options.format != Format::kSpirv) {
-    auto* w = static_cast<tint::writer::Text*>(writer.get());
-    auto output = w->result();
+    std::string output;
+    switch (options.format) {
+      case Format::kWgsl:
+#if TINT_BUILD_WGSL_WRITER
+        output =
+            static_cast<tint::writer::wgsl::Result*>(gen_result.get())->wgsl;
+        break;
+#endif  // TINT_BUILD_WGSL_WRITER
+      case Format::kMsl:
+#if TINT_BUILD_MSL_WRITER
+        output = static_cast<tint::writer::msl::Result*>(gen_result.get())->msl;
+        break;
+#endif  // TINT_BUILD_MSL_WRITER
+      case Format::kHlsl:
+#if TINT_BUILD_HLSL_WRITER
+        output =
+            static_cast<tint::writer::hlsl::Result*>(gen_result.get())->hlsl;
+        break;
+#endif  // TINT_BUILD_HLSL_WRITER
+      default:
+        break;
+    }
+
     if (options.demangle) {
       output = tint::Demangler().Demangle(program->Symbols(), output);
     }
