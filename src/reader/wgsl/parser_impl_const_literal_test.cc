@@ -14,17 +14,39 @@
 
 #include "src/reader/wgsl/parser_impl_test_helper.h"
 
+#include <cmath>
+#include <cstring>
+
 namespace tint {
 namespace reader {
 namespace wgsl {
 namespace {
+
+// Makes an IEEE 754 binary32 floating point number with
+// - 0 sign if sign is 0, 1 otherwise
+// - 'exponent_bits' is placed in the exponent space.
+//   So, the exponent bias must already be included.
+float MakeFloat(int sign, int biased_exponent, int mantissa) {
+  const uint32_t sign_bit = sign ? 0x80000000u : 0u;
+  // The binary32 exponent is 8 bits, just below the sign.
+  const uint32_t exponent_bits = (biased_exponent & 0xffu) << 23;
+  // The mantissa is the bottom 23 bits.
+  const uint32_t mantissa_bits = (mantissa & 0x7fffffu);
+
+  uint32_t bits = sign_bit | exponent_bits | mantissa_bits;
+  float result = 0.0f;
+  static_assert(sizeof(result) == sizeof(bits),
+                "expected float and uint32_t to be the same size");
+  std::memcpy(&result, &bits, sizeof(bits));
+  return result;
+}
 
 TEST_F(ParserImplTest, ConstLiteral_Int) {
   auto p = parser("-234");
   auto c = p->const_literal();
   EXPECT_TRUE(c.matched);
   EXPECT_FALSE(c.errored);
-  EXPECT_FALSE(p->has_error());
+  EXPECT_FALSE(p->has_error()) << p->error();
   ASSERT_NE(c.value, nullptr);
   ASSERT_TRUE(c->Is<ast::SintLiteral>());
   EXPECT_EQ(c->As<ast::SintLiteral>()->value(), -234);
@@ -36,7 +58,7 @@ TEST_F(ParserImplTest, ConstLiteral_Uint) {
   auto c = p->const_literal();
   EXPECT_TRUE(c.matched);
   EXPECT_FALSE(c.errored);
-  EXPECT_FALSE(p->has_error());
+  EXPECT_FALSE(p->has_error()) << p->error();
   ASSERT_NE(c.value, nullptr);
   ASSERT_TRUE(c->Is<ast::UintLiteral>());
   EXPECT_EQ(c->As<ast::UintLiteral>()->value(), 234u);
@@ -48,7 +70,7 @@ TEST_F(ParserImplTest, ConstLiteral_Float) {
   auto c = p->const_literal();
   EXPECT_TRUE(c.matched);
   EXPECT_FALSE(c.errored);
-  EXPECT_FALSE(p->has_error());
+  EXPECT_FALSE(p->has_error()) << p->error();
   ASSERT_NE(c.value, nullptr);
   ASSERT_TRUE(c->Is<ast::FloatLiteral>());
   EXPECT_FLOAT_EQ(c->As<ast::FloatLiteral>()->value(), 234e12f);
@@ -63,12 +85,103 @@ TEST_F(ParserImplTest, ConstLiteral_InvalidFloat) {
   ASSERT_EQ(c.value, nullptr);
 }
 
+struct FloatLiteralTestCase {
+  const char* input;
+  float expected;
+};
+
+inline std::ostream& operator<<(std::ostream& out, FloatLiteralTestCase data) {
+  out << data.input;
+  return out;
+}
+
+class ParserImplFloatLiteralTest
+    : public ParserImplTestWithParam<FloatLiteralTestCase> {};
+TEST_P(ParserImplFloatLiteralTest, Parse) {
+  auto params = GetParam();
+  auto p = parser(params.input);
+  auto c = p->const_literal();
+  EXPECT_TRUE(c.matched);
+  EXPECT_FALSE(c.errored);
+  EXPECT_FALSE(p->has_error()) << p->error();
+  ASSERT_NE(c.value, nullptr);
+  ASSERT_TRUE(c->Is<ast::FloatLiteral>());
+  EXPECT_FLOAT_EQ(c->As<ast::FloatLiteral>()->value(), params.expected);
+}
+INSTANTIATE_TEST_SUITE_P(
+    ParserImplFloatLiteralTest,
+    ParserImplFloatLiteralTest,
+    testing::Values(
+        FloatLiteralTestCase{"0.0", 0.0f},
+        FloatLiteralTestCase{"1.0", 1.0f},
+        FloatLiteralTestCase{"-1.0", -1.0f},
+        FloatLiteralTestCase{"1000000000.0", 1e9f},
+        FloatLiteralTestCase{"-0.0", std::copysign(0.0f, -5.0f)},
+
+        FloatLiteralTestCase{"0.0", MakeFloat(0, 0, 0)},
+        FloatLiteralTestCase{"-0.0", MakeFloat(1, 0, 0)},
+        FloatLiteralTestCase{"1.0", MakeFloat(0, 127, 0)},
+        FloatLiteralTestCase{"-1.0", MakeFloat(1, 127, 0)},
+        FloatLiteralTestCase{"0x1p-149", MakeFloat(0, 0, 1)},
+        FloatLiteralTestCase{"-0x1p-149", MakeFloat(1, 0, 1)},
+        FloatLiteralTestCase{"0x1p-148", MakeFloat(0, 0, 2)},
+        FloatLiteralTestCase{"-0x1p-148", MakeFloat(1, 0, 2)},
+        FloatLiteralTestCase{"0x1.fffffcp-127", MakeFloat(0, 0, 0x7fffff)},
+        FloatLiteralTestCase{"0x1.2bfaf8p-127", MakeFloat(0, 0, 0xcafebe)},
+        FloatLiteralTestCase{"-0x1.2bfaf8p-127", MakeFloat(1, 0, 0xcafebe)},
+        FloatLiteralTestCase{"0x1.55554p-130", MakeFloat(0, 0, 0xaaaaa)},
+        FloatLiteralTestCase{"-0x1.55554p-130", MakeFloat(1, 0, 0xaaaaa)},
+        FloatLiteralTestCase{"0x1p+128", MakeFloat(0, 255, 0)},
+        FloatLiteralTestCase{"-0x1p+128", MakeFloat(1, 255, 0)}));
+
+TEST_F(ParserImplTest, ConstLiteral_FloatHighest) {
+  const auto highest = std::numeric_limits<float>::max();
+  const auto expected_highest = 340282346638528859811704183484516925440.0f;
+  if (highest < expected_highest || highest > expected_highest) {
+    GTEST_SKIP() << "std::numeric_limits<float>::max() is not as expected for "
+                    "this target";
+  }
+  auto p = parser("340282346638528859811704183484516925440.0");
+  auto c = p->const_literal();
+  EXPECT_TRUE(c.matched);
+  EXPECT_FALSE(c.errored);
+  EXPECT_FALSE(p->has_error()) << p->error();
+  ASSERT_NE(c.value, nullptr);
+  ASSERT_TRUE(c->Is<ast::FloatLiteral>());
+  EXPECT_FLOAT_EQ(c->As<ast::FloatLiteral>()->value(),
+                  std::numeric_limits<float>::max());
+  EXPECT_EQ(c->source().range, (Source::Range{{1u, 1u}, {1u, 42u}}));
+}
+
+TEST_F(ParserImplTest, ConstLiteral_FloatLowest) {
+  // Some compilers complain if you test floating point numbers for equality.
+  // So say it via two inequalities.
+  const auto lowest = std::numeric_limits<float>::lowest();
+  const auto expected_lowest = -340282346638528859811704183484516925440.0f;
+  if (lowest < expected_lowest || lowest > expected_lowest) {
+    GTEST_SKIP()
+        << "std::numeric_limits<float>::lowest() is not as expected for "
+           "this target";
+  }
+
+  auto p = parser("-340282346638528859811704183484516925440.0");
+  auto c = p->const_literal();
+  EXPECT_TRUE(c.matched);
+  EXPECT_FALSE(c.errored);
+  EXPECT_FALSE(p->has_error()) << p->error();
+  ASSERT_NE(c.value, nullptr);
+  ASSERT_TRUE(c->Is<ast::FloatLiteral>());
+  EXPECT_FLOAT_EQ(c->As<ast::FloatLiteral>()->value(),
+                  std::numeric_limits<float>::lowest());
+  EXPECT_EQ(c->source().range, (Source::Range{{1u, 1u}, {1u, 43u}}));
+}
+
 TEST_F(ParserImplTest, ConstLiteral_True) {
   auto p = parser("true");
   auto c = p->const_literal();
   EXPECT_TRUE(c.matched);
   EXPECT_FALSE(c.errored);
-  EXPECT_FALSE(p->has_error());
+  EXPECT_FALSE(p->has_error()) << p->error();
   ASSERT_NE(c.value, nullptr);
   ASSERT_TRUE(c->Is<ast::BoolLiteral>());
   EXPECT_TRUE(c->As<ast::BoolLiteral>()->IsTrue());
@@ -80,7 +193,7 @@ TEST_F(ParserImplTest, ConstLiteral_False) {
   auto c = p->const_literal();
   EXPECT_TRUE(c.matched);
   EXPECT_FALSE(c.errored);
-  EXPECT_FALSE(p->has_error());
+  EXPECT_FALSE(p->has_error()) << p->error();
   ASSERT_NE(c.value, nullptr);
   ASSERT_TRUE(c->Is<ast::BoolLiteral>());
   EXPECT_TRUE(c->As<ast::BoolLiteral>()->IsFalse());
@@ -92,7 +205,7 @@ TEST_F(ParserImplTest, ConstLiteral_NoMatch) {
   auto c = p->const_literal();
   EXPECT_FALSE(c.matched);
   EXPECT_FALSE(c.errored);
-  EXPECT_FALSE(p->has_error());
+  EXPECT_FALSE(p->has_error()) << p->error();
   ASSERT_EQ(c.value, nullptr);
 }
 

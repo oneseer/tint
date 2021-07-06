@@ -25,6 +25,26 @@ bool is_whitespace(char c) {
   return std::isspace(c);
 }
 
+uint64_t dec_value(char c) {
+  if (c >= '0' && c <= '9') {
+    return static_cast<uint64_t>(c - '0');
+  }
+  return 0;
+}
+
+uint64_t hex_value(char c) {
+  if (c >= '0' && c <= '9') {
+    return static_cast<uint64_t>(c - '0');
+  }
+  if (c >= 'a' && c <= 'f') {
+    return 10 + static_cast<uint64_t>(c - 'a');
+  }
+  if (c >= 'A' && c <= 'F') {
+    return 10 + static_cast<uint64_t>(c - 'A');
+  }
+  return 0;
+}
+
 }  // namespace
 
 Lexer::Lexer(const std::string& file_path, const Source::FileContent* content)
@@ -205,6 +225,76 @@ Token Lexer::try_float() {
   if (res > static_cast<double>(std::numeric_limits<float>::max())) {
     return {Token::Type::kError, source, "f32 (" + str + ") too large"};
   }
+
+  return {source, static_cast<float>(res)};
+}
+
+Token Lexer::try_hex_float() {
+  auto start = pos_;
+  auto end = pos_;
+
+  auto source = begin_source();
+
+  if (matches(end, "-")) {
+    end++;
+  }
+  if (matches(end, "0x")) {
+    end += 2;
+  }
+
+  bool has_mantissa = false;
+  bool has_fractional = false;
+  uint64_t mantissa = 0;
+  uint64_t fractional = 0;
+
+  while (end < len_ && is_hex(content_->data[end])) {
+    end++;
+    has_mantissa = true;
+    mantissa = (mantissa * 16) + hex_value(content_->data[end]);
+  }
+  if (matches(end, ".")) {
+    end++;
+  }
+  while (end < len_ && is_hex(content_->data[end])) {
+    end++;
+    has_fractional = true;
+    fractional = (fractional * 16) + hex_value(content_->data[end]);
+  }
+
+  if (!has_mantissa && !has_fractional) {
+    return {};
+  }
+
+  if (matches(end, "p") || matches(end, "P")) {
+    end++;
+  } else {
+    return {};
+  }
+
+  bool exponent_negative = false;
+  if (matches(end, "+")) {
+    end++;
+  } else if (matches(end, "-")) {
+    exponent_negative = true;
+    end++;
+  }
+
+  bool has_exponent = false;
+  uint64_t exponent = 0;
+  while (end < len_ && isdigit(content_->data[end])) {
+    end++;
+    has_exponent = true;
+    exponent = (exponent * 10) + dec_value(content_->data[end]);
+  }
+  if (!has_exponent) {
+    return {};
+  }
+
+  pos_ = end;
+  location_.column += (end - start);
+  end_source(source);
+
+  uint32_t res = 0;  // TODO: Logic.
 
   return {source, static_cast<float>(res)};
 }
