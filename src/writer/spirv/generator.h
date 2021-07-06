@@ -29,6 +29,35 @@ namespace spirv {
 class Builder;
 class BinaryWriter;
 
+/// Configuration options used for generating SPIR-V.
+struct Options {
+  /// Set to `true` to generate a PointSize builtin and have it set to 1.0
+  /// from all vertex shaders in the module.
+  bool emit_vertex_point_size = true;
+};
+
+/// The result produced when generating SPIR-V.
+struct Result : public writer::Result {
+  // Constructor
+  Result();
+
+  // Destructor
+  ~Result();
+
+  /// The generated SPIR-V.
+  std::vector<uint32_t> spirv;
+};
+
+/// Generate SPIR-V for a program, according to a set of configuration options.
+/// The result will contain the SPIR-V, as well as success status and diagnostic
+/// information.
+/// @param program the program to translate to SPIR-V
+/// @param options the configuration options to use when generating SPIR-V
+/// @returns the resulting SPIR-V and supplementary information
+std::unique_ptr<Result> Generate(const Program* program,
+                                 const Options& options);
+
+// TODO(jrprice): Remove this once Dawn is using the new interface.
 /// Class to generate SPIR-V from a Tint program
 class Generator : public writer::Writer {
  public:
