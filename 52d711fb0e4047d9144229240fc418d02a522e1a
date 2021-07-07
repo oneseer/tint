@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1ffc1e_601f3a96",
+        "filename": "src/resolver/builtins_validation_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-07T21:31:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5c919ff_857c7963",
+      "revId": "52d711fb0e4047d9144229240fc418d02a522e1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bf59ccb_0e746058",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-07-07T19:31:31Z",
       "side": 1,
       "message": "Nit: This makes the test valid, but it\u0027s no longer testing what was intended (based on the test name). You could probably just delete this whole test now, since there\u0027s plenty of coverage for valid builtin parameter cases in the other tests that you\u0027ve added.",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 44
+      },
+      "revId": "52d711fb0e4047d9144229240fc418d02a522e1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "194c47ee_ab503b51",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-07T21:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf59ccb_0e746058",
       "range": {
         "startLine": 295,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c4df18_c453a81b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-07T21:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e764a91e_3ff6fd34",
+      "range": {
+        "startLine": 933,
+        "startChar": 0,
+        "endLine": 939,
+        "endChar": 7
+      },
+      "revId": "52d711fb0e4047d9144229240fc418d02a522e1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "151b3ef8_4fb4168a",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-07-07T19:31:31Z",
       "side": 1,
       "message": "Nit: As above, this check won\u0027t fire because it\u0027s covered by the above check.",
+      "range": {
+        "startLine": 1195,
+        "startChar": 0,
+        "endLine": 1200,
+        "endChar": 9
+      },
+      "revId": "52d711fb0e4047d9144229240fc418d02a522e1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca41e22_f420aa13",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-07T21:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "151b3ef8_4fb4168a",
       "range": {
         "startLine": 1195,
         "startChar": 0,
