@@ -15,9 +15,6 @@
 #ifndef SRC_TRANSFORM_LOOP_TO_FOR_LOOP_H_
 #define SRC_TRANSFORM_LOOP_TO_FOR_LOOP_H_
 
-#include <string>
-#include <unordered_map>
-
 #include "src/transform/transform.h"
 
 namespace tint {
