@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34fe2250_5ff4d500",
+        "filename": "src/resolver/builtins_validation_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-07T18:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec626e1f_4ce99b30",
+      "range": {
+        "startLine": 424,
+        "startChar": 15,
+        "endLine": 424,
+        "endChar": 19
+      },
+      "revId": "a6cfb7fa2b8ae218c90ac8a6c6c8b693ba16425b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc3c5753_0ee9414d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-07T18:31:05Z",
       "side": 1,
       "message": "Instead of repeating the same error message 8 times, you could have a is_stage_mismatch boolean that you set to true in each of these cases and then test for it below the switch block.",
+      "range": {
+        "startLine": 1005,
+        "startChar": 8,
+        "endLine": 1008,
+        "endChar": 33
+      },
+      "revId": "a6cfb7fa2b8ae218c90ac8a6c6c8b693ba16425b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79785feb_1e332d64",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-07T18:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3c5753_0ee9414d",
       "range": {
         "startLine": 1005,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55bbb850_8022a52d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-07T18:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5af6dc48_9b71655b",
+      "range": {
+        "startLine": 1171,
+        "startChar": 15,
+        "endLine": 1172,
+        "endChar": 51
+      },
+      "revId": "a6cfb7fa2b8ae218c90ac8a6c6c8b693ba16425b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aabd9732_33d79a64",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-07-07T18:31:05Z",
       "side": 1,
       "message": "Please annotate boolean arguments with a comment, as otherwise you have to go looking up the function signature to know what it means:\n\n  /* is_input */ param_or_ret \u003d\u003d ParamOrRetType::kParameter",
+      "range": {
+        "startLine": 1285,
+        "startChar": 32,
+        "endLine": 1285,
+        "endChar": 33
+      },
+      "revId": "a6cfb7fa2b8ae218c90ac8a6c6c8b693ba16425b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b56819_20b83a39",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-07T18:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aabd9732_33d79a64",
       "range": {
         "startLine": 1285,
         "startChar": 32,
