@@ -157,6 +157,30 @@
       },
       "revId": "e97e75707fb96a54ecaa7a16031857d3133b12dc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "647503d3_a9f5df76",
+        "filename": "src/writer/writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-07T20:49:30Z",
+      "side": 1,
+      "message": "As discussed on chat, I\u0027ve removed the base class, made the Generate() functions return non-pointer Result objects, and introduced separate code paths in the sample app for different backends.",
+      "parentUuid": "25e70d2b_2354528b",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "e97e75707fb96a54ecaa7a16031857d3133b12dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
