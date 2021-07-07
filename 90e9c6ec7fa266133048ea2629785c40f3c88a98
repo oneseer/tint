@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf34fc0_d13bb0fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-07T21:17:38Z",
+      "side": 1,
+      "message": "Hi Ryan and Ben - this should set the existing fuzzers up with some WGSL and SPIR-V shaders that they can work on.",
+      "revId": "90e9c6ec7fa266133048ea2629785c40f3c88a98",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
