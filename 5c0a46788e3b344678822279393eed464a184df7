@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8874ef7c_9001b10a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-07T19:13:18Z",
+      "side": 1,
+      "message": "The issue that you are seeing for gn is because the transform manager is in the core source set for the library, where as the WGSL writer is in an optional source set, and there isn\u0027t a defined dependency from core to the option wgsl reader. Instead there is a top level target that has them both as dependencies.\n\nIf you have all of the optional bits turned on for your build this work fine, since source sets are not actually libraries, so everything ends up splatted together when building the test or other binary.\n\ngn check doesn\u0027t like this, because it is rightly detecting that if you don\u0027t have everything turned on then the build would actually fail.\n\nSo there are 3 solutions here that I can think of:\n1) Make the WGSL writer mandatory, and pull it into the core target, so Tint will always have the functionality, thus no seperate dependency.\nI don\u0027t think we did this earlier, because Dawn didn\u0027t need to be able to write WGSL originally. I suspicious this is no longer true, since Dawn \u0026 Chrome both have the WGSL writer feature flag turned by default now. We use SPIRV-\u003eWGSL to normalize SPIRV on non-web usages also, so I think realistically the WGSL writer is needed all the time.\n\n2) Have a feature flag for this in the build system, that can selectively add the wgsl writer dependency to code. This feels like a real hack to me, but would be the simplest thing to implement.\n\n3) Refactor out the transform code from the core target, and have this new target be a dependency of core, and it can have the selectable dependency on WGSL writer. This feels like #2, but with more steps and being explicit about the dependency.\n\nI think #1 is the correct path forward, though we would probably want to let Dawn, etc know it was happening.\n\n",
+      "revId": "5c0a46788e3b344678822279393eed464a184df7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2adb8129_d533a1fa",
+        "filename": "src/transform/manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-07T19:13:18Z",
+      "side": 1,
+      "message": "Should this be in a #ifndef, so that people can override it in the build system and not have to fiddle the bit in the file?",
+      "revId": "5c0a46788e3b344678822279393eed464a184df7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
