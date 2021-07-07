@@ -33,6 +33,24 @@
       "message": "quick question, Has this been tested manually via applying it to the third_party version of tint in a chromium checkout and confirming it builds/runs as expected?\n\nThe fuzzers are relatively untestsed by the CQ, due to needing a Chromium checkout to build them.\n\nI will do a more thorough review in the morning.",
       "revId": "90e9c6ec7fa266133048ea2629785c40f3c88a98",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3f7b1c_90c6dd35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-07T23:48:01Z",
+      "side": 1,
+      "message": "I have confirmed that all of the fuzzers build in a Chromium checkout.\n\nThe fuzzer executables, and associated dictionary files and corpus archives, are generated. For example:\n\n```\n$ ls out/Default/tint_wgsl_reader_spv_writer_fuzzer*\nout/Default/tint_wgsl_reader_spv_writer_fuzzer\nout/Default/tint_wgsl_reader_spv_writer_fuzzer.dict\nout/Default/tint_wgsl_reader_spv_writer_fuzzer.options\nout/Default/tint_wgsl_reader_spv_writer_fuzzer.owners\nout/Default/tint_wgsl_reader_spv_writer_fuzzer.runtime_deps\nout/Default/tint_wgsl_reader_spv_writer_fuzzer_seed_corpus.zip\n```\n\nI have confirmed that when I manually extract a corpus archive and run the fuzzer, pointed at this archive, things work as expected.\n\nAccording to the [https://github.com/google/clusterfuzz/blob/master/docs/setting-up-fuzzing/libfuzzer_and_afl.md#seed-corpus](ClusterFuzz documentation), the seed archives are named correctly such that ClusterFuzz will know how to use them.\n\nSo yes, I believe all is well here.",
+      "parentUuid": "3d009a78_6203f30d",
+      "revId": "90e9c6ec7fa266133048ea2629785c40f3c88a98",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
