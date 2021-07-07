@@ -16,6 +16,24 @@
       "message": "Nit: to to",
       "revId": "f2dec3cde3a442ffafde368e5e7ed109f56a08df",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce420105_b37b363f",
+        "filename": "src/writer/text_generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-07T09:05:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95a135e2_70d36480",
+      "revId": "f2dec3cde3a442ffafde368e5e7ed109f56a08df",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
