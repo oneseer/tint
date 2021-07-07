@@ -16,6 +16,23 @@
       "message": "Hi Ryan and Ben - this should set the existing fuzzers up with some WGSL and SPIR-V shaders that they can work on.",
       "revId": "90e9c6ec7fa266133048ea2629785c40f3c88a98",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d009a78_6203f30d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-07T21:25:18Z",
+      "side": 1,
+      "message": "quick question, Has this been tested manually via applying it to the third_party version of tint in a chromium checkout and confirming it builds/runs as expected?\n\nThe fuzzers are relatively untestsed by the CQ, due to needing a Chromium checkout to build them.\n\nI will do a more thorough review in the morning.",
+      "revId": "90e9c6ec7fa266133048ea2629785c40f3c88a98",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
