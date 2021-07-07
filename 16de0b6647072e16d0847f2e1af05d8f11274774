@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0dfbb5_b8f2714a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-07T11:54:48Z",
+      "side": 1,
+      "message": "Note: Socket and RWMutex are adaptations of code I authored for cppdap. This code is probably familiar to you.",
+      "revId": "16de0b6647072e16d0847f2e1af05d8f11274774",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
