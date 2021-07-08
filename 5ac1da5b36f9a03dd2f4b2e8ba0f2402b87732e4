@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c46fb0_ca55327b",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-08T19:25:35Z",
+      "side": 1,
+      "message": "We have the same thing 4 times with a different error message string.\nWe might want to consider a:\n\n  [[noreturn]] FatalError(const tint::diag::List\u0026 diagnostics, const char* msg);\n  \nAnd just call that instead of the N helpers. That would also clear up the need for the #if below.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "5ac1da5b36f9a03dd2f4b2e8ba0f2402b87732e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
