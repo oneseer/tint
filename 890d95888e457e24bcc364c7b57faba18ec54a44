@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "514f9842_8095edd7",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-08T17:25:23Z",
+      "side": 1,
+      "message": "weird legacy style, fixed.",
+      "parentUuid": "c8399e4b_3fb7d519",
+      "range": {
+        "startLine": 211,
+        "startChar": 9,
+        "endLine": 211,
+        "endChar": 18
+      },
+      "revId": "890d95888e457e24bcc364c7b57faba18ec54a44",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c5077cf_4e65498f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-08T16:10:26Z",
       "side": 1,
       "message": "Do we only want to run this if transform_manager_ !\u003d nullptr?\ni.e. without transformation, wouldn\u0027t we be repeating the same test twice?\n\nIf so, maybe move up into the if(transform_manager_) block above.",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 32
+      },
+      "revId": "890d95888e457e24bcc364c7b57faba18ec54a44",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad3051c_085a05ce",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-08T17:25:23Z",
+      "side": 1,
+      "message": "This will cover the case of WGSL-\u003eSPIRV without any additional transforms being specified, like in the tint_wgsl_reader_spv_writer_fuzzer.\n\nIt also covers specifically if an issue introduced by the SPIRV Writer itself, after the transform_manager has run.\n\nI did catch a missing ! in the condition, since the error condition is if validation fails here.",
+      "parentUuid": "6c5077cf_4e65498f",
       "range": {
         "startLine": 373,
         "startChar": 0,
