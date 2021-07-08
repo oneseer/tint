@@ -1,1 +1,17 @@
-SKIP: Failed to generate: error: Unknown import method: frexp
+#include <metal_stdlib>
+
+using namespace metal;
+template<typename I>
+float tint_frexp(float x, thread I* y) {
+  int exponent;
+  float significand = frexp(x, exponent);
+  *y = I(exponent);
+  return significand;
+}
+
+kernel void tint_symbol() {
+  int exponent = 0;
+  float const significand = tint_frexp(1.230000019f, &(exponent));
+  return;
+}
+

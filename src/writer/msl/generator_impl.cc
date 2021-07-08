@@ -54,6 +54,7 @@
 #include "src/sem/vector_type.h"
 #include "src/sem/void_type.h"
 #include "src/transform/msl.h"
+#include "src/utils/get_or_create.h"
 #include "src/utils/scoped_assignment.h"
 #include "src/writer/float_to_string.h"
 
@@ -89,6 +90,8 @@ bool GeneratorImpl::Generate() {
   line() << "#include <metal_stdlib>";
   line();
   line() << "using namespace metal;";
+
+  auto helpers_insertion_point_ = current_buffer_->lines.size();
 
   for (auto* const type_decl : program_->AST().TypeDecls()) {
     if (!type_decl->Is<ast::Alias>()) {
@@ -134,6 +137,10 @@ bool GeneratorImpl::Generate() {
       }
     }
     line();
+  }
+
+  if (!helpers_.lines.empty()) {
+    current_buffer_->Insert(helpers_, helpers_insertion_point_, 0);
   }
 
   return true;
@@ -367,6 +374,8 @@ bool GeneratorImpl::EmitIntrinsicCall(std::ostream& out,
     return EmitTextureCall(out, expr, intrinsic);
   }
 
+  auto name = generate_builtin_name(intrinsic);
+
   switch (intrinsic->Type()) {
     case sem::IntrinsicType::kPack2x16float:
     case sem::IntrinsicType::kUnpack2x16float: {
@@ -398,11 +407,86 @@ bool GeneratorImpl::EmitIntrinsicCall(std::ostream& out,
       }
       return true;
     }
+
+    case sem::IntrinsicType::kModf: {
+      // TODO(bclayton): This intrinsic is likely to change signature.
+      // See: crbug.com/tint/54 and https://github.com/gpuweb/gpuweb/issues/1480
+      out << generate_builtin_name(intrinsic);
+      ScopedParen sp(out);
+      if (!EmitExpression(out, expr->params()[0])) {
+        return false;
+      }
+      out << ", ";
+      {
+        out << "*";
+        ScopedParen sp2(out);
+        if (!EmitExpression(out, expr->params()[1])) {
+          return false;
+        }
+      }
+      return true;
+    }
+    case sem::IntrinsicType::kFrexp: {
+      // TODO(bclayton): This intrinsic is likely to change signature.
+      // See: crbug.com/tint/54 and https://github.com/gpuweb/gpuweb/issues/1480
+      auto* ptr_ty = TypeOf(expr->params()[1])->UnwrapRef()->As<sem::Pointer>();
+      auto sc = ptr_ty->StorageClass();
+
+      if (ptr_ty->StoreType()->Is<sem::Vector>()) {
+        name = utils::GetOrCreate(frexp_vec_, sc, [&]() -> std::string {
+          auto tint_frexp = UniqueIdentifier("tint_frexp");
+          line(&helpers_) << "template<int N, typename I>";
+          {
+            auto f = line(&helpers_);
+            f << "vec<float, N> " << tint_frexp << "(vec<float, N> x, ";
+            if (!EmitStorageClass(f, sc)) {
+              return "";
+            }
+            f << " vec<I, N>* y) {";
+          }
+          {
+            ScopedIndent si(&helpers_);
+            line(&helpers_) << "vec<int, N> exponent;";
+            line(&helpers_)
+                << "vec<float, N> significand = frexp(x, exponent);";
+            line(&helpers_) << "*y = vec<I, N>(exponent);";
+            line(&helpers_) << "return significand;";
+          }
+          line(&helpers_) << "}";
+          line(&helpers_);
+          return tint_frexp;
+        });
+      } else {
+        name = utils::GetOrCreate(frexp_, sc, [&]() -> std::string {
+          auto tint_frexp = UniqueIdentifier("tint_frexp");
+          line(&helpers_) << "template<typename I>";
+          {
+            auto f = line(&helpers_);
+            f << "float " << tint_frexp << "(float x, ";
+            if (!EmitStorageClass(f, sc)) {
+              return "";
+            }
+            f << " I* y) {";
+          }
+          {
+            ScopedIndent si(&helpers_);
+            line(&helpers_) << "int exponent;";
+            line(&helpers_) << "float significand = frexp(x, exponent);";
+            line(&helpers_) << "*y = I(exponent);";
+            line(&helpers_) << "return significand;";
+          }
+          line(&helpers_) << "}";
+          line(&helpers_);
+          return tint_frexp;
+        });
+      }
+      break;
+    }
+
     default:
       break;
   }
 
-  auto name = generate_builtin_name(intrinsic);
   if (name.empty()) {
     return false;
   }
@@ -825,11 +909,13 @@ std::string GeneratorImpl::generate_builtin_name(
     case sem::IntrinsicType::kFloor:
     case sem::IntrinsicType::kFma:
     case sem::IntrinsicType::kFract:
+    case sem::IntrinsicType::kFrexp:
     case sem::IntrinsicType::kLength:
     case sem::IntrinsicType::kLdexp:
     case sem::IntrinsicType::kLog:
     case sem::IntrinsicType::kLog2:
     case sem::IntrinsicType::kMix:
+    case sem::IntrinsicType::kModf:
     case sem::IntrinsicType::kNormalize:
     case sem::IntrinsicType::kPow:
     case sem::IntrinsicType::kReflect:
@@ -1727,24 +1813,10 @@ bool GeneratorImpl::EmitType(std::ostream& out,
   }
 
   if (auto* ptr = type->As<sem::Pointer>()) {
-    switch (ptr->StorageClass()) {
-      case ast::StorageClass::kFunction:
-      case ast::StorageClass::kPrivate:
-      case ast::StorageClass::kUniformConstant:
-        out << "thread ";
-        break;
-      case ast::StorageClass::kWorkgroup:
-        out << "threadgroup ";
-        break;
-      case ast::StorageClass::kStorage:
-        out << "device ";
-        break;
-      case ast::StorageClass::kUniform:
-        out << "constant ";
-        break;
-      default:
-        TINT_ICE(Writer, diagnostics_) << "unhandled storage class for pointer";
+    if (!EmitStorageClass(out, ptr->StorageClass())) {
+      return false;
     }
+    out << " ";
     if (ptr->StoreType()->Is<sem::Array>()) {
       std::string inner = "(*" + name + ")";
       if (!EmitType(out, ptr->StoreType(), inner)) {
@@ -1861,6 +1933,29 @@ bool GeneratorImpl::EmitType(std::ostream& out,
 
   diagnostics_.add_error(diag::System::Writer,
                          "unknown type in EmitType: " + type->type_name());
+  return false;
+}
+
+bool GeneratorImpl::EmitStorageClass(std::ostream& out, ast::StorageClass sc) {
+  switch (sc) {
+    case ast::StorageClass::kFunction:
+    case ast::StorageClass::kPrivate:
+    case ast::StorageClass::kUniformConstant:
+      out << "thread";
+      return true;
+    case ast::StorageClass::kWorkgroup:
+      out << "threadgroup";
+      return true;
+    case ast::StorageClass::kStorage:
+      out << "device";
+      return true;
+    case ast::StorageClass::kUniform:
+      out << "constant";
+      return true;
+    default:
+      break;
+  }
+  TINT_ICE(Writer, diagnostics_) << "unhandled storage class: " << sc;
   return false;
 }
 
