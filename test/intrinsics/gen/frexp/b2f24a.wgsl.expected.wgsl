@@ -1,20 +1,11 @@
-fn frexp_b2f24a() {
-  var arg_1 : u32;
-  var res : f32 = frexp(1.0, &(arg_1));
-}
+SKIP: FAILED
 
-[[stage(vertex)]]
-fn vertex_main() -> [[builtin(position)]] vec4<f32> {
-  frexp_b2f24a();
-  return vec4<f32>();
-}
+intrinsics/gen/frexp/b2f24a.wgsl:29:18 error: no matching call to frexp(f32, ptr<function, u32, read_write>)
 
-[[stage(fragment)]]
-fn fragment_main() {
-  frexp_b2f24a();
-}
+2 candidate functions:
+  frexp(f32, ptr<S, i32, A>) -> f32  where: S is function, private or workgroup
+  frexp(vecN<f32>, ptr<S, vecN<i32>, A>) -> vecN<f32>  where: S is function, private or workgroup
 
-[[stage(compute), workgroup_size(1)]]
-fn compute_main() {
-  frexp_b2f24a();
-}
+  var res: f32 = frexp(1.0, &arg_1);
+                 ^^^^^
+

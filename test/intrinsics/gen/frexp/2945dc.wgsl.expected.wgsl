@@ -1,20 +1,11 @@
-fn frexp_2945dc() {
-  var arg_1 : vec2<u32>;
-  var res : vec2<f32> = frexp(vec2<f32>(), &(arg_1));
-}
+SKIP: FAILED
 
-[[stage(vertex)]]
-fn vertex_main() -> [[builtin(position)]] vec4<f32> {
-  frexp_2945dc();
-  return vec4<f32>();
-}
+intrinsics/gen/frexp/2945dc.wgsl:29:24 error: no matching call to frexp(vec2<f32>, ptr<function, vec2<u32>, read_write>)
 
-[[stage(fragment)]]
-fn fragment_main() {
-  frexp_2945dc();
-}
+2 candidate functions:
+  frexp(vecN<f32>, ptr<S, vecN<i32>, A>) -> vecN<f32>  where: S is function, private or workgroup
+  frexp(f32, ptr<S, i32, A>) -> f32  where: S is function, private or workgroup
 
-[[stage(compute), workgroup_size(1)]]
-fn compute_main() {
-  frexp_2945dc();
-}
+  var res: vec2<f32> = frexp(vec2<f32>(), &arg_1);
+                       ^^^^^
+

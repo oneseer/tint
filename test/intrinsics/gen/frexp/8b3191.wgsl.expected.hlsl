@@ -1,23 +1,11 @@
-groupshared uint arg_1;
+SKIP: FAILED
 
-void frexp_8b3191() {
-  float tint_tmp;
-  float tint_tmp_1 = frexp(1.0f, tint_tmp);
-  arg_1 = uint(tint_tmp);
-  float res = tint_tmp_1;
-}
+intrinsics/gen/frexp/8b3191.wgsl:29:18 error: no matching call to frexp(f32, ptr<workgroup, u32, read_write>)
 
-struct tint_symbol_1 {
-  uint local_invocation_index : SV_GroupIndex;
-};
+2 candidate functions:
+  frexp(f32, ptr<S, i32, A>) -> f32  where: S is function, private or workgroup
+  frexp(vecN<f32>, ptr<S, vecN<i32>, A>) -> vecN<f32>  where: S is function, private or workgroup
 
-[numthreads(1, 1, 1)]
-void compute_main(tint_symbol_1 tint_symbol) {
-  const uint local_invocation_index = tint_symbol.local_invocation_index;
-  if ((local_invocation_index == 0u)) {
-    arg_1 = 0u;
-  }
-  GroupMemoryBarrierWithGroupSync();
-  frexp_8b3191();
-  return;
-}
+  var res: f32 = frexp(1.0, &arg_1);
+                 ^^^^^
+

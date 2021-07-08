@@ -1,20 +1,11 @@
-fn frexp_64e816() {
-  var arg_1 : vec3<u32>;
-  var res : vec3<f32> = frexp(vec3<f32>(), &(arg_1));
-}
+SKIP: FAILED
 
-[[stage(vertex)]]
-fn vertex_main() -> [[builtin(position)]] vec4<f32> {
-  frexp_64e816();
-  return vec4<f32>();
-}
+intrinsics/gen/frexp/64e816.wgsl:29:24 error: no matching call to frexp(vec3<f32>, ptr<function, vec3<u32>, read_write>)
 
-[[stage(fragment)]]
-fn fragment_main() {
-  frexp_64e816();
-}
+2 candidate functions:
+  frexp(vecN<f32>, ptr<S, vecN<i32>, A>) -> vecN<f32>  where: S is function, private or workgroup
+  frexp(f32, ptr<S, i32, A>) -> f32  where: S is function, private or workgroup
 
-[[stage(compute), workgroup_size(1)]]
-fn compute_main() {
-  frexp_64e816();
-}
+  var res: vec3<f32> = frexp(vec3<f32>(), &arg_1);
+                       ^^^^^
+

@@ -1,28 +1,11 @@
-void frexp_64e816() {
-  uint3 arg_1 = uint3(0u, 0u, 0u);
-  float3 tint_tmp;
-  float3 tint_tmp_1 = frexp(float3(0.0f, 0.0f, 0.0f), tint_tmp);
-  arg_1 = uint3(tint_tmp);
-  float3 res = tint_tmp_1;
-}
+SKIP: FAILED
 
-struct tint_symbol {
-  float4 value : SV_Position;
-};
+intrinsics/gen/frexp/64e816.wgsl:29:24 error: no matching call to frexp(vec3<f32>, ptr<function, vec3<u32>, read_write>)
 
-tint_symbol vertex_main() {
-  frexp_64e816();
-  const tint_symbol tint_symbol_1 = {float4(0.0f, 0.0f, 0.0f, 0.0f)};
-  return tint_symbol_1;
-}
+2 candidate functions:
+  frexp(vecN<f32>, ptr<S, vecN<i32>, A>) -> vecN<f32>  where: S is function, private or workgroup
+  frexp(f32, ptr<S, i32, A>) -> f32  where: S is function, private or workgroup
 
-void fragment_main() {
-  frexp_64e816();
-  return;
-}
+  var res: vec3<f32> = frexp(vec3<f32>(), &arg_1);
+                       ^^^^^
 
-[numthreads(1, 1, 1)]
-void compute_main() {
-  frexp_64e816();
-  return;
-}
