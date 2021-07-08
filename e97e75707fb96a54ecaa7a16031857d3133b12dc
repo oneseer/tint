@@ -181,6 +181,30 @@
       },
       "revId": "e97e75707fb96a54ecaa7a16031857d3133b12dc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f327cc_b74b772c",
+        "filename": "src/writer/writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-08T08:52:57Z",
+      "side": 1,
+      "message": "Looks great. Thank you!",
+      "parentUuid": "647503d3_a9f5df76",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "e97e75707fb96a54ecaa7a16031857d3133b12dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e850208_4c5eb3d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-08T08:52:57Z",
+      "side": 1,
+      "message": "Kokoro doesn\u0027t seem happy about something, but looks great to me.",
+      "revId": "e1327ac3e440d452426793abe98dda940eed3a03",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad8270d_9cd751ae",
+        "filename": "samples/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-08T08:52:57Z",
+      "side": 1,
+      "message": "Much nicer, thank you!",
+      "revId": "e1327ac3e440d452426793abe98dda940eed3a03",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
