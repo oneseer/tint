@@ -51,6 +51,23 @@
       "parentUuid": "3d009a78_6203f30d",
       "revId": "90e9c6ec7fa266133048ea2629785c40f3c88a98",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "037a6e92_7164c446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-08T09:36:57Z",
+      "side": 1,
+      "message": "LGTM. Over to Ryan for +2.",
+      "revId": "90e9c6ec7fa266133048ea2629785c40f3c88a98",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
