@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79bac94f_8832ad7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-08T19:20:55Z",
+      "side": 1,
+      "message": "Approved subject to one place where I\u0027m confused by a possible comment vs code contradiction.",
+      "revId": "03bb6ff3410e05e503dd97c1800bf446fde93ef8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b08071_a470c46f",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2626,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-08T19:20:55Z",
+      "side": 1,
+      "message": "Nit: \"initialize statements initializer statement(s)\"",
+      "revId": "03bb6ff3410e05e503dd97c1800bf446fde93ef8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1eae77b_06f52a3c",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1504,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-08T19:20:55Z",
+      "side": 1,
+      "message": "Nit: \"initialize statements initializer statement(s)\"",
+      "revId": "03bb6ff3410e05e503dd97c1800bf446fde93ef8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffde45e8_dbdac817",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-08T19:20:55Z",
+      "side": 1,
+      "message": "I\u0027m confused by this comment w.r.t. the adjacent code. If this were the case, surely we\u0027d need to always nest the loop in a block (like with HLSL), instead of just with the above conditions?\n\nBut I think MSL (like C++) does nest the initializer scope, so it looks like the code is fine but the comment is wrong? Please confirm.",
+      "range": {
+        "startLine": 1507,
+        "startChar": 39,
+        "endLine": 1508,
+        "endChar": 66
+      },
+      "revId": "03bb6ff3410e05e503dd97c1800bf446fde93ef8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c63aab_6e567f0c",
+        "filename": "src/writer/msl/generator_impl_loop_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-08T19:20:55Z",
+      "side": 1,
+      "message": "If this is the only thing that can cause multi-statement initializers/conditions, then it might be worth making this builtin use a helper function like with frexp, so we don\u0027t have to do all this kind of stuff. Not important for this CL though.",
+      "revId": "03bb6ff3410e05e503dd97c1800bf446fde93ef8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
