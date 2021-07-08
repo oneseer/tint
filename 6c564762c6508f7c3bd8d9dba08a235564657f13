@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ede941d_9c2aaaec",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-08T19:53:40Z",
+      "side": 1,
+      "message": "Nit: Remove trailing underscore from non-member identifier.",
+      "range": {
+        "startLine": 94,
+        "startChar": 30,
+        "endLine": 94,
+        "endChar": 31
+      },
+      "revId": "6c564762c6508f7c3bd8d9dba08a235564657f13",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1c918d_5b95cd8e",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-08T19:53:40Z",
+      "side": 1,
+      "message": "Nit: out \u003c\u003c name;",
+      "revId": "6c564762c6508f7c3bd8d9dba08a235564657f13",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d426aada_0ead0003",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-08T19:53:40Z",
+      "side": 1,
+      "message": "Discussed in chat - helper not needed, intrinsic def needs to be fixed to remove unsigned integer overload.",
+      "revId": "6c564762c6508f7c3bd8d9dba08a235564657f13",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
