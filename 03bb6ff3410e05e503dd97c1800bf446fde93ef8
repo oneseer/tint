@@ -75,6 +75,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1aa642_74f5dbcc",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-08T19:26:24Z",
+      "side": 1,
+      "message": "Its copy-pasta from the HLSL writer. Will remove.",
+      "parentUuid": "ffde45e8_dbdac817",
+      "range": {
+        "startLine": 1507,
+        "startChar": 39,
+        "endLine": 1508,
+        "endChar": 66
+      },
+      "revId": "03bb6ff3410e05e503dd97c1800bf446fde93ef8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d8c63aab_6e567f0c",
