@@ -180,6 +180,30 @@
       },
       "revId": "585deed087173500c4a0d61ba3055e4d44c7a5d0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c718b33_536c20aa",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-08T20:14:43Z",
+      "side": 1,
+      "message": "Ah, I mis-read the for loop. Tired end-of-day eyes.\nThanks, makes sense now.",
+      "parentUuid": "81b0e258_2fa0a6d0",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "585deed087173500c4a0d61ba3055e4d44c7a5d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
