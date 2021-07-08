@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abbd1b5_435d3cfc",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68b8fc6b_4c047a49",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 12
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da4100ec_c931d6df",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-30T18:51:40Z",
       "side": 1,
       "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9380220_758047bc",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da4100ec_c931d6df",
       "range": {
         "startLine": 80,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c9a8d8_c558b326",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "032b9ceb_b8d18da4",
+      "range": {
+        "startLine": 113,
+        "startChar": 10,
+        "endLine": 113,
+        "endChar": 12
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4840142f_e0551e33",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-06-30T18:51:40Z",
       "side": 1,
       "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 36,
+        "startChar": 46,
+        "endLine": 36,
+        "endChar": 48
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf0b56d_74466724",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finder.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4840142f_e0551e33",
       "range": {
         "startLine": 36,
         "startChar": 46,
@@ -133,6 +229,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "def18dca_abcb8a40",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finder.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6dab0c9_ede830a3",
+      "range": {
+        "startLine": 46,
+        "startChar": 35,
+        "endLine": 46,
+        "endChar": 37
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbd04386_60513a1e",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-06-30T18:51:40Z",
       "side": 1,
       "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 121,
+        "startChar": 5,
+        "endLine": 121,
+        "endChar": 7
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f91710_f907ff04",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbd04386_60513a1e",
       "range": {
         "startLine": 121,
         "startChar": 5,
@@ -179,6 +323,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e31dc9f_c710e2b0",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4983c88b_e11543f8",
+      "range": {
+        "startLine": 133,
+        "startChar": 21,
+        "endLine": 133,
+        "endChar": 23
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f96e6d4_93f40387",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-06-30T18:51:40Z",
       "side": 1,
       "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 137,
+        "startChar": 34,
+        "endLine": 137,
+        "endChar": 36
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8636be_4649395a",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f96e6d4_93f40387",
       "range": {
         "startLine": 137,
         "startChar": 34,
@@ -225,6 +417,78 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f772bc_da47d201",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94529036_55a873ef",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 152,
+        "endChar": 13
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4bb07d_01863ef6",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94529036_55a873ef",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 152,
+        "endChar": 13
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30fe1da0_2a650c39",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94529036_55a873ef",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 152,
+        "endChar": 13
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43828392_545f4fc2",
@@ -238,6 +502,30 @@
       "writtenOn": "2021-06-30T18:51:40Z",
       "side": 1,
       "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 171,
+        "startChar": 9,
+        "endLine": 171,
+        "endChar": 11
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f961179_317168da",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43828392_545f4fc2",
       "range": {
         "startLine": 171,
         "startChar": 9,
@@ -271,6 +559,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c86835_450c9bd8",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d182f4da_da0c9e6d",
+      "range": {
+        "startLine": 77,
+        "startChar": 29,
+        "endLine": 77,
+        "endChar": 31
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf22145c_66054040",
@@ -284,6 +596,30 @@
       "writtenOn": "2021-06-30T18:51:40Z",
       "side": 1,
       "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7360698_131d0e27",
+        "filename": "fuzzers/tint_ast_fuzzer/node_id_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf22145c_66054040",
       "range": {
         "startLine": 30,
         "startChar": 6,
@@ -317,6 +653,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ecdf74c_ee03c554",
+        "filename": "fuzzers/tint_ast_fuzzer/node_id_map.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48d15efb_e05c97b0",
+      "range": {
+        "startLine": 38,
+        "startChar": 40,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ddee681_fc3a782f",
@@ -330,6 +690,30 @@
       "writtenOn": "2021-06-30T18:51:40Z",
       "side": 1,
       "message": "Is this actually introducing non-deterministic behaviour, or is it just introducing variance?\n\nGiven that Mersenne Twister is a pseudo random nubmer generator, I think you are just introducing variance between different seeds, as opposed to having a truly non-deterministic system.\n\nI think variance is what you want/intended, since different seeds would give you different behaviours to the mutator, but you still can reproduce a specific run by re-running with the original seed.\n\nI just wanted to clarify this, in case I was misunderstanding something and there was true non-determinism going.",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1e3bfa_7d5d2b10",
+        "filename": "fuzzers/tint_ast_fuzzer/probability_context.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ddee681_fc3a782f",
       "range": {
         "startLine": 28,
         "startChar": 7,
@@ -380,6 +764,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "409a705d_3b4e524a",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb73b49_52d86593",
+      "range": {
+        "startLine": 32,
+        "startChar": 29,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bd958de_4ad5573e",
@@ -393,6 +801,30 @@
       "writtenOn": "2021-06-30T18:51:40Z",
       "side": 1,
       "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 36
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd3abe90_f66cffb4",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bd958de_4ad5573e",
       "range": {
         "startLine": 36,
         "startChar": 34,
@@ -426,6 +858,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcceb5bf_d81da182",
+        "filename": "fuzzers/tint_ast_fuzzer/random_number_generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97262226_bf0bee73",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 7
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f10aa17_1ac02292",
@@ -439,6 +895,30 @@
       "writtenOn": "2021-06-30T18:51:40Z",
       "side": 1,
       "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca4c776_e32327dd",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f10aa17_1ac02292",
       "range": {
         "startLine": 56,
         "startChar": 11,
@@ -472,6 +952,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a4a961_a1344746",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55b0e4bd_12fed517",
+      "range": {
+        "startLine": 58,
+        "startChar": 32,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c5b3a87_54e6e55b",
@@ -485,6 +989,30 @@
       "writtenOn": "2021-06-30T18:51:40Z",
       "side": 1,
       "message": "nit: Don\u0027t use \u0027we\u0027 in comments",
+      "range": {
+        "startLine": 76,
+        "startChar": 53,
+        "endLine": 76,
+        "endChar": 58
+      },
+      "revId": "8227d3a57d7a02b58894db8acc1cf4842cf61882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4733898a_aaf4bc6b",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T12:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c5b3a87_54e6e55b",
       "range": {
         "startLine": 76,
         "startChar": 53,
