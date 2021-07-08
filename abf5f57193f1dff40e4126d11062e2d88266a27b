@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc9e073_710fcedb",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-08T20:11:41Z",
+      "side": 1,
+      "message": "Nit: out \u003c\u003c name;",
+      "revId": "abf5f57193f1dff40e4126d11062e2d88266a27b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
