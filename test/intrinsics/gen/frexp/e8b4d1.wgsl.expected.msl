@@ -1,33 +1,25 @@
-SKIP: FAILED
+#include <metal_stdlib>
 
-
-fn frexp_e8b4d1(tint_symbol_2 : ptr<workgroup, vec2<u32>>) {
-  var res : vec2<f32> = frexp(vec2<f32>(), &(*(tint_symbol_2)));
+using namespace metal;
+template<int N, typename I>
+vec<float, N> tint_frexp(vec<float, N> x, threadgroup vec<I, N>* y) {
+  vec<int, N> exponent;
+  vec<float, N> significand = frexp(x, exponent);
+  *y = vec<I, N>(exponent);
+  return significand;
 }
 
-struct tint_symbol {
-  [[builtin(position)]]
-  value : vec4<f32>;
-};
-
-[[stage(vertex)]]
-fn vertex_main() -> tint_symbol {
-  [[internal(disable_validation__function_var_storage_class)]] var<workgroup> tint_symbol_3 : vec2<u32>;
-  frexp_e8b4d1(&(tint_symbol_3));
-  let tint_symbol_1 : tint_symbol = tint_symbol(vec4<f32>());
-  return tint_symbol_1;
+void frexp_e8b4d1(threadgroup uint2* const tint_symbol_1) {
+  float2 res = tint_frexp(float2(), &(*(tint_symbol_1)));
 }
 
-[[stage(fragment)]]
-fn fragment_main() {
-  [[internal(disable_validation__function_var_storage_class)]] var<workgroup> tint_symbol_4 : vec2<u32>;
-  frexp_e8b4d1(&(tint_symbol_4));
+kernel void compute_main(uint local_invocation_index [[thread_index_in_threadgroup]]) {
+  threadgroup uint2 tint_symbol_2;
+  if ((local_invocation_index == 0u)) {
+    tint_symbol_2 = uint2();
+  }
+  threadgroup_barrier(mem_flags::mem_threadgroup);
+  frexp_e8b4d1(&(tint_symbol_2));
+  return;
 }
 
-[[stage(compute), workgroup_size(1)]]
-fn compute_main() {
-  [[internal(disable_validation__function_var_storage_class)]] var<workgroup> tint_symbol_5 : vec2<u32>;
-  frexp_e8b4d1(&(tint_symbol_5));
-}
-
-Failed to generate: error: Unknown import method: frexp
