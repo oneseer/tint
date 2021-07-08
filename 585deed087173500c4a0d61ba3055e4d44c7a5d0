@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6d1820_dd0628f9",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T19:58:24Z",
+      "side": 1,
+      "message": "For some reason I was unable to find any generated documentation for top-level functions. This annotation fixes the problem.",
+      "parentUuid": "de50a3dd_63916e89",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 9
+      },
+      "revId": "585deed087173500c4a0d61ba3055e4d44c7a5d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "820a4ec8_fd967cd1",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-08T19:11:34Z",
       "side": 1,
       "message": "This doesn\u0027t consider parameters. Are they things you don\u0027t care about?",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 75
+      },
+      "revId": "585deed087173500c4a0d61ba3055e4d44c7a5d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf79a9c9_d5aa317f",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T19:58:24Z",
+      "side": 1,
+      "message": "Good point, fixed.",
+      "parentUuid": "820a4ec8_fd967cd1",
       "range": {
         "startLine": 33,
         "startChar": 11,
@@ -100,6 +148,30 @@
       "writtenOn": "2021-07-08T19:11:34Z",
       "side": 1,
       "message": "This is odd. I\u0027m struggling to think of a valid case where the block or the ancestor block of the statement is the statement itself. I\u0027m sure you must have hit this to have written this code - can you remember what the case was?",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "585deed087173500c4a0d61ba3055e4d44c7a5d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b0e258_2fa0a6d0",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-08T19:58:24Z",
+      "side": 1,
+      "message": "This isn\u0027t quite right. `stmt` is just some regular statement in the `block` (e.g. a variable declaration, assignment etc). If `block` is the parent block of a `curr_stmt`, then we will reach `curr_stmt` at some point while iterating over all statements in the `block` (i.e. `curr_stmt \u003d\u003d stmt`). We exit the loop when that happens since all following statements will be unreachable from `curr_stmt`.\n\nThat is, what you are describing is `block \u003d\u003d curr_stmt` instead of the `stmt \u003d\u003d curr_stmt`. `-\u003eDeclaration()` bit is only necessary to get the `ast::` node for the `curr_stmt`.",
+      "parentUuid": "565457bd_ab9b66cb",
       "range": {
         "startLine": 55,
         "startChar": 6,
