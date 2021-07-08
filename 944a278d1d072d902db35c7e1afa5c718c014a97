@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f52c5ca_1e007b49",
+        "filename": "tools/lint",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-08T19:14:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5c35686_77ed3724",
+      "revId": "944a278d1d072d902db35c7e1afa5c718c014a97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37018fb1_1dfb3d0a",
@@ -76,6 +94,54 @@
         "startChar": 2,
         "endLine": 230,
         "endChar": 12
+      },
+      "revId": "944a278d1d072d902db35c7e1afa5c718c014a97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926372fe_5618ec4c",
+        "filename": "tools/src/cmd/remote-compile/main.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-08T19:14:57Z",
+      "side": 1,
+      "message": "We unfortunately can\u0027t, because Serialize() is used for both encoding and decoding, and the decoding needs to pass non-const field references to the callback.",
+      "parentUuid": "a9dbba96_fc8d8581",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 12
+      },
+      "revId": "944a278d1d072d902db35c7e1afa5c718c014a97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92065dc1_030a2687",
+        "filename": "tools/src/cmd/remote-compile/main.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-08T19:14:57Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "37018fb1_1dfb3d0a",
+      "range": {
+        "startLine": 230,
+        "startChar": 26,
+        "endLine": 230,
+        "endChar": 35
       },
       "revId": "944a278d1d072d902db35c7e1afa5c718c014a97",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
