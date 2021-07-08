@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55997aa8_4ca004b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-08T19:46:05Z",
+      "side": 1,
+      "message": "A few nits, otherwise looks great!",
+      "revId": "2e64fd1ff43dcac5deae0644159a446b79e3eeef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fadaaac_a0b1c0fa",
+        "filename": "src/resolver/struct_pipeline_stage_use_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-08T19:46:05Z",
+      "side": 1,
+      "message": "nit: I think you can just omit the highlighted text.",
+      "range": {
+        "startLine": 84,
+        "startChar": 55,
+        "endLine": 84,
+        "endChar": 67
+      },
+      "revId": "2e64fd1ff43dcac5deae0644159a446b79e3eeef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfaaa4cc_43e119a4",
+        "filename": "src/resolver/struct_pipeline_stage_use_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-08T19:46:05Z",
+      "side": 1,
+      "message": "Again, I think you can just use: Construct(ty.Of(s))",
+      "range": {
+        "startLine": 144,
+        "startChar": 33,
+        "endLine": 144,
+        "endChar": 45
+      },
+      "revId": "2e64fd1ff43dcac5deae0644159a446b79e3eeef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f264a2c0_e49d69e6",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2338,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-08T19:46:05Z",
+      "side": 1,
+      "message": "Probably one for a later CL, but I think this code be better placed in type_constructor_validation_test.cc, along with the matrix tests above.",
+      "range": {
+        "startLine": 2338,
+        "startChar": 0,
+        "endLine": 2338,
+        "endChar": 29
+      },
+      "revId": "2e64fd1ff43dcac5deae0644159a446b79e3eeef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d72f5f2_29f1b5c7",
+        "filename": "src/writer/hlsl/generator_impl_function_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-08T19:46:05Z",
+      "side": 1,
+      "message": "Should be no need for the Expr() calls here and to the right. Same below.",
+      "range": {
+        "startLine": 267,
+        "startChar": 15,
+        "endLine": 267,
+        "endChar": 19
+      },
+      "revId": "2e64fd1ff43dcac5deae0644159a446b79e3eeef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
