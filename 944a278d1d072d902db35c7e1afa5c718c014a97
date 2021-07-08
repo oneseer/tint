@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7779d7_848754b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-08T19:09:49Z",
+      "side": 1,
+      "message": "Mostly a drive-by review, but it looks great!",
+      "revId": "944a278d1d072d902db35c7e1afa5c718c014a97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c35686_77ed3724",
+        "filename": "tools/lint",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-08T19:09:49Z",
+      "side": 1,
+      "message": "Seeing as we Doxygen fuzzers/, we should probably lint it as well. Not for this CL, though.",
+      "revId": "944a278d1d072d902db35c7e1afa5c718c014a97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37018fb1_1dfb3d0a",
+        "filename": "tools/src/cmd/remote-compile/main.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-08T19:09:49Z",
+      "side": 1,
+      "message": "Kudos on this clever usage of static polymorphism!",
+      "range": {
+        "startLine": 230,
+        "startChar": 26,
+        "endLine": 230,
+        "endChar": 35
+      },
+      "revId": "944a278d1d072d902db35c7e1afa5c718c014a97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9dbba96_fc8d8581",
+        "filename": "tools/src/cmd/remote-compile/main.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-08T19:09:49Z",
+      "side": 1,
+      "message": "nit: could get rid of const_cast by making the Serialize method \u0027const\u0027",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 12
+      },
+      "revId": "944a278d1d072d902db35c7e1afa5c718c014a97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
