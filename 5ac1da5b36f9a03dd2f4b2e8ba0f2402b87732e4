@@ -22,6 +22,30 @@
       },
       "revId": "5ac1da5b36f9a03dd2f4b2e8ba0f2402b87732e4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de040c5f_f081e526",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-08T19:53:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21c46fb0_ca55327b",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "5ac1da5b36f9a03dd2f4b2e8ba0f2402b87732e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
