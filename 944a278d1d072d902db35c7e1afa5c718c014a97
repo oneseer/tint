@@ -163,6 +163,30 @@
       },
       "revId": "944a278d1d072d902db35c7e1afa5c718c014a97",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a457cc3_f9f5695c",
+        "filename": "tools/src/cmd/remote-compile/main.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-08T19:22:41Z",
+      "side": 1,
+      "message": "Right, okay.",
+      "parentUuid": "926372fe_5618ec4c",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 12
+      },
+      "revId": "944a278d1d072d902db35c7e1afa5c718c014a97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
