@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4518de_8c8a9286",
+        "filename": "src/resolver/struct_pipeline_stage_use_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-08T20:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fadaaac_a0b1c0fa",
+      "range": {
+        "startLine": 84,
+        "startChar": 55,
+        "endLine": 84,
+        "endChar": 67
+      },
+      "revId": "2e64fd1ff43dcac5deae0644159a446b79e3eeef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfaaa4cc_43e119a4",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-08T19:46:05Z",
       "side": 1,
       "message": "Again, I think you can just use: Construct(ty.Of(s))",
+      "range": {
+        "startLine": 144,
+        "startChar": 33,
+        "endLine": 144,
+        "endChar": 45
+      },
+      "revId": "2e64fd1ff43dcac5deae0644159a446b79e3eeef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3a23ea_6115496c",
+        "filename": "src/resolver/struct_pipeline_stage_use_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-08T20:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfaaa4cc_43e119a4",
       "range": {
         "startLine": 144,
         "startChar": 33,
@@ -100,6 +148,30 @@
       "writtenOn": "2021-07-08T19:46:05Z",
       "side": 1,
       "message": "Should be no need for the Expr() calls here and to the right. Same below.",
+      "range": {
+        "startLine": 267,
+        "startChar": 15,
+        "endLine": 267,
+        "endChar": 19
+      },
+      "revId": "2e64fd1ff43dcac5deae0644159a446b79e3eeef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f8ae7a_be2a66e6",
+        "filename": "src/writer/hlsl/generator_impl_function_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-08T20:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d72f5f2_29f1b5c7",
       "range": {
         "startLine": 267,
         "startChar": 15,
