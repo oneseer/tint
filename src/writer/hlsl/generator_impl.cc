@@ -3093,6 +3093,8 @@ bool GeneratorImpl::EmitStructType(const sem::Struct* str) {
           }
           pre += mod;
 
+        } else if (deco->Is<ast::InvariantDecoration>()) {
+          pre += "precise ";
         } else if (!deco->IsAnyOf<ast::StructMemberAlignDecoration,
                                   ast::StructMemberSizeDecoration>()) {
           TINT_ICE(Writer, diagnostics_)
