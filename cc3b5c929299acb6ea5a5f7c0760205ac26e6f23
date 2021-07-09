@@ -296,6 +296,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "408048a0_cd0ab3f7",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T19:42:15Z",
+      "side": 1,
+      "message": "lol, I did this for the main loop of the function. You wanted it here for the printing. Will do it as well. (Note: make sure to remove the \"Resolved\" flag on these)",
+      "parentUuid": "8ca414e0_2dba22a1",
+      "range": {
+        "startLine": 752,
+        "startChar": 4,
+        "endLine": 752,
+        "endChar": 51
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b8c6f68_d5e0cf21",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 4
@@ -402,6 +426,30 @@
       "side": 1,
       "message": "Doesn\u0027t look like it, but was only a nit.",
       "parentUuid": "e8b10fad_c19572ec",
+      "range": {
+        "startLine": 770,
+        "startChar": 6,
+        "endLine": 770,
+        "endChar": 22
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ecdfb9_2cde4d70",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T19:42:15Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "83ffe8d5_f0b07fcf",
       "range": {
         "startLine": 770,
         "startChar": 6,
