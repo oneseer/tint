@@ -270,6 +270,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca414e0_2dba22a1",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-09T18:38:37Z",
+      "side": 1,
+      "message": "???",
+      "parentUuid": "688f5058_c3eb8497",
+      "range": {
+        "startLine": 752,
+        "startChar": 4,
+        "endLine": 752,
+        "endChar": 51
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b8c6f68_d5e0cf21",
@@ -354,6 +378,30 @@
       "side": 1,
       "message": "Replaced with index.",
       "parentUuid": "ca684999_751f637c",
+      "range": {
+        "startLine": 770,
+        "startChar": 6,
+        "endLine": 770,
+        "endChar": 22
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ffe8d5_f0b07fcf",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-09T18:38:37Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like it, but was only a nit.",
+      "parentUuid": "e8b10fad_c19572ec",
       "range": {
         "startLine": 770,
         "startChar": 6,

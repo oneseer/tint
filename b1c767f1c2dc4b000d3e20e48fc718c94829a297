@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba3022f_0cef09c1",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-09T18:38:37Z",
+      "side": 1,
+      "message": "return \"\";",
+      "range": {
+        "startLine": 737,
+        "startChar": 4,
+        "endLine": 737,
+        "endChar": 5
+      },
+      "revId": "b1c767f1c2dc4b000d3e20e48fc718c94829a297",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aee1f12_8ed40b7b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-09T18:38:37Z",
+      "side": 1,
+      "message": "nit: Calculate once, store in variable, use that for the 3 places you calculate the same thing?",
+      "range": {
+        "startLine": 742,
+        "startChar": 33,
+        "endLine": 742,
+        "endChar": 76
+      },
+      "revId": "b1c767f1c2dc4b000d3e20e48fc718c94829a297",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
