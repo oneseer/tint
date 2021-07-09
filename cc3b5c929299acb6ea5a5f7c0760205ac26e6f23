@@ -1,6 +1,414 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34f99b0_0cc9866e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "Good work Antonio! Aside from Size() !\u003d gap-in-offsets, the logic looks good.\nJust a bunch of nits and suggestions.",
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7366c26_d5f3eab4",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ba00bd_2f4e6911",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "Please initialize with zeros (and maybe place on separate lines):\n\n  uint32_t actual_align \u003d 0;\n  uint32_t actual_size \u003d 0;\n  \nThis is defensive in terms of uninitialized values in case we introduce a bug in DefaultAlignAndSize(). I thought the separate lines was part of Google\u0027s style guide, but maybe not. It\u0027s what I\u0027ve done elsewhere though.",
+      "range": {
+        "startLine": 712,
+        "startChar": 4,
+        "endLine": 712,
+        "endChar": 39
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3e39cd_154a620b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "I\u0027m guessing that the rules for \"structures must contain at least one member\" is caught before ValidateStorageClassLayout() is called. I\u0027d either be defensive and guard against that here, or add a comment to this method that this method must not be called with empty structures.",
+      "range": {
+        "startLine": 728,
+        "startChar": 22,
+        "endLine": 728,
+        "endChar": 58
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b93aae7_4ae05539",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "src/resolver/resolver.cc:732:62: error: implicit conversion turns floating-point number into integer: \u0027double\u0027 to \u0027const size_t\u0027 (aka \u0027const unsigned long\u0027) [-Werror,-Wfloat-conversion]\n        ::log10(last_member-\u003eOffset() + last_member-\u003eSize()) + 1;",
+      "range": {
+        "startLine": 732,
+        "startChar": 8,
+        "endLine": 732,
+        "endChar": 65
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aebb6335_61f7238f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "If you replaced this with `uint32_t prev_member_offset \u003d 0;`, this can be simplified a bit.",
+      "range": {
+        "startLine": 752,
+        "startChar": 4,
+        "endLine": 752,
+        "endChar": 51
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b8c6f68_d5e0cf21",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "Can we take the FriendlyName from the AST instead?\nA test that shows that aliases are preserved in the message would be nice too.",
+      "range": {
+        "startLine": 767,
+        "startChar": 32,
+        "endLine": 767,
+        "endChar": 55
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca684999_751f637c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "nit: I\u0027d suggest putting this in a TINT_DEFER() at the start of the loop. A \u0027continue\u0027 in this loop would break this in subtle and exciting ways.",
+      "range": {
+        "startLine": 770,
+        "startChar": 6,
+        "endLine": 770,
+        "endChar": 22
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d06972_519d80ee",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "nit: I\u0027d move this right up to the top of the function",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 794,
+        "endChar": 3
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c061b6_96f1bce9",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "ubernit:\n\n for (size_t i \u003d 0; i \u003c str-\u003eMembers().size(); i++) {\n   auto* member \u003d str-\u003eMembers()[i];\n\n   // Check arrays...\n   \n   if (i \u003e 0) {\n     auto* prev_member \u003d str-\u003eMembers()[i-1];\n     // Check alignment and gaps...\n   }\n }\n   \nIs tighter on local variable scoping (there\u0027s a bit of a danger that prev_member may end up shadowing the one in the lambda above with code shuffling), and is less error prone (a continue in this loop would skip over the assignment to prev_member, leading to subtle bugs - TINT_DEFER(prev_member \u003d m) would also work).",
+      "range": {
+        "startLine": 796,
+        "startChar": 0,
+        "endLine": 798,
+        "endChar": 34
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898c0310_c3c42535",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "needed? 0 % N \u003d\u003d 0",
+      "range": {
+        "startLine": 802,
+        "startChar": 10,
+        "endLine": 802,
+        "endChar": 29
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7801062_5d4f02d4",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "Not quite right. Needs to be: m-\u003eOffset() - prev_member-\u003eOffset()\nPlease add a test case for this.",
+      "range": {
+        "startLine": 831,
+        "startChar": 16,
+        "endLine": 831,
+        "endChar": 52
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fabd8749_733b9173",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "Instead of having this function be recursive, you could maintain a queue of structures you need to analyse, and loop on that. That keeps the call stack flat, and removes the need introduce valid_struct_storage_layouts_ as a member of Resolver.",
+      "range": {
+        "startLine": 872,
+        "startChar": 4,
+        "endLine": 880,
+        "endChar": 5
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9059e55e_d4cd98dd",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "Please can we also have a \u0027note:\u0027 that shows the path between the var and the layout violation? Can be done as a followup.",
+      "range": {
+        "startLine": 885,
+        "startChar": 2,
+        "endLine": 885,
+        "endChar": 14
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84658ac3_2992ade3",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "can be an unordered_set",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 10
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75462c4d_5fe0d16b",
+        "filename": "src/resolver/storage_class_layout_validation_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "Please fix.",
+      "range": {
+        "startLine": 1,
+        "startChar": 27,
+        "endLine": 2,
+        "endChar": 7
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b128e5_fc9ce576",
+        "filename": "src/resolver/storage_class_layout_validation_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "As we discussed yesterday, this is a bit ambiguous. It can be read as \"*any* struct member byte offset must be a multiple of 4\"\n\nI suggest:\n\n\"the offset of a struct member of type \u0027f32\u0027 in storage class \u0027storage\u0027 must be a multiple of 4 bytes, but ...\"\n\"the offset of a struct member of type \u0027S\u0027 in storage class \u0027uniform\u0027 must be a multiple of 16 bytes, but ...\"\n\"the offset of a struct member of type \u0027array\u003cf32, 4\u003e\u0027 in storage class \u0027uniform\u0027 must be a multiple of 16 bytes, but ...\"\n\n\netc.",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 49
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a248d271_72f5b169",
+        "filename": "src/resolver/storage_class_layout_validation_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:01Z",
+      "side": 1,
+      "message": "I love this. Great job.\n\nSome minor nits:\nCan we put the brackets in? \u0027{\u0027, \u0027};\u0027?\nThat would allow someone to copy this output and replace their WGSL declaration, and now they have the layout comment annotations in their code.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 51
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18fa18bb_3b4d473b",
