@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e38dcf_11483a5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T10:21:48Z",
+      "side": 1,
+      "message": "I\u0027ve also updated my spec change PR to simplify things even further:\n\nhttps://gpuweb-prs--prs-1915-97f4090ecc3eb5305b2113017b581296f-x90s73ng.web.app/wgsl/#storage-class-layout-constraints",
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7366c26_d5f3eab4",
