@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3416d41d_28590e1b",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-09T16:04:18Z",
+      "side": 1,
+      "message": "Nit: remove trailing underscore on non-member identifier.",
+      "revId": "095a3fa309e6cdff713d65c5964e8cb6d138a0a9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39918940_802e301f",
+        "filename": "src/writer/msl/generator_impl_loop_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-09T16:04:18Z",
+      "side": 1,
+      "message": "I guess we\u0027re not expecting the Resolver to reject this because the parser will instead? Sneaky.",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 63
+      },
+      "revId": "095a3fa309e6cdff713d65c5964e8cb6d138a0a9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
