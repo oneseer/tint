@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e82197e_3e86529e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7366c26_d5f3eab4",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81ba00bd_2f4e6911",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-07-09T10:21:01Z",
       "side": 1,
       "message": "Please initialize with zeros (and maybe place on separate lines):\n\n  uint32_t actual_align \u003d 0;\n  uint32_t actual_size \u003d 0;\n  \nThis is defensive in terms of uninitialized values in case we introduce a bug in DefaultAlignAndSize(). I thought the separate lines was part of Google\u0027s style guide, but maybe not. It\u0027s what I\u0027ve done elsewhere though.",
+      "range": {
+        "startLine": 712,
+        "startChar": 4,
+        "endLine": 712,
+        "endChar": 39
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa938161_c02e0a2b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ba00bd_2f4e6911",
       "range": {
         "startLine": 712,
         "startChar": 4,
@@ -104,6 +152,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b38d49f_61edb436",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "Added a comment to the function declaration and an assertion.",
+      "parentUuid": "db3e39cd_154a620b",
+      "range": {
+        "startLine": 728,
+        "startChar": 22,
+        "endLine": 728,
+        "endChar": 58
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b93aae7_4ae05539",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-07-09T10:21:01Z",
       "side": 1,
       "message": "src/resolver/resolver.cc:732:62: error: implicit conversion turns floating-point number into integer: \u0027double\u0027 to \u0027const size_t\u0027 (aka \u0027const unsigned long\u0027) [-Werror,-Wfloat-conversion]\n        ::log10(last_member-\u003eOffset() + last_member-\u003eSize()) + 1;",
+      "range": {
+        "startLine": 732,
+        "startChar": 8,
+        "endLine": 732,
+        "endChar": 65
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dcefa0b_d3cfac42",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b93aae7_4ae05539",
       "range": {
         "startLine": 732,
         "startChar": 8,
@@ -150,6 +246,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "688f5058_c3eb8497",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aebb6335_61f7238f",
+      "range": {
+        "startLine": 752,
+        "startChar": 4,
+        "endLine": 752,
+        "endChar": 51
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b8c6f68_d5e0cf21",
@@ -163,6 +283,30 @@
       "writtenOn": "2021-07-09T10:21:01Z",
       "side": 1,
       "message": "Can we take the FriendlyName from the AST instead?\nA test that shows that aliases are preserved in the message would be nice too.",
+      "range": {
+        "startLine": 767,
+        "startChar": 32,
+        "endLine": 767,
+        "endChar": 55
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc764020_60dd9536",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b8c6f68_d5e0cf21",
       "range": {
         "startLine": 767,
         "startChar": 32,
@@ -196,6 +340,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b10fad_c19572ec",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "Replaced with index.",
+      "parentUuid": "ca684999_751f637c",
+      "range": {
+        "startLine": 770,
+        "startChar": 6,
+        "endLine": 770,
+        "endChar": 22
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32d06972_519d80ee",
@@ -209,6 +377,30 @@
       "writtenOn": "2021-07-09T10:21:01Z",
       "side": 1,
       "message": "nit: I\u0027d move this right up to the top of the function",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 794,
+        "endChar": 3
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa694d4b_97dfe068",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "I like it here because it splits the local functions at the top from the actual function logic at the bottom. There\u0027s also less chance of shadowing local variables when local functions (lambdas) are first in the function.",
+      "parentUuid": "32d06972_519d80ee",
       "range": {
         "startLine": 792,
         "startChar": 0,
@@ -242,6 +434,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ee0ec5_bcfb0241",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c061b6_96f1bce9",
+      "range": {
+        "startLine": 796,
+        "startChar": 0,
+        "endLine": 798,
+        "endChar": 34
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "898c0310_c3c42535",
@@ -255,6 +471,30 @@
       "writtenOn": "2021-07-09T10:21:01Z",
       "side": 1,
       "message": "needed? 0 % N \u003d\u003d 0",
+      "range": {
+        "startLine": 802,
+        "startChar": 10,
+        "endLine": 802,
+        "endChar": 29
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46bbf7f7_5d5436d4",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "898c0310_c3c42535",
       "range": {
         "startLine": 802,
         "startChar": 10,
@@ -288,6 +528,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59985a3_fa7edad8",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "Doh! I used to have it like that, but then messed it up when rewriting the error message. \n\nI decided to just update the existing \"UniformBuffer_MembersOffsetNotMultipleOf16\" test to force padding bytes between Inner \u0027inner\u0027 and \u0027scalar\u0027 to validate this. My original test had this, and I ended up over-simplifying it.",
+      "parentUuid": "e7801062_5d4f02d4",
+      "range": {
+        "startLine": 831,
+        "startChar": 16,
+        "endLine": 831,
+        "endChar": 52
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fabd8749_733b9173",
@@ -301,6 +565,30 @@
       "writtenOn": "2021-07-09T10:21:01Z",
       "side": 1,
       "message": "Instead of having this function be recursive, you could maintain a queue of structures you need to analyse, and loop on that. That keeps the call stack flat, and removes the need introduce valid_struct_storage_layouts_ as a member of Resolver.",
+      "range": {
+        "startLine": 872,
+        "startChar": 4,
+        "endLine": 880,
+        "endChar": 5
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598ba988_fec5b9b5",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "As per our chat, let\u0027s keep this as-is, and we\u0027ll replace this later by iterating through structs at the end of resolve.",
+      "parentUuid": "fabd8749_733b9173",
       "range": {
         "startLine": 872,
         "startChar": 4,
@@ -334,6 +622,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3efe1d4d_1438da72",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "Done. Also, I made sure to add a Source object to every node that is referred to in the output in the unit tests (I was missing them on notes).",
+      "parentUuid": "9059e55e_d4cd98dd",
+      "range": {
+        "startLine": 885,
+        "startChar": 2,
+        "endLine": 885,
+        "endChar": 14
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84658ac3_2992ade3",
@@ -347,6 +659,30 @@
       "writtenOn": "2021-07-09T10:21:01Z",
       "side": 1,
       "message": "can be an unordered_set",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 10
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd5ed98_4dd163fe",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "Will leave as-is since we\u0027re planning to remove this variable soon anyway.",
+      "parentUuid": "84658ac3_2992ade3",
       "range": {
         "startLine": 127,
         "startChar": 7,
@@ -380,6 +716,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb3f8dd_f34d2364",
+        "filename": "src/resolver/storage_class_layout_validation_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75462c4d_5fe0d16b",
+      "range": {
+        "startLine": 1,
+        "startChar": 27,
+        "endLine": 2,
+        "endChar": 7
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20b128e5_fc9ce576",
@@ -403,6 +763,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a26728_45f2c799",
+        "filename": "src/resolver/storage_class_layout_validation_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20b128e5_fc9ce576",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 49
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a248d271_72f5b169",
@@ -416,6 +800,30 @@
       "writtenOn": "2021-07-09T10:21:01Z",
       "side": 1,
       "message": "I love this. Great job.\n\nSome minor nits:\nCan we put the brackets in? \u0027{\u0027, \u0027};\u0027?\nThat would allow someone to copy this output and replace their WGSL declaration, and now they have the layout comment annotations in their code.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 51
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a55643f_ae0d67bb",
+        "filename": "src/resolver/storage_class_layout_validation_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T18:05:46Z",
+      "side": 1,
+      "message": "I would need to output a \"/* \u003ccorrect amount of space\u003e */ }\" for the closing brace to make it line up nicely. I\u0027m going to leave this for now, and we can revisit at a later time.",
+      "parentUuid": "a248d271_72f5b169",
       "range": {
         "startLine": 111,
         "startChar": 0,
