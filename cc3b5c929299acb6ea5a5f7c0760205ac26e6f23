@@ -980,6 +980,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aac65803_26507041",
+        "filename": "src/resolver/storage_class_layout_validation_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T20:38:30Z",
+      "side": 1,
+      "message": "Please revisit soon.\nIt doesn\u0027t look like it would be all that hard, given that you have offset_w, size_w and align_w already calculated.\n\nAs well as the copyability, this is much clearer on my WGSL-parsing eyes:\n\n /*           align(4) size(8) */ struct Outer {\n /* offset(0) align(4) size(4) */   scalar : f32\n /* offset(4) align(4) size(4) */   inner : Inner\n                                  };",
+      "parentUuid": "8a55643f_ae0d67bb",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 51
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18fa18bb_3b4d473b",
         "filename": "src/transform/array_length_from_uniform.cc",
         "patchSetId": 4
