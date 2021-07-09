@@ -16,6 +16,46 @@
       "message": "Wanted to clean this up for a long time. PTAL.",
       "revId": "9a0d1fecf45fe4cea944fe422e112577d601dc74",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4c9b77_f7f19930",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T08:23:00Z",
+      "side": 1,
+      "message": "I love it. Just one nit about method naming. Not overly fussed, so you can ignore if you like.",
+      "revId": "9a0d1fecf45fe4cea944fe422e112577d601dc74",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5e08f3_26bd452f",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-09T08:23:00Z",
+      "side": 1,
+      "message": "nit:\npeek() suggests to me that it should return the token, not compare.\nmatch() consumes tokens, so I don\u0027t think we should overload that.\npeek_is() maybe? With a different named method, it would make sense to swap the order of idx and tok, and you could just default the idx to 0.",
+      "range": {
+        "startLine": 350,
+        "startChar": 7,
+        "endLine": 350,
+        "endChar": 11
+      },
+      "revId": "9a0d1fecf45fe4cea944fe422e112577d601dc74",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
