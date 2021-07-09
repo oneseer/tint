@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18fa18bb_3b4d473b",
+        "filename": "src/transform/array_length_from_uniform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-09T03:30:09Z",
+      "side": 1,
+      "message": "This change is causing Kokoro to fail. I will investigate tomorrow morning.",
+      "range": {
+        "startLine": 75,
+        "startChar": 31,
+        "endLine": 75,
+        "endChar": 45
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
