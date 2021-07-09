@@ -109,10 +109,12 @@ class VariableUser : public Castable<VariableUser, Expression> {
   /// @param type the resolved type of the expression
   /// @param statement the statement that owns this expression
   /// @param variable the semantic variable
+  /// @param value the constant value for the variable. May be invalid
   VariableUser(ast::IdentifierExpression* declaration,
                const sem::Type* type,
                Statement* statement,
-               sem::Variable* variable);
+               sem::Variable* variable,
+               Constant value);
 
   /// @returns the variable that this expression refers to
   const sem::Variable* Variable() const { return variable_; }
