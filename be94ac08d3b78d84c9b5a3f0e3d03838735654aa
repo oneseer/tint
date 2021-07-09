@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4569847_0585a05c",
+        "filename": "fuzzers/tint_spv_reader_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-09T14:16:05Z",
+      "side": 1,
+      "message": "sdjksd",
+      "revId": "be94ac08d3b78d84c9b5a3f0e3d03838735654aa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
