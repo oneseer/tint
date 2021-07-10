@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0608afe8_78a0e117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002776
+      },
+      "writtenOn": "2021-07-10T18:21:55Z",
+      "side": 1,
+      "message": "I think this change is what broke the Mac ARM builds on the Chromium waterfall, and led to the Dawn autoroll being reverted in https://chromium-review.googlesource.com/c/chromium/src/+/3018691 and the Dawn autoroller stopped.  See the logs in:\n\nhttps://ci.chromium.org/p/chromium/builders/ci/mac-arm64-archive-dbg/1290\nhttps://ci.chromium.org/p/chromium/builders/ci/mac-arm64-archive-rel/1287\nhttps://ci.chromium.org/p/chromium/builders/ci/mac-arm64-rel/5314",
+      "revId": "d09317c0b59560ffe94746de37efb729837d62ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
