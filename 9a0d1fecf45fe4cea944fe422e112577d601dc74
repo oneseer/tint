@@ -56,6 +56,30 @@
       },
       "revId": "9a0d1fecf45fe4cea944fe422e112577d601dc74",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde6de98_886d2221",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1002761
+      },
+      "writtenOn": "2021-07-10T00:35:20Z",
+      "side": 1,
+      "message": "Done. I also changed peek to use a default value at the same time for consistency. This removed the need for `peek()` in favour of the `peek(idx \u003d 0)` variant.",
+      "parentUuid": "aa5e08f3_26bd452f",
+      "range": {
+        "startLine": 350,
+        "startChar": 7,
+        "endLine": 350,
+        "endChar": 11
+      },
+      "revId": "9a0d1fecf45fe4cea944fe422e112577d601dc74",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
