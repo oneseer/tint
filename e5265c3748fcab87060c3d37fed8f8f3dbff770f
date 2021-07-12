@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fdf5331_3b59a105",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-12T17:28:45Z",
+      "side": 1,
+      "message": "Looks good, just a couple of minor things.",
+      "revId": "e5265c3748fcab87060c3d37fed8f8f3dbff770f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c2afbc_b5c07ac5",
+        "filename": "src/resolver/resolver_constants.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-12T17:28:45Z",
+      "side": 1,
+      "message": "I don\u0027t know if there\u0027s precedent in this code for this, but I\u0027m not a fan of spreading out implementation of a class over multiple cpps. I\u0027d consider making a helper class/namespace for this constant folding code and have resolver functions make use of it.",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "e5265c3748fcab87060c3d37fed8f8f3dbff770f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6b6e8a_73890a65",
+        "filename": "src/sem/expression.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-12T17:28:45Z",
+      "side": 1,
+      "message": "I find it a bit confusing calling this \"Value\", as it\u0027s only valid if it\u0027s a constant value. Consider `ConstantValue()` and the member name (and ctor param) as `constant_`.",
+      "range": {
+        "startLine": 51,
+        "startChar": 18,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "e5265c3748fcab87060c3d37fed8f8f3dbff770f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
