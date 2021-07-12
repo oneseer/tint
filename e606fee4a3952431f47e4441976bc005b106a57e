@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa946c1_8795404b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-12T20:59:30Z",
+      "side": 1,
+      "message": "No setting the CQ bit, since it is going to fail since Kokoro hasn\u0027t completed.",
+      "revId": "e606fee4a3952431f47e4441976bc005b106a57e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
