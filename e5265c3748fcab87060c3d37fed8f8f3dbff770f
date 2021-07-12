@@ -65,6 +65,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70485179_972dcbc2",
+        "filename": "src/resolver/resolver_constants.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-12T17:57:16Z",
+      "side": 1,
+      "message": "That\u0027s fair.",
+      "parentUuid": "99048c37_1e662c7c",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "e5265c3748fcab87060c3d37fed8f8f3dbff770f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb6b6e8a_73890a65",
