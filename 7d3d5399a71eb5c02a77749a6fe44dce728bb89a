@@ -16,6 +16,40 @@
       "message": "Looks great, thanks",
       "revId": "7d3d5399a71eb5c02a77749a6fe44dce728bb89a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4cd9fa_3da1d63a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-12T18:46:55Z",
+      "side": 1,
+      "message": "Looks great.\n\nIIUC, this doesn\u0027t yet propagate constants through identifier expressions, which is fine. If we ever do this, we need to be careful about overridable constants (e.g. don\u0027t evaluate them at all in the Resolver, to avoid backends baking the default values into places where they shouldn\u0027t).",
+      "revId": "7d3d5399a71eb5c02a77749a6fe44dce728bb89a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20679fbd_c93969b2",
+        "filename": "src/resolver/resolver_constants.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-12T18:46:55Z",
+      "side": 1,
+      "message": "Nit: 2021",
+      "revId": "7d3d5399a71eb5c02a77749a6fe44dce728bb89a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
