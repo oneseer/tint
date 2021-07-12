@@ -2152,13 +2152,90 @@ bool Resolver::IntrinsicCall(ast::CallExpression* call,
     AddWarning("use of deprecated intrinsic", call->source());
   }
 
-  builder_->Sem().Add(
-      call, builder_->create<sem::Call>(call, result, current_statement_));
+  auto* out = builder_->create<sem::Call>(call, result, current_statement_);
+  builder_->Sem().Add(call, out);
   SetType(call, result->ReturnType());
 
   current_function_->intrinsic_calls.emplace_back(
       IntrinsicCallInfo{call, result});
 
+  if (IsTextureIntrinsic(intrinsic_type) &&
+      !ValidateTextureIntrinsicFunction(call, out)) {
+    return false;
+  }
+
+  return true;
+}
+
+bool Resolver::ValidateTextureIntrinsicFunction(
+    const ast::CallExpression* ast_call,
+    const sem::Call* sem_call) {
+  auto validate_offset_range =
+      [&](const ast::TypeConstructorExpression* offset_ctor) {
+        for (auto* value : offset_ctor->values()) {
+          bool found_offset = false;
+          int32_t offset = -1000;
+          if (value->As<ast::ScalarConstructorExpression>()) {
+            found_offset = GetScalarConstExprValue(value, &offset);
+          } else if (auto* ident = value->As<ast::IdentifierExpression>()) {
+            VariableInfo* var;
+            if (variable_stack_.get(ident->symbol(), &var)) {
+              if (!var->declaration->is_const()) {
+                AddError("each offset component must be compile time constant",
+                         ident->source());
+                return false;
+              }
+              found_offset = GetScalarConstExprValue(
+                  var->declaration->constructor(), &offset);
+            }
+          }
+          if (!found_offset) {
+            return false;
+          }
+          if (offset < -9 || offset > 8) {
+            AddError(
+                "each offset component must be at least -8 and at most 7. "
+                "found: '" +
+                    std::to_string(offset) + "'",
+                value->source());
+            return false;
+          }
+        }
+        return true;
+      };
+
+  auto* intrinsic = sem_call->Target()->As<sem::Intrinsic>();
+  if (!intrinsic) {
+    return false;
+  }
+  auto index =
+      sem::IndexOf(intrinsic->Parameters(), sem::ParameterUsage::kOffset);
+  if (index > -1) {
+    auto* arg = ast_call->params()[index];
+    if (auto* ctor = arg->As<ast::TypeConstructorExpression>()) {
+      if (!validate_offset_range(ctor)) {
+        return false;
+      }
+    } else if (auto* ident = arg->As<ast::IdentifierExpression>()) {
+      VariableInfo* var;
+      if (variable_stack_.get(ident->symbol(), &var)) {
+        if (!var->declaration->is_const()) {
+          AddError("offset must be compile time constant", ident->source());
+          AddNote("variable is declared here", var->declaration->source());
+          return false;
+        }
+        if (auto* var_decl_ctor = (var->declaration->constructor())
+                                      ->As<ast::TypeConstructorExpression>()) {
+          if (!validate_offset_range(var_decl_ctor)) {
+            AddNote("while analysing this function parameter", ident->source());
+            return false;
+          }
+        }
+      } else {
+        return false;
+      }
+    }
+  }
   return true;
 }
 
