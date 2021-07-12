@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bcc8b9c_deb36eeb",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3376,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-12T18:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f86e444c_a01c2138",
+      "range": {
+        "startLine": 3376,
+        "startChar": 7,
+        "endLine": 3376,
+        "endChar": 13
+      },
+      "revId": "2ea2c8efcc7a46a4b38279e98008e6ace99013f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d15bd50_dd977ece",
@@ -47,6 +71,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eefeffdb_5173faef",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-12T18:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d15bd50_dd977ece",
+      "range": {
+        "startLine": 161,
+        "startChar": 18,
+        "endLine": 161,
+        "endChar": 23
+      },
+      "revId": "2ea2c8efcc7a46a4b38279e98008e6ace99013f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "458c5aa6_31741788",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-07-12T17:57:16Z",
       "side": 1,
       "message": "Rename to \u0027constant\u0027 or \u0027constant_value\u0027",
+      "range": {
+        "startLine": 117,
+        "startChar": 24,
+        "endLine": 117,
+        "endChar": 29
+      },
+      "revId": "2ea2c8efcc7a46a4b38279e98008e6ace99013f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba69380_599a3390",
+        "filename": "src/sem/variable.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-12T18:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "458c5aa6_31741788",
       "range": {
         "startLine": 117,
         "startChar": 24,
