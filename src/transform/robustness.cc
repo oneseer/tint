@@ -104,7 +104,8 @@ ast::ArrayAccessorExpression* Robustness::Transform(
   return b.IndexAccessor(src, arr, new_idx);
 }
 
-// Apply bounds clamping textureLoad() and textureStore() coordinates
+// Apply bounds clamping to the coordinates, array index and level arguments of
+// the textureLoad() and textureStore() intrinsics.
 ast::CallExpression* Robustness::Transform(ast::CallExpression* expr,
                                            CloneContext* ctx) {
   auto* call = ctx->src->Sem().Get(expr);
@@ -115,7 +116,9 @@ ast::CallExpression* Robustness::Transform(ast::CallExpression* expr,
     return nullptr;  // No transform, just clone.
   }
 
-  // Index of the texture and coords parameters for the intrinsic overload
+  ProgramBuilder& b = *ctx->dst;
+
+  // Index of the mandatory texture and coords parameters for the overload
   auto texture_idx =
       sem::IndexOf(intrinsic->Parameters(), sem::ParameterUsage::kTexture);
   auto coords_idx =
@@ -123,16 +126,51 @@ ast::CallExpression* Robustness::Transform(ast::CallExpression* expr,
 
   auto* texture_arg = expr->params()[texture_idx];
   auto* coords_arg = expr->params()[coords_idx];
+  auto* texture_ty =
+      intrinsic->Parameters()[texture_idx].type->As<sem::Texture>();
   auto* coords_ty = intrinsic->Parameters()[coords_idx].type;
 
-  ProgramBuilder& b = *ctx->dst;
-  auto* texture_dims = b.Call("textureDimensions", ctx->Clone(texture_arg));
-  auto* zero_dims = b.Construct(CreateASTTypeFor(ctx, coords_ty));
-  auto* clamped_coords =
-      b.Call("clamp", ctx->Clone(coords_arg), zero_dims, texture_dims);
+  // Clamp the coordinates argument
+  {
+    auto* texture_dims = b.Call("textureDimensions", ctx->Clone(texture_arg));
+    auto* zero = b.Construct(CreateASTTypeFor(ctx, coords_ty));
+    auto* max = ctx->dst->Sub(texture_dims,
+                              b.Construct(CreateASTTypeFor(ctx, coords_ty), 1));
+    auto* clamped_coords = b.Call("clamp", ctx->Clone(coords_arg), zero, max);
+    ctx->Replace(coords_arg, clamped_coords);
+  }
 
-  ctx->Replace(coords_arg, clamped_coords);
-  return nullptr;  // Clone, which will use the coords replacement above.
+  // Clamp the array_index argument, if provided
+  auto array_index_idx =
+      sem::IndexOf(intrinsic->Parameters(), sem::ParameterUsage::kArrayIndex);
+  if (array_index_idx >= 0) {
+    auto* arg = expr->params()[array_index_idx];
+    auto* num_layers = b.Call("textureNumLayers", ctx->Clone(texture_arg));
+    auto* zero = b.Expr(0);
+    auto* max = ctx->dst->Sub(num_layers, 1);
+    auto* clamped = b.Call("clamp", ctx->Clone(arg), zero, max);
+    ctx->Replace(arg, clamped);
+  }
+
+  // Clamp the level argument, if provided
+  auto level_idx =
+      sem::IndexOf(intrinsic->Parameters(), sem::ParameterUsage::kLevel);
+  if (level_idx >= 0) {
+    auto* arg = expr->params()[level_idx];
+    if (texture_ty->dim() == ast::TextureDimension::k1d) {
+      // There is currently no `textureNumLevels()` for 1d textures.
+      // See: https://github.com/gpuweb/gpuweb/pull/1923
+      ctx->Replace(arg, ctx->dst->Expr(0));
+    } else {
+      auto* num_levels = b.Call("textureNumLevels", ctx->Clone(texture_arg));
+      auto* zero = b.Expr(0);
+      auto* max = ctx->dst->Sub(num_levels, 1);
+      auto* clamped = b.Call("clamp", ctx->Clone(arg), zero, max);
+      ctx->Replace(arg, clamped);
+    }
+  }
+
+  return nullptr;  // Clone, which will use the argument replacements above.
 }
 
 }  // namespace transform
