@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3575bb02_41426466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-12T17:45:58Z",
+      "side": 1,
+      "message": "Adding on the Kokoro +1, since this has no effect on Kokoro.",
+      "revId": "ea2aac533682c317b17c2b858dfa18e539cb409f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
