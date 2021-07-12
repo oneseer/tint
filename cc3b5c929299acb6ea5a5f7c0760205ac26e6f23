@@ -1026,6 +1026,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06fa989_6ca21dad",
+        "filename": "src/resolver/storage_class_layout_validation_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-12T14:58:24Z",
+      "side": 1,
+      "message": "Done, though we need to output decorations on the struct and members so that we can copy it back to source verbatim (and we need block comments to be supported). I added a TODO for the decorations bit.",
+      "parentUuid": "551fbafc_769dc857",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 51
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18fa18bb_3b4d473b",
@@ -1063,6 +1087,30 @@
       "side": 1,
       "message": "Implemented what we discussed in chat: that is, emit an array of vec4s, and change the indexing to index into the array and then into the vec4. I updated ArrayLengthFromUniformTest.MultipleStorageBuffers unit test to have it call arrayLength on 5 storage buffers.",
       "parentUuid": "18fa18bb_3b4d473b",
+      "range": {
+        "startLine": 75,
+        "startChar": 31,
+        "endLine": 75,
+        "endChar": 45
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e86cf3_b200a5e1",
+        "filename": "src/transform/array_length_from_uniform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-12T14:58:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5c77010_461d2ca7",
       "range": {
         "startLine": 75,
         "startChar": 31,
