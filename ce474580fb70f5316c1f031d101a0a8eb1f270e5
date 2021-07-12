@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "794eb354_8916fef0",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-12T11:19:54Z",
+      "side": 1,
+      "message": "precise !\u003d invariant, so it might be worth adding a comment here that points to the discussions in https://github.com/gpuweb/gpuweb/issues/893.",
+      "range": {
+        "startLine": 3097,
+        "startChar": 10,
+        "endLine": 3097,
+        "endChar": 28
+      },
+      "revId": "ce474580fb70f5316c1f031d101a0a8eb1f270e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
