@@ -1004,6 +1004,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "551fbafc_769dc857",
+        "filename": "src/resolver/storage_class_layout_validation_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-12T13:54:26Z",
+      "side": 1,
+      "message": "Okay, I\u0027ll do it, but for the last line, I think there should be an empty \"/* \u003cspaces\u003e */\" comment to ensure the closing brace aligns, right? Othewise, auto-formatters would typically remove the whitespace.",
+      "parentUuid": "aac65803_26507041",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 51
+      },
+      "revId": "cc3b5c929299acb6ea5a5f7c0760205ac26e6f23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18fa18bb_3b4d473b",
         "filename": "src/transform/array_length_from_uniform.cc",
         "patchSetId": 4
