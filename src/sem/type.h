@@ -52,6 +52,9 @@ class Type : public Castable<Type, Node> {
   /// @returns the inner type if this is a reference, `this` otherwise
   const Type* UnwrapRef() const;
 
+  /// @param align the output default alignment in bytes for the type `ty`.
+  /// @param size the output default size in bytes for the type `ty`.
+  void GetDefaultAlignAndSize(uint32_t& align, uint32_t& size) const;
 
   /// @returns true if this type is a scalar
   bool is_scalar() const;
