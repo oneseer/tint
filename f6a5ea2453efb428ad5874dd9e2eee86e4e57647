@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4cda01_264c9460",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-07-12T22:36:53Z",
+      "side": 1,
+      "message": "Nit: -\u003e \"It mutates a WGSL shader by\"",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6700e80_1f140151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-07-12T22:36:53Z",
+      "side": 1,
+      "message": "This looks excellent. Minor comments on comments.",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430ce862_2881b880",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-07-12T22:36:53Z",
+      "side": 1,
+      "message": "Maybe worth commenting that ParseCliParams will cause the program to exit if a parameter is invalid, hence why this function can just return 0.",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd556bd_81760876",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-07-12T22:36:53Z",
+      "side": 1,
+      "message": "How about \"before invoking the system under test\" instead of \"before fuzzing\"? I\u0027d argue that it\u0027s the custom mutator that actually does the fuzzing, and TestOneInput just invokes the SUT.",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc72d51_3d3d2fe2",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-07-12T22:36:53Z",
+      "side": 1,
+      "message": "\"without breaking the semantics\" is a bit unclear. This might imply that all mutations are semantics preserving. How about \"checks whether it is possible to apply the mutation in a manner that will lead to a valid program\"",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccd09f93_c52ff8de",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-07-12T22:36:53Z",
+      "side": 1,
+      "message": "This comment could be tightened up, to make it clear that the previous call to IsApplicable should be with respect to the same |node_id_map|, and I guess with a |clone_context| initialised from the |program| argument of IsApplicable.\n\nAlso maybe say: \"Precondition: `IsApplicable` must return true when invoked on ...\"\n\nAnd having said that that\u0027s a precondition, you can just say: \"The new program that arises in `clone_context` must be valid\". You don\u0027t need to say \"if the precondition holds, then ...\" because its implicit that the method should only be called when its precondition holds.",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa748d9e_ecd504d7",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finder.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-07-12T22:36:53Z",
+      "side": 1,
+      "message": "\"must be deterministic\" is not that clear. I would change to \"should not be probabilistic\". The reason is that with a fixed RNG seed, probabilistic decisions are deterministic if the same seed is used again.\n\nYou might elaborate slightly on the reductions point, and say: \"This is useful when mutation finders are used for test case reduction, because it enables the test case reducer to systematically explore all available mutations.\"",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99aae779_fb481c83",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-07-12T22:36:53Z",
+      "side": 1,
+      "message": "I would change to: \"It may *not* be a `nullptr`. It may point to `program`, so that a program can be updated in place.\"\n\nI.e., I\u0027d separate the thing that\u0027s disallowed from the thing that\u0027s allowed and put them in difference sentences, otherwise it\u0027s easy to assume that this is a pair of restrictions, and misread it to get the impression that it may *not* point to `program`.",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379fd622_7860f231",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-07-12T22:36:53Z",
+      "side": 1,
+      "message": "Similar comment here.",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecdbb5c7_29b3986c",
+        "filename": "fuzzers/tint_ast_fuzzer/node_id_map.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-07-12T22:36:53Z",
+      "side": 1,
+      "message": "I would remove \"for the time being\", unless we think that ASTs are going to become immutable soon.",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
