@@ -61,7 +61,7 @@ sem::Constant Resolver::ConstantCast(const sem::Constant& value,
 sem::Constant Resolver::ConstantValueOf(const ast::Expression* expr) {
   auto it = expr_info_.find(expr);
   if (it != expr_info_.end()) {
-    return it->second.value;
+    return it->second.constant_value;
   }
   return {};
 }

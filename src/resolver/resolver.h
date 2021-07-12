@@ -158,7 +158,7 @@ class Resolver {
     sem::Type const* type;
     std::string const type_name;  // Declared type name
     sem::Statement* statement;
-    sem::Constant value;
+    sem::Constant constant_value;
   };
 
   /// Structure holding semantic information about a call expression to an
@@ -403,13 +403,6 @@ class Resolver {
   void SetExprInfo(const ast::Expression* expr,
                    const sem::Type* type,
                    std::string type_name = "");
-
-  /// Resolve the value of a scalar const_expr.
-  /// @param expr the expression
-  /// @param result pointer to the where the result will be stored
-  /// @returns true on success, false on error
-  template <typename T>
-  bool GetScalarConstExprValue(ast::Expression* expr, T* result);
 
   /// Constructs a new semantic BlockStatement with the given type and with
   /// #current_block_ as its parent, assigns this to #current_block_, and then

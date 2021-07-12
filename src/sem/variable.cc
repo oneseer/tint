@@ -53,8 +53,8 @@ VariableUser::VariableUser(ast::IdentifierExpression* declaration,
                            const sem::Type* type,
                            Statement* statement,
                            sem::Variable* variable,
-                           Constant value)
-    : Base(declaration, type, statement, std::move(value)),
+                           Constant constant_value)
+    : Base(declaration, type, statement, std::move(constant_value)),
       variable_(variable) {}
 
 }  // namespace sem
