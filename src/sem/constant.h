@@ -77,8 +77,11 @@ class Constant {
   /// Destructor
   ~Constant();
 
-  /// @returns true if Constant has been initialized
+  /// @returns true if the Constant has been initialized
   bool IsValid() const { return type_ != nullptr; }
+
+  /// @return true if the Constant has been initialized
+  operator bool() const { return IsValid(); }
 
   /// @returns the type of the Constant
   const sem::Type* Type() const { return type_; }
