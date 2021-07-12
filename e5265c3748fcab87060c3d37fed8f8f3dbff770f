@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99048c37_1e662c7c",
+        "filename": "src/resolver/resolver_constants.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-12T17:47:51Z",
+      "side": 1,
+      "message": "I hear you.\nI considered this, but it was tricky, as this needs to use the expr_info_ members, and pulling that out of Resolver is some serious work.\nResolver.cc is over now over 4k lines, and I really don\u0027t want to bloat this further with code that can be understood as a standalone system.\n\nAfter OT, let\u0027s set aside some time to look at how we can split up Resolver into smaller modules. It\u0027s becoming a beast.",
+      "parentUuid": "53c2afbc_b5c07ac5",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "e5265c3748fcab87060c3d37fed8f8f3dbff770f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb6b6e8a_73890a65",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-12T17:28:45Z",
       "side": 1,
       "message": "I find it a bit confusing calling this \"Value\", as it\u0027s only valid if it\u0027s a constant value. Consider `ConstantValue()` and the member name (and ctor param) as `constant_`.",
+      "range": {
+        "startLine": 51,
+        "startChar": 18,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "e5265c3748fcab87060c3d37fed8f8f3dbff770f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "971bf4a6_7297b24b",
+        "filename": "src/sem/expression.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-12T17:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb6b6e8a_73890a65",
       "range": {
         "startLine": 51,
         "startChar": 18,
