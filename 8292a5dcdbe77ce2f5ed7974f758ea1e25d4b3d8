@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a27303_f60d8344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-13T17:54:46Z",
+      "side": 1,
+      "message": "LGTM otherise",
+      "revId": "8292a5dcdbe77ce2f5ed7974f758ea1e25d4b3d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eba12662_3c2aec82",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-07-12T17:55:04Z",
       "side": 1,
       "message": "I\u0027ve just realized I have to use the LOD overload of this, if we have a level argument. Will fix.",
+      "range": {
+        "startLine": 135,
+        "startChar": 33,
+        "endLine": 135,
+        "endChar": 50
+      },
+      "revId": "8292a5dcdbe77ce2f5ed7974f758ea1e25d4b3d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "101e33b5_22349631",
+        "filename": "src/transform/robustness.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-13T17:54:46Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "eba12662_3c2aec82",
       "range": {
         "startLine": 135,
         "startChar": 33,
