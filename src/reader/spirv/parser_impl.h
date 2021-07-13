@@ -395,6 +395,13 @@ class ParserImpl : Reader {
   ast::Decoration* GetMemberLocation(const Struct& struct_type,
                                      int member_index);
 
+  /// Returns the SPIR-V interpolation decorations, if any, on a struct member.
+  /// @param struct_type the parser's structure type.
+  /// @param member_index the member index
+  /// @returns a list of SPIR-V decorations.
+  DecorationList GetMemberInterpolationDecorations(const Struct& struct_type,
+                                                   int member_index);
+
   /// Creates an AST Variable node for a SPIR-V ID, including any attached
   /// decorations, unless it's an ignorable builtin variable.
   /// @param id the SPIR-V result ID

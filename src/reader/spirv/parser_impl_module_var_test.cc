@@ -7952,7 +7952,6 @@ TEST_F(SpvModuleScopeVarParserTest,
 
 TEST_F(SpvModuleScopeVarParserTest,
        EntryPointWrapping_Flatten_Interpolation_Floating_Fragment_In) {
-  // Flat decorations are dropped for integral
   const auto assembly = CommonCapabilities() + R"(
      OpEntryPoint Fragment %main "main" %1
      OpExecutionMode %main OriginUpperLeft
@@ -7992,24 +7991,12 @@ TEST_F(SpvModuleScopeVarParserTest,
   const std::string expected =
       R"(Module{
   Struct S {
-    StructMember{[[ LocationDecoration{1}
- InterpolateDecoration{flat none}
- ]] x_1_1: __f32}
-    StructMember{[[ LocationDecoration{2}
- InterpolateDecoration{flat none}
- ]] x_1_2: __f32}
-    StructMember{[[ LocationDecoration{3}
- InterpolateDecoration{flat none}
- ]] x_1_3: __f32}
-    StructMember{[[ LocationDecoration{4}
- InterpolateDecoration{flat none}
- ]] x_1_4: __f32}
-    StructMember{[[ LocationDecoration{5}
- InterpolateDecoration{flat none}
- ]] x_1_5: __f32}
-    StructMember{[[ LocationDecoration{6}
- InterpolateDecoration{flat none}
- ]] x_1_6: __f32}
+    StructMember{field0: __f32}
+    StructMember{field1: __f32}
+    StructMember{field2: __f32}
+    StructMember{field3: __f32}
+    StructMember{field4: __f32}
+    StructMember{field5: __f32}
   }
   Variable{
     x_1

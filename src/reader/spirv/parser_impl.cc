@@ -233,6 +233,24 @@ bool AssumesResultSignednessMatchesFirstOperand(GLSLstd450 extended_opcode) {
   return false;
 }
 
+// @param a SPIR-V decoration
+// @return true when the given decoration is an interpolation decoration.
+bool IsInterpolationDecoration(const Decoration& deco) {
+  if (deco.size() < 1) {
+    return false;
+  }
+  switch (deco[0]) {
+    case SpvDecorationFlat:
+    case SpvDecorationNoPerspective:
+    case SpvDecorationCentroid:
+    case SpvDecorationSample:
+      return true;
+    default:
+      break;
+  }
+  return false;
+}
+
 }  // namespace
 
 TypedExpression::TypedExpression() = default;
@@ -1647,17 +1665,8 @@ bool ParserImpl::ConvertDecorationsForVariable(uint32_t id,
             create<ast::LocationDecoration>(Source{}, deco[1]));
       }
     }
-    switch (deco[0]) {
-      case SpvDecorationFlat:
-      case SpvDecorationNoPerspective:
-      case SpvDecorationCentroid:
-      case SpvDecorationSample:
-        if (transfer_pipeline_io) {
-          interpolation_decorations.push_back(deco);
-        }
-        break;
-      default:
-        break;
+    if (transfer_pipeline_io && IsInterpolationDecoration(deco)) {
+      interpolation_decorations.push_back(deco);
     }
     if (deco[0] == SpvDecorationDescriptorSet) {
       if (deco.size() == 1) {
@@ -1685,6 +1694,20 @@ bool ParserImpl::ConvertDecorationsForVariable(uint32_t id,
   }
 
   return success();
+}
+
+DecorationList ParserImpl::GetMemberInterpolationDecorations(
+    const Struct& struct_type,
+    int member_index) {
+  // Yes, I could have used std::copy_if or std::copy_if.
+  DecorationList result;
+  for (const auto& deco : GetDecorationsForMember(
+           struct_id_for_symbol_[struct_type.name], member_index)) {
+    if (IsInterpolationDecoration(deco)) {
+      result.emplace_back(deco);
+    }
+  }
+  return result;
 }
 
 bool ParserImpl::ConvertInterpolationDecorations(
