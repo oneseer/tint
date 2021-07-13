@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff656c78_9b816af2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-13T22:10:12Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6d880acf9f28cd47360d16aa88670299745307ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183ac9c7_68eea445",
+        "filename": "docs/compound_statements.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-13T22:10:12Z",
+      "side": 1,
+      "message": "Nit: `loop {`",
+      "revId": "6d880acf9f28cd47360d16aa88670299745307ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03f2491_156b52a9",
+        "filename": "docs/compound_statements.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-13T22:10:12Z",
+      "side": 1,
+      "message": "Nit: copy-pasta (presumably, since these don\u0027t exist for loop statements)",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 30
+      },
+      "revId": "6d880acf9f28cd47360d16aa88670299745307ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28e32ce7_b9f3b6e8",
+        "filename": "src/sem/for_loop_statement.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-13T22:10:12Z",
+      "side": 1,
+      "message": "Nit: Not sure if this was copy-pasta or for consistency with other classes, but this forward declaration is unnecessary (as are most of the other ones). No need to remove if it was intentional.",
+      "revId": "6d880acf9f28cd47360d16aa88670299745307ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
