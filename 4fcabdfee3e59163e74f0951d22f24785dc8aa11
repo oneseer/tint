@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "350a89ff_61e211e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-13T15:18:12Z",
+      "side": 1,
+      "message": "This just adds WGSL shader corpora for the fuzzers. As discussed, probably good to get this in while we figure out how to get the SPIR-V ones working.",
+      "revId": "4fcabdfee3e59163e74f0951d22f24785dc8aa11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
