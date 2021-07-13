@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d901aedf_b0a6a0ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-13T18:46:28Z",
+      "side": 1,
+      "message": "cd tools/src\ngo run cmd/gerrit-stats/main.go --days 1000 --user dneto@google.com --repo tint\nBetween 2018-10-17 and 2021-07-13, dneto@google.com:\n  Submitted 433 changes (LOC: 78083+, 13817-) \n  Reviewed 682 changes\n\n\nSubmitted query: https://dawn-review.googlesource.com/q/status%3Amerged%2Bowner%3Adneto%40google.com%2Bafter%3A2018-10-17%2Bbefore%3A2021-07-13%2Brepo%3Atint\nReview query: https://dawn-review.googlesource.com/q/commentby%3Adneto%40google.com%2B-owner%3Adneto%40google.com%2Bafter%3A2018-10-17%2Bbefore%3A2021-07-13%2Brepo%3Atint",
+      "revId": "7dc99fa0a939ff501e1aeeaf36f1080a49517291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
