@@ -16,6 +16,23 @@
       "message": "cd tools/src\ngo run cmd/gerrit-stats/main.go --days 1000 --user dneto@google.com --repo tint\nBetween 2018-10-17 and 2021-07-13, dneto@google.com:\n  Submitted 433 changes (LOC: 78083+, 13817-) \n  Reviewed 682 changes\n\n\nSubmitted query: https://dawn-review.googlesource.com/q/status%3Amerged%2Bowner%3Adneto%40google.com%2Bafter%3A2018-10-17%2Bbefore%3A2021-07-13%2Brepo%3Atint\nReview query: https://dawn-review.googlesource.com/q/commentby%3Adneto%40google.com%2B-owner%3Adneto%40google.com%2Bafter%3A2018-10-17%2Bbefore%3A2021-07-13%2Brepo%3Atint",
       "revId": "7dc99fa0a939ff501e1aeeaf36f1080a49517291",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1953f5ae_dec35520",
+        "filename": "tools/src/cmd/gerrit-stats/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-13T20:10:18Z",
+      "side": 1,
+      "message": "Please add a -h or --help option.\n\nAnd maybe add --since yyyymmdd ?? (I mean, this is useful for perf, so...)",
+      "revId": "7dc99fa0a939ff501e1aeeaf36f1080a49517291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
