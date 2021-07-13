@@ -33,6 +33,24 @@
       "message": "Please add a -h or --help option.\n\nAnd maybe add --since yyyymmdd ?? (I mean, this is useful for perf, so...)",
       "revId": "7dc99fa0a939ff501e1aeeaf36f1080a49517291",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3924407_a5540699",
+        "filename": "tools/src/cmd/gerrit-stats/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-13T20:21:35Z",
+      "side": 1,
+      "message": "Help is provided by the golang flag library.\n\n\u003e And maybe add --since yyyymmdd ?? (I mean, this is useful for perf, so...)\n\nOkay.",
+      "parentUuid": "1953f5ae_dec35520",
+      "revId": "7dc99fa0a939ff501e1aeeaf36f1080a49517291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
