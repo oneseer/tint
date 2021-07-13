@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "88daa104_b1c6596d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-13T10:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee4cda01_264c9460",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a6700e80_1f140151",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 22
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac154b5_d391dfff",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-13T10:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430ce862_2881b880",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afd556bd_81760876",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-07-12T22:36:53Z",
       "side": 1,
       "message": "How about \"before invoking the system under test\" instead of \"before fuzzing\"? I\u0027d argue that it\u0027s the custom mutator that actually does the fuzzing, and TestOneInput just invokes the SUT.",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f069e5c5_6b58a8e6",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-13T10:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afd556bd_81760876",
       "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +140,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f60c9eb_5ce573d3",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-13T10:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc72d51_3d3d2fe2",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccd09f93_c52ff8de",
@@ -99,6 +171,24 @@
       "writtenOn": "2021-07-12T22:36:53Z",
       "side": 1,
       "message": "This comment could be tightened up, to make it clear that the previous call to IsApplicable should be with respect to the same |node_id_map|, and I guess with a |clone_context| initialised from the |program| argument of IsApplicable.\n\nAlso maybe say: \"Precondition: `IsApplicable` must return true when invoked on ...\"\n\nAnd having said that that\u0027s a precondition, you can just say: \"The new program that arises in `clone_context` must be valid\". You don\u0027t need to say \"if the precondition holds, then ...\" because its implicit that the method should only be called when its precondition holds.",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2673bce8_b5b12bc7",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-13T10:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccd09f93_c52ff8de",
       "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -120,6 +210,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "770c6867_a9dc7f5e",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finder.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-13T10:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa748d9e_ecd504d7",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99aae779_fb481c83",
@@ -133,6 +241,24 @@
       "writtenOn": "2021-07-12T22:36:53Z",
       "side": 1,
       "message": "I would change to: \"It may *not* be a `nullptr`. It may point to `program`, so that a program can be updated in place.\"\n\nI.e., I\u0027d separate the thing that\u0027s disallowed from the thing that\u0027s allowed and put them in difference sentences, otherwise it\u0027s easy to assume that this is a pair of restrictions, and misread it to get the impression that it may *not* point to `program`.",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b953693_a5b9759a",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-13T10:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99aae779_fb481c83",
       "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -154,6 +280,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ab92df_86710676",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-13T10:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "379fd622_7860f231",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecdbb5c7_29b3986c",
@@ -167,6 +311,24 @@
       "writtenOn": "2021-07-12T22:36:53Z",
       "side": 1,
       "message": "I would remove \"for the time being\", unless we think that ASTs are going to become immutable soon.",
+      "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f11d095_aaf5fdc8",
+        "filename": "fuzzers/tint_ast_fuzzer/node_id_map.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-13T10:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecdbb5c7_29b3986c",
       "revId": "f6a5ea2453efb428ad5874dd9e2eee86e4e57647",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

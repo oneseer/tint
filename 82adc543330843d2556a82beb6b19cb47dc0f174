@@ -239,6 +239,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f77507_71ec611a",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-13T10:06:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6af2df55_e0ae2f16",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 69
+      },
+      "revId": "82adc543330843d2556a82beb6b19cb47dc0f174",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bbbe028_601f0d4c",
