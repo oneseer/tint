@@ -33,6 +33,24 @@
       "message": "No argument with the implementation.\n\nBut my question is a systems-level question.  Why are we getting this size?  I think it\u0027s to try to have Tint/Dawn anticipate a failure to compile the pipeline (ultimately).  I think that assumes the implementation stacks all the variables beside each other, respecting alignments.\n\nIt\u0027s subtle, but I think the best answer here would be total_size +\u003d roundUp(size, align).",
       "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b3f4ca_45d4b8e6",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1002757
+      },
+      "writtenOn": "2021-07-13T18:45:39Z",
+      "side": 1,
+      "message": "That makes sense. Even then, after a bit more thought it does feel incorrect for tint to prescribe anything about how workgroup storage might be laid out.\n\nMaybe it would be better for Inspector to simply reflect each variable with workgroup storage, and leave it up to the implementation to decide how to aggregate size data?",
+      "parentUuid": "9dbd4dad_11d79f9e",
+      "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
