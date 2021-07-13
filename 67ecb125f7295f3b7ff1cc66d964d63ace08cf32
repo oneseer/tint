@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2eb4707_08a4ea49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-13T20:11:20Z",
+      "side": 1,
+      "message": "Will land this after we land https://dawn-review.googlesource.com/c/dawn/+/57960 in Dawn",
+      "revId": "67ecb125f7295f3b7ff1cc66d964d63ace08cf32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
