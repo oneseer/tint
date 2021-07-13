@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "659cb92b_39c0724a",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-13T11:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be521fb9_38217b46",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 23
+      },
+      "revId": "88b764364edc68d119b71ada1a15ab8aca021cfc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4aca6bd8_a3e904fb",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-07-12T18:46:55Z",
       "side": 1,
       "message": "Shouldn\u0027t this be printing the supplied value of `num_elements`, not `1`?",
+      "revId": "88b764364edc68d119b71ada1a15ab8aca021cfc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b77da77_0787714c",
+        "filename": "src/sem/constant.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-13T11:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4aca6bd8_a3e904fb",
       "revId": "88b764364edc68d119b71ada1a15ab8aca021cfc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

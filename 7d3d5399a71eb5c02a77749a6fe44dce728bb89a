@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5718bded_426a1e4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-13T11:19:58Z",
+      "side": 1,
+      "message": "Correct. Baby steps.",
+      "parentUuid": "7e4cd9fa_3da1d63a",
+      "revId": "7d3d5399a71eb5c02a77749a6fe44dce728bb89a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20679fbd_c93969b2",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-12T18:46:55Z",
       "side": 1,
       "message": "Nit: 2021",
+      "revId": "7d3d5399a71eb5c02a77749a6fe44dce728bb89a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff2e19b_f12bc9dd",
+        "filename": "src/resolver/resolver_constants.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-13T11:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20679fbd_c93969b2",
       "revId": "7d3d5399a71eb5c02a77749a6fe44dce728bb89a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
