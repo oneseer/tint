@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4685b88_b2686d11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-13T18:58:10Z",
+      "side": 1,
+      "message": "I have confirmed that this solves the cross compilation problems we observed with MacOS on ARM, by ensuring that spirv-as is compiled using the host tool chain and that the host version of spirv-as is invoked to turn assembly files into binaries.",
+      "revId": "f00230f2fc44010b0afdc3a3f7105dbd3c4089a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
