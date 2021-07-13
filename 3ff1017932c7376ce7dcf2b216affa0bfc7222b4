@@ -51,6 +51,24 @@
       "parentUuid": "9dbd4dad_11d79f9e",
       "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d16296_31dc2cf6",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1002757
+      },
+      "writtenOn": "2021-07-13T19:52:43Z",
+      "side": 1,
+      "message": "I\u0027m still mentally processing Dawn/Tint architecture, so I apologize for the thought churn. I think my last suggestion probably doesn\u0027t make much sense.\n\nIt seems the detail of how workgroup variables are stored is indeed a concern of Tint and more specifically of the translation target. It also seems unlikely that we should want to reflect details of individual workgroup variables to consumers like Dawn.\n\nWe\u0027re exposing this so that Dawn can enforce maxComputeWorkgroupStorageSize. As long as we can guarantee that the total storage size will be *at most* whatever we compute here, it seems reasonable to use this computation when validating against the limit.\n\nAll this is to say, I think I agree with your original suggestion to aggregate these sizes as roundUp(size, align); but I\u0027ll also wait for Ben and/or Ryan to chime in!",
+      "parentUuid": "57b3f4ca_45d4b8e6",
+      "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
