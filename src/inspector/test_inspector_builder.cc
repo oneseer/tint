@@ -114,7 +114,7 @@ ast::Function* InspectorBuilder::MakeInOutVariableCallerBodyFunction(
   return Func(caller, ast::VariableList(), ty.void_(), stmts, decorations);
 }
 
-ast::Function* InspectorBuilder::MakeConstReferenceBodyFunction(
+ast::Function* InspectorBuilder::MakePlainGlobalReferenceBodyFunction(
     std::string func,
     std::string var,
     ast::Type* type,
@@ -180,6 +180,11 @@ void InspectorBuilder::AddUniformBuffer(const std::string& name,
              create<ast::BindingDecoration>(binding),
              create<ast::GroupDecoration>(group),
          });
+}
+
+void InspectorBuilder::AddWorkgroupStorage(const std::string& name,
+                                           ast::Type* type) {
+  Global(name, type, ast::StorageClass::kWorkgroup);
 }
 
 void InspectorBuilder::AddStorageBuffer(const std::string& name,

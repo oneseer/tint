@@ -139,13 +139,14 @@ class InspectorBuilder : public ProgramBuilder {
                        });
   }
 
-  /// Generates a function that references module constant
+  /// Generates a function that references module-scoped, plain-typed constant
+  /// or variable.
   /// @param func name of the function created
   /// @param var name of the constant to be reference
   /// @param type type of the const being referenced
   /// @param decorations the function decorations
   /// @returns a function object
-  ast::Function* MakeConstReferenceBodyFunction(
+  ast::Function* MakePlainGlobalReferenceBodyFunction(
       std::string func,
       std::string var,
       ast::Type* type,
@@ -196,6 +197,11 @@ class InspectorBuilder : public ProgramBuilder {
                         ast::Type* type,
                         uint32_t group,
                         uint32_t binding);
+
+  /// Adds a workgroup storage variable to the program
+  /// @param name the name of the variable
+  /// @param type the type of the variable
+  void AddWorkgroupStorage(const std::string& name, ast::Type* type);
 
   /// Adds a storage buffer variable to the program
   /// @param name the name of the variable
