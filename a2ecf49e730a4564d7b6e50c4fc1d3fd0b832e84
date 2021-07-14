@@ -22,6 +22,30 @@
       },
       "revId": "a2ecf49e730a4564d7b6e50c4fc1d3fd0b832e84",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f27ac22_2cabb8bc",
+        "filename": "src/debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-14T18:26:37Z",
+      "side": 0,
+      "message": "It was actually a conscious decision to reduce the number of unique strings in the executable, but I decided it wasn\u0027t worth it.",
+      "parentUuid": "4fb90482_b71f2236",
+      "range": {
+        "startLine": 118,
+        "startChar": 54,
+        "endLine": 118,
+        "endChar": 56
+      },
+      "revId": "a2ecf49e730a4564d7b6e50c4fc1d3fd0b832e84",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
