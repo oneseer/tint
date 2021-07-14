@@ -69,6 +69,24 @@
       "parentUuid": "c3924407_a5540699",
       "revId": "7dc99fa0a939ff501e1aeeaf36f1080a49517291",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b7e18e2_e2405025",
+        "filename": "tools/src/cmd/gerrit-stats/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-14T13:32:29Z",
+      "side": 1,
+      "message": ".",
+      "parentUuid": "51275bfc_9cae71f4",
+      "revId": "7dc99fa0a939ff501e1aeeaf36f1080a49517291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
