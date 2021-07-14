@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99978ef7_50938313",
+        "filename": "docs/compound_statements.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-14T08:27:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "183ac9c7_68eea445",
+      "revId": "6d880acf9f28cd47360d16aa88670299745307ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e03f2491_156b52a9",
@@ -58,6 +76,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ecc9fe2_74e0f710",
+        "filename": "docs/compound_statements.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-14T08:27:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e03f2491_156b52a9",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 30
+      },
+      "revId": "6d880acf9f28cd47360d16aa88670299745307ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28e32ce7_b9f3b6e8",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-07-13T22:10:12Z",
       "side": 1,
       "message": "Nit: Not sure if this was copy-pasta or for consistency with other classes, but this forward declaration is unnecessary (as are most of the other ones). No need to remove if it was intentional.",
+      "revId": "6d880acf9f28cd47360d16aa88670299745307ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0360874_84927c9c",
+        "filename": "src/sem/for_loop_statement.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-14T08:27:15Z",
+      "side": 1,
+      "message": "It\u0027s needed - it\u0027s the ast forward declaration.",
+      "parentUuid": "28e32ce7_b9f3b6e8",
       "revId": "6d880acf9f28cd47360d16aa88670299745307ed",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
