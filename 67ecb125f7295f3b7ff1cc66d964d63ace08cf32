@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d4dce8_f3b6e5de",
+        "filename": "src/transform/array_length_from_uniform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-14T13:48:32Z",
+      "side": 1,
+      "message": "Yep, that was the original plan, but I changed my mind. Should have removed this. Done.",
+      "parentUuid": "03ae1c04_3a58e35e",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 6
+      },
+      "revId": "67ecb125f7295f3b7ff1cc66d964d63ace08cf32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ed69eae_f5d2a8eb",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-14T12:45:42Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 25
+      },
+      "revId": "67ecb125f7295f3b7ff1cc66d964d63ace08cf32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff75c486_4600ccb9",
+        "filename": "src/transform/array_length_from_uniform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-14T13:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ed69eae_f5d2a8eb",
       "range": {
         "startLine": 164,
         "startChar": 0,
