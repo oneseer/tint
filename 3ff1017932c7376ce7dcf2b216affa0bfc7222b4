@@ -122,6 +122,24 @@
       "parentUuid": "46cac5fd_05e33e5d",
       "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20c689d2_43102979",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-14T15:16:37Z",
+      "side": 1,
+      "message": "For D3D it doesn\u0027t provide alignment guidance.\nSee \"groupshared\" within https://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-variable-syntax",
+      "parentUuid": "d72d1e40_247456c1",
+      "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
