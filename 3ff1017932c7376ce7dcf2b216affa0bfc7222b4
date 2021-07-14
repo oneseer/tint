@@ -86,6 +86,24 @@
       "parentUuid": "57b3f4ca_45d4b8e6",
       "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46cac5fd_05e33e5d",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-14T14:29:14Z",
+      "side": 1,
+      "message": "\u003e All this is to say, I think I agree with your original suggestion to aggregate these sizes as roundUp(size, align); but I\u0027ll also wait for Ben and/or Ryan to chime in!\n\nFor structures, the size returned by GetDefaultAlignAndSize() is already rounded to the structure alignment, and this might not be what you want to use.\n\nConsider:\n\n struct S {\n   [[align(1024)]] x : f32;\n };\n\nThe rules in https://www.w3.org/TR/WGSL/#structure-layout-rules state that AlignOf(S) is equal to the alignment of the largest member, which would make the structure alignment 1024. The spec also states that SizeOf(S) is equal to: roundUp(AlignOf(S), OffsetOfLastMember(S) + SizeOfLastMember(S)), which would make the size of the structure 1024 bytes, despite the actual number of addressable bytes being only 4.\n\nsem::Struct::SizeNoPadding() would return 4 bytes in this case, which *might* be a better option...\n\n\u003e We\u0027re exposing this so that Dawn can enforce maxComputeWorkgroupStorageSize\n\n... but I\u0027m afraid I don\u0027t know how the backends calculate the size, so it\u0027s pretty hard to offer solid advice on one approach over the other here.",
+      "parentUuid": "b0d16296_31dc2cf6",
+      "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
