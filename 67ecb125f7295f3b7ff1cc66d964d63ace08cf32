@@ -16,6 +16,52 @@
       "message": "Will land this after we land https://dawn-review.googlesource.com/c/dawn/+/57960 in Dawn",
       "revId": "67ecb125f7295f3b7ff1cc66d964d63ace08cf32",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ae1c04_3a58e35e",
+        "filename": "src/transform/array_length_from_uniform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-14T12:45:42Z",
+      "side": 1,
+      "message": "I was expecting you to land this change first with TINT_EXPECTS_UBOS_TO_BE_MULTIPLE_OF_16 set to 0, but it seems like you\u0027re landing the change into Dawn first.\n\nIf you\u0027re landing the Dawn change first, then you don\u0027t need this preprocessor conditional - it\u0027ll always be true.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 6
+      },
+      "revId": "67ecb125f7295f3b7ff1cc66d964d63ace08cf32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed69eae_f5d2a8eb",
+        "filename": "src/transform/array_length_from_uniform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-14T12:45:42Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 25
+      },
+      "revId": "67ecb125f7295f3b7ff1cc66d964d63ace08cf32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
