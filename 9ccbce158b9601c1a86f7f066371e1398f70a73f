@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179b9a1b_d02a5e80",
+        "filename": "test/test.wgsl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-14T21:09:36Z",
+      "side": 1,
+      "message": "Judging by the name I\u0027m guessing this file was accidentally added?",
+      "revId": "9ccbce158b9601c1a86f7f066371e1398f70a73f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
