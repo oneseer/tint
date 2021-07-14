@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be98cf0_0eaf67d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-14T16:36:44Z",
+      "side": 1,
+      "message": "Offset is always a vector so it cannot be provided as a literal. Do I change the error message? (maybe spec needs to change)",
+      "revId": "e72a4d7ff56e13e7363663884497fff771418bf6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
