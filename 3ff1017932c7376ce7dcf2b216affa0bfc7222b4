@@ -104,6 +104,24 @@
       "parentUuid": "b0d16296_31dc2cf6",
       "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d72d1e40_247456c1",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-14T15:13:34Z",
+      "side": 1,
+      "message": "Actually, see what I found and documented at https://github.com/gpuweb/gpuweb/issues/1872\n\nMetal says \"threadgroup memory length alignment\" is 16B.\n\nVulkan says layout is implementation defined, but no worse than packing as if std430 GLSL rules.\n\nD3D is ???",
+      "parentUuid": "46cac5fd_05e33e5d",
+      "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
