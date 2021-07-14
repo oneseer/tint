@@ -16,6 +16,23 @@
       "message": "OK, now your CR+2 counts again 😊",
       "revId": "28cd0c844874169fe44be43dc06252ce2b240b40",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec10ca79_386cb903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-14T14:39:52Z",
+      "side": 1,
+      "message": "Skipping the Kokoro bit, since it won\u0027t be affected by this",
+      "revId": "28cd0c844874169fe44be43dc06252ce2b240b40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
