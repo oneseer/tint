@@ -14,6 +14,7 @@ vars = {
   'protobuf_revision': 'fde7cf7358ec7cd69e8db9be4f1fa6a5c431386a',
   'spirv_headers_revision': 'f5417a4b6633c3217c9a1bc2f0c70b1454975ba7',
   'spirv_tools_revision': 'ecdd9a3e6bd384bf51d096b507291faa10f14685',
+  'glslang_revision': '4b7b86d568b40f4b076259dc2fc4cdd006340f34',
   'testing_revision': '2691851e49de541c3fe42fa8692ddcdee938162f',
 }
 
@@ -26,6 +27,9 @@ deps = {
 
   'third_party/spirv-tools': Var('chromium_git') + Var('github') +
       '/KhronosGroup//SPIRV-Tools.git@' + Var('spirv_tools_revision'),
+
+  'third_party/glslang': Var('chromium_git') + Var('github') +
+      '/KhronosGroup/glslang.git@' + Var('glslang_revision'),
 
   # Dependencies required to use GN/Clang in standalone
   'build': Var('chromium_git') + '/chromium/src/build@' +
