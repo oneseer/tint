@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22d1df4_89743f43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-14T13:42:43Z",
+      "side": 1,
+      "message": "This seems reasonable to me, but I will let Ben +2. since I think he has most recently worked on ::GetStorageSize, which looks similar to this.",
+      "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dbd4dad_11d79f9e",
