@@ -16,6 +16,24 @@
       "message": "Nit: tint:923 (not 932)",
       "revId": "ee2b9f24073ecad0a18dc88a4a5f7ecc8d4f2a63",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f51218c_4545aaee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-14T22:40:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23ccfea8_e99c02d8",
+      "revId": "ee2b9f24073ecad0a18dc88a4a5f7ecc8d4f2a63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
