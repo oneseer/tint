@@ -16,6 +16,23 @@
       "message": "I had intended to include this as part of my previous CL.",
       "revId": "004533933fc6b0a5de4818f7fed5789acc11638e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096d513e_d17dceac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-14T12:46:46Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "004533933fc6b0a5de4818f7fed5789acc11638e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
