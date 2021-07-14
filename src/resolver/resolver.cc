@@ -941,7 +941,13 @@ bool Resolver::ValidateFunctionParameter(const ast::Function* func,
       if (!ValidateInterpolateDecoration(interpolate, info->type)) {
         return false;
       }
-    } else if (!deco->IsAnyOf<ast::LocationDecoration, ast::BuiltinDecoration,
+    } else if (deco->Is<ast::LocationDecoration>()) {
+      if (func->pipeline_stage() == ast::PipelineStage::kCompute) {
+        AddError("decoration is not valid for function parameters",
+                 deco->source());
+        return false;
+      }
+    } else if (!deco->IsAnyOf<ast::BuiltinDecoration,
                               ast::InternalDecoration>() &&
                (IsValidationEnabled(
                     info->declaration->decorations(),
@@ -1188,7 +1194,7 @@ bool Resolver::ValidateFunction(const ast::Function* func,
     for (auto* deco : func->return_type_decorations()) {
       if (!func->IsEntryPoint()) {
         AddError(
-            "decoration is not valid for non-entry point function return types",
+            "decoration is not valid for non-entry point function return type",
             deco->source());
         return false;
       }
@@ -1197,8 +1203,13 @@ bool Resolver::ValidateFunction(const ast::Function* func,
         if (!ValidateInterpolateDecoration(interpolate, info->return_type)) {
           return false;
         }
-      } else if (!deco->IsAnyOf<ast::LocationDecoration, ast::BuiltinDecoration,
-                                ast::InvariantDecoration,
+      } else if (deco->Is<ast::LocationDecoration>()) {
+        if (func->pipeline_stage() == ast::PipelineStage::kCompute) {
+          AddError("decoration is not valid for entry point return types",
+                   deco->source());
+          return false;
+        }
+      } else if (!deco->IsAnyOf<ast::BuiltinDecoration,
                                 ast::InternalDecoration>() &&
                  (IsValidationEnabled(
                       info->declaration->decorations(),
