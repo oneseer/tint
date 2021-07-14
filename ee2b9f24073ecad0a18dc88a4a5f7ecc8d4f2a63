@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ccfea8_e99c02d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-14T20:36:29Z",
+      "side": 1,
+      "message": "Nit: tint:923 (not 932)",
+      "revId": "ee2b9f24073ecad0a18dc88a4a5f7ecc8d4f2a63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
