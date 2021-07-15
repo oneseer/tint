@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd7524e_28b7d937",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-15T20:12:27Z",
+      "side": 1,
+      "message": "ok, I\u0027ve folded then next CL into this one, as it was needed to actually work correctly.\nAnd added missing tests.",
+      "revId": "015389c8ff25cba5be8910a5f1257a4d9aaff90b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
