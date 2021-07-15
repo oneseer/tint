@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fa5c43_b5d6540b",
+        "filename": "src/transform/robustness.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-15T22:04:56Z",
+      "side": 1,
+      "message": "This is also new in this CL, right? The fact that you guard against a negative size here? Worth calling out in your CL description.",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 59
+      },
+      "revId": "32428978fdbce49c57a5cc9d5198eae8457c8324",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
