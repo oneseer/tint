@@ -1,8 +1,3 @@
-SKIP: https://github.com/microsoft/DirectXShaderCompiler/issues/3823
-
-
-
-Validation Failure:
 void isNan_67ecd3() {
   bool2 res = isnan(float2(0.0f, 0.0f));
 }
@@ -27,12 +22,3 @@ void compute_main() {
   isNan_67ecd3();
   return;
 }
-
-Internal Compiler error: cast<X>() argument of incompatible type!
-
-
-Internal Compiler error: cast<X>() argument of incompatible type!
-
-
-Internal Compiler error: cast<X>() argument of incompatible type!
-
