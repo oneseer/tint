@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a2c699d_3e17debd",
+        "filename": "src/resolver/intrinsic_validation_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-15T13:59:07Z",
+      "side": 1,
+      "message": "Good idea! Based on that I found a work around for marking the one node I\u0027m removing from the parameter list. Called WrapInFunction() to visit it.",
+      "parentUuid": "60312b7c_254d9105",
+      "range": {
+        "startLine": 76,
+        "startChar": 40,
+        "endLine": 76,
+        "endChar": 52
+      },
+      "revId": "47d615fb3c8fd3b332c8bb39fb928da5b8122f3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffe9bc53_31b35b1b",
         "filename": "src/resolver/intrinsic_validation_test.cc",
         "patchSetId": 11
@@ -77,6 +101,30 @@
       "writtenOn": "2021-07-14T20:15:26Z",
       "side": 1,
       "message": "nit: you shouldn\u0027t need to_string when using \u003c\u003c for an ostream.",
+      "range": {
+        "startLine": 477,
+        "startChar": 11,
+        "endLine": 477,
+        "endChar": 25
+      },
+      "revId": "47d615fb3c8fd3b332c8bb39fb928da5b8122f3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf04ca1_ef8206f9",
+        "filename": "src/resolver/intrinsic_validation_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-15T13:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffe9bc53_31b35b1b",
       "range": {
         "startLine": 477,
         "startChar": 11,
@@ -110,6 +158,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de6063b_7a93bb9e",
+        "filename": "src/resolver/intrinsic_validation_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-15T13:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7f83ffb_05e76958",
+      "range": {
+        "startLine": 509,
+        "startChar": 11,
+        "endLine": 509,
+        "endChar": 25
+      },
+      "revId": "47d615fb3c8fd3b332c8bb39fb928da5b8122f3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61ce82dc_30521eed",
@@ -123,6 +195,30 @@
       "writtenOn": "2021-07-14T20:15:26Z",
       "side": 1,
       "message": "I don\u0027t think you need this test. If I\u0027m right, then this would remove the duplicate \u0027offset parameter must be provided as a literal...\u0027 error logic.",
+      "range": {
+        "startLine": 2205,
+        "startChar": 4,
+        "endLine": 2205,
+        "endChar": 54
+      },
+      "revId": "47d615fb3c8fd3b332c8bb39fb928da5b8122f3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4684ab2_e5a4c788",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2205,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-15T13:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61ce82dc_30521eed",
       "range": {
         "startLine": 2205,
         "startChar": 4,
