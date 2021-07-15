@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac97b345_1b322f9b",
+        "filename": ".vscode/tasks.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-15T21:57:50Z",
+      "side": 1,
+      "message": "I\u0027m confused, why can\u0027t we use cmd? Especially since we\u0027re just launching cmd anyway?",
+      "range": {
+        "startLine": 51,
+        "startChar": 39,
+        "endLine": 51,
+        "endChar": 49
+      },
+      "revId": "6b37df1a00f3ff8c978a3c2d0dddf9883961fba7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
