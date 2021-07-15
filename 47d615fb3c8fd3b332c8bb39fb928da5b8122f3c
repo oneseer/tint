@@ -88,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f258556_c5a1eb25",
+        "filename": "src/resolver/intrinsic_validation_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-15T16:38:53Z",
+      "side": 1,
+      "message": "Works for me! Thanks.",
+      "parentUuid": "1a2c699d_3e17debd",
+      "range": {
+        "startLine": 76,
+        "startChar": 40,
+        "endLine": 76,
+        "endChar": 52
+      },
+      "revId": "47d615fb3c8fd3b332c8bb39fb928da5b8122f3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffe9bc53_31b35b1b",
