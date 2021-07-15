@@ -46,6 +46,30 @@
       },
       "revId": "32428978fdbce49c57a5cc9d5198eae8457c8324",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "275203f3_0d6f84a9",
+        "filename": "src/transform/robustness.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-15T22:11:34Z",
+      "side": 1,
+      "message": "I\u0027m fine with being defensive here, even if it\u0027s not possible, but IMHO, I think it\u0027s worth calling out. In reading this change, I was confused and wondered if you hit such a negative case, and why there wasn\u0027t a unit test for it.",
+      "parentUuid": "693ee23d_ae3edfb5",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 59
+      },
+      "revId": "32428978fdbce49c57a5cc9d5198eae8457c8324",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
