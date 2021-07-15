@@ -22,6 +22,30 @@
       },
       "revId": "6b37df1a00f3ff8c978a3c2d0dddf9883961fba7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2908338e_c1a765fc",
+        "filename": ".vscode/tasks.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-15T22:00:39Z",
+      "side": 1,
+      "message": "A good question. I didn\u0027t really look at what the shell was running. Will fix.",
+      "parentUuid": "ac97b345_1b322f9b",
+      "range": {
+        "startLine": 51,
+        "startChar": 39,
+        "endLine": 51,
+        "endChar": 49
+      },
+      "revId": "6b37df1a00f3ff8c978a3c2d0dddf9883961fba7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
