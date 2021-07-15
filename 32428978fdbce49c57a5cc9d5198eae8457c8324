@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b81bc3_20df5200",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-15T22:19:14Z",
+      "side": 1,
+      "message": "Adding dneto for some correctness checks on these changes, as he\u0027s spent an unholy amount of time discussing signed vs unsigned indices recently.",
+      "revId": "32428978fdbce49c57a5cc9d5198eae8457c8324",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05fa5c43_b5d6540b",
