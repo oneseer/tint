@@ -16,6 +16,24 @@
       "message": "I\u0027m not check for examples like this as I assumed they\u0027re valid. Please let me know if it\u0027s otherwise.\n\nstruct A {\n  [[location(0)]] x: f32;\n  [[location(1)]] y: f32;\n};\n\n[[stage(compute), workgroup_size(1)]]\nfn kernel2(in: A) {}",
       "revId": "3242d3e8c99100389558caaf1b967aed3bc3c33b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5070112_d6e46837",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-15T15:57:09Z",
+      "side": 0,
+      "message": "I think this is actually invalid. All members of a struct passed to an entry point need to have valid pipeline IO attributes. If we ignore the location attribute because it\u0027s a compute stage, then we\u0027re left with no valid IO attributes on these members. I don\u0027t think we can generate valid MSL/HLSL/SPIR-V in this case, and so I think the validator should reject this.",
+      "parentUuid": "bbb3149f_2118a82a",
+      "revId": "3242d3e8c99100389558caaf1b967aed3bc3c33b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

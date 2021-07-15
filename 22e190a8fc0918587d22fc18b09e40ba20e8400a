@@ -16,6 +16,57 @@
       "message": "LGTM. James for +2",
       "revId": "22e190a8fc0918587d22fc18b09e40ba20e8400a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e155bce9_e0116b61",
+        "filename": "src/resolver/decoration_validation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-15T15:57:09Z",
+      "side": 1,
+      "message": "Did you mean to add separate test(s) for this in this CL?",
+      "revId": "22e190a8fc0918587d22fc18b09e40ba20e8400a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874632f7_dc463b62",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-15T15:57:09Z",
+      "side": 1,
+      "message": "Nit: Can we be more explicit and say \"compute shader parameters\" here?",
+      "revId": "22e190a8fc0918587d22fc18b09e40ba20e8400a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3d7089d_6d3c2f20",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-15T15:57:09Z",
+      "side": 1,
+      "message": "Again, I think it\u0027d be good to include \"compute\" in the error, since these decorations are valid for /some/ entry point return types.\n\nI appreciate that this means changing some of the tests (probably commenting out the `kInterpolate/kLocation` versions and having separate tests, like with `kInvariant`).",
+      "revId": "22e190a8fc0918587d22fc18b09e40ba20e8400a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
