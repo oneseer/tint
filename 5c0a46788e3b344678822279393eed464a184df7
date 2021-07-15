@@ -33,6 +33,24 @@
       "message": "Should this be in a #ifndef, so that people can override it in the build system and not have to fiddle the bit in the file?",
       "revId": "5c0a46788e3b344678822279393eed464a184df7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac73fec_1e585736",
+        "filename": "src/transform/manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-15T19:20:46Z",
+      "side": 1,
+      "message": "The trouble with build-system switches for pre-processor defines is that it forces each and every c++ file to be rebuilt (unless you have some very bespoke rules to only affect a single cc file)\nThe only danger with this is that you leave it on as part of a CL - but the presubmits will fail in that case due to the end to end testing. I think it\u0027s fine.",
+      "parentUuid": "2adb8129_d533a1fa",
+      "revId": "5c0a46788e3b344678822279393eed464a184df7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
