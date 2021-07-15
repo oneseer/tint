@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb3149f_2118a82a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-15T12:55:48Z",
+      "side": 0,
+      "message": "I\u0027m not check for examples like this as I assumed they\u0027re valid. Please let me know if it\u0027s otherwise.\n\nstruct A {\n  [[location(0)]] x: f32;\n  [[location(1)]] y: f32;\n};\n\n[[stage(compute), workgroup_size(1)]]\nfn kernel2(in: A) {}",
+      "revId": "3242d3e8c99100389558caaf1b967aed3bc3c33b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
