@@ -1,0 +1,255 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49522f7_a3386e48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-15T11:04:34Z",
+      "side": 1,
+      "message": "I made an initial review. A couple of things you need to fix:\n- The way to handle a dependency on `re2` (mentioned in the review comment).\n- Include all your functions in the appropriate namespaces (mentioned in the review comment).\n- Code style. This is one of the largest issues so far. Please, make sure to follow Google\u0027s C++ style guide (added a link in review comments). In particular:\n- Function names are `CamelCased`.\n- Parameters and variables are `snake_cased`.\n- Pointer is near the type (`void* a` instead of `void *a`).\n- Indentation is 2 spaces (not tabs).\n- `if` statements must have brackets (i.e. `if (...) {...}` instead of `if (...) ...`).\n- Spaces between `if`, `while` and parentheses or brackets: `if (...)` instead of `if(...)`.\n- Line length is limited to 80 symbols.\n- Remove spaces in the end of the line.\n- Some parameters are passed to functions by value instead of by reference. This can be expensive for some types (e.g. std::string, std::vector etc). According to the Google C++ style guide, use const references when the parameter is not meant to be changed and pointers when it is. You can pass \"simple\" types (e.g. int, uint32_t) by value, hovewer. Check out some articles online on \"C++ value semantics\" and \"C++ move semantics\" to learn more.\n- Try to limit the scope of a local variable in a function. In particular, instead of declaring it at the beginning of the function, declare it right where it\u0027s being used for the first time.\n- Your code is very hard to understand at the moment. One of the reasons is probably because it\u0027s mostly algorithmic. Regardless, try to improve/simplify it by:\n- Giving reasonable names to local variables - limit the number of single-letter names - it\u0027s OK to have long names as long as it helps to understand what the code does.\n- Comment everything. Since your code is mostly an implementation of an algorithm, try to put all your steps and assumptions into the comments. You can use assertions to validate your assumptions.",
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa1e6d3_bf3219d4",
+        "filename": "fuzzers/tint_regex_fuzzer/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-15T11:04:34Z",
+      "side": 1,
+      "message": "This is not the right way 😊. \n\nIf you want to add a dependency on `re2`, you need to adjust the `DEPS` file in the project directory to include `re2`. In that file you\u0027ll see `vars` and `deps` variables containing existing dependencies. You need to adjust them similarly: include a sha for commit in the `vars` variable (you can get it from the `re2`\u0027s github repo) and adjust the `deps` variable.\n\nAfter that, you need to adjust the `third_party/CMakeLists.txt` file to compile the `re2` dependency. Inside, you can do something like:\n\n```\nif (${TINT_BUILD_WGSL_READER} AND ${TINT_BUILD_SPV_WRITER} AND ${TINT_BUILD_FUZZERS} AND NOT TARGET re2) {\n  # We don\u0027t want to build tests for re2.\n  set(RE2_BUILD_TESTING OFF CACHE BOOL \"\")\n  add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/re2 EXCLUDE_FROM_ALL)\n  target_compile_options(re2 PRIVATE -w)  # Disable compilation warnings in re2.\nendif()\n```\n\nWhen you do all this, you can run `gclient sync` to fetch the dependency and you should be good to go.\n\n\nOn a separate note, however, it might be worth removing a dependency on `re2` and try to use `std::regex` module instead - this is not a strict requirement, though. Can you investigate whether this is possible?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 68
+      },
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574e5040_38edd605",
+        "filename": "fuzzers/tint_regex_fuzzer/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-15T11:04:34Z",
+      "side": 1,
+      "message": "I\u0027d add an indentation here.",
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa63b96_7adfbd02",
+        "filename": "fuzzers/tint_regex_fuzzer/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-15T11:04:34Z",
+      "side": 1,
+      "message": "You can merge these two together: target_link_libraries(tint_regex_fuzzer libtint-fuzz re2)",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4b67eb_6bb43fdd",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-15T11:04:34Z",
+      "side": 1,
+      "message": "Copyright comment.",
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee080b2_5f022574",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-15T11:04:34Z",
+      "side": 1,
+      "message": "I think you need to remove this.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 58
+      },
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6f52fb_9da8ff08",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-15T11:04:34Z",
+      "side": 1,
+      "message": "Put all the functions in this file in a namespace `tint::fuzzers::regex_fuzzer` (also include an anonymous namespace). Check out other fuzzers for an example.",
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3482224d_bf66baae",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-15T11:04:34Z",
+      "side": 1,
+      "message": "This parameter specified the maximum size of the `Data` parameter. You need to check it before you can write the result back to `Data`.",
+      "range": {
+        "startLine": 20,
+        "startChar": 42,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c37d775_e829750e",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-15T11:04:34Z",
+      "side": 1,
+      "message": "Copyright comment.",
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eaba290_9eadc319",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-15T11:04:34Z",
+      "side": 1,
+      "message": "These comments should be in the header file.",
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f92e1f86_43a57c13",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-15T11:04:34Z",
+      "side": 1,
+      "message": "Please add a copyright comment similar to the one in the CMakeLists.txt file.",
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eff7f91_e164da67",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-15T11:04:34Z",
+      "side": 1,
+      "message": "Please, try to maintain a style, consistent with the rest of the codebase. In particular, there is a doc (https://chromium.googlesource.com/chromium/src/+/refs/heads/main/styleguide/c++/c++.md) describing C++ style used in the Chromium project which largely depends on the Google C++ style guide (https://google.github.io/styleguide/cppguide.html).\n\nAdditionally, please add documentation comments. This project uses doxygen-style comments (which largely similar to Java). You can check out AST fuzzer or SPIR-V tools fuzzer for an example.",
+      "range": {
+        "startLine": 6,
+        "startChar": 32,
+        "endLine": 6,
+        "endChar": 42
+      },
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa21132_63e14457",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-15T11:04:34Z",
+      "side": 1,
+      "message": "Please put all your functions in separate namespace. You can check other fuzzers for an example of how to do it. In you case, the namespace would be `tint::fuzzers::regex_fuzzer`.",
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
