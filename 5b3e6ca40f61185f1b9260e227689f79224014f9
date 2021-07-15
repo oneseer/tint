@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd591547_163c48aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-15T11:05:47Z",
+      "side": 1,
+      "message": "Forgot to mention - try to configure clang-format tool. Having `git cl format` working will probably simplify things a lot.",
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fa1e6d3_bf3219d4",
         "filename": "fuzzers/tint_regex_fuzzer/CMakeLists.txt",
         "patchSetId": 2
