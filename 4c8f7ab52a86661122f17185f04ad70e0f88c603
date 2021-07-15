@@ -39,6 +39,30 @@
       },
       "revId": "4c8f7ab52a86661122f17185f04ad70e0f88c603",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "443c208c_0b12b066",
+        "filename": "src/clone_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-15T18:33:18Z",
+      "side": 1,
+      "message": "For regular traversal, yes, that\u0027s the case. But consider:\n\n  ctx.Replace(expr, blah);\n  \n  // Make two copies of the expr\n  auto* cloned_a \u003d ctx.Clone(expr);\n  auto* cloned_b \u003d ctx.Clone(expr);\n\nWith Replace(T* what, T* with), you\u0027ve provided the once-cloned expression, and this will mean that Clone(expr) will return the same \u0027blah\u0027 pointer for both cloned_a and cloned_b.\nBy using the function form, you are encouraged to do the work to construct a new node for each all.",
+      "parentUuid": "57936a10_b862d512",
+      "range": {
+        "startLine": 369,
+        "startChar": 23,
+        "endLine": 369,
+        "endChar": 39
+      },
+      "revId": "4c8f7ab52a86661122f17185f04ad70e0f88c603",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
