@@ -65,39 +65,71 @@ struct Robustness::State {
       size = ret_type->As<sem::Matrix>()->columns();
     }
 
+    if (size == 0 && !is_arr) {
+      b.Diagnostics().add_error(diag::System::Transform,
+                                "invalid 0 sized non-array", expr->source());
+      return nullptr;
+    }
+
     auto* const old_idx = expr->idx_expr();
     b.SetSource(ctx.Clone(old_idx->source()));
 
     ast::Expression* new_idx = nullptr;
 
     if (size == 0) {
-      if (!is_arr) {
-        b.Diagnostics().add_error(diag::System::Transform,
-                                  "invalid 0 sized non-array", expr->source());
-        return nullptr;
-      }
       // Runtime sized array
       auto* arr = ctx.Clone(expr->array());
       auto* arr_len = b.Call("arrayLength", b.AddressOf(arr));
       auto* limit = b.Sub(arr_len, b.Expr(1u));
       new_idx = b.Call("min", b.Construct<u32>(ctx.Clone(old_idx)), limit);
-    } else if (auto* c = old_idx->As<ast::ScalarConstructorExpression>()) {
-      // Scalar constructor we can re-write the value to be within bounds.
-      auto* lit = c->literal();
-      if (auto* sint = lit->As<ast::SintLiteral>()) {
-        int32_t max = static_cast<int32_t>(size) - 1;
-        new_idx = b.Expr(std::max(std::min(sint->value(), max), 0));
-      } else if (auto* uint = lit->As<ast::UintLiteral>()) {
-        new_idx = b.Expr(std::min(uint->value(), size - 1));
-      } else {
-        b.Diagnostics().add_error(
-            diag::System::Transform,
-            "unknown scalar constructor type for accessor", expr->source());
+    } else {
+      // array, vector, matrix
+      auto* sem = ctx.src->Sem().Get(old_idx);
+      if (!sem) {
+        b.Diagnostics().add_error(diag::System::Transform,
+                                  "missing semantic info for expression",
+                                  old_idx->source());
         return nullptr;
       }
-    } else {
-      auto* cloned_idx = ctx.Clone(old_idx);
-      new_idx = b.Call("min", b.Construct<u32>(cloned_idx), b.Expr(size - 1));
+
+      if (auto idx_constant = sem->ConstantValue()) {
+        // Constant value index
+        if (idx_constant.Type()->Is<sem::I32>()) {
+          auto val = idx_constant.Elements()[0].i32;
+          auto max = std::max(static_cast<int32_t>(size) - 1, 0);
+          new_idx = b.Expr(std::max(std::min(val, max), 0));
+        } else if (idx_constant.Type()->Is<sem::U32>()) {
+          auto val = idx_constant.Elements()[0].u32;
+          auto max = std::max(size, 1u) - 1u;
+          new_idx = b.Expr(std::min(val, max));
+        } else {
+          b.Diagnostics().add_error(
+              diag::System::Transform,
+              "unsupported constant value for accessor: " +
+                  idx_constant.Type()->type_name(),
+              expr->source());
+          return nullptr;
+        }
+      } else {
+        // Dynamic value index
+        auto* ty = sem->Type()->UnwrapRef();
+        if (ty->Is<sem::I32>()) {
+          auto* val = ctx.Clone(old_idx);
+          auto max = static_cast<uint32_t>(
+              std::max(static_cast<int32_t>(size) - 1, 0));
+          new_idx = b.Call("min", ctx.dst->Construct<u32>(val), b.Expr(max));
+        } else if (ty->Is<sem::U32>()) {
+          auto* val = ctx.Clone(old_idx);
+          auto max = std::max(size, 1u) - 1u;
+          new_idx = b.Call("min", val, b.Expr(max));
+        } else {
+          b.Diagnostics().add_error(
+              diag::System::Transform,
+              "unsupported type for accessor: " + ty->type_name(),
+              expr->source());
+          return nullptr;
+        }
+      }
     }
 
     // Clone arguments outside of create() call to have deterministic ordering
