@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cecf525_8cec0c54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-15T16:13:50Z",
+      "side": 1,
+      "message": "LGTM w/nits",
+      "revId": "31c252d26f073666360999718f91bc3ae26802d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b741ad24_c498e0b4",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-15T16:13:50Z",
+      "side": 1,
+      "message": "nit: typo \"significand\"",
+      "range": {
+        "startLine": 1312,
+        "startChar": 13,
+        "endLine": 1312,
+        "endChar": 23
+      },
+      "revId": "31c252d26f073666360999718f91bc3ae26802d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc9514d_43428d6b",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-15T16:13:50Z",
+      "side": 1,
+      "message": "nit: \"built already\"",
+      "revId": "31c252d26f073666360999718f91bc3ae26802d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
