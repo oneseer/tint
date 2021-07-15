@@ -3662,9 +3662,20 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
   // TODO(crbug.com/tint/628): Actually implement storage-class validation.
   uint32_t struct_size = 0;
   uint32_t struct_align = 1;
-
+  ScopeStack<ast::StructMember*> member_stack;
+  member_stack.push_scope();
   for (auto* member : str->members()) {
     Mark(member);
+    ast::StructMember* mem;
+    if (member_stack.get(member->symbol(), &mem)) {
+      AddError("redefinition of '" +
+                   builder_->Symbols().NameFor(member->symbol()) + "'",
+               member->source());
+      AddNote("previous definition is here", mem->source());
+      return nullptr;
+    } else {
+      member_stack.set(member->symbol(), member);
+    }
 
     // Resolve member type
     auto* type = Type(member->type());
@@ -3751,6 +3762,7 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
   auto* out = builder_->create<sem::Struct>(str, sem_members, struct_align,
                                             struct_size, size_no_padding);
 
+  member_stack.pop_scope();
   // Keep track of atomic members for validation after all usages have been
   // determined.
   for (size_t i = 0; i < sem_members.size(); i++) {
