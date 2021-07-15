@@ -16,6 +16,63 @@
       "message": "Friendly ping.",
       "revId": "ec7a6cf140ba58ac196184efd3b5535fbb448ef3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35986099_4b0c7d23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-15T16:21:19Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "ec7a6cf140ba58ac196184efd3b5535fbb448ef3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3dd442f_54e509a0",
+        "filename": "src/transform/robustness.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-15T16:21:19Z",
+      "side": 1,
+      "message": "This whole index-of design with intrinsics turned out really nice.",
+      "revId": "ec7a6cf140ba58ac196184efd3b5535fbb448ef3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013bb2ee_6d398364",
+        "filename": "src/transform/robustness.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-15T16:21:19Z",
+      "side": 1,
+      "message": "It\u0027s handy we made the vector-from-scalar constructor forms.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 74
+      },
+      "revId": "ec7a6cf140ba58ac196184efd3b5535fbb448ef3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
