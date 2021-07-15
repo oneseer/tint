@@ -35,6 +35,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcda1363_e6793c48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-15T22:39:42Z",
+      "side": 1,
+      "message": "FYI.  I attempted similar cleverness with clamping known-constant bounds in my spirv-opt prototype.\nhttps://github.com/KhronosGroup/SPIRV-Tools/blob/e0937d7fd1dbcb306c93d0806954a0dac08f48b9/source/opt/graphics_robust_access_pass.cpp#L300  \n(modulo a different definition of \"constant\")",
+      "revId": "32428978fdbce49c57a5cc9d5198eae8457c8324",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae0fa9c7_4e9e31bb",
