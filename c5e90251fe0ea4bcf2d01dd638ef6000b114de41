@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2972ea1_a0b1ec83",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-16T17:46:03Z",
+      "side": 1,
+      "message": "Is this used anywhere else in the function? If not, then it might be better to move it into the `switch`.",
+      "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
