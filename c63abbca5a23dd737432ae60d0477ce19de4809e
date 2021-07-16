@@ -33,6 +33,24 @@
       "message": "Not applying +2 CQ for this, as I don\u0027t know if the Dawn side is ready to accept this.",
       "revId": "c63abbca5a23dd737432ae60d0477ce19de4809e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32f82dd_de4c6ef9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-16T19:46:59Z",
+      "side": 1,
+      "message": "Yup, thanks. Gonna wait till Monday anyway to be sure.",
+      "parentUuid": "c5d94ed8_19ff9417",
+      "revId": "c63abbca5a23dd737432ae60d0477ce19de4809e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
