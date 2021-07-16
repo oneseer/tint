@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb7ed06_6adbd0bb",
+        "filename": "src/writer/float_to_string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-16T00:28:35Z",
+      "side": 1,
+      "message": "This is to fix the Clang build error: \"comparing floating point with \u003d\u003d or !\u003d is unsafe [-Werror,-Wfloat-equal]\"\n\nThis compiles to a operator\u003d\u003d for float, but avoids the warning because it\u0027s part of the standard library. Inspired from https://stackoverflow.com/a/43632106",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 55
+      },
+      "revId": "01027e8b94c1bcf62109664aa82e78bd5a6bd6a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
