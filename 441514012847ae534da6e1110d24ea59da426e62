@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e695f8_62b86519",
+        "filename": "src/transform/decompose_memory_access.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-16T17:13:29Z",
+      "side": 1,
+      "message": "The builder is really nice, I must say.",
+      "revId": "441514012847ae534da6e1110d24ea59da426e62",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
