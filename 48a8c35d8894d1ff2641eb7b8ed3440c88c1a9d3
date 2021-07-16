@@ -16,6 +16,24 @@
       "message": "This appears to be a duplicate of https://dawn-review.googlesource.com/c/tint/+/58386.",
       "revId": "48a8c35d8894d1ff2641eb7b8ed3440c88c1a9d3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4cdb1d0_c7fdc697",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-16T21:05:09Z",
+      "side": 1,
+      "message": "Yup. I just saw your change. I don\u0027t mind which one lands, but I\u0027d like to land one before the weekend.\nThis doesn\u0027t need a rebase.",
+      "parentUuid": "36cf0ca8_7406b710",
+      "revId": "48a8c35d8894d1ff2641eb7b8ed3440c88c1a9d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
