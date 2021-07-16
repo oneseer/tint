@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f900d5_43320255",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-16T15:22:02Z",
+      "side": 1,
+      "message": "Nit: This is the same as `ast::GetDecoration\u003cast::LocationDecoration\u003e(decos);`\n\nThat\u0027s a bunch of typing though, so I understand the desire for a shorter helper function name. I think I\u0027m going to go and make these ast:: helpers nicer.",
+      "range": {
+        "startLine": 1089,
+        "startChar": 0,
+        "endLine": 1094,
+        "endChar": 17
+      },
+      "revId": "1698dd98d18b91a6c3853c1168c8ab32f5410140",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
