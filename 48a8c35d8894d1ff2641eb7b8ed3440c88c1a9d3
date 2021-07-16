@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36cf0ca8_7406b710",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-16T20:56:32Z",
+      "side": 1,
+      "message": "This appears to be a duplicate of https://dawn-review.googlesource.com/c/tint/+/58386.",
+      "revId": "48a8c35d8894d1ff2641eb7b8ed3440c88c1a9d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
