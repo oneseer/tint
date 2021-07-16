@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2be6c0_ba885941",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-16T17:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8031240_60d0a748",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "f621d7dbcc427c2914c59679a91fac04cffb6809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16537ed0_2d629bef",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-16T13:39:07Z",
       "side": 1,
       "message": "ScopeStack is the wrong tool for this, as it\u0027s not being used for multiple scopes. Instead, I suggest you use a std::unordered_set\u003cSymbol\u003e.",
+      "range": {
+        "startLine": 3665,
+        "startChar": 2,
+        "endLine": 3665,
+        "endChar": 12
+      },
+      "revId": "f621d7dbcc427c2914c59679a91fac04cffb6809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d04d2c_25bc2748",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3665,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-16T17:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16537ed0_2d629bef",
       "range": {
         "startLine": 3665,
         "startChar": 2,
