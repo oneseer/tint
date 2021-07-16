@@ -16,6 +16,23 @@
       "message": "Will land this only once https://dawn-review.googlesource.com/c/dawn/+/58365 has landed in Dawn.",
       "revId": "c63abbca5a23dd737432ae60d0477ce19de4809e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d94ed8_19ff9417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-16T19:36:01Z",
+      "side": 1,
+      "message": "Not applying +2 CQ for this, as I don\u0027t know if the Dawn side is ready to accept this.",
+      "revId": "c63abbca5a23dd737432ae60d0477ce19de4809e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
