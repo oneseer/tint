@@ -52,6 +52,24 @@
       "parentUuid": "62dbf825_991560ae",
       "revId": "d316370247d0a73a88f2372f10c24a6ffcc01109",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e78d064_8ce53eda",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3669,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-16T18:18:04Z",
+      "side": 1,
+      "message": "Oh right.\nWhat if I do push_back() to avoid a second search?",
+      "parentUuid": "4aa6683e_835d3729",
+      "revId": "d316370247d0a73a88f2372f10c24a6ffcc01109",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
