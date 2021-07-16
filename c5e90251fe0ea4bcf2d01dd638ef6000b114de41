@@ -51,6 +51,29 @@
       "message": "Can you add a \u0027} else { return 0; }\u0027, since we have an empty input?\n\nOr better, re-write it as \u0027if (spirv_input.empty()) { return 0; }\u0027 and have the \u0027program \u003d ...\u0027 be the fall through after.",
       "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290c6879_26cc6675",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-16T21:07:24Z",
+      "side": 1,
+      "message": "We don\u0027t want to assert here. This will be treated as a failure, and will cause bugs to be filed when they shouldn\u0027t be.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
