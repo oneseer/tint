@@ -2555,6 +2555,20 @@ bool Resolver::FunctionCall(const ast::CallExpression* call) {
                arg_expr->source());
       return false;
     }
+
+    if (auto* unary = arg_expr->As<ast::UnaryOpExpression>()) {
+      if (unary->op() == ast::UnaryOp::kAddressOf) {
+        if (auto* expr = unary->expr()) {
+          if (!expr->Is<ast::IdentifierExpression>()) {
+            AddError(
+                "expected an address-of expression of a variable identifier "
+                "expression or a function parameter",
+                arg_expr->source());
+            return false;
+          }
+        }
+      }
+    }
   }
 
   function_calls_.emplace(call,
