@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1d6d6aff_9690d3b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-16T08:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd2a199_9c1b79cd",
+      "revId": "0cb0f1c4f73bc2e07ee9a66eb3a78e1068744778",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9e223c10_7c9dceb1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -65,6 +83,24 @@
       "writtenOn": "2021-07-16T08:01:55Z",
       "side": 1,
       "message": "Nit: worth extracting `result.wgsl.size() + 1` into a const temporary, with the comment about accounting for the string terminator at its, since you use it three times, and to reduce the risk that one of these occurrences could get messed up in the future.",
+      "revId": "0cb0f1c4f73bc2e07ee9a66eb3a78e1068744778",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07d4f7e_a395bedd",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-16T08:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35f79e9f_d07e8a73",
       "revId": "0cb0f1c4f73bc2e07ee9a66eb3a78e1068744778",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
