@@ -326,7 +326,7 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       writer::wgsl::Options options;
       auto result = writer::wgsl::Generate(&program, options);
       if (!result.success) {
-        errors_ = writer_->error();
+        errors_ = result.error;
         return 0;
       }
 #endif  // TINT_BUILD_WGSL_WRITER
@@ -337,7 +337,7 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       writer::spirv::Options options;
       auto result = writer::spirv::Generate(&program, options);
       if (!result.success) {
-        errors_ = writer_->error();
+        errors_ = result.error;
         return 0;
       }
       if (!SPIRVToolsValidationCheck(program, result.spirv)) {
@@ -353,7 +353,7 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       writer::hlsl::Options options;
       auto result = writer::hlsl::Generate(&program, options);
       if (!result.success) {
-        errors_ = writer_->error();
+        errors_ = result.error;
         return 0;
       }
 #endif  // TINT_BUILD_HLSL_WRITER
@@ -364,7 +364,7 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       writer::msl::Options options;
       auto result = writer::msl::Generate(&program, options);
       if (!result.success) {
-        errors_ = writer_->error();
+        errors_ = result.error;
         return 0;
       }
 #endif  // TINT_BUILD_MSL_WRITER
@@ -375,10 +375,6 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
   }
 
   return 0;
-}
-
-const writer::Writer* CommonFuzzer::GetWriter() const {
-  return writer_.get();
 }
 
 }  // namespace fuzzers
