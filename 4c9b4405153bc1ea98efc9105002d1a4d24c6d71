@@ -34,6 +34,24 @@
       "parentUuid": "ce50a44e_e677afb2",
       "revId": "4c9b4405153bc1ea98efc9105002d1a4d24c6d71",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac4d47e_6e7de747",
+        "filename": "src/writer/float_to_string.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-16T16:34:54Z",
+      "side": 1,
+      "message": "Gah.  \nI tried %g and it has the unfortunate problem that  1f will print out as \"1\" instead of the desired \"1.0\".\n\nI\u0027ll stop pursuing this now.",
+      "parentUuid": "8db9a70c_67b47688",
+      "revId": "4c9b4405153bc1ea98efc9105002d1a4d24c6d71",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
