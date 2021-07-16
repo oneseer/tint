@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce50a44e_e677afb2",
+        "filename": "src/writer/float_to_string.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-16T16:09:47Z",
+      "side": 1,
+      "message": "I\u0027m a little worried this is has non-portable behaviour.\n\nThe snprintf with %g *should* work.\n\nI went down a rat-hole trying to find a precision specifier in C++ iostream that would do \"the right thing\" like %g does. But I can\u0027t find it. (I must be remembering incorrectly.)",
+      "revId": "4c9b4405153bc1ea98efc9105002d1a4d24c6d71",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
