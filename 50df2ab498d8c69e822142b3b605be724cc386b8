@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6e127423_c386feca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-16T09:08:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1013898_79e3ed9d",
+      "revId": "50df2ab498d8c69e822142b3b605be724cc386b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "94559bfa_0d28a7cd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec2f16e_c8244d6d",
+        "filename": "fuzzers/tint_ast_fuzzer/cli.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-16T09:08:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae3556e_37c8245f",
+      "revId": "50df2ab498d8c69e822142b3b605be724cc386b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "317bbb55_b7e71656",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-07-16T07:54:33Z",
       "side": 1,
       "message": "I find:\n\n`argv[--*argc]`\n\nhard to understand, and would prefer something more mundane like:\n\n```\nstd::swap(argv[i], argv[*argc - 1]);\n*argc--;\n```",
+      "revId": "50df2ab498d8c69e822142b3b605be724cc386b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85cdae27_a3181b19",
+        "filename": "fuzzers/tint_ast_fuzzer/cli.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-16T09:08:36Z",
+      "side": 1,
+      "message": "Done. I changed `*argc--` to `*argc -\u003d 1` since clang was complaining about an unused expression result.",
+      "parentUuid": "317bbb55_b7e71656",
       "revId": "50df2ab498d8c69e822142b3b605be724cc386b8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +140,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52c2248_ac6052b5",
+        "filename": "fuzzers/tint_ast_fuzzer/cli.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-16T09:08:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02713417_2b4351be",
+      "revId": "50df2ab498d8c69e822142b3b605be724cc386b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78e3be32_00a0c78d",
@@ -99,6 +171,24 @@
       "writtenOn": "2021-07-16T07:54:33Z",
       "side": 1,
       "message": "Similar comment here.",
+      "revId": "50df2ab498d8c69e822142b3b605be724cc386b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4f31ae_52beb0ea",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/cli.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-16T09:08:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78e3be32_00a0c78d",
       "revId": "50df2ab498d8c69e822142b3b605be724cc386b8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
