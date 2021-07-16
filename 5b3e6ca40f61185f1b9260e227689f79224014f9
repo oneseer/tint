@@ -35,6 +35,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a4d9ec_05070d39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-16T08:06:44Z",
+      "side": 1,
+      "message": "Emiljano: as discussed, we\u0027ll take the approach of using this as a work in progress, prototype CL while you prepare a smaller CL for just one mutation. But please do look through Vasyl\u0027s comments to make sure you address any related issues in your next CL.",
+      "revId": "5b3e6ca40f61185f1b9260e227689f79224014f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fa1e6d3_bf3219d4",
