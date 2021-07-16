@@ -16,6 +16,24 @@
       "message": "This is better, but you can avoid doing a double look-up (one here for the find, and once again for the emplace below), by doing an emplace first, then using the returned pair\u0027s \u0027second\u0027 to know whether it just got inserted or not. Something like:\n\nauto res \u003d member_map.emplace(member-\u003esymbol(), member);\nif (!res.first) {\n    auto* prev_definition \u003d res.second;\n    ...\n}",
       "revId": "d316370247d0a73a88f2372f10c24a6ffcc01109",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62dbf825_991560ae",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3669,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-16T18:12:33Z",
+      "side": 1,
+      "message": "And how do I get the source() of the previous emplace? (I use source for AddNote)",
+      "parentUuid": "458cf41f_a9f2e60b",
+      "revId": "d316370247d0a73a88f2372f10c24a6ffcc01109",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
