@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64567f41_52548339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-16T14:44:00Z",
+      "side": 1,
+      "message": "It would be great to get this in, as currently it is preventing the SPIR-V fuzzers from doing anything.",
+      "revId": "8a493f258f17aaef3824371e2ca741bc6b630679",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
