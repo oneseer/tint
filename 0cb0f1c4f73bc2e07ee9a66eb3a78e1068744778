@@ -35,6 +35,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd4f184_ba1cc8db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-16T08:55:01Z",
+      "side": 1,
+      "message": "LGTM. I\u0027ve granted Alastair the magical +2 powers, so he can approve when comments are addressed.",
+      "revId": "0cb0f1c4f73bc2e07ee9a66eb3a78e1068744778",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35f79e9f_d07e8a73",
