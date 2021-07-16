@@ -16,6 +16,24 @@
       "message": "I\u0027m going to land this so we can test over the weekend. Vasyl - if you want to make further changes, please go ahead in your CL. We can land those on Monday.",
       "revId": "57502883add41ba7b2d639ad2e0e689a5c440504",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9e3e5b_a3dba3a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-16T21:15:42Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "0db8afa4_927c4d5c",
+      "revId": "57502883add41ba7b2d639ad2e0e689a5c440504",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
