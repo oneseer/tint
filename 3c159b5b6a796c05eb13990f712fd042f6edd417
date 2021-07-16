@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c6e3977_e07bb20b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2221,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-16T17:21:12Z",
+      "side": 1,
+      "message": "drive-by, and not for this CL:\nThe grammar rule names have changed in the spec, and this parser isn\u0027t keeping up.\nE.g. short_circuit_or_expression vs. logical_or_expression.",
+      "revId": "3c159b5b6a796c05eb13990f712fd042f6edd417",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
