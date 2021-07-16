@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e85f6822_a1d92c31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-16T17:33:31Z",
+      "side": 1,
+      "message": "nit:  \n- Check they do not contain returns, discards\n- Check they do not directly contain continues.  A nested loop can have its own continue.",
+      "revId": "dc4c30c28a4a9f5bbb43ca93c5aea2832033da88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9d6ae0_089647b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-16T17:33:31Z",
+      "side": 1,
+      "message": "I\u0027m only requesting a test.  Otherwise looks great!",
+      "revId": "dc4c30c28a4a9f5bbb43ca93c5aea2832033da88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e945fe24_c58792b7",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-16T17:33:31Z",
+      "side": 1,
+      "message": "Please add a test case like this:\n\n    loop { \n       continuing {\n         loop {\n            continue;  // this is, targeting the inner loop.\n         }\n       }\n    }\n    \nI see that the implementation uses the right FindFirstParent invocation to make this work, but it should be tested.  (For one thing, that should prompt us to write CTS for it.)",
+      "revId": "dc4c30c28a4a9f5bbb43ca93c5aea2832033da88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
