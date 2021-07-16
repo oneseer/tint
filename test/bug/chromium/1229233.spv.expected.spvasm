@@ -1,0 +1,90 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 0
+; Bound: 50
+; Schema: 0
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main"
+               OpExecutionMode %main OriginUpperLeft
+               OpName %x_B1__uildIn________n "x_B1__uildIn________n"
+               OpMemberName %x_B1__uildIn________n 0 "passthru"
+               OpName %sspp9255_5720buildInformationS "sspp9255_5720buildInformationS"
+               OpMemberName %sspp9255_5720buildInformationS 0 "foot_rint"
+               OpMemberName %sspp9255_5720buildInformationS 1 "offset"
+               OpMemberName %sspp9255_5720buildInformationS 2 "essence"
+               OpMemberName %sspp9255_5720buildInformationS 3 "orientation"
+               OpName %sspp962809899buildInformation "sspp962809899buildInformation"
+               OpName %main_1 "main_1"
+               OpName %orientation "orientation"
+               OpName %main "main"
+               OpDecorate %x_B1__uildIn________n Block
+               OpMemberDecorate %x_B1__uildIn________n 0 Offset 0
+               OpMemberDecorate %sspp9255_5720buildInformationS 0 Offset 0
+               OpMemberDecorate %sspp9255_5720buildInformationS 1 Offset 16
+               OpMemberDecorate %sspp9255_5720buildInformationS 2 Offset 32
+               OpMemberDecorate %sspp9255_5720buildInformationS 3 Offset 36
+               OpDecorate %_arr_int_uint_656896 ArrayStride 4100
+               OpDecorate %sspp962809899buildInformation NonWritable
+               OpDecorate %sspp962809899buildInformation DescriptorSet 7995392
+               OpDecorate %sspp962809899buildInformation Binding 2
+               OpDecorate %_arr_int_uint_656896_0 ArrayStride 4
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+        %int = OpTypeInt 32 1
+       %uint = OpTypeInt 32 0
+%uint_656896 = OpConstant %uint 656896
+%_arr_int_uint_656896 = OpTypeArray %int %uint_656896
+%sspp9255_5720buildInformationS = OpTypeStruct %v4float %v4float %int %_arr_int_uint_656896
+%x_B1__uildIn________n = OpTypeStruct %sspp9255_5720buildInformationS
+%_ptr_StorageBuffer_x_B1__uildIn________n = OpTypePointer StorageBuffer %x_B1__uildIn________n
+%sspp962809899buildInformation = OpVariable %_ptr_StorageBuffer_x_B1__uildIn________n StorageBuffer
+       %void = OpTypeVoid
+         %11 = OpTypeFunction %void
+%_arr_int_uint_656896_0 = OpTypeArray %int %uint_656896
+%_ptr_Function__arr_int_uint_656896_0 = OpTypePointer Function %_arr_int_uint_656896_0
+         %18 = OpConstantNull %_arr_int_uint_656896_0
+     %uint_0 = OpConstant %uint 0
+     %uint_3 = OpConstant %uint 3
+%_ptr_StorageBuffer__arr_int_uint_656896 = OpTypePointer StorageBuffer %_arr_int_uint_656896
+      %int_0 = OpConstant %int 0
+%_ptr_Function_int = OpTypePointer Function %int
+      %int_1 = OpConstant %int 1
+     %uint_1 = OpConstant %uint 1
+     %uint_2 = OpConstant %uint 2
+      %int_2 = OpConstant %int 2
+      %int_3 = OpConstant %int 3
+     %uint_4 = OpConstant %uint 4
+     %int_36 = OpConstant %int 36
+      %int_5 = OpConstant %int 5
+     %uint_5 = OpConstant %uint 5
+     %main_1 = OpFunction %void None %11
+         %14 = OpLabel
+%orientation = OpVariable %_ptr_Function__arr_int_uint_656896_0 Function %18
+         %22 = OpAccessChain %_ptr_StorageBuffer__arr_int_uint_656896 %sspp962809899buildInformation %uint_0 %uint_3
+         %23 = OpLoad %_arr_int_uint_656896 %22
+         %26 = OpAccessChain %_ptr_Function_int %orientation %int_0
+         %27 = OpCompositeExtract %int %23 0
+               OpStore %26 %27
+         %29 = OpAccessChain %_ptr_Function_int %orientation %int_1
+         %31 = OpCompositeExtract %int %23 1
+               OpStore %29 %31
+         %33 = OpCompositeExtract %int %23 2
+         %35 = OpAccessChain %_ptr_Function_int %orientation %int_2
+               OpStore %35 %33
+         %37 = OpAccessChain %_ptr_Function_int %orientation %int_3
+         %38 = OpCompositeExtract %int %23 3
+               OpStore %37 %38
+         %40 = OpCompositeExtract %int %23 4
+         %42 = OpAccessChain %_ptr_Function_int %orientation %int_36
+               OpStore %42 %33
+         %44 = OpAccessChain %_ptr_Function_int %orientation %int_5
+         %46 = OpCompositeExtract %int %23 5
+               OpStore %44 %46
+               OpReturn
+               OpFunctionEnd
+       %main = OpFunction %void None %11
+         %48 = OpLabel
+         %49 = OpFunctionCall %void %main_1
+               OpReturn
+               OpFunctionEnd
