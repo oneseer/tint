@@ -33,6 +33,24 @@
       "message": "There are local build problems with CMake, but they are not related to this change.\n\nCommit 4aed3150b58807721ad4b5aa69d7b834173b5c0d removed a legacy generator API that the SPIR-V Tools fuzzer is using.\n\nBecause we don\u0027t yet have gn builds for the fuzzer I suppose the CI missed this.\n\nI will look at addressing it when adding support for gn builds, but it would be good to have this change in before I do that.",
       "revId": "80a0df292d391736a67876f2eeba616c532f1f17",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c896d2_0d5045f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-16T10:26:12Z",
+      "side": 1,
+      "message": "I think I\u0027ve merged a fix for this already.",
+      "parentUuid": "45d06ac7_3cb4d97f",
+      "revId": "80a0df292d391736a67876f2eeba616c532f1f17",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
