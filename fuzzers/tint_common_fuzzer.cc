@@ -326,8 +326,8 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       writer::wgsl::Options options;
       auto result = writer::wgsl::Generate(&program, options);
       if (!result.success) {
-        errors_ = result.error;
-        return 0;
+        FatalError(program.Diagnostics(),
+                   "WGSL writer failed: " + result.error);
       }
 #endif  // TINT_BUILD_WGSL_WRITER
       break;
@@ -337,8 +337,8 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       writer::spirv::Options options;
       auto result = writer::spirv::Generate(&program, options);
       if (!result.success) {
-        errors_ = result.error;
-        return 0;
+        FatalError(program.Diagnostics(),
+                   "SPIR-V writer failed: " + result.error);
       }
       if (!SPIRVToolsValidationCheck(program, result.spirv)) {
         FatalError(program.Diagnostics(),
@@ -353,8 +353,8 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       writer::hlsl::Options options;
       auto result = writer::hlsl::Generate(&program, options);
       if (!result.success) {
-        errors_ = result.error;
-        return 0;
+        FatalError(program.Diagnostics(),
+                   "HLSL writer failed: " + result.error);
       }
 #endif  // TINT_BUILD_HLSL_WRITER
       break;
@@ -364,8 +364,7 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       writer::msl::Options options;
       auto result = writer::msl::Generate(&program, options);
       if (!result.success) {
-        errors_ = result.error;
-        return 0;
+        FatalError(program.Diagnostics(), "MSL writer failed: " + result.error);
       }
 #endif  // TINT_BUILD_MSL_WRITER
       break;
