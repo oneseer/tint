@@ -33,6 +33,23 @@
       "message": "I did the SPIR-V reader side in https://dawn-review.googlesource.com/c/tint/+/58400 ",
       "revId": "6f72da3faead2fea24081230375f9a770bc1589e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbd762b_9bdd204a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-16T17:34:58Z",
+      "side": 1,
+      "message": "I suggest we abandon this in favour of https://dawn-review.googlesource.com/c/tint/+/58400",
+      "revId": "6f72da3faead2fea24081230375f9a770bc1589e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
