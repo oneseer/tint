@@ -14,6 +14,7 @@
 
 #include "src/reader/wgsl/lexer.h"
 
+#include <cmath>
 #include <limits>
 
 namespace tint {
@@ -23,6 +24,26 @@ namespace {
 
 bool is_whitespace(char c) {
   return std::isspace(c);
+}
+
+uint64_t dec_value(char c) {
+  if (c >= '0' && c <= '9') {
+    return static_cast<uint64_t>(c - '0');
+  }
+  return 0;
+}
+
+uint64_t hex_value(char c) {
+  if (c >= '0' && c <= '9') {
+    return static_cast<uint64_t>(c - '0');
+  }
+  if (c >= 'a' && c <= 'f') {
+    return 10 + static_cast<uint64_t>(c - 'a');
+  }
+  if (c >= 'A' && c <= 'F') {
+    return 10 + static_cast<uint64_t>(c - 'A');
+  }
+  return 0;
 }
 
 }  // namespace
@@ -43,7 +64,12 @@ Token Lexer::next() {
     return {Token::Type::kEOF, begin_source()};
   }
 
-  auto t = try_hex_integer();
+  auto t = try_hex_float();
+  if (!t.IsUninitialized()) {
+    return t;
+  }
+
+  t = try_hex_integer();
   if (!t.IsUninitialized()) {
     return t;
   }
@@ -205,6 +231,99 @@ Token Lexer::try_float() {
   if (res > static_cast<double>(std::numeric_limits<float>::max())) {
     return {Token::Type::kError, source, "f32 (" + str + ") too large"};
   }
+
+  return {source, static_cast<float>(res)};
+}
+
+Token Lexer::try_hex_float() {
+  auto start = pos_;
+  auto end = pos_;
+
+  auto source = begin_source();
+
+  // clang-format off
+  // -?0x([0-9a-fA-F]*.?[0-9a-fA-F]+ | [0-9a-fA-F]+.[0-9a-fA-F]*)(p|P)(+|-)?[0-9]+
+  // clang-format on
+
+  // -?
+  float sign = 1.0f;
+  if (matches(end, "-")) {
+    sign = -1.0f;
+    end++;
+  }
+  // 0x
+  if (matches(end, "0x")) {
+    end += 2;
+  }
+
+  bool has_mantissa = false;
+  bool has_fractional = false;
+  uint64_t mantissa = 0;
+  uint64_t fractional = 0;
+  uint64_t fractional_size = 0;
+
+  // [0-9a-fA-F]*
+  while (end < len_ && is_hex(content_->data[end])) {
+    has_mantissa = true;
+    mantissa = (mantissa * 16) + hex_value(content_->data[end]);
+    end++;
+  }
+  // .?
+  if (matches(end, ".")) {
+    end++;
+  }
+  // [0-9a-fA-F]*
+  while (end < len_ && is_hex(content_->data[end])) {
+    has_fractional = true;
+    ++fractional_size;
+    fractional = (fractional * 16) + hex_value(content_->data[end]);
+    end++;
+  }
+
+  if (!(has_mantissa || has_fractional)) {
+    return {};
+  }
+
+  // (p|P)
+  if (matches(end, "p") || matches(end, "P")) {
+    end++;
+  } else {
+    return {};
+  }
+
+  // (+|-)?
+  float exponent_sign = 1.0f;
+  if (matches(end, "+")) {
+    end++;
+  } else if (matches(end, "-")) {
+    exponent_sign = -1.0f;
+    end++;
+  }
+
+  // [0-9]+
+  bool has_exponent = false;
+  uint64_t exponent = 0;
+  while (end < len_ && isdigit(content_->data[end])) {
+    has_exponent = true;
+    exponent = (exponent * 10) + dec_value(content_->data[end]);
+    end++;
+  }
+  if (!has_exponent) {
+    return {};
+  }
+
+  pos_ = end;
+  location_.column += (end - start);
+  end_source(source);
+
+  // Compute resulting float
+  auto fractional_f = static_cast<float>(fractional);
+  auto exponent_f = static_cast<float>(exponent);
+  auto mantissa_f = static_cast<float>(mantissa);
+
+  float frac = fractional_f * powf(16.0f, -static_cast<float>(fractional_size));
+  float exp = exponent_f * exponent_sign;
+  float res = sign * (mantissa_f + frac) * powf(2.0f, exp);
 
   return {source, static_cast<float>(res)};
 }
