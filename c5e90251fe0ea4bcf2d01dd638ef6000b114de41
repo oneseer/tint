@@ -16,6 +16,41 @@
       "message": "Is this used anywhere else in the function? If not, then it might be better to move it into the `switch`.",
       "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ae75dc_b1c47fa3",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-16T20:40:00Z",
+      "side": 1,
+      "message": "It is used down below at lin 228 in a check to make sure that Tint is catching invalid SPIR-V.",
+      "parentUuid": "c2972ea1_a0b1ec83",
+      "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f8fdbf_50bc0739",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-16T20:40:00Z",
+      "side": 1,
+      "message": "Can you add a \u0027} else { return 0; }\u0027, since we have an empty input?\n\nOr better, re-write it as \u0027if (spirv_input.empty()) { return 0; }\u0027 and have the \u0027program \u003d ...\u0027 be the fall through after.",
+      "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
