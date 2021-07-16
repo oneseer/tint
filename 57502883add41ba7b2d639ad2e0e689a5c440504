@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db8afa4_927c4d5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-16T21:13:52Z",
+      "side": 1,
+      "message": "I\u0027m going to land this so we can test over the weekend. Vasyl - if you want to make further changes, please go ahead in your CL. We can land those on Monday.",
+      "revId": "57502883add41ba7b2d639ad2e0e689a5c440504",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
