@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5efcfdc_7638fb59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-16T09:59:03Z",
+      "side": 1,
+      "message": "I\u0027m seeing a weird build problem with this locally. It may well something wrong on my side but I want to investigate before we merge.",
+      "revId": "80a0df292d391736a67876f2eeba616c532f1f17",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
