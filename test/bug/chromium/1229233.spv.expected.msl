@@ -1,0 +1,42 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct tint_padded_array_element {
+  /* 0x0000 */ int el;
+  /* 0x0004 */ int8_t tint_pad[4096];
+};
+struct tint_array_wrapper {
+  /* 0x0000 */ tint_padded_array_element arr[656896];
+};
+struct sspp9255_5720buildInformationS {
+  /* 0x0000 */ packed_float4 foot_rint;
+  /* 0x0010 */ packed_float4 offset;
+  /* 0x0020 */ int essence;
+  /* 0x0024 */ tint_array_wrapper orientation;
+};
+struct x_B1__uildIn________n {
+  /* 0x0000 */ sspp9255_5720buildInformationS passthru;
+};
+struct tint_array_wrapper_1 {
+  int arr[656896];
+};
+
+void main_1(const device x_B1__uildIn________n& sspp962809899buildInformation) {
+  tint_array_wrapper_1 orientation = {};
+  tint_array_wrapper const x_28 = sspp962809899buildInformation.passthru.orientation;
+  orientation.arr[0] = x_28.arr[0u].el;
+  orientation.arr[1] = x_28.arr[1u].el;
+  int const x_33 = x_28.arr[2u].el;
+  orientation.arr[2] = x_33;
+  orientation.arr[3] = x_28.arr[3u].el;
+  int const x_37 = x_28.arr[4u].el;
+  orientation.arr[36] = x_33;
+  orientation.arr[5] = x_28.arr[5u].el;
+  return;
+}
+
+fragment void tint_symbol(const device x_B1__uildIn________n& sspp962809899buildInformation [[buffer(2)]]) {
+  main_1(sspp962809899buildInformation);
+  return;
+}
+
