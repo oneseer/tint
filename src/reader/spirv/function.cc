@@ -4932,29 +4932,28 @@ TypedExpression FunctionEmitter::MakeIntrinsicCall(
 
 TypedExpression FunctionEmitter::MakeSimpleSelect(
     const spvtools::opt::Instruction& inst) {
-  auto condition = MakeOperand(inst, 0);
-  auto operand1 = MakeOperand(inst, 1);
-  auto operand2 = MakeOperand(inst, 2);
+  auto op_cond = MakeOperand(inst, 0);
+  auto op_true = MakeOperand(inst, 1);
+  auto op_false = MakeOperand(inst, 2);
 
   // SPIR-V validation requires:
-  // - the condition to be bool or bool vector, so we don't check it here.
-  // - operand1, operand2, and result type to match.
+  // - the op_cond to be bool or bool vector, so we don't check it here.
+  // - op_true, op_false, and result type to match.
   // - you can't select over pointers or pointer vectors, unless you also have
   //   a VariablePointers* capability, which is not allowed in by WebGPU.
-  auto* op_ty = operand1.type;
+  auto* op_ty = op_true.type;
   if (op_ty->Is<Vector>() || op_ty->IsFloatScalar() ||
       op_ty->IsIntegerScalar() || op_ty->Is<Bool>()) {
-    ast::ExpressionList params;
-    params.push_back(operand1.expr);
-    params.push_back(operand2.expr);
-    // The condition goes last.
-    params.push_back(condition.expr);
-    return {operand1.type,
+    return {op_true.type,
             create<ast::CallExpression>(
                 Source{},
                 create<ast::IdentifierExpression>(
                     Source{}, builder_.Symbols().Register("select")),
-                std::move(params))};
+                ast::ExpressionList{
+                    op_false.expr,
+                    op_true.expr,
+                    op_cond.expr,
+                })};
   }
   return {};
 }
