@@ -34,6 +34,24 @@
       "parentUuid": "458cf41f_a9f2e60b",
       "revId": "d316370247d0a73a88f2372f10c24a6ffcc01109",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aa6683e_835d3729",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3669,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-16T18:14:39Z",
+      "side": 1,
+      "message": "That\u0027s what the \"auto* prev_definition \u003d res.second;\" in the code snippet above is about. See https://en.cppreference.com/w/cpp/container/unordered_map/emplace, in particular the Return value part:\n\nReturns a pair consisting of an iterator to the inserted element, or the already-existing element if no insertion happened, and a bool denoting whether the insertion took place (true if insertion happened, false if it did not).",
+      "parentUuid": "62dbf825_991560ae",
+      "revId": "d316370247d0a73a88f2372f10c24a6ffcc01109",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
