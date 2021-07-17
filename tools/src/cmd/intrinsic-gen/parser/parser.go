@@ -166,10 +166,21 @@ func (p *parser) functionDecl(decos ast.Decorations) ast.FunctionDecl {
 	}
 	f.Parameters = p.parameters()
 	if p.match(tok.Arrow) != nil {
-		ret := p.templatedName()
-		f.ReturnType = &ret
+		f.ReturnType = p.ty()
 	}
 	return f
+}
+
+func (p *parser) ty() ast.Type {
+	if p.match("struct") {
+		s := ast.Struct{}
+		p.expect(tok.LBrace)
+		for p.err == nil {
+			p.ident()
+		}
+		p.expect(tok.RBrace)
+	}
+	return p.templatedName()
 }
 
 func (p *parser) parameters() ast.Parameters {

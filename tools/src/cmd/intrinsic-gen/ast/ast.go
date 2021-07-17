@@ -105,7 +105,7 @@ type FunctionDecl struct {
 	Decorations    Decorations
 	TemplateParams TemplateParams
 	Parameters     Parameters
-	ReturnType     *TemplatedName
+	ReturnType     Type
 }
 
 // Format implements the fmt.Formatter interface
@@ -114,8 +114,7 @@ func (f FunctionDecl) Format(w fmt.State, verb rune) {
 	f.TemplateParams.Format(w, verb)
 	f.Parameters.Format(w, verb)
 	if f.ReturnType != nil {
-		fmt.Fprintf(w, " -> ")
-		f.ReturnType.Format(w, verb)
+		fmt.Fprintf(w, " -> %v", f.ReturnType)
 	}
 }
 
@@ -162,6 +161,9 @@ func (o MatcherOptions) Format(w fmt.State, verb rune) {
 	}
 }
 
+// Type is a TemplatedName or Struct
+type Type interface{ isType() }
+
 // TemplatedNames is a list of TemplatedName
 // Example:
 //   a<b>, c<d, e>
@@ -186,6 +188,8 @@ type TemplatedName struct {
 	TemplateArgs TemplatedNames
 }
 
+func (TemplatedName) isType() {}
+
 // Format implements the fmt.Formatter interface
 func (t TemplatedName) Format(w fmt.State, verb rune) {
 	fmt.Fprintf(w, "%v", t.Name)
@@ -194,6 +198,49 @@ func (t TemplatedName) Format(w fmt.State, verb rune) {
 		t.TemplateArgs.Format(w, verb)
 		fmt.Fprintf(w, ">")
 	}
+}
+
+// Struct is an a structure holding a number of fields
+// Example:
+//  struct {
+//    a : f32;
+//  }
+type Struct struct {
+	Source tok.Source
+	Fields Fields
+}
+
+func (Struct) isType() {}
+
+// Format implements the fmt.Formatter interface
+func (t Struct) Format(w fmt.State, verb rune) {
+	fmt.Fprintln(w, "struct {")
+	t.Fields.Format(w, verb)
+	fmt.Fprintln(w, "}")
+}
+
+// Fields is a list of Fields
+type Fields []Field
+
+// Format implements the fmt.Formatter interface
+func (l Fields) Format(w fmt.State, verb rune) {
+	for _, f := range l {
+		fmt.Fprintf(w, "  %v\n", f)
+	}
+}
+
+// Field is a single field in a Struct
+// Example:
+//  f : f32
+type Field struct {
+	Source tok.Source
+	Name   string
+	Type   Type
+}
+
+// Format implements the fmt.Formatter interface
+func (t Field) Format(w fmt.State, verb rune) {
+	fmt.Fprintf(w, "%v : %v", t.Name, t.Type)
 }
 
 // TypeDecl describes a type declaration

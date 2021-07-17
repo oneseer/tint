@@ -308,8 +308,14 @@ fn fma(f32, f32, f32) -> f32
 fn fma<N: num>(vec<N, f32>, vec<N, f32>, vec<N, f32>) -> vec<N, f32>
 fn fract(f32) -> f32
 fn fract<N: num>(vec<N, f32>) -> vec<N, f32>
-fn frexp<S: function_private_workgroup, A: access>(f32, ptr<S, i32, A>) -> f32
-fn frexp<N: num, S: function_private_workgroup, A: access>(vec<N, f32>, ptr<S, vec<N, i32>, A>) -> vec<N, f32>
+fn frexp(f32) -> struct {
+  significand : f32;
+  exponent : i32;
+};
+fn frexp<N: num>(vec<N, f32>) -> struct {
+  significand : vec<N, f32>;
+  exponent : vec<N, i32>;
+};
 [[stage("fragment")]] fn fwidth(f32) -> f32
 [[stage("fragment")]] fn fwidth<N: num>(vec<N, f32>) -> vec<N, f32>
 [[stage("fragment")]] fn fwidthCoarse(f32) -> f32
@@ -341,8 +347,14 @@ fn min<T: fiu32>(T, T) -> T
 fn min<N: num, T: fiu32>(vec<N, T>, vec<N, T>) -> vec<N, T>
 fn mix(f32, f32, f32) -> f32
 fn mix<N: num>(vec<N, f32>, vec<N, f32>, vec<N, f32>) -> vec<N, f32>
-fn modf<S: function_private_workgroup, A: access>(f32, ptr<S, f32, A>) -> f32
-fn modf<N: num, S: function_private_workgroup, A: access>(vec<N, f32>, ptr<S, vec<N, f32>, A>) -> vec<N, f32>
+fn modf(f32) -> struct {
+  fractional : f32;
+  whole : f32;
+};
+fn modf<N: num>(vec<N, f32>) -> struct {
+  fractional : vec<N, f32>;
+  whole : vec<N, f32>;
+};
 fn normalize<N: num>(vec<N, f32>) -> vec<N, f32>
 fn pack2x16float(vec2<f32>) -> u32
 fn pack2x16snorm(vec2<f32>) -> u32

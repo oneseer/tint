@@ -321,15 +321,22 @@ func (r *resolver) function(a ast.FunctionDecl) error {
 
 	// Resolve the return type
 	if a.ReturnType != nil {
-		usage, err := r.fullyQualifiedName(&s, *a.ReturnType)
-		if err != nil {
-			return err
-		}
-		switch usage.Target.(type) {
-		case *sem.Type, *sem.TemplateTypeParam:
-			overload.ReturnType = &usage
+		switch ty := a.ReturnType.(type) {
+		case ast.TemplatedName:
+			usage, err := r.fullyQualifiedName(&s, ty)
+			if err != nil {
+				return err
+			}
+			switch usage.Target.(type) {
+			case *sem.Type, *sem.TemplateTypeParam:
+				overload.ReturnType = &usage
+			default:
+				return fmt.Errorf("%v cannot use '%v' as return type. Must be a type or template type", ty.Source, ty.Name)
+			}
+		case ast.Struct:
+			panic("unimplemented")
 		default:
-			return fmt.Errorf("%v cannot use '%v' as return type. Must be a type or template type", a.ReturnType.Source, a.ReturnType.Name)
+			return fmt.Errorf("unsupported ast.Type: %T", ty)
 		}
 	}
 
