@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acde6dfc_d255f1fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-17T17:34:22Z",
+      "side": 1,
+      "message": "The spec change is still pending.  But I\u0027ll approve as this is causing confusion / apparent bugs.",
+      "revId": "e7fe469e8119fd401b9bced5f4e34f806c5a0f18",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
