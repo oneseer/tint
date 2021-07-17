@@ -8388,6 +8388,135 @@ TEST_F(SpvModuleScopeVarParserTest,
   EXPECT_EQ(got, expected) << got;
 }
 
+// The WGSL 'invariant' attribute is only allowed on the position
+// builtin output.  That's all we test here.
+TEST_F(SpvModuleScopeVarParserTest,
+       EntryPointWrapping_Interpolation_Invariant_Vertex_Out_Variable) {
+  const auto assembly = CommonCapabilities() + R"(
+     OpEntryPoint Vertex %main "main" %10
+     OpDecorate %10 Invariant
+     OpDecorate %10 BuiltIn Position
+)" + CommonTypes() +
+                        R"(
+
+     %ptr_out_v4float = OpTypePointer Output %v4float
+     %10 = OpVariable %ptr_out_v4float Output
+)" + MainBody();
+  auto p = parser(test::Assemble(assembly));
+
+  ASSERT_TRUE(p->BuildAndParseInternalModule());
+  EXPECT_TRUE(p->error().empty());
+  const auto got = p->program().to_str();
+  const std::string expected =
+      R"(Module{
+  Struct main_out {
+    StructMember{[[ BuiltinDecoration{position}
+ InvariantDecoration ]] x_10_1: __vec_4__f32}
+  }
+  Variable{
+    x_10
+    private
+    undefined
+    __vec_4__f32
+  }
+  Function main_1 -> __void
+  ()
+  {
+    Return{}
+  }
+  Function main -> __type_name_main_out
+  StageDecoration{vertex}
+  ()
+  {
+    Call[not set]{
+      Identifier[not set]{main_1}
+      (
+      )
+    }
+    Return{
+      {
+        TypeConstructor[not set]{
+          __type_name_main_out
+          Identifier[not set]{x_10}
+        }
+      }
+    }
+  }
+}
+)";
+  EXPECT_EQ(got, expected) << got;
+}
+
+TEST_F(SpvModuleScopeVarParserTest,
+       EntryPointWrapping_Interpolation_Invariant_Vertex_Out_StructMember) {
+  const auto assembly = CommonCapabilities() + R"(
+     OpEntryPoint Vertex %main "main" %1
+
+     OpMemberDecorate %10 0 Invariant
+     OpMemberDecorate %10 0 BuiltIn Position
+     OpMemberDecorate %10 1 BuiltIn PointSize
+     OpMemberDecorate %10 2 BuiltIn ClipDistance
+     OpMemberDecorate %10 3 BuiltIn CullDistance
+
+     %void = OpTypeVoid
+     %voidfn = OpTypeFunction %void
+
+     %float = OpTypeFloat 32
+     %12 = OpTypeVector %float 4
+     %uint = OpTypeInt 32 0
+     %uint_1 = OpConstant %uint 1
+     %arr = OpTypeArray %float %uint_1
+     %10 = OpTypeStruct %12 %float %arr %arr
+     %11 = OpTypePointer Output %10
+     %1 = OpVariable %11 Output
+
+)" + MainBody();
+
+  auto p = parser(test::Assemble(assembly));
+
+  ASSERT_TRUE(p->BuildAndParseInternalModule()) << p->error();
+  EXPECT_TRUE(p->error().empty());
+  const auto got = p->program().to_str();
+  const std::string expected =
+      R"(Module{
+  Struct main_out {
+    StructMember{[[ BuiltinDecoration{position}
+ InvariantDecoration ]] gl_Position: __vec_4__f32}
+  }
+  Variable{
+    gl_Position
+    private
+    undefined
+    __vec_4__f32
+  }
+  Function main_1 -> __void
+  ()
+  {
+    Return{}
+  }
+  Function main -> __type_name_main_out
+  StageDecoration{vertex}
+  ()
+  {
+    Call[not set]{
+      Identifier[not set]{main_1}
+      (
+      )
+    }
+    Return{
+      {
+        TypeConstructor[not set]{
+          __type_name_main_out
+          Identifier[not set]{gl_Position}
+        }
+      }
+    }
+  }
+}
+)";
+  EXPECT_EQ(got, expected) << got;
+}
+
 }  // namespace
 }  // namespace spirv
 }  // namespace reader

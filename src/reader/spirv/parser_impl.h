@@ -537,6 +537,7 @@ class ParserImpl : Reader {
 
   /// Bookkeeping used for tracking the "position" builtin variable.
   struct BuiltInPositionInfo {
+    BuiltInPositionInfo();
     /// The ID for the gl_PerVertex struct containing the Position builtin.
     uint32_t struct_type_id = 0;
     /// The member index for the Position builtin within the struct.
@@ -557,6 +558,8 @@ class ParserImpl : Reader {
     uint32_t per_vertex_var_id = 0;
     /// The ID of the initializer to gl_PerVertex, if any.
     uint32_t per_vertex_var_init_id = 0;
+    /// True if the Position member is invariant.
+    bool position_is_invariant = false;
   };
   /// @returns info about the gl_Position builtin variable.
   const BuiltInPositionInfo& GetBuiltInPositionInfo() {

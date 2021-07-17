@@ -22,6 +22,7 @@
 #include "source/opt/build_module.h"
 #include "src/ast/bitcast_expression.h"
 #include "src/ast/interpolate_decoration.h"
+#include "src/ast/invariant_decoration.h"
 #include "src/ast/override_decoration.h"
 #include "src/ast/struct_block_decoration.h"
 #include "src/ast/type_name.h"
@@ -246,6 +247,7 @@ bool IsPipelineDecoration(const Decoration& deco) {
     case SpvDecorationNoPerspective:
     case SpvDecorationCentroid:
     case SpvDecorationSample:
+    case SpvDecorationInvariant:
       return true;
     default:
       break;
@@ -263,6 +265,8 @@ TypedExpression& TypedExpression::operator=(const TypedExpression&) = default;
 
 TypedExpression::TypedExpression(const Type* type_in, ast::Expression* expr_in)
     : type(type_in), expr(expr_in) {}
+
+ParserImpl::BuiltInPositionInfo::BuiltInPositionInfo() = default;
 
 ParserImpl::ParserImpl(const std::vector<uint32_t>& spv_binary)
     : Reader(),
@@ -1078,7 +1082,16 @@ const Type* ParserImpl::ConvertType(
     // Scan member for built-in decorations. Some vertex built-ins are handled
     // specially, and should not generate a structure member.
     bool create_ast_member = true;
-    for (auto& decoration : GetDecorationsForMember(type_id, member_index)) {
+    auto member_decorations = GetDecorationsForMember(type_id, member_index);
+
+    bool is_invariant = false;
+    for (auto& decoration : member_decorations) {
+      if (decoration[0] == SpvDecorationInvariant) {
+        is_invariant = true;
+      }
+    }
+
+    for (auto& decoration : member_decorations) {
       if (decoration.empty()) {
         Fail() << "malformed SPIR-V decoration: it's empty";
         return nullptr;
@@ -1090,6 +1103,7 @@ const Type* ParserImpl::ConvertType(
             builtin_position_.struct_type_id = type_id;
             builtin_position_.position_member_index = member_index;
             builtin_position_.position_member_type_id = member_type_id;
+            builtin_position_.position_is_invariant = is_invariant;
             create_ast_member = false;  // Not part of the WGSL structure.
             break;
           case SpvBuiltInPointSize:  // not supported in WGSL, but ignore
@@ -1113,7 +1127,7 @@ const Type* ParserImpl::ConvertType(
 
     bool is_non_writable = false;
     ast::DecorationList ast_member_decorations;
-    for (auto& decoration : GetDecorationsForMember(type_id, member_index)) {
+    for (auto& decoration : member_decorations) {
       if (IsPipelineDecoration(decoration)) {
         // IO decorations are handled when emitting the entry point.
         continue;
@@ -1731,6 +1745,9 @@ bool ParserImpl::ConvertPipelineDecorations(const Type* store_type,
         }
         SetLocation(ast_decos,
                     create<ast::LocationDecoration>(Source{}, deco[1]));
+        break;
+      case SpvDecorationInvariant:
+        ast_decos->emplace_back(create<ast::InvariantDecoration>(Source{}));
         break;
       case SpvDecorationFlat:
         // In WGSL, integral types are always flat, and so the decoration

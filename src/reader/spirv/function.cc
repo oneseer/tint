@@ -1279,6 +1279,9 @@ bool FunctionEmitter::EmitEntryPointAsWrapper() {
         const Type* param_type = ty_.Vector(ty_.F32(), 4);
         ast::DecorationList out_decos{
             create<ast::BuiltinDecoration>(source, ast::Builtin::kPosition)};
+        if (builtin_position_info.position_is_invariant) {
+          out_decos.emplace_back(create<ast::InvariantDecoration>(source));
+        }
 
         const auto var_name = namer_.GetName(var_id);
         return_members.push_back(
