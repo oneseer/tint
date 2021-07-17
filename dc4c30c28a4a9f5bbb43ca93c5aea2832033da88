@@ -71,6 +71,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc5ef27_ec17fc41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-17T17:47:37Z",
+      "side": 1,
+      "message": "Nice.\nI guess I didn\u0027t correctly process the logic with the traversal/lookups. I\u0027m glad testing caught it!",
+      "parentUuid": "a57f2c08_bb8806f5",
+      "revId": "dc4c30c28a4a9f5bbb43ca93c5aea2832033da88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e945fe24_c58792b7",
