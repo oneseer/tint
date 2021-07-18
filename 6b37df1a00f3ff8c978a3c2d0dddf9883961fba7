@@ -46,6 +46,30 @@
       },
       "revId": "6b37df1a00f3ff8c978a3c2d0dddf9883961fba7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d053f05_fd32924c",
+        "filename": ".vscode/tasks.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-18T14:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2908338e_c1a765fc",
+      "range": {
+        "startLine": 51,
+        "startChar": 39,
+        "endLine": 51,
+        "endChar": 49
+      },
+      "revId": "6b37df1a00f3ff8c978a3c2d0dddf9883961fba7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
