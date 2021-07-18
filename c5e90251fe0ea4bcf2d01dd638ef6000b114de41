@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5eba42e_0acf5c20",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-18T14:14:06Z",
+      "side": 1,
+      "message": "Oh - I wasn\u0027t aware that LLVMFuzzerCustomMutator() prevented other random mutations from happening. In that case, I guess this assert could be put back...",
+      "parentUuid": "b87df911_3c9d2bbe",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b281dc73_f4148d3e",
         "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
         "patchSetId": 1
@@ -113,6 +137,29 @@
       "writtenOn": "2021-07-17T00:31:38Z",
       "side": 1,
       "message": "ditto to bclayton\u0027s comment from above.",
+      "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b572b3e3_f16a1586",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-18T14:14:06Z",
+      "side": 1,
+      "message": "... but LLVMFuzzerTestOneInput() is the entry point for the regular random-mutation fuzzer, though, right? How can one guarantee that size is a multiple of 4 here?",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 27
+      },
       "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
