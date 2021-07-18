@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6296556a_3a27c5ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-18T15:39:50Z",
+      "side": 1,
+      "message": "Yeah, this is needed any time we interrogate the type for stuff like whether it\u0027s a vector, signedness, etc.  I\u0027m sure I\u0027ve missed cases in the spir-v reader too.",
+      "revId": "05290634d431c58d033cb69356f1223da0887b37",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
