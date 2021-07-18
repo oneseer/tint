@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b87df911_3c9d2bbe",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-18T11:25:58Z",
+      "side": 1,
+      "message": "My thinking was that it would be good to get some signal if the fuzzer is being misued. This fuzzer should only be run with a corpus, and with various libFuzzer options. Our gn files mean that ClusterFuzz will only ever run it this way. An assertion failure would indeed lead to a bug being filed if the fuzzer is misused, and while that would be a bit annoying it would at least bring the misuse to light.\n\nThe alternative is to just return 0, which discards the input. That would avoid noisy bugs, but could lead to the fuzzer being misconfigured and us not knowing about it.\n\nMaybe printing a warning and then returning 0 is a good compromise?",
+      "parentUuid": "290c6879_26cc6675",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b281dc73_f4148d3e",
         "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
         "patchSetId": 1
