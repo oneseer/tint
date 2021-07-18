@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a57ce6ac_6b64d252",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-18T11:19:25Z",
+      "side": 1,
+      "message": "Thanks for this Emiljano!\n\nPlease format the code in the CL by doing:\n\n```\ngit cl format\n```\n\nThis should work if depot_tools is on your path (which it should be for tint development).\n\nThen add the changed files, amend your commit and push.\n\nI\u0027ll do a proper review soon.",
+      "revId": "55f42e17c12d42744ba1446f8fb6e8f001646d7c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
