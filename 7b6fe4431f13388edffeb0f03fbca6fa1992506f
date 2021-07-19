@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "800dec60_79848577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-19T18:40:08Z",
+      "side": 1,
+      "message": "Looks good, but I\u0027m rather worried about doing the arithmetic in floats.",
+      "revId": "7b6fe4431f13388edffeb0f03fbca6fa1992506f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b654e018_5b7b736a",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-19T18:40:08Z",
+      "side": 1,
+      "message": "I\u0027m slightly concerned about this arithmetic being performed with floats.\nThe main use of these hex-floats is that they are parsed bit-perfect. Floating point arithmetic has a tendency of being slightly different on different platforms.\n\nI\u0027d expect to see something that performs the calculation in a uint32_t, then bit-casts this to a float.",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 59
+      },
+      "revId": "7b6fe4431f13388edffeb0f03fbca6fa1992506f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
