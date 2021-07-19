@@ -176,6 +176,24 @@
       "parentUuid": "bc67f936_9eea2538",
       "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99acb688_e08bce43",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-19T15:59:40Z",
+      "side": 1,
+      "message": "\u003e Sounds like a good plan. But I got the parameter order wrong.\n\nThis is because the WGSL spec has them swapped around the other way - https://www.w3.org/TR/WGSL/#roundup. I think we should fix the spec, people keep on getting this mixed up.",
+      "parentUuid": "8d5bdafd_13484553",
+      "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
