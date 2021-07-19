@@ -70,6 +70,24 @@
       "parentUuid": "4aa6683e_835d3729",
       "revId": "d316370247d0a73a88f2372f10c24a6ffcc01109",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d15dc44c_c3fba7ef",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3669,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-19T14:31:07Z",
+      "side": 1,
+      "message": "Latest version looks perfect. Thanks!",
+      "parentUuid": "5e78d064_8ce53eda",
+      "revId": "d316370247d0a73a88f2372f10c24a6ffcc01109",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
