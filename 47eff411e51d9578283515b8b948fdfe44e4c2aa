@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b4bb5d_7620c32e",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-19T16:08:53Z",
+      "side": 1,
+      "message": "nit: utils::GetOrCreate() is slightly less error prone.",
+      "range": {
+        "startLine": 1776,
+        "startChar": 2,
+        "endLine": 1779,
+        "endChar": 3
+      },
+      "revId": "47eff411e51d9578283515b8b948fdfe44e4c2aa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
