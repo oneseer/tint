@@ -140,6 +140,24 @@
       "parentUuid": "d72d1e40_247456c1",
       "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc67f936_9eea2538",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1002757
+      },
+      "writtenOn": "2021-07-19T15:00:51Z",
+      "side": 1,
+      "message": "Thanks for the discussion and references. I also looked over D3D docs and the MSL spec and haven\u0027t found any more detail than what you\u0027ve already stated.\n\nNote that the struct sizing rules for WGSL appear to match std430 below:\n\n  \"structure alignment is the same as the alignment for the biggest\n   structure member. [...] Each structure will start on this alignment\n   and its size will be the space needed by its members...rounded up to\n   a multiple of the structure alignment\"\n\nSince this as an upper bound is the closest thing we get to a guarantee from Vulkan, and it seems fairly conservative, perhaps it\u0027s a good-enough starting point. If it\u0027s a bad approximation of reality for D3D/Metal, we\u0027ll find out soon enough, right? :)\n\nI\u0027ve updated the CL to use roundUp(size, align) and added another test covering the example from Ben as a way to document that it\u0027s expected behavior, with some rationale.\n\nWDYT?",
+      "parentUuid": "20c689d2_43102979",
+      "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
