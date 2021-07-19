@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50774b59_e85a2dbd",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-19T17:00:37Z",
+      "side": 1,
+      "message": "It looks like this unconditionally propagates the Invariant decoration, which produces Tint validation failures when this decoration is used anywhere other than a position builtin.",
+      "revId": "582198cb1ea3fb47678c48791b0f91712f224488",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
