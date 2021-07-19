@@ -39,6 +39,30 @@
       },
       "revId": "7b6fe4431f13388edffeb0f03fbca6fa1992506f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6080760c_d377522d",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-19T20:02:26Z",
+      "side": 1,
+      "message": "I agree with Ben here.\nWhen the mantissa doesn\u0027t have extraneous bits in it, we should get an exact answer.\n\nAlso, please handle overflow, as per\nhttps://github.com/gpuweb/gpuweb/issues/1769#issuecomment-879990010",
+      "parentUuid": "b654e018_5b7b736a",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 59
+      },
+      "revId": "7b6fe4431f13388edffeb0f03fbca6fa1992506f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
