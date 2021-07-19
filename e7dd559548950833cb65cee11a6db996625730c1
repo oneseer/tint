@@ -69,6 +69,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42e562a_57bd600a",
+        "filename": "fuzzers/tint_regex_fuzzer/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-19T22:48:48Z",
+      "side": 1,
+      "message": "I\u0027m not sure. Most of those options were motivated by the protobuf library. I think all other fuzzers only use this option. We can probably compile and see if we need to add more.",
+      "parentUuid": "659559d1_86fe8d68",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "236979ab_91389795",
@@ -82,6 +100,24 @@
       "writtenOn": "2021-07-19T22:22:03Z",
       "side": 1,
       "message": "The SPIRV-Tools fuzzer also does:\n\ntarget_compile_definitions(tint_spirv_tools_fuzzer PRIVATE TARGET_FUZZER)\n\nVasyl: is that important and should we have it here too?",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "591a5788_aa3eb7bc",
+        "filename": "fuzzers/tint_regex_fuzzer/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-19T22:48:48Z",
+      "side": 1,
+      "message": "Not at all. That is an artifact for the mutator_debugger in SPIRV-Tools fuzzer. In fact, it can probably be removed since it\u0027s not used.",
+      "parentUuid": "236979ab_91389795",
       "revId": "e7dd559548950833cb65cee11a6db996625730c1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -156,6 +192,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0049288_64895beb",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-19T22:48:48Z",
+      "side": 1,
+      "message": "This will always be false (unless there is a bug in the LibFuzzer). The purpose of `max_size` is to let you check that you mutated result fits into the `data`. If it\u0027s not - you can\u0027t write it in there since you\u0027ll cause undefined behaviour.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 3
+      },
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fd71474_e370455d",
         "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
         "patchSetId": 4
@@ -173,6 +232,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cba23500_4219ae20",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-19T22:48:48Z",
+      "side": 1,
+      "message": "A better way to initialize a string would be `std::string some_name(s_init, s_init + Size);`. This uses the fact that pointers have the same interface as iterators in C++.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eaf83323_ab00850b",
         "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
         "patchSetId": 4
@@ -184,6 +260,92 @@
       "writtenOn": "2021-07-19T22:22:03Z",
       "side": 1,
       "message": "What\u0027s the point of doing this stripping?",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b72a562_2f7cc5d9",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-19T22:48:48Z",
+      "side": 1,
+      "message": "You can get rid of all the casts when calling the `distribution` if you use `size_t` instead of `int` here instead. Be careful, though, not to cause an overflow when you do `matching_positions.size() - 1` below.",
+      "range": {
+        "startLine": 88,
+        "startChar": 32,
+        "endLine": 88,
+        "endChar": 35
+      },
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb40eb2_ed4d0a05",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-19T22:48:48Z",
+      "side": 1,
+      "message": "Same here - you probably don\u0027t need this cast.",
+      "range": {
+        "startLine": 100,
+        "startChar": 26,
+        "endLine": 100,
+        "endChar": 45
+      },
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c5807da_900aa366",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-19T22:48:48Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this cast.",
+      "range": {
+        "startLine": 103,
+        "startChar": 26,
+        "endLine": 103,
+        "endChar": 45
+      },
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb66694_6f2888e4",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-19T22:48:48Z",
+      "side": 1,
+      "message": "Please, check that you can copy memory into `s_init` before you do the copy. You can check it by comparing the size of the `init_program` with the `MaxSize`. If the program doesn\u0027t fit - return 0. Also, don\u0027t forget to take into account the `\\0` symbol at the end of all C strings (you should copy it as well).",
       "revId": "e7dd559548950833cb65cee11a6db996625730c1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -224,6 +386,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb4fc879_52537fd6",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-19T22:48:48Z",
+      "side": 1,
+      "message": "Also, please use a pointer instead of a reference here. I gave a motivation in some other comment in this review.",
+      "parentUuid": "714365cb_bda034bc",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bfe7ab4_1d67f0e7",
         "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
         "patchSetId": 4
@@ -252,6 +432,24 @@
       "writtenOn": "2021-07-19T22:22:03Z",
       "side": 1,
       "message": "This needs a name.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152bd9f7_d75e60bf",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-19T22:48:48Z",
+      "side": 1,
+      "message": "I\u0027d also add that (according to the Google\u0027s C++ style guide) it\u0027s better to use pointers instead of references whenever you may modify a parameter. The reason is that it makes it obvious that you intend to modify some parameter when you pass it as `\u0026param` to the function.",
+      "parentUuid": "c40f40ec_39b732de",
       "revId": "e7dd559548950833cb65cee11a6db996625730c1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
