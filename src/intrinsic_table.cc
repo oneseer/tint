@@ -431,7 +431,8 @@ const sem::Array* build_array(MatchState& state, const sem::Type* el) {
                                           /* align */ 0,
                                           /* size */ 0,
                                           /* stride */ 0,
-                                          /* stride_implicit */ 0);
+                                          /* stride_implicit */ 0,
+                                          /* constructible */ false);
 }
 
 bool match_ptr(const sem::Type* ty, Number& S, const sem::Type*& T, Number& A) {

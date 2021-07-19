@@ -50,7 +50,8 @@ class Array : public Castable<Array, Type> {
         uint32_t align,
         uint32_t size,
         uint32_t stride,
-        uint32_t implicit_stride);
+        uint32_t implicit_stride,
+        bool constructible);
 
   /// @return the array element type
   Type const* ElemType() const { return element_; }
@@ -85,6 +86,9 @@ class Array : public Castable<Array, Type> {
   /// @returns true if this array is runtime sized
   bool IsRuntimeSized() const { return count_ == 0; }
 
+  /// @returns true of this array is constructible
+  bool IsConstructible() const { return constructible_; }
+
   /// @returns the name for the type
   std::string type_name() const override;
 
@@ -100,6 +104,7 @@ class Array : public Castable<Array, Type> {
   uint32_t const size_;
   uint32_t const stride_;
   uint32_t const implicit_stride_;
+  bool const constructible_;
 };
 
 }  // namespace sem
