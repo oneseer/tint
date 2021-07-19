@@ -32,6 +32,8 @@ std::unique_ptr<Mutation> Mutation::FromMessage(
           message.replace_identifier());
     case protobufs::Mutation::MUTATION_NOT_SET:
       assert(false && "Mutation is not set");
+    default:
+      return nullptr;
   }
 }
 
