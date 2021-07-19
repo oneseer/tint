@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd9e20f_e9df8fc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-19T16:43:28Z",
+      "side": 1,
+      "message": "A re-land of https://dawn-review.googlesource.com/c/tint/+/57142, but with a fixed value for negative zero.",
+      "revId": "0d984362520898d43ce768c1fcbb2fe0c37e7de3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
