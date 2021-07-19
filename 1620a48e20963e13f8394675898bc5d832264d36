@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518f11cc_1ab06c7c",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-19T15:52:25Z",
+      "side": 1,
+      "message": "Would be good to test the previous definition\u0027s source is correct by adding a Source{{56, 78}} on the first member.",
+      "range": {
+        "startLine": 701,
+        "startChar": 40,
+        "endLine": 701,
+        "endChar": 45
+      },
+      "revId": "1620a48e20963e13f8394675898bc5d832264d36",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
