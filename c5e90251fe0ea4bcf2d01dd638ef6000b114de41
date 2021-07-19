@@ -162,6 +162,30 @@
       },
       "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d5c678_e056ef5a",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T21:38:45Z",
+      "side": 1,
+      "message": "Not quite:\n\n- LLVMFuzzerTestOneInput doesn\u0027t do any fuzzing - it\u0027s merely the function that\u0027s called once an input has been selected.\n\n- By default (without custom mutators) this will get called with inputs from the initial corpus, and inputs that have been mutated in a standard fashion thereafter.\n\n- With a custom mutator, and with suitable command line options to disable standard mutators, LLVMFuzzerTestOneInput will get invoked on inputs from the initial corpus, and then inputs that have gone through the custom mutator.\n\nSo I think the assertions could be put back, but perhaps changed such that their message indicates that the fuzzer has probably been misconfigured.\n\nHow does that sound?",
+      "parentUuid": "b572b3e3_f16a1586",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 27
+      },
+      "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
