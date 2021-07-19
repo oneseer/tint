@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d8dc06_165c2e86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "Please take a look at these guidelines on how to write a good commit message, and adapt your message to follow them:\n\nhttps://chris.beams.io/posts/git-commit/\n\nYou can adapt it via `git --amend`.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3501c7ff_679303e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "Some initial comments - not a complete review, but hopefully gives you some feedback to start addressing.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac23446_4c588fe2",
+        "filename": "fuzzers/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "It\u0027s unclear to me under which conditions we should build the regex fuzzer. We definitely need the WGSL reader, but we could build this fuzzer for any of the writers.\n\nI suggest we go with a TINT_BUILD_REGEX_FUZZER variable, and only build it if that variable is set.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659559d1_86fe8d68",
+        "filename": "fuzzers/tint_regex_fuzzer/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "Vasyl - for the SPIR-V Tools fuzzer you had quite a few other -W options. Should they be here also?",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236979ab_91389795",
+        "filename": "fuzzers/tint_regex_fuzzer/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "The SPIRV-Tools fuzzer also does:\n\ntarget_compile_definitions(tint_spirv_tools_fuzzer PRIVATE TARGET_FUZZER)\n\nVasyl: is that important and should we have it here too?",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f73ac83_8c9efcb6",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "It would be better to call this file `fuzzer.cc`, which is in line with what the SPIR-V Tools fuzzer and the AST fuzzer do.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843a0aa4_a9d7f05d",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "Follow Google C++ style for parameter naming.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d5c28e3_5b5706b6",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "This fuzzer could be used to target any / all of the back-end shading languages.\n\nPlease add a command line option to allow this to be controlled, using the same syntax and approach that is used for the SPIR-V Tools and AST fuzzers.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de16c9df_ebb898af",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "Google C++ style for parameter naming.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fd71474_e370455d",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "Why \";;\" - why not just \";\"?",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf83323_ab00850b",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "What\u0027s the point of doing this stripping?",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60e9a41_8bc7082b",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "The formatting of comments is messed up here. Please find out what recommended practice is for line wrapping in doxygen comments.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714365cb_bda034bc",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "s_init isn\u0027t a meaningful name - pick something more meaningful.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bfe7ab4_1d67f0e7",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "Wrong capitalization for parameter (Google style)",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c40f40ec_39b732de",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-19T22:22:03Z",
+      "side": 1,
+      "message": "This needs a name.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
