@@ -46,6 +46,30 @@
       },
       "revId": "0dadf99fef8bb4e2220c79f73b749020b364bb38",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70da355d_91263626",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-19T15:01:30Z",
+      "side": 1,
+      "message": "Right, sorry, I meant \"So technically this should be \"and\" for _var_ bindings",
+      "parentUuid": "fb9a4e5c_e254934f",
+      "range": {
+        "startLine": 559,
+        "startChar": 47,
+        "endLine": 559,
+        "endChar": 49
+      },
+      "revId": "0dadf99fef8bb4e2220c79f73b749020b364bb38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
