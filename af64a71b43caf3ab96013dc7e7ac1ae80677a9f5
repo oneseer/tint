@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56e3c36_5ee657a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-19T18:29:12Z",
+      "side": 1,
+      "message": "nit: should this be cmd?",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "af64a71b43caf3ab96013dc7e7ac1ae80677a9f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
