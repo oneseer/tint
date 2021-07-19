@@ -194,6 +194,24 @@
       "parentUuid": "8d5bdafd_13484553",
       "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37cf44ce_ffd861ec",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1002757
+      },
+      "writtenOn": "2021-07-19T19:18:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8d5bdafd_13484553",
+      "revId": "3ff1017932c7376ce7dcf2b216affa0bfc7222b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

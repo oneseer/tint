@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d891415_b23cb7db",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1002757
+      },
+      "writtenOn": "2021-07-19T19:18:42Z",
+      "side": 1,
+      "message": "No worries - I could have sworn I even checked the order, but I guess not... :)",
+      "parentUuid": "ea3260ee_d675f1b7",
+      "revId": "9279a4572253fc25d82e33cc235f74a11793630f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c70e006_3c6bfbe9",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-19T15:57:26Z",
       "side": 1,
       "message": "Please add a test case that distinguishes between the two argument orders for roundUp.\n\n  roundUp(12,16) -\u003e 24\n  roundUp(16,12) -\u003e 16\n  \nSo, example,   \n\nstruct Inner { a: f32,  b:f32, c:f32 }; // size 12\nstruct Outer { [[align(16)]] Inner, d: f32 }\n\nd should be at offset 16.",
+      "revId": "9279a4572253fc25d82e33cc235f74a11793630f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "503ec7f1_ab359b9a",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1002757
+      },
+      "writtenOn": "2021-07-19T19:18:42Z",
+      "side": 1,
+      "message": "So actually it seems impossible to exercise that with a struct, since structs are already sized as a multiple of their alignment (i.e. you\u0027ll never see a Struct report its alignment as 16 but its size as 12).\n\nBut I managed to cover this case using a simple vec3\u003cf32\u003e var instead since it fits the bill nicely. With the RoundUp args transposed, it would appear to consume 24 bytes of workgroup storage instead of 16.",
+      "parentUuid": "7c70e006_3c6bfbe9",
       "revId": "9279a4572253fc25d82e33cc235f74a11793630f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
