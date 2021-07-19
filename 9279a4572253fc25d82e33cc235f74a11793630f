@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e769fe86_f57d40d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-19T15:57:26Z",
+      "side": 1,
+      "message": "Sorry I led you astray. \nI agree with the plan.",
+      "revId": "9279a4572253fc25d82e33cc235f74a11793630f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea3260ee_d675f1b7",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-19T15:57:26Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I got the parameter order wrong.\nIt\u0027s util::RoundUp(align, size).  \n\n:-)",
+      "revId": "9279a4572253fc25d82e33cc235f74a11793630f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c70e006_3c6bfbe9",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-19T15:57:26Z",
+      "side": 1,
+      "message": "Please add a test case that distinguishes between the two argument orders for roundUp.\n\n  roundUp(12,16) -\u003e 24\n  roundUp(16,12) -\u003e 16\n  \nSo, example,   \n\nstruct Inner { a: f32,  b:f32, c:f32 }; // size 12\nstruct Outer { [[align(16)]] Inner, d: f32 }\n\nd should be at offset 16.",
+      "revId": "9279a4572253fc25d82e33cc235f74a11793630f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
