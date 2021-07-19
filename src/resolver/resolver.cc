@@ -554,9 +554,14 @@ Resolver::VariableInfo* Resolver::Variable(ast::Variable* var,
       type_name = rhs_type_name;
       storage_type = rhs_type->UnwrapRef();  // Implicit load of RHS
     }
+  } else if (!var->type()) {
+    AddError(std::string(var->is_const() ? "let" : "var") +
+                 " declaration requires a type or initializer",
+             var->source());
+    return nullptr;
   } else if (var->is_const() && kind != VariableKind::kParameter &&
              !ast::HasDecoration<ast::OverrideDecoration>(var->decorations())) {
-    AddError("let declarations must have initializers", var->source());
+    AddError("let declaration must have an initializer", var->source());
     return nullptr;
   }
 
