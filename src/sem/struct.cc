@@ -61,13 +61,15 @@ StructMember::StructMember(ast::StructMember* declaration,
                            uint32_t index,
                            uint32_t offset,
                            uint32_t align,
-                           uint32_t size)
+                           uint32_t size,
+                           bool constructible)
     : declaration_(declaration),
       type_(type),
       index_(index),
       offset_(offset),
       align_(align),
-      size_(size) {}
+      size_(size),
+      constructible_(constructible) {}
 
 StructMember::~StructMember() = default;
 

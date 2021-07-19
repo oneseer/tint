@@ -28,13 +28,15 @@ Array::Array(const Type* element,
              uint32_t align,
              uint32_t size,
              uint32_t stride,
-             uint32_t implicit_stride)
+             uint32_t implicit_stride,
+             bool constructible)
     : element_(element),
       count_(count),
       align_(align),
       size_(size),
       stride_(stride),
-      implicit_stride_(implicit_stride) {
+      implicit_stride_(implicit_stride),
+      constructible_(constructible) {
   TINT_ASSERT(Semantic, element_);
 }
 

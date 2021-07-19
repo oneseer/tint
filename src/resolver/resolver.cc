@@ -211,16 +211,12 @@ bool Resolver::IsConstructible(const sem::Type* type) const {
   }
 
   if (auto* arr = type->As<sem::Array>()) {
-    if (arr->IsRuntimeSized()) {
-      return false;
-    }
-
-    return IsConstructible(arr->ElemType());
+    return arr->IsConstructible();
   }
 
   if (auto* str = type->As<sem::Struct>()) {
     for (auto* m : str->Members()) {
-      if (!IsConstructible(m->Type())) {
+      if (!m->IsConstructible()) {
         return false;
       }
     }
@@ -3855,8 +3851,14 @@ sem::Array* Resolver::Array(const ast::Array* arr) {
   // WebGPU requires runtime arrays have at least one element, but the AST
   // records an element count of 0 for it.
   auto size = std::max<uint32_t>(arr->size(), 1) * stride;
-  auto* sem = builder_->create<sem::Array>(el_ty, arr->size(), el_align, size,
-                                           stride, implicit_stride);
+
+  auto constructible =
+      arr->size() > 0  // Runtime-sized arrays are not constructible
+      && IsConstructible(el_ty);
+
+  auto* sem =
+      builder_->create<sem::Array>(el_ty, arr->size(), el_align, size, stride,
+                                   implicit_stride, constructible);
 
   if (!ValidateArray(sem, source)) {
     return nullptr;
@@ -4085,9 +4087,12 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
 
     offset = utils::RoundUp(align, offset);
 
+    bool constructible = IsConstructible(type);
+
     auto* sem_member = builder_->create<sem::StructMember>(
         member, const_cast<sem::Type*>(type),
-        static_cast<uint32_t>(sem_members.size()), offset, align, size);
+        static_cast<uint32_t>(sem_members.size()), offset, align, size,
+        constructible);
     builder_->Sem().Add(member, sem_member);
     sem_members.emplace_back(sem_member);
 

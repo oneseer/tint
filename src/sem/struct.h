@@ -170,12 +170,14 @@ class StructMember : public Castable<StructMember, Node> {
   /// @param offset the byte offset from the base of the structure
   /// @param align the byte alignment of the member
   /// @param size the byte size of the member
+  /// @param constructible true if member type is constructible
   StructMember(ast::StructMember* declaration,
                sem::Type* type,
                uint32_t index,
                uint32_t offset,
                uint32_t align,
-               uint32_t size);
+               uint32_t size,
+               bool constructible);
 
   /// Destructor
   ~StructMember() override;
@@ -198,6 +200,9 @@ class StructMember : public Castable<StructMember, Node> {
   /// @returns byte size
   uint32_t Size() const { return size_; }
 
+  /// @returns true if this member is constructible
+  bool IsConstructible() const { return constructible_; }
+
  private:
   ast::StructMember* const declaration_;
   sem::Type* const type_;
@@ -205,6 +210,7 @@ class StructMember : public Castable<StructMember, Node> {
   uint32_t const offset_;
   uint32_t const align_;
   uint32_t const size_;
+  bool const constructible_;
 };
 
 }  // namespace sem
