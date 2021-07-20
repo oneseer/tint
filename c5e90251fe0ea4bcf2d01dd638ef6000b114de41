@@ -53,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd3950ea_9258a6a2",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-20T15:40:11Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "30f8fdbf_50bc0739",
+      "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "290c6879_26cc6675",
@@ -114,6 +132,30 @@
       "side": 1,
       "message": "Oh - I wasn\u0027t aware that LLVMFuzzerCustomMutator() prevented other random mutations from happening. In that case, I guess this assert could be put back...",
       "parentUuid": "b87df911_3c9d2bbe",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be532b12_51ff962a",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-20T15:40:11Z",
+      "side": 1,
+      "message": "I have updated the assertion string accordingly.",
+      "parentUuid": "d5eba42e_0acf5c20",
       "range": {
         "startLine": 103,
         "startChar": 0,
@@ -208,6 +250,48 @@
         "endLine": 177,
         "endChar": 27
       },
+      "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40572dbd_6bd5785b",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-20T15:40:11Z",
+      "side": 1,
+      "message": "Assertion string updated.",
+      "parentUuid": "f6a4e01e_910581a0",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 27
+      },
+      "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8144a6a_df5b8fb5",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-20T15:40:11Z",
+      "side": 1,
+      "message": "I have updated the assertion string to clarify.",
+      "parentUuid": "b281dc73_f4148d3e",
       "revId": "c5e90251fe0ea4bcf2d01dd638ef6000b114de41",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
