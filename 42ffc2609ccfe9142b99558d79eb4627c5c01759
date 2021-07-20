@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d16a13c1_786211cd",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-20T15:48:36Z",
+      "side": 1,
+      "message": "Should we resize this vector iff InputFormat::kSpv?\nI\u0027m finding that the ClusterFuzz sanitizers are _really_ slow for any memory op. Much slower than a similar build made with CMake - there must be some extra special flags being added in.",
+      "range": {
+        "startLine": 189,
+        "startChar": 24,
+        "endLine": 189,
+        "endChar": 61
+      },
+      "revId": "42ffc2609ccfe9142b99558d79eb4627c5c01759",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
