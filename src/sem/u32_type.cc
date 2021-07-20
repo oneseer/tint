@@ -35,5 +35,13 @@ std::string U32::FriendlyName(const SymbolTable&) const {
   return "u32";
 }
 
+uint32_t U32::Size() const {
+  return 4;
+}
+
+uint32_t U32::Align() const {
+  return 4;
+}
+
 }  // namespace sem
 }  // namespace tint

@@ -338,6 +338,8 @@ set(TINT_LIB_SRCS
   sem/f32_type.h
   sem/for_loop_statement.cc
   sem/for_loop_statement.h
+  sem/host_shareable_type.cc
+  sem/host_shareable_type.h
   sem/i32_type.cc
   sem/i32_type.h
   sem/if_statement.cc

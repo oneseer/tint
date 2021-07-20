@@ -17,24 +17,24 @@
 
 #include <string>
 
-#include "src/sem/type.h"
+#include "src/sem/host_shareable_type.h"
 
 namespace tint {
 namespace sem {
 
 /// A atomic type.
-class Atomic : public Castable<Atomic, Type> {
+class Atomic : public Castable<Atomic, HostShareableType> {
  public:
   /// Constructor
   /// @param subtype the atomic type
-  explicit Atomic(const sem::Type* subtype);
+  explicit Atomic(const sem::HostShareableType* subtype);
 
   /// Move constructor
   Atomic(Atomic&&);
   ~Atomic() override;
 
   /// @returns the atomic type
-  const sem::Type* Type() const { return subtype_; }
+  const sem::HostShareableType* Type() const { return subtype_; }
 
   /// @returns the name for this type
   std::string type_name() const override;
@@ -44,8 +44,14 @@ class Atomic : public Castable<Atomic, Type> {
   /// declared in WGSL.
   std::string FriendlyName(const SymbolTable& symbols) const override;
 
+  /// @returns the size in bytes of the type.
+  uint32_t Size() const override;
+
+  /// @returns the alignment in bytes of the type.
+  uint32_t Align() const override;
+
  private:
-  sem::Type const* const subtype_;
+  sem::HostShareableType const* const subtype_;
 };
 
 }  // namespace sem

@@ -77,6 +77,12 @@ namespace tint {
 namespace resolver {
 namespace {
 
+// Default alignment and size for any type is 4 bytes. Host-shareable types will
+// declare their own alignment and size, but booleans are not host shareable and
+// still need a struct offset for SPIR-V emission.
+constexpr uint32_t kDefaultAlign = 4;
+constexpr uint32_t kDefaultSize = 4;
+
 using IntrinsicType = tint::sem::IntrinsicType;
 
 bool IsValidStorageTextureDimension(ast::TextureDimension dim) {
@@ -363,11 +369,11 @@ sem::Type* Resolver::Type(const ast::Type* ty) {
     }
     if (auto* t = ty->As<ast::Atomic>()) {
       if (auto* el = Type(t->type())) {
-        auto* a = builder_->create<sem::Atomic>(const_cast<sem::Type*>(el));
-        if (!ValidateAtomic(t, a)) {
+        if (!ValidateAtomic(t, el)) {
           return nullptr;
         }
-        return a;
+        auto* hst = As<sem::HostShareableType>(el);
+        return builder_->create<sem::Atomic>(hst);
       }
       return nullptr;
     }
@@ -437,10 +443,10 @@ sem::Type* Resolver::Type(const ast::Type* ty) {
   return s;
 }
 
-bool Resolver::ValidateAtomic(const ast::Atomic* a, const sem::Atomic* s) {
+bool Resolver::ValidateAtomic(const ast::Atomic* a, const sem::Type* el_ty) {
   // https://gpuweb.github.io/gpuweb/wgsl/#atomic-types
   // T must be either u32 or i32.
-  if (!s->Type()->IsAnyOf<sem::U32, sem::I32>()) {
+  if (!el_ty->IsAnyOf<sem::U32, sem::I32>()) {
     AddError("atomic only supports i32 or u32 types", a->type()->source());
     return false;
   }
@@ -714,9 +720,10 @@ bool Resolver::ValidateStorageClassLayout(const sem::Struct* str,
   };
 
   auto required_alignment_of = [&](const sem::Type* ty) {
-    uint32_t actual_align = 0;
-    uint32_t actual_size = 0;
-    DefaultAlignAndSize(ty, actual_align, actual_size);
+    uint32_t actual_align = kDefaultAlign;
+    if (auto* hst = ty->As<sem::HostShareableType>()) {
+      actual_align = hst->Align();
+    }
     uint32_t required_align = actual_align;
     if (is_uniform_struct_or_array(ty)) {
       required_align = utils::RoundUp(16u, actual_align);
@@ -1239,7 +1246,7 @@ bool Resolver::ValidateBuiltinDecoration(const ast::BuiltinDecoration* deco,
                      stage_name.str() + " pipeline stage",
                  deco->source());
       }
-      if (!(type->is_float_vector() && type->As<sem::Vector>()->size() == 4)) {
+      if (!(type->is_float_vector() && type->As<sem::Vector>()->Width() == 4)) {
         AddError("store type of " + deco_to_str(deco) + " must be 'vec4<f32>'",
                  deco->source());
         return false;
@@ -1253,7 +1260,7 @@ bool Resolver::ValidateBuiltinDecoration(const ast::BuiltinDecoration* deco,
         is_stage_mismatch = true;
       }
       if (!(type->is_unsigned_integer_vector() &&
-            type->As<sem::Vector>()->size() == 3)) {
+            type->As<sem::Vector>()->Width() == 3)) {
         AddError("store type of " + deco_to_str(deco) + " must be 'vec3<u32>'",
                  deco->source());
         return false;
@@ -2762,7 +2769,7 @@ bool Resolver::ValidateVectorConstructor(
         return false;
       }
 
-      value_cardinality_sum += value_vec->size();
+      value_cardinality_sum += value_vec->Width();
     } else {
       // A vector constructor can only accept vectors and scalars.
       AddError("expected vector or scalar type in vector constructor; found: " +
@@ -2775,7 +2782,7 @@ bool Resolver::ValidateVectorConstructor(
   // A correct vector constructor must either be a zero-value expression,
   // a single-value initializer (splat) expression, or the number of components
   // of all constructor arguments must add up to the vector cardinality.
-  if (value_cardinality_sum > 1 && value_cardinality_sum != vec_type->size()) {
+  if (value_cardinality_sum > 1 && value_cardinality_sum != vec_type->Width()) {
     if (values.empty()) {
       TINT_ICE(Resolver, diagnostics_)
           << "constructor arguments expected to be non-empty!";
@@ -2837,7 +2844,7 @@ bool Resolver::ValidateMatrixConstructor(
     auto* value_type = TypeOf(value)->UnwrapRef();
     auto* value_vec = value_type->As<sem::Vector>();
 
-    if (!value_vec || value_vec->size() != matrix_type->rows() ||
+    if (!value_vec || value_vec->Width() != matrix_type->rows() ||
         elem_type != value_vec->type()) {
       AddError("expected argument type '" +
                    VectorPretty(matrix_type->rows(), elem_type) + "' in '" +
@@ -3018,7 +3025,7 @@ bool Resolver::MemberAccessor(ast::MemberAccessorExpression* expr) {
           return false;
       }
 
-      if (swizzle.back() >= vec->size()) {
+      if (swizzle.back() >= vec->Width()) {
         AddError("invalid vector swizzle member", expr->member()->source());
         return false;
       }
@@ -3098,7 +3105,7 @@ bool Resolver::Binary(ast::BinaryExpression* expr) {
   const bool matching_vec_elem_types =
       lhs_vec_elem_type && rhs_vec_elem_type &&
       (lhs_vec_elem_type == rhs_vec_elem_type) &&
-      (lhs_vec->size() == rhs_vec->size());
+      (lhs_vec->Width() == rhs_vec->Width());
 
   const bool matching_types = matching_vec_elem_types || (lhs_type == rhs_type);
 
@@ -3190,7 +3197,7 @@ bool Resolver::Binary(ast::BinaryExpression* expr) {
     // Vector times matrix
     if (lhs_vec_elem_type && lhs_vec_elem_type->Is<F32>() &&
         rhs_mat_elem_type && rhs_mat_elem_type->Is<F32>() &&
-        (lhs_vec->size() == rhs_mat->rows())) {
+        (lhs_vec->Width() == rhs_mat->rows())) {
       SetExprInfo(expr, builder_->create<sem::Vector>(lhs_vec->type(),
                                                       rhs_mat->columns()));
       return true;
@@ -3199,7 +3206,7 @@ bool Resolver::Binary(ast::BinaryExpression* expr) {
     // Matrix times vector
     if (lhs_mat_elem_type && lhs_mat_elem_type->Is<F32>() &&
         rhs_vec_elem_type && rhs_vec_elem_type->Is<F32>() &&
-        (lhs_mat->columns() == rhs_vec->size())) {
+        (lhs_mat->columns() == rhs_vec->Width())) {
       SetExprInfo(expr, builder_->create<sem::Vector>(rhs_vec->type(),
                                                       lhs_mat->rows()));
       return true;
@@ -3238,13 +3245,13 @@ bool Resolver::Binary(ast::BinaryExpression* expr) {
       if (lhs_vec_elem_type->Is<Bool>() &&
           (expr->IsEqual() || expr->IsNotEqual())) {
         SetExprInfo(expr, builder_->create<sem::Vector>(
-                              builder_->create<sem::Bool>(), lhs_vec->size()));
+                              builder_->create<sem::Bool>(), lhs_vec->Width()));
         return true;
       }
 
       if (lhs_vec_elem_type->is_numeric_scalar()) {
         SetExprInfo(expr, builder_->create<sem::Vector>(
-                              builder_->create<sem::Bool>(), lhs_vec->size()));
+                              builder_->create<sem::Bool>(), lhs_vec->Width()));
         return true;
       }
     }
@@ -3743,69 +3750,6 @@ void Resolver::CreateSemanticNodes() const {
   }
 }
 
-bool Resolver::DefaultAlignAndSize(const sem::Type* ty,
-                                   uint32_t& align,
-                                   uint32_t& size) {
-  static constexpr uint32_t vector_size[] = {
-      /* padding */ 0,
-      /* padding */ 0,
-      /*vec2*/ 8,
-      /*vec3*/ 12,
-      /*vec4*/ 16,
-  };
-  static constexpr uint32_t vector_align[] = {
-      /* padding */ 0,
-      /* padding */ 0,
-      /*vec2*/ 8,
-      /*vec3*/ 16,
-      /*vec4*/ 16,
-  };
-
-  if (ty->is_scalar()) {
-    // Note: Also captures booleans, but these are not host-shareable.
-    align = 4;
-    size = 4;
-    return true;
-  }
-  if (auto* vec = ty->As<sem::Vector>()) {
-    if (vec->size() < 2 || vec->size() > 4) {
-      TINT_UNREACHABLE(Resolver, diagnostics_)
-          << "Invalid vector size: vec" << vec->size();
-      return false;
-    }
-    align = vector_align[vec->size()];
-    size = vector_size[vec->size()];
-    return true;
-  }
-  if (auto* mat = ty->As<sem::Matrix>()) {
-    if (mat->columns() < 2 || mat->columns() > 4 || mat->rows() < 2 ||
-        mat->rows() > 4) {
-      TINT_UNREACHABLE(Resolver, diagnostics_)
-          << "Invalid matrix size: mat" << mat->columns() << "x" << mat->rows();
-      return false;
-    }
-    align = vector_align[mat->rows()];
-    size = vector_align[mat->rows()] * mat->columns();
-    return true;
-  }
-  if (auto* s = ty->As<sem::Struct>()) {
-    align = s->Align();
-    size = s->Size();
-    return true;
-  }
-  if (auto* a = ty->As<sem::Array>()) {
-    align = a->Align();
-    size = a->SizeInBytes();
-    return true;
-  }
-  if (auto* a = ty->As<sem::Atomic>()) {
-    return DefaultAlignAndSize(a->Type(), align, size);
-  }
-  TINT_UNREACHABLE(Resolver, diagnostics_)
-      << "invalid type " << ty->TypeInfo().name;
-  return false;
-}
-
 sem::Array* Resolver::Array(const ast::Array* arr) {
   auto source = arr->source();
 
@@ -3821,10 +3765,11 @@ sem::Array* Resolver::Array(const ast::Array* arr) {
     return nullptr;
   }
 
-  uint32_t el_align = 0;
-  uint32_t el_size = 0;
-  if (!DefaultAlignAndSize(el_ty, el_align, el_size)) {
-    return nullptr;
+  uint32_t el_align = kDefaultAlign;
+  uint32_t el_size = kDefaultSize;
+  if (auto* el_hst = el_ty->As<sem::HostShareableType>()) {
+    el_align = el_hst->Align();
+    el_size = el_hst->Size();
   }
 
   if (!ValidateNoDuplicateDecorations(arr->decorations())) {
@@ -4031,10 +3976,11 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
     }
 
     uint32_t offset = struct_size;
-    uint32_t align = 0;
-    uint32_t size = 0;
-    if (!DefaultAlignAndSize(type, align, size)) {
-      return nullptr;
+    uint32_t align = kDefaultAlign;
+    uint32_t size = kDefaultSize;
+    if (auto* hst = type->As<sem::HostShareableType>()) {
+      align = hst->Align();
+      size = hst->Size();
     }
 
     if (!ValidateNoDuplicateDecorations(member->decorations())) {

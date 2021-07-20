@@ -22,9 +22,7 @@ TINT_INSTANTIATE_TYPEINFO(tint::sem::Atomic);
 namespace tint {
 namespace sem {
 
-Atomic::Atomic(const sem::Type* subtype) : subtype_(subtype) {
-  TINT_ASSERT(AST, !subtype->Is<Reference>());
-}
+Atomic::Atomic(const sem::HostShareableType* subtype) : subtype_(subtype) {}
 
 std::string Atomic::type_name() const {
   std::ostringstream out;
@@ -36,6 +34,14 @@ std::string Atomic::FriendlyName(const SymbolTable& symbols) const {
   std::ostringstream out;
   out << "atomic<" << subtype_->FriendlyName(symbols) << ">";
   return out.str();
+}
+
+uint32_t Atomic::Size() const {
+  return subtype_->Size();
+}
+
+uint32_t Atomic::Align() const {
+  return subtype_->Align();
 }
 
 Atomic::Atomic(Atomic&&) = default;

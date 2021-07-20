@@ -17,13 +17,13 @@
 
 #include <string>
 
-#include "src/sem/type.h"
+#include "src/sem/host_shareable_type.h"
 
 namespace tint {
 namespace sem {
 
 /// A float 32 type
-class F32 : public Castable<F32, Type> {
+class F32 : public Castable<F32, HostShareableType> {
  public:
   /// Constructor
   F32();
@@ -38,6 +38,12 @@ class F32 : public Castable<F32, Type> {
   /// @returns the name for this type that closely resembles how it would be
   /// declared in WGSL.
   std::string FriendlyName(const SymbolTable& symbols) const override;
+
+  /// @returns the size in bytes of the type.
+  uint32_t Size() const override;
+
+  /// @returns the alignment in bytes of the type.
+  uint32_t Align() const override;
 };
 
 }  // namespace sem

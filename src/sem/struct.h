@@ -23,8 +23,8 @@
 
 #include "src/ast/storage_class.h"
 #include "src/ast/struct.h"
+#include "src/sem/host_shareable_type.h"
 #include "src/sem/node.h"
-#include "src/sem/type.h"
 #include "src/symbol.h"
 
 namespace tint {
@@ -54,7 +54,7 @@ enum class PipelineStageUsage {
 };
 
 /// Struct holds the semantic information for structures.
-class Struct : public Castable<Struct, Type> {
+class Struct : public Castable<Struct, HostShareableType> {
  public:
   /// Constructor
   /// @param declaration the AST structure declaration
@@ -86,13 +86,13 @@ class Struct : public Castable<Struct, Type> {
   /// @note this may differ from the alignment of a structure member of this
   /// structure type, if the member is annotated with the `[[align(n)]]`
   /// decoration.
-  uint32_t Align() const { return align_; }
+  uint32_t Align() const override;
 
   /// @returns the byte size of the structure
   /// @note this may differ from the size of a structure member of this
   /// structure type, if the member is annotated with the `[[size(n)]]`
   /// decoration.
-  uint32_t Size() const { return size_; }
+  uint32_t Size() const override;
 
   /// @returns the byte size of the members without the end of structure
   /// alignment padding
