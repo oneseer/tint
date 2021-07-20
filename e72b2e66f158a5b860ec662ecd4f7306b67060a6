@@ -50,6 +50,24 @@
       "message": "There seems to be a lot of metal failures along the lines of:\n\nerror: invalid operands to binary expression (\u0027float\u0027 and \u0027float\u0027)\n\nI presume that for now we should handle these by marking them with SKIP?",
       "revId": "e72b2e66f158a5b860ec662ecd4f7306b67060a6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "613320d9_f23f6069",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-20T16:36:37Z",
+      "side": 1,
+      "message": "Yes, this can be done automated with --generate-skip, but you need to do this on a machine with the metal toolchain (macOS, or with metal for windows).\n\nAlso see my message above - some are failing seemingly due to FP differences between Windows and Linux.",
+      "parentUuid": "32cd39ce_fe4afa36",
+      "revId": "e72b2e66f158a5b860ec662ecd4f7306b67060a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
