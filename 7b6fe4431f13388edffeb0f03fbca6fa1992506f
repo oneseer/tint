@@ -80,6 +80,24 @@
       "message": "As per https://github.com/gpuweb/gpuweb/issues/1769#issuecomment-879990010\nplease make examples like:\n\n{\"0x1p+129\", MakeFloat(1,255,0) } // overflow maps to infinity\n{\"0x1.1p+128\", MakeFloat(1,255,0) } // overflow maps to infinity\n\nand the negative cases",
       "revId": "7b6fe4431f13388edffeb0f03fbca6fa1992506f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4577bac1_9a908cfe",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-20T19:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3068f82_677eb70f",
+      "revId": "7b6fe4431f13388edffeb0f03fbca6fa1992506f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

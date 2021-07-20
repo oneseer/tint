@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29dcb94d_e54dd995",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-20T19:04:04Z",
+      "side": 1,
+      "message": "Not done yet, but I added the extra tests David wanted, and fixed lexing so that the hex floats must start with \"0x\" (should fix test-all failing Kokoro).",
+      "revId": "9a2e8049b75d6a6ca59f3db467ae639a4e5ef0af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
