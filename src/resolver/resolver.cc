@@ -1216,6 +1216,26 @@ bool Resolver::ValidateFunctionParameter(const ast::Function* func,
                info->declaration->source());
       return false;
     }
+
+    if (func->pipeline_stage() == ast::PipelineStage::kCompute) {
+      if (auto* s = info->type->As<sem::Struct>()) {
+        for (auto* member : s->Members()) {
+          for (auto* deco : member->Declaration()->decorations()) {
+            if (deco->Is<ast::LocationDecoration>()) {
+              AddError(
+                  "location decoration is not valid for compute shader "
+                  "function parameters",
+                  info->declaration->source());
+              AddNote("member of struct '" +
+                          info->type->FriendlyName(builder_->Symbols()) +
+                          "' with location decoration is defined here",
+                      deco->source());
+              return false;
+            }
+          }
+        }
+      }
+    }
   } else if (!info->type->IsAnyOf<sem::Texture, sem::Sampler, sem::Pointer>()) {
     AddError("store type of function parameter cannot be " +
                  info->type->FriendlyName(builder_->Symbols()),
