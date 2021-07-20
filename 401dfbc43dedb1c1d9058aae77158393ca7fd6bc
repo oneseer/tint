@@ -16,6 +16,46 @@
       "message": "Did the virtual function treatement. PTAL.",
       "revId": "401dfbc43dedb1c1d9058aae77158393ca7fd6bc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d352d8_fe5ffcf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-20T17:15:34Z",
+      "side": 1,
+      "message": "Looks great, thank you. I think you need to uninline those virtuals for this to pass CQ.",
+      "revId": "401dfbc43dedb1c1d9058aae77158393ca7fd6bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed97e7a4_e5bcd1c1",
+        "filename": "src/sem/bool_type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-20T17:15:34Z",
+      "side": 1,
+      "message": "I\u0027m fairly sure your dry run will fail as clang-style does not allow virtual overrides to be inlined.",
+      "range": {
+        "startLine": 50,
+        "startChar": 39,
+        "endLine": 50,
+        "endChar": 56
+      },
+      "revId": "401dfbc43dedb1c1d9058aae77158393ca7fd6bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
