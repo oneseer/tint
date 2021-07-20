@@ -278,7 +278,7 @@ class Resolver {
                                      uint32_t el_size,
                                      uint32_t el_align,
                                      const Source& source);
-  bool ValidateAtomic(const ast::Atomic* a, const sem::Atomic* s);
+  bool ValidateAtomic(const ast::Atomic* a, const sem::Type* el_ty);
   bool ValidateAtomicUses();
   bool ValidateAssignment(const ast::AssignmentStatement* a);
   bool ValidateBuiltinDecoration(const ast::BuiltinDecoration* deco,
