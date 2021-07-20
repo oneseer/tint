@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "482c39db_7b4e106b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-20T21:16:36Z",
+      "side": 1,
+      "message": "Sorry - I had meant to include these changes as part of my previous CL but it turned out I had not committed them!",
+      "revId": "7ab6568c6c307489507d54367c6ed09abe1b30eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
