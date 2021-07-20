@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff08d50c_975b19be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-07-20T11:37:18Z",
+      "side": 1,
+      "message": "PTAL!\n\nI checked that this CL still build in Dawn / Chromium prior to the roll, and after the roll of spvtools.",
+      "revId": "8db68042cd678a06cf2626de6e021244cb955158",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
