@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f88623_70c535e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-20T10:48:55Z",
+      "side": 1,
+      "message": "Thanks for this.\nI\u0027m sure I\u0027ve reviewed this change already, but I can\u0027t find the original.\n",
+      "revId": "2cc4ed783836a731e09f1c569e912b3b4a96b0f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
