@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "348574f7_026b1d7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-20T10:54:40Z",
+      "side": 1,
+      "message": "+2. It would be nicer if all sem::Types had IsConstructable(), but this works.",
+      "revId": "a0b909f83853e3733d3867fdc91928fc4c470cc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e4daea_5a6d584b",
+        "filename": "src/sem/array.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-20T10:54:40Z",
+      "side": 1,
+      "message": "It would be nicer if sem::Type had a virtual IsConstructable().\nThen Resolver can be simplified.",
+      "range": {
+        "startLine": 48,
+        "startChar": 35,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "a0b909f83853e3733d3867fdc91928fc4c470cc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
