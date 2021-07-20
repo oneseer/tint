@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64be7da_993ee7fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-20T20:18:01Z",
+      "side": 1,
+      "message": "Can you please split this into two changes: first, rename size() to Width() for Vector, and then the rest of this change? Would make it much easier to review.",
+      "revId": "34e0c3bf0752e5af4e387cb9485efc9e802fac6e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
