@@ -2510,8 +2510,7 @@ bool Resolver::ValidateTextureIntrinsicFunction(
       auto values = ConstantValueOf(param);
       if (!values.IsValid()) {
         AddError("'" + func_name +
-                     "' offset parameter must be provided as a literal or "
-                     "const_expr expression",
+                     "' offset parameter must be a const_expression expression",
                  param->source());
         return false;
       }
@@ -2534,8 +2533,7 @@ bool Resolver::ValidateTextureIntrinsicFunction(
       }
     } else {
       AddError("'" + func_name +
-                   "' offset parameter must be provided as a literal or "
-                   "const_expr expression",
+                   "' offset parameter must be a const_expression expression",
                param->source());
       return false;
     }
