@@ -33,6 +33,23 @@
       "message": "Well this is exciting. Some of the tests are failing because the floating point numbers emitted are fractionally off.",
       "revId": "e72b2e66f158a5b860ec662ecd4f7306b67060a6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cd39ce_fe4afa36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-20T15:58:06Z",
+      "side": 1,
+      "message": "There seems to be a lot of metal failures along the lines of:\n\nerror: invalid operands to binary expression (\u0027float\u0027 and \u0027float\u0027)\n\nI presume that for now we should handle these by marking them with SKIP?",
+      "revId": "e72b2e66f158a5b860ec662ecd4f7306b67060a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
