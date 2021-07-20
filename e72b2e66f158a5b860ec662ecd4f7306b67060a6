@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5f5585_28b6b3e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-20T15:10:46Z",
+      "side": 1,
+      "message": "Ben: I don\u0027t have access to validators for MSL nor HLSL, so some of these tests might fail in the presence of such validators. Are you able to check this and send a patch to mark relevant tests as skipped?",
+      "revId": "e72b2e66f158a5b860ec662ecd4f7306b67060a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
