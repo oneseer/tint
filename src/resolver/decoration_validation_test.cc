@@ -13,11 +13,6 @@
 // limitations under the License.
 
 #include "src/ast/disable_validation_decoration.h"
-#include "src/ast/override_decoration.h"
-#include "src/ast/return_statement.h"
-#include "src/ast/stage_decoration.h"
-#include "src/ast/struct_block_decoration.h"
-#include "src/ast/workgroup_decoration.h"
 #include "src/resolver/resolver.h"
 #include "src/resolver/resolver_test_helper.h"
 
@@ -277,6 +272,22 @@ TEST_F(EntryPointParameterDecorationTest, InvariantWithoutPosition) {
   EXPECT_EQ(r()->error(),
             "12:34 error: invariant attribute must only be applied to a "
             "position builtin");
+}
+
+TEST_F(EntryPointParameterDecorationTest, ComputeShaderLocationStructMember) {
+  auto* m = Member("m", ty.i32(),
+                   ast::DecorationList{Location(Source{{12, 34}}, 0u)});
+  auto* s = Structure("S", {m});
+  auto* input = Param(Source{{56, 78}}, "input", ty.Of(s));
+  Func("main", {input}, ty.void_(), {},
+       {Stage(ast::PipelineStage::kCompute),
+        create<ast::WorkgroupDecoration>(Source{{12, 34}}, Expr(1))});
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "56:78 error: location decoration is not valid for compute shader "
+            "function parameters\n12:34 note: member of struct 'S' with "
+            "location decoration is defined here");
 }
 
 using FunctionReturnTypeDecorationTest = TestWithParams;
