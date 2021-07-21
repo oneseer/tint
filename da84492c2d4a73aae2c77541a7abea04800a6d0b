@@ -16,6 +16,24 @@
       "message": "nit: I think this is the same basic thing I noticed in https://bugs.chromium.org/p/tint/issues/detail?id\u003d985. Feel free to take that over or close.",
       "revId": "da84492c2d4a73aae2c77541a7abea04800a6d0b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0976d1b4_29a9a0d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-21T19:32:14Z",
+      "side": 1,
+      "message": "Ack. I\u0027m hardly utilising the diagnostics to their full potential here, as the public interface is still string. The reason I did this is that I wanted to use TINT_ICE, which wants diag::List to place the ICE.\n\nIt\u0027s a starting point though.",
+      "parentUuid": "e6c233c8_3851a844",
+      "revId": "da84492c2d4a73aae2c77541a7abea04800a6d0b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
