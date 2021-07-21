@@ -87,6 +87,7 @@ enum class IntrinsicType {
   kPack4x8snorm,
   kPack4x8unorm,
   kPow,
+  kQuantizeToF16,
   kReflect,
   kRefract,
   kReverseBits,
