@@ -271,6 +271,24 @@
       "message": "Is this right, or should it be init_program.size() + 1?\n\n@Vasyl, can you take a look?",
       "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2565ee_863643ea",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-21T19:32:48Z",
+      "side": 1,
+      "message": "True, I mentioned it in https://dawn-review.googlesource.com/c/tint/+/58395/comment/fdb66694_6f2888e4/",
+      "parentUuid": "cd6fa885_08378e6f",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
