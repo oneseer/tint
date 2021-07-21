@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eeb4abe_ef1a60d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-21T18:50:39Z",
+      "side": 1,
+      "message": "Here\u0027s a thrown together implementation that does the expression walking.\nFeel free to adapt this to your needs.",
+      "revId": "f49b195f93024f613fffda59abd5c001046b5238",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
