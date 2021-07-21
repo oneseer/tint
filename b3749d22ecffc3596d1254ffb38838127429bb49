@@ -1,0 +1,276 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2081f5a1_3d76c714",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "This doesn\u0027t follow those guidelines (the guidelines are to wrap to 72 chars, I believe, but please check).",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5a348b_343536fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "This is making good progress.\n\nVasyl - there\u0027s a question in there for you regarding what size to return for a string buffer (I guess we need to always take care to add 1 for the null terminator).",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819b884b_af2017fd",
+        "filename": "fuzzers/tint_regex_fuzzer/cli.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "I don\u0027t think we want this parameter - this is specific to the spirv-tools and ast fuzzers.\n\nDid you keep it for a particular purpose? If not then remove it.",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad52c8f7_0e3bf90c",
+        "filename": "fuzzers/tint_regex_fuzzer/cli.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "Similarly I think this parameter can go, for now at least.\n\nWhen we have implemented several transformations we may want to add a parameter like this, for controlling how many mutations to do in one call to the custom mutator. But at present it looks like you don\u0027t use this parameter, in which case it should be removed.",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293053f4_8fa380b8",
+        "filename": "fuzzers/tint_regex_fuzzer/cli.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "If this becomes unused after you remove the unneeded parameters then remove it.",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf7a5c6_eb99486c",
+        "filename": "fuzzers/tint_regex_fuzzer/cli.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "As per my other comments about removing CLI parameters that we don\u0027t currently need, you\u0027ll likely end up removing fields from this struct. It\u0027s OK if it ends up being a single-field struct.",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83d872c8_4fbe2ac4",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "I recommend that you call this `result`, as it is the thing that will ultimately be returned. I recommend that as a general convention. It means that the reader of your code knows: \"OK, this is the thing that\u0027s being built by this method.\"",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b9c53b8_ced8b631",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "This is a nice approach.\n\nI would write it as a for loop:\n\nfor (size_t pos \u003d ...; pos !\u003d ...; pos \u003d ...) {\n  delim_positions.push_back(pos);\n}",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb542646_84b376d6",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "Check the Google C++ style for function name conventions.",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "566416fd_7f7205a2",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "Make sure the parameter names match those in the header file. (I find it really annoying in C++ that you have to write down parameter names twice!)\n\nI think `wgsl_code` (in your header file) is a better name than `init_wgsl_code`, since the code will no longer be initial once you start mutating it.",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50136426_8a4b7178",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "Don\u0027t declare this before its use. Instead, below, do:\n\nstd::vector\u003csize_t\u003e delimiter_positions \u003d FindDelimiterIndices(...)\n\nOr you can even use auto if you want to avoid the std::vector\u003csize_t\u003e part (I have mixed feelings about auto).\n\nGeneral rule: declare things as late as possible, and do initialization at declaration time when possible.",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf55200_87bedbe1",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "Why do we do this? I don\u0027t think it makes sense to remove newline characters. We might even want to use newline as a delimiter (or as part of a delimiter).",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5701cb_b353c1a0",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "I *think* we would like to allow int2 to be equal to ind3. This is because we would like to be able to swap two consecutive regions.\n\nSo I suppose ind1 could be anything except for the last 2 delimiters, ind2 can be anything larger than ind1 except for the last delimiter, ind3 can be anything larger than or equal to ind2 except for the last delimiter, and ind4 can be anything larger than ind3.\n\nCan you think about it, and adapt accordingly if you agree?",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe868c1_89ee0ff3",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "I don\u0027t think this works. The regions might be completely different sizes. Can you work through this on a few examples where one region is larger than the other?\n\nA simple, inefficient approach is to identify five regions:\n\n- the (possibly empty) text before ind1\n- the text from ind1 to ind2-1\n- the (possibly empty) text from ind2 to ind3-1\n- the text from ind3 to ind4-1\n- the (possibly empty) text from ind4 to the end\n\nIf these are called R1, R2, R3, R4 and R5 then the new string that we want is:\n\nR1 + R4 + R3 + R2 + R5\n\nI\u0027m not sure the transformation can be achieved more efficiently than that, and for now I\u0027m not too worried about efficiency.",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac268214_780d8d7f",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "This mutation does not change the size of the input. It would be good to assert that fact.\n\nIt would also be good to assert that the result is still null-terminated - it should be, since the memcpy should not have clobbered the null terminator, but always good to be paranoid about that.",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6fa885_08378e6f",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "Is this right, or should it be init_program.size() + 1?\n\n@Vasyl, can you take a look?",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

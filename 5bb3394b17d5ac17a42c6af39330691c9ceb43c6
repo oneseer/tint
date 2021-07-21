@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e11b36b5_4ba26b37",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-21T13:09:53Z",
+      "side": 1,
+      "message": "According to the Google style guide, input-only parameters should come before output or input+output parameters. So here, wgsl_code and generator should come at the end.",
+      "revId": "5bb3394b17d5ac17a42c6af39330691c9ceb43c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
