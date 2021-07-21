@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1dc8734_c960d2a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-21T20:05:50Z",
+      "side": 1,
+      "message": "LGTM. I\u0027ve made a suggestion for a way to unify the struct and non-struct cases for this error, but this patch works fine so feel to land it as is if you\u0027d prefer.",
+      "revId": "a64c19738d91e4457ecc53fb8f5edc454ae9f69c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf215a4e_c61f78a0",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-21T20:05:50Z",
+      "side": 1,
+      "message": "I think both the struct and non-struct case could be handled in the `validate_entry_point_decorations_inner` routine, by checking if we are looking at a compute shader in the LocationDecoration branch. Producing an error there automatically adds a note for the entry point where the structure is used, so it works well for both structure and non-structure parameters.",
+      "range": {
+        "startLine": 1190,
+        "startChar": 0,
+        "endLine": 1208,
+        "endChar": 5
+      },
+      "revId": "a64c19738d91e4457ecc53fb8f5edc454ae9f69c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
