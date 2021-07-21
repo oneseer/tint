@@ -1,0 +1,27 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct tint_symbol {
+  float4 value [[position]];
+};
+
+void quantizeToF16_cba294() {
+  float4 res = float4(half4(float4()));
+}
+
+vertex tint_symbol vertex_main() {
+  quantizeToF16_cba294();
+  tint_symbol const tint_symbol_1 = {.value=float4()};
+  return tint_symbol_1;
+}
+
+fragment void fragment_main() {
+  quantizeToF16_cba294();
+  return;
+}
+
+kernel void compute_main() {
+  quantizeToF16_cba294();
+  return;
+}
+
