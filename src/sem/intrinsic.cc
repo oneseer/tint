@@ -14,6 +14,8 @@
 
 #include "src/sem/intrinsic.h"
 
+#include "src/utils/to_const_ptr_vec.h"
+
 TINT_INSTANTIATE_TYPEINFO(tint::sem::Intrinsic);
 
 namespace tint {
@@ -98,13 +100,17 @@ bool IsAtomicIntrinsic(IntrinsicType i) {
 
 Intrinsic::Intrinsic(IntrinsicType type,
                      sem::Type* return_type,
-                     ParameterList parameters,
+                     std::vector<Parameter*> parameters,
                      PipelineStageSet supported_stages,
                      bool is_deprecated)
-    : Base(return_type, parameters),
+    : Base(return_type, utils::ToConstPtrVec(parameters)),
       type_(type),
       supported_stages_(supported_stages),
-      is_deprecated_(is_deprecated) {}
+      is_deprecated_(is_deprecated) {
+  for (auto* parameter : parameters) {
+    parameter->SetOwner(this);
+  }
+}
 
 Intrinsic::~Intrinsic() = default;
 
