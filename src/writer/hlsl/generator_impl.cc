@@ -529,6 +529,8 @@ bool GeneratorImpl::EmitCall(std::ostream& out, ast::CallExpression* expr) {
       return EmitIsNormalCall(out, expr, intrinsic);
     } else if (intrinsic->Type() == sem::IntrinsicType::kIgnore) {
       return EmitExpression(out, expr->params()[0]);
+    } else if (intrinsic->Type() == sem::IntrinsicType::kQuantizeToF16) {
+      return EmitQuantizeToF16Call(out, expr, intrinsic);
     } else if (intrinsic->IsDataPacking()) {
       return EmitDataPackingCall(out, expr, intrinsic);
     } else if (intrinsic->IsDataUnpacking()) {
@@ -538,6 +540,7 @@ bool GeneratorImpl::EmitCall(std::ostream& out, ast::CallExpression* expr) {
     } else if (intrinsic->IsAtomic()) {
       return EmitWorkgroupAtomicCall(out, expr, intrinsic);
     }
+
     auto name = generate_builtin_name(intrinsic);
     if (name.empty()) {
       return false;
@@ -1555,6 +1558,22 @@ bool GeneratorImpl::EmitDataUnpackingCall(std::ostream& out,
 
         return true;
       });
+}
+
+bool GeneratorImpl::EmitQuantizeToF16Call(std::ostream& out,
+                                          ast::CallExpression* expr,
+                                          const sem::Intrinsic* intrinsic) {
+  // Emulate by casting to min16float and back again.
+  std::string width;
+  if (auto* vec = intrinsic->ReturnType()->As<sem::Vector>()) {
+    width = std::to_string(vec->Width());
+  }
+  out << "float" << width << "(min16float" << width << "(";
+  if (!EmitExpression(out, expr->params()[0])) {
+    return false;
+  }
+  out << "))";
+  return true;
 }
 
 bool GeneratorImpl::EmitBarrierCall(std::ostream& out,
