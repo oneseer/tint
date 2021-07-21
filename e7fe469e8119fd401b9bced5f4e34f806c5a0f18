@@ -16,6 +16,24 @@
       "message": "The spec change is still pending.  But I\u0027ll approve as this is causing confusion / apparent bugs.",
       "revId": "e7fe469e8119fd401b9bced5f4e34f806c5a0f18",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30df980_62a18569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-21T12:17:22Z",
+      "side": 1,
+      "message": "Spec change has landed: https://github.com/gpuweb/gpuweb/pull/1945",
+      "parentUuid": "acde6dfc_d255f1fa",
+      "revId": "e7fe469e8119fd401b9bced5f4e34f806c5a0f18",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
