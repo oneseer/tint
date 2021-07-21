@@ -16,6 +16,23 @@
       "message": "lgtm, going to let James +2 since this is a pretty big CL.",
       "revId": "2d0ffa63b84ab69da0fdeb642050d65b20e9e15e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1baa0321_0dcfd4d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-21T21:13:07Z",
+      "side": 1,
+      "message": "LGTM, nice work!",
+      "revId": "2d0ffa63b84ab69da0fdeb642050d65b20e9e15e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
