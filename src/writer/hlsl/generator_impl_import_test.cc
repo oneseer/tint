@@ -277,6 +277,19 @@ TEST_F(HlslGeneratorImplTest_Import, HlslImportData_Determinant) {
   EXPECT_EQ(out.str(), std::string("determinant(var)"));
 }
 
+TEST_F(HlslGeneratorImplTest_Import, HlslImportData_QuantizeToF16) {
+  Global("var", ty.f32(), ast::StorageClass::kPrivate);
+
+  auto* expr = Call("quantizeToF16", "var");
+  WrapInFunction(expr);
+
+  GeneratorImpl& gen = Build();
+
+  std::stringstream out;
+  ASSERT_TRUE(gen.EmitCall(out, expr)) << gen.error();
+  EXPECT_EQ(out.str(), std::string("float(min16float(var))"));
+}
+
 }  // namespace
 }  // namespace hlsl
 }  // namespace writer
