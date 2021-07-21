@@ -16,6 +16,29 @@
       "message": "Sorry - I had meant to include these changes as part of my previous CL but it turned out I had not committed them!",
       "revId": "7ab6568c6c307489507d54367c6ed09abe1b30eb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8106e669_c3317b65",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-21T12:30:49Z",
+      "side": 1,
+      "message": "Please see my comment on your earlier change:\nhttps://dawn-review.googlesource.com/c/tint/+/58386/3/fuzzers/tint_common_fuzzer.cc#189",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 61
+      },
+      "revId": "7ab6568c6c307489507d54367c6ed09abe1b30eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
