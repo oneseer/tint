@@ -22,6 +22,30 @@
       },
       "revId": "37ff3ce1ea10ed2a47e78675682a318e74bb74a5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81f98d92_91b27526",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-22T13:59:23Z",
+      "side": 1,
+      "message": "Good question. I\u0027m relatively confident for MSL, but no idea about HLSL. SPIRV-Cross has the same implementation for MSL, but doesn\u0027t implement this for HLSL.\n\nI can try and do some comprehensive testing before landing this.",
+      "parentUuid": "1f8f740c_af173120",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "37ff3ce1ea10ed2a47e78675682a318e74bb74a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
