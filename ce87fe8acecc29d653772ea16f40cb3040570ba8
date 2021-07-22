@@ -124,6 +124,24 @@
       "parentUuid": "6dfd9cae_a803e2ce",
       "revId": "ce87fe8acecc29d653772ea16f40cb3040570ba8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca39f01_8de792c5",
+        "filename": "src/sem/type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-22T18:23:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0ebe68c4_508aaa92",
+      "revId": "ce87fe8acecc29d653772ea16f40cb3040570ba8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
