@@ -34,6 +34,24 @@
       "parentUuid": "b43f1b6f_6a2b9cba",
       "revId": "ce87fe8acecc29d653772ea16f40cb3040570ba8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e85a05_fab2e78c",
+        "filename": "src/sem/type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-22T17:56:56Z",
+      "side": 1,
+      "message": "I know you\u0027re not keen on them, but my concern here is that returning 0 for align, anyway, will not trigger anything weird until later on. Same may happen for size 0 as well. It\u0027s a programmer error to reach here, so we should do something to help the programmer if we make this mistake.",
+      "parentUuid": "2405f0f5_a4b5b5cd",
+      "revId": "ce87fe8acecc29d653772ea16f40cb3040570ba8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
