@@ -1,3 +1,7 @@
+intrinsics/frexp.wgsl:4:29 warning: use of deprecated intrinsic
+    let significand : f32 = frexp(1.23, &exponent);
+                            ^^^^^
+
 float tint_frexp(float param_0, inout int param_1) {
   float float_exp;
   float significand = frexp(param_0, float_exp);

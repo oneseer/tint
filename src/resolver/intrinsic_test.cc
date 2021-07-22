@@ -862,9 +862,11 @@ TEST_F(ResolverIntrinsicDataTest, Frexp_Error_FirstParamInt) {
       r()->error(),
       R"(error: no matching call to frexp(i32, ptr<workgroup, i32, read_write>)
 
-2 candidate functions:
+4 candidate functions:
   frexp(f32, ptr<S, i32, A>) -> f32  where: S is function, private or workgroup
   frexp(vecN<f32>, ptr<S, vecN<i32>, A>) -> vecN<f32>  where: S is function, private or workgroup
+  frexp(f32) -> _frexp_result
+  frexp(vecN<f32>) -> _frexp_result_vecN
 )");
 }
 
@@ -879,9 +881,11 @@ TEST_F(ResolverIntrinsicDataTest, Frexp_Error_SecondParamFloatPtr) {
       r()->error(),
       R"(error: no matching call to frexp(f32, ptr<workgroup, f32, read_write>)
 
-2 candidate functions:
+4 candidate functions:
   frexp(f32, ptr<S, i32, A>) -> f32  where: S is function, private or workgroup
+  frexp(f32) -> _frexp_result
   frexp(vecN<f32>, ptr<S, vecN<i32>, A>) -> vecN<f32>  where: S is function, private or workgroup
+  frexp(vecN<f32>) -> _frexp_result_vecN
 )");
 }
 
@@ -893,9 +897,11 @@ TEST_F(ResolverIntrinsicDataTest, Frexp_Error_SecondParamNotAPointer) {
 
   EXPECT_EQ(r()->error(), R"(error: no matching call to frexp(f32, i32)
 
-2 candidate functions:
+4 candidate functions:
   frexp(f32, ptr<S, i32, A>) -> f32  where: S is function, private or workgroup
+  frexp(f32) -> _frexp_result
   frexp(vecN<f32>, ptr<S, vecN<i32>, A>) -> vecN<f32>  where: S is function, private or workgroup
+  frexp(vecN<f32>) -> _frexp_result_vecN
 )");
 }
 
@@ -910,9 +916,11 @@ TEST_F(ResolverIntrinsicDataTest, Frexp_Error_VectorSizesDontMatch) {
       r()->error(),
       R"(error: no matching call to frexp(vec2<f32>, ptr<workgroup, vec4<i32>, read_write>)
 
-2 candidate functions:
+4 candidate functions:
   frexp(vecN<f32>, ptr<S, vecN<i32>, A>) -> vecN<f32>  where: S is function, private or workgroup
+  frexp(vecN<f32>) -> _frexp_result_vecN
   frexp(f32, ptr<S, i32, A>) -> f32  where: S is function, private or workgroup
+  frexp(f32) -> _frexp_result
 )");
 }
 
@@ -950,9 +958,11 @@ TEST_F(ResolverIntrinsicDataTest, Modf_Error_FirstParamInt) {
       r()->error(),
       R"(error: no matching call to modf(i32, ptr<workgroup, f32, read_write>)
 
-2 candidate functions:
+4 candidate functions:
   modf(f32, ptr<S, f32, A>) -> f32  where: S is function, private or workgroup
   modf(vecN<f32>, ptr<S, vecN<f32>, A>) -> vecN<f32>  where: S is function, private or workgroup
+  modf(f32) -> _modf_result
+  modf(vecN<f32>) -> _modf_result_vecN
 )");
 }
 
@@ -967,9 +977,11 @@ TEST_F(ResolverIntrinsicDataTest, Modf_Error_SecondParamIntPtr) {
       r()->error(),
       R"(error: no matching call to modf(f32, ptr<workgroup, i32, read_write>)
 
-2 candidate functions:
+4 candidate functions:
   modf(f32, ptr<S, f32, A>) -> f32  where: S is function, private or workgroup
+  modf(f32) -> _modf_result
   modf(vecN<f32>, ptr<S, vecN<f32>, A>) -> vecN<f32>  where: S is function, private or workgroup
+  modf(vecN<f32>) -> _modf_result_vecN
 )");
 }
 
@@ -981,9 +993,11 @@ TEST_F(ResolverIntrinsicDataTest, Modf_Error_SecondParamNotAPointer) {
 
   EXPECT_EQ(r()->error(), R"(error: no matching call to modf(f32, f32)
 
-2 candidate functions:
+4 candidate functions:
   modf(f32, ptr<S, f32, A>) -> f32  where: S is function, private or workgroup
+  modf(f32) -> _modf_result
   modf(vecN<f32>, ptr<S, vecN<f32>, A>) -> vecN<f32>  where: S is function, private or workgroup
+  modf(vecN<f32>) -> _modf_result_vecN
 )");
 }
 
@@ -998,9 +1012,11 @@ TEST_F(ResolverIntrinsicDataTest, Modf_Error_VectorSizesDontMatch) {
       r()->error(),
       R"(error: no matching call to modf(vec2<f32>, ptr<workgroup, vec4<f32>, read_write>)
 
-2 candidate functions:
+4 candidate functions:
   modf(vecN<f32>, ptr<S, vecN<f32>, A>) -> vecN<f32>  where: S is function, private or workgroup
+  modf(vecN<f32>) -> _modf_result_vecN
   modf(f32, ptr<S, f32, A>) -> f32  where: S is function, private or workgroup
+  modf(f32) -> _modf_result
 )");
 }
 
