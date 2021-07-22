@@ -35,6 +35,12 @@ class Module;
 
 }  // namespace ast
 
+namespace sem {
+
+class GlobalVariable;
+
+}  // namespace sem
+
 /// Program holds the AST, Type information and SymbolTable for a tint program.
 class Program {
  public:
@@ -191,6 +197,20 @@ class Program {
 
   /// The Program printer used for testing and debugging.
   static Printer printer;
+
+  /// For a N-uple of expressions, resolve to the appropriate global resources
+  /// and call |cb|.
+  /// |cb| may be called multiple times parameters.
+  /// Assumes that not being able to resolve the resources is an error, so will
+  /// invoke TINT_ICE when that occurs.
+  /// @tparam N number of expressions in the n-uple
+  /// @param exprs N-uple of expressions to resolve.
+  /// @param cb callback to be invoked whenever a set of expressions are
+  /// resolved to globals.
+  template <size_t N>
+  void GetOriginatingResources(
+      std::array<const ast::Expression*, N> exprs,
+      std::function<void(std::array<const sem::GlobalVariable*, N>)> cb);
 
  private:
   Program(const Program&) = delete;

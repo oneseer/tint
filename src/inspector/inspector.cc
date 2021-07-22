@@ -43,6 +43,7 @@
 #include "src/sem/vector_type.h"
 #include "src/sem/void_type.h"
 #include "src/utils/math.h"
+#include "src/utils/unique_vector.h"
 
 namespace tint {
 namespace inspector {
@@ -124,7 +125,7 @@ std::tuple<InterpolationType, InterpolationSampling> CalculateInterpolationData(
 
 }  // namespace
 
-Inspector::Inspector(const Program* program) : program_(program) {}
+Inspector::Inspector(Program* program) : program_(program) {}
 
 Inspector::~Inspector() = default;
 
@@ -398,8 +399,6 @@ std::vector<ResourceBinding> Inspector::GetSamplerResourceBindings(
     return {};
   }
 
-  GenerateSamplerTargets();
-
   std::vector<ResourceBinding> result;
 
   auto* func_sem = program_->Sem().Get(func);
@@ -423,8 +422,6 @@ std::vector<ResourceBinding> Inspector::GetComparisonSamplerResourceBindings(
   if (!func) {
     return {};
   }
-
-  GenerateSamplerTargets();
 
   std::vector<ResourceBinding> result;
 
@@ -816,23 +813,30 @@ void Inspector::GenerateSamplerTargets() {
       continue;
     }
 
-    auto* s = c->params()[sampler_index];
-    auto* sampler = sem.Get<sem::VariableUser>(s)->Variable();
-    sem::BindingPoint sampler_binding_point = {
-        sampler->Declaration()->binding_point().group->value(),
-        sampler->Declaration()->binding_point().binding->value()};
-
     auto* t = c->params()[texture_index];
-    auto* texture = sem.Get<sem::VariableUser>(t)->Variable();
-    sem::BindingPoint texture_binding_point = {
-        texture->Declaration()->binding_point().group->value(),
-        texture->Declaration()->binding_point().binding->value()};
+    auto* s = c->params()[sampler_index];
 
-    for (auto entry_point : entry_points) {
-      const auto& ep_name = program_->Symbols().NameFor(entry_point);
-      (*sampler_targets_)[ep_name].add(
-          {sampler_binding_point, texture_binding_point});
-    }
+    std::function<void(std::array<const sem::GlobalVariable*, 2>)> f =
+        [&](std::array<const sem::GlobalVariable*, 2> globals) {
+          auto* texture = globals[0];
+          sem::BindingPoint texture_binding_point = {
+              texture->Declaration()->binding_point().group->value(),
+              texture->Declaration()->binding_point().binding->value()};
+
+          auto* sampler = globals[1];
+          sem::BindingPoint sampler_binding_point = {
+              sampler->Declaration()->binding_point().group->value(),
+              sampler->Declaration()->binding_point().binding->value()};
+
+          for (auto entry_point : entry_points) {
+            const auto& ep_name = program_->Symbols().NameFor(entry_point);
+            (*sampler_targets_)[ep_name].add(
+                {sampler_binding_point, texture_binding_point});
+          }
+        };
+
+    program_->GetOriginatingResources(
+        std::array<const ast::Expression*, 2>{t, s}, f);
   }
 }
 

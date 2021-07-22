@@ -37,7 +37,7 @@ class Inspector {
  public:
   /// Constructor
   /// @param program Shader program to extract information from.
-  explicit Inspector(const Program* program);
+  explicit Inspector(Program* program);
 
   /// Destructor
   ~Inspector();
@@ -138,7 +138,7 @@ class Inspector {
   uint32_t GetWorkgroupStorageSize(const std::string& entry_point);
 
  private:
-  const Program* program_;
+  Program* program_;
   diag::List diagnostics_;
   std::unique_ptr<
       std::unordered_map<std::string, UniqueVector<SamplerTexturePair>>>
