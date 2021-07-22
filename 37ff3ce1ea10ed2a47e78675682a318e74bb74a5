@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8f740c_af173120",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-22T13:19:37Z",
+      "side": 1,
+      "message": "Do we know if this behaves as expected?\nThe spec only says the vec2 case is equivalent to unpack2x16float(pack2x16float(e)).\nI think we\u0027re definitely going to need this tested in Dawn or CTS.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "37ff3ce1ea10ed2a47e78675682a318e74bb74a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
