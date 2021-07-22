@@ -16,6 +16,29 @@
       "message": "I reworked the code quite a bit, and added more unit tests. PTAL.",
       "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b1c01b1_d5e29746",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-22T20:19:39Z",
+      "side": 1,
+      "message": "Is this +mutable some clever trick to declare a lambda-scoped mutable variable, initialized with kTotalMsb?\n\nIf so, it would be equivalent to declaring `uint32_t mantissa_next_bit \u003d kTotalMsb;` outside the lambda, but with increase scoping?\n\nIf so, neat trick, but please can we be less clever and more obvious to us mere mortals?",
+      "range": {
+        "startLine": 282,
+        "startChar": 10,
+        "endLine": 282,
+        "endChar": 39
+      },
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
