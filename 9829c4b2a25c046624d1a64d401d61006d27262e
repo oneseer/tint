@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc82de0_af469414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-22T20:26:48Z",
+      "side": 1,
+      "message": "PTAL, based off of https://dawn-review.googlesource.com/c/tint/+/59202",
+      "revId": "9829c4b2a25c046624d1a64d401d61006d27262e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
