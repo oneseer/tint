@@ -16,6 +16,24 @@
       "message": "To mimic the original GetDefaultAlignAndSize, we should be asserting false here, right? (also in Align() below). Either that, or these should be pure virtual and implemented in all derived classes.",
       "revId": "ce87fe8acecc29d653772ea16f40cb3040570ba8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2405f0f5_a4b5b5cd",
+        "filename": "src/sem/type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-22T17:51:43Z",
+      "side": 1,
+      "message": "I\u0027ve documented the behaviour in the header. I\u0027m not keen on asserts.",
+      "parentUuid": "b43f1b6f_6a2b9cba",
+      "revId": "ce87fe8acecc29d653772ea16f40cb3040570ba8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
