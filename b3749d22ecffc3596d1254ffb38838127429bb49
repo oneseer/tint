@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1dcd08f5_1c3034f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2081f5a1_3d76c714",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bb5a348b_343536fd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db94cbb_a147a2ff",
+        "filename": "fuzzers/tint_regex_fuzzer/cli.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "819b884b_af2017fd",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad52c8f7_0e3bf90c",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-07-21T13:09:53Z",
       "side": 1,
       "message": "Similarly I think this parameter can go, for now at least.\n\nWhen we have implemented several transformations we may want to add a parameter like this, for controlling how many mutations to do in one call to the custom mutator. But at present it looks like you don\u0027t use this parameter, in which case it should be removed.",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c0975c_3b6af3f9",
+        "filename": "fuzzers/tint_regex_fuzzer/cli.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad52c8f7_0e3bf90c",
       "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +140,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95d7a85_0bf719ab",
+        "filename": "fuzzers/tint_regex_fuzzer/cli.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "293053f4_8fa380b8",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbf7a5c6_eb99486c",
@@ -99,6 +171,24 @@
       "writtenOn": "2021-07-21T13:09:53Z",
       "side": 1,
       "message": "As per my other comments about removing CLI parameters that we don\u0027t currently need, you\u0027ll likely end up removing fields from this struct. It\u0027s OK if it ends up being a single-field struct.",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d00d9a_13e75ef1",
+        "filename": "fuzzers/tint_regex_fuzzer/cli.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf7a5c6_eb99486c",
       "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -120,6 +210,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "588af057_78a72a86",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83d872c8_4fbe2ac4",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b9c53b8_ced8b631",
@@ -133,6 +241,24 @@
       "writtenOn": "2021-07-21T13:09:53Z",
       "side": 1,
       "message": "This is a nice approach.\n\nI would write it as a for loop:\n\nfor (size_t pos \u003d ...; pos !\u003d ...; pos \u003d ...) {\n  delim_positions.push_back(pos);\n}",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f71d41_5ace2f45",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b9c53b8_ced8b631",
       "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -154,6 +280,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "272bc777_9a6e1ca4",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb542646_84b376d6",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "566416fd_7f7205a2",
@@ -167,6 +311,24 @@
       "writtenOn": "2021-07-21T13:09:53Z",
       "side": 1,
       "message": "Make sure the parameter names match those in the header file. (I find it really annoying in C++ that you have to write down parameter names twice!)\n\nI think `wgsl_code` (in your header file) is a better name than `init_wgsl_code`, since the code will no longer be initial once you start mutating it.",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8878e7bc_7253832b",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "566416fd_7f7205a2",
       "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -218,6 +380,24 @@
       "writtenOn": "2021-07-21T13:09:53Z",
       "side": 1,
       "message": "I *think* we would like to allow int2 to be equal to ind3. This is because we would like to be able to swap two consecutive regions.\n\nSo I suppose ind1 could be anything except for the last 2 delimiters, ind2 can be anything larger than ind1 except for the last delimiter, ind3 can be anything larger than or equal to ind2 except for the last delimiter, and ind4 can be anything larger than ind3.\n\nCan you think about it, and adapt accordingly if you agree?",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32683ae7_b8f1399b",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d5701cb_b353c1a0",
       "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },

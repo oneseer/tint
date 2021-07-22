@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9fa84a22_63a09047",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d8dc06_165c2e86",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3501c7ff_679303e2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -139,6 +157,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8900dcf7_54a0081c",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f73ac83_8c9efcb6",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "843a0aa4_a9d7f05d",
@@ -152,6 +188,24 @@
       "writtenOn": "2021-07-19T22:22:03Z",
       "side": 1,
       "message": "Follow Google C++ style for parameter naming.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe04e292_5886e7e1",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "843a0aa4_a9d7f05d",
       "revId": "e7dd559548950833cb65cee11a6db996625730c1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -173,6 +227,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a278017_393bd123",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d5c28e3_5b5706b6",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de16c9df_ebb898af",
@@ -186,6 +258,24 @@
       "writtenOn": "2021-07-19T22:22:03Z",
       "side": 1,
       "message": "Google C++ style for parameter naming.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131592c5_a82541a5",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de16c9df_ebb898af",
       "revId": "e7dd559548950833cb65cee11a6db996625730c1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -213,6 +303,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c7e43e_3d3a1dc4",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0049288_64895beb",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 3
+      },
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fd71474_e370455d",
@@ -230,6 +344,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b2e1e82_73c08df0",
+        "filename": "fuzzers/tint_regex_fuzzer/custom_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fd71474_e370455d",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cba23500_4219ae20",
@@ -243,6 +375,24 @@
       "writtenOn": "2021-07-19T22:48:48Z",
       "side": 1,
       "message": "A better way to initialize a string would be `std::string some_name(s_init, s_init + Size);`. This uses the fact that pointers have the same interface as iterators in C++.",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8bd2263_974737db",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cba23500_4219ae20",
       "revId": "e7dd559548950833cb65cee11a6db996625730c1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -266,6 +416,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9a01357_28fcd397",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "The input read from the corpus files has `\\n` at the end of each line and the algorithm didn\u0027t seem to work well without stripping the input of the newlines, i.e., the fuzzer was immediately crashing.",
+      "parentUuid": "eaf83323_ab00850b",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b72a562_2f7cc5d9",
         "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
         "patchSetId": 4
@@ -277,6 +445,30 @@
       "writtenOn": "2021-07-19T22:48:48Z",
       "side": 1,
       "message": "You can get rid of all the casts when calling the `distribution` if you use `size_t` instead of `int` here instead. Be careful, though, not to cause an overflow when you do `matching_positions.size() - 1` below.",
+      "range": {
+        "startLine": 88,
+        "startChar": 32,
+        "endLine": 88,
+        "endChar": 35
+      },
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbaadc7_24913dff",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b72a562_2f7cc5d9",
       "range": {
         "startLine": 88,
         "startChar": 32,
@@ -310,6 +502,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc1b455_f7cb68f3",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb40eb2_ed4d0a05",
+      "range": {
+        "startLine": 100,
+        "startChar": 26,
+        "endLine": 100,
+        "endChar": 45
+      },
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c5807da_900aa366",
@@ -333,6 +549,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6501ba66_3cf415a0",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c5807da_900aa366",
+      "range": {
+        "startLine": 103,
+        "startChar": 26,
+        "endLine": 103,
+        "endChar": 45
+      },
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdb66694_6f2888e4",
@@ -346,6 +586,24 @@
       "writtenOn": "2021-07-19T22:48:48Z",
       "side": 1,
       "message": "Please, check that you can copy memory into `s_init` before you do the copy. You can check it by comparing the size of the `init_program` with the `MaxSize`. If the program doesn\u0027t fit - return 0. Also, don\u0027t forget to take into account the `\\0` symbol at the end of all C strings (you should copy it as well).",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce284826_40cc4852",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb66694_6f2888e4",
       "revId": "e7dd559548950833cb65cee11a6db996625730c1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -402,6 +660,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee55f4b_8ca7c563",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb4fc879_52537fd6",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bfe7ab4_1d67f0e7",
@@ -415,6 +691,24 @@
       "writtenOn": "2021-07-19T22:22:03Z",
       "side": 1,
       "message": "Wrong capitalization for parameter (Google style)",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a69222a_ae15a020",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bfe7ab4_1d67f0e7",
       "revId": "e7dd559548950833cb65cee11a6db996625730c1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -450,6 +744,24 @@
       "side": 1,
       "message": "I\u0027d also add that (according to the Google\u0027s C++ style guide) it\u0027s better to use pointers instead of references whenever you may modify a parameter. The reason is that it makes it obvious that you intend to modify some parameter when you pass it as `\u0026param` to the function.",
       "parentUuid": "c40f40ec_39b732de",
+      "revId": "e7dd559548950833cb65cee11a6db996625730c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c27b9a5_1f44efc9",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "152bd9f7_d75e60bf",
       "revId": "e7dd559548950833cb65cee11a6db996625730c1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
