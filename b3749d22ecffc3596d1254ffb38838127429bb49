@@ -350,6 +350,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6de8d77_37e95772",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50136426_8a4b7178",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bf55200_87bedbe1",
@@ -363,6 +381,24 @@
       "writtenOn": "2021-07-21T13:09:53Z",
       "side": 1,
       "message": "Why do we do this? I don\u0027t think it makes sense to remove newline characters. We might even want to use newline as a delimiter (or as part of a delimiter).",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1118aaa3_f7e37944",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bf55200_87bedbe1",
       "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -419,6 +455,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ec13b9_1a421cb6",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fe868c1_89ee0ff3",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac268214_780d8d7f",
@@ -432,6 +486,24 @@
       "writtenOn": "2021-07-21T13:09:53Z",
       "side": 1,
       "message": "This mutation does not change the size of the input. It would be good to assert that fact.\n\nIt would also be good to assert that the result is still null-terminated - it should be, since the memcpy should not have clobbered the null terminator, but always good to be paranoid about that.",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e518b90_fa9e81fb",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac268214_780d8d7f",
       "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -467,6 +539,24 @@
       "side": 1,
       "message": "True, I mentioned it in https://dawn-review.googlesource.com/c/tint/+/58395/comment/fdb66694_6f2888e4/",
       "parentUuid": "cd6fa885_08378e6f",
+      "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08dd62c3_386979d2",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-22T13:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd2565ee_863643ea",
       "revId": "b3749d22ecffc3596d1254ffb38838127429bb49",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
