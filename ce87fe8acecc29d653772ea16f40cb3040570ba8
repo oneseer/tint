@@ -106,6 +106,24 @@
       "parentUuid": "32cf1bc0_f34c4392",
       "revId": "ce87fe8acecc29d653772ea16f40cb3040570ba8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebe68c4_508aaa92",
+        "filename": "src/sem/type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-22T18:10:37Z",
+      "side": 1,
+      "message": "I know that. All I\u0027m saying is that when reading these functions, the fact that they return 0 gives the impression that this is fine. We will end up executing these lines at some point, when we shouldn\u0027t. Anyway, don\u0027t want to argue, but this changes the behaviour of what we had before. Asserts are useful for exactly this kind of thing.",
+      "parentUuid": "6dfd9cae_a803e2ce",
+      "revId": "ce87fe8acecc29d653772ea16f40cb3040570ba8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
