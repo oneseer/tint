@@ -16,6 +16,23 @@
       "message": "I fixed the floating-point discrepancy by changing a floating-point literal: this was occurring in dynamically dead code, so wouldn\u0027t affect the expected output if this test if somewhere down the road we wanted to execute it.\n\nI used dxc and the Windows Metal tools to generate expected skip data for the tests that were failing to validate.",
       "revId": "5ee4292daef3510c298aca6789bdeb375c99ffa7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30202b8f_8f530ac4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-22T10:14:51Z",
+      "side": 1,
+      "message": "Ben: now that the skip lists are set appropriately and the floating-point discrepancy resolved, are you happy for this to go in?",
+      "revId": "5ee4292daef3510c298aca6789bdeb375c99ffa7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
