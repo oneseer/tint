@@ -70,6 +70,24 @@
       "parentUuid": "62e85a05_fab2e78c",
       "revId": "ce87fe8acecc29d653772ea16f40cb3040570ba8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32cf1bc0_f34c4392",
+        "filename": "src/sem/type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-22T18:03:13Z",
+      "side": 1,
+      "message": "This gives the false impression that the default of returning 0 for both size and align is correct. If you don\u0027t like asserts, perhaps we can return something clearly invalid and likely to trigger an error or help us debug it, something like `return static_cast\u003cuint32_t\u003e(~0);`.",
+      "parentUuid": "6b8e182f_ca75cd11",
+      "revId": "ce87fe8acecc29d653772ea16f40cb3040570ba8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
