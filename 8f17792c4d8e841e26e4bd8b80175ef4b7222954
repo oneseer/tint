@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "642ad7b8_cf8f7a16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-22T20:22:23Z",
+      "side": 1,
+      "message": "A brief skim looked good to me (one nit for the C++ trick I wasn\u0027t aware of).\nI\u0027ve invited Andrew to come take a look, as he wrote similar code in SPIRV-Tools.",
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b1c01b1_d5e29746",
