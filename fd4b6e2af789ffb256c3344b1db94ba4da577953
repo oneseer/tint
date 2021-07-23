@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "fd4b6e2af789ffb256c3344b1db94ba4da577953",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70533093_847699d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-23T16:10:32Z",
+      "side": 1,
+      "message": "It seems this should be documented as errata at the WGSL spec level?\nThat the feature is non-portable for now?",
+      "revId": "fd4b6e2af789ffb256c3344b1db94ba4da577953",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
