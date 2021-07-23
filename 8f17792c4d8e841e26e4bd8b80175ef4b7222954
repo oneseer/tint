@@ -77,6 +77,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "681348f0_23660334",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-23T16:04:38Z",
+      "side": 1,
+      "message": "Please add a comment here saying we\u0027ll be constructing the mantissa word starting from the highest bit position, and proceeding downward. (That\u0027s not an obvious choice to me.)",
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b1c01b1_d5e29746",
         "filename": "src/reader/wgsl/lexer.cc",
         "patchSetId": 4
@@ -148,6 +165,104 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16960af5_221b31d4",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-23T16:04:38Z",
+      "side": 1,
+      "message": "I\u0027ll echo Ben here.  It\u0027s a lot of machinery for what you\u0027re trying to achieve.\n\n\u003e IMHO, programmers should be comfortable with C++14 features by now.\n\nI could say that with floating point details, or SPIR-V.\n\nI\u0027ll defer to Ben\u0027s ultimate judgement on this one.",
+      "parentUuid": "682643a7_d9f5e531",
+      "range": {
+        "startLine": 282,
+        "startChar": 10,
+        "endLine": 282,
+        "endChar": 39
+      },
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc1ef25b_e04490e3",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-23T16:04:38Z",
+      "side": 1,
+      "message": "nit: I would have written this as \n\n       auto v \u003d  1 \u0026 (nibble \u003e\u003e i);\n       \nMakes it easier to see that v is 0 or 1.",
+      "range": {
+        "startLine": 302,
+        "startChar": 6,
+        "endLine": 302,
+        "endChar": 40
+      },
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21dc2430_cdab4196",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-23T16:04:38Z",
+      "side": 1,
+      "message": "v is either 0 or 1, I think.\n\nSo then lines 304-310 can simplify to:\n\nif (mantissa\u003d\u003d0)  { continue; }\n\n??\n\nThat seems wrong.  Mantissa starts out at 0, and then never gets updated by this loop?\n\n(Maybe taking 3 days off confused me.)",
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0fe06d6_0ecc7f99",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-23T16:04:38Z",
+      "side": 1,
+      "message": "Can simplify this as above.\n   set_next_mantissa_bit_to( 1 \u003d\u003d 1 \u0026 (nibble \u003e\u003e i));\n   \n or similar.",
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254f786e_6f42a29a",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-23T16:04:38Z",
+      "side": 1,
+      "message": "Interesting! This was news to me.",
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "096277be_5603f60b",
         "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
         "patchSetId": 4
@@ -177,6 +292,24 @@
       "side": 1,
       "message": "Also missing some tests for things like `0x0.4p1`",
       "parentUuid": "096277be_5603f60b",
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07c1331_22601221",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-23T16:04:38Z",
+      "side": 1,
+      "message": "Right. I came looking for a case to exercise having a nontrivial first integer nibble, and subsequent nibbles.  Because the way I read the code, it drops the first nibble.",
+      "parentUuid": "f5fba00b_af1c7bf3",
       "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
