@@ -70,14 +70,18 @@ extern "C" size_t LLVMFuzzerCustomMutator(uint8_t* data,
     return 0;
   }
 
-  // +1 to account for \0 at the end of a string.
-  auto mutated_size = result.wgsl.size() + 1;
-  if (mutated_size > max_size) {
+  if (result.wgsl.size() > max_size) {
     return 0;
   }
 
-  std::memcpy(data, result.wgsl.data(), mutated_size);
-  return mutated_size;
+  // No need to worry about the \0 here. The reason is that std::string
+  // takes care of \0 during the initialization. In fact, if \0 is included
+  // at that time by developer by mistake, it will be considered a part of the
+  // string and will cause all sorts of strange bugs (e.g. an additional
+  // character will be printed to the stdout). Thus, unless `data` below is used
+  // as a raw C string, the \0 symbol should be ignored.
+  std::memcpy(data, result.wgsl.data(), result.wgsl.size());  // NOLINT
+  return result.wgsl.size();
 }
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
