@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f15d19_407418a2",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2855,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-23T11:03:29Z",
+      "side": 1,
+      "message": "We want to remove the type tracking from the WGSL parser (crbug.com/tint/888), so we\u0027ll probably end up replacing this with:\n\n if (t.IsIdentifier() \u0026\u0026 (peek_is(Token::Type::kParenLeft, 1) ||\n                          peek_is(Token::Type::kLessThan, 1)) {\n\nI don\u0027t want to hold this up, so no request for change right now.",
+      "range": {
+        "startLine": 2855,
+        "startChar": 34,
+        "endLine": 2855,
+        "endChar": 54
+      },
+      "revId": "f8d8635831706845fd588ff3afd6e615e4f0ee4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
