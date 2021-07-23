@@ -143,6 +143,7 @@ CliParams ParseCliParams(int* argc, char** argv) {
     }
 
     if (recognized_parameter) {
+      std::cout << "Argument processed by AST fuzzer: " << param << std::endl;
       // Remove the recognized parameter from the list of all parameters by
       // swapping it with the last one. This will suppress warnings in the
       // libFuzzer about unrecognized parameters. By default, libFuzzer thinks
@@ -151,6 +152,8 @@ CliParams ParseCliParams(int* argc, char** argv) {
       // ClusterFuzz.
       std::swap(argv[i], argv[*argc - 1]);
       *argc -= 1;
+    } else {
+      std::cout << "Argument passed on to libFuzzer: " << param << std::endl;
     }
   }
 
