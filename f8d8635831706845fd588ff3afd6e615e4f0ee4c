@@ -70,6 +70,30 @@
       },
       "revId": "f8d8635831706845fd588ff3afd6e615e4f0ee4c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4badf8_9bf7be7c",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2855,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-23T12:50:07Z",
+      "side": 1,
+      "message": "Right okay, the fundamental types are separate tokens. Gross.\nThanks for the explanation. Leave as is then.",
+      "parentUuid": "c8bedd43_b912a738",
+      "range": {
+        "startLine": 2855,
+        "startChar": 34,
+        "endLine": 2855,
+        "endChar": 54
+      },
+      "revId": "f8d8635831706845fd588ff3afd6e615e4f0ee4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
