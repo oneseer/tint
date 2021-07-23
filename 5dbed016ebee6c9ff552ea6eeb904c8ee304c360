@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ab6bfe_018fae6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-23T22:51:25Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "5dbed016ebee6c9ff552ea6eeb904c8ee304c360",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fbe3027_668baa75",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-23T22:51:25Z",
+      "side": 1,
+      "message": "Ah, makes more sense!",
+      "revId": "5dbed016ebee6c9ff552ea6eeb904c8ee304c360",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
