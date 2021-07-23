@@ -144,6 +144,23 @@
       },
       "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096277be_5603f60b",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002801
+      },
+      "writtenOn": "2021-07-23T15:07:44Z",
+      "side": 1,
+      "message": "IIRC your parser accepts things like `0x123.Ep1` and there are no tests for that",
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
