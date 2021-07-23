@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0a89491_be63faef",
+        "filename": "fuzzers/tint_regex_fuzzer/CMakeLists.txt",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-23T14:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66c5dc21_552c9e00",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "608b7f91aac2eced54ca76b205049637167c814c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0b7fd3a_718ce80f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-23T08:35:43Z",
       "side": 1,
       "message": "You can use `size_t` here directly to get rid of those casts.",
+      "range": {
+        "startLine": 46,
+        "startChar": 32,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "608b7f91aac2eced54ca76b205049637167c814c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f993f297_a73d7cef",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-23T14:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0b7fd3a_718ce80f",
       "range": {
         "startLine": 46,
         "startChar": 32,
@@ -81,6 +129,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3954a203_3fc2c230",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-23T14:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b79eff9_ec975836",
+      "revId": "608b7f91aac2eced54ca76b205049637167c814c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddd3a303_581c57c0",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-07-23T08:35:43Z",
       "side": 1,
       "message": "C strings have a special layout. For example, a string \"abc\" is represented as \"abc\\0\" where \"\\0\" is a single byte equals to 0. It\u0027s used to represent the end of the string and allows us to determine its size. Since C++ aims to be backward compatible with C, strings in C++ are also using \"\\0\" delimiter. Thus, when copying a string, you need to copy \"\\0\" as well. Thus, this should be `init_program.size() + 1` (you can check the AST fuzzer for an example).",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 25
+      },
+      "revId": "608b7f91aac2eced54ca76b205049637167c814c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5b2257_14956996",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-23T14:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddd3a303_581c57c0",
       "range": {
         "startLine": 97,
         "startChar": 6,
@@ -121,6 +211,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e56b214_32beb8b4",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-23T14:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3276e4cb_7c785e8b",
+      "revId": "608b7f91aac2eced54ca76b205049637167c814c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9b2fa3a_87987838",
@@ -134,6 +242,30 @@
       "writtenOn": "2021-07-23T08:35:43Z",
       "side": 1,
       "message": "Using a pointer would adhere more to the Google\u0027s C++ style guide.",
+      "range": {
+        "startLine": 62,
+        "startChar": 39,
+        "endLine": 62,
+        "endChar": 40
+      },
+      "revId": "608b7f91aac2eced54ca76b205049637167c814c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8fb42d_e20d392a",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-23T14:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9b2fa3a_87987838",
       "range": {
         "startLine": 62,
         "startChar": 39,
