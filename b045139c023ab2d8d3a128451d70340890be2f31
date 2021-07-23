@@ -51,6 +51,24 @@
       "parentUuid": "bd22d3d8_12b322ca",
       "revId": "b045139c023ab2d8d3a128451d70340890be2f31",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69fe1031_75a8a5c0",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1932,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-23T17:05:32Z",
+      "side": 1,
+      "message": "Done: https://dawn-review.googlesource.com/c/tint/+/59448",
+      "parentUuid": "bab707f3_48fcb4c6",
+      "revId": "b045139c023ab2d8d3a128451d70340890be2f31",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
