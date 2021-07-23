@@ -2313,39 +2313,17 @@ bool Resolver::ArrayAccessor(ast::ArrayAccessorExpression* expr) {
   }
 
   auto* res = TypeOf(expr->array());
-  auto* parent_type = res->UnwrapRef();
+  auto* object_type = res->UnwrapRef();
   const sem::Type* ret = nullptr;
-  if (auto* arr = parent_type->As<sem::Array>()) {
+  if (auto* arr = object_type->As<sem::Array>()) {
     ret = arr->ElemType();
-  } else if (auto* vec = parent_type->As<sem::Vector>()) {
+  } else if (auto* vec = object_type->As<sem::Vector>()) {
     ret = vec->type();
-  } else if (auto* mat = parent_type->As<sem::Matrix>()) {
+  } else if (auto* mat = object_type->As<sem::Matrix>()) {
     ret = builder_->create<sem::Vector>(mat->type(), mat->rows());
   } else {
-    AddError("invalid parent type (" + parent_type->type_name() +
-                 ") in array accessor",
-             expr->source());
+    AddError("can not index type '" + TypeNameOf(expr) + "'", expr->source());
     return false;
-  }
-
-  if (!TypeOf(idx)->UnwrapRef()->IsAnyOf<sem::I32, sem::U32>()) {
-    AddError("index must be of type 'i32' or 'u32', found: '" +
-                 TypeNameOf(idx) + "'",
-             idx->source());
-    return false;
-  }
-
-  if (parent_type->Is<sem::Array>() || parent_type->Is<sem::Matrix>()) {
-    if (!res->Is<sem::Reference>()) {
-      // TODO(bclayton): expand this to allow any const_expr expression
-      // https://github.com/gpuweb/gpuweb/issues/1272
-      auto* scalar = idx->As<ast::ScalarConstructorExpression>();
-      if (!scalar || !scalar->literal()->As<ast::IntLiteral>()) {
-        AddError("index must be signed or unsigned integer literal",
-                 idx->source());
-        return false;
-      }
-    }
   }
 
   // If we're extracting from a reference, we return a reference.
@@ -2354,6 +2332,51 @@ bool Resolver::ArrayAccessor(ast::ArrayAccessorExpression* expr) {
                                            ref->Access());
   }
   SetExprInfo(expr, ret);
+
+  return ValidateArrayAccessor(expr);
+}
+
+bool Resolver::ValidateArrayAccessor(const ast::ArrayAccessorExpression* expr) {
+  auto* object_ty = TypeOf(expr->array());
+  auto* index_ty = TypeOf(expr->idx_expr());
+
+  if (!index_ty->UnwrapRef()->IsAnyOf<sem::I32, sem::U32>()) {
+    AddError("index must be of type 'i32' or 'u32', found: '" +
+                 TypeNameOf(expr->idx_expr()) + "'",
+             expr->idx_expr()->source());
+    return false;
+  }
+
+  if (object_ty->UnwrapRef()->IsAnyOf<sem::Array, sem::Matrix>()) {
+    if (!TypeOf(expr)->Is<sem::Reference>()) {
+      // TODO(bclayton): expand this to allow any const_expr expression
+      // https://github.com/gpuweb/gpuweb/issues/1272
+      auto* scalar = expr->idx_expr()->As<ast::ScalarConstructorExpression>();
+      if (!scalar || !scalar->literal()->As<ast::IntLiteral>()) {
+        AddError("index must be signed or unsigned integer literal",
+                 expr->idx_expr()->source());
+        return false;
+      }
+    }
+  }
+
+  if (auto* object_ref = object_ty->As<sem::Reference>()) {
+    if (current_expr_is_lhs_of_assignment_ &&
+        (object_ref->StorageClass() == ast::StorageClass::kPrivate ||
+         object_ref->StorageClass() == ast::StorageClass::kFunction) &&
+        object_ref->StoreType()->Is<sem::Array>() &&
+        expr->idx_expr()->Is<ast::MemberAccessorExpression>() &&
+        !ConstantValueOf(expr->idx_expr()).IsValid()) {
+      // Dynamic index of an array in a structure.
+      // FXC cannot cope with this.
+      AddError(
+          R"(FXC does not support assigning to a dynamically indexed array member of a private or function storage class structure.
+As a workaround consider moving the array out the structure and into a module-scope or function-scope array.
+See crbug.com/tint/998 for more information)",
+          expr->source());
+      return false;
+    }
+  }
 
   return true;
 }
@@ -4251,8 +4274,13 @@ bool Resolver::SwitchStatement(ast::SwitchStatement* stmt) {
 bool Resolver::Assignment(ast::AssignmentStatement* a) {
   Mark(a->lhs());
   Mark(a->rhs());
-
-  if (!Expression(a->lhs()) || !Expression(a->rhs())) {
+  {
+    TINT_SCOPED_ASSIGNMENT(current_expr_is_lhs_of_assignment_, true);
+    if (!Expression(a->lhs())) {
+      return false;
+    }
+  }
+  if (!Expression(a->rhs())) {
     return false;
   }
   return ValidateAssignment(a);

@@ -638,6 +638,7 @@ if(${TINT_BUILD_TESTS})
     resolver/decoration_validation_test.cc
     resolver/entry_point_validation_test.cc
     resolver/function_validation_test.cc
+    resolver/fxc_validation_test.cc
     resolver/host_shareable_validation_test.cc
     resolver/inferred_type_test.cc
     resolver/intrinsic_test.cc

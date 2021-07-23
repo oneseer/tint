@@ -1,21 +1,8 @@
 SKIP: FAILED
 
-cbuffer cbuffer_constants : register(b0, space1) {
-  uint4 constants[1];
-};
-
-RWByteAddressBuffer result : register(u1, space1);
-
-struct S {
-  uint data[3];
-};
-
-static S s = (S)0;
-
-[numthreads(1, 1, 1)]
-void main() {
-  s.data[constants[0].x] = 0u;
-  return;
-}
-C:\src\tint\test\Shader@0x000002B2827B9810(15,3-24): error X3500: array reference cannot be used as an l-value; not natively addressable
+bug/tint/998.wgsl:18:9 error: FXC does not support assigning to a dynamically indexed array member of a private or function storage class structure.
+As a workaround consider moving the array out the structure and into a module-scope or function-scope array.
+See crbug.com/tint/998 for more information
+  s.data[constants.zero] = 0u;
+        ^
 
