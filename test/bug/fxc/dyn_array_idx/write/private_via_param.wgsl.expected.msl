@@ -1,27 +1,8 @@
-#include <metal_stdlib>
+SKIP: FAILED
 
-using namespace metal;
-struct UBO {
-  /* 0x0000 */ int dynamic_idx;
-};
-struct tint_array_wrapper {
-  int arr[64];
-};
-struct S {
-  tint_array_wrapper data;
-};
-struct Result {
-  /* 0x0000 */ int out;
-};
-
-void x(constant UBO& ubo, thread S* const p) {
-  (*(p)).data.arr[ubo.dynamic_idx] = 1;
-}
-
-kernel void f(constant UBO& ubo [[buffer(0)]], device Result& result [[buffer(1)]]) {
-  thread S tint_symbol = {};
-  x(ubo, &(tint_symbol));
-  result.out = tint_symbol.data.arr[3];
-  return;
-}
+bug/fxc/dyn_array_idx/write/private_via_param.wgsl:18:12 error: FXC does not support assigning to a dynamically indexed array member of a private or function storage class structure.
+As a workaround consider moving the array out the structure and into a module-scope or function-scope array.
+See crbug.com/tint/998 for more information
+  (*p).data[ubo.dynamic_idx] = 1;
+           ^
 

@@ -1,24 +1,8 @@
-[[block]]
-struct Constants {
-  zero : u32;
-};
+SKIP: FAILED
 
-[[group(1), binding(0)]] var<uniform> constants : Constants;
-
-[[block]]
-struct Result {
-  value : u32;
-};
-
-[[group(1), binding(1)]] var<storage, write> result : Result;
-
-struct S {
-  data : array<u32, 3>;
-};
-
-var<private> s : S;
-
-[[stage(compute), workgroup_size(1)]]
-fn main() {
+bug/tint/998.wgsl:18:9 error: FXC does not support assigning to a dynamically indexed array member of a private or function storage class structure.
+As a workaround consider moving the array out the structure and into a module-scope or function-scope array.
+See crbug.com/tint/998 for more information
   s.data[constants.zero] = 0u;
-}
+        ^
+

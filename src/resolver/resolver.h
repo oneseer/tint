@@ -272,6 +272,7 @@ class Resolver {
   // AST and Type validation methods
   // Each return true on success, false on failure.
   bool ValidateArray(const sem::Array* arr, const Source& source);
+  bool ValidateArrayAccessor(const ast::ArrayAccessorExpression* expr);
   bool ValidateArrayStrideDecoration(const ast::StrideDecoration* deco,
                                      uint32_t el_size,
                                      uint32_t el_align,
@@ -479,6 +480,7 @@ class Resolver {
   sem::Statement* current_statement_ = nullptr;
   sem::CompoundStatement* current_compound_statement_ = nullptr;
   sem::BlockStatement* current_block_ = nullptr;
+  bool current_expr_is_lhs_of_assignment_ = false;
   BlockAllocator<VariableInfo> variable_infos_;
   BlockAllocator<FunctionInfo> function_infos_;
 };

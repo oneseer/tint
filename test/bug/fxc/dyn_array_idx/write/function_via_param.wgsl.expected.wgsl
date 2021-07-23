@@ -1,28 +1,8 @@
-[[block]]
-struct UBO {
-  dynamic_idx : i32;
-};
+SKIP: FAILED
 
-[[group(0), binding(0)]] var<uniform> ubo : UBO;
+bug/fxc/dyn_array_idx/write/function_via_param.wgsl:16:12 error: FXC does not support assigning to a dynamically indexed array member of a private or function storage class structure.
+As a workaround consider moving the array out the structure and into a module-scope or function-scope array.
+See crbug.com/tint/998 for more information
+  (*p).data[ubo.dynamic_idx] = 1;
+           ^
 
-struct S {
-  data : array<i32, 64>;
-};
-
-[[block]]
-struct Result {
-  out : i32;
-};
-
-[[group(0), binding(1)]] var<storage, read_write> result : Result;
-
-fn x(p : ptr<function, S>) {
-  (*(p)).data[ubo.dynamic_idx] = 1;
-}
-
-[[stage(compute), workgroup_size(1)]]
-fn f() {
-  var s : S;
-  x(&(s));
-  result.out = s.data[3];
-}

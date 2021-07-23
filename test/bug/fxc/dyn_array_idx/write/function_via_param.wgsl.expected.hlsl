@@ -1,25 +1,8 @@
 SKIP: FAILED
 
-cbuffer cbuffer_ubo : register(b0, space0) {
-  uint4 ubo[1];
-};
-
-struct S {
-  int data[64];
-};
-
-RWByteAddressBuffer result : register(u1, space0);
-
-void x(inout S p) {
-  p.data[asint(ubo[0].x)] = 1;
-}
-
-[numthreads(1, 1, 1)]
-void f() {
-  S s = (S)0;
-  x(s);
-  result.Store(0u, asuint(s.data[3]));
-  return;
-}
-C:\src\tint\test\Shader@0x000002338E919910(12,3-25): error X3500: array reference cannot be used as an l-value; not natively addressable
+bug/fxc/dyn_array_idx/write/function_via_param.wgsl:16:12 error: FXC does not support assigning to a dynamically indexed array member of a private or function storage class structure.
+As a workaround consider moving the array out the structure and into a module-scope or function-scope array.
+See crbug.com/tint/998 for more information
+  (*p).data[ubo.dynamic_idx] = 1;
+           ^
 
