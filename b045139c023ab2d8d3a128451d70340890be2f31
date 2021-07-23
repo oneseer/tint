@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ef970f_4f4f3402",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-23T16:11:16Z",
+      "side": 1,
+      "message": "Great stuff, one nit. Not sure if we should wait for the spec PR to land before landing this or not.",
+      "revId": "b045139c023ab2d8d3a128451d70340890be2f31",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd22d3d8_12b322ca",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1932,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-23T16:11:16Z",
+      "side": 1,
+      "message": "Should set `name_printed \u003d false` at the start? Otherwise the caller has to do it.",
+      "revId": "b045139c023ab2d8d3a128451d70340890be2f31",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
