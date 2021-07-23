@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0682cf41_1b476a02",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-23T17:39:05Z",
+      "side": 1,
+      "message": "nit/FYI:  This will evaluate x and y multiple times.\nBut other parts of the flow make sure this is safe for now:\n- function calls that return a value always get their own let-declaration\n- same for memory accesses (loads)\n\nThere\u0027s a way to mark values as needing a let-decl (to ensure single evaluation only). See FindValuesNeedingNamedOrHoistedDefinition().\nI\u0027ve done that for other cases where I\u0027ve polyfilled, e.g. vector-insert.",
+      "revId": "81d4ed0d9c0e87962a46ee4cdec69adcb0247217",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
