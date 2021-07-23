@@ -35,6 +35,46 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9d1f69_9df0fad4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002801
+      },
+      "writtenOn": "2021-07-23T15:05:18Z",
+      "side": 1,
+      "message": "General logic seems ok to me.",
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60fd1f44_f069cdcf",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002801
+      },
+      "writtenOn": "2021-07-23T15:05:18Z",
+      "side": 1,
+      "message": "I would probably go with `0xA` only because it makes it VERY obvious. Although I\u0027m sure everyone has seen this kind of code before anyway :)",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b1c01b1_d5e29746",
@@ -72,6 +112,30 @@
       "side": 1,
       "message": "Yes, it scopes `mantissa_next_bit` to the body of the lambda, and makes it mutable.\n\nThis is not very complex. In C++14, we gained the ability to assign to lambda variables in the capture field, which basically adds data members to the generated function object. Lambdas are const by default, so if you want to modify these variables, you make the lambda mutable.\n\nIMHO, programmers should be comfortable with C++14 features by now.",
       "parentUuid": "5b1c01b1_d5e29746",
+      "range": {
+        "startLine": 282,
+        "startChar": 10,
+        "endLine": 282,
+        "endChar": 39
+      },
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d60ac2f_665cb75e",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1002801
+      },
+      "writtenOn": "2021-07-23T15:05:18Z",
+      "side": 1,
+      "message": "So my 2c on this (as Ben asked me to take a look at the CL in general). \nThe mutable keyword in C++ should only be used very rarely. And all uses should be VERY carefully vetted.\n\nSpecifically, general guidance is if the object in question remains \"logically constant\", the mutable may be appropriate. E.g. for memoizing results. In this case, it is not being used in that way, so I would personally discourage it.",
+      "parentUuid": "682643a7_d9f5e531",
       "range": {
         "startLine": 282,
         "startChar": 10,
