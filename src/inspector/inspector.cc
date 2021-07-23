@@ -154,20 +154,37 @@ std::vector<EntryPoint> Inspector::GetEntryPoints() {
     }
 
     for (auto* param : sem->Parameters()) {
+      bool hasBuiltin = false;
       AddEntryPointInOutVariables(
           program_->Symbols().NameFor(param->Declaration()->symbol()),
           param->Type(), param->Declaration()->decorations(),
-          entry_point.input_variables);
+          entry_point.input_variables, &hasBuiltin);
+
+      if (hasBuiltin) {
+        entry_point.input_position_used |=
+            ContainsBuiltin(ast::Builtin::kPosition, param->Type(),
+                            param->Declaration()->decorations());
+        entry_point.front_facing_used |=
+            ContainsBuiltin(ast::Builtin::kFrontFacing, param->Type(),
+                            param->Declaration()->decorations());
+        entry_point.sample_index_used |=
+            ContainsBuiltin(ast::Builtin::kSampleIndex, param->Type(),
+                            param->Declaration()->decorations());
+      }
     }
 
     if (!sem->ReturnType()->Is<sem::Void>()) {
+      bool hasBuiltin = false;
       AddEntryPointInOutVariables("<retval>", sem->ReturnType(),
                                   func->return_type_decorations(),
-                                  entry_point.output_variables);
-    }
+                                  entry_point.output_variables, &hasBuiltin);
 
-    entry_point.sample_mask_used = ContainsSampleMaskBuiltin(
-        sem->ReturnType(), func->return_type_decorations());
+      if (hasBuiltin) {
+        entry_point.sample_mask_used =
+            ContainsBuiltin(ast::Builtin::kSampleMask, sem->ReturnType(),
+                            func->return_type_decorations());
+      }
+    }
 
     for (auto* var : sem->ReferencedModuleVariables()) {
       auto* decl = var->Declaration();
@@ -581,9 +598,11 @@ void Inspector::AddEntryPointInOutVariables(
     std::string name,
     sem::Type* type,
     const ast::DecorationList& decorations,
-    std::vector<StageVariable>& variables) const {
+    std::vector<StageVariable>& variables,
+    bool* hasBuiltin) const {
   // Skip builtins.
   if (ast::HasDecoration<ast::BuiltinDecoration>(decorations)) {
+    *hasBuiltin = true;
     return;
   }
 
@@ -595,7 +614,8 @@ void Inspector::AddEntryPointInOutVariables(
       AddEntryPointInOutVariables(
           name + "." +
               program_->Symbols().NameFor(member->Declaration()->symbol()),
-          member->Type(), member->Declaration()->decorations(), variables);
+          member->Type(), member->Declaration()->decorations(), variables,
+          hasBuiltin);
     }
     return;
   }
@@ -617,27 +637,29 @@ void Inspector::AddEntryPointInOutVariables(
       CalculateInterpolationData(type, decorations);
 
   variables.push_back(stage_variable);
+  *hasBuiltin = false;
 }
 
-bool Inspector::ContainsSampleMaskBuiltin(
-    sem::Type* type,
-    const ast::DecorationList& decorations) const {
+bool Inspector::ContainsBuiltin(ast::Builtin builtin,
+                                sem::Type* type,
+                                const ast::DecorationList& decorations) const {
   auto* unwrapped_type = type->UnwrapRef();
 
   if (auto* struct_ty = unwrapped_type->As<sem::Struct>()) {
     // Recurse into members.
     for (auto* member : struct_ty->Members()) {
-      if (ContainsSampleMaskBuiltin(member->Type(),
-                                    member->Declaration()->decorations())) {
+      if (ContainsBuiltin(builtin, member->Type(),
+                          member->Declaration()->decorations())) {
         return true;
       }
     }
     return false;
   }
 
-  // Base case: check for [[builtin(sample_mask)]]
-  auto* builtin = ast::GetDecoration<ast::BuiltinDecoration>(decorations);
-  if (!builtin || builtin->value() != ast::Builtin::kSampleMask) {
+  // Base case: check for builtin
+  auto* builtinDeclaration =
+      ast::GetDecoration<ast::BuiltinDecoration>(decorations);
+  if (!builtinDeclaration || builtinDeclaration->value() != builtin) {
     return false;
   }
 
