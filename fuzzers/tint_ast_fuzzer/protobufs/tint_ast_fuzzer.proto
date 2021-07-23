@@ -37,6 +37,17 @@ message MutatorState {
   MutationSequence mutation_sequence = 2;
 }
 
+message MutationChangeExpressionOperators {
+  // This transformation changes the operator of a binary expression
+  // with a new one of the same operator type category.
+
+  // The id of a binary expression in the AST.
+  uint32 expression_id = 1;
+
+  // The binary operator type.
+  ast::BinaryOp new_binary_op = 2;
+}
+
 message MutationReplaceIdentifier {
   // This transformation replaces a use of one variable with another.
 
