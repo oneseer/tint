@@ -22,6 +22,30 @@
       },
       "revId": "f8d8635831706845fd588ff3afd6e615e4f0ee4c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e57c6e_5045233e",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2855,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-23T12:29:19Z",
+      "side": 1,
+      "message": "The reason I changed the condition from your code is that it fails for type constructors such as: i32(), ...\n\ninput:\nlet a \u003d i32();\noutput:\ntemp.wgsl:1:9 error: unable to parse const_expr\nlet a \u003d i32();\n        ^^^",
+      "parentUuid": "d1f15d19_407418a2",
+      "range": {
+        "startLine": 2855,
+        "startChar": 34,
+        "endLine": 2855,
+        "endChar": 54
+      },
+      "revId": "f8d8635831706845fd588ff3afd6e615e4f0ee4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
