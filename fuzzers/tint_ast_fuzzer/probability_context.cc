@@ -19,6 +19,7 @@ namespace fuzzers {
 namespace ast_fuzzer {
 namespace {
 
+//const std::pair<uint32_t, uint32_t> kChanceOfChangingExpressionOperators = {30, 70};
 const std::pair<uint32_t, uint32_t> kChanceOfReplacingIdentifiers = {30, 70};
 
 }  // namespace
