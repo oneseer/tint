@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc0ac5d_71daed9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-23T10:50:33Z",
+      "side": 1,
+      "message": "Thank you! I wasn\u0027t expecting you to do this, I was about to do this myself. Much appreciated!",
+      "revId": "81b03f2efbaded8246ab06b8ba69af4fbc19831d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
