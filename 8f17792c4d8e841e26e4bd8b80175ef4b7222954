@@ -75,6 +75,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23406982_3daaf6de",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-23T19:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60fd1f44_f069cdcf",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "681348f0_23660334",
@@ -229,6 +253,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37beeaaa_4242ff26",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-23T19:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba43a8de_2f3da66b",
+      "range": {
+        "startLine": 282,
+        "startChar": 10,
+        "endLine": 282,
+        "endChar": 39
+      },
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc1ef25b_e04490e3",
@@ -276,6 +324,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d209a0_e01b7698",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-23T19:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cfb205d_4279ce71",
+      "range": {
+        "startLine": 302,
+        "startChar": 6,
+        "endLine": 302,
+        "endChar": 40
+      },
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21dc2430_cdab4196",
@@ -311,6 +383,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8356f611_936ea758",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-23T19:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef2a5aea_a0345827",
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0fe06d6_0ecc7f99",
@@ -324,6 +414,24 @@
       "writtenOn": "2021-07-23T16:04:38Z",
       "side": 1,
       "message": "Can simplify this as above.\n   set_next_mantissa_bit_to( 1 \u003d\u003d 1 \u0026 (nibble \u003e\u003e i));\n   \n or similar.",
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b305ee4_3cedbb53",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-23T19:38:43Z",
+      "side": 1,
+      "message": "Had to rework this code to handle denormal values properly.",
+      "parentUuid": "a0fe06d6_0ecc7f99",
       "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -359,6 +467,24 @@
       "side": 1,
       "message": "Was news to me too. Found about more about it in this easy-to-read paper on floats: https://www.ias.ac.in/article/fulltext/reso/021/01/0011-0030",
       "parentUuid": "254f786e_6f42a29a",
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d35385_f432ac01",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-23T19:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e4d7559_18d7555c",
       "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -412,6 +538,24 @@
       "side": 1,
       "message": "Right. I came looking for a case to exercise having a nontrivial first integer nibble, and subsequent nibbles.  Because the way I read the code, it drops the first nibble.",
       "parentUuid": "f5fba00b_af1c7bf3",
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca93fbd_6336f41b",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-23T19:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f07c1331_22601221",
       "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
