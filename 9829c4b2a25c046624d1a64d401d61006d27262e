@@ -16,6 +16,52 @@
       "message": "PTAL, based off of https://dawn-review.googlesource.com/c/tint/+/59202",
       "revId": "9829c4b2a25c046624d1a64d401d61006d27262e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0b92908_1d389dc0",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-23T11:13:48Z",
+      "side": 1,
+      "message": "If you switch GetOriginatingResources() back to using a template for the callback, use `auto` here. Not going via std::function can be far more efficient.",
+      "range": {
+        "startLine": 819,
+        "startChar": 4,
+        "endLine": 819,
+        "endChar": 66
+      },
+      "revId": "9829c4b2a25c046624d1a64d401d61006d27262e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "680c6633_f26337b9",
+        "filename": "src/program.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-23T11:13:48Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is worth pulling out to Program. It\u0027s pretty bespoke logic, only has one usage, and is a template, so you need to instantiate it for each size of N. As the instantiation is not visible in the header, this is causing a warning, and making the presubmits fail. If we find another use for this, we can find a common home for it.\n\nI\u0027d put it back into Inspector, and use a typename for the function (the compiler can do a better job without forcing it through a std::function). If you do use a template for the function, I\u0027d add something to the comments like:\n\n  @param `cb` is a callback function with the signature: `void(std::array\u003cconst sem::GlobalVariable*, N\u003e)`, which is invoked whenever a set of expressions are resolved to globals.",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 73
+      },
+      "revId": "9829c4b2a25c046624d1a64d401d61006d27262e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
