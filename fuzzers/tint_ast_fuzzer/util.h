@@ -99,6 +99,45 @@ std::vector<const sem::Variable*> GetAllVarsInScope(
   return result;
 }
 
+template <typename Pred>
+ast::BinaryOp GetBinaryOperatorFromIndex(uint32_t index) {
+  switch (index) {
+    case 1:
+      return ast::BinaryOp::kAdd;
+    case 2:
+      return ast::BinaryOp::kSubtract;
+    case 3:
+      return ast::BinaryOp::kMultiply;
+    case 4:
+      return ast::BinaryOp::kDivide;
+    case 5:
+      return ast::BinaryOp::kModulo;
+    case 6:
+      return ast::BinaryOp::kEqual;
+    case 7:
+      return ast::BinaryOp::kNotEqual;
+    case 8:
+      return ast::BinaryOp::kLessThan;
+    case 9:
+      return ast::BinaryOp::kLessThanEqual;
+    case 10:
+      return ast::BinaryOp::kGreaterThan;
+    case 11:
+      return ast::BinaryOp::kGreaterThanEqual;
+    case 12:
+      return ast::BinaryOp::kAnd;
+    case 13:
+      return ast::BinaryOp::kOr;
+    case 14:
+      return ast::BinaryOp::kXor;
+    case 15:
+      return ast::BinaryOp::kShiftLeft;
+    case 16:
+    default:
+      return ast::BinaryOp::kShiftRight;
+  }
+}
+
 }  // namespace util
 }  // namespace ast_fuzzer
 }  // namespace fuzzers
