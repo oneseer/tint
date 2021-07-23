@@ -34,7 +34,9 @@ set(LIBTINT_AST_FUZZER_SOURCES
         mt_rng.h
         mutation.h
         mutation_finder.h
+        mutation_finders/change_expression_operators.h
         mutation_finders/replace_identifiers.h
+        mutations/change_expression_operator.h
         mutations/replace_identifier.h
         mutator.h
         node_id_map.h
@@ -48,13 +50,15 @@ set(LIBTINT_AST_FUZZER_SOURCES ${LIBTINT_AST_FUZZER_SOURCES}
         mt_rng.cc
         mutation.cc
         mutation_finder.cc
+        mutation_finders/change_expression_operators.cc
         mutation_finders/replace_identifiers.cc
+        mutations/change_expression_operator.cc
         mutations/replace_identifier.cc
         mutator.cc
         node_id_map.cc
         probability_context.cc
         random_number_generator.cc
-        ${CMAKE_CURRENT_BINARY_DIR}/protobufs/tint_ast_fuzzer.pb.cc)
+        ${CMAKE_CURRENT_BINARY_DIR}/protobufs/tint_ast_fuzzer.pb.cc mutation_finders/change_expression_operators.h mutation_finders/change_expression_operators.cc)
 
 set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/protobufs/tint_ast_fuzzer.pb.cc PROPERTIES COMPILE_FLAGS -w)
 
