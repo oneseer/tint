@@ -161,6 +161,24 @@
       "message": "IIRC your parser accepts things like `0x123.Ep1` and there are no tests for that",
       "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5fba00b_af1c7bf3",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002801
+      },
+      "writtenOn": "2021-07-23T15:09:58Z",
+      "side": 1,
+      "message": "Also missing some tests for things like `0x0.4p1`",
+      "parentUuid": "096277be_5603f60b",
+      "revId": "8f17792c4d8e841e26e4bd8b80175ef4b7222954",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
