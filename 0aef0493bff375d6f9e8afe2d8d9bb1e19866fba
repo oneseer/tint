@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd747870_9c003e17",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3994,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-23T23:34:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca4fbb41_be539659",
+      "range": {
+        "startLine": 3993,
+        "startChar": 16,
+        "endLine": 3994,
+        "endChar": 73
+      },
+      "revId": "0aef0493bff375d6f9e8afe2d8d9bb1e19866fba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "133c4c5f_2de8f697",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-20T11:36:09Z",
       "side": 1,
       "message": "nit: Can be simplified to:\n\n using f32 \u003d ProgramBuilder::f32;\n \n builder_.MemberAccessor(builder_.Call(\"refract\",                               \n                                       builder_.vec2\u003cf32\u003e(incident.expr, 0.0f),\n                                       builder_.vec2\u003cf32\u003e(normal.expr, 0.0f),\n                                       eta.expr},\n                         \"x\")};",
+      "range": {
+        "startLine": 4033,
+        "startChar": 0,
+        "endLine": 4048,
+        "endChar": 31
+      },
+      "revId": "0aef0493bff375d6f9e8afe2d8d9bb1e19866fba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de4a977_3a545ddc",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4048,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-23T23:34:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "133c4c5f_2de8f697",
       "range": {
         "startLine": 4033,
         "startChar": 0,
