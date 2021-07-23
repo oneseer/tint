@@ -46,6 +46,30 @@
       },
       "revId": "f8d8635831706845fd588ff3afd6e615e4f0ee4c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8bedd43_b912a738",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2855,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-23T12:34:07Z",
+      "side": 1,
+      "message": "!t.IsIdentifier() -\u003e Includes all types like i32(), vec2\u003ci32\u003e(), ...\nget_type(t.to_str() -\u003e All user defined types",
+      "parentUuid": "38e57c6e_5045233e",
+      "range": {
+        "startLine": 2855,
+        "startChar": 34,
+        "endLine": 2855,
+        "endChar": 54
+      },
+      "revId": "f8d8635831706845fd588ff3afd6e615e4f0ee4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
