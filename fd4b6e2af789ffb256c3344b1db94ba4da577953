@@ -33,6 +33,23 @@
       "message": "It seems this should be documented as errata at the WGSL spec level?\nThat the feature is non-portable for now?",
       "revId": "fd4b6e2af789ffb256c3344b1db94ba4da577953",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa2d35e_5cbdb490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-25T06:42:53Z",
+      "side": 1,
+      "message": "After giving this some thought, this is likely to error in situations where FXC can actually handle the index:\n* For loops with static bounds.\n* Function calls with literal arguments.\n\nFixing these is doable, but is too big a change to make so close to OT. I\u0027ll try and improve the error in Dawn instead (which would limit the error reporting to Windows).",
+      "revId": "fd4b6e2af789ffb256c3344b1db94ba4da577953",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
