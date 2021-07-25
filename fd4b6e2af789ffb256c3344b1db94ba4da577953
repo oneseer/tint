@@ -50,6 +50,23 @@
       "message": "After giving this some thought, this is likely to error in situations where FXC can actually handle the index:\n* For loops with static bounds.\n* Function calls with literal arguments.\n\nFixing these is doable, but is too big a change to make so close to OT. I\u0027ll try and improve the error in Dawn instead (which would limit the error reporting to Windows).",
       "revId": "fd4b6e2af789ffb256c3344b1db94ba4da577953",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a040909a_4ceaaaa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-07-25T16:46:35Z",
+      "side": 1,
+      "message": "Clarifying the error sounds good. Bonus point if we are able to detect the FXC error code to better explain to developers what the error is.",
+      "revId": "fd4b6e2af789ffb256c3344b1db94ba4da577953",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
