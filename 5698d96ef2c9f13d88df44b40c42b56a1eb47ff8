@@ -16,6 +16,184 @@
       "message": "PTAL! I stumbled upon it trying to roll Tint in Skia and it seemed easy enough to fix.\n\nThe other one is MatrixInverse and will be more annoying to implement :)",
       "revId": "5698d96ef2c9f13d88df44b40c42b56a1eb47ff8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "480a99d1_7ff220ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-25T20:10:57Z",
+      "side": 1,
+      "message": "Good effort!\n\nI\u0027d also suggest adding a couple of end to end tests:\n* test/intrinsics/radians.spvasm\n* test/intrinsics/degrees.spvasm\n\nYou could just dump the spirv from the unit tests in there, then run:\n\n  ./test/test-all.sh \u003cpath-to-tint-exe\u003e --generate-expected --filter intrinsics/*.spvasm\n\nAnd it should generate the expected files. When you put this up for review, kokoro will validate that the generated HLSL and MSL is good.",
+      "revId": "5698d96ef2c9f13d88df44b40c42b56a1eb47ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb620472_953fb895",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4074,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-25T20:10:57Z",
+      "side": 1,
+      "message": "src/reader/spirv/function.cc:4074:54: error: implicit conversion loses floating-point precision: \u0027double\u0027 to \u0027const float\u0027 [-Werror,-Wimplicit-float-conversion]\n      constexpr float kPiOver180 \u003d 3.141592653589793 / 180.0;\n                      ~~~~~~~~~~   ~~~~~~~~~~~~~~~~~~^~~~~~~",
+      "range": {
+        "startLine": 4074,
+        "startChar": 35,
+        "endLine": 4074,
+        "endChar": 61
+      },
+      "revId": "5698d96ef2c9f13d88df44b40c42b56a1eb47ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b31ab2_581d615a",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4077,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-25T20:10:57Z",
+      "side": 1,
+      "message": "`degrees.expr` - I think the compiler is using `TypedExpression::operator bool()` here, which is clearly not what you want (easy mistake, I should look at using some explict operator stuff to make this impossible).",
+      "range": {
+        "startLine": 4077,
+        "startChar": 43,
+        "endLine": 4077,
+        "endChar": 50
+      },
+      "revId": "5698d96ef2c9f13d88df44b40c42b56a1eb47ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f65936_ab78389b",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4081,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-25T20:10:57Z",
+      "side": 1,
+      "message": "degrees.expr",
+      "range": {
+        "startLine": 4081,
+        "startChar": 29,
+        "endLine": 4081,
+        "endChar": 36
+      },
+      "revId": "5698d96ef2c9f13d88df44b40c42b56a1eb47ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "523c9d18_4e6929c6",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4090,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-25T20:10:57Z",
+      "side": 1,
+      "message": "src/reader/spirv/function.cc:4090:42: error: implicit conversion loses floating-point precision: \u0027double\u0027 to \u0027const float\u0027 [-Werror,-Wimplicit-float-conversion]\n      constexpr float k180OverPi \u003d 180.0 / 3.141592653589793;\n                      ~~~~~~~~~~   ~~~~~~^~~~~~~~~~~~~~~~~~~",
+      "range": {
+        "startLine": 4090,
+        "startChar": 35,
+        "endLine": 4090,
+        "endChar": 61
+      },
+      "revId": "5698d96ef2c9f13d88df44b40c42b56a1eb47ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c9452a4_09c41c83",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4093,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-25T20:10:57Z",
+      "side": 1,
+      "message": "radians.expr",
+      "range": {
+        "startLine": 4093,
+        "startChar": 43,
+        "endLine": 4093,
+        "endChar": 50
+      },
+      "revId": "5698d96ef2c9f13d88df44b40c42b56a1eb47ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771d112a_00ea09f4",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4097,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-25T20:10:57Z",
+      "side": 1,
+      "message": "radians.expr",
+      "range": {
+        "startLine": 4097,
+        "startChar": 29,
+        "endLine": 4097,
+        "endChar": 36
+      },
+      "revId": "5698d96ef2c9f13d88df44b40c42b56a1eb47ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac679c56_a360ca48",
+        "filename": "src/reader/spirv/function_glsl_std_450_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-25T20:10:57Z",
+      "side": 1,
+      "message": "yup, definitely a bool.",
+      "range": {
+        "startLine": 2073,
+        "startChar": 34,
+        "endLine": 2073,
+        "endChar": 40
+      },
+      "revId": "5698d96ef2c9f13d88df44b40c42b56a1eb47ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
