@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8145668c_9072e217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-26T22:24:35Z",
+      "side": 1,
+      "message": "This is cool, but missing the case of matrices inside arrays (or multiple levels of them).\n",
+      "revId": "a6104129642e578b2394db47af69ddbfd1362171",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c05f1ef2_82934f52",
@@ -84,6 +101,40 @@
       "side": 1,
       "message": "Already had something similar just above, but done.",
       "parentUuid": "f8a276f1_6a21bac7",
+      "revId": "a6104129642e578b2394db47af69ddbfd1362171",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f2e240_3036ef91",
+        "filename": "src/transform/decompose_strided_matrix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-26T22:24:35Z",
+      "side": 1,
+      "message": "Also have to look inside arrays.\nIn GLSL-ish:\n\nuniform B { mat2x2 foo[12][13]; }\n\nThat\u0027s two levels of arrays of matrix, for example.",
+      "revId": "a6104129642e578b2394db47af69ddbfd1362171",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a73353_5c3b046c",
+        "filename": "src/transform/decompose_strided_matrix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-26T22:24:35Z",
+      "side": 1,
+      "message": "I think the conditions for replacement are that the LHS is a reference-to-matrix.\nIt\u0027s not that it\u0027s a struct member.",
       "revId": "a6104129642e578b2394db47af69ddbfd1362171",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
