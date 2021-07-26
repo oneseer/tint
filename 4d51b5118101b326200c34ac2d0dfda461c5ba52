@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af33fc65_b1c86264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-26T22:41:10Z",
+      "side": 1,
+      "message": "cc: jrprice is good. But I\u0027m confident this is good.  I anticipated exactly this issue a long time ago, which is why the weirdo rule is in the WGSL spec. (And it only looks so weird because they forced me to remove break-if and break-unless.)",
+      "revId": "4d51b5118101b326200c34ac2d0dfda461c5ba52",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
