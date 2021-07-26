@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82731a53_8a348626",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-26T14:36:02Z",
+      "side": 1,
+      "message": "I personally would rather us duplicate the function from spirv-tools, since it is just a simple message consumer, rather then introduce a reference to spirv-tools\u0027 internal build details. Unless there is something else being pulled in that I am missing.\n\nI would rather, in the future, have to fix a build failure from the message consumer API changing, than one from a missing symbol error in the internals of another library.",
+      "revId": "fba0e2ab7da5bf1ab40cddd3e33f166b3cbad8a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "694ccd37_c28f82b2",
@@ -84,6 +101,46 @@
         "startChar": 7,
         "endLine": 32,
         "endChar": 58
+      },
+      "revId": "fba0e2ab7da5bf1ab40cddd3e33f166b3cbad8a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b1dd675_2a7dbe7d",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-26T14:36:02Z",
+      "side": 1,
+      "message": "I would recommend replicating the functionality of CLIMessageConsumer here in a utility function, since it is a simple function.",
+      "revId": "fba0e2ab7da5bf1ab40cddd3e33f166b3cbad8a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c296689c_b959c77e",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-26T14:36:02Z",
+      "side": 1,
+      "message": "nit: validity",
+      "range": {
+        "startLine": 132,
+        "startChar": 41,
+        "endLine": 132,
+        "endChar": 48
       },
       "revId": "fba0e2ab7da5bf1ab40cddd3e33f166b3cbad8a2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
