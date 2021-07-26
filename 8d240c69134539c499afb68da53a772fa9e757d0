@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521586e3_69b4cb70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-26T22:02:13Z",
+      "side": 1,
+      "message": "I\u0027m surprised there\u0027s no bug for this. LGTM",
+      "revId": "8d240c69134539c499afb68da53a772fa9e757d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
