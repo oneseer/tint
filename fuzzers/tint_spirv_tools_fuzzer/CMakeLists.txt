@@ -20,7 +20,8 @@ set(FUZZER_SOURCES
         spirv_fuzz_mutator.cc
         spirv_opt_mutator.cc
         spirv_reduce_mutator.cc
-        util.cc)
+        util.cc
+        ${spirv-tools_SOURCE_DIR}/tools/util/cli_consumer.cpp)
 
 set(FUZZER_SOURCES ${FUZZER_SOURCES}
         cli.h
@@ -29,7 +30,8 @@ set(FUZZER_SOURCES ${FUZZER_SOURCES}
         spirv_fuzz_mutator.h
         spirv_opt_mutator.h
         spirv_reduce_mutator.h
-        util.h)
+        util.h
+        ${spirv-tools_SOURCE_DIR}/tools/util/cli_consumer.h)
 
 set(FUZZER_SOURCES ${FUZZER_SOURCES}
         ../tint_common_fuzzer.h
@@ -67,7 +69,8 @@ set(DEBUGGER_SOURCES
         spirv_fuzz_mutator.cc
         spirv_opt_mutator.cc
         spirv_reduce_mutator.cc
-        util.cc)
+        util.cc
+        ${spirv-tools_SOURCE_DIR}/tools/util/cli_consumer.cpp)
 
 set(DEBUGGER_SOURCES ${DEBUGGER_SOURCES}
         cli.h
@@ -75,7 +78,8 @@ set(DEBUGGER_SOURCES ${DEBUGGER_SOURCES}
         spirv_fuzz_mutator.h
         spirv_opt_mutator.h
         spirv_reduce_mutator.h
-        util.h)
+        util.h
+        ${spirv-tools_SOURCE_DIR}/tools/util/cli_consumer.h)
 
 configure_spirv_tools_fuzzer_target(tint_spirv_tools_mutator_debugger "${DEBUGGER_SOURCES}")
 target_compile_definitions(tint_spirv_tools_mutator_debugger PRIVATE TARGET_DEBUGGER)

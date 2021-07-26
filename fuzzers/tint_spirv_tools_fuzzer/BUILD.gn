@@ -29,6 +29,7 @@ if (build_with_chromium) {
       "${tint_spirv_tools_dir}/:spvtools_fuzz",
       "${tint_spirv_tools_dir}/:spvtools_opt",
       "${tint_spirv_tools_dir}/:spvtools_reduce",
+      "${tint_spirv_tools_dir}/:spvtools_util_cli_consumer",
       "//third_party/protobuf:protobuf_full",
     ]
 
