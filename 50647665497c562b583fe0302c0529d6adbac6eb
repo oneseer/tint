@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20c5703_97a89613",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-26T10:46:26Z",
+      "side": 1,
+      "message": "I\u0027d like to get these removed before OT, but there\u0027s currently a fair amount of usage in Dawn.",
+      "revId": "50647665497c562b583fe0302c0529d6adbac6eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
