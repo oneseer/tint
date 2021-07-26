@@ -22,6 +22,30 @@
       },
       "revId": "fba0e2ab7da5bf1ab40cddd3e33f166b3cbad8a2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c56118_66ab816a",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-07-26T08:44:21Z",
+      "side": 1,
+      "message": "It should in the short term. The only concern is that this isn\u0027t really part of the public API of SPIRV-Tools\u0027 BUILD.gn so it\u0027s a bit brittle. But our depending on the internal generated headers is even more brittle so it\u0027s probably fine.",
+      "parentUuid": "694ccd37_c28f82b2",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "fba0e2ab7da5bf1ab40cddd3e33f166b3cbad8a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
