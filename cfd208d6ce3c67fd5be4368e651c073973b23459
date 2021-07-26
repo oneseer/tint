@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "014e872d_8a10a2da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-07-26T20:06:51Z",
+      "side": 1,
+      "message": "FYI Austin, you might be able to use this tomorrow to port the multisample depth tests to not use texture_multisampled_2d\u003cf32\u003e",
+      "revId": "cfd208d6ce3c67fd5be4368e651c073973b23459",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdc229f6_5a2326e4",
