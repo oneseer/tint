@@ -35,6 +35,12 @@ class Module;
 
 }  // namespace ast
 
+namespace sem {
+
+class GlobalVariable;
+
+}  // namespace sem
+
 /// Program holds the AST, Type information and SymbolTable for a tint program.
 class Program {
  public:
