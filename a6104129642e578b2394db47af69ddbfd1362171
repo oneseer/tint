@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e526ea6_1029b7a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-26T22:04:58Z",
+      "side": 1,
+      "message": "Partial review.  Please add a spirv-reader case for the 2x2 case.",
+      "revId": "a6104129642e578b2394db47af69ddbfd1362171",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05f1ef2_82934f52",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-26T22:04:58Z",
+      "side": 1,
+      "message": "nit: \"decorations\"",
+      "revId": "a6104129642e578b2394db47af69ddbfd1362171",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a276f1_6a21bac7",
+        "filename": "src/reader/spirv/parser_impl_convert_member_decoration_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-26T22:04:58Z",
+      "side": 1,
+      "message": "Please test the 2x2 case.  That should trigger the codepath where 8 is acceptable.",
+      "revId": "a6104129642e578b2394db47af69ddbfd1362171",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
