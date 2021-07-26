@@ -54,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "73570207_73dec9c5",
+        "filename": "src/inspector/test_inspector_builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-26T21:56:09Z",
+      "side": 1,
+      "message": "Buffers would also work in this case. There\u0027s just other helpers that do slightly different things for those, so I didn\u0027t list them here.",
+      "parentUuid": "fdc229f6_5a2326e4",
+      "revId": "cfd208d6ce3c67fd5be4368e651c073973b23459",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d4867efa_9ca350f6",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 3
