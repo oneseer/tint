@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6720777_d37ff637",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-26T22:13:45Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 199,
+        "startChar": 40,
+        "endLine": 199,
+        "endChar": 50
+      },
+      "revId": "2d3b67d89a671d0f550a49b6b34bce2603de046d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3baa77a_f3a3b923",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-26T22:13:45Z",
+      "side": 1,
+      "message": "oh - I did not know this was a thing. Nice!",
+      "range": {
+        "startLine": 202,
+        "startChar": 7,
+        "endLine": 202,
+        "endChar": 13
+      },
+      "revId": "2d3b67d89a671d0f550a49b6b34bce2603de046d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
