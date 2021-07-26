@@ -16,6 +16,23 @@
       "message": "I\u0027d like to get these removed before OT, but there\u0027s currently a fair amount of usage in Dawn.",
       "revId": "50647665497c562b583fe0302c0529d6adbac6eb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02fb4444_0c2d908f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-07-26T11:44:21Z",
+      "side": 1,
+      "message": "LGTM, although I was hoping to not do the removal on the Dawn side for OT because that requires fixing a lot of stuff.",
+      "revId": "50647665497c562b583fe0302c0529d6adbac6eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
