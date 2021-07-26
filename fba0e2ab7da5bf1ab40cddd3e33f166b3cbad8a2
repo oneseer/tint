@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68cb1978_00e9997a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-07-26T09:25:12Z",
+      "side": 1,
+      "message": "LGTM. I guess we don\u0027t need to adjust the AST fuzzer since it already returns 0 if the shader is invalid.",
+      "revId": "fba0e2ab7da5bf1ab40cddd3e33f166b3cbad8a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "694ccd37_c28f82b2",
