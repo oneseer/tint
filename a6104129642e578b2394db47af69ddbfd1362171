@@ -140,6 +140,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3e325f3_841b0c29",
+        "filename": "src/transform/decompose_strided_matrix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-26T22:34:58Z",
+      "side": 1,
+      "message": "yes, you can.  It\u0027s a weird case.\nOk, to have as a followup.",
+      "parentUuid": "e5ec0b4e_5be9db50",
+      "revId": "a6104129642e578b2394db47af69ddbfd1362171",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80a73353_5c3b046c",
