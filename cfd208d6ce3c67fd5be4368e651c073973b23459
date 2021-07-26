@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d31a9efa_ab1115fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-26T19:12:31Z",
+      "side": 1,
+      "message": "This is great!",
+      "revId": "cfd208d6ce3c67fd5be4368e651c073973b23459",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc229f6_5a2326e4",
+        "filename": "src/inspector/test_inspector_builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-26T19:12:31Z",
+      "side": 1,
+      "message": "nit: In the nomenclature of WGSL, buffers are also resources.\nSuggest a comment saying how buffers are normally added via this API.\n(This is a test API, so the importance is less here.)",
+      "revId": "cfd208d6ce3c67fd5be4368e651c073973b23459",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4867efa_9ca350f6",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3051,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-26T19:12:31Z",
+      "side": 1,
+      "message": "I verified this parameterization syntax for Texture2DMS at \nhttps://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-to-type",
+      "revId": "cfd208d6ce3c67fd5be4368e651c073973b23459",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
