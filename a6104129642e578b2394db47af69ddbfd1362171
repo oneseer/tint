@@ -124,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5ec0b4e_5be9db50",
+        "filename": "src/transform/decompose_strided_matrix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-26T22:27:57Z",
+      "side": 1,
+      "message": "Can you have a MatrixStride decoration there?\nI think that will have to be done as a follow up. This change need to land to unblock rolls for skia.",
+      "parentUuid": "e2f2e240_3036ef91",
+      "revId": "a6104129642e578b2394db47af69ddbfd1362171",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80a73353_5c3b046c",
         "filename": "src/transform/decompose_strided_matrix.cc",
         "patchSetId": 1
@@ -135,6 +153,24 @@
       "writtenOn": "2021-07-26T22:24:35Z",
       "side": 1,
       "message": "I think the conditions for replacement are that the LHS is a reference-to-matrix.\nIt\u0027s not that it\u0027s a struct member.",
+      "revId": "a6104129642e578b2394db47af69ddbfd1362171",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da0353c_eea8a4ed",
+        "filename": "src/transform/decompose_strided_matrix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-26T22:27:57Z",
+      "side": 1,
+      "message": "reference-to-matrix does not give you enough context, as the stride is on the member, not the type.\nThe InlinePointerLets and Simplify transforms take care of the complexities here.",
+      "parentUuid": "80a73353_5c3b046c",
       "revId": "a6104129642e578b2394db47af69ddbfd1362171",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
