@@ -16,6 +16,24 @@
       "message": "Would be good to have an end-to-end test for this. If you\u0027re going to generate all of these in a SPIR-V dump later, then that\u0027s fine.",
       "revId": "04f0404633679319f3f7248799bf5d6e003152ac",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7fdbbf_0b8d821a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-26T14:17:08Z",
+      "side": 1,
+      "message": "That\u0027s my intent. I\u0027ve got a stack of updates in flight to make all the dumped unit tests valid for both Vulkan and WGSL.  That uncovered a few bugs, and this is one.  I have one left that I\u0027d like to actually fix first.",
+      "parentUuid": "da7757df_ab0a3503",
+      "revId": "04f0404633679319f3f7248799bf5d6e003152ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
