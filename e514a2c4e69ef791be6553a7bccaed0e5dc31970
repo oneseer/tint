@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f629c9_36a5c261",
+        "filename": "src/reader/spirv/function_memory_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-26T14:19:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1e910de_49c4838c",
+      "range": {
+        "startLine": 1203,
+        "startChar": 2,
+        "endLine": 1203,
+        "endChar": 93
+      },
+      "revId": "e514a2c4e69ef791be6553a7bccaed0e5dc31970",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb49cf55_d8243a7c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-25T06:39:30Z",
       "side": 1,
       "message": "src/reader/spirv/parser_impl_import_test.cc:118:  Lines should be \u003c\u003d 80 characters long  [whitespace/line_length] [2]\n Done processing src/reader/spirv/parser_impl_import_test.cc",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 93
+      },
+      "revId": "e514a2c4e69ef791be6553a7bccaed0e5dc31970",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d6749a_b4ef65bf",
+        "filename": "src/reader/spirv/parser_impl_import_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-26T14:19:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb49cf55_d8243a7c",
       "range": {
         "startLine": 118,
         "startChar": 0,
