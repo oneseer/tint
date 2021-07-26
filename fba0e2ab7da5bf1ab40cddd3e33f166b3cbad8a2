@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694ccd37_c28f82b2",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-26T08:40:53Z",
+      "side": 1,
+      "message": "Corentin - you\u0027ve been poking around in this space recently. Is this going to work without issue?",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "fba0e2ab7da5bf1ab40cddd3e33f166b3cbad8a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
