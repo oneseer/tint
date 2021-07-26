@@ -16,6 +16,57 @@
       "message": "Added gold file tests too.",
       "revId": "1593fa7f3bc8528d2552781d8a5694ec81b93956",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a770f73a_2fafd256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-26T09:11:12Z",
+      "side": 1,
+      "message": "Thank you for the changes! Looks great.",
+      "revId": "1593fa7f3bc8528d2552781d8a5694ec81b93956",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ddc441_5feda97f",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4072,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-26T09:11:12Z",
+      "side": 1,
+      "message": "We should check that the operand parsed correctly before continuing. These are a common case of null-dereferences found by the fuzzers:\n\n if (!degrees) {\n   return {};\n }\n \nI\u0027m acutely aware that the surrounding code is also missing this, so no worries about making another change. We can fix this up.",
+      "revId": "1593fa7f3bc8528d2552781d8a5694ec81b93956",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f70563_7e672636",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4088,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-26T09:11:12Z",
+      "side": 1,
+      "message": "Same here:\n\n if (!radians) {\n   return {};\n }",
+      "revId": "1593fa7f3bc8528d2552781d8a5694ec81b93956",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
