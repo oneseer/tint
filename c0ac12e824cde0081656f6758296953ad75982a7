@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8724ea_619611d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-27T13:04:10Z",
+      "side": 1,
+      "message": "-\u003e \"Add regex fuzzer\"",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c3f1a9e_90d03cde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-27T13:04:10Z",
+      "side": 1,
+      "message": "I think I mentioned this before, but: please read this article on recommendations for commit messages and follow them:\n\nhttps://chris.beams.io/posts/git-commit/\n\nLine wrap length is the issue.",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b02d51e_3b9c4114",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-27T13:04:10Z",
+      "side": 1,
+      "message": "This is getting close. It will need to be rebased - do let me know if you need help with how rebasing works in Gerrit.",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778a0560_641297a2",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-27T13:04:10Z",
+      "side": 1,
+      "message": "Please rebase your change. When you have rebased you\u0027ll see that the above `set` commands have been adapted to use a FORCE option - please do the same for these `set` commands.",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b4db1c3_69d589fd",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-27T13:04:10Z",
+      "side": 1,
+      "message": "Let\u0027s get rid of this whole `if` statement. We expect errors to occur very frequently since this fuzzer has a high probability of producing invalid code, so seeing the error messages provides no value.",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a74d54_76bdfe66",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-27T13:04:10Z",
+      "side": 1,
+      "message": "This comment is inaccurate: the function doesn\u0027t return a region. Please rewrite accordingly.",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f458a55_d711a17a",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-27T13:04:10Z",
+      "side": 1,
+      "message": "Could you use `[` and `)` to indicate whether these intervals include the particular indices?\n\nI *think* your implementation swaps `[idx1, idx2)` with `[idx3, idx4)` - i.e., the region from (and including) idx1 up to (but not including) idx2 with (etc.) - please check.",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1ccefd_4ea2daff",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-27T13:04:10Z",
+      "side": 1,
+      "message": "Space before `(` - several occurrences of this, please fix them all.",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e8dbfe_305b5346",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-27T13:04:10Z",
+      "side": 1,
+      "message": "The function doesn\u0027t take a set of delimiters - it takes a single delimiter.",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e999fce7_9ecd8c62",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-27T13:04:10Z",
+      "side": 1,
+      "message": "This is inaccurate: the function doesn\u0027t remove regions, and it doesn\u0027t swap delimiters. Rather, it swaps regions that are enclosed by delimiters. Please adapt accordingly.",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
