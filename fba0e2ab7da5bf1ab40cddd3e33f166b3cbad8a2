@@ -123,6 +123,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c055e1_bb957cf8",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-27T13:20:13Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "0b1dd675_2a7dbe7d",
+      "revId": "fba0e2ab7da5bf1ab40cddd3e33f166b3cbad8a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c296689c_b959c77e",
@@ -136,6 +154,30 @@
       "writtenOn": "2021-07-26T14:36:02Z",
       "side": 1,
       "message": "nit: validity",
+      "range": {
+        "startLine": 132,
+        "startChar": 41,
+        "endLine": 132,
+        "endChar": 48
+      },
+      "revId": "fba0e2ab7da5bf1ab40cddd3e33f166b3cbad8a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64754621_19897d6a",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-27T13:20:13Z",
+      "side": 1,
+      "message": "Fixed, thanks!",
+      "parentUuid": "c296689c_b959c77e",
       "range": {
         "startLine": 132,
         "startChar": 41,
