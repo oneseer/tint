@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cefb9c6c_f6faf0fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-27T17:21:47Z",
+      "side": 1,
+      "message": "From my point of view this is good to go.\n\nRyan, would you mind having a quick look? This is a new custom mutator that uses a bit of structural knowledge of WGSL syntax (the existence of ; as a delimiter). In future CLs Emiljano plans to add support for other semi-structure-aware changes.\n\nIf we get this in, I can work on gn rules to get it running in ClusterFuzz.",
+      "revId": "89041f85c84d110aff53bbecb059a3e69ad0572e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
