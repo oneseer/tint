@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e93fe1c_e25f9fd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-27T15:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b8724ea_619611d4",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c3f1a9e_90d03cde",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-07-27T13:04:10Z",
       "side": 1,
       "message": "I think I mentioned this before, but: please read this article on recommendations for commit messages and follow them:\n\nhttps://chris.beams.io/posts/git-commit/\n\nLine wrap length is the issue.",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd6b670_8ca6610b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-27T15:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c3f1a9e_90d03cde",
       "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0d65b4_7f7a227d",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-27T15:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "778a0560_641297a2",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b4db1c3_69d589fd",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-07-27T13:04:10Z",
       "side": 1,
       "message": "Let\u0027s get rid of this whole `if` statement. We expect errors to occur very frequently since this fuzzer has a high probability of producing invalid code, so seeing the error messages provides no value.",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e45c7683_ec944c78",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-27T15:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b4db1c3_69d589fd",
       "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -103,6 +175,42 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "040fbd1e_63d3a9ad",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-27T15:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a74d54_76bdfe66",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b974da64_faab6700",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-27T15:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a74d54_76bdfe66",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f458a55_d711a17a",
@@ -116,6 +224,24 @@
       "writtenOn": "2021-07-27T13:04:10Z",
       "side": 1,
       "message": "Could you use `[` and `)` to indicate whether these intervals include the particular indices?\n\nI *think* your implementation swaps `[idx1, idx2)` with `[idx3, idx4)` - i.e., the region from (and including) idx1 up to (but not including) idx2 with (etc.) - please check.",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d58ec7f_0e41cd4f",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-27T15:33:38Z",
+      "side": 1,
+      "message": "```std::string region_1 \u003d wgsl_code-\u003esubstr(idx1, idx2 - idx1 + 1);```\nBecause of the +1 in the above line, both the boundaries are included, so I think that the notation used is correct.",
+      "parentUuid": "2f458a55_d711a17a",
       "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -137,6 +263,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7148243_3fbb61c6",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-27T15:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b1ccefd_4ea2daff",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82e8dbfe_305b5346",
@@ -154,6 +298,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "791e7572_daa5de72",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-27T15:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82e8dbfe_305b5346",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e999fce7_9ecd8c62",
@@ -167,6 +329,24 @@
       "writtenOn": "2021-07-27T13:04:10Z",
       "side": 1,
       "message": "This is inaccurate: the function doesn\u0027t remove regions, and it doesn\u0027t swap delimiters. Rather, it swaps regions that are enclosed by delimiters. Please adapt accordingly.",
+      "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2918f714_25743fd1",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-27T15:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e999fce7_9ecd8c62",
       "revId": "c0ac12e824cde0081656f6758296953ad75982a7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
