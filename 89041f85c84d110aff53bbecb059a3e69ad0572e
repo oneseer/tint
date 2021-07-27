@@ -16,6 +16,80 @@
       "message": "From my point of view this is good to go.\n\nRyan, would you mind having a quick look? This is a new custom mutator that uses a bit of structural knowledge of WGSL syntax (the existence of ; as a delimiter). In future CLs Emiljano plans to add support for other semi-structure-aware changes.\n\nIf we get this in, I can work on gn rules to get it running in ClusterFuzz.",
       "revId": "89041f85c84d110aff53bbecb059a3e69ad0572e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17133886_30351691",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-27T18:49:06Z",
+      "side": 1,
+      "message": "As a starting for this fuzzing work this looks good, just a couple of nits that need fixing.\n\nThere is a significant amount of duplicated code between here and the ast fuzzer, things like random number generation and cli parsing. Could you please in a follow on CL take a stab at pulling out some of that common code out into a utility class/file?",
+      "revId": "89041f85c84d110aff53bbecb059a3e69ad0572e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7b7e18_8e4eb8fd",
+        "filename": "fuzzers/tint_regex_fuzzer/cli.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-27T18:49:06Z",
+      "side": 1,
+      "message": "nit: WGSL shader",
+      "range": {
+        "startLine": 30,
+        "startChar": 64,
+        "endLine": 30,
+        "endChar": 73
+      },
+      "revId": "89041f85c84d110aff53bbecb059a3e69ad0572e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e29b3b28_e978c3a6",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-27T18:49:06Z",
+      "side": 1,
+      "message": "The presubmit failure is due to this header missing a #ifdef guard. You need add the following here:\n\n#ifndef FUZZERS_TINT_REGEX_FUZZER_WGSL_MUTATOR_H_\n#define FUZZERS_TINT_REGEX_FUZZER_WGSL_MUTATOR_H_",
+      "revId": "89041f85c84d110aff53bbecb059a3e69ad0572e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41caa15c_696329d2",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-27T18:49:06Z",
+      "side": 1,
+      "message": "And this here:\n\n#endif  // FUZZERS_TINT_REGEX_FUZZER_WGSL_MUTATOR_H_",
+      "revId": "89041f85c84d110aff53bbecb059a3e69ad0572e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
