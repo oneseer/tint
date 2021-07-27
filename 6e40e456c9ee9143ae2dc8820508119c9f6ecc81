@@ -39,6 +39,30 @@
       },
       "revId": "6e40e456c9ee9143ae2dc8820508119c9f6ecc81",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d912f77_fed411d2",
+        "filename": "src/transform/vertex_pulling.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-07-27T06:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcb70c43_ef8dc931",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 38
+      },
+      "revId": "6e40e456c9ee9143ae2dc8820508119c9f6ecc81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
