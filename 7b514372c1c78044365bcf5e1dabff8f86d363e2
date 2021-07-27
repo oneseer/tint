@@ -33,6 +33,24 @@
       "message": "LGTM, but we still need WG consensus before landing",
       "revId": "7b514372c1c78044365bcf5e1dabff8f86d363e2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a41f96_90c27233",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-27T15:33:56Z",
+      "side": 1,
+      "message": "Spec change has now landed via https://github.com/gpuweb/gpuweb/pull/1983",
+      "parentUuid": "a5074ec7_edc8dce0",
+      "revId": "7b514372c1c78044365bcf5e1dabff8f86d363e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
