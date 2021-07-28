@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8dbf95a_4db20cb3",
+        "filename": "fuzzers/tint_ast_fuzzer/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30916072_9cfed3c0",
+      "range": {
+        "startLine": 61,
+        "startChar": 68,
+        "endLine": 61,
+        "endChar": 162
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d446b04_6061098e",
@@ -75,6 +99,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d88df1c_aeafe310",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/change_expression_operators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d446b04_6061098e",
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7db1765_68677b78",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-07-27T17:50:58Z",
       "side": 1,
       "message": "I\u0027d use `const auto\u0026` or `const std::vector\u003c...\u003e\u0026` here to avoid creating copies unnecessarily.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662d4e3a_a5e5c97c",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/change_expression_operators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7db1765_68677b78",
       "range": {
         "startLine": 48,
         "startChar": 4,
@@ -121,6 +187,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a05c4fd_6ff4710d",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c932b5a_4280cdff",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d3d04d8_b32bf6d5",
@@ -134,6 +224,30 @@
       "writtenOn": "2021-07-27T17:50:58Z",
       "side": 1,
       "message": "The compiler will complain that this parameter is not used. Just remove the parameter\u0027s name to suppress it.",
+      "range": {
+        "startLine": 91,
+        "startChar": 56,
+        "endLine": 91,
+        "endChar": 71
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375e49a7_4d1374d8",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d3d04d8_b32bf6d5",
       "range": {
         "startLine": 91,
         "startChar": 56,
@@ -167,6 +281,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35b09c3_08e286f3",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b57e62b1_ec207250",
+      "range": {
+        "startLine": 92,
+        "startChar": 32,
+        "endLine": 92,
+        "endChar": 77
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a1f9eda_cfad047f",
@@ -180,6 +318,30 @@
       "writtenOn": "2021-07-27T17:50:58Z",
       "side": 1,
       "message": "Clone context ... clones all nodes recursively. Thus, if we wan\u0027t to clone some node ourselves, we need to clone all its children as well. Thus, you need to clone `lhs` and `rhs` yourself (e.g. `clone_context-\u003eClone(expression_node-\u003elhs())`).",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 34
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3edf3ed9_96f67977",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a1f9eda_cfad047f",
       "range": {
         "startLine": 97,
         "startChar": 6,
@@ -213,6 +375,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3faf773a_07204530",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d5da836_26288461",
+      "range": {
+        "startLine": 35,
+        "startChar": 13,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25fed1d0_58485ed4",
@@ -226,6 +412,30 @@
       "writtenOn": "2021-07-27T17:50:58Z",
       "side": 1,
       "message": "A description like \"The id of the `ast::BinaryExpression` instance\" would be better.",
+      "range": {
+        "startLine": 35,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b66cfcd_0e170c6f",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "25fed1d0_58485ed4",
       "range": {
         "startLine": 35,
         "startChar": 28,
@@ -259,6 +469,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab052c9_02e08d17",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe10838_6f6ef245",
+      "range": {
+        "startLine": 37,
+        "startChar": 29,
+        "endLine": 37,
+        "endChar": 76
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c198b39f_9cfb0859",
@@ -272,6 +506,30 @@
       "writtenOn": "2021-07-27T17:50:58Z",
       "side": 1,
       "message": "I suppose it should be an `ast::BinaryExpression` as well.",
+      "range": {
+        "startLine": 44,
+        "startChar": 40,
+        "endLine": 44,
+        "endChar": 55
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0670f485_8d31492e",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c198b39f_9cfb0859",
       "range": {
         "startLine": 44,
         "startChar": 40,
@@ -305,6 +563,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60def4a4_42a8dc4d",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "855b7759_c00085b7",
+      "range": {
+        "startLine": 46,
+        "startChar": 58,
+        "endLine": 46,
+        "endChar": 59
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c563226_320ccf9e",
@@ -318,6 +600,30 @@
       "writtenOn": "2021-07-27T17:50:58Z",
       "side": 1,
       "message": "- \"The new binary operator may not be one of `%` or `/`\" might be a better description.\n- I see why you don\u0027t allow these operators but I think we should be OK using them. We won\u0027t experience division by zero since we don\u0027t execute mutated shaders at the moment - we only compile them. I would suggest to remove this restriction for now and add a TODO comment to account for these operators in the future.",
+      "range": {
+        "startLine": 48,
+        "startChar": 48,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4725ec_8cd6ac78",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c563226_320ccf9e",
       "range": {
         "startLine": 48,
         "startChar": 48,
@@ -345,6 +651,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab36a92_5877dc02",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b16154d_7aaecf4e",
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b46908e1_593c663c",
@@ -358,6 +682,30 @@
       "writtenOn": "2021-07-27T17:50:58Z",
       "side": 1,
       "message": "Missing `.",
+      "range": {
+        "startLine": 58,
+        "startChar": 60,
+        "endLine": 58,
+        "endChar": 61
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c024bf23_e412572f",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b46908e1_593c663c",
       "range": {
         "startLine": 58,
         "startChar": 60,
@@ -391,6 +739,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb850b8_16ac8da1",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ea7e8a6_c63cf8cf",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 3
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca3c553_6b3ab63f",
@@ -404,6 +776,24 @@
       "writtenOn": "2021-07-27T17:50:58Z",
       "side": 1,
       "message": "Use doxygen style for documentation comments (similar to what we use everywhere else).",
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ab890b_0bf1bf23",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ca3c553_6b3ab63f",
       "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -425,6 +815,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab8c5d0_71232a1b",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d1b4c3c_2f411bde",
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52a40870_5dae9d7b",
@@ -442,6 +850,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59951c38_c35279fc",
+        "filename": "fuzzers/tint_ast_fuzzer/probability_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52a40870_5dae9d7b",
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e19eaae5_8d6c6d73",
@@ -455,6 +881,30 @@
       "writtenOn": "2021-07-27T17:50:58Z",
       "side": 1,
       "message": "Protobuf message fields have a limited set of types. You should use the `uint32` for this field.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "d5812679fc0bcb8daba0045b813c9b5711a6f292",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a77403_0b2ddd88",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-28T07:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e19eaae5_8d6c6d73",
       "range": {
         "startLine": 48,
         "startChar": 2,
