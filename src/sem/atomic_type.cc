@@ -46,6 +46,12 @@ uint32_t Atomic::Align() const {
   return subtype_->Align();
 }
 
+/// @returns true if constructible as per
+/// https://gpuweb.github.io/gpuweb/wgsl/#constructible-types
+bool Atomic::IsConstructible() const {
+  return false;
+}
+
 Atomic::Atomic(Atomic&&) = default;
 
 Atomic::~Atomic() = default;
