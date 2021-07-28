@@ -88,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb1a1d4_8691e984",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-28T18:54:39Z",
+      "side": 1,
+      "message": "In the end, this turned out even simpler. When promoting, just as_type to the element type, and we\u0027re done. The promotion happens implicitly.",
+      "parentUuid": "62e63bad_e573516c",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdafca1c_dd75e138",
@@ -101,6 +119,24 @@
       "writtenOn": "2021-07-28T15:35:10Z",
       "side": 1,
       "message": "nit: this could be const, if it\u0027s member initialized in the constructor.",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5569f79c_808bf1f7",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-28T18:54:39Z",
+      "side": 1,
+      "message": "Removed member.",
+      "parentUuid": "cdafca1c_dd75e138",
       "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
