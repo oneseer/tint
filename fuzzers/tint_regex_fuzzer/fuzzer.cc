@@ -23,6 +23,8 @@
 #include "src/reader/wgsl/parser.h"
 #include "src/writer/wgsl/generator.h"
 
+#define NUM_TRANSFORMATIONS 3
+
 namespace tint {
 namespace fuzzers {
 namespace regex_fuzzer {
@@ -45,8 +47,25 @@ extern "C" size_t LLVMFuzzerCustomMutator(uint8_t* data,
   std::mt19937 generator(seed);
   std::uniform_int_distribution<size_t> distribution(0, delimiters.size() - 1);
   size_t ind = distribution(generator);
+  std::uniform_int_distribution<size_t> distribution1(0,
+                                                      NUM_TRANSFORMATIONS - 1);
+  size_t function_num = distribution1(generator);
+  switch (function_num) {
+    case 0:
+      return SwapRandomIntervals(size, max_size, delimiters[ind], data,
+                                 &generator);
 
-  return FuzzEnclosedRegions(size, max_size, delimiters[ind], data, &generator);
+    case 1:
+      return DeleteRandomInterval(size, max_size, delimiters[ind], data,
+                                  &generator);
+
+    case 2:
+      return DuplicateRandomInterval(size, max_size, delimiters[ind], data,
+                                     &generator);
+
+    default:
+      return 0;
+  }
 }
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {

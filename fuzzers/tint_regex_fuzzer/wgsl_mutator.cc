@@ -65,13 +65,23 @@ void SwapIntervals(size_t idx1,
   wgsl_code->replace(idx1, region_1.size(), region_2);
 }
 
-size_t FuzzEnclosedRegions(size_t size,
+void DeleteInterval(size_t idx1, size_t idx2, std::string* wgsl_code) {
+  wgsl_code->erase(idx1, idx2 - idx1 + 1);
+}
+
+void DuplicateInterval(size_t idx1,
+                       size_t idx2,
+                       size_t idx3,
+                       std::string* wgsl_code) {
+  std::string region = wgsl_code->substr(idx1, idx2 - idx1 + 1);
+  wgsl_code->insert(idx3 + 1, region);
+}
+size_t SwapRandomIntervals(size_t size,
                            size_t max_size,
                            const std::string& delimiter,
                            uint8_t* wgsl_code,
                            std::mt19937* generator) {
   std::string init_program(wgsl_code, wgsl_code + size);
-
   std::vector<size_t> delimiter_positions =
       FindDelimiterIndices(delimiter, init_program);
 
@@ -94,6 +104,67 @@ size_t FuzzEnclosedRegions(size_t size,
   SwapIntervals(delimiter_positions[ind1], delimiter_positions[ind2],
                 delimiter_positions[ind3], delimiter_positions[ind4],
                 &init_program);
+
+  if (init_program.size() > max_size) {
+    return 0;
+  }
+  memcpy(wgsl_code, init_program.c_str(), init_program.size());
+  return init_program.size();
+}
+
+size_t DeleteRandomInterval(size_t size,
+                            size_t max_size,
+                            const std::string& delimiter,
+                            uint8_t* wgsl_code,
+                            std::mt19937* generator) {
+  std::string init_program(wgsl_code, wgsl_code + size);
+  std::vector<size_t> delimiter_positions =
+      FindDelimiterIndices(delimiter, init_program);
+
+  // Need to have at least 2 indices
+  if (delimiter_positions.size() < 2) {
+    return 0;
+  }
+
+  size_t ind1 =
+      GetRandomIntFromRange(0, delimiter_positions.size() - 2U, generator);
+  size_t ind2 = GetRandomIntFromRange(
+      ind1 + 1U, delimiter_positions.size() - 1U, generator);
+
+  DeleteInterval(delimiter_positions[ind1], delimiter_positions[ind2],
+                 &init_program);
+
+  if (init_program.size() > max_size) {
+    return 0;
+  }
+  memcpy(wgsl_code, init_program.c_str(), init_program.size());
+  return init_program.size();
+}
+
+size_t DuplicateRandomInterval(size_t size,
+                               size_t max_size,
+                               const std::string& delimiter,
+                               uint8_t* wgsl_code,
+                               std::mt19937* generator) {
+  std::string init_program(wgsl_code, wgsl_code + size);
+  std::vector<size_t> delimiter_positions =
+      FindDelimiterIndices(delimiter, init_program);
+
+  // Need to have at least 2 indices
+  if (delimiter_positions.size() < 2) {
+    return 0;
+  }
+
+  size_t ind1 =
+      GetRandomIntFromRange(0, delimiter_positions.size() - 2U, generator);
+  size_t ind2 = GetRandomIntFromRange(
+      ind1 + 1U, delimiter_positions.size() - 1U, generator);
+
+  size_t ind3 =
+      GetRandomIntFromRange(0, delimiter_positions.size() - 1U, generator);
+
+  DuplicateInterval(delimiter_positions[ind1], delimiter_positions[ind2],
+                    delimiter_positions[ind3] + 1, &init_program);
 
   if (init_program.size() > max_size) {
     return 0;
