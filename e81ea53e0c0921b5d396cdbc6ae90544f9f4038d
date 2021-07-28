@@ -16,6 +16,23 @@
       "message": "Hey Ben and David,\n\nThis change does NOT yet include the 600 or so re-generated test-all files because I wanted you to be able to review this more easily. I\u0027m going to leave this as WIP because it will fail CQ and Kokoro otherwise.\n\nPlease take a look, especially at the unit tests I added to generator_impl_binary_test.cc, and the updated unary minus test in generator_impl_unary_op_test.cc.\n\nBen, I know you wanted this as a transform, but I found it easy enough to do this in the MSL writer. If you still want me to make it a transform, I can, of course - either as this change, or perhaps as a follow up.",
       "revId": "e81ea53e0c0921b5d396cdbc6ae90544f9f4038d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a1ef8f_6627cd26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-28T10:45:01Z",
+      "side": 1,
+      "message": "+James, as he owns this backend.\n\nNothing stands out as wrong here. I would have preferred this as a transform, for testability, code isolation, and possible backend reuse (it seems like GLSL defines integer overflow, so possibly not a strong argument), but I can live with this being here.\n\nI\u0027ll let David check the nitty implementation details.",
+      "revId": "e81ea53e0c0921b5d396cdbc6ae90544f9f4038d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
