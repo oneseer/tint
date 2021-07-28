@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4065b5e_4a182512",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-28T13:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99df4833_1f41f971",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80d45743_f695a2bf",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-07-28T11:01:52Z",
       "side": 1,
       "message": "It would be good to have a tint issue for these transformations, and then to do:\n\nFixes: tint:ABC.\nFixes: tint:DEF.\n\nwhere ABC is the issue for the deletion transform and DEF for the duplication transform (or just have one issue for both if you prefer). And while you\u0027re at it, I suggest that you create issues for the future transformations that you\u0027re planning.",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43319f0_e12d3add",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-28T13:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80d45743_f695a2bf",
       "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c910ab7f_95401837",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-28T13:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a557e535_d298fc2b",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84fc9a6a_bfd75774",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-07-28T11:01:52Z",
       "side": 1,
       "message": "Leave a line of whitespace between functions.",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee773641_469e34bb",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-28T13:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84fc9a6a_bfd75774",
       "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -103,6 +175,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e01c6b1d_9730c839",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-28T13:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dc213a5_7927e9dc",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "013f8fdc_62669c48",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-07-28T11:01:52Z",
       "side": 1,
       "message": "Adapt comment to make it clear that a *copy* of the interval gets inserted.",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2bc429_98bada60",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-28T13:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "013f8fdc_62669c48",
       "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

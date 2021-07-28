@@ -16,6 +16,24 @@
       "message": "Avoid introducing whitespace changes that are unrelated to your CL (unless they\u0027re specifically intentional).",
       "revId": "e635cc10db242e36980ecfe2a73e45e98be4c870",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a235f82_86483cd0",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-28T13:08:40Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "77eba194_f40a7edb",
+      "revId": "e635cc10db242e36980ecfe2a73e45e98be4c870",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
