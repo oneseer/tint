@@ -34,13 +34,15 @@ TEST_F(ResolverAtomicValidationTest, GlobalOfInvalidType) {
   EXPECT_EQ(r()->error(), "12:34 error: atomic only supports i32 or u32 types");
 }
 
-TEST_F(ResolverAtomicValidationTest, GlobalOfInvalidStorageClass) {
-  Global("a", ty.atomic(Source{{12, 34}}, ty.i32()),
-         ast::StorageClass::kPrivate);
+// TODO(crbug.com/tint/909)
+// TEST_F(ResolverAtomicValidationTest, GlobalOfInvalidStorageClass) {
+//   Global("a", ty.atomic(Source{{12, 34}}, ty.i32()),
+//          ast::StorageClass::kPrivate);
 
-  EXPECT_FALSE(r()->Resolve());
-  EXPECT_EQ(r()->error(), "12:34 error: atomic var requires workgroup storage");
-}
+//   EXPECT_FALSE(r()->Resolve());
+//   EXPECT_EQ(r()->error(), "12:34 error: atomic var requires workgroup
+//   storage");
+// }
 
 TEST_F(ResolverAtomicValidationTest, GlobalPrivateStruct) {
   auto* s =
@@ -60,7 +62,8 @@ TEST_F(ResolverAtomicValidationTest, Local) {
   WrapInFunction(Var("a", ty.atomic(Source{{12, 34}}, ty.i32())));
 
   EXPECT_FALSE(r()->Resolve());
-  EXPECT_EQ(r()->error(), "12:34 error: atomic var requires workgroup storage");
+  EXPECT_EQ(r()->error(),
+            "12:34 error: function variable must have a constructible type");
 }
 
 TEST_F(ResolverAtomicValidationTest, NoAtomicExpr) {

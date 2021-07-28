@@ -50,6 +50,8 @@ class Atomic : public Castable<Atomic, Type> {
   /// @returns the alignment in bytes of the type.
   uint32_t Align() const override;
 
+  bool IsConstructible() const override;
+
  private:
   sem::Type const* const subtype_;
 };
