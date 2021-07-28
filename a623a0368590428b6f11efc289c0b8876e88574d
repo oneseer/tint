@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "226551aa_6ef4bf9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T15:15:06Z",
+      "side": 1,
+      "message": "Thanks for making the changes! Next round of comments enclosed.",
+      "revId": "a623a0368590428b6f11efc289c0b8876e88574d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0544579f_4281eeb2",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T15:15:06Z",
+      "side": 1,
+      "message": "I suggest you get rid of this; see below for why.",
+      "revId": "a623a0368590428b6f11efc289c0b8876e88574d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c827768_b325012b",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T15:15:06Z",
+      "side": 1,
+      "message": "I recommend something like this (the syntax might not be quite right!):\n\nenum class TransformationKind {\n  kSwapIntervals;\n  kDeleteInterval;\n  kDuplicateInterval;\n  kNumTransformationKinds;\n};",
+      "revId": "a623a0368590428b6f11efc289c0b8876e88574d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ebed56_ad527444",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T15:15:06Z",
+      "side": 1,
+      "message": "It\u0027s good to avoid calling things foo and foo1 (or distribution and distribution1 in this case).\n\nIf you need the distribution temporaries then you could call them delimiter_distribution and transformation_kind_distribution.\n\nBut it might be that you could get rid of them altogether, e.g. by doing (below):\n\nstd::string delimiter \u003d delimiters[std::uniform_int_distribution\u003csize_t\u003e(0, delimiters.size() - 1)(generator)];\n\nNot sure if that\u0027s quite correct, syntactically, but if something like that works it would be good as it avoids the temporary.",
+      "revId": "a623a0368590428b6f11efc289c0b8876e88574d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9389067_68471ed1",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T15:15:06Z",
+      "side": 1,
+      "message": "Change to:\n\nstd::string delimiter \u003d delimiters[distribution(generator)];",
+      "revId": "a623a0368590428b6f11efc289c0b8876e88574d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e452ac_da6fdb39",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T15:15:06Z",
+      "side": 1,
+      "message": "Change to:\n\nTransformatinoKind transformation_kind \u003d static_cast\u003cTransformationKind\u003e(distribution1(generator))",
+      "revId": "a623a0368590428b6f11efc289c0b8876e88574d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed8bda79_e387f582",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T15:15:06Z",
+      "side": 1,
+      "message": "Change to case kSwapIntervals; similar for the other cases.",
+      "revId": "a623a0368590428b6f11efc289c0b8876e88574d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca06e34a_1b264c80",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T15:15:06Z",
+      "side": 1,
+      "message": "Pass in delimiter, instead of delimiters[ind]",
+      "revId": "a623a0368590428b6f11efc289c0b8876e88574d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f40a0d3_5c556e0f",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T15:15:06Z",
+      "side": 1,
+      "message": "Precede the return 0 with:\n\nassert(false \u0026\u0026 \"Unreachable\");",
+      "revId": "a623a0368590428b6f11efc289c0b8876e88574d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "748d4388_d391efab",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T15:15:06Z",
+      "side": 1,
+      "message": "If you change wgsl_code to be a std::string pointer or reference, you can then dispense with init_program and manipulate wgsl_code directly.\n\nSimilar in the other functions.",
+      "revId": "a623a0368590428b6f11efc289c0b8876e88574d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b02801e5_da0189aa",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T15:15:06Z",
+      "side": 1,
+      "message": "If you change wgsl_code to std::string, you can get rid of from here to the end of the function and change the function\u0027s return type to void.\n\nThis checking and memcpying can then be done in the custom mutator function (in fuzzer.cc).\n\nI suggest you do that, and apply similar changes to the other helper functions.",
+      "revId": "a623a0368590428b6f11efc289c0b8876e88574d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be841dc3_f82afa7d",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T15:15:06Z",
+      "side": 1,
+      "message": "To make the code a bit higher level, you could pass in a std::string* here instead of a uint8_t.\n\nOr (given the changes in Google style that we discussed) you could pass a (non-const) std::string\u0026.\n\nYou would need to create the std::string in the custom mutator function, and then you could pass it to all of the helper functions.",
+      "revId": "a623a0368590428b6f11efc289c0b8876e88574d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ece10f_ed2588fa",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T15:15:06Z",
+      "side": 1,
+      "message": "Similar: use std::string.",
+      "revId": "a623a0368590428b6f11efc289c0b8876e88574d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2c781e_dd350d85",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T15:15:06Z",
+      "side": 1,
+      "message": "Similar.",
+      "revId": "a623a0368590428b6f11efc289c0b8876e88574d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
