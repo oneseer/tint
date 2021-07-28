@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b45bb3_958f79b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-28T00:11:16Z",
+      "side": 1,
+      "message": "Hey Ben and David,\n\nThis change does NOT yet include the 600 or so re-generated test-all files because I wanted you to be able to review this more easily. I\u0027m going to leave this as WIP because it will fail CQ and Kokoro otherwise.\n\nPlease take a look, especially at the unit tests I added to generator_impl_binary_test.cc, and the updated unary minus test in generator_impl_unary_op_test.cc.\n\nBen, I know you wanted this as a transform, but I found it easy enough to do this in the MSL writer. If you still want me to make it a transform, I can, of course - either as this change, or perhaps as a follow up.",
+      "revId": "e81ea53e0c0921b5d396cdbc6ae90544f9f4038d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
