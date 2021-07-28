@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096c0c36_f7f45fa9",
+        "filename": "src/resolver/atomics_validation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-28T09:56:11Z",
+      "side": 1,
+      "message": "use DISABLED_GlobalOfInvalidStorageClass instead of commenting out.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 4
+      },
+      "revId": "77d1c0861c7b5ac30db1b594e5b1d51451049817",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcc11203_6299c8d8",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3434,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-28T09:56:11Z",
+      "side": 1,
+      "message": "Does this need to be in the kIgnoreStorageClass condition?",
+      "range": {
+        "startLine": 3430,
+        "startChar": 0,
+        "endLine": 3434,
+        "endChar": 5
+      },
+      "revId": "77d1c0861c7b5ac30db1b594e5b1d51451049817",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4874349b_6e055196",
+        "filename": "src/sem/atomic_type.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-28T09:56:11Z",
+      "side": 1,
+      "message": "Please move to the header",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 61
+      },
+      "revId": "77d1c0861c7b5ac30db1b594e5b1d51451049817",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
