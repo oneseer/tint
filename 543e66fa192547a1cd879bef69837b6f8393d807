@@ -294,6 +294,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb6e803_9514f428",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-28T19:25:52Z",
+      "side": 1,
+      "message": "I\u0027ve simplified the code to only handle left shift of signed values, along with a TODO that points at a new issue I\u0027ve created: https://crbug.com/tint/1077\n\nI also added more e2e tests for binary shift left and right.",
+      "parentUuid": "eb19daff_6f0d4762",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1519027a_c51bb0df",
