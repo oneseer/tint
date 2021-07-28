@@ -26,7 +26,7 @@ namespace {
 struct ResolverAtomicValidationTest : public resolver::TestHelper,
                                       public testing::Test {};
 
-TEST_F(ResolverAtomicValidationTest, GlobalOfInvalidType) {
+TEST_F(ResolverAtomicValidationTest, InvalidType) {
   Global("a", ty.atomic(ty.f32(Source{{12, 34}})),
          ast::StorageClass::kWorkgroup);
 
@@ -34,15 +34,35 @@ TEST_F(ResolverAtomicValidationTest, GlobalOfInvalidType) {
   EXPECT_EQ(r()->error(), "12:34 error: atomic only supports i32 or u32 types");
 }
 
-// TODO(crbug.com/tint/909)
-// TEST_F(ResolverAtomicValidationTest, GlobalOfInvalidStorageClass) {
-//   Global("a", ty.atomic(Source{{12, 34}}, ty.i32()),
-//          ast::StorageClass::kPrivate);
+TEST_F(ResolverAtomicValidationTest, InvalidStorageClass_Var) {
+  Global("a", ty.atomic(Source{{12, 34}}, ty.i32()),
+         ast::StorageClass::kPrivate);
 
-//   EXPECT_FALSE(r()->Resolve());
-//   EXPECT_EQ(r()->error(), "12:34 error: atomic var requires workgroup
-//   storage");
-// }
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "12:34 error: atomic vars must have <storage> or <workgroup> "
+            "storage class");
+}
+
+TEST_F(ResolverAtomicValidationTest, InvalidStorageClass_Struct) {
+  Global("a", ty.atomic(Source{{12, 34}}, ty.i32()),
+         ast::StorageClass::kPrivate);
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "12:34 error: atomic vars must have <storage> or <workgroup> "
+            "storage class");
+}
+
+TEST_F(ResolverAtomicValidationTest, InvalidStorageClass_Array) {
+  Global("a", ty.atomic(Source{{12, 34}}, ty.i32()),
+         ast::StorageClass::kPrivate);
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "12:34 error: atomic vars must have <storage> or <workgroup> "
+            "storage class");
+}
 
 TEST_F(ResolverAtomicValidationTest, GlobalPrivateStruct) {
   auto* s =
@@ -51,12 +71,10 @@ TEST_F(ResolverAtomicValidationTest, GlobalPrivateStruct) {
 
   EXPECT_FALSE(r()->Resolve());
   EXPECT_EQ(r()->error(),
-            "12:34 error: atomic types can only be used in storage classes "
-            "workgroup or storage, but was used by storage class private");
+            "error: atomic variables must have <storage> or <workgroup> "
+            "storage class\n"
+            "12:34 note: atomic member of struct 's' is declared here");
 }
-
-// TODO(crbug.com/tint/901): Validate that storage buffer access mode is
-// read_write.
 
 TEST_F(ResolverAtomicValidationTest, Local) {
   WrapInFunction(Var("a", ty.atomic(Source{{12, 34}}, ty.i32())));

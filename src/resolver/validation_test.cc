@@ -362,7 +362,7 @@ TEST_F(ResolverValidationTest, StorageClass_FunctionVariableI32) {
   EXPECT_FALSE(r()->Resolve());
 
   EXPECT_EQ(r()->error(),
-            "error: function variable has a non-function storage class");
+            "error: function variable must have a constructible type");
 }
 
 TEST_F(ResolverValidationTest, StorageClass_SamplerExplicitStorageClass) {
