@@ -207,13 +207,6 @@ class Resolver {
     sem::Type* const sem;
   };
 
-  // Structure holding a pointer to the sem::Struct and an index to a member of
-  // that structure.
-  struct StructMember {
-    sem::Struct* structure;
-    size_t index;
-  };
-
   /// Resolves the program, without creating final the semantic nodes.
   /// @returns true on success, false on error
   bool ResolveInternal();
@@ -306,6 +299,7 @@ class Resolver {
                                     const sem::Struct* struct_type);
   bool ValidateSwitch(const ast::SwitchStatement* s);
   bool ValidateVariable(const VariableInfo* info);
+  bool ValidateAtomicVariable(const VariableInfo* info);
   bool ValidateVariableConstructor(const ast::Variable* var,
                                    const sem::Type* storage_type,
                                    const std::string& type_name,
@@ -465,7 +459,9 @@ class Resolver {
   ScopeStack<VariableInfo*> variable_stack_;
   std::unordered_map<Symbol, FunctionInfo*> symbol_to_function_;
   std::vector<FunctionInfo*> entry_points_;
-  std::vector<StructMember> atomic_members_;
+  std::unordered_map<const sem::Struct*, const sem::StructMember*>
+      first_member_with_atomic_;
+  std::unordered_map<const sem::Type*, const Source&> atomic_composite_info_;
   std::unordered_map<const ast::Function*, FunctionInfo*> function_to_info_;
   std::unordered_map<const ast::Variable*, VariableInfo*> variable_to_info_;
   std::unordered_map<const ast::CallExpression*, FunctionCallInfo>
