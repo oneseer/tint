@@ -380,6 +380,24 @@
       "parentUuid": "6d8da8ec_aa8875bb",
       "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1993b861_ffd1f1da",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-28T19:30:45Z",
+      "side": 1,
+      "message": "Ah, because the equality operator does scalar-to-vector conversion as needed.\nSlick.",
+      "parentUuid": "b99034b8_360fe4c8",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
