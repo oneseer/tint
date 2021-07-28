@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2f1bce_4a155118",
+        "filename": "src/transform/zero_init_workgroup_memory_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-07-28T20:33:43Z",
+      "side": 1,
+      "message": "nit: wouldn\u0027t it be better for performance to have nested loops instead of integer divisions?",
+      "range": {
+        "startLine": 432,
+        "startChar": 3,
+        "endLine": 439,
+        "endChar": 3
+      },
+      "revId": "2f50ee82ca07e42ea0b5bd79d556734359ef0699",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
