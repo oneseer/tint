@@ -265,12 +265,8 @@ bool Resolver::ResolveInternal() {
   if (!ValidatePipelineStages()) {
     return false;
   }
-  if (!ValidateAtomicUses()) {
-    return false;
-  }
 
   bool result = true;
-
   for (auto* node : builder_->ASTNodes().Objects()) {
     if (marked_.count(node) == 0) {
       TINT_ICE(Resolver, diagnostics_)
@@ -417,34 +413,6 @@ bool Resolver::ValidateAtomic(const ast::Atomic* a, const sem::Atomic* s) {
   if (!s->Type()->IsAnyOf<sem::U32, sem::I32>()) {
     AddError("atomic only supports i32 or u32 types", a->type()->source());
     return false;
-  }
-  return true;
-}
-
-bool Resolver::ValidateAtomicUses() {
-  // https://gpuweb.github.io/gpuweb/wgsl/#atomic-types
-  // Atomic types may only be instantiated by variables in the workgroup storage
-  // class or by storage buffer variables with a read_write access mode.
-  for (auto sm : atomic_members_) {
-    auto* structure = sm.structure;
-    for (auto usage : structure->StorageClassUsage()) {
-      if (usage == ast::StorageClass::kWorkgroup) {
-        continue;
-      }
-      if (usage != ast::StorageClass::kStorage) {
-        // TODO(crbug.com/tint/901): Validate that the access mode is
-        // read_write.
-        auto* member = structure->Members()[sm.index];
-        AddError(
-            "atomic types can only be used in storage classes workgroup or "
-            "storage, but was used by storage class " +
-                std::string(ast::str(usage)),
-            member->Declaration()->type()->source());
-        // TODO(crbug.com/tint/901): Add note pointing at where the usage came
-        // from.
-        return false;
-      }
-    }
   }
   return true;
 }
@@ -1058,6 +1026,60 @@ bool Resolver::ValidateGlobalVariable(const VariableInfo* info) {
     }
     default:
       break;
+  }
+
+  // https://gpuweb.github.io/gpuweb/wgsl/#atomic-types
+  // Atomic types may only be instantiated by variables in the workgroup storage
+  // class or by storage buffer variables with a read_write access mode.
+  auto sc = info->storage_class;
+  if (info->type->UnwrapRef()->Is<sem::Atomic>() &&
+      info->storage_class != ast::StorageClass::kWorkgroup) {
+    AddError("atomic vars must have <storage> or <workgroup> storage class",
+             info->declaration->type()->source());
+    return false;
+  } else if (auto* structure = info->type->UnwrapRef()->As<sem::Struct>()) {
+    if (auto* member = first_atomic_member_[structure]) {
+      if (sc != ast::StorageClass::kStorage &&
+          sc != ast::StorageClass::kWorkgroup) {
+        AddError(
+            "atomic variables must have <storage> or <workgroup> storage class",
+            info->declaration->type()->source());
+        AddNote("struct '" + structure->FriendlyName(builder_->Symbols()) +
+                    "' has an atomic member declared here",
+                member->Declaration()->type()->source());
+        return false;
+      }
+      if (sc == ast::StorageClass::kStorage &&
+          info->access != ast::Access::kReadWrite) {
+        AddError(
+            "atomic variables in <storage> storage class must have read_write "
+            "access mode",
+            info->declaration->type()->source());
+        AddNote("struct '" + structure->FriendlyName(builder_->Symbols()) +
+                    "' has an atomic member declared here",
+                member->Declaration()->type()->source());
+        return false;
+      }
+    }
+  } else if (auto* arr = info->type->UnwrapRef()->As<sem::Array>()) {
+    if (arr->ElemType()->Is<sem::Atomic>()) {
+      if (sc != ast::StorageClass::kStorage &&
+          sc != ast::StorageClass::kWorkgroup) {
+        AddError(
+            "atomic variables in <storage> storage class must have read_write "
+            "access mode",
+            info->declaration->type()->source());
+        return false;
+      }
+      if (sc == ast::StorageClass::kStorage &&
+          info->access != ast::Access::kReadWrite) {
+        AddError(
+            "atomic types used by storage buffer variables must have "
+            "read_write access mode",
+            info->declaration->type()->source());
+        return false;
+      }
+    }
   }
 
   return ValidateVariable(info);
@@ -4116,11 +4138,11 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
       builder_->create<sem::Struct>(str, str->name(), sem_members, struct_align,
                                     struct_size, size_no_padding);
 
-  // Keep track of atomic members for validation after all usages have been
-  // determined.
+  // store the first atomic struct member
   for (size_t i = 0; i < sem_members.size(); i++) {
     if (sem_members[i]->Type()->Is<sem::Atomic>()) {
-      atomic_members_.emplace_back(StructMember{out, i});
+      first_atomic_member_[out] = sem_members[i];
+      break;
     }
   }
 
