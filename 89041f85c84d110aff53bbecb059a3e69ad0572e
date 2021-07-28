@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeeeac96_9fcd15c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-28T09:58:54Z",
+      "side": 1,
+      "message": "Ok, will do. Thank you for the review!",
+      "parentUuid": "17133886_30351691",
+      "revId": "89041f85c84d110aff53bbecb059a3e69ad0572e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df7b7e18_8e4eb8fd",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-07-27T18:49:06Z",
       "side": 1,
       "message": "nit: WGSL shader",
+      "range": {
+        "startLine": 30,
+        "startChar": 64,
+        "endLine": 30,
+        "endChar": 73
+      },
+      "revId": "89041f85c84d110aff53bbecb059a3e69ad0572e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c93dea_c7728b19",
+        "filename": "fuzzers/tint_regex_fuzzer/cli.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-28T09:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df7b7e18_8e4eb8fd",
       "range": {
         "startLine": 30,
         "startChar": 64,
@@ -75,6 +117,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e42380e_7d46549c",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-28T09:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29b3b28_e978c3a6",
+      "revId": "89041f85c84d110aff53bbecb059a3e69ad0572e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41caa15c_696329d2",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-07-27T18:49:06Z",
       "side": 1,
       "message": "And this here:\n\n#endif  // FUZZERS_TINT_REGEX_FUZZER_WGSL_MUTATOR_H_",
+      "revId": "89041f85c84d110aff53bbecb059a3e69ad0572e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4a9448_77c90986",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-28T09:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41caa15c_696329d2",
       "revId": "89041f85c84d110aff53bbecb059a3e69ad0572e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
