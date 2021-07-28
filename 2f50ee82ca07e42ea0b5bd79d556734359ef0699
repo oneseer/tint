@@ -22,6 +22,30 @@
       },
       "revId": "2f50ee82ca07e42ea0b5bd79d556734359ef0699",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b60b56_ecdf31d4",
+        "filename": "src/transform/zero_init_workgroup_memory_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-28T21:22:06Z",
+      "side": 1,
+      "message": "No.\n\nNested loops doesn\u0027t easily handle parallelisation across N workgroup invocations.\n\nThis test has a workgroup_size of [5,X,10]. So there are 50 × X invocations in flight. We don\u0027t know how wide X is, so we need to emit a loop to ensure that all the elements are initialized, in case (50 × X) \u003c 51200.\n\nWe flatten the index out across all the nested arrays, then compute the indices for each nested array.\n\nIf the workgroup size is large enough, there are no loops here.",
+      "parentUuid": "5a2f1bce_4a155118",
+      "range": {
+        "startLine": 432,
+        "startChar": 3,
+        "endLine": 439,
+        "endChar": 3
+      },
+      "revId": "2f50ee82ca07e42ea0b5bd79d556734359ef0699",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
