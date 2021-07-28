@@ -71,6 +71,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a227f59_a70ad410",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "This one seems unresolved - I don\u0027t see a \"Fixes\" in the commit message.",
+      "parentUuid": "a43319f0_e12d3add",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "95dc8b6e_5783f8de",

@@ -1,0 +1,276 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d218bdf_ea2889e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "Nit: \"Adds two transformations, one that deletes ..., and another that duplicates ...\" (and don\u0027t forget to maintain the commit message formatting rules when you make this change).",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc2b27d6_feab9a73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "Good job on the changes! A few nits, and an idea so that we can return 0 if the mutation turns out to not be possible.\n\nAlso there is a merge conflict - not sure why.",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b79cc46d_b7504985",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "After more thought I think we should call these *mutations* not transformations (since they are a bit ad hoc). So call this MutationKind",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2993ad6a_c0f57679",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "and this kNumMutationKinds",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31d7bde_3531a53e",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "mutation_kind",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f729d58_53f6c981",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "I think a static cast to size_t would be more natural than a static cast to int, since you\u0027re using a distribution over size_t.",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ff003f_1d8fa43c",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "Let\u0027s make SwapRandomIntervals return a boolean, and have it return false if it doesn\u0027t manage to do anything. Then do:\n\nif (!SwapRandomIntervals(...)) {\n  return 0;\n}\n\nhere.\n\nSimilar for the other mutation kinds below.",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e2baa0_06374c44",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "return false (see below for why)",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81c591b_2d996624",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "Change the return type to bool, and return false here to indicate that nothing changed. Then return true at the end of the function.\n\nDon\u0027t forget to update the doxygen documentation when you change the return type.",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e35a4c01_1659c495",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "return false",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad8da13_69036365",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "It\u0027s inaccurate to say that this function generates a new set of strings - please update the comment.",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4417cd88_629db493",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "Document the parameters in the order they appear, so delimiter should be documented first.",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb66e51_0ff49be3",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "Similarly, it doesn\u0027t generate a set of strings.",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff06e34a_8701d24c",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "Similar (order of parameters)",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a07b4bbe_af720780",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "Similar (set of strings)",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4eeab9_2f4948f6",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T17:19:12Z",
+      "side": 1,
+      "message": "Similar (order of parameters)",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
