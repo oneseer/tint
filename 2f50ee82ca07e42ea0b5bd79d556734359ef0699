@@ -46,6 +46,30 @@
       },
       "revId": "2f50ee82ca07e42ea0b5bd79d556734359ef0699",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c755c0c_23f0c32e",
+        "filename": "src/transform/zero_init_workgroup_memory_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-07-28T21:25:52Z",
+      "side": 1,
+      "message": "Yeah that was a bad suggestion. Also the GPU compiler will be *very* happy to unroll this loop for us and do the divisions at compile time.",
+      "parentUuid": "13b60b56_ecdf31d4",
+      "range": {
+        "startLine": 432,
+        "startChar": 3,
+        "endLine": 439,
+        "endChar": 3
+      },
+      "revId": "2f50ee82ca07e42ea0b5bd79d556734359ef0699",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
