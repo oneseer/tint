@@ -16,6 +16,148 @@
       "message": "I added a subset of the regenerated test-all tests -- those for expressions/binary and the new expressions/unary/negate I just added. This should help the review as you\u0027ll see exactly how MSL gets generated for these cases.",
       "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce2e73b_e5efa8fc",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-28T15:35:10Z",
+      "side": 1,
+      "message": "nit: This could be a class. Then the members would be hidden.",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8586227b_480c480f",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-28T15:35:10Z",
+      "side": 1,
+      "message": "The promote case is confusing.  When promoting, there\u0027s a constructor-cast that already results in a value in the target type.  Then there\u0027s no need / desire to do the as_type cast.\n\nIn the promote case, it seems the implementation should be as_type for the element type of the target type, then constructor cast for the target type (to do the splat).",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdafca1c_dd75e138",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-28T15:35:10Z",
+      "side": 1,
+      "message": "nit: this could be const, if it\u0027s member initialized in the constructor.",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5de865_901636c5",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-28T15:35:10Z",
+      "side": 1,
+      "message": "Egads.  I didn\u0027t know this.\n\nJust found it in C++14:  5.8 Shift Operators, para 3 says\n\"If E1 has a signed type and a negative value, the resulting value is implementation-defined.\"\n\nSo we\u0027ll have to makes sure this is tested by CTS (of course).",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62d6c88b_3d6bf7a9",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-28T15:35:10Z",
+      "side": 1,
+      "message": "This sentence doesn\u0027t make sense.\nDo you mean:\n\nWGSL defines behaviour for signed overflow, MSL does not.",
+      "range": {
+        "startLine": 383,
+        "startChar": 7,
+        "endLine": 383,
+        "endChar": 64
+      },
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25d0f3f_3e0b7cc2",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-28T15:35:10Z",
+      "side": 1,
+      "message": "This has to occur for all shift operations, not just those with signed LHS.\n\nThis can be addressed in a followup CL (if you file an issue for it).",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1519027a_c51bb0df",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-28T15:35:10Z",
+      "side": 1,
+      "message": "Please copy dsinclair\u0027s note about C++14 semantics being implementation-defined for negative LHS.",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8da8ec_aa8875bb",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-28T15:35:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right.\nUnary negation is component-wise.  The result for one lane shouldn\u0027t affect the others.\nUse select instead, which will work with both scalar and vector (substituting \u0027targettype\u0027 here.)\n\nselect(-v, v, v\u003d\u003dtargettype(-214743648))",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
