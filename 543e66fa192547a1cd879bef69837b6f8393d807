@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35120936_1e93cb21",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-28T18:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ce2e73b_e5efa8fc",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8586227b_480c480f",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-28T15:35:10Z",
       "side": 1,
       "message": "The promote case is confusing.  When promoting, there\u0027s a constructor-cast that already results in a value in the target type.  Then there\u0027s no need / desire to do the as_type cast.\n\nIn the promote case, it seems the implementation should be as_type for the element type of the target type, then constructor cast for the target type (to do the splat).",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e63bad_e573516c",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-28T18:28:40Z",
+      "side": 1,
+      "message": "Good point. I\u0027ll make the change.",
+      "parentUuid": "8586227b_480c480f",
       "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +122,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "599c62e8_adc3d9e8",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-28T18:28:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a5de865_901636c5",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62d6c88b_3d6bf7a9",
@@ -99,6 +153,30 @@
       "writtenOn": "2021-07-28T15:35:10Z",
       "side": 1,
       "message": "This sentence doesn\u0027t make sense.\nDo you mean:\n\nWGSL defines behaviour for signed overflow, MSL does not.",
+      "range": {
+        "startLine": 383,
+        "startChar": 7,
+        "endLine": 383,
+        "endChar": 64
+      },
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a242c8d_698696c6",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-28T18:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62d6c88b_3d6bf7a9",
       "range": {
         "startLine": 383,
         "startChar": 7,
@@ -146,6 +224,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad8cd3dc_cfb0b83a",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-28T18:28:40Z",
+      "side": 1,
+      "message": "My understanding is that left shift of non-negative lhs is well defined as dropping the top bits. In the section on \"Bitwise shift operators\" at https://en.cppreference.com/w/cpp/language/operator_arithmetic, it says:\n\nFor unsigned a, the value of a \u003c\u003c b is the value of a * 2b\n, reduced modulo 2N\n where N is the number of bits in the return type (that is, bitwise left shift is performed and the bits that get shifted out of the destination type are discarded).\n \nThat\u0027s until C++20, so should match what MSL does, right?",
+      "parentUuid": "a25d0f3f_3e0b7cc2",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1519027a_c51bb0df",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 2
@@ -157,6 +253,24 @@
       "writtenOn": "2021-07-28T15:35:10Z",
       "side": 1,
       "message": "Please copy dsinclair\u0027s note about C++14 semantics being implementation-defined for negative LHS.",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8da952_04d7e2c3",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-28T18:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1519027a_c51bb0df",
       "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -174,6 +288,24 @@
       "writtenOn": "2021-07-28T15:35:10Z",
       "side": 1,
       "message": "This doesn\u0027t seem right.\nUnary negation is component-wise.  The result for one lane shouldn\u0027t affect the others.\nUse select instead, which will work with both scalar and vector (substituting \u0027targettype\u0027 here.)\n\nselect(-v, v, v\u003d\u003dtargettype(-214743648))",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99034b8_360fe4c8",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-28T18:28:40Z",
+      "side": 1,
+      "message": "Doh! Nice catch. In fact, there\u0027s no need to output the \u0027targetype\u0027 at all, just \"select(-v, v, v\u003d\u003d-214743648)\"",
+      "parentUuid": "6d8da8ec_aa8875bb",
       "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
