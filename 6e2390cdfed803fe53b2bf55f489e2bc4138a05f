@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99df4833_1f41f971",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T11:01:52Z",
+      "side": 1,
+      "message": "Change to something like:\n\nRegex fuzzer: region deletion and duplication",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d45743_f695a2bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T11:01:52Z",
+      "side": 1,
+      "message": "It would be good to have a tint issue for these transformations, and then to do:\n\nFixes: tint:ABC.\nFixes: tint:DEF.\n\nwhere ABC is the issue for the deletion transform and DEF for the duplication transform (or just have one issue for both if you prefer). And while you\u0027re at it, I suggest that you create issues for the future transformations that you\u0027re planning.",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95dc8b6e_5783f8de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T11:01:52Z",
+      "side": 1,
+      "message": "This is looking good!\n\nI suggest that you move the logic for selecting which transformation to pick into fuzzer.cc.\n\nDo something like:\n\n- Have an enum class called TransformationKind, with members like kDeleteRegion, kSwapRegions, kDuplicateRegion.\n\n- Give the enum a final field called kNumTransformations.\n\n- Choose a random element from this by doing something like:\n\nTransformationKind transformation \u003d static_cast\u003cTransformationKind\u003e(RandomIndexInRange(0, static_cast\u003csize_t\u003e(kNumTransformations))\n\n- Maybe there should be a -1 in the above to avoid including kNumTransformations - I\u0027m not sure\n\n- Then switch on transformation, using the enum names in the cases, to decide which transformation to apply\n",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a557e535_d298fc2b",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T11:01:52Z",
+      "side": 1,
+      "message": "Let\u0027s move this (sort of thing) to fuzzer.cc.",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84fc9a6a_bfd75774",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T11:01:52Z",
+      "side": 1,
+      "message": "Leave a line of whitespace between functions.",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc213a5_7927e9dc",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T11:01:52Z",
+      "side": 1,
+      "message": "I suggest that you turn this into three different functions:\n\nSwapRandomIntervals\n\nDeleteRandomInterval\n\nDuplicateRandomInterval\n\nYou can then have specialised logic for choosing how many intervals are required in each case (for example, you don\u0027t need as many indices to delete as you do to swap). And the decision as to which one of these transformations to apply can be made in fuzzer.cc - I\u0027ll comment in that file.",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "013f8fdc_62669c48",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-28T11:01:52Z",
+      "side": 1,
+      "message": "Adapt comment to make it clear that a *copy* of the interval gets inserted.",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
