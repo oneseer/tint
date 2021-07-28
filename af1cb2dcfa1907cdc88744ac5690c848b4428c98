@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee16714_29ea70c5",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-28T22:15:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "583d2e91_8404d4e4",
+      "range": {
+        "startLine": 1041,
+        "startChar": 23,
+        "endLine": 1041,
+        "endChar": 54
+      },
+      "revId": "af1cb2dcfa1907cdc88744ac5690c848b4428c98",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a779acaf_bc608afd",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-28T10:09:24Z",
       "side": 1,
       "message": "This isn\u0027t considering nesting of structures and arrays.\n\nConsider:\n\n struct Inner { arr : array\u003catomic\u003ci32\u003e, 4\u003e; };\n struct Outer { arr : array\u003cInner, 4\u003e; };\n var\u003cprivate\u003e s : Outer;\n\nYou might be able to fix this by having your `first_atomic_member_` be the first *transitive* atomic member?\n\nPlease add tests for these sorts of cases.",
+      "range": {
+        "startLine": 1031,
+        "startChar": 0,
+        "endLine": 1083,
+        "endChar": 3
+      },
+      "revId": "af1cb2dcfa1907cdc88744ac5690c848b4428c98",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e3546a_212bbf00",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-07-28T22:15:06Z",
+      "side": 1,
+      "message": "Thanks for pointing this out.",
+      "parentUuid": "a779acaf_bc608afd",
       "range": {
         "startLine": 1031,
         "startChar": 0,
