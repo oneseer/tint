@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40ab4718_dfeb4f48",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-28T18:27:03Z",
+      "side": 1,
+      "message": "Whoops.  It looks like MSL is very specific about this, overriding C++14.\n\n\"The result of E1 \u003c\u003c E2 is E1 left-shifted by the log2(N) least significant bits in E2\nviewed as an unsigned integer value\"\n\nSo that\u0027s already the behaviour we want.  Maybe we don\u0027t need this \u002631 at all, since MSL gives us that guarantee.",
+      "parentUuid": "a25d0f3f_3e0b7cc2",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1519027a_c51bb0df",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 2
