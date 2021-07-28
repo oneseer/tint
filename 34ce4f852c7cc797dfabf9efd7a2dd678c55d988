@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad0185d3_cea45aeb",
+        "filename": "src/writer/append_vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-28T15:45:30Z",
+      "side": 1,
+      "message": "Rewrote as:\n\n // All vector components were supplied as scalars.  Pass them through.",
+      "parentUuid": "1b111743_1f08cbf5",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 111,
+        "endChar": 55
+      },
+      "revId": "34ce4f852c7cc797dfabf9efd7a2dd678c55d988",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c635a808_0edfb18e",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-28T10:30:05Z",
       "side": 1,
       "message": "I\u0027d actually forgotten that AppendVector() did scalar casting, and was perplexed by this test. (I see Vec2i32Var_f32Var also tests scalar casting).\nWhile you\u0027re here, please can we update the documentation of this helper to say casting is supported?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 1
+      },
+      "revId": "34ce4f852c7cc797dfabf9efd7a2dd678c55d988",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08dc6209_98e3795c",
+        "filename": "src/writer/append_vector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-28T15:45:30Z",
+      "side": 1,
+      "message": "Will make that more clear.\nCurrently it *is* documented in the @returns line. But I\u0027ll add this anyway:\n\n/// If the scalar\u0027s type does not match the target vector element type,\n/// then it is value-converted (via TypeConstructor) before being added.",
+      "parentUuid": "c635a808_0edfb18e",
       "range": {
         "startLine": 46,
         "startChar": 0,
