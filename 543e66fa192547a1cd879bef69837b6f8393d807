@@ -242,6 +242,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb19daff_6f0d4762",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-28T18:29:27Z",
+      "side": 1,
+      "message": "Sorry, I wrote this before you replied. Sounds good. So I\u0027ll remove the \u002631 and add a comment explaining why, etc.",
+      "parentUuid": "ad8cd3dc_cfb0b83a",
+      "revId": "543e66fa192547a1cd879bef69837b6f8393d807",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1519027a_c51bb0df",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 2
