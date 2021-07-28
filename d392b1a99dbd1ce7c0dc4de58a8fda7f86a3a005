@@ -16,6 +16,24 @@
       "message": "LGTM, but several of these tests are generating invalid MSL/HLSL (as caught by Kokoro). I think most of the issues are already known (ldexp for MSL, infinite loops for HLSL), but there might be some new ones too.",
       "revId": "d392b1a99dbd1ce7c0dc4de58a8fda7f86a3a005",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffbb6977_72f9d3c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-28T16:24:27Z",
+      "side": 1,
+      "message": "Thanks. Yeah, I\u0027m triaging these now.\nI plan to remove the failing cases and file new issues as needed.\nI\u0027ll submit only when it passes kokoro.",
+      "parentUuid": "931967bf_6503e90d",
+      "revId": "d392b1a99dbd1ce7c0dc4de58a8fda7f86a3a005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
