@@ -46,6 +46,24 @@ void SwapIntervals(size_t idx1,
                    size_t idx4,
                    std::string* wgsl_code);
 
+/// Given 2 indices, idx1, idx2, it delets the region in the interval [idx1,
+/// idx2].
+/// @param idx1 - starting index of the first region.
+/// @param idx2 - terminating index of the second region.
+/// @param wgsl_code - the string where the swap will occur.
+void DeleteInterval(size_t idx1, size_t idx2, std::string* wgsl_code);
+
+/// Given 3 indices, idx1, idx2, and idx3 it inserts the
+/// region in [idx1, idx2] after idx3.
+/// @param idx1 - starting index of region.
+/// @param idx2 - terminating index of the region.
+/// @param idx3 - the position where the region will be inserted.
+/// @param wgsl_code - the string where the swap will occur.
+void InsertIntervalAfter(size_t idx1,
+                         size_t idx2,
+                         size_t idx3,
+                         std::string* wgsl_code);
+
 /// A function that, given an initial string (valid WGSL code) and a delimiter,
 /// generates a new set of strings (valid or invalid WGSL code) by
 /// picking two random regions and swapping them.

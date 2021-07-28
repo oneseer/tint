@@ -24,6 +24,8 @@
 #include <utility>
 #include <vector>
 
+#define NUM_TRANSFORMATIONS 3
+
 namespace tint {
 namespace fuzzers {
 namespace regex_fuzzer {
@@ -65,13 +67,23 @@ void SwapIntervals(size_t idx1,
   wgsl_code->replace(idx1, region_1.size(), region_2);
 }
 
+void DeleteInterval(size_t idx1, size_t idx2, std::string* wgsl_code) {
+  wgsl_code->erase(idx1, idx2 - idx1 + 1);
+}
+
+void InsertIntervalAfter(size_t idx1,
+                         size_t idx2,
+                         size_t idx3,
+                         std::string* wgsl_code) {
+  std::string region = wgsl_code->substr(idx1, idx2 - idx1 + 1);
+  wgsl_code->insert(idx3 + 1, region);
+}
 size_t FuzzEnclosedRegions(size_t size,
                            size_t max_size,
                            const std::string& delimiter,
                            uint8_t* wgsl_code,
                            std::mt19937* generator) {
   std::string init_program(wgsl_code, wgsl_code + size);
-
   std::vector<size_t> delimiter_positions =
       FindDelimiterIndices(delimiter, init_program);
 
@@ -91,9 +103,26 @@ size_t FuzzEnclosedRegions(size_t size,
   size_t ind4 = GetRandomIntFromRange(
       ind3 + 1U, delimiter_positions.size() - 1U, generator);
 
-  SwapIntervals(delimiter_positions[ind1], delimiter_positions[ind2],
-                delimiter_positions[ind3], delimiter_positions[ind4],
-                &init_program);
+  size_t func_num =
+      GetRandomIntFromRange(0, NUM_TRANSFORMATIONS - 1, generator);
+
+  switch (func_num) {
+    case 0:
+      SwapIntervals(delimiter_positions[ind1], delimiter_positions[ind2],
+                    delimiter_positions[ind3], delimiter_positions[ind4],
+                    &init_program);
+      break;
+
+    case 1:
+      DeleteInterval(delimiter_positions[ind1], delimiter_positions[ind2],
+                     &init_program);
+      break;
+
+    case 2:
+      InsertIntervalAfter(delimiter_positions[ind1], delimiter_positions[ind2],
+                          delimiter_positions[ind3] + 1, &init_program);
+      break;
+  }
 
   if (init_program.size() > max_size) {
     return 0;
