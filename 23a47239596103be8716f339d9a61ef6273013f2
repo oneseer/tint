@@ -16,6 +16,23 @@
       "message": "James for +2",
       "revId": "23a47239596103be8716f339d9a61ef6273013f2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eac5dae_ceb45b60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-28T18:47:54Z",
+      "side": 1,
+      "message": "LGTM, nice work!",
+      "revId": "23a47239596103be8716f339d9a61ef6273013f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
