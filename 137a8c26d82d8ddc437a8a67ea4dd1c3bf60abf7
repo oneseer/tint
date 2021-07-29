@@ -33,6 +33,24 @@
       "message": "Ouch, that\u0027s mildly annoying. Can we make a WebGPU spec PR for that?\n\nAlso can you think of a way that we don\u0027t forget to add handling of some builtins in Dawn when new ones are added?",
       "revId": "137a8c26d82d8ddc437a8a67ea4dd1c3bf60abf7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c602270_6b15e44c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2021-07-29T06:33:46Z",
+      "side": 1,
+      "message": "\u003e Can we make a WebGPU spec PR for that?\nI see Dzmitry has added the issue https://github.com/gpuweb/gpuweb/issues/1962 to \"Needs Discussions\", so I think we can make the WebGPU SPEC PR about this after the discussions in the group.\n\n\u003e Also can you think of a way that we don\u0027t forget to add handling of some builtins in Dawn when new ones are added?\n\nHi Ben, could you give me some suggestions?",
+      "parentUuid": "bfa49a92_75b9a5b5",
+      "revId": "137a8c26d82d8ddc437a8a67ea4dd1c3bf60abf7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
