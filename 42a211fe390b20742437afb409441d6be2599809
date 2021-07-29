@@ -52,6 +52,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "392419b3_4d76eacd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-29T23:41:07Z",
+      "side": 1,
+      "message": "Fixed up the comments as requested.\nI don\u0027t think there is a race after all, nor is there any state leakage between functions.\n",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d00479e9_a43f8691",
@@ -65,6 +82,24 @@
       "writtenOn": "2021-07-29T21:54:53Z",
       "side": 1,
       "message": "Doing this unconditionally means that if the workgroup has more than one invocation, there is guaranteed to be a data race.\n\nSo that shouldn\u0027t be allowed.",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80bf7ce_7a8c2762",
+        "filename": "src/transform/msl_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-29T23:41:07Z",
+      "side": 1,
+      "message": "\u0027if the workgroup has more than one invocation\u0027 - but it doesn\u0027t.\n\n  [[workgroup_size(1)]]\n  \nSo there is only one invocation.",
+      "parentUuid": "d00479e9_a43f8691",
       "revId": "42a211fe390b20742437afb409441d6be2599809",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -105,6 +140,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e97b1614_1a2f9794",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-29T23:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c5eb48a_b453f2fd",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f26431f3_6beb2797",
         "filename": "src/transform/zero_init_workgroup_memory.cc",
         "patchSetId": 3
@@ -137,6 +190,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe20e4e_bb15bcd0",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-29T23:41:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6231307d_0b8d86ca",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "909588d6_a95006db",
@@ -150,6 +221,24 @@
       "writtenOn": "2021-07-29T23:14:31Z",
       "side": 1,
       "message": "nit: This could save the extra lookup by doing this:\n\n  stmts.emplace_back(s);",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5366bcb9_5730ccec",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-29T23:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "909588d6_a95006db",
       "revId": "42a211fe390b20742437afb409441d6be2599809",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -171,6 +260,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e810f77_262ab2e9",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-29T23:41:07Z",
+      "side": 1,
+      "message": "Ack. One for real benchmarks.",
+      "parentUuid": "2ffeb48e_0a2f1cfc",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a56054b_9329fe76",
@@ -184,6 +291,30 @@
       "writtenOn": "2021-07-29T23:14:31Z",
       "side": 1,
       "message": "nit: this is uint as per the implementation.\n\nI looked it up and WebGPU guarantees the max number of compute shader invocations fits in a u32.\n\nhttps://gpuweb.github.io/gpuweb/#dom-supported-limits-maxcomputeworkgroupinvocations",
+      "range": {
+        "startLine": 209,
+        "startChar": 17,
+        "endLine": 209,
+        "endChar": 20
+      },
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3098fff_b6a00aa9",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-29T23:41:07Z",
+      "side": 1,
+      "message": "It was just a bad comment (not even WGSL syntax!). Fixed.",
+      "parentUuid": "3a56054b_9329fe76",
       "range": {
         "startLine": 209,
         "startChar": 17,
@@ -245,6 +376,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "670fb7d6_5572480f",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-29T23:41:07Z",
+      "side": 1,
+      "message": "State is actually constructed for each entry point, so no poisoning here.",
+      "parentUuid": "8bcc55ce_6e0e58e5",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0aba2b_ae3a6fef",
@@ -262,6 +411,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f9fe6d_7ab87b4a",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-29T23:41:07Z",
+      "side": 1,
+      "message": "Atomics cannot be zero\u0027d in any other way, so I don\u0027t think this suggestion is really correct?",
+      "parentUuid": "3c0aba2b_ae3a6fef",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2cb7550_eb3c8499",
@@ -275,6 +442,24 @@
       "writtenOn": "2021-07-29T23:14:31Z",
       "side": 1,
       "message": "nit: Suggest comment:  \"True for all other storable types\"\nIn future we might store pointers, which could change the logic here.",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "527ec394_87cf6854",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-29T23:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2cb7550_eb3c8499",
       "revId": "42a211fe390b20742437afb409441d6be2599809",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -315,6 +500,24 @@
       "writtenOn": "2021-07-29T23:14:31Z",
       "side": 1,
       "message": "Please test with two compute shaders with\n\n  workgroup_size(1,y,1)\n  workgroup_size(x)\n  \nThat should catch the workgroup-size pollution issue I think I caught.",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96eae1bd_945431ee",
+        "filename": "src/transform/zero_init_workgroup_memory_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-29T23:41:07Z",
+      "side": 1,
+      "message": "Such a test already exists: MultipleWorkgroupVar_MultipleEntryPoints.\nThere\u0027s no poisoning, as the state is reconstructed for each function.",
+      "parentUuid": "9eba45f7_fc3af80a",
       "revId": "42a211fe390b20742437afb409441d6be2599809",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
