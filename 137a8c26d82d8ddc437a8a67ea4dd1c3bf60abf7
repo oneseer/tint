@@ -51,6 +51,24 @@
       "parentUuid": "bfa49a92_75b9a5b5",
       "revId": "137a8c26d82d8ddc437a8a67ea4dd1c3bf60abf7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7978d1_80825a0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2021-07-29T08:55:52Z",
+      "side": 1,
+      "message": "I need Tint to have a mechanism to query if a builtin is a \"inter-stage input\" or \"inter-stage output\".",
+      "parentUuid": "1c602270_6b15e44c",
+      "revId": "137a8c26d82d8ddc437a8a67ea4dd1c3bf60abf7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
