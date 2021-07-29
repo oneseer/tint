@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5802d57_77719db3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-29T11:55:15Z",
+      "side": 1,
+      "message": "LGTM! A nit about some comments to do with validity - if you can address those, I\u0027m happy for this to go in.\n\nWe need to solve the merge conflict error though.",
+      "revId": "d4b95f4a0a49a7fdd3682b789223c3f4a10ff349",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558588ad_3da2e77b",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-29T11:55:15Z",
+      "side": 1,
+      "message": "Regarding the discussion of valid and invalid in this and other comments: actually there is no guarantee that the original string will be valid. Libfuzzer will feed the mutator valid shaders at the very beginning, but if they get mutated into invalid shaders that achieve new coverage they may be fed to the mutator for further transformation.\n\nI suggest you change the comments on all these function to say:\n\n/// Given a WGSL-like string and a delimiter ...\n\nand just drop all mention of validity.",
+      "revId": "d4b95f4a0a49a7fdd3682b789223c3f4a10ff349",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9497d711_97a4e824",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-29T11:55:15Z",
+      "side": 1,
+      "message": "Similar.",
+      "revId": "d4b95f4a0a49a7fdd3682b789223c3f4a10ff349",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b9b1a3_10c5df3b",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-29T11:55:15Z",
+      "side": 1,
+      "message": "Similar.",
+      "revId": "d4b95f4a0a49a7fdd3682b789223c3f4a10ff349",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
