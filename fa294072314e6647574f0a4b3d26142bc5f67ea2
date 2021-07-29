@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8a51c3f5_a1f465c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d218bdf_ea2889e5",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dc2b27d6_feab9a73",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58399b56_a934046f",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b79cc46d_b7504985",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2993ad6a_c0f57679",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-07-28T17:19:12Z",
       "side": 1,
       "message": "and this kNumMutationKinds",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf37c9a_c2896ad0",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2993ad6a_c0f57679",
       "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +140,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2403ae3a_295bc333",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f31d7bde_3531a53e",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f729d58_53f6c981",
@@ -99,6 +171,24 @@
       "writtenOn": "2021-07-28T17:19:12Z",
       "side": 1,
       "message": "I think a static cast to size_t would be more natural than a static cast to int, since you\u0027re using a distribution over size_t.",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c005c781_13073cca",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f729d58_53f6c981",
       "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -120,6 +210,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bda38b_47b28430",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62ff003f_1d8fa43c",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65e2baa0_06374c44",
@@ -133,6 +241,24 @@
       "writtenOn": "2021-07-28T17:19:12Z",
       "side": 1,
       "message": "return false (see below for why)",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1184324_d8d9780a",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e2baa0_06374c44",
       "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -154,6 +280,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee52b5e_8da54de5",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b81c591b_2d996624",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e35a4c01_1659c495",
@@ -167,6 +311,24 @@
       "writtenOn": "2021-07-28T17:19:12Z",
       "side": 1,
       "message": "return false",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db7b1560_2eed7a3a",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e35a4c01_1659c495",
       "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -188,6 +350,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8cc91eb_3a38d44a",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad8da13_69036365",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4417cd88_629db493",
@@ -201,6 +381,24 @@
       "writtenOn": "2021-07-28T17:19:12Z",
       "side": 1,
       "message": "Document the parameters in the order they appear, so delimiter should be documented first.",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac69039c_0707d186",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4417cd88_629db493",
       "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -222,6 +420,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01303b61_b1e8add9",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eb66e51_0ff49be3",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff06e34a_8701d24c",
@@ -235,6 +451,24 @@
       "writtenOn": "2021-07-28T17:19:12Z",
       "side": 1,
       "message": "Similar (order of parameters)",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a227a8_1695ef8d",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff06e34a_8701d24c",
       "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -256,6 +490,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49142f19_cd8d30b5",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a07b4bbe_af720780",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e4eeab9_2f4948f6",
@@ -269,6 +521,24 @@
       "writtenOn": "2021-07-28T17:19:12Z",
       "side": 1,
       "message": "Similar (order of parameters)",
+      "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7190b636_6e1ed44e",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e4eeab9_2f4948f6",
       "revId": "fa294072314e6647574f0a4b3d26142bc5f67ea2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

@@ -91,6 +91,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d6efa4bd_d65e11b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-07-29T07:09:02Z",
+      "side": 1,
+      "message": "It seems that the commit message gets reset to the initial one after a commit.",
+      "parentUuid": "7a227f59_a70ad410",
+      "revId": "6e2390cdfed803fe53b2bf55f489e2bc4138a05f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "95dc8b6e_5783f8de",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
