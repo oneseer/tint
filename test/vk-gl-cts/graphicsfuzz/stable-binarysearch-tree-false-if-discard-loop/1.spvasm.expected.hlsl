@@ -1,5 +1,3 @@
-SKIP: FAILED
-
 struct BST {
   int data;
   int leftIndex;
@@ -1105,47 +1103,3 @@ tint_symbol_2 main(tint_symbol_1 tint_symbol) {
   const tint_symbol_2 tint_symbol_24 = {tint_symbol_3.x_GLF_color_1};
   return tint_symbol_24;
 }
-T:\tmp\ulw.0:1053:20: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
-        if ((x_570 == asint(x_574))) {
-             ~~~~~~^~~~~~~~~~~~~~~
-T:\tmp\ulw.0:1053:20: note: remove extraneous parentheses around the comparison to silence this warning
-        if ((x_570 == asint(x_574))) {
-            ~      ^              ~
-T:\tmp\ulw.0:1053:20: note: use '=' to turn this equality comparison into an assignment
-        if ((x_570 == asint(x_574))) {
-                   ^~
-                   =
-T:\tmp\ulw.0:1063:20: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
-        if ((x_570 == asint(-1))) {
-             ~~~~~~^~~~~~~~~~~~
-T:\tmp\ulw.0:1063:20: note: remove extraneous parentheses around the comparison to silence this warning
-        if ((x_570 == asint(-1))) {
-            ~      ^           ~
-T:\tmp\ulw.0:1063:20: note: use '=' to turn this equality comparison into an assignment
-        if ((x_570 == asint(-1))) {
-                   ^~
-                   =
-T:\tmp\ulw.0:1080:14: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
-  if ((x_572 == asint(20))) {
-       ~~~~~~^~~~~~~~~~~~
-T:\tmp\ulw.0:1080:14: note: remove extraneous parentheses around the comparison to silence this warning
-  if ((x_572 == asint(20))) {
-      ~      ^           ~
-T:\tmp\ulw.0:1080:14: note: use '=' to turn this equality comparison into an assignment
-  if ((x_572 == asint(20))) {
-             ^~
-             =
-error: validation errors
-T:\tmp\ulw.0:1098: error: Loop must have break.
-T:\tmp\ulw.0:1098: error: Loop must have break.
-T:\tmp\ulw.0:1098: error: Loop must have break.
-T:\tmp\ulw.0:1098: error: Loop must have break.
-T:\tmp\ulw.0:1098: error: Loop must have break.
-T:\tmp\ulw.0:1098: error: Loop must have break.
-T:\tmp\ulw.0:1098: error: Loop must have break.
-T:\tmp\ulw.0:1098: error: Loop must have break.
-T:\tmp\ulw.0:1098: error: Loop must have break.
-Validation failed.
-
-
-

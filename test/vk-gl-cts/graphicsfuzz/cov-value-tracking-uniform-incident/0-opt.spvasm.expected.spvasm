@@ -55,9 +55,9 @@
 %float_92_5100021 = OpConstant %float 92.5100021
 %float_17_0499992 = OpConstant %float 17.0499992
 %float_n6_0999999 = OpConstant %float -6.0999999
-%float_4329_37061 = OpConstant %float 4329.37061
+%float_4329_3706 = OpConstant %float 4329.3706
 %float_2_70000005 = OpConstant %float 2.70000005
-         %37 = OpConstantComposite %v4float %float_17_0499992 %float_n6_0999999 %float_4329_37061 %float_2_70000005
+         %37 = OpConstantComposite %v4float %float_17_0499992 %float_n6_0999999 %float_4329_3706 %float_2_70000005
        %bool = OpTypeBool
    %float_n1 = OpConstant %float -1
    %float_n2 = OpConstant %float -2
