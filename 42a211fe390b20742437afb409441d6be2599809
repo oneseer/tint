@@ -35,6 +35,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a67d42cd_feead8fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-29T23:14:31Z",
+      "side": 1,
+      "message": "This is an intricate piece of work.\nKind of a master class of parameterization and recursion.\nI\u0027m glad I read it.\n\nI think there\u0027s\n- a data race introduced at least for non-array init. Should not do this, per memory model rules.\n- workgroup size calculation is polluted across compute shaders.\n\nOtherwise, basically just nits.\n\nGreat work!",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d00479e9_a43f8691",
@@ -48,6 +65,216 @@
       "writtenOn": "2021-07-29T21:54:53Z",
       "side": 1,
       "message": "Doing this unconditionally means that if the workgroup has more than one invocation, there is guaranteed to be a data race.\n\nSo that shouldn\u0027t be allowed.",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba60620_29ea46c4",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-29T23:14:31Z",
+      "side": 1,
+      "message": "This is a great comment. Very helpful!",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5eb48a_b453f2fd",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-29T23:14:31Z",
+      "side": 1,
+      "message": "nit: suggest make it more clear that this is only ever executed on compute shader entry point.\n\nE.g. \"@param fn a comput shader entry point function\"\nor something more explicit in the method comment.",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26431f3_6beb2797",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-29T23:14:31Z",
+      "side": 1,
+      "message": "I had to check that this returned a unique symbol.  (I was unfamiliar with that detail of the symbol table.)\nLGTM.",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6231307d_0b8d86ca",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-29T23:14:31Z",
+      "side": 1,
+      "message": "Oh it\u0027s nice you bin them this way. Less code overall.\nI\u0027m 1% curious to know if the memory access pattern is worse or better like that, for performance.  For *much* later. :-)",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909588d6_a95006db",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-29T23:14:31Z",
+      "side": 1,
+      "message": "nit: This could save the extra lookup by doing this:\n\n  stmts.emplace_back(s);",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ffeb48e_0a2f1cfc",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-29T23:14:31Z",
+      "side": 1,
+      "message": "I\u0027m 1% curious whether this might work better sorted from greatest to least.\nThat way you get hopefully \"coherent\" scheduling over big arrays then let the tail end straggle in on the smaller stuff.\n\nMeh, for much later.",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a56054b_9329fe76",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-29T23:14:31Z",
+      "side": 1,
+      "message": "nit: this is uint as per the implementation.\n\nI looked it up and WebGPU guarantees the max number of compute shader invocations fits in a u32.\n\nhttps://gpuweb.github.io/gpuweb/#dom-supported-limits-maxcomputeworkgroupinvocations",
+      "range": {
+        "startLine": 209,
+        "startChar": 17,
+        "endLine": 209,
+        "endChar": 20
+      },
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4038a215_2838d49d",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-29T23:14:31Z",
+      "side": 1,
+      "message": "Nice that you did this case too!",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e15c02_40f50bd4",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-29T23:14:31Z",
+      "side": 1,
+      "message": "There\u0027s a lot going on in these next few lines.\n- unique vector\n- unique\u0027d let-declaration due to get-or-create.\nBut it\u0027s exactly what\u0027s needed, while still being unwasteful.",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bcc55ce_6e0e58e5",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-29T23:14:31Z",
+      "side": 1,
+      "message": "I think you have to reset workgroup_size_expr, lest one compute shader\u0027s workgroup_size_expr poison another\u0027s.\n\nThis would need a test case with two compute shaders.",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0aba2b_ae3a6fef",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-29T23:14:31Z",
+      "side": 1,
+      "message": "nit: Suggest can \"efficiently be zeroed\"...\n\"An array is not considered efficiently zeroable by a single expression because we would like to use multiple concurrent invocations to initialize the elements.\"",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cb7550_eb3c8499",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-29T23:14:31Z",
+      "side": 1,
+      "message": "nit: Suggest comment:  \"True for all other storable types\"\nIn future we might store pointers, which could change the logic here.",
       "revId": "42a211fe390b20742437afb409441d6be2599809",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -71,6 +298,23 @@
         "endLine": 410,
         "endChar": 3
       },
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eba45f7_fc3af80a",
+        "filename": "src/transform/zero_init_workgroup_memory_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-29T23:14:31Z",
+      "side": 1,
+      "message": "Please test with two compute shaders with\n\n  workgroup_size(1,y,1)\n  workgroup_size(x)\n  \nThat should catch the workgroup-size pollution issue I think I caught.",
       "revId": "42a211fe390b20742437afb409441d6be2599809",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
