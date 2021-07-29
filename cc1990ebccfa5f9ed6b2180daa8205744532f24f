@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "276688ed_5c74e049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-29T19:04:13Z",
+      "side": 1,
+      "message": "Just a minor comment to fix",
+      "revId": "cc1990ebccfa5f9ed6b2180daa8205744532f24f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea858158_c4629a20",
+        "filename": "src/symbol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-29T19:04:13Z",
+      "side": 1,
+      "message": "\" are less than\" or something",
+      "range": {
+        "startLine": 59,
+        "startChar": 34,
+        "endLine": 59,
+        "endChar": 47
+      },
+      "revId": "cc1990ebccfa5f9ed6b2180daa8205744532f24f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
