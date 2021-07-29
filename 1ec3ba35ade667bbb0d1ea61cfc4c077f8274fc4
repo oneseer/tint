@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78e7cc6_c283843e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-29T08:19:30Z",
+      "side": 1,
+      "message": "Ryan: I hope this is the right approach (updating the DEPS file in order to preemptively fix a build breakage due to changes in spirv-fuzz).",
+      "revId": "1ec3ba35ade667bbb0d1ea61cfc4c077f8274fc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
