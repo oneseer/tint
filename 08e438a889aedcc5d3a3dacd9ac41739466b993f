@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714ba720_c38241c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-29T17:57:07Z",
+      "side": 1,
+      "message": "Kokoro failure is obscure, and I can\u0027t reproduce locally, but my best guess is that the version of the platform SDK on the docker image is too old, and it doesn\u0027t know about the \"x\" argument that we pass to it in src\\utils\\io\\tmpfile_windows.cc.\n\nAs now is not the time to upgrade the SDK, I\u0027m going to temporarily abandon this CL (mark it WIP) until further notice.",
+      "revId": "08e438a889aedcc5d3a3dacd9ac41739466b993f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
