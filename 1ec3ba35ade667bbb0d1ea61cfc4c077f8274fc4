@@ -16,6 +16,23 @@
       "message": "Ryan: I hope this is the right approach (updating the DEPS file in order to preemptively fix a build breakage due to changes in spirv-fuzz).",
       "revId": "1ec3ba35ade667bbb0d1ea61cfc4c077f8274fc4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b2fc5ee_d0017e44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-07-29T14:40:52Z",
+      "side": 1,
+      "message": "lgtm\n\nFYI, roll-dep, from depot_tools, can be used to generate a patch that includes in the commit message a listing of all of the commits being rolled in, and it figures out the newest commit in the dependency. We also have roll_deps in the repo that allows you to roll all the DEPS at once.",
+      "revId": "1ec3ba35ade667bbb0d1ea61cfc4c077f8274fc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
