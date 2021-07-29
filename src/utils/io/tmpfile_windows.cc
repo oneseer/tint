@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#define _CRT_SECURE_NO_WARNINGS  // Allow fopen so we can use "x" mode
+
 #include "src/utils/io/tmpfile.h"
 
 #include <stdio.h>
@@ -30,7 +32,7 @@ std::string TmpFilePath(const std::string& ext) {
     std::string name_with_ext = std::string(name) + ext;
     FILE* f = nullptr;
     // The "x" arg forces the function to fail if the file already exists.
-    fopen_s(&f, name_with_ext.c_str(), "wbx");
+    f = fopen(name_with_ext.c_str(), "wbx");
     if (f) {
       fclose(f);
       return name_with_ext;

@@ -210,6 +210,18 @@ if(${TINT_BUILD_DOCS})
   endif(DOXYGEN_FOUND)
 endif()
 
+# Force linking against static runtime library for MSVC builds
+# Note that if we upgrade tp CMake >= 3.15.0, we should use CMAKE_MSVC_RUNTIME_LIBRARY instead:
+# https://cmake.org/cmake/help/latest/variable/CMAKE_MSVC_RUNTIME_LIBRARY.html
+if(MSVC)
+  # Modify compile flags to change MSVC runtime from [/-]MD to [/-]MT
+  string(REGEX REPLACE "([\\/\\-]M)D" "\\1T" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+  string(REGEX REPLACE "([\\/\\-]M)D" "\\1T" CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG}")
+  string(REGEX REPLACE "([\\/\\-]M)D" "\\1T" CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE}")
+  string(REGEX REPLACE "([\\/\\-]M)D" "\\1T" CMAKE_CXX_FLAGS_MINSIZEREL "${CMAKE_CXX_FLAGS_MINSIZEREL}")
+  string(REGEX REPLACE "([\\/\\-]M)D" "\\1T" CMAKE_CXX_FLAGS_RELWITHDEBINFO "${CMAKE_CXX_FLAGS_RELWITHDEBINFO}")
+endif()
+
 function(tint_default_compile_options TARGET)
   target_include_directories(${TARGET} PUBLIC "${TINT_ROOT_SOURCE_DIR}")
   target_include_directories(${TARGET} PUBLIC "${TINT_ROOT_SOURCE_DIR}/include")
