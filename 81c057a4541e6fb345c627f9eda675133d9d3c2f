@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e114f0d6_63c6ed85",
+        "filename": "tools/src/cmd/remote-compile/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-29T19:06:27Z",
+      "side": 1,
+      "message": "Curious what our linter doesn\u0027t like about this?",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "81c057a4541e6fb345c627f9eda675133d9d3c2f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
