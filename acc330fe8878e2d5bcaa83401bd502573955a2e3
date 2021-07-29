@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4f10d0_975d6a8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49741211_a6b51578",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "167ab677_561f2328",
@@ -86,6 +104,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c8f6b0_fb4a3c2e",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/change_expression_operators.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d60aab2c_1bdd94a5",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e454e53d_f1eb2588",
@@ -99,6 +135,24 @@
       "writtenOn": "2021-07-28T11:25:39Z",
       "side": 1,
       "message": "I think we want to be a bit more nuanced here.\n\nFor example, if the existing operator is + and it is operating on an integer type then we could change it to e.g. ^ (bitwise xor). But if it\u0027s operating on a floating-point type then we cannot change it to ^ (but there are various things we could change it to).\n\nI suggest you re-structure this like:\n\nswitch(expr-\u003eop()) {\n  case ...:\n    // Logic to decide which operators are acceptable, based on the type of the expr\n    break;\n  case ...:\n    break;\n  ...\n  // Case statements for all binary operators\n}\n\nI think you\u0027ll need the sem::Expr for the expr in order to know what its type is.\n\nIt would be OK for an initial CL for you to only support certain data types - e.g., integer and floating-point scalars - and to open an issue to support other types in a follow-up CL. You could return the empty vector whenever a type is not supported.",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54fc90f9_386732f6",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/change_expression_operators.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e454e53d_f1eb2588",
       "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -120,6 +174,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f5ed5c0_7106b19f",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/change_expression_operators.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1929ac21_f8d4967f",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41e42031_31d90280",
@@ -133,6 +205,24 @@
       "writtenOn": "2021-07-28T11:25:39Z",
       "side": 1,
       "message": "Good idea to check that the replacement list is non-empty, and continue the loop if it\u0027s empty. There might well be some operators for which no replacements exist.",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a7051b0_28b929c9",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/change_expression_operators.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41e42031_31d90280",
       "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -154,6 +244,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab950c7c_de0f2bec",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ce241e6_b2d65193",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5e98e82_f4a50b71",
@@ -167,6 +275,24 @@
       "writtenOn": "2021-07-28T11:25:39Z",
       "side": 1,
       "message": "Change this parameter to be ast::BinaryOp, and use a static cast to assign it to the proto field.",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c6058f_2d9cc1ea",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5e98e82_f4a50b71",
       "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -188,6 +314,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3119b5_d86c7ea4",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18318959_2fea690c",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c1be495_be37c366",
@@ -201,6 +345,24 @@
       "writtenOn": "2021-07-28T11:25:39Z",
       "side": 1,
       "message": "Change the name to match what I have suggested in the protobuf (and don\u0027t forget to change the doxygen too), and change the type to ast::BinaryOp.",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd38f28_3ce79452",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c1be495_be37c366",
       "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -222,6 +384,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "476c6734_241f196d",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_expression_operator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47faafef_ae9850d7",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64c5db52_641eca09",
@@ -235,6 +415,24 @@
       "writtenOn": "2021-07-28T11:25:39Z",
       "side": 1,
       "message": "Not sure why this is commented out.",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0655e91_dbead13f",
+        "filename": "fuzzers/tint_ast_fuzzer/probability_context.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64c5db52_641eca09",
       "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -256,6 +454,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b7646b_6038988a",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83134038_8c50c632",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4091b52d_57c99783",
@@ -269,6 +485,24 @@
       "writtenOn": "2021-07-28T11:25:39Z",
       "side": 1,
       "message": "-\u003e \"The binary operator that will be used in the expression instead of its current operator. An instance of ast::BinaryOp.\"",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b94adf_541950e9",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4091b52d_57c99783",
       "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -290,6 +524,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b550723e_9813cb96",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc7b9ef0_be81dc24",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d0b2556_629cba18",
@@ -303,6 +555,24 @@
       "writtenOn": "2021-07-28T11:25:39Z",
       "side": 1,
       "message": "You can get rid of this method, given the alternative design that I\u0027ve proposed.",
+      "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c93cd97_4aea3b63",
+        "filename": "fuzzers/tint_ast_fuzzer/util.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-07-29T04:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d0b2556_629cba18",
       "revId": "acc330fe8878e2d5bcaa83401bd502573955a2e3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
