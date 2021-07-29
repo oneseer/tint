@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "589e0517_6fdfb700",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-07-29T15:37:55Z",
+      "side": 1,
+      "message": "Ugh. My local clang-format changes this into yet another different thing.",
+      "range": {
+        "startLine": 1450,
+        "startChar": 0,
+        "endLine": 1548,
+        "endChar": 8
+      },
+      "revId": "6e41c80631b4e3fd44f79a2fae252accfb8924e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
