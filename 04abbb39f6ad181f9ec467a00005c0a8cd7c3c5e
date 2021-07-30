@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0cff8c_e29324ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-07-30T08:08:35Z",
+      "side": 1,
+      "message": "Overall logic LGTM. Go looks alien to me though, and I now understand the err !\u003d nil memes xD",
+      "revId": "04abbb39f6ad181f9ec467a00005c0a8cd7c3c5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
