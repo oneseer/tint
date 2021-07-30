@@ -65,6 +65,24 @@ class MutationChangeExpressionOperator : public Mutation {
 
   protobufs::Mutation ToMessage() const override;
 
+  /// Return a list of all valid binary expression operators that are
+  /// allowed given the semantics of left hand side and right hand side
+  /// expressions and current operator.
+  /// @param lhs_sem_node - A `sem::Expression` instance that represents
+  /// the semantic information of the left hand side expression of the
+  /// binary expression.
+  /// @param rhs_sem_node - A `sem::Expression` instance that represents
+  /// the semantic information of the right hand side expression of the
+  /// binary expression.
+  /// @param original_op - A `ast::BinaryOp` instance that represents
+  /// the original operator the expression has.
+  /// @return a list of binary operators allowed for the given binary
+  /// expression.
+  static std::vector<ast::BinaryOp> GetValidBinaryOperators(
+      const sem::Expression& lhs_sem_node,
+      const sem::Expression& rhs_sem_node,
+      const ast::BinaryOp& original_op);
+
  private:
   protobufs::MutationChangeExpressionOperator message_;
 };
