@@ -19,12 +19,18 @@ namespace fuzzers {
 namespace ast_fuzzer {
 namespace {
 
+<<<<<<< HEAD   (5209a8 tools: Add roll-release)
+=======
+const std::pair<uint32_t, uint32_t> kChanceOfChangingExpressionOperators = {30, 70};
+>>>>>>> CHANGE (ba9140 Implement change expression operator)
 const std::pair<uint32_t, uint32_t> kChanceOfReplacingIdentifiers = {30, 70};
 
 }  // namespace
 
 ProbabilityContext::ProbabilityContext(RandomNumberGenerator* rng)
     : rng_(rng),
+      chance_of_changing_expression_operators_(
+          RandomFromRange(kChanceOfChangingExpressionOperators)), 
       chance_of_replacing_identifiers_(
           RandomFromRange(kChanceOfReplacingIdentifiers)) {}
 
