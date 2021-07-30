@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bcaec043_c826523a",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2032,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-30T17:26:27Z",
+      "side": 1,
+      "message": "It\u0027s fairly new. Something I ported over from Marl.",
+      "parentUuid": "acbc195e_c6cb6356",
+      "revId": "6be4419611e51560e888be8de81f07a8637f73bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d24cb795_a1d0d960",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 1
