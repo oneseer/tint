@@ -6,15 +6,25 @@ struct VertexOutputs {
   float4 position;
 };
 struct tint_symbol {
-  int loc0 : TEXCOORD0;
-  uint loc1 : TEXCOORD1;
-  float loc2 : TEXCOORD2;
-  float4 loc3 : TEXCOORD3;
-  float4 position : SV_Position;
+  int loc0_1 : TEXCOORD0;
+  uint loc1_1 : TEXCOORD1;
+  float loc2_1 : TEXCOORD2;
+  float4 loc3_1 : TEXCOORD3;
+  float4 position_1 : SV_Position;
 };
 
-tint_symbol main() {
+VertexOutputs main_inner() {
   const VertexOutputs tint_symbol_1 = {1, 1u, 1.0f, float4(1.0f, 2.0f, 3.0f, 4.0f), float4(0.0f, 0.0f, 0.0f, 0.0f)};
-  const tint_symbol tint_symbol_2 = {tint_symbol_1.loc0, tint_symbol_1.loc1, tint_symbol_1.loc2, tint_symbol_1.loc3, tint_symbol_1.position};
-  return tint_symbol_2;
+  return tint_symbol_1;
+}
+
+tint_symbol main() {
+  const VertexOutputs inner_result = main_inner();
+  tint_symbol wrapper_result = (tint_symbol)0;
+  wrapper_result.loc0_1 = inner_result.loc0;
+  wrapper_result.loc1_1 = inner_result.loc1;
+  wrapper_result.loc2_1 = inner_result.loc2;
+  wrapper_result.loc3_1 = inner_result.loc3;
+  wrapper_result.position_1 = inner_result.position;
+  return wrapper_result;
 }
