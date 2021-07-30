@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36f06e1_3edbe57d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-30T15:59:03Z",
+      "side": 1,
+      "message": "Please hold off submitting until https://dawn-review.googlesource.com/c/tint/+/60000 has landed (where you may need to rebase and check no other tests now change output)",
+      "revId": "c6e37566d1df5648e3e83296ad87e26c5e4e766c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
