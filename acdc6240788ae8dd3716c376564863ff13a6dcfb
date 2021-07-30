@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7b7c50_6365feb9",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-30T21:10:40Z",
+      "side": 1,
+      "message": "There\u0027s one formatter to rule them all. You don\u0027t argue with the formatter.",
+      "parentUuid": "e2b4f12e_fa1591fa",
+      "range": {
+        "startLine": 252,
+        "startChar": 11,
+        "endLine": 252,
+        "endChar": 38
+      },
+      "revId": "acdc6240788ae8dd3716c376564863ff13a6dcfb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4021e258_6a344840",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-30T19:06:28Z",
       "side": 1,
       "message": "Seems like just %s\u0027ing the duration would give similar output, according to https://stackoverflow.com/a/63479172",
+      "range": {
+        "startLine": 707,
+        "startChar": 0,
+        "endLine": 721,
+        "endChar": 2
+      },
+      "revId": "acdc6240788ae8dd3716c376564863ff13a6dcfb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6006b33b_c1bddd86",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-07-30T21:10:40Z",
+      "side": 1,
+      "message": "It doesn\u0027t. It\u0027s far more verbose, which is why I wrote this.",
+      "parentUuid": "4021e258_6a344840",
       "range": {
         "startLine": 707,
         "startChar": 0,
