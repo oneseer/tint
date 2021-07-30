@@ -82,9 +82,8 @@ bool MutationChangeExpressionOperator::IsApplicable(
 
   // Get all valid binary operators that can be used to swap the original
   // operator.
-  std::vector<ast::BinaryOp> valid_ops =
-      util::GetValidBinaryOperators<ast::BinaryOp>(*lhs_sem_node, *rhs_sem_node,
-                                                   expression_ast_node->op());
+  std::vector<ast::BinaryOp> valid_ops = GetValidBinaryOperators(
+      *lhs_sem_node, *rhs_sem_node, expression_ast_node->op());
 
   // The transformation is not applicable if the new operator is not one of
   // the valid operators allowed for the given binary expression.
@@ -116,6 +115,125 @@ protobufs::Mutation MutationChangeExpressionOperator::ToMessage() const {
   protobufs::Mutation mutation;
   *mutation.mutable_change_expression_operator() = message_;
   return mutation;
+}
+
+std::vector<ast::BinaryOp>
+MutationChangeExpressionOperator::GetValidBinaryOperators(
+    const sem::Expression& lhs_sem_node,
+    const sem::Expression& rhs_sem_node,
+    const ast::BinaryOp& original_op) {
+  // Get the types from the semantic nodes of lhs and rhs expressions.
+  const sem::Type* lhs_type = lhs_sem_node.Type();
+  const sem::Type* rhs_type = rhs_sem_node.Type();
+
+  // The left hand side expression of binary expression is one of the following
+  // types:
+  // - boolean
+  // - signed 32-bit integer
+  // - unsigned 32-bit integer
+  // - 32-bit float
+  // - vector of booleans
+  // - vector of signed 32-bit integers
+  // - vector of unsigned 32-bit integers
+  // - vector of 32-bit floats
+  // - Matrix of 32-bit floats
+
+  // lhs is of float matrix type.
+  if (lhs_type->is_float_matrix()) {
+    // If the left hand side type is matrix, operators can only be +, - and *.
+    switch (original_op) {
+      // When binary operator is *, rhs expression are either vector of float
+      // 32, 32 bit float or float matrix, and the binary expression represents
+      // linear algebra matrix-column-vector product, component-wise scaling,
+      // or matrix product. In all cases, only * operator is supported so no
+      // other binary operator is available for transformation.
+      case ast::BinaryOp::kMultiply:
+        return {};
+        // The binary expression represents matrix addition and its
+        // operator can only be changed to subtraction type.
+      case ast::BinaryOp::kSubtract:
+        return {ast::BinaryOp::kAdd};
+        // The binary expression represents matrix subtraction and its
+        // operator can only be changed to addition type.
+      case ast::BinaryOp::kAdd:
+      default:
+        return {ast::BinaryOp::kSubtract};
+    }
+  }
+  // Lhs type is either boolean or vector of booleans.
+  if (lhs_type->is_bool_scalar_or_vector()) {
+    // Set of valid operators applicable to both boolean scalar and boolean
+    // vector.
+    std::unordered_set<ast::BinaryOp> valid_ops{
+        ast::BinaryOp::kLogicalOr, ast::BinaryOp::kLogicalAnd,
+        ast::BinaryOp::kEqual, ast::BinaryOp::kNotEqual};
+
+    // Boolean scalar has two additional binary operators that can be applied.
+    if (!lhs_type->is_bool_vector()) {
+      valid_ops.insert(ast::BinaryOp::kAnd);
+      valid_ops.insert(ast::BinaryOp::kOr);
+    }
+    valid_ops.erase(original_op);
+    return std::vector<ast::BinaryOp>(valid_ops.begin(), valid_ops.end());
+  }
+
+  // Binary expression is a mixed scalar expression, that is, of format:
+  //
+  // V(expr) `op` expr
+  // or
+  // expr `op` V(expr)
+  //
+  // where expr is one of float32, int32 or uint32 and V is vecN<expr>.
+
+  // A binary expression (excluding the case where one side of the binary
+  // expression is a matrix) is considered a mixed scalar expression iff
+  // rhs and lhs do not have the same type.
+
+  // The expression is a mixed expression.
+  if (lhs_type != rhs_type) {
+    // Mixed expression with float type do not support modulo operator.
+    std::unordered_set<ast::BinaryOp> valid_mixed_expression_ops{
+        ast::BinaryOp::kAdd, ast::BinaryOp::kSubtract, ast::BinaryOp::kMultiply,
+        ast::BinaryOp::kDivide, ast::BinaryOp::kModulo};
+    if (lhs_type->is_float_scalar() || rhs_type->is_float_scalar()) {
+      valid_mixed_expression_ops.erase(ast::BinaryOp::kModulo);
+    }
+    valid_mixed_expression_ops.erase(original_op);
+    return std::vector<ast::BinaryOp>(valid_mixed_expression_ops.begin(),
+                                      valid_mixed_expression_ops.end());
+  }
+
+  // The expression is not mixed expression, i.e. rhs and lhs have the
+  // same type.
+  std::unordered_set<ast::BinaryOp> valid_ops{ast::BinaryOp::kAdd,
+                                              ast::BinaryOp::kSubtract,
+                                              ast::BinaryOp::kMultiply,
+                                              ast::BinaryOp::kDivide,
+                                              ast::BinaryOp::kModulo,
+                                              ast::BinaryOp::kEqual,
+                                              ast::BinaryOp::kNotEqual,
+                                              ast::BinaryOp::kLessThan,
+                                              ast::BinaryOp::kLessThanEqual,
+                                              ast::BinaryOp::kGreaterThan,
+                                              ast::BinaryOp::kGreaterThanEqual};
+
+  // If lhs is neither float scalar nor float vector,
+  // lhs type is either int32, vector<int32>, uint32,
+  // or vector<uint32>, and then in addition support
+  // bitwise binary operators.
+  if (!lhs_type->is_float_scalar_or_vector()) {
+    valid_ops.insert(ast::BinaryOp::kAnd);
+    valid_ops.insert(ast::BinaryOp::kOr);
+    valid_ops.insert(ast::BinaryOp::kXor);
+
+    // If rhs type is unsigned integer, bitshiting
+    // operators are additionally applicable.
+    if (rhs_type->is_unsigned_integer_scalar()) {
+      valid_ops.insert(ast::BinaryOp::kShiftLeft);
+      valid_ops.insert(ast::BinaryOp::kShiftRight);
+    }
+  }
+  return std::vector<ast::BinaryOp>(valid_ops.begin(), valid_ops.end());
 }
 
 }  // namespace ast_fuzzer
