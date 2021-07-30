@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d0e3ce_9685826a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T18:14:36Z",
+      "side": 1,
+      "message": "nit: please expand \"DBZ\" to \"divide-by-zero\"",
+      "revId": "909757bc5500e718689a955e5ba19c13e1949b1c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
