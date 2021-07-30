@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0cb117b_b0bd0f54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-30T13:25:58Z",
+      "side": 1,
+      "message": "Looks good. I did not check the logic of the boundary changes in intense detail, but as you adapted the tests carefully I\u0027m happy.\n\nCan you please make the various style changes I have suggested?\n\nAlso, an you rebase your change over an up to date main? Tip-of-tree was broken earlier today, and as a result some tests are failing when your CL is tested (unrelated to your changes).",
+      "revId": "79cdf89a965cd43d0d2ae10ad447961a25f26c38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a56cc73_665c9635",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-30T13:25:58Z",
+      "side": 1,
+      "message": "Get rid of this blank line.",
+      "revId": "79cdf89a965cd43d0d2ae10ad447961a25f26c38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318bf659_784fc3c3",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-30T13:25:58Z",
+      "side": 1,
+      "message": "Get rid of this blank line too.",
+      "revId": "79cdf89a965cd43d0d2ae10ad447961a25f26c38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f9864d_e7c041c1",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-07-30T13:25:58Z",
+      "side": 1,
+      "message": "This should come below - after the include of \u003cvector\u003e.\n\nThe reason that the include of wgsl_mutator.h comes at the top is that that\u0027s the file you\u0027re testing.",
+      "revId": "79cdf89a965cd43d0d2ae10ad447961a25f26c38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
