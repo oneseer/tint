@@ -430,6 +430,7 @@ class GeneratorImpl : public TextGenerator {
                            F&& build);
 
   TextBuffer helpers_;  // Helper functions emitted at the top of the output
+  sem::Function const* current_function_ = nullptr;
   std::function<bool()> emit_continuing_;
   std::unordered_map<DMAIntrinsic, std::string, DMAIntrinsic::Hasher>
       dma_intrinsics_;

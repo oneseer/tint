@@ -73,12 +73,18 @@ void main_1() {
       const uint scalar_offset_1 = ((16u * uint(0))) / 4;
       const int x_161 = asint(x_12[scalar_offset_1 / 4][scalar_offset_1 % 4]);
       if ((x_159 == x_161)) {
-        discard;
+        {
+          discard;
+          return;
+        }
       }
       const int x_166 = asint(x_15[0].x);
       const int x_168 = asint(x_12[1].x);
       if ((x_166 == x_168)) {
-        discard;
+        {
+          discard;
+          return;
+        }
       }
     }
   }

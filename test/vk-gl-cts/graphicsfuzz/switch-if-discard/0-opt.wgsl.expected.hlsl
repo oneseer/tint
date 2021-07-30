@@ -10,7 +10,10 @@ void main_1() {
       const float x_30 = asfloat(x_5[0].y);
       const float x_32 = asfloat(x_5[0].x);
       if ((x_30 > x_32)) {
-        discard;
+        {
+          discard;
+          return;
+        }
       }
       break;
     }

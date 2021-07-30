@@ -12,7 +12,10 @@ void main_1() {
       if ((x_37 < 0.0f)) {
         const float x_42 = asfloat(x_6[0].y);
         if ((1.0f > x_42)) {
-          discard;
+          {
+            discard;
+            return;
+          }
         } else {
           {
             x_46_phi = false;

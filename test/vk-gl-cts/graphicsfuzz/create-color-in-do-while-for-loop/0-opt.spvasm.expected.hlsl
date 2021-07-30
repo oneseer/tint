@@ -32,7 +32,10 @@ void main_1() {
           }
           set_float2(v, one, 1.0f);
           if (alwaysFalse) {
-            discard;
+            {
+              discard;
+              return;
+            }
           }
           const float x_81 = asfloat(x_9[0].y);
           if ((x_81 < 0.0f)) {

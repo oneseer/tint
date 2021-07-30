@@ -31,7 +31,10 @@ void main_1() {
     x_57 = float4(x_36.x, x_56.x, x_56.y, x_36.w);
     v1 = x_57;
   } else {
-    discard;
+    {
+      discard;
+      return;
+    }
   }
   x_GLF_color = x_57;
   return;

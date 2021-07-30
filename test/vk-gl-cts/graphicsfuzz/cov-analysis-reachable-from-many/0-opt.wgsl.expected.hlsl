@@ -22,7 +22,10 @@ float func_() {
       for(; (j < 10); j = (j + 1)) {
         const int x_63 = asint(x_8[0].x);
         if ((x_63 == 1)) {
-          discard;
+          {
+            discard;
+            return 0.0f;
+          }
         }
       }
     }

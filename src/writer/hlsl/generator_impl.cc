@@ -2151,9 +2151,21 @@ bool GeneratorImpl::EmitContinue(ast::ContinueStatement*) {
 }
 
 bool GeneratorImpl::EmitDiscard(ast::DiscardStatement*) {
-  // TODO(dsinclair): Verify this is correct when the discard semantics are
-  // defined for WGSL (https://github.com/gpuweb/gpuweb/issues/361)
+  line() << "{";
+  increment_indent();
+  TINT_DEFER({
+    decrement_indent();
+    line() << "}";
+  });
+
   line() << "discard;";
+  auto l = line();
+  l << "return";
+  if (!current_function_->ReturnType()->Is<sem::Void>()) {
+    l << " ";
+    EmitZeroValue(l, current_function_->ReturnType());
+  }
+  l << ";";
   return true;
 }
 
@@ -2243,6 +2255,7 @@ bool GeneratorImpl::EmitIf(ast::IfStatement* stmt) {
 
 bool GeneratorImpl::EmitFunction(ast::Function* func) {
   auto* sem = builder_.Sem().Get(func);
+  TINT_SCOPED_ASSIGNMENT(current_function_, sem);
 
   if (ast::HasDecoration<ast::InternalDecoration>(func->decorations())) {
     // An internal function. Do not emit.
@@ -2534,6 +2547,7 @@ std::string GeneratorImpl::interpolation_to_modifiers(
 
 bool GeneratorImpl::EmitEntryPointFunction(ast::Function* func) {
   auto* func_sem = builder_.Sem().Get(func);
+  TINT_SCOPED_ASSIGNMENT(current_function_, func_sem);
 
   {
     auto out = line();

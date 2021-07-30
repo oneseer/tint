@@ -4,7 +4,10 @@ cbuffer cbuffer_x_5 : register(b0, space0) {
 static float4 x_GLF_color = float4(0.0f, 0.0f, 0.0f, 0.0f);
 
 void x_51() {
-  discard;
+  {
+    discard;
+    return;
+  }
 }
 
 void main_1() {

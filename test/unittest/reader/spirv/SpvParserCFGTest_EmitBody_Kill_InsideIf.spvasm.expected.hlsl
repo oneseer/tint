@@ -2,9 +2,15 @@ static uint var_1 = 0u;
 
 void main_1() {
   if (false) {
-    discard;
+    {
+      discard;
+      return;
+    }
   }
-  discard;
+  {
+    discard;
+    return;
+  }
 }
 
 void main() {

@@ -8,7 +8,10 @@ float3 computePoint_() {
   const float x_48 = asfloat(x_7[0].x);
   const float x_50 = asfloat(x_7[0].y);
   if ((x_48 > x_50)) {
-    discard;
+    {
+      discard;
+      return float3(0.0f, 0.0f, 0.0f);
+    }
   }
   return float3(0.0f, 0.0f, 0.0f);
 }

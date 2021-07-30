@@ -7,7 +7,10 @@ void func_i1_(inout int x) {
   const int x_41 = x;
   const int x_43 = asint(x_7[0].x);
   if ((x_41 < x_43)) {
-    discard;
+    {
+      discard;
+      return;
+    }
   }
   const int x_47 = x;
   if ((x_47 > 8)) {

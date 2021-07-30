@@ -16,7 +16,10 @@ void main_1() {
             x_GLF_color = float4(1.0f, 0.0f, 0.0f, 1.0f);
             break;
           }
-          discard;
+          {
+            discard;
+            return;
+          }
           break;
         }
         default: {

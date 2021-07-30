@@ -35,7 +35,10 @@ void main_1() {
     const int x_59 = asint(x_7[0].x);
     const int x_61 = asint(x_5[3].x);
     if ((x_59 == x_61)) {
-      discard;
+      {
+        discard;
+        return;
+      }
     }
     return;
     {

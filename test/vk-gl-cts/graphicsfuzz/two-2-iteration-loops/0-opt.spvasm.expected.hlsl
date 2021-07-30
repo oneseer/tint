@@ -47,7 +47,10 @@ void main_1() {
       continue;
     }
     if ((even_index >= 1)) {
-      discard;
+      {
+        discard;
+        return;
+      }
     }
     j = 1;
     {

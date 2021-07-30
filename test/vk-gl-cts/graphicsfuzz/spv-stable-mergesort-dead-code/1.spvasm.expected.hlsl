@@ -212,7 +212,10 @@ void main_1() {
         } else {
           const float x_197 = gl_FragCoord.y;
           if ((int(x_197) < 150)) {
-            discard;
+            {
+              discard;
+              return;
+            }
           } else {
             const float x_204 = gl_FragCoord.y;
             if ((int(x_204) < 180)) {
@@ -242,7 +245,10 @@ void main_1() {
                         guard233 = false;
                       }
                       if (guard233) {
-                        discard;
+                        {
+                          discard;
+                          return;
+                        }
                       }
                     }
                   }

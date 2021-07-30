@@ -34,7 +34,10 @@ void f_() {
       }
       continue;
     }
-    discard;
+    {
+      discard;
+      return;
+    }
     {
       if (false) {
       } else {

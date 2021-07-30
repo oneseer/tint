@@ -219,7 +219,10 @@ void main_1() {
               } else {
                 break;
               }
-              discard;
+              {
+                discard;
+                return;
+              }
             }
           } else {
             const float x_208 = gl_FragCoord.y;
@@ -242,7 +245,10 @@ void main_1() {
                     const int x_251 = data[8];
                     grey = (0.5f + (float(x_251) / 10.0f));
                   } else {
-                    discard;
+                    {
+                      discard;
+                      return;
+                    }
                   }
                 }
               }

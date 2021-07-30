@@ -197,7 +197,10 @@ void main_1() {
         } else {
           const float x_241 = gl_FragCoord.y;
           if ((int(x_241) < 150)) {
-            discard;
+            {
+              discard;
+              return;
+            }
           } else {
             const float x_248 = gl_FragCoord.y;
             if ((int(x_248) < 180)) {
@@ -219,7 +222,10 @@ void main_1() {
                     const int x_291 = data[8];
                     grey = (0.5f + (float(x_291) / 10.0f));
                   } else {
-                    discard;
+                    {
+                      discard;
+                      return;
+                    }
                   }
                 }
               }

@@ -43,7 +43,10 @@ tint_symbol_5 fs_main(tint_symbol_4 tint_symbol_3) {
   const float2 texcoord = tint_symbol_3.texcoord;
   float2 clampedTexcoord = clamp(texcoord, float2(0.0f, 0.0f), float2(1.0f, 1.0f));
   if (!(all((clampedTexcoord == texcoord)))) {
-    discard;
+    {
+      discard;
+      return (tint_symbol_5)0;
+    }
   }
   float4 srcColor = myTexture.Sample(mySampler, texcoord);
   const tint_symbol_5 tint_symbol_9 = {srcColor};

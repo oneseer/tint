@@ -23,7 +23,7 @@ namespace {
 using HlslGeneratorImplTest_Loop = TestHelper;
 
 TEST_F(HlslGeneratorImplTest_Loop, Emit_Loop) {
-  auto* body = Block(create<ast::DiscardStatement>());
+  auto* body = Block(Return());
   auto* continuing = Block();
   auto* l = Loop(body, continuing);
 
@@ -35,7 +35,7 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_Loop) {
 
   ASSERT_TRUE(gen.EmitStatement(l)) << gen.error();
   EXPECT_EQ(gen.result(), R"(  while (true) {
-    discard;
+    return;
   }
 )");
 }
@@ -43,7 +43,7 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_Loop) {
 TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopWithContinuing) {
   Func("a_statement", {}, ty.void_(), {});
 
-  auto* body = Block(create<ast::DiscardStatement>());
+  auto* body = Block(Return());
   auto* continuing = Block(create<ast::CallStatement>(Call("a_statement")));
   auto* l = Loop(body, continuing);
 
@@ -55,7 +55,7 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopWithContinuing) {
 
   ASSERT_TRUE(gen.EmitStatement(l)) << gen.error();
   EXPECT_EQ(gen.result(), R"(  while (true) {
-    discard;
+    return;
     {
       a_statement();
     }
@@ -69,7 +69,7 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopNestedWithContinuing) {
   Global("lhs", ty.f32(), ast::StorageClass::kPrivate);
   Global("rhs", ty.f32(), ast::StorageClass::kPrivate);
 
-  auto* body = Block(create<ast::DiscardStatement>());
+  auto* body = Block(Return());
   auto* continuing = Block(create<ast::CallStatement>(Call("a_statement")));
   auto* inner = Loop(body, continuing);
 
@@ -90,7 +90,7 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopNestedWithContinuing) {
   ASSERT_TRUE(gen.EmitStatement(outer)) << gen.error();
   EXPECT_EQ(gen.result(), R"(  while (true) {
     while (true) {
-      discard;
+      return;
       {
         a_statement();
       }

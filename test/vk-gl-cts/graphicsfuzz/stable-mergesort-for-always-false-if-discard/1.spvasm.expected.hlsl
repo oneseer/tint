@@ -238,7 +238,10 @@ void main_1() {
           float2 x_256_phi = float2(0.0f, 0.0f);
           int x_259_phi = 0;
           if ((x_171 < 150)) {
-            discard;
+            {
+              discard;
+              return;
+            }
           } else {
             float x_229 = 0.0f;
             float x_247 = 0.0f;
@@ -263,7 +266,10 @@ void main_1() {
                 } else {
                   if ((x_171 < 270)) {
                   } else {
-                    discard;
+                    {
+                      discard;
+                      return;
+                    }
                   }
                   const int x_243 = data[8];
                   x_246 = (0.5f + (float(x_243) * 0.100000001f));
@@ -296,7 +302,10 @@ void main_1() {
               x_273_phi = x_256;
               if ((x_256.x < 0.0f)) {
                 if (x_252) {
-                  discard;
+                  {
+                    discard;
+                    return;
+                  }
                 }
                 x_272 = x_256;
                 x_272.y = (x_256.y + 1.0f);

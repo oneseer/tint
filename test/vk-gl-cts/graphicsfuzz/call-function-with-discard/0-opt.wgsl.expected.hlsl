@@ -6,7 +6,10 @@ static float4 x_GLF_color = float4(0.0f, 0.0f, 0.0f, 0.0f);
 void func_() {
   const float x_28 = asfloat(x_6[0].x);
   if ((1.0f > x_28)) {
-    discard;
+    {
+      discard;
+      return;
+    }
   }
   return;
 }

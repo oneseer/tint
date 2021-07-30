@@ -78,7 +78,10 @@ void main_1() {
     const int x_26 = x_26_phi;
     x_20 = x_26;
     if ((x_26 == -1)) {
-      discard;
+      {
+        discard;
+        return;
+      }
     } else {
       x_GLF_color = float4(0.0f, 0.0f, 0.0f, 0.0f);
       const float2 x_100 = (float2(x_76.y, x_76.z) + float2(1.0f, 1.0f));

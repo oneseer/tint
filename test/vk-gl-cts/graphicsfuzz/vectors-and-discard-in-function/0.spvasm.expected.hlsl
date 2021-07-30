@@ -12,7 +12,10 @@ int func_() {
     x_48 = tmp2[0];
     tmp3 = x_48;
   } else {
-    discard;
+    {
+      discard;
+      return 0;
+    }
   }
   tmp = float4(x_48, x_48, x_48, x_48);
   return 1;

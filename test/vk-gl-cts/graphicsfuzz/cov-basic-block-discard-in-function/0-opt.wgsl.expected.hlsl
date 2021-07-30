@@ -1,5 +1,3 @@
-SKIP: FAILED
-
 cbuffer cbuffer_x_9 : register(b0, space0) {
   uint4 x_9[1];
 };
@@ -8,7 +6,10 @@ static float4 x_GLF_color = float4(0.0f, 0.0f, 0.0f, 0.0f);
 int func_i1_(inout int x) {
   const int x_45 = x;
   if ((x_45 == 10)) {
-    discard;
+    {
+      discard;
+      return 0;
+    }
   }
   const int x_49 = x;
   return x_49;
@@ -58,5 +59,3 @@ tint_symbol main() {
   const tint_symbol tint_symbol_3 = {tint_symbol_1.x_GLF_color_1};
   return tint_symbol_3;
 }
-C:\src\tint\test\Shader@0x0000026EBFC3A3B0(6,12-25): error X3507: 'func_i1_': Not all control paths return a value
-

@@ -11,7 +11,10 @@ void main_1() {
     while (true) {
       const float x_41 = gl_FragCoord.x;
       if ((x_41 < 0.0f)) {
-        discard;
+        {
+          discard;
+          return;
+        }
       }
       if ((ll >= 5)) {
         break;
@@ -22,7 +25,10 @@ void main_1() {
     }
     const float x_49 = gl_FragCoord.x;
     if ((int(x_49) >= 2000)) {
-      discard;
+      {
+        discard;
+        return;
+      }
     }
   }
   return;

@@ -48,7 +48,10 @@ void main_1() {
     const uint scalar_offset_5 = ((16u * uint(0))) / 4;
     const float x_86 = asfloat(x_8[scalar_offset_5 / 4][scalar_offset_5 % 4]);
     if ((x_84 < x_86)) {
-      discard;
+      {
+        discard;
+        return;
+      }
     }
     const float x_91 = v1.x;
     const float x_93 = v1.y;

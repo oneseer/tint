@@ -10,10 +10,16 @@ void main_1() {
   if ((x_39 > 2.0f)) {
     temp = int(max(lerp(float4(1.0f, 1.0f, 1.0f, 1.0f), float4(1.0f, 1.0f, 1.0f, 1.0f), gv), float4(8.600000381f, 8.600000381f, 8.600000381f, 8.600000381f)).y);
     if ((temp < 150)) {
-      discard;
+      {
+        discard;
+        return;
+      }
     }
     if ((temp < 180)) {
-      discard;
+      {
+        discard;
+        return;
+      }
     }
   }
   x_GLF_color = float4(1.0f, 0.0f, 0.0f, 1.0f);

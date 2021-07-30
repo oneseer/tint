@@ -1,5 +1,3 @@
-SKIP: FAILED
-
 static float4 gl_FragCoord = float4(0.0f, 0.0f, 0.0f, 0.0f);
 cbuffer cbuffer_x_10 : register(b0, space0) {
   uint4 x_10[1];
@@ -11,11 +9,17 @@ float func_f1_(inout float x) {
   if ((x_56 > 5.0f)) {
     const float x_61 = gl_FragCoord.x;
     if ((x_61 < 0.5f)) {
-      discard;
+      {
+        discard;
+        return 0.0f;
+      }
     } else {
       const float x_67 = gl_FragCoord.y;
       if ((x_67 < 0.5f)) {
-        discard;
+        {
+          discard;
+          return 0.0f;
+        }
       }
     }
   }
@@ -69,5 +73,3 @@ tint_symbol_2 main(tint_symbol_1 tint_symbol) {
   const tint_symbol_2 tint_symbol_5 = {tint_symbol_3.x_GLF_color_1};
   return tint_symbol_5;
 }
-C:\src\tint\test\Shader@0x0000020625AC68E0(7,14-29): error X3507: 'func_f1_': Not all control paths return a value
-

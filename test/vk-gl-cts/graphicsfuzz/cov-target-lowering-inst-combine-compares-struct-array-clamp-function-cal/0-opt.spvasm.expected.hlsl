@@ -88,7 +88,10 @@ void main_1() {
         const int x_111 = arr[j].data;
         const int x_113 = asint(x_10[4].x);
         if ((x_111 > x_113)) {
-          discard;
+          {
+            discard;
+            return;
+          }
         }
         {
           j = (j + 1);

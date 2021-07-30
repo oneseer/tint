@@ -22,7 +22,7 @@ namespace {
 using HlslGeneratorImplTest_Block = TestHelper;
 
 TEST_F(HlslGeneratorImplTest_Block, Emit_Block) {
-  auto* b = Block(create<ast::DiscardStatement>());
+  auto* b = Block(create<ast::ReturnStatement>());
   WrapInFunction(b);
 
   GeneratorImpl& gen = Build();
@@ -31,7 +31,7 @@ TEST_F(HlslGeneratorImplTest_Block, Emit_Block) {
 
   ASSERT_TRUE(gen.EmitStatement(b)) << gen.error();
   EXPECT_EQ(gen.result(), R"(  {
-    discard;
+    return;
   }
 )");
 }

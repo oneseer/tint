@@ -11,7 +11,10 @@ void main_1() {
     for(; (i < 10); i = (i + 1)) {
       const float x_50 = gl_FragCoord.x;
       if ((x_50 < 0.0f)) {
-        discard;
+        {
+          discard;
+          return;
+        }
       }
       const float x_55 = data[i];
       data[0] = x_55;

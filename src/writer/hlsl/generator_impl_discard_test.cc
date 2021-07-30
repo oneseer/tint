@@ -21,18 +21,40 @@ namespace {
 
 using HlslGeneratorImplTest_Discard = TestHelper;
 
-TEST_F(HlslGeneratorImplTest_Discard, Emit_Discard) {
-  auto* stmt = create<ast::DiscardStatement>();
-  WrapInFunction(stmt);
+TEST_F(HlslGeneratorImplTest_Discard, Emit_Discard_Void) {
+  Func("f", {}, ty.void_(), {create<ast::DiscardStatement>()});
 
   GeneratorImpl& gen = Build();
 
   gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(stmt)) << gen.error();
-  EXPECT_EQ(gen.result(), "  discard;\n");
+  ASSERT_TRUE(gen.Generate()) << gen.error();
+  EXPECT_EQ(gen.result(), R"(  void f() {
+    {
+      discard;
+      return;
+    }
+  }
+)");
 }
 
+TEST_F(HlslGeneratorImplTest_Discard, Emit_Discard_F32) {
+  Func("f", {}, ty.f32(), {create<ast::DiscardStatement>(), Return(1.0f)});
+
+  GeneratorImpl& gen = Build();
+
+  gen.increment_indent();
+
+  ASSERT_TRUE(gen.Generate()) << gen.error();
+  EXPECT_EQ(gen.result(), R"(  float f() {
+    {
+      discard;
+      return 0.0f;
+    }
+    return 1.0f;
+  }
+)");
+}
 }  // namespace
 }  // namespace hlsl
 }  // namespace writer

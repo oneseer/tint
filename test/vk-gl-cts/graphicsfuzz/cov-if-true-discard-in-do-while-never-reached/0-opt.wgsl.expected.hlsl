@@ -14,7 +14,10 @@ void main_1() {
       break;
     }
     if (true) {
-      discard;
+      {
+        discard;
+        return;
+      }
     }
     a = (a + 1);
     {

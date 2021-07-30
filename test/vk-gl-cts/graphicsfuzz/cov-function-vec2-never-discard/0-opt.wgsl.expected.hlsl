@@ -37,7 +37,10 @@ void main_1() {
   param = float2(x_42.x, x_42.y);
   const bool x_44 = func_vf2_(param);
   if (x_44) {
-    discard;
+    {
+      discard;
+      return;
+    }
   }
   const uint scalar_offset_2 = ((16u * uint(0))) / 4;
   const int x_48 = asint(x_13[scalar_offset_2 / 4][scalar_offset_2 % 4]);

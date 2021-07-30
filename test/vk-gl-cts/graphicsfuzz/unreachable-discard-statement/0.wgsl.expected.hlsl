@@ -18,7 +18,10 @@ float3 mand_() {
     if (x_40) {
       break;
     }
-    discard;
+    {
+      discard;
+      return float3(0.0f, 0.0f, 0.0f);
+    }
   }
   return x_41;
 }

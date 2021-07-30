@@ -24,7 +24,10 @@ void main_1() {
     const float x_47 = asfloat(x_9[scalar_offset_1 / 4][scalar_offset_1 % 4]);
     const float x_49 = asfloat(x_9[1].x);
     if ((x_47 > x_49)) {
-      discard;
+      {
+        discard;
+        return;
+      }
     }
     const int x_54 = asint(x_7[1].x);
     j = x_54;
@@ -40,7 +43,10 @@ void main_1() {
       const uint scalar_offset_3 = ((16u * uint(0))) / 4;
       const float x_67 = asfloat(x_9[scalar_offset_3 / 4][scalar_offset_3 % 4]);
       if ((x_65 < x_67)) {
-        discard;
+        {
+          discard;
+          return;
+        }
       }
       const int x_72 = asint(x_7[2].x);
       const int x_75 = asint(x_7[1].x);

@@ -16,7 +16,10 @@ float func_i1_(inout int b) {
         {
           for(; (i < 2); i = (i + 1)) {
             if ((int(cosh(float2(1.0f, 800.0f)).x) <= 1)) {
-              discard;
+              {
+                discard;
+                return 0.0f;
+              }
             }
           }
         }
@@ -44,7 +47,10 @@ void main_1() {
   while (true) {
     const float x_54 = x_GLF_color.y;
     if ((int(x_54) < 0)) {
-      discard;
+      {
+        discard;
+        return;
+      }
     } else {
       const float x_61 = asfloat(x_11[0].x);
       param = int(x_61);
@@ -53,7 +59,10 @@ void main_1() {
     }
     const float x_65 = x_GLF_color.y;
     if ((int(x_65) > 65)) {
-      discard;
+      {
+        discard;
+        return;
+      }
     }
     x_1 = 0;
     while (true) {

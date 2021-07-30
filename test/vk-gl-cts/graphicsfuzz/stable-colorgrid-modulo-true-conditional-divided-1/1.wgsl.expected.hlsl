@@ -97,7 +97,10 @@ void main_1() {
       const float x_86 = asfloat(x_16[0].x);
       const float x_88 = asfloat(x_16[0].y);
       if ((x_86 > x_88)) {
-        discard;
+        {
+          discard;
+          return;
+        }
       }
       const float x_92 = c[x_80_save];
       const float x_93 = c[x_80_save];

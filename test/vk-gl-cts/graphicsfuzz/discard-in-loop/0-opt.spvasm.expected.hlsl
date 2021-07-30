@@ -2,7 +2,10 @@ static float4 gl_FragCoord = float4(0.0f, 0.0f, 0.0f, 0.0f);
 static float4 x_GLF_color = float4(0.0f, 0.0f, 0.0f, 0.0f);
 
 void x_47() {
-  discard;
+  {
+    discard;
+    return;
+  }
 }
 
 void main_1() {

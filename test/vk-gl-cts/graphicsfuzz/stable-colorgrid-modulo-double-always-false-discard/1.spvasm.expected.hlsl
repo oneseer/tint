@@ -65,7 +65,10 @@ void main_1() {
           const float x_81 = asfloat(x_6[0].x);
           const float x_83 = asfloat(x_6[0].y);
           if ((x_81 > x_83)) {
-            discard;
+            {
+              discard;
+              return;
+            }
           }
           x_59_phi = x_79;
         }
@@ -137,7 +140,10 @@ void main_1() {
           const float x_125 = asfloat(x_6[0].x);
           const float x_127 = asfloat(x_6[0].y);
           if ((x_125 > x_127)) {
-            discard;
+            {
+              discard;
+              return;
+            }
           }
           x_103_phi = x_123;
         }
@@ -187,7 +193,10 @@ void main_1() {
       const float x_161 = asfloat(x_6[0].x);
       const float x_163 = asfloat(x_6[0].y);
       if ((x_161 > x_163)) {
-        discard;
+        {
+          discard;
+          return;
+        }
       }
     }
     {
