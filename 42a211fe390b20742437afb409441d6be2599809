@@ -429,6 +429,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b610e4e_5b8e97f7",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T12:59:03Z",
+      "side": 1,
+      "message": "There\u0027s an ambiguity with the verb \"zeroed\".  Doing atomicStore(\u0026v,0); is zeroing too.\n\nI should have suggested \"true if a variable with store type `ty` can be efficiently zeroed by assignment of a type constructor without operands.\".\n\nBut I\u0027m ok if you don\u0027t want to change it.",
+      "parentUuid": "b9f9fe6d_7ab87b4a",
+      "revId": "42a211fe390b20742437afb409441d6be2599809",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2cb7550_eb3c8499",

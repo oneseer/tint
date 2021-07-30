@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ae9240_3527a5b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T12:59:03Z",
+      "side": 1,
+      "message": "LGTM with two nits.",
+      "revId": "228770a59f1a7bd45ed3ed72e608771bee64059f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95e29d8_cd63e771",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T12:59:03Z",
+      "side": 1,
+      "message": "nit:   Why is this initialized here but workgroup_size_expr not initialized here.\nBoth should be initialized in the same place.\nI think that threw me off about the state poisoning.\nI could call it a code smell.\n\nThis workgroup_size_const should be member-initialized to 1u at its declaration instead of here. (or the alternate, you know.)",
+      "revId": "228770a59f1a7bd45ed3ed72e608771bee64059f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f8c071_e1f6a0e6",
+        "filename": "src/transform/zero_init_workgroup_memory_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T12:59:03Z",
+      "side": 1,
+      "message": "Nit: Please give these entry points different workgroup sizes.\n\nI know the code works by establishing new state for each entry point, but the tests don\u0027t prove that.",
+      "revId": "228770a59f1a7bd45ed3ed72e608771bee64059f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
