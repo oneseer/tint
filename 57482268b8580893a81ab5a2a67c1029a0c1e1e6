@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "876db264_d4d154c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-07-30T13:45:08Z",
+      "side": 1,
+      "message": "Though I\u0027m not 100% sure about the Tint-isms so letting Antonio do a second review.",
+      "revId": "57482268b8580893a81ab5a2a67c1029a0c1e1e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cc1eb15_98e5851a",
