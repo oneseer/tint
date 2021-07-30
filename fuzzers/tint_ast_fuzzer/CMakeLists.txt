@@ -83,7 +83,8 @@ target_include_directories(tint_ast_fuzzer PRIVATE ${CMAKE_BINARY_DIR})
 # Add tests.
 if (${TINT_BUILD_TESTS})
     set(TEST_SOURCES
-            mutations/replace_identifier_test.cc)
+            mutations/replace_identifier_test.cc
+            mutations/change_expression_operator_test.cc)
 
     add_executable(tint_ast_fuzzer_unittests ${TEST_SOURCES})
 
