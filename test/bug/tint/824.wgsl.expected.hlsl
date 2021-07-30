@@ -7,19 +7,24 @@ struct tint_symbol_1 {
   uint InstanceIndex : SV_InstanceID;
 };
 struct tint_symbol_2 {
-  float4 color : TEXCOORD0;
-  float4 Position : SV_Position;
+  float4 color_1 : TEXCOORD0;
+  float4 Position_1 : SV_Position;
 };
 
-tint_symbol_2 main(tint_symbol_1 tint_symbol) {
-  const uint VertexIndex = tint_symbol.VertexIndex;
-  const uint InstanceIndex = tint_symbol.InstanceIndex;
+Output main_inner(uint VertexIndex, uint InstanceIndex) {
   float2 zv[4] = {float2(0.200000003f, 0.200000003f), float2(0.300000012f, 0.300000012f), float2(-0.100000001f, -0.100000001f), float2(1.100000024f, 1.100000024f)};
   const float z = zv[InstanceIndex].x;
   Output output = (Output)0;
   output.Position = float4(0.5f, 0.5f, z, 1.0f);
   float4 colors[4] = {float4(1.0f, 0.0f, 0.0f, 1.0f), float4(0.0f, 1.0f, 0.0f, 1.0f), float4(0.0f, 0.0f, 1.0f, 1.0f), float4(1.0f, 1.0f, 1.0f, 1.0f)};
   output.color = colors[InstanceIndex];
-  const tint_symbol_2 tint_symbol_3 = {output.color, output.Position};
-  return tint_symbol_3;
+  return output;
+}
+
+tint_symbol_2 main(tint_symbol_1 tint_symbol) {
+  const Output inner_result = main_inner(tint_symbol.VertexIndex, tint_symbol.InstanceIndex);
+  tint_symbol_2 wrapper_result = (tint_symbol_2)0;
+  wrapper_result.Position_1 = inner_result.Position;
+  wrapper_result.color_1 = inner_result.color;
+  return wrapper_result;
 }

@@ -22,17 +22,28 @@ struct main_out {
   float x_1_6;
 };
 struct tint_symbol {
-  float x_1_1 : SV_Target1;
-  linear centroid float x_1_2 : SV_Target2;
-  linear sample float x_1_3 : SV_Target3;
-  noperspective float x_1_4 : SV_Target4;
-  noperspective centroid float x_1_5 : SV_Target5;
-  noperspective sample float x_1_6 : SV_Target6;
+  float x_1_1_1 : SV_Target1;
+  linear centroid float x_1_2_1 : SV_Target2;
+  linear sample float x_1_3_1 : SV_Target3;
+  noperspective float x_1_4_1 : SV_Target4;
+  noperspective centroid float x_1_5_1 : SV_Target5;
+  noperspective sample float x_1_6_1 : SV_Target6;
 };
 
-tint_symbol main() {
+main_out main_inner() {
   main_1();
   const main_out tint_symbol_1 = {x_1.field0, x_1.field1, x_1.field2, x_1.field3, x_1.field4, x_1.field5};
-  const tint_symbol tint_symbol_2 = {tint_symbol_1.x_1_1, tint_symbol_1.x_1_2, tint_symbol_1.x_1_3, tint_symbol_1.x_1_4, tint_symbol_1.x_1_5, tint_symbol_1.x_1_6};
-  return tint_symbol_2;
+  return tint_symbol_1;
+}
+
+tint_symbol main() {
+  const main_out inner_result = main_inner();
+  tint_symbol wrapper_result = (tint_symbol)0;
+  wrapper_result.x_1_1_1 = inner_result.x_1_1;
+  wrapper_result.x_1_2_1 = inner_result.x_1_2;
+  wrapper_result.x_1_3_1 = inner_result.x_1_3;
+  wrapper_result.x_1_4_1 = inner_result.x_1_4;
+  wrapper_result.x_1_5_1 = inner_result.x_1_5;
+  wrapper_result.x_1_6_1 = inner_result.x_1_6;
+  return wrapper_result;
 }

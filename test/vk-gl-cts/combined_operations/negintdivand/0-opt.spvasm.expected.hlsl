@@ -16,15 +16,21 @@ struct tint_symbol_1 {
   float4 position_param : TEXCOORD0;
 };
 struct tint_symbol_2 {
-  float4 frag_color_1 : TEXCOORD1;
-  float4 gl_Position : SV_Position;
+  float4 frag_color_1_1 : TEXCOORD1;
+  float4 gl_Position_1 : SV_Position;
 };
 
-tint_symbol_2 main(tint_symbol_1 tint_symbol) {
-  const float4 position_param = tint_symbol.position_param;
+main_out main_inner(float4 position_param) {
   position = position_param;
   main_1();
   const main_out tint_symbol_3 = {gl_Position, frag_color};
-  const tint_symbol_2 tint_symbol_4 = {tint_symbol_3.frag_color_1, tint_symbol_3.gl_Position};
-  return tint_symbol_4;
+  return tint_symbol_3;
+}
+
+tint_symbol_2 main(tint_symbol_1 tint_symbol) {
+  const main_out inner_result = main_inner(tint_symbol.position_param);
+  tint_symbol_2 wrapper_result = (tint_symbol_2)0;
+  wrapper_result.gl_Position_1 = inner_result.gl_Position;
+  wrapper_result.frag_color_1_1 = inner_result.frag_color_1;
+  return wrapper_result;
 }
