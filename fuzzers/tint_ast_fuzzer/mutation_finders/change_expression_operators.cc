@@ -60,7 +60,7 @@ MutationList MutationFinderChangeExpressionOperators::FindMutations(
         tint::As<sem::Expression>(program.Sem().Get(right_expression_node));
 
     std::vector<ast::BinaryOp> valid_operators =
-        util::GetValidBinaryOperators<ast::BinaryOp>(
+        MutationChangeExpressionOperator::GetValidBinaryOperators(
             *lhs_sem_node, *rhs_sem_node, ast_binary_expression->op());
 
     // Check the number of valid operators are not zero.
