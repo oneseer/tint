@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "834c7cea_52ee0a78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T17:24:43Z",
+      "side": 1,
+      "message": "All the more reason not to trust a programmer\u0027s intuition about partial uniformity!",
+      "revId": "6be4419611e51560e888be8de81f07a8637f73bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acbc195e_c6cb6356",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2032,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T17:24:43Z",
+      "side": 1,
+      "message": "I didn\u0027t know about TINT_DEFER.\nNice.",
+      "revId": "6be4419611e51560e888be8de81f07a8637f73bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d24cb795_a1d0d960",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T17:24:43Z",
+      "side": 1,
+      "message": "Right, because WGSL cases have their own news copes.",
+      "revId": "6be4419611e51560e888be8de81f07a8637f73bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
