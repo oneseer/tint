@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c442f2_cb844625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-30T15:55:02Z",
+      "side": 1,
+      "message": "I added `tests/expressions/literals/intmin.wgsl` for the case that failed the Tint into Dawn roll, see: https://dawn-review.googlesource.com/c/dawn/+/60300 (and more specifically: https://ci.chromium.org/ui/p/chromium/builders/try/mac-dawn-rel/8858/overview)",
+      "revId": "aae5e547218c5b06a00b838f313491684fb1a829",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
