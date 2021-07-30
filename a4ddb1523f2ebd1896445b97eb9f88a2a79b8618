@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a40778_3a3c69e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T14:11:27Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbed08cb_678b7d2c",
+        "filename": "tools/src/cmd/roll-release/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T14:11:27Z",
+      "side": 1,
+      "message": "This would be a great spot to briefly describe an example before-state, and the corresponding after-state.",
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7969f7_d20d7b15",
+        "filename": "tools/src/cmd/roll-release/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T14:11:27Z",
+      "side": 1,
+      "message": "Where does that come from? Is it the last branch before the origin trial?\n\nIs this in effect a counter?\nThe way it\u0027s used, maybe it should be called branchLegacyCutoff or something.\n\n(And now that I look deeper myself, at https://dawn.googlesource.com/dawn/+refs  I see that chromium/4591 is the last one before OT. But it would be useful to have a better comment here.)",
+      "range": {
+        "startLine": 48,
+        "startChar": 23,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5da580_687e20de",
+        "filename": "tools/src/cmd/roll-release/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T14:11:27Z",
+      "side": 1,
+      "message": "Is the scan only of my local git repository state? Or does it look at the remote git state of the official gerrit repos?\n\n(Likely don\u0027t want to go this far, but if it\u0027s the latter, how would we mock this for testing.)",
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1b88b3_62e14b9a",
+        "filename": "tools/src/cmd/roll-release/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T14:11:27Z",
+      "side": 1,
+      "message": "Please point to some short doc (probably in Tint\u0027s docs dir) describing the branching model being used.\n\nOr give an example before-state and the corresponding after-state.",
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1100500_214aeba4",
+        "filename": "tools/src/cmd/roll-release/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T14:11:27Z",
+      "side": 1,
+      "message": "Please add an -n (--dry-run) to show what effect *would* be without actually doing it, i.e. make it an informative read-only action.",
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd97c7b5_a3f8858e",
+        "filename": "tools/src/cmd/roll-release/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T14:11:27Z",
+      "side": 1,
+      "message": "Is there any concern about how much memory this will take?\nOr are we going to rely on Moore\u0027s law giving us dense RAM faster than our teams can write code. (I presume addressible space is not going to be a problem.)",
+      "range": {
+        "startLine": 171,
+        "startChar": 29,
+        "endLine": 172,
+        "endChar": 12
+      },
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "202796a1_f1eea1ab",
+        "filename": "tools/src/gerrit/gerrit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T14:11:27Z",
+      "side": 1,
+      "message": "nit: Mysteriously, I can\u0027t find the documentation for this format.\nMeh.",
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
