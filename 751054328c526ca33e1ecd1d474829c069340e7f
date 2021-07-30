@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a0cf90_4108066f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-07-30T16:26:07Z",
+      "side": 1,
+      "message": "Thanks!\nSeems most of these are known issues:\n - loop must have break.  https://github.com/gpuweb/gpuweb/issues/1987 \n - vector isnan:  https://github.com/microsoft/DirectXShaderCompiler/issues/3823 \n - silly: output location too big (thought I had fixed that in the unit test already)\n - some loop failures without message\n \n This is much better than what is already merged.",
+      "revId": "751054328c526ca33e1ecd1d474829c069340e7f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
