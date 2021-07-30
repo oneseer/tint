@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee277e4a_a081c583",
+        "filename": "src/transform/zero_init_workgroup_memory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-30T13:10:23Z",
+      "side": 1,
+      "message": "Both fields are initialized to their \"no-value\" state in the same place (the member initialization).\n\nHere we\u0027re about to do the calculations to figure out the constant workgroup size, which is a chain of multiplies, so we need this to start with 1, not 0.\n\nWe could initialize workgroup_size_const with 1, but then there\u0027s no clear \"no-value\" state, and you might end up trying to use the value before CalculateWorkgroupSize() is called.\n\nI\u0027ve tried to address your concerns by nullifying workgroup_size_expr here, but there is no reason for CalculateWorkgroupSize() to be called twice.",
+      "parentUuid": "a95e29d8_cd63e771",
+      "revId": "228770a59f1a7bd45ed3ed72e608771bee64059f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1f8c071_e1f6a0e6",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-30T12:59:03Z",
       "side": 1,
       "message": "Nit: Please give these entry points different workgroup sizes.\n\nI know the code works by establishing new state for each entry point, but the tests don\u0027t prove that.",
+      "revId": "228770a59f1a7bd45ed3ed72e608771bee64059f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a1d321_87b36610",
+        "filename": "src/transform/zero_init_workgroup_memory_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-30T13:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1f8c071_e1f6a0e6",
       "revId": "228770a59f1a7bd45ed3ed72e608771bee64059f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
