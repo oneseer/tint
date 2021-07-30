@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b4f12e_fa1591fa",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-30T19:06:28Z",
+      "side": 1,
+      "message": "nit: Unfortunate formatting. Maybe put each member of type int on separate lines? Or maybe this is idiomatic Go, and I don\u0027t know anything 😊",
+      "range": {
+        "startLine": 252,
+        "startChar": 11,
+        "endLine": 252,
+        "endChar": 38
+      },
+      "revId": "acdc6240788ae8dd3716c376564863ff13a6dcfb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4021e258_6a344840",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-07-30T19:06:28Z",
+      "side": 1,
+      "message": "Seems like just %s\u0027ing the duration would give similar output, according to https://stackoverflow.com/a/63479172",
+      "range": {
+        "startLine": 707,
+        "startChar": 0,
+        "endLine": 721,
+        "endChar": 2
+      },
+      "revId": "acdc6240788ae8dd3716c376564863ff13a6dcfb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
