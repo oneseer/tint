@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "997e529a_39386e9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-07-30T13:44:35Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "57482268b8580893a81ab5a2a67c1029a0c1e1e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc1eb15_98e5851a",
+        "filename": "src/transform/decompose_memory_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-07-30T13:44:35Z",
+      "side": 1,
+      "message": "nit: don\u0027t \u003cverb?\u003e it into a load",
+      "range": {
+        "startLine": 920,
+        "startChar": 39,
+        "endLine": 920,
+        "endChar": 47
+      },
+      "revId": "57482268b8580893a81ab5a2a67c1029a0c1e1e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
