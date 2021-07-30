@@ -2,11 +2,17 @@ struct Out {
   float4 pos;
 };
 struct tint_symbol {
-  precise float4 pos : SV_Position;
+  precise float4 pos_1 : SV_Position;
 };
 
-tint_symbol main() {
+Out main_inner() {
   const Out tint_symbol_1 = (Out)0;
-  const tint_symbol tint_symbol_2 = {tint_symbol_1.pos};
-  return tint_symbol_2;
+  return tint_symbol_1;
+}
+
+tint_symbol main() {
+  const Out inner_result = main_inner();
+  tint_symbol wrapper_result = (tint_symbol)0;
+  wrapper_result.pos_1 = inner_result.pos;
+  return wrapper_result;
 }

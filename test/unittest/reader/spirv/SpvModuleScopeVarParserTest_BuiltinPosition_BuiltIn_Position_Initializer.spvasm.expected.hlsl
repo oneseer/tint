@@ -8,12 +8,18 @@ struct main_out {
   float4 gl_Position;
 };
 struct tint_symbol {
-  float4 gl_Position : SV_Position;
+  float4 gl_Position_1 : SV_Position;
 };
 
-tint_symbol main() {
+main_out main_inner() {
   main_1();
   const main_out tint_symbol_1 = {gl_Position};
-  const tint_symbol tint_symbol_2 = {tint_symbol_1.gl_Position};
-  return tint_symbol_2;
+  return tint_symbol_1;
+}
+
+tint_symbol main() {
+  const main_out inner_result = main_inner();
+  tint_symbol wrapper_result = (tint_symbol)0;
+  wrapper_result.gl_Position_1 = inner_result.gl_Position;
+  return wrapper_result;
 }
