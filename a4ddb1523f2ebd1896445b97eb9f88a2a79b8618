@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97554f5_61d685e1",
+        "filename": "tools/src/cmd/roll-release/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-30T15:24:37Z",
+      "side": 1,
+      "message": "I\u0027ve added a \u0027See showUsage() for more information\u0027 comment here (to avoid duplication), and added a bit more info to the usage text.",
+      "parentUuid": "fbed08cb_678b7d2c",
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df7969f7_d20d7b15",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-07-30T14:11:27Z",
       "side": 1,
       "message": "Where does that come from? Is it the last branch before the origin trial?\n\nIs this in effect a counter?\nThe way it\u0027s used, maybe it should be called branchLegacyCutoff or something.\n\n(And now that I look deeper myself, at https://dawn.googlesource.com/dawn/+refs  I see that chromium/4591 is the last one before OT. But it would be useful to have a better comment here.)",
+      "range": {
+        "startLine": 48,
+        "startChar": 23,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36f0f77_9fdeffd6",
+        "filename": "tools/src/cmd/roll-release/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-30T15:24:37Z",
+      "side": 1,
+      "message": "Yes. Renamed to your suggestion.\nI only added this as it takes longer to scan all the branches we already have, and I\u0027m impatient while testing.",
+      "parentUuid": "df7969f7_d20d7b15",
       "range": {
         "startLine": 48,
         "startChar": 23,
@@ -75,6 +117,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2346684d_55af7b3d",
+        "filename": "tools/src/cmd/roll-release/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-30T15:24:37Z",
+      "side": 1,
+      "message": "The remote git state. I intentionally made it so that this tool uses no state of the current checkout.\n\n\u003e (Likely don\u0027t want to go this far, but if it\u0027s the latter, how would we mock this for testing.)\n\nThe go-git library can probably be mocked. The stages where we fetch Dawn and do the rolls is done by shelling git, which would be harder to do, but we could create a dummy local-filesystem repo we could clone from.",
+      "parentUuid": "5d5da580_687e20de",
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae1b88b3_62e14b9a",
@@ -92,6 +152,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f07b24_09380101",
+        "filename": "tools/src/cmd/roll-release/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-30T15:24:37Z",
+      "side": 1,
+      "message": "Corentin and I are working on a playbook document, which includes this information.\nIt currently is a google-internal google-docs document. When we\u0027re done, I\u0027ll take a look at getting this either posted to go/radial/tint, or migrated to a g3doc. I\u0027m not sure it has any value being public, as we will not want externals to be rolling these updates.",
+      "parentUuid": "ae1b88b3_62e14b9a",
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1100500_214aeba4",
@@ -105,6 +183,24 @@
       "writtenOn": "2021-07-30T14:11:27Z",
       "side": 1,
       "message": "Please add an -n (--dry-run) to show what effect *would* be without actually doing it, i.e. make it an informative read-only action.",
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a266b899_4a632d5b",
+        "filename": "tools/src/cmd/roll-release/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-30T15:24:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1100500_214aeba4",
       "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -132,6 +228,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d8bfc4_732dda61",
+        "filename": "tools/src/cmd/roll-release/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-30T15:24:37Z",
+      "side": 1,
+      "message": "Nope. That\u0027s what swap is for.",
+      "parentUuid": "dd97c7b5_a3f8858e",
+      "range": {
+        "startLine": 171,
+        "startChar": 29,
+        "endLine": 172,
+        "endChar": 12
+      },
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "202796a1_f1eea1ab",
@@ -145,6 +265,24 @@
       "writtenOn": "2021-07-30T14:11:27Z",
       "side": 1,
       "message": "nit: Mysteriously, I can\u0027t find the documentation for this format.\nMeh.",
+      "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45def706_b331de3f",
+        "filename": "tools/src/gerrit/gerrit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-07-30T15:24:37Z",
+      "side": 1,
+      "message": "from https://git-scm.com/docs/git-config http.cookieFile:\n\n\u003e The file format of the file to read cookies from should be plain HTTP headers or the Netscape/Mozilla cookie file format (see curl(1))\n\ncurl(1) doesn\u0027t give great information about this, but http://www.cookiecentral.com/faq/#3.5 gives a rough idea of the fields.\n\nFor us, the file usually comes from the gerrit authentication script you copy paste into your terminal, so it pretty consistent for our use cases.",
+      "parentUuid": "202796a1_f1eea1ab",
       "revId": "a4ddb1523f2ebd1896445b97eb9f88a2a79b8618",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
