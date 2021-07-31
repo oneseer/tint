@@ -37,6 +37,7 @@ class Msl : public Castable<Msl, Transform> {
     ///        initialization
     Config(uint32_t buffer_size_ubo_idx,
            uint32_t sample_mask = 0xFFFFFFFF,
+           bool emit_point_size = false,
            bool disable_workgroup_init = false);
 
     /// Copy constructor
@@ -50,6 +51,10 @@ class Msl : public Castable<Msl, Transform> {
 
     /// The fixed sample mask to combine with fragment shader outputs.
     uint32_t fixed_sample_mask = 0xFFFFFFFF;
+
+    /// Set to `true` to generate a [[point_size]] attribute which is set to 1.0
+    /// for all vertex shaders in the module.
+    bool emit_vertex_point_size = false;
 
     /// Set to `true` to disable workgroup memory zero initialization
     bool disable_workgroup_init = false;
