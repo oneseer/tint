@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13d71a7_3961715d",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-02T11:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a56cc73_665c9635",
+      "revId": "79cdf89a965cd43d0d2ae10ad447961a25f26c38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "318bf659_784fc3c3",
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6577a99c_31f9cf5d",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-02T11:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "318bf659_784fc3c3",
+      "revId": "79cdf89a965cd43d0d2ae10ad447961a25f26c38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61f9864d_e7c041c1",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-07-30T13:25:58Z",
       "side": 1,
       "message": "This should come below - after the include of \u003cvector\u003e.\n\nThe reason that the include of wgsl_mutator.h comes at the top is that that\u0027s the file you\u0027re testing.",
+      "revId": "79cdf89a965cd43d0d2ae10ad447961a25f26c38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9833a7c_3f0c92f6",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-02T11:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61f9864d_e7c041c1",
       "revId": "79cdf89a965cd43d0d2ae10ad447961a25f26c38",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
