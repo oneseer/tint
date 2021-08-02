@@ -87,6 +87,69 @@
       "parentUuid": "3a7978d1_80825a0a",
       "revId": "137a8c26d82d8ddc437a8a67ea4dd1c3bf60abf7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0896bcaf_b96bb712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-02T10:01:54Z",
+      "side": 1,
+      "message": "Sorry for the slow reply. I didn\u0027t see this, as I only use my @google.com account for reviews.",
+      "revId": "137a8c26d82d8ddc437a8a67ea4dd1c3bf60abf7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115488ff_2434fef2",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-02T10:01:54Z",
+      "side": 1,
+      "message": "nit: tint uses snake_case",
+      "range": {
+        "startLine": 157,
+        "startChar": 11,
+        "endLine": 157,
+        "endChar": 21
+      },
+      "revId": "137a8c26d82d8ddc437a8a67ea4dd1c3bf60abf7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a9097e_523e0ea7",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-02T10:01:54Z",
+      "side": 1,
+      "message": "So this is just an optimization, so we don\u0027t have to call ContainsBuiltin if we know there are *no* builtins to find?\n\nIf so, this seems like a bit of an awkward halfway-house between no-optimization (which is less error prone, but always requires calling ContainsBuiltins 3 times), and just having AddEntryPointInOutVariables() take a ast::DecorationList\u0026, and accumulating all found builtins.",
+      "range": {
+        "startLine": 161,
+        "startChar": 39,
+        "endLine": 163,
+        "endChar": 23
+      },
+      "revId": "137a8c26d82d8ddc437a8a67ea4dd1c3bf60abf7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
