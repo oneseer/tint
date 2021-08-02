@@ -22,6 +22,7 @@
 #include <regex>
 #include <string>
 #include <utility>
+#include <unordered_set>
 #include <vector>
 
 namespace tint {
@@ -35,6 +36,30 @@ size_t GetRandomIntFromRange(size_t lower_bound,
                              std::mt19937& generator) {
   std::uniform_int_distribution<size_t> dist(lower_bound, upper_bound);
   return dist(generator);
+}
+
+std::unordered_set<std::string> GetIdentifiers(const std::string& s,
+                                               std::map<std::string, std::vector<size_t>>& identifier_positions){
+
+  // vector that contains all the identifiers
+  std::unordered_set<std::string> identifiers;
+
+  std::regex re("[^a-zA-Z]([a-zA-Z][0-9a-zA-Z_]*)[^0-9a-zA-Z_]");
+  
+  std::smatch match;
+
+  std::string::const_iterator search_start( s.cbegin() );
+  std::string pref = "";
+
+  while (regex_search(search_start, s.cend(), match, re) == true) {
+      identifiers.insert(match.str(1));
+      pref += match.prefix();
+      identifier_positions[match.str(1)].push_back(pref.size()+1);
+      pref += match.str(0);
+      search_start = match.suffix().first;
+  }
+
+  return identifiers;
 }
 
 }  //  namespace
@@ -75,6 +100,17 @@ void DuplicateInterval(size_t idx1,
                        std::string& wgsl_code) {
   std::string region = wgsl_code.substr(idx1, idx2 - idx1 + 1);
   wgsl_code.insert(idx3 + 1, region);
+}
+
+void ReplaceIdentifier(size_t idx1,
+                        size_t id1_len,
+                        size_t idx2,
+                        size_t id2_len,
+                        std::string& wgsl_code) {
+  std::string region_1 = wgsl_code.substr(idx1, id1_len);
+  std::string region_2 = wgsl_code.substr(idx2, id2_len);
+   wgsl_code.replace(idx2, region_2.size(), region_1);
+
 }
 
 bool SwapRandomIntervals(const std::string& delimiter,
@@ -149,6 +185,42 @@ bool DuplicateRandomInterval(const std::string& delimiter,
 
   DuplicateInterval(delimiter_positions[ind1], delimiter_positions[ind2],
                     delimiter_positions[ind3] + 1, wgsl_code);
+
+  return true;
+}
+
+bool ReplaceRandomIdentifier(std::string& wgsl_code,
+                             std::mt19937& generator) {
+  
+  std::map<std::string, std::vector<size_t>> ids_pos;
+  std::unordered_set<std::string> identifiers = GetIdentifiers(wgsl_code, ids_pos);
+
+  // Need at least 2 identifiers
+  if(identifiers.size() < 2){
+    return false;
+  }
+
+  // Pick which identifiers to swap
+  size_t id1_index =
+      GetRandomIntFromRange(0, identifiers.size() - 1U, generator);
+
+  size_t id2_index = GetRandomIntFromRange(0, identifiers.size() - 1U, generator);
+
+  // The two identifiers must be different
+  while(id1_index == id2_index){
+    id2_index = GetRandomIntFromRange(0, identifiers.size() - 1U, generator);
+  }
+
+  std::string identifier_1 = *std::next(identifiers.begin(), static_cast<int>(id1_index));
+  std::string identifier_2 = *std::next(identifiers.begin(), static_cast<int>(id2_index));
+
+  // An identifier may occur several times in the code.
+  // Here, we pick which occurrences of the identifiers to swap.
+  size_t id1_pos_index = GetRandomIntFromRange(0, ids_pos[identifier_1].size()-1, generator);
+  size_t id2_pos_index = GetRandomIntFromRange(0, ids_pos[identifier_2].size()-1, generator);
+
+  ReplaceIdentifier(ids_pos[identifier_1][id1_pos_index], identifier_1.size(),
+                    ids_pos[identifier_2][id2_pos_index], identifier_2.size(), wgsl_code);
 
   return true;
 }
