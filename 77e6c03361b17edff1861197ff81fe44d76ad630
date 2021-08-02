@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ca3b25_538257ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-02T20:53:58Z",
+      "side": 1,
+      "message": "random -\u003e randomly-chosen",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c8d0380_44e94102",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-02T20:53:58Z",
+      "side": 1,
+      "message": "random randomly-chosen",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "679bc5f1_2a9b064f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-02T20:53:58Z",
+      "side": 1,
+      "message": "It\u0027s not absolutely essential, but it\u0027s good practice to open an issue for a feature before you implement it, describing the feature, and then refer to that feature in your commit message, either via \"Fixes: tint:ISSUENUMBER\" if it fixes the issue, or \"Bug: tint:ISSUENUMBER\" if it doesn\u0027t resolve the issue but is relevant to the issue.\n\nIt would be a bit artificial to open an issue just for the sake of it now that you have this CL up, but for further transformations in the fuzzer please create a tint issue that explains the plan for the transformation, we can comment on that issue in advance to work out the details, and then reference it in the commit message of future CLs.",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8321e5b5_c9f74ab9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-02T20:53:58Z",
+      "side": 1,
+      "message": "This is a good start.\n\nSome changes requested.\n\nOnce you have revised the method that gets the available identifiers (so that it returns a vector of pairs) can you write some tests for that method, to check that it returns expected results on some example strings?",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7671c167_48c8eb30",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-02T20:53:58Z",
+      "side": 1,
+      "message": "I suggest you rework this method so that it returns a collection of std::pair\u003csize_t, size_t\u003e objects, where each pair records the start index and length of an identifier.\n\nThat would work just as well for the client code that uses this method, and avoids the rather ugly pattern of having the method return something *and* yield a value via an output parameter.\n\nAlso: it would be better to return a std::vector than a std::unordered_set. The reason is that we would like your fuzzer to be deterministic with respect to the seed of the random number generator it uses. It\u0027s nice if running the fuzzer again on the same input with the same initial seed yields the same result. If you use unordered collections and then make decisions that depend on the manner in which they are ordered, your code becomes nondeterministic between runs, or across platforms.",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f73ca5_8ccf3a5d",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-02T20:53:58Z",
+      "side": 1,
+      "message": "The comment says that it\u0027s a vector, but the type is not vector. For this reason I advise avoiding reiterating in comments what type variables have. The type already documents that, so including it in a comment too is unnecessary, and introduces room for error.",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb92e2df_b1722efd",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-02T20:53:58Z",
+      "side": 1,
+      "message": "It\u0027s good practice to name the thing that will ultimately be returned \"result\".",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc555f5_bf334357",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-02T20:53:58Z",
+      "side": 1,
+      "message": "This regex is complex and so deserves a comment, explaining that it matches a character that is *not* the start of a WGSL identifier, then a WGSL identifier, then a character that cannot be part of a WGSL identifier, in order to match greedily.\n\nYou could also include a reference to the section of the WGSL spec that gives the form of WGSL identifiers.\n\nAlso: `re` is not a good variable name. You should call it something descriptive, such as `wgsl_identifier_regex`.",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1f2bea_7fc2059d",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-02T20:53:58Z",
+      "side": 1,
+      "message": "Why not call it `prefix`? It\u0027s only slightly longer than `pref` and it is clearer.\n\nAlso: you can get rid of ` \u003d \"\"`, since the default constructor for std::string creates an empty string.",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5de76e29_adc10a9d",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-02T20:53:58Z",
+      "side": 1,
+      "message": "\"starting a\" -\u003e \"starting at\"",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6ba7fc_6514db19",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-02T20:53:58Z",
+      "side": 1,
+      "message": "Although you currently use this method for identifiers, it could be used for arbitrary regions of text. So how about calling it \"ReplaceRegion\"? In future transformations we will probably want to do exactly the same thing, but to replace e.g. one integer literal with another, or one keyword with another, or whatever.",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa5b898_5513af3e",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-02T20:53:58Z",
+      "side": 1,
+      "message": "In this transformation you have opted for identifying a region via a start index and a length. In the existing transformations you use a start index and an end index.\n\nI think it would be better to be uniform about this. I think I personally prefer using a start index and length - it seems a little less error-prone.\n\nHow about, once we have merged this CL, you do a follow up to unify this? If that sounds good then please open an issue for it.",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
