@@ -64,6 +64,18 @@ void DuplicateInterval(size_t idx1,
                        size_t idx3,
                        std::string& wgsl_code);
 
+/// Replaces an identifier of length id2_len starting a position idx2
+/// with an identifier of length id1_len starting at position idx1.
+/// @param idx1    -   starting position of the first identifier.
+/// @param id1_len -   length of the first identifier.
+/// @param idx2    -   starting position of the second identifier.
+/// @param id2_len -   length of the second identifier.
+void ReplaceIdentifier(size_t idx1,
+                       size_t id1_len,
+                       size_t idx2,
+                       size_t id2_len,
+                       std::string& wgsl_code);
+
 /// A function that, given WGSL-like string and a delimiter,
 /// generates another WGSL-like string by picking two random regions
 /// enclosed by the delimiter and swapping them.
@@ -96,6 +108,13 @@ bool DeleteRandomInterval(const std::string& delimiter,
 bool DuplicateRandomInterval(const std::string& delimiter,
                              std::string& wgsl_code,
                              std::mt19937& generator);
+
+/// Replaces a random identifier in wgsl_code.
+/// @param wgsl_code - WGSL-like string where the replacement will occur.
+/// @param generator - the random number generator.
+/// @return true if a replacement happened or false otherwise.
+
+bool ReplaceRandomIdentifier(std::string& wgsl_code, std::mt19937& generator);
 
 }  // namespace regex_fuzzer
 }  // namespace fuzzers
