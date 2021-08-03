@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b422af06_c2743f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-03T15:21:02Z",
+      "side": 1,
+      "message": "Good to go, except for some nits related to comments in the tests. Please fix those, and then we can run the bots and get this landed. Thanks!",
+      "revId": "fcdf94eb0f56f19a4041c856aaf64f39039a37b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b32168_1d475b04",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-03T15:21:02Z",
+      "side": 1,
+      "message": "Oops, double comment",
+      "revId": "fcdf94eb0f56f19a4041c856aaf64f39039a37b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f5233f5_8a30cde6",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-03T15:21:02Z",
+      "side": 1,
+      "message": "Similar (and on next line)",
+      "revId": "fcdf94eb0f56f19a4041c856aaf64f39039a37b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e943dd98_81e165a3",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-03T15:21:02Z",
+      "side": 1,
+      "message": "Similar",
+      "revId": "fcdf94eb0f56f19a4041c856aaf64f39039a37b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12c9f5c_03cd0476",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-03T15:21:02Z",
+      "side": 1,
+      "message": "Similar",
+      "revId": "fcdf94eb0f56f19a4041c856aaf64f39039a37b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
