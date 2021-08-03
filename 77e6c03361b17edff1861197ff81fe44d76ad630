@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "852f3f26_77290988",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T07:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80ca3b25_538257ea",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c8d0380_44e94102",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11680671_d92b6c45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T07:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c8d0380_44e94102",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "679bc5f1_2a9b064f",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-08-02T20:53:58Z",
       "side": 1,
       "message": "It\u0027s not absolutely essential, but it\u0027s good practice to open an issue for a feature before you implement it, describing the feature, and then refer to that feature in your commit message, either via \"Fixes: tint:ISSUENUMBER\" if it fixes the issue, or \"Bug: tint:ISSUENUMBER\" if it doesn\u0027t resolve the issue but is relevant to the issue.\n\nIt would be a bit artificial to open an issue just for the sake of it now that you have this CL up, but for further transformations in the fuzzer please create a tint issue that explains the plan for the transformation, we can comment on that issue in advance to work out the details, and then reference it in the commit message of future CLs.",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b8083d_79ded2e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T07:38:27Z",
+      "side": 1,
+      "message": "I agree and will keep that in mind for further transformations.",
+      "parentUuid": "679bc5f1_2a9b064f",
       "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +140,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29763e8b_50b89686",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T07:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7671c167_48c8eb30",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6f73ca5_8ccf3a5d",
@@ -99,6 +171,24 @@
       "writtenOn": "2021-08-02T20:53:58Z",
       "side": 1,
       "message": "The comment says that it\u0027s a vector, but the type is not vector. For this reason I advise avoiding reiterating in comments what type variables have. The type already documents that, so including it in a comment too is unnecessary, and introduces room for error.",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2901a7af_d899a83c",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T07:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6f73ca5_8ccf3a5d",
       "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -120,6 +210,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7f5a11_d1c2667c",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T07:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb92e2df_b1722efd",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cc555f5_bf334357",
@@ -133,6 +241,24 @@
       "writtenOn": "2021-08-02T20:53:58Z",
       "side": 1,
       "message": "This regex is complex and so deserves a comment, explaining that it matches a character that is *not* the start of a WGSL identifier, then a WGSL identifier, then a character that cannot be part of a WGSL identifier, in order to match greedily.\n\nYou could also include a reference to the section of the WGSL spec that gives the form of WGSL identifiers.\n\nAlso: `re` is not a good variable name. You should call it something descriptive, such as `wgsl_identifier_regex`.",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "765982b9_dca1e34d",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T07:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cc555f5_bf334357",
       "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -154,6 +280,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf6dfece_e94de94c",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T07:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e1f2bea_7fc2059d",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5de76e29_adc10a9d",
@@ -167,6 +311,24 @@
       "writtenOn": "2021-08-02T20:53:58Z",
       "side": 1,
       "message": "\"starting a\" -\u003e \"starting at\"",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6541ebcb_2ab55281",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T07:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5de76e29_adc10a9d",
       "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -188,6 +350,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b6119d_17bda44b",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T07:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa6ba7fc_6514db19",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faa5b898_5513af3e",
@@ -201,6 +381,24 @@
       "writtenOn": "2021-08-02T20:53:58Z",
       "side": 1,
       "message": "In this transformation you have opted for identifying a region via a start index and a length. In the existing transformations you use a start index and an end index.\n\nI think it would be better to be uniform about this. I think I personally prefer using a start index and length - it seems a little less error-prone.\n\nHow about, once we have merged this CL, you do a follow up to unify this? If that sounds good then please open an issue for it.",
+      "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1224cebe_817faa4d",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T07:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faa5b898_5513af3e",
       "revId": "77e6c03361b17edff1861197ff81fe44d76ad630",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
