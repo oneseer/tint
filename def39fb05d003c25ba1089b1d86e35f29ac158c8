@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ee729d_b1ad957b",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T15:14:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7183fb04_6ac8c2e4",
+      "revId": "def39fb05d003c25ba1089b1d86e35f29ac158c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "294f8fb5_50251922",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-03T13:54:45Z",
       "side": 1,
       "message": "`s` is not a descriptive name - call it something like `wgsl_text`.\n\nAlso: I suggest you move this method out of the anonymous namespace and declare it in the header file. Then you can write some tests for it. It would be good to have a test that checks that it returns the right identifiers for a particular string.",
+      "revId": "def39fb05d003c25ba1089b1d86e35f29ac158c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dbc0ba3_eae10f42",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T15:14:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "294f8fb5_50251922",
       "revId": "def39fb05d003c25ba1089b1d86e35f29ac158c8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "973e2965_7f4ad1a1",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T15:14:29Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to worry about this, since it will search greedily, so in case of !blah_blah!, it will only match blah_blah and not blah. There was something similar in a .wgsl file that I used for testing with a function name clamp_0acf8f, and it only matched clamp_0acf8f and not clamp.",
+      "parentUuid": "0a1ae832_354778b3",
+      "revId": "def39fb05d003c25ba1089b1d86e35f29ac158c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2662d3d_02ff6cf3",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-08-03T13:54:45Z",
       "side": 1,
       "message": "As I mentioned in my last review, you can get rid of the initializer here, since a string is empty by default.",
+      "revId": "def39fb05d003c25ba1089b1d86e35f29ac158c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ce78f5_ba3e2e18",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T15:14:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2662d3d_02ff6cf3",
       "revId": "def39fb05d003c25ba1089b1d86e35f29ac158c8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
