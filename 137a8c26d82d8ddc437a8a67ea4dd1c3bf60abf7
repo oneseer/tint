@@ -129,6 +129,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb20534d_5faf1f67",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2021-08-03T06:42:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "115488ff_2434fef2",
+      "range": {
+        "startLine": 157,
+        "startChar": 11,
+        "endLine": 157,
+        "endChar": 21
+      },
+      "revId": "137a8c26d82d8ddc437a8a67ea4dd1c3bf60abf7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01a9097e_523e0ea7",
@@ -142,6 +166,30 @@
       "writtenOn": "2021-08-02T10:01:54Z",
       "side": 1,
       "message": "So this is just an optimization, so we don\u0027t have to call ContainsBuiltin if we know there are *no* builtins to find?\n\nIf so, this seems like a bit of an awkward halfway-house between no-optimization (which is less error prone, but always requires calling ContainsBuiltins 3 times), and just having AddEntryPointInOutVariables() take a ast::DecorationList\u0026, and accumulating all found builtins.",
+      "range": {
+        "startLine": 161,
+        "startChar": 39,
+        "endLine": 163,
+        "endChar": 23
+      },
+      "revId": "137a8c26d82d8ddc437a8a67ea4dd1c3bf60abf7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd0c498_ed2a52f2",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2021-08-03T06:42:38Z",
+      "side": 1,
+      "message": "Hi Ben, now I have removed \"has_builtin\" and chosen the no-optimization way. I don\u0027t do the iterations on all the built-in variables here because now I just need the information of these 3 built-in variables.\n\nPTAL, thanks!",
+      "parentUuid": "01a9097e_523e0ea7",
       "range": {
         "startLine": 161,
         "startChar": 39,
