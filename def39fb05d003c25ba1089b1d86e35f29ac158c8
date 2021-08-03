@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a640e03_6c9058c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-03T13:54:45Z",
+      "side": 1,
+      "message": "Thanks for making the changes. I\u0027m happy for this to go in once you make this final round of changes, as long as you\u0027re confident you\u0027ve added some rigorous tests for the method that finds all available identifiers.",
+      "revId": "def39fb05d003c25ba1089b1d86e35f29ac158c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7183fb04_6ac8c2e4",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-03T13:54:45Z",
+      "side": 1,
+      "message": "Can you also add a test for the method that finds the vector of all available identifier (start, end) pairs?",
+      "revId": "def39fb05d003c25ba1089b1d86e35f29ac158c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294f8fb5_50251922",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-03T13:54:45Z",
+      "side": 1,
+      "message": "`s` is not a descriptive name - call it something like `wgsl_text`.\n\nAlso: I suggest you move this method out of the anonymous namespace and declare it in the header file. Then you can write some tests for it. It would be good to have a test that checks that it returns the right identifiers for a particular string.",
+      "revId": "def39fb05d003c25ba1089b1d86e35f29ac158c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a1ae832_354778b3",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-03T13:54:45Z",
+      "side": 1,
+      "message": "You have done what we discussed, and made the first part of the regex not match something that cannot be the first letter in a string.\n\nBut actually now I think about it, I think we should include 0-9 and _ - i.e., change [^a-zA-Z] to [^0-9a-zA-Z_].\n\nMy thinking is that in text such as:\n\n!blah_blah!\n\nwe would only want one identifier to be matched. But perhaps \"blah_blah\" and \"blah\" would both be matched, due to the \"_\" not being excluded by [^a-zA-Z].\n\nWhat do you think?",
+      "revId": "def39fb05d003c25ba1089b1d86e35f29ac158c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2662d3d_02ff6cf3",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-03T13:54:45Z",
+      "side": 1,
+      "message": "As I mentioned in my last review, you can get rid of the initializer here, since a string is empty by default.",
+      "revId": "def39fb05d003c25ba1089b1d86e35f29ac158c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
