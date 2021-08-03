@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c4a4dc9_7a253b46",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T15:34:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82b32168_1d475b04",
+      "revId": "fcdf94eb0f56f19a4041c856aaf64f39039a37b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f5233f5_8a30cde6",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-03T15:21:02Z",
       "side": 1,
       "message": "Similar (and on next line)",
+      "revId": "fcdf94eb0f56f19a4041c856aaf64f39039a37b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e71407a_8bea8ed6",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T15:34:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f5233f5_8a30cde6",
       "revId": "fcdf94eb0f56f19a4041c856aaf64f39039a37b3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3caf115f_4453d719",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T15:34:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e943dd98_81e165a3",
+      "revId": "fcdf94eb0f56f19a4041c856aaf64f39039a37b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f12c9f5c_03cd0476",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-08-03T15:21:02Z",
       "side": 1,
       "message": "Similar",
+      "revId": "fcdf94eb0f56f19a4041c856aaf64f39039a37b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f674ce3a_67bac8fe",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-03T15:34:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f12c9f5c_03cd0476",
       "revId": "fcdf94eb0f56f19a4041c856aaf64f39039a37b3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
