@@ -50,6 +50,11 @@ class ProbabilityContext {
     return static_cast<size_t>(rng_->RandomUint64(arr.size()));
   }
 
+  /// @return the probability of changing operator for an unary expression.
+  uint32_t GetChanceOfChangingUnaryExpressionOperators() const {
+    return chance_of_changing_unary_expression_operators_;
+  }
+
   /// @return the probability of replacing some identifier with some other one.
   uint32_t GetChanceOfReplacingIdentifiers() const {
     return chance_of_replacing_identifiers_;
@@ -62,6 +67,7 @@ class ProbabilityContext {
 
   RandomNumberGenerator* rng_;
 
+  uint32_t chance_of_changing_unary_expression_operators_;
   uint32_t chance_of_replacing_identifiers_;
 };
 
