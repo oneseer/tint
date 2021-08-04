@@ -24,6 +24,9 @@ void main_1() {
         }
       }
       /* fallthrough */
+      {
+      }
+      break;
     }
     case 42: {
       break;

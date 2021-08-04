@@ -265,12 +265,8 @@ bool Resolver::ResolveInternal() {
   if (!ValidatePipelineStages()) {
     return false;
   }
-  if (!ValidateAtomicUses()) {
-    return false;
-  }
 
   bool result = true;
-
   for (auto* node : builder_->ASTNodes().Objects()) {
     if (marked_.count(node) == 0) {
       TINT_ICE(Resolver, diagnostics_)
@@ -417,34 +413,6 @@ bool Resolver::ValidateAtomic(const ast::Atomic* a, const sem::Atomic* s) {
   if (!s->Type()->IsAnyOf<sem::U32, sem::I32>()) {
     AddError("atomic only supports i32 or u32 types", a->type()->source());
     return false;
-  }
-  return true;
-}
-
-bool Resolver::ValidateAtomicUses() {
-  // https://gpuweb.github.io/gpuweb/wgsl/#atomic-types
-  // Atomic types may only be instantiated by variables in the workgroup storage
-  // class or by storage buffer variables with a read_write access mode.
-  for (auto sm : atomic_members_) {
-    auto* structure = sm.structure;
-    for (auto usage : structure->StorageClassUsage()) {
-      if (usage == ast::StorageClass::kWorkgroup) {
-        continue;
-      }
-      if (usage != ast::StorageClass::kStorage) {
-        // TODO(crbug.com/tint/901): Validate that the access mode is
-        // read_write.
-        auto* member = structure->Members()[sm.index];
-        AddError(
-            "atomic types can only be used in storage classes workgroup or "
-            "storage, but was used by storage class " +
-                std::string(ast::str(usage)),
-            member->Declaration()->type()->source());
-        // TODO(crbug.com/tint/901): Add note pointing at where the usage came
-        // from.
-        return false;
-      }
-    }
   }
   return true;
 }
@@ -979,8 +947,7 @@ bool Resolver::ValidateGlobalVariable(const VariableInfo* info) {
   if (info->storage_class != ast::StorageClass::kStorage &&
       info->declaration->declared_access() != ast::Access::kUndefined) {
     AddError(
-        "variables declared not declared in the <storage> storage class must "
-        "not declare an access control",
+        "only variables in <storage> storage class may declare an access mode",
         info->declaration->source());
     return false;
   }
@@ -1060,7 +1027,60 @@ bool Resolver::ValidateGlobalVariable(const VariableInfo* info) {
       break;
   }
 
+  if (!info->declaration->is_const()) {
+    if (!ValidateAtomicVariable(info)) {
+      return false;
+    }
+  }
+
   return ValidateVariable(info);
+}
+
+// https://gpuweb.github.io/gpuweb/wgsl/#atomic-types
+// Atomic types may only be instantiated by variables in the workgroup storage
+// class or by storage buffer variables with a read_write access mode.
+bool Resolver::ValidateAtomicVariable(const VariableInfo* info) {
+  auto sc = info->storage_class;
+  auto access = info->access;
+  auto* type = info->type->UnwrapRef();
+  auto source = info->declaration->type()->source();
+
+  if (type->Is<sem::Atomic>()) {
+    if (sc != ast::StorageClass::kWorkgroup) {
+      AddError(
+          "atomic variables must have <storage> or <workgroup> storage class",
+          info->declaration->type()->source());
+      return false;
+    }
+  } else if (type->IsAnyOf<sem::Struct, sem::Array>()) {
+    auto found = atomic_composite_info_.find(type);
+    if (found != atomic_composite_info_.end()) {
+      if (sc != ast::StorageClass::kStorage &&
+          sc != ast::StorageClass::kWorkgroup) {
+        AddError(
+            "atomic variables must have <storage> or <workgroup> storage class",
+            source);
+        AddNote("atomic sub-type of '" +
+                    type->FriendlyName(builder_->Symbols()) +
+                    "' is declared here",
+                found->second);
+        return false;
+      } else if (sc == ast::StorageClass::kStorage &&
+                 access != ast::Access::kReadWrite) {
+        AddError(
+            "atomic variables in <storage> storage class must have read_write "
+            "access mode",
+            source);
+        AddNote("atomic sub-type of '" +
+                    type->FriendlyName(builder_->Symbols()) +
+                    "' is declared here",
+                found->second);
+        return false;
+      }
+    }
+  }
+
+  return true;
 }
 
 bool Resolver::ValidateVariable(const VariableInfo* info) {
@@ -1447,167 +1467,121 @@ bool Resolver::ValidateEntryPoint(const ast::Function* func,
                                                     Source source,
                                                     ParamOrRetType param_or_ret,
                                                     bool is_struct_member) {
-    // Scan decorations for pipeline IO attributes.
-    // Check for overlap with attributes that have been seen previously.
-    ast::Decoration* pipeline_io_attribute = nullptr;
-    ast::InvariantDecoration* invariant_attribute = nullptr;
-    for (auto* deco : decos) {
-      auto is_invalid_compute_shader_decoration = false;
-      if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
-        if (pipeline_io_attribute) {
-          AddError("multiple entry point IO attributes", deco->source());
+        // Scan decorations for pipeline IO attributes.
+        // Check for overlap with attributes that have been seen previously.
+        ast::Decoration* pipeline_io_attribute = nullptr;
+        ast::InvariantDecoration* invariant_attribute = nullptr;
+        for (auto* deco : decos) {
+          auto is_invalid_compute_shader_decoration = false;
+          if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
+            if (pipeline_io_attribute) {
+              AddError("multiple entry point IO attributes", deco->source());
           AddNote("previously consumed " + deco_to_str(pipeline_io_attribute),
                   pipeline_io_attribute->source());
-          return false;
-        }
-        pipeline_io_attribute = deco;
+              return false;
+            }
+            pipeline_io_attribute = deco;
 
-        if (builtins.count(builtin->value())) {
+            if (builtins.count(builtin->value())) {
           AddError(deco_to_str(builtin) +
-                       " attribute appears multiple times as pipeline " +
-                       (param_or_ret == ParamOrRetType::kParameter ? "input"
-                                                                   : "output"),
-                   func->source());
-          return false;
-        }
+                      " attribute appears multiple times as pipeline " +
+                      (param_or_ret == ParamOrRetType::kParameter ? "input"
+                                                                  : "output"),
+                  func->source());
+              return false;
+            }
 
-        if (!ValidateBuiltinDecoration(
-                builtin, ty,
-                /* is_input */ param_or_ret == ParamOrRetType::kParameter,
-                /* is_struct_member */ is_struct_member)) {
-          return false;
-        }
-        builtins.emplace(builtin->value());
-      } else if (auto* location = deco->As<ast::LocationDecoration>()) {
-        if (pipeline_io_attribute) {
-          AddError("multiple entry point IO attributes", deco->source());
+            if (!ValidateBuiltinDecoration(
+                    builtin, ty,
+                    /* is_input */ param_or_ret == ParamOrRetType::kParameter,
+                    /* is_struct_member */ is_struct_member)) {
+              return false;
+            }
+            builtins.emplace(builtin->value());
+          } else if (auto* location = deco->As<ast::LocationDecoration>()) {
+            if (pipeline_io_attribute) {
+              AddError("multiple entry point IO attributes", deco->source());
           AddNote("previously consumed " + deco_to_str(pipeline_io_attribute),
                   pipeline_io_attribute->source());
-          return false;
-        }
-        pipeline_io_attribute = deco;
+              return false;
+            }
+            pipeline_io_attribute = deco;
 
-        if (locations.count(location->value())) {
-          AddError(deco_to_str(location) +
-                       " attribute appears multiple times as pipeline " +
-                       (param_or_ret == ParamOrRetType::kParameter ? "input"
-                                                                   : "output"),
-                   func->source());
-          return false;
-        }
-
-        if (func->pipeline_stage() == ast::PipelineStage::kCompute) {
-          is_invalid_compute_shader_decoration = true;
-        }
-        locations.emplace(location->value());
+            bool is_input = param_or_ret == ParamOrRetType::kParameter;
+            if (!ValidateLocationDecoration(location, ty, locations, source,
+                                            is_input)) {
+              return false;
+            }
       } else if (auto* interpolate = deco->As<ast::InterpolateDecoration>()) {
-        if (func->pipeline_stage() == ast::PipelineStage::kCompute) {
-          is_invalid_compute_shader_decoration = true;
-        } else if (!ValidateInterpolateDecoration(interpolate, ty)) {
-          return false;
-        }
-      } else if (auto* invariant = deco->As<ast::InvariantDecoration>()) {
-        if (func->pipeline_stage() == ast::PipelineStage::kCompute) {
-          is_invalid_compute_shader_decoration = true;
-        }
-        invariant_attribute = invariant;
-      }
-      if (is_invalid_compute_shader_decoration) {
-        std::string input_or_output =
+            if (func->pipeline_stage() == ast::PipelineStage::kCompute) {
+              is_invalid_compute_shader_decoration = true;
+            } else if (!ValidateInterpolateDecoration(interpolate, ty)) {
+              return false;
+            }
+          } else if (auto* invariant = deco->As<ast::InvariantDecoration>()) {
+            if (func->pipeline_stage() == ast::PipelineStage::kCompute) {
+              is_invalid_compute_shader_decoration = true;
+            }
+            invariant_attribute = invariant;
+          }
+          if (is_invalid_compute_shader_decoration) {
+            std::string input_or_output =
             param_or_ret == ParamOrRetType::kParameter ? "inputs" : "output";
-        AddError(
-            "decoration is not valid for compute shader " + input_or_output,
-            deco->source());
-        return false;
-      }
-    }
+            AddError(
+                "decoration is not valid for compute shader " + input_or_output,
+                deco->source());
+            return false;
+          }
+        }
 
-    // Check that we saw a pipeline IO attribute iff we need one.
-    if (ty->Is<sem::Struct>()) {
-      if (pipeline_io_attribute) {
-        AddError("entry point IO attributes must not be used on structure " +
-                     std::string(param_or_ret == ParamOrRetType::kParameter
-                                     ? "parameters"
-                                     : "return types"),
-                 pipeline_io_attribute->source());
-        return false;
-      }
-    } else if (IsValidationEnabled(
-                   decos, ast::DisabledValidation::kEntryPointParameter)) {
-      if (!pipeline_io_attribute) {
-        std::string err = "missing entry point IO attribute";
-        if (!is_struct_member) {
+    if (IsValidationEnabled(decos,
+                            ast::DisabledValidation::kEntryPointParameter)) {
+          if (!ty->Is<sem::Struct>() && !pipeline_io_attribute) {
+            std::string err = "missing entry point IO attribute";
+            if (!is_struct_member) {
           err +=
               (param_or_ret == ParamOrRetType::kParameter ? " on parameter"
-                                                          : " on return type");
+                          : " on return type");
+            }
+            AddError(err, source);
+            return false;
+          }
+
+          if (invariant_attribute) {
+            bool has_position = false;
+            if (pipeline_io_attribute) {
+              if (auto* builtin =
+                      pipeline_io_attribute->As<ast::BuiltinDecoration>()) {
+                has_position = (builtin->value() == ast::Builtin::kPosition);
+              }
+            }
+            if (!has_position) {
+              AddError(
+                  "invariant attribute must only be applied to a position "
+                  "builtin",
+                  invariant_attribute->source());
+              return false;
+            }
+          }
         }
-        AddError(err, source);
-        return false;
-      }
-
-      auto* builtin = pipeline_io_attribute->As<ast::BuiltinDecoration>();
-      if (invariant_attribute &&
-          !(builtin && builtin->value() == ast::Builtin::kPosition)) {
-        AddError(
-            "invariant attribute must only be applied to a position builtin",
-            invariant_attribute->source());
-        return false;
-      }
-
-      // Check that all user defined attributes are numeric scalars, vectors
-      // of numeric scalars.
-      // Testing for being a struct is handled by the if portion above.
-      if (!builtin) {
-        if (!ty->is_numeric_scalar_or_vector()) {
-          AddError(
-              "User defined entry point IO types must be a numeric scalar, "
-              "a numeric vector, or a structure",
-              source);
-          return false;
-        }
-      }
-    }
-
-    return true;
-  };
+        return true;
+      };
 
   // Outer lambda for validating the entry point decorations for a type.
   auto validate_entry_point_decorations = [&](const ast::DecorationList& decos,
                                               sem::Type* ty, Source source,
                                               ParamOrRetType param_or_ret) {
-    // Validate the decorations for the type.
     if (!validate_entry_point_decorations_inner(decos, ty, source, param_or_ret,
-                                                false)) {
+                                                /*is_struct_member*/ false)) {
       return false;
     }
 
     if (auto* str = ty->As<sem::Struct>()) {
-      // Validate the decorations for each struct members, and also check for
-      // invalid member types.
       for (auto* member : str->Members()) {
-        if (member->Type()->Is<sem::Struct>()) {
-          AddError("entry point IO types cannot contain nested structures",
-                   member->Declaration()->source());
-          AddNote("while analysing entry point '" +
-                      builder_->Symbols().NameFor(func->symbol()) + "'",
-                  func->source());
-          return false;
-        }
-
-        if (auto* arr = member->Type()->As<sem::Array>()) {
-          if (arr->IsRuntimeSized()) {
-            AddError("entry point IO types cannot contain runtime sized arrays",
-                     member->Declaration()->source());
-            AddNote("while analysing entry point '" +
-                        builder_->Symbols().NameFor(func->symbol()) + "'",
-                    func->source());
-            return false;
-          }
-        }
-
         if (!validate_entry_point_decorations_inner(
                 member->Declaration()->decorations(), member->Type(),
-                member->Declaration()->source(), param_or_ret, true)) {
+                member->Declaration()->source(), param_or_ret,
+                /*is_struct_member*/ true)) {
           AddNote("while analysing entry point '" +
                       builder_->Symbols().NameFor(func->symbol()) + "'",
                   func->source());
@@ -1835,33 +1809,51 @@ bool Resolver::Function(ast::Function* func) {
   if (auto* workgroup =
           ast::GetDecoration<ast::WorkgroupDecoration>(func->decorations())) {
     auto values = workgroup->values();
-    auto is_i32 = false;
-    auto is_less_than_one = true;
+    auto any_i32 = false;
+    auto any_u32 = false;
     for (int i = 0; i < 3; i++) {
       // Each argument to this decoration can either be a literal, an
       // identifier for a module-scope constants, or nullptr if not specified.
 
-      if (!values[i]) {
+      auto* expr = values[i];
+      if (!expr) {
         // Not specified, just use the default.
         continue;
       }
 
-      Mark(values[i]);
+      Mark(expr);
+      if (!Expression(expr)) {
+        return false;
+      }
 
-      uint32_t value = 0;
-      if (auto* ident = values[i]->As<ast::IdentifierExpression>()) {
+      constexpr const char* kErrBadType =
+          "workgroup_size parameter must be either literal or module-scope "
+          "constant of type i32 or u32";
+      constexpr const char* kErrInconsistentType =
+          "workgroup_size parameters must be of the same type, either i32 "
+          "or u32";
+
+      auto* ty = TypeOf(expr);
+      bool is_i32 = ty->UnwrapRef()->Is<sem::I32>();
+      bool is_u32 = ty->UnwrapRef()->Is<sem::U32>();
+      if (!is_i32 && !is_u32) {
+        AddError(kErrBadType, expr->source());
+        return false;
+      }
+
+      any_i32 = any_i32 || is_i32;
+      any_u32 = any_u32 || is_u32;
+      if (any_i32 && any_u32) {
+        AddError(kErrInconsistentType, expr->source());
+        return false;
+      }
+
+      if (auto* ident = expr->As<ast::IdentifierExpression>()) {
         // We have an identifier of a module-scope constant.
-        if (!Identifier(ident)) {
-          return false;
-        }
-
-        VariableInfo* var;
+        VariableInfo* var = nullptr;
         if (!variable_stack_.get(ident->symbol(), &var) ||
-            !(var->declaration->is_const() && var->type->is_integer_scalar())) {
-          AddError(
-              "workgroup_size parameter must be either literal or module-scope "
-              "constant of type i32 or u32",
-              values[i]->source());
+            !(var->declaration->is_const())) {
+          AddError(kErrBadType, expr->source());
           return false;
         }
 
@@ -1871,75 +1863,30 @@ bool Resolver::Function(ast::Function* func) {
           info->workgroup_size[i].overridable_const = var->declaration;
         }
 
-        auto* constructor = var->declaration->constructor();
-        if (constructor) {
-          // Resolve the constructor expression to use as the default value.
-          auto val = ConstantValueOf(constructor);
-          if (!val.IsValid() || !val.Type()->is_integer_scalar()) {
-            TINT_ICE(Resolver, diagnostics_)
-                << "failed to resolve workgroup_size constant value";
-            return false;
-          }
-
-          if (i == 0) {
-            is_i32 = val.Type()->Is<sem::I32>();
-          } else {
-            if (is_i32 != val.Type()->Is<sem::I32>()) {
-              AddError(
-                  "workgroup_size parameters must be of the same type, "
-                  "either i32 or u32",
-                  values[i]->source());
-              return false;
-            }
-          }
-          is_less_than_one =
-              is_i32 ? val.Elements()[0].i32 < 1 : val.Elements()[0].u32 < 1;
-
-          value = is_i32 ? static_cast<uint32_t>(val.Elements()[0].i32)
-                         : val.Elements()[0].u32;
-        } else {
+        expr = var->declaration->constructor();
+        if (!expr) {
           // No constructor means this value must be overriden by the user.
           info->workgroup_size[i].value = 0;
           continue;
         }
-      } else if (auto* scalar =
-                     values[i]->As<ast::ScalarConstructorExpression>()) {
-        // We have a literal.
-        Mark(scalar->literal());
-        auto* literal = scalar->literal()->As<ast::IntLiteral>();
-        if (!literal) {
-          AddError(
-              "workgroup_size parameter must be either literal or module-scope "
-              "constant of type i32 or u32",
-              values[i]->source());
-          return false;
-        }
-
-        if (i == 0) {
-          is_i32 = literal->Is<ast::SintLiteral>();
-        } else {
-          if (literal->Is<ast::SintLiteral>() != is_i32) {
-            AddError(
-                "workgroup_size parameters must be of the same type, "
-                "either i32 or u32",
-                values[i]->source());
-            return false;
-          }
-        }
-
-        is_less_than_one =
-            is_i32 ? literal->value_as_i32() < 1 : literal->value_as_u32() < 1;
-        value = is_i32 ? static_cast<uint32_t>(literal->value_as_i32())
-                       : literal->value_as_u32();
       }
 
+      auto val = ConstantValueOf(expr);
+      if (!val) {
+        TINT_ICE(Resolver, diagnostics_)
+            << "could not resolve constant workgroup_size constant value";
+        continue;
+      }
       // Validate and set the default value for this dimension.
-      if (is_less_than_one) {
+      if (is_i32 ? val.Elements()[0].i32 < 1 : val.Elements()[0].u32 < 1) {
         AddError("workgroup_size parameter must be at least 1",
                  values[i]->source());
         return false;
       }
-      info->workgroup_size[i].value = value;
+
+      info->workgroup_size[i].value =
+          is_i32 ? static_cast<uint32_t>(val.Elements()[0].i32)
+                 : val.Elements()[0].u32;
     }
   }
 
@@ -2228,7 +2175,7 @@ bool Resolver::ForLoopStatement(ast::ForLoopStatement* stmt) {
         return false;
       }
 
-      if (!TypeOf(condition)->Is<sem::Bool>()) {
+      if (!TypeOf(condition)->UnwrapRef()->Is<sem::Bool>()) {
         AddError(
             "for-loop condition must be bool, got " + TypeNameOf(condition),
             condition->source());
@@ -3371,6 +3318,12 @@ bool Resolver::UnaryOp(ast::UnaryOpExpression* unary) {
 
     case ast::UnaryOp::kAddressOf:
       if (auto* ref = expr_type->As<sem::Reference>()) {
+        if (ref->StoreType()->UnwrapRef()->is_handle()) {
+          AddError(
+              "cannot take the address of expression in handle storage class",
+              unary->expr()->source());
+          return false;
+        }
         type = builder_->create<sem::Pointer>(
             ref->StoreType(), ref->StorageClass(), ref->Access());
       } else {
@@ -3805,20 +3758,20 @@ void Resolver::CreateSemanticNodes() const {
 sem::Array* Resolver::Array(const ast::Array* arr) {
   auto source = arr->source();
 
-  auto* el_ty = Type(arr->type());
-  if (!el_ty) {
+  auto* elem_type = Type(arr->type());
+  if (!elem_type) {
     return nullptr;
   }
 
-  if (!IsPlain(el_ty)) {  // Check must come before GetDefaultAlignAndSize()
-    AddError(el_ty->FriendlyName(builder_->Symbols()) +
+  if (!IsPlain(elem_type)) {  // Check must come before GetDefaultAlignAndSize()
+    AddError(elem_type->FriendlyName(builder_->Symbols()) +
                  " cannot be used as an element type of an array",
              source);
     return nullptr;
   }
 
-  uint32_t el_align = el_ty->Align();
-  uint32_t el_size = el_ty->Size();
+  uint32_t el_align = elem_type->Align();
+  uint32_t el_size = elem_type->Size();
 
   if (!ValidateNoDuplicateDecorations(arr->decorations())) {
     return nullptr;
@@ -3848,14 +3801,23 @@ sem::Array* Resolver::Array(const ast::Array* arr) {
   // WebGPU requires runtime arrays have at least one element, but the AST
   // records an element count of 0 for it.
   auto size = std::max<uint32_t>(arr->size(), 1) * stride;
-  auto* sem = builder_->create<sem::Array>(el_ty, arr->size(), el_align, size,
-                                           stride, implicit_stride);
+  auto* out = builder_->create<sem::Array>(elem_type, arr->size(), el_align,
+                                           size, stride, implicit_stride);
 
-  if (!ValidateArray(sem, source)) {
+  if (!ValidateArray(out, source)) {
     return nullptr;
   }
 
-  return sem;
+  if (elem_type->Is<sem::Atomic>()) {
+    atomic_composite_info_.emplace(out, arr->type()->source());
+  } else if (elem_type->Is<sem::Array>() || elem_type->Is<sem::Struct>()) {
+    auto found = atomic_composite_info_.find(elem_type);
+    if (found != atomic_composite_info_.end()) {
+      atomic_composite_info_.emplace(out, found->second);
+    }
+  }
+
+  return out;
 }
 
 bool Resolver::ValidateArray(const sem::Array* arr, const Source& source) {
@@ -3906,6 +3868,7 @@ bool Resolver::ValidateStructure(const sem::Struct* str) {
     return false;
   }
 
+  std::unordered_set<uint32_t> locations;
   for (auto* member : str->Members()) {
     if (auto* r = member->Type()->As<sem::Array>()) {
       if (r->IsRuntimeSized()) {
@@ -3947,10 +3910,15 @@ bool Resolver::ValidateStructure(const sem::Struct* str) {
                  deco->source());
         return false;
       }
+
       if (auto* invariant = deco->As<ast::InvariantDecoration>()) {
         invariant_attribute = invariant;
-      }
-      if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
+      } else if (auto* location = deco->As<ast::LocationDecoration>()) {
+        if (!ValidateLocationDecoration(location, member->Type(), locations,
+                                        member->Declaration()->source())) {
+          return false;
+        }
+      } else if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
         if (!ValidateBuiltinDecoration(builtin, member->Type(),
                                        /* is_input */ false,
                                        /* is_struct_member */ true)) {
@@ -3992,6 +3960,42 @@ bool Resolver::ValidateStructure(const sem::Struct* str) {
       return false;
     }
   }
+
+  return true;
+}
+
+bool Resolver::ValidateLocationDecoration(
+    const ast::LocationDecoration* location,
+    const sem::Type* type,
+    std::unordered_set<uint32_t>& locations,
+    const Source& source,
+    const bool is_input) {
+  std::string inputs_or_output = is_input ? "inputs" : "output";
+  if (current_function_ && current_function_->declaration->pipeline_stage() ==
+                               ast::PipelineStage::kCompute) {
+    AddError("decoration is not valid for compute shader " + inputs_or_output,
+             location->source());
+    return false;
+  }
+
+  if (!type->is_numeric_scalar_or_vector()) {
+    std::string invalid_type = type->FriendlyName(builder_->Symbols());
+    AddError("cannot apply 'location' attribute to declaration of type '" +
+                 invalid_type + "'",
+             source);
+    AddNote(
+        "'location' attribute must only be applied to declarations of "
+        "numeric scalar or numeric vector type",
+        location->source());
+    return false;
+  }
+
+  if (locations.count(location->value())) {
+    AddError(deco_to_str(location) + " attribute appears multiple times",
+             location->source());
+    return false;
+  }
+  locations.emplace(location->value());
 
   return true;
 }
@@ -4115,11 +4119,18 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
       builder_->create<sem::Struct>(str, str->name(), sem_members, struct_align,
                                     struct_size, size_no_padding);
 
-  // Keep track of atomic members for validation after all usages have been
-  // determined.
   for (size_t i = 0; i < sem_members.size(); i++) {
-    if (sem_members[i]->Type()->Is<sem::Atomic>()) {
-      atomic_members_.emplace_back(StructMember{out, i});
+    auto* mem_type = sem_members[i]->Type();
+    if (mem_type->Is<sem::Atomic>()) {
+      atomic_composite_info_.emplace(out,
+                                     sem_members[i]->Declaration()->source());
+      break;
+    } else if (mem_type->IsAnyOf<sem::Array, sem::Struct>()) {
+      auto found = atomic_composite_info_.find(mem_type);
+      if (found != atomic_composite_info_.end()) {
+        atomic_composite_info_.emplace(out, found->second);
+        break;
+      }
     }
   }
 

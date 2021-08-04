@@ -29,15 +29,48 @@ void main_1() {
         y = x_54;
         x_55_phi = x_54;
         /* fallthrough */
+        {
+          const float x_47 = clamp(1.0f, 0.5f, x_55_phi);
+          y = x_47;
+          x_46_phi = x_47;
+          /* fallthrough */
+        }
+        {
+          /* fallthrough */
+        }
+        {
+          if ((x_46_phi == 1.0f)) {
+            x_GLF_color = float4(float((x_31 + 1)), 0.0f, 0.0f, 1.0f);
+            return;
+          }
+        }
+        break;
       }
       case 1: {
         const float x_47 = clamp(1.0f, 0.5f, x_55_phi);
         y = x_47;
         x_46_phi = x_47;
         /* fallthrough */
+        {
+          /* fallthrough */
+        }
+        {
+          if ((x_46_phi == 1.0f)) {
+            x_GLF_color = float4(float((x_31 + 1)), 0.0f, 0.0f, 1.0f);
+            return;
+          }
+        }
+        break;
       }
       default: {
         /* fallthrough */
+        {
+          if ((x_46_phi == 1.0f)) {
+            x_GLF_color = float4(float((x_31 + 1)), 0.0f, 0.0f, 1.0f);
+            return;
+          }
+        }
+        break;
       }
       case 2: {
         if ((x_46_phi == 1.0f)) {

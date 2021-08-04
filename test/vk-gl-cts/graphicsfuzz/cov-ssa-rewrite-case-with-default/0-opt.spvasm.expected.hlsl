@@ -29,9 +29,20 @@ void main_1() {
         const float4 x_43 = func_();
         x_GLF_color = x_43;
         /* fallthrough */
+        {
+          /* fallthrough */
+        }
+        {
+          x_GLF_color.y = 0.0f;
+        }
+        break;
       }
       default: {
         /* fallthrough */
+        {
+          x_GLF_color.y = 0.0f;
+        }
+        break;
       }
       case 0: {
         x_GLF_color.y = 0.0f;

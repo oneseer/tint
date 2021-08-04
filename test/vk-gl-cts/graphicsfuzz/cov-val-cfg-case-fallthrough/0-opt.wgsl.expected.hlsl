@@ -12,6 +12,9 @@ void main_1() {
     case 3: {
       a = 1;
       /* fallthrough */
+      {
+      }
+      break;
     }
     case 4: {
       break;

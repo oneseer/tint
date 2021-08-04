@@ -1,3 +1,5 @@
+SKIP: FAILED
+
 cbuffer cbuffer_x_6 : register(b0, space0) {
   uint4 x_6[1];
 };
@@ -43,6 +45,10 @@ void main_1() {
         break;
       }
       /* fallthrough */
+      {
+        i = (i - 3);
+      }
+      break;
     }
     default: {
       i = (i - 3);
@@ -70,3 +76,5 @@ tint_symbol main() {
   const tint_symbol tint_symbol_3 = {tint_symbol_1.x_GLF_color_1};
   return tint_symbol_3;
 }
+O:\src\chrome\src\third_party\dawn\third_party\tint\test\Shader@0x0000028C1CDAABD0(26,13-21): error X3708: continue cannot be used in a switch
+

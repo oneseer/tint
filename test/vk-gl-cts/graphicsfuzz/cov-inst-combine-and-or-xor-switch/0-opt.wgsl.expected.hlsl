@@ -25,6 +25,10 @@ void main_1() {
       case 1: {
         count0 = (count0 + 1);
         /* fallthrough */
+        {
+          count1 = (count1 + 1);
+        }
+        break;
       }
       case 2:
       case 3: {

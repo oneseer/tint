@@ -19,6 +19,11 @@ void main_1() {
       case 0: {
         x_43_phi = 1.0f;
         /* fallthrough */
+        {
+          data[x_39] = x_43_phi;
+          x_GLF_color = float4(0.0f, 0.0f, 0.0f, 0.0f);
+        }
+        break;
       }
       case 1: {
         data[x_39] = x_43_phi;

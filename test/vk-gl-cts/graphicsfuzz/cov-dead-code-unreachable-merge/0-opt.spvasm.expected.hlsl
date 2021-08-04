@@ -1,4 +1,4 @@
-SKIP: FAILED
+SKIP: https://github.com/microsoft/DirectXShaderCompiler/issues/3894
 
 static float4 gl_FragCoord = float4(0.0f, 0.0f, 0.0f, 0.0f);
 static float array0[3] = (float[3])0;
@@ -31,6 +31,11 @@ void main_1() {
           }
           array0[c] = 1.0f;
           /* fallthrough */
+          {
+            array1[0] = 1.0f;
+            array1[c] = 1.0f;
+          }
+          break;
         }
         case 61: {
           array1[0] = 1.0f;
@@ -72,5 +77,3 @@ tint_symbol_2 main(tint_symbol_1 tint_symbol) {
   const tint_symbol_2 tint_symbol_5 = {tint_symbol_3.x_GLF_color_1};
   return tint_symbol_5;
 }
-Internal compiler error: access violation. Attempted to read from address 0xFFFFFFFFFFFFFFE8
-
