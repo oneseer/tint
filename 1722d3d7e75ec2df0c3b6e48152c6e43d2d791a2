@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c76bc46_19c0ba34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-04T18:57:52Z",
+      "side": 1,
+      "message": "Great stuff, James.",
+      "revId": "1722d3d7e75ec2df0c3b6e48152c6e43d2d791a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e467c51_dd915140",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-04T18:57:52Z",
+      "side": 1,
+      "message": "You might get doxygen warnings about not having a @return here.",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 3
+      },
+      "revId": "1722d3d7e75ec2df0c3b6e48152c6e43d2d791a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d10905_dc1dd8cb",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-04T18:57:52Z",
+      "side": 1,
+      "message": "continue?",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 214,
+        "endChar": 7
+      },
+      "revId": "1722d3d7e75ec2df0c3b6e48152c6e43d2d791a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8dd8d1d_f76575ac",
+        "filename": "src/transform/canonicalize_entry_point_io_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-04T18:57:52Z",
+      "side": 1,
+      "message": "nit: In other transforms, we have `auto* expect \u003d src;`\nI think this is slightly more readable, in that the expectations are clearly no-change.",
+      "revId": "1722d3d7e75ec2df0c3b6e48152c6e43d2d791a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e4d40b_2c8fff0a",
+        "filename": "src/transform/canonicalize_entry_point_io_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-04T18:57:52Z",
+      "side": 1,
+      "message": "nit: I was thinking that the member names could be copied across without change, and the injected members (sample mask) could be Sym().New()\u0027d. This is fine though.",
+      "range": {
+        "startLine": 1394,
+        "startChar": 0,
+        "endLine": 1397,
+        "endChar": 36
+      },
+      "revId": "1722d3d7e75ec2df0c3b6e48152c6e43d2d791a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
