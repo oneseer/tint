@@ -253,8 +253,10 @@ using FragmentShaderParameterDecorationTest = TestWithParams;
 TEST_P(FragmentShaderParameterDecorationTest, IsValid) {
   auto& params = GetParam();
   auto decos = createDecorations(Source{{12, 34}}, *this, params.kind);
-  if (params.kind != DecorationKind::kBuiltin &&
-      params.kind != DecorationKind::kLocation) {
+  if (params.kind == DecorationKind::kInterpolate) {
+    decos.push_back(Location(Source{{34, 56}}, 0));
+  } else if (params.kind != DecorationKind::kBuiltin &&
+             params.kind != DecorationKind::kLocation) {
     decos.push_back(Builtin(Source{{34, 56}}, ast::Builtin::kPosition));
   }
   auto* p = Param("a", ty.vec4<f32>(), decos);
@@ -456,6 +458,10 @@ TEST_P(VertexShaderReturnTypeDecorationTest, IsValid) {
       EXPECT_EQ(r()->error(),
                 "34:56 error: multiple entry point IO attributes\n"
                 "12:34 note: previously consumed location(1)");
+    } else if (params.kind == DecorationKind::kInterpolate) {
+      EXPECT_EQ(r()->error(),
+                "12:34 error: interpolate attribute must only be applied to a "
+                "user-defined IO");
     } else {
       EXPECT_EQ(r()->error(),
                 "12:34 error: decoration is not valid for entry point return "
@@ -470,7 +476,7 @@ INSTANTIATE_TEST_SUITE_P(
                     TestParams{DecorationKind::kBinding, false},
                     TestParams{DecorationKind::kBuiltin, true},
                     TestParams{DecorationKind::kGroup, false},
-                    TestParams{DecorationKind::kInterpolate, true},
+                    TestParams{DecorationKind::kInterpolate, false},
                     TestParams{DecorationKind::kInvariant, true},
                     TestParams{DecorationKind::kLocation, false},
                     TestParams{DecorationKind::kOverride, false},
@@ -597,7 +603,11 @@ using StructMemberDecorationTest = TestWithParams;
 TEST_P(StructMemberDecorationTest, IsValid) {
   auto& params = GetParam();
   ast::StructMemberList members;
-  if (params.kind == DecorationKind::kBuiltin) {
+  if (params.kind == DecorationKind::kInterpolate) {
+    auto decos = createDecorations(Source{{12, 34}}, *this, params.kind);
+    decos.push_back(Location(0));
+    members.push_back({Member("a", ty.vec4<f32>(), decos)});
+  } else if (params.kind == DecorationKind::kBuiltin) {
     members.push_back(
         {Member("a", ty.vec4<f32>(),
                 createDecorations(Source{{12, 34}}, *this, params.kind))});
@@ -1331,6 +1341,120 @@ TEST_F(InterpolateTest, ReturnType_NotFloatingPoint) {
             "point scalar or vector");
 }
 
+TEST_F(InterpolateTest, InterpolateDecoration_WithLocation) {
+  Structure("mystruct",
+            {
+                Member("a", ty.vec4<f32>(),
+                       {
+                           Interpolate(ast::InterpolationType::kFlat,
+                                       ast::InterpolationSampling::kNone),
+                           Location(0),
+                       }),
+            });
+  WrapInFunction();
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(InterpolateTest, InterpolateDecoration_WithoutLocation) {
+  Structure(
+      "mystruct",
+      {
+          Member("a", ty.vec4<f32>(),
+                 {Interpolate(Source{{12, 34}}, ast::InterpolationType::kFlat,
+                              ast::InterpolationSampling::kNone)}),
+      });
+  WrapInFunction();
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "12:34 error: interpolate attribute must only be applied to a "
+            "user-defined IO");
+}
+
+TEST_F(InterpolateTest, VectexShaderInput_WithLocation) {
+  ast::DecorationList decos = {Interpolate(Source{{12, 34}},
+                                           ast::InterpolationType::kFlat,
+                                           ast::InterpolationSampling::kNone)};
+  decos.push_back(Location(Source{{34, 56}}, 2));
+  auto* p = Param("a", ty.vec4<f32>(), decos);
+  Func("vertex_main", ast::VariableList{p}, ty.vec4<f32>(),
+       {Return(Construct(ty.vec4<f32>()))},
+       {Stage(ast::PipelineStage::kVertex)},
+       {Builtin(ast::Builtin::kPosition)});
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(InterpolateTest, VectexShaderInput_WithoutLocation) {
+  ast::DecorationList decos = {Interpolate(Source{{12, 34}},
+                                           ast::InterpolationType::kFlat,
+                                           ast::InterpolationSampling::kNone)};
+  auto* p = Param("a", ty.vec4<f32>(), decos);
+  Func("vertex_main", ast::VariableList{p}, ty.vec4<f32>(),
+       {Return(Construct(ty.vec4<f32>()))},
+       {Stage(ast::PipelineStage::kVertex)},
+       {Builtin(ast::Builtin::kPosition)});
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "12:34 error: interpolate attribute must only be applied to a "
+            "user-defined IO");
+}
+
+TEST_F(InterpolateTest, FragmentShaderInput_WithLocation) {
+  ast::DecorationList decos = {Interpolate(Source{{12, 34}},
+                                           ast::InterpolationType::kFlat,
+                                           ast::InterpolationSampling::kNone)};
+  decos.push_back(Location(Source{{34, 56}}, 2));
+  auto* p = Param("a", ty.vec4<f32>(), decos);
+  Func("frag_main", {p}, ty.void_(), {},
+       {Stage(ast::PipelineStage::kFragment)});
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(InterpolateTest, FragmentShaderInput_WithoutLocation) {
+  ast::DecorationList decos = {Interpolate(Source{{12, 34}},
+                                           ast::InterpolationType::kFlat,
+                                           ast::InterpolationSampling::kNone)};
+  auto* p = Param("a", ty.vec4<f32>(), decos);
+  Func("frag_main", {p}, ty.void_(), {},
+       {Stage(ast::PipelineStage::kFragment)});
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "12:34 error: interpolate attribute must only be applied to a "
+            "user-defined IO");
+}
+
+TEST_F(InterpolateTest, FragmentShaderOutput_WithLocation) {
+  auto* p = Param("a", ty.vec4<f32>(), {Location(Source{{34, 56}}, 2)});
+  Func("frag_main", {p}, ty.vec4<f32>(),
+       {
+           Return(Construct(ty.vec4<f32>())),
+       },
+       {Stage(ast::PipelineStage::kFragment)},
+       {Interpolate(Source{{12, 34}}, ast::InterpolationType::kFlat,
+                    ast::InterpolationSampling::kNone),
+        Location(2)});
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(InterpolateTest, FragmentShaderOutput_WithoutLocation) {
+  auto* p = Param("a", ty.vec4<f32>(), {Location(Source{{34, 56}}, 2)});
+  Func("frag_main", {p}, ty.vec4<f32>(),
+       {
+           Return(Construct(ty.vec4<f32>())),
+       },
+       {Stage(ast::PipelineStage::kFragment)},
+       {Interpolate(Source{{12, 34}}, ast::InterpolationType::kFlat,
+                    ast::InterpolationSampling::kNone)});
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "12:34 error: interpolate attribute must only be applied to a "
+            "user-defined IO");
+}
 }  // namespace
 }  // namespace InterpolateTests
 

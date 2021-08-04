@@ -1316,10 +1316,26 @@ bool Resolver::ValidateBuiltinDecoration(const ast::BuiltinDecoration* deco,
 }
 
 bool Resolver::ValidateInterpolateDecoration(
+    const ast::DecorationList& decos,
     const ast::InterpolateDecoration* deco,
-    const sem::Type* storage_type) {
-  auto* type = storage_type->UnwrapRef();
+    const sem::Type* storage_type,
+    const ParamOrRetType param_or_ret) {
+  std::string inputs_or_output =
+      (param_or_ret == ParamOrRetType::kParameter) ? "inputs" : "output";
+  if (current_function_ && current_function_->declaration->pipeline_stage() ==
+                               ast::PipelineStage::kCompute) {
+    AddError("decoration is not valid for compute shader " + inputs_or_output,
+             deco->source());
+    return false;
+  }
 
+  if (!ast::HasDecoration<ast::LocationDecoration>(decos)) {
+    AddError("interpolate attribute must only be applied to a user-defined IO",
+             deco->source());
+    return false;
+  }
+
+  auto* type = storage_type->UnwrapRef();
   if (!type->is_float_scalar_or_vector()) {
     AddError(
         "store type of interpolate attribute must be floating point scalar or "
@@ -1435,10 +1451,6 @@ bool Resolver::ValidateEntryPoint(const ast::Function* func,
   // then passed to sem::Function since it would be useful there too.
   std::unordered_set<ast::Builtin> builtins;
   std::unordered_set<uint32_t> locations;
-  enum class ParamOrRetType {
-    kParameter,
-    kReturnType,
-  };
 
   // Inner lambda that is applied to a type and all of its members.
   auto validate_entry_point_decorations_inner = [&](const ast::DecorationList&
@@ -1495,7 +1507,8 @@ bool Resolver::ValidateEntryPoint(const ast::Function* func,
       } else if (auto* interpolate = deco->As<ast::InterpolateDecoration>()) {
             if (func->pipeline_stage() == ast::PipelineStage::kCompute) {
               is_invalid_compute_shader_decoration = true;
-            } else if (!ValidateInterpolateDecoration(interpolate, ty)) {
+            } else if (!ValidateInterpolateDecoration(decos, interpolate, ty,
+                                                      param_or_ret)) {
               return false;
             }
           } else if (auto* invariant = deco->As<ast::InvariantDecoration>()) {
@@ -3899,7 +3912,8 @@ bool Resolver::ValidateStructure(const sem::Struct* str) {
           has_position = true;
         }
       } else if (auto* interpolate = deco->As<ast::InterpolateDecoration>()) {
-        if (!ValidateInterpolateDecoration(interpolate, member->Type())) {
+        if (!ValidateInterpolateDecoration(member->Declaration()->decorations(),
+                                           interpolate, member->Type())) {
           return false;
         }
       }
