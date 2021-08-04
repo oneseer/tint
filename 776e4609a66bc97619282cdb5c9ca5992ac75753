@@ -72,6 +72,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc348df7_405245d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-04T20:41:23Z",
+      "side": 1,
+      "message": "Ah yes, that is what confused me. Thanks for clarifying.",
+      "parentUuid": "863abeea_60b1464c",
+      "range": {
+        "startLine": 10,
+        "startChar": 57,
+        "endLine": 10,
+        "endChar": 73
+      },
+      "revId": "776e4609a66bc97619282cdb5c9ca5992ac75753",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cda950cb_caf727d3",
