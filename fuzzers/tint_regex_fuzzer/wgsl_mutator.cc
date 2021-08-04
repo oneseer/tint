@@ -67,6 +67,41 @@ std::vector<std::pair<size_t, size_t>> GetIdentifiers(
   return result;
 }
 
+// Returns a list of pairs, where the first index denotes the starting position
+// of a literal's value and the second position denotes the length of the
+// expression that is used to calculate the value of the literal.
+std::vector<std::pair<size_t, size_t>> GetLiteralsValues(const std::string& s) {
+  std::vector<std::pair<size_t, size_t>> result;
+
+  // The declaration of a literal starts by the keyword var followed by some
+  // characters
+  // (<private> for example), followed by :, followed by the data type, followed
+  // by =, and it ends with the expression that calculates the value that is
+  // used to initialize the literal.
+  std::regex int_literal_regex(
+      "(var.*?\\s+)(\\w+)(.*?:\\s*)(.*?)(\\s*=\\s*)(.*?)\\s*;");
+  std::smatch match;
+
+  std::string::const_iterator search_start(s.cbegin());
+  std::string prefix = "";
+
+  while (regex_search(search_start, s.cend(), match, int_literal_regex) ==
+         true) {
+    prefix += match.prefix();
+    if (match.str(4) == "i32") {
+      size_t literal_start_index = prefix.size();
+      for (size_t i = 1; i <= 5; i++) {
+        literal_start_index += match.str(i).size();
+      }
+      result.push_back(
+          std::make_pair(literal_start_index, match.str(6).size()));
+    }
+    prefix += match.str(0);
+    search_start = match.suffix().first;
+  }
+  return result;
+}
+
 void SwapIntervals(size_t idx1,
                    size_t reg1_len,
                    size_t idx2,
@@ -76,7 +111,7 @@ void SwapIntervals(size_t idx1,
 
   std::string region_2 = wgsl_code.substr(idx2 + 1, reg2_len - 1);
 
-  // The second transformation is done first as it doesn't affect ind1 and ind2
+  // The second transformation is done first as it doesn't affect idx2.
   wgsl_code.replace(idx2 + 1, region_2.size(), region_1);
 
   wgsl_code.replace(idx1 + 1, region_1.size(), region_2);
@@ -102,6 +137,14 @@ void ReplaceRegion(size_t idx1,
   std::string region_1 = wgsl_code.substr(idx1, id1_len);
   std::string region_2 = wgsl_code.substr(idx2, id2_len);
   wgsl_code.replace(idx2, region_2.size(), region_1);
+}
+
+void ReplaceLiteral(size_t idx1,
+                    size_t id1_len,
+                    std::string boundary_value,
+                    std::string& wgsl_code) {
+  std::string region_1 = wgsl_code.substr(idx1, id1_len);
+  wgsl_code.replace(idx1, id1_len, boundary_value);
 }
 
 bool SwapRandomIntervals(const std::string& delimiter,
@@ -207,6 +250,30 @@ bool ReplaceRandomIdentifier(std::string& wgsl_code, std::mt19937& generator) {
   ReplaceRegion(identifiers[id1_index].first, identifiers[id1_index].second,
                 identifiers[id2_index].first, identifiers[id2_index].second,
                 wgsl_code);
+
+  return true;
+}
+
+bool ReplaceRandomLiteralValue(std::string& wgsl_code,
+                               std::mt19937& generator) {
+  std::vector<std::pair<size_t, size_t>> literals = GetIdentifiers(wgsl_code);
+
+  // Need at least one integer literal
+  if (literals.size() < 1) {
+    return false;
+  }
+
+  size_t id1_index = GetRandomIntFromRange(0, literals.size() - 1U, generator);
+
+  // INT_MAX = 2147483647, INT_MIN = -2147483648
+  std::vector<std::string> boundary_values = {"2147483647", "-2147483648", "1",
+                                              "-1", "0"};
+
+  size_t boundary_index =
+      GetRandomIntFromRange(0, boundary_values.size() - 1U, generator);
+
+  ReplaceLiteral(literals[id1_index].first, literals[id1_index].second,
+                 boundary_values[boundary_index], wgsl_code);
 
   return true;
 }
