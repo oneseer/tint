@@ -94,8 +94,12 @@ if (build_with_chromium) {
     ]
 
     sources = [
+      "cli.cc",
+      "cli.h",
       "tint_common_fuzzer.cc",
       "tint_common_fuzzer.h",
+      "tint_init_fuzzer.cc",
+      "tint_init_fuzzer.h",
     ]
   }
 
