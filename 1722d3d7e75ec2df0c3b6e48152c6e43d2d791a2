@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a28868ed_0642452b",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-04T20:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e467c51_dd915140",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 3
+      },
+      "revId": "1722d3d7e75ec2df0c3b6e48152c6e43d2d791a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2d10905_dc1dd8cb",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-04T18:57:52Z",
       "side": 1,
       "message": "continue?",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 214,
+        "endChar": 7
+      },
+      "revId": "1722d3d7e75ec2df0c3b6e48152c6e43d2d791a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "486e8305_6fd49eec",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-04T20:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2d10905_dc1dd8cb",
       "range": {
         "startLine": 214,
         "startChar": 6,
@@ -83,6 +131,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0eece99a_a9c4e9d6",
+        "filename": "src/transform/canonicalize_entry_point_io_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-04T20:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8dd8d1d_f76575ac",
+      "revId": "1722d3d7e75ec2df0c3b6e48152c6e43d2d791a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "85e4d40b_2c8fff0a",
         "filename": "src/transform/canonicalize_entry_point_io_test.cc",
         "patchSetId": 4
@@ -94,6 +160,30 @@
       "writtenOn": "2021-08-04T18:57:52Z",
       "side": 1,
       "message": "nit: I was thinking that the member names could be copied across without change, and the injected members (sample mask) could be Sym().New()\u0027d. This is fine though.",
+      "range": {
+        "startLine": 1394,
+        "startChar": 0,
+        "endLine": 1397,
+        "endChar": 36
+      },
+      "revId": "1722d3d7e75ec2df0c3b6e48152c6e43d2d791a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569c93ba_901f2edb",
+        "filename": "src/transform/canonicalize_entry_point_io_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-04T20:03:23Z",
+      "side": 1,
+      "message": "Yeah, I wanted that too, but it got a little awkward when I added the SPIR-V support (since that always needs New()).\n\nThe unconditional suffixes on the struct members are definitely annoying though. PTAL at the latest patchset. I\u0027ve fixed this, albeit in a slightly awkward way.",
+      "parentUuid": "85e4d40b_2c8fff0a",
       "range": {
         "startLine": 1394,
         "startChar": 0,
