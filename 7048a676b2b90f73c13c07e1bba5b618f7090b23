@@ -1,0 +1,318 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8981289b_720ebf62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "`mutator` -\u003e `mutation`. `change` -\u003e `changes`.",
+      "range": {
+        "startLine": 9,
+        "startChar": 63,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521c8823_13fff6c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "This looks really good. I left a bunch of minor refactoring comments.\n\nI found (I think) some typos in tests: one operator is applied and a totally different one shows up in the resulting shader.\n\nI also left a comment on a situation when the mutation attempts to change the operator into the same one. I think we should prohibit this in the `IsApplicable`.",
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea5a1c62_57fce58f",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "I don\u0027t think you use this anywhere else in the method (apart from the `if` below).",
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0716cf1c_a8645ee7",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "This is not used anywhere.",
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ffbb3a_ea81a73f",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "`ast::UnaryOpExpression` inherits from `ast::Expression`. Thus, you don\u0027t need a cast here.\n\nAlternatively (if you need `ast::Expression` here directly for some reason) you can put the cast for the `unary_expression_node` variable.",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b581a8ac_b23d195e",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "You have to assign an id to the newly created node in the `NodeIdMap`. \n\nI\u0027d suggest instead to either ignore this case (i.e. don\u0027t create a new node - the transformation will just replace an operator with itself) or make sure in the `IsApplicable` that the transformation can\u0027t be applied if we are changing the operator into the same one (you\u0027ll need to adjust the mutation finder as well).\n\nThe second option seems more appealing to me.\n\nOn a separate note, we should probably adjust our tests to checks that all created nodes have assigned ids. Might be better to do it in a separate CL though.\n\nAlly, what do you think?",
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ccbfa5_85607818",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "You can\u0027t negate an unsigned integer. https://www.w3.org/TR/WGSL/#arithmetic-expr. There are `is_unsigned_scalar_or_vector` and `is_signed_scalar_or_vector` to handle both cases specifically.",
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1283ba31_775eb625",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "Unsigned integers should\u0027ve been handled by the `if` above (I\u0027ve left a comment about it). Thus, you should return an empty vector here to make sure we handle other types correctly (e.g. pointers).",
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1877d376_cd21f2f8",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "Wrong syntax (no `\u003d`). You should also add a couple of `var`s throughout your tests to make sure the transformation works correctly in all cases.",
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c2a9b7_707c6ae8",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "Names are somewhat confusing: `d` is a vec of bools, so it must be `not_d`. Same goes for `not_b` and `not_c` - `compl_b` and `compl_c`.",
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f28c5d48_1eb05dc5",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "Wrong comment - no applicable mutations here.",
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e324a7_91d44922",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "`not_a`, `not_b`.",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 143,
+        "endChar": 21
+      },
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0afed25_6884a7a3",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "I might be missing something, but we have a complement here and a negation in the resulting shader.",
+      "range": {
+        "startLine": 268,
+        "startChar": 61,
+        "endLine": 268,
+        "endChar": 72
+      },
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027b488a_e3e50ebe",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 275,
+        "startChar": 61,
+        "endLine": 275,
+        "endChar": 72
+      },
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e07a78_4669260b",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 282,
+        "startChar": 68,
+        "endLine": 282,
+        "endChar": 77
+      },
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d83d12a_bb07bd21",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-04T19:48:40Z",
+      "side": 1,
+      "message": "This bit will require a fresh id. I\u0027ve left a comment about it in the `Apply` method.",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 8
+      },
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
