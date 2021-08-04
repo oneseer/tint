@@ -39,6 +39,16 @@ std::vector<size_t> FindDelimiterIndices(const std::string& delimiter,
 std::vector<std::pair<size_t, size_t>> GetIdentifiers(
     const std::string& wgsl_code);
 
+/// A function that returns the values of the int literals in a
+/// WGSL-like string, i.e., their starting position and the value
+/// of the expression that is used to initialize them.
+/// @param wgsl_code - the WGSL-like string where the literals values will be
+/// found.
+/// @return a vector with the starting positions and the length of the
+/// expression used to compute the literal's value.
+std::vector<std::pair<size_t, size_t>> GetLiteralsValues(
+    const std::string& wgsl_code);
+
 /// Given 4 indices, idx1, idx2, idx3 and idx4 it swaps the regions
 /// in the interval (idx1, idx2] with the region in the interval (idx3, idx4]
 /// in wgsl_text.
@@ -78,11 +88,24 @@ void DuplicateInterval(size_t idx1,
 /// @param id1_len -   length of the first region.
 /// @param idx2    -   starting position of the second region.
 /// @param id2_len -   length of the second region.
+/// @param wgsl_code - the string where the replacement will occur.
 void ReplaceRegion(size_t idx1,
                    size_t id1_len,
                    size_t idx2,
                    size_t id2_len,
                    std::string& wgsl_code);
+
+/// Replaces a the value of an integer that starts at position idx1
+/// and is id1_len long with the literal literal_2.
+/// @param idx1    -   starting position of the value of the integer.
+/// @param id1_len -   length of the value of the integer.
+/// @param boundary_value   -   the literal that will be used to replace the
+/// first literal.
+/// @param wgsl_code - the WGSL-like string where the replacement will occur.
+void ReplaceLiteral(size_t idx1,
+                    size_t id1_len,
+                    std::string boundary_value,
+                    std::string& wgsl_code);
 
 /// A function that, given WGSL-like string and a delimiter,
 /// generates another WGSL-like string by picking two random regions
@@ -117,12 +140,18 @@ bool DuplicateRandomInterval(const std::string& delimiter,
                              std::string& wgsl_code,
                              std::mt19937& generator);
 
-/// Replaces a random identifier in wgsl_code.
+/// Replaces a randomly-chosen identifier in wgsl_code.
 /// @param wgsl_code - WGSL-like string where the replacement will occur.
 /// @param generator - the random number generator.
 /// @return true if a replacement happened or false otherwise.
-
 bool ReplaceRandomIdentifier(std::string& wgsl_code, std::mt19937& generator);
+
+/// Replaces the value of a randomly-chosen integer with one of
+/// the values in the set {INT_MAX, INT_MIN, 0, -1}.
+/// @param wgsl_code - WGSL-like string where the replacement will occur.
+/// @param generator - the random number generator.
+/// @return true if a replacement happened or false otherwise.
+bool ReplaceRandomLiteralValue(std::string& wgsl_code, std::mt19937& generator);
 
 }  // namespace regex_fuzzer
 }  // namespace fuzzers
