@@ -17,7 +17,10 @@ syntax = "proto3";
 package tint.fuzzers.ast_fuzzer.protobufs;
 
 message Mutation {
-  oneof mutation { MutationReplaceIdentifier replace_identifier = 1; };
+  oneof mutation {
+    MutationReplaceIdentifier replace_identifier = 1;
+    MutationChangeUnaryExpressionOperator change_unary_expression_operator = 2;
+  };
 }
 
 message MutationSequence {
@@ -35,6 +38,19 @@ message MutatorState {
   // The sequence of mutations that was applied to the `program`.
   // This may not have any mutations if they are not being recorded.
   MutationSequence mutation_sequence = 2;
+}
+
+message MutationChangeUnaryExpressionOperator {
+  // This transformation changes the operator of a unary expression.
+  // The new unary operator that is the same with the original one
+  // will be applied again to negate the original one.
+
+  // The id of a unary expression in the AST.
+  uint32 expression_id = 1;
+
+  // The unary operator that will be used to change the unary expression.
+  // An instance of ast::UnaryOp.
+  uint32 new_unary_op = 2;
 }
 
 message MutationReplaceIdentifier {
