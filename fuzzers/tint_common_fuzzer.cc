@@ -15,6 +15,7 @@
 #include "fuzzers/tint_common_fuzzer.h"
 
 #include <cstring>
+#include <fstream>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -28,6 +29,7 @@
 #include "src/ast/module.h"
 #include "src/diagnostic/formatter.h"
 #include "src/program.h"
+#include "src/utils/hash.h"
 
 namespace tint {
 namespace fuzzers {
@@ -210,6 +212,16 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       diagnostics_ = {};
       std::string str(reinterpret_cast<const char*>(data), size);
       file_ = std::make_unique<Source::File>("test.wgsl", str);
+
+      if (dump_input_) {
+        size_t hash = utils::Hash(str);
+        auto filename = "fuzzer_input_" + std::to_string(hash) + ".wgsl";
+        std::ofstream fout(filename, std::ios::binary);
+        fout.write(reinterpret_cast<const char*>(data),
+                   static_cast<std::streamsize>(size));
+        std::cout << "Dumped input WGSL data to " << filename << std::endl;
+      }
+
       program = reader::wgsl::Parse(file_.get());
       break;
     }
@@ -225,6 +237,16 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       if (spirv_input.empty()) {
         return 0;
       }
+
+      if (dump_input_) {
+        size_t hash = utils::Hash(spirv_input);
+        auto filename = "fuzzer_input_" + std::to_string(hash) + ".spv";
+        std::ofstream fout(filename, std::ios::binary);
+        fout.write(reinterpret_cast<const char*>(data),
+                   static_cast<std::streamsize>(size));
+        std::cout << "Dumped input SPIR-V data to " << filename << std::endl;
+      }
+
       program = reader::spirv::Parse(spirv_input);
       break;
     }
