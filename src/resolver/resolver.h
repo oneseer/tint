@@ -214,6 +214,11 @@ class Resolver {
     size_t index;
   };
 
+  enum class ParamOrRetType {
+    kParameter,
+    kReturnType,
+  };
+
   /// Resolves the program, without creating final the semantic nodes.
   /// @returns true on success, false on error
   bool ResolveInternal();
@@ -289,8 +294,11 @@ class Resolver {
   bool ValidateFunctionCall(const ast::CallExpression* call,
                             const FunctionInfo* info);
   bool ValidateGlobalVariable(const VariableInfo* var);
-  bool ValidateInterpolateDecoration(const ast::InterpolateDecoration* deco,
-                                     const sem::Type* storage_type);
+  bool ValidateInterpolateDecoration(
+      const ast::DecorationList& decos,
+      const ast::InterpolateDecoration* deco,
+      const sem::Type* storage_typ,
+      const ParamOrRetType param_or_ret = ParamOrRetType::kParameter);
   bool ValidateLocationDecoration(const ast::LocationDecoration* location,
                                   const sem::Type* type,
                                   std::unordered_set<uint32_t>& locations,
