@@ -39,6 +39,30 @@
       },
       "revId": "f2ca81b362d52953526ce311770f8243830d271d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7410d114_c26d43af",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2021-08-04T01:24:18Z",
+      "side": 1,
+      "message": "Done\n\nSorry I missed this before.",
+      "parentUuid": "d50b21ed_244dfd02",
+      "range": {
+        "startLine": 640,
+        "startChar": 8,
+        "endLine": 640,
+        "endChar": 26
+      },
+      "revId": "f2ca81b362d52953526ce311770f8243830d271d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
