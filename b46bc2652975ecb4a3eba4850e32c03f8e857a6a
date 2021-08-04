@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69239af4_c8d246e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-04T17:35:59Z",
+      "side": 1,
+      "message": "Do not merge, waiting for https://github.com/gpuweb/gpuweb/issues/2017 to resolve.",
+      "revId": "b46bc2652975ecb4a3eba4850e32c03f8e857a6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
