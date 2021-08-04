@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1807ca0_6a3243ae",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-04T16:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08bb6e62_10bdc9d8",
+      "range": {
+        "startLine": 950,
+        "startChar": 9,
+        "endLine": 951,
+        "endChar": 13
+      },
+      "revId": "e3c3c8d50ce68780d253bdd839313259f13f1089",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32f17732_5815936d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-04T15:17:34Z",
       "side": 1,
       "message": "Is this required, or is it handled with the `else if` below?",
+      "range": {
+        "startLine": 1050,
+        "startChar": 6,
+        "endLine": 1051,
+        "endChar": 61
+      },
+      "revId": "e3c3c8d50ce68780d253bdd839313259f13f1089",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ff613f_c802eaab",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-04T16:33:58Z",
+      "side": 1,
+      "message": "No, removed (the error messages were different at some point).",
+      "parentUuid": "32f17732_5815936d",
       "range": {
         "startLine": 1050,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16d7341_958b2e9c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-04T16:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe96d001_f125ea83",
+      "range": {
+        "startLine": 1058,
+        "startChar": 19,
+        "endLine": 1058,
+        "endChar": 21
+      },
+      "revId": "e3c3c8d50ce68780d253bdd839313259f13f1089",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2534256_d97ccc4a",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-04T15:17:34Z",
       "side": 1,
       "message": "nit: IsAnyOf",
+      "range": {
+        "startLine": 4131,
+        "startChar": 25,
+        "endLine": 4131,
+        "endChar": 27
+      },
+      "revId": "e3c3c8d50ce68780d253bdd839313259f13f1089",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8964fa1e_9775a01a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4131,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-04T16:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2534256_d97ccc4a",
       "range": {
         "startLine": 4131,
         "startChar": 25,
