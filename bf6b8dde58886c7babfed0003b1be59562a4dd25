@@ -16,6 +16,47 @@
       "message": "Curious to know why you didn\u0027t use the Simplify transform:\nhttps://dawn.googlesource.com/tint/+/refs/heads/main/src/transform/simplify.cc",
       "revId": "bf6b8dde58886c7babfed0003b1be59562a4dd25",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae36637_c1d597a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-04T19:14:07Z",
+      "side": 1,
+      "message": "Replied via chat:\n\nYeah I know, but the validator gets run after every transform, so how would this work in practice?\nThe HandleModuleScopeVars() transform produces code that doesn\u0027t validate, and there\u0027s currently no way to run another transform in between that code and the validator.",
+      "parentUuid": "23138d57_ddc792b6",
+      "revId": "bf6b8dde58886c7babfed0003b1be59562a4dd25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "699881da_ad024315",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-04T19:14:07Z",
+      "side": 1,
+      "message": "As discussed, I\u0027m a bit weary of the use of this deprecated overload, but you\u0027ve convinced me that this should be safe.",
+      "range": {
+        "startLine": 266,
+        "startChar": 18,
+        "endLine": 266,
+        "endChar": 25
+      },
+      "revId": "bf6b8dde58886c7babfed0003b1be59562a4dd25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
