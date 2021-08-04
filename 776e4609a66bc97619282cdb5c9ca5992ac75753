@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17931733_5eaa4a3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-04T20:23:14Z",
+      "side": 1,
+      "message": "Nit: Is this right? It looks like this change only emits the result type if there *is* a private/function storage usage.",
+      "range": {
+        "startLine": 10,
+        "startChar": 57,
+        "endLine": 10,
+        "endChar": 73
+      },
+      "revId": "776e4609a66bc97619282cdb5c9ca5992ac75753",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda950cb_caf727d3",
+        "filename": "src/transform/renamer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-04T20:23:14Z",
+      "side": 1,
+      "message": "Nit: Bad auto-format change",
+      "revId": "776e4609a66bc97619282cdb5c9ca5992ac75753",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d6ef9f_fef55a98",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-04T20:23:14Z",
+      "side": 1,
+      "message": "I think this part of comment needs to be updated. If we\u0027re in this block, the structure is *not* only used in storage/uniform buffers.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 18
+      },
+      "revId": "776e4609a66bc97619282cdb5c9ca5992ac75753",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
