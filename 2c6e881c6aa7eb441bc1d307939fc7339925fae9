@@ -16,6 +16,74 @@
       "message": "I built the fuzzers in a Chromium checkout on Linux and it\u0027s all good.",
       "revId": "2c6e881c6aa7eb441bc1d307939fc7339925fae9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d41595_6c255637",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-05T11:35:58Z",
+      "side": 1,
+      "message": "Looks good - a few potential refactorings / style changes.",
+      "revId": "2c6e881c6aa7eb441bc1d307939fc7339925fae9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e88ce8_586876ca",
+        "filename": "fuzzers/cli.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-05T11:35:58Z",
+      "side": 1,
+      "message": "I suppose this should be removed if nothing needs it.",
+      "revId": "2c6e881c6aa7eb441bc1d307939fc7339925fae9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c9f041_86de711b",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-05T11:35:58Z",
+      "side": 1,
+      "message": "You could refactor this and the largely-duplicated code below into a helper method that would take an argument that would take an argument indicating whether the file format is WGSL or SPIR-V.",
+      "revId": "2c6e881c6aa7eb441bc1d307939fc7339925fae9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c80c2e_14dbb19f",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-05T11:35:58Z",
+      "side": 1,
+      "message": "I would rename this to \"SetDumpInput\", to avoid it sounding like this method will cause some input to immediately be dumped.\n\nThat said, I would probably get rid of this method and have the value of `dump_input_` be provided at construction (similarly I would get rid of `EnableInspector`). But I guess this is a matter of taste.",
+      "revId": "2c6e881c6aa7eb441bc1d307939fc7339925fae9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
