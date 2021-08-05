@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d550e2ea_cfc5f4c9",
+        "filename": "fuzzers/cli.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-05T15:07:42Z",
+      "side": 1,
+      "message": "Single dashes usually mean a single letter flag (\"-v\" vs \"--verbose\").\nI\u0027d suggest the double dash.",
+      "range": {
+        "startLine": 75,
+        "startChar": 26,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "f398cb33501f3b3a9809e16f32d33fbeec1db4c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81e18ea_85341c00",
+        "filename": "fuzzers/tint_init_fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-05T15:07:42Z",
+      "side": 1,
+      "message": "This is a global which requires a constructor. I\u0027m surprised this compiles with Chrome\u0027s GN rules. Have you tested building this from chrome checkout?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "f398cb33501f3b3a9809e16f32d33fbeec1db4c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
