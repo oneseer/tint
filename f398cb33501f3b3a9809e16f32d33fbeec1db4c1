@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0646e9f8_7d0c2bb8",
+        "filename": "fuzzers/cli.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-05T15:23:16Z",
+      "side": 1,
+      "message": "Gross. Okay. I\u0027d like this fixed, but I agree with sticking with the existing style.",
+      "parentUuid": "55df6368_ef249c8f",
+      "range": {
+        "startLine": 75,
+        "startChar": 26,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "f398cb33501f3b3a9809e16f32d33fbeec1db4c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b81e18ea_85341c00",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Yes, tested in a Chrome checkout without issue. It\u0027s also how the other three fuzzers do it (tint_ast_fuzzer, tint_regex_fuzzer, tint_spirv_tools_fuzzer).",
       "parentUuid": "b81e18ea_85341c00",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "f398cb33501f3b3a9809e16f32d33fbeec1db4c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f220136_d662dc28",
+        "filename": "fuzzers/tint_init_fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-05T15:23:16Z",
+      "side": 1,
+      "message": "Cool, thanks.",
+      "parentUuid": "3838fb32_0e2471bd",
       "range": {
         "startLine": 22,
         "startChar": 0,
