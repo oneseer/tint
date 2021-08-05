@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d600c6_3197a2fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-08-05T02:24:02Z",
+      "side": 1,
+      "message": "I built the fuzzers in a Chromium checkout on Linux and it\u0027s all good.",
+      "revId": "2c6e881c6aa7eb441bc1d307939fc7339925fae9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
