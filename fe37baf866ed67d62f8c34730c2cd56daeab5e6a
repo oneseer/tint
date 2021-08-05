@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18690caa_e02fc8b1",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/change_unary_expression_operators.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-05T02:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ba7b13b_38a60d29",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 29
+      },
+      "revId": "fe37baf866ed67d62f8c34730c2cd56daeab5e6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b13700a2_eec9d84a",
@@ -37,6 +61,54 @@
       "writtenOn": "2021-08-04T19:48:40Z",
       "side": 1,
       "message": "You probably meant `expression_id`. If not - then there is no need for `",
+      "range": {
+        "startLine": 44,
+        "startChar": 22,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "fe37baf866ed67d62f8c34730c2cd56daeab5e6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e925a4e_f0b01547",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-05T02:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b13700a2_eec9d84a",
+      "range": {
+        "startLine": 44,
+        "startChar": 22,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "fe37baf866ed67d62f8c34730c2cd56daeab5e6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5f70df_9b35dc97",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-05T02:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b13700a2_eec9d84a",
       "range": {
         "startLine": 44,
         "startChar": 22,
@@ -70,6 +142,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44035475_0e5b8075",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-05T02:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "172c1136_99758101",
+      "range": {
+        "startLine": 37,
+        "startChar": 34,
+        "endLine": 37,
+        "endChar": 39
+      },
+      "revId": "fe37baf866ed67d62f8c34730c2cd56daeab5e6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c334e9a3_724c3998",
@@ -83,6 +179,30 @@
       "writtenOn": "2021-08-04T19:48:40Z",
       "side": 1,
       "message": "Looks like you\u0027ve copied this one from the other mutation of yours 😄",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 68
+      },
+      "revId": "fe37baf866ed67d62f8c34730c2cd56daeab5e6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81b0267_99144b24",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-05T02:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c334e9a3_724c3998",
       "range": {
         "startLine": 56,
         "startChar": 6,
