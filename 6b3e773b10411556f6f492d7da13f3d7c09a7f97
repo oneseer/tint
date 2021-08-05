@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b02e72a_805643d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-05T11:51:22Z",
+      "side": 1,
+      "message": "Some comments inline. It doesn\u0027t look to me like the fuzzer actually uses the new transformation, though.\n\nDon\u0027t look for declarations of variables - instead look for arbitrary integer literals in the file. This should include literals presented in hex form - see the regex for literals in the spec. And I think it makes sense to consider both signed and unsigned literals (and replacing an unsigned literal with signed INT_MIN is an interesting thing to do).",
+      "revId": "6b3e773b10411556f6f492d7da13f3d7c09a7f97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91773ee3_d79a7df1",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-05T11:51:22Z",
+      "side": 1,
+      "message": "My advice was to *not* look for literals in a particular context, but instead to look for arbitrary integer literals appearing in the code.\n\nYou should use the regular expressions for signed and unsigned literals in the spec:\n\nhttps://www.w3.org/TR/WGSL/#literals\n\nIt would be good if your transformation could identify both signed and unsigned literals, including accepting them in their hex form.",
+      "revId": "6b3e773b10411556f6f492d7da13f3d7c09a7f97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9330840_da656fd2",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-05T11:51:22Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me what this does - it deserves some comments, perhaps with examples.",
+      "revId": "6b3e773b10411556f6f492d7da13f3d7c09a7f97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8da7d98_7f814956",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-05T11:51:22Z",
+      "side": 1,
+      "message": "I would have expected the second component in the pair to be the length of the string representation of the integer literal, so that if we have a pair (x, y) then indexing into `wgsl_code` at x, and considering y successive characters, would give you the string for the literal.",
+      "revId": "6b3e773b10411556f6f492d7da13f3d7c09a7f97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e246e66a_489df65d",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-05T11:51:22Z",
+      "side": 1,
+      "message": "Why use `idx1` when there is only one index?\n\nWhy use the name `id1_len` here? What\u0027s the significance of `id`?\n\nWhat is `literal_2` - I don\u0027t see it in the parameter list.\n\nAnyway, given that this method is rather generic and doesn\u0027t have anything to do with literals (that\u0027s just what you use it for), it would be better to call it `ReplaceInterval`, and have it take the start index and length of an interval, a string to replace the interval with, and the WGSL code on which this should operate. I.e., keep the signature the same, but choose a different name for the method and parameters. That way in future transformations that also want to replace particular intervals with some specific text you\u0027ll be able to re-use the method.",
+      "revId": "6b3e773b10411556f6f492d7da13f3d7c09a7f97",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
