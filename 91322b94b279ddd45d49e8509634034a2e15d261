@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f753551_dcf0f670",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-05T22:09:25Z",
+      "side": 1,
+      "message": "This looks very good to me! I\u0027ll leave it to Vasyl to approve.\n\nIt\u0027s a shame there are so few unary operators available to play with, but oh well!",
+      "revId": "91322b94b279ddd45d49e8509634034a2e15d261",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a8db1e_d6a1c0bc",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/change_unary_expression_operators.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-05T22:09:25Z",
+      "side": 1,
+      "message": "Is it legal for the expression to be null?\n\nIf it should always be non-null then change this to an assertion.",
+      "revId": "91322b94b279ddd45d49e8509634034a2e15d261",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
