@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "985d5f87_d79851de",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-05T18:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dcde90e_0a4d359e",
+      "revId": "bc4abd037b7ce8142a38c9150e944a77e0027a9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8739f10_986b8cc0",
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d141e562_eb81fb2c",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-05T18:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8739f10_986b8cc0",
+      "revId": "bc4abd037b7ce8142a38c9150e944a77e0027a9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c735d6d_00e93588",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-08-05T16:32:49Z",
       "side": 1,
       "message": "This isn\u0027t an interval - it\u0027s just a piece of text. Calling it `interval2` suggests that it is an interval from the WGSL code. I suggest calling it `text` or `replacement_text`.\n\nDon\u0027t forget to update the names in the comment too.",
+      "revId": "bc4abd037b7ce8142a38c9150e944a77e0027a9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f6b061_82ecb95a",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-05T18:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c735d6d_00e93588",
       "revId": "bc4abd037b7ce8142a38c9150e944a77e0027a9a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
