@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e9996a_1afa8888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2021-08-05T08:17:37Z",
+      "side": 1,
+      "message": "Hi Ben and Ryan, sorry that I didn\u0027t notice [[sample_mask]] can be used as both fragment inputs and outputs. This CL fixed this issue in the inspector. PTAL, thanks!",
+      "revId": "399bb34fafd21113eaeb43f784cae9669da1a1c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
