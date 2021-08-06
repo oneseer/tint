@@ -22,6 +22,7 @@
 
 #include "src/tint/fuzzers/tint_ast_fuzzer/mutation_finders/change_binary_operators.h"
 #include "src/tint/fuzzers/tint_ast_fuzzer/mutation_finders/replace_identifiers.h"
+#include "src/tint/fuzzers/tint_ast_fuzzer/mutation_finders/wrap_if_conditionals.h"
 #include "src/tint/fuzzers/tint_ast_fuzzer/node_id_map.h"
 
 #include "src/tint/program_builder.h"
@@ -49,6 +50,8 @@ MutationFinderList CreateMutationFinders(
     MaybeAddFinder<MutationFinderChangeBinaryOperators>(
         enable_all_mutations, probability_context, &result);
     MaybeAddFinder<MutationFinderReplaceIdentifiers>(
+        enable_all_mutations, probability_context, &result);
+    MaybeAddFinder<MutationFinderWrapIfConditionals>(
         enable_all_mutations, probability_context, &result);
   } while (result.empty());
   return result;

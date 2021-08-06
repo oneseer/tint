@@ -20,6 +20,7 @@ message Mutation {
   oneof mutation {
     MutationReplaceIdentifier replace_identifier = 1;
     MutationChangeBinaryOperator change_binary_operator = 2;
+    MutationWrapIfConditional wrap_if_conditional = 3;
   };
 }
 
@@ -58,4 +59,24 @@ message MutationChangeBinaryOperator {
 
   // A BinaryOp representing the new binary operator.
   uint32 new_operator = 2;
+}
+
+message MutationWrapIfConditional {
+  // This transformation wraps a statement inside of an if statement
+  // with specified boolean value condition.
+
+  // A fresh id used by the added if statement.
+  uint32 wrapper_fresh_id = 1;
+
+  // A fresh id used by added boolean literal.
+  uint32 condition_fresh_id = 2;
+
+  // A fresh id used by body of the created if statement.
+  uint32 body_fresh_id = 3;
+
+  // The id of a statement to wrap inside of the if statement.
+  uint32 statement_id = 4;
+
+  // A boolean value specifying the condition of the if statement.
+  bool condition = 5;
 }
