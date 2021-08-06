@@ -65,6 +65,11 @@ class ProbabilityContext {
     return chance_of_replacing_identifiers_;
   }
 
+  /// @return the probability of wrapping if conditionals for some statements.
+  uint32_t GetChanceOfWrappingIfConditionals() const {
+    return chance_of_wrapping_if_conditionals_;
+  }
+
  private:
   /// @param range - a pair of integers `a` and `b` s.t. `a <= b`.
   /// @return an random number in the range `[a; b]`.
@@ -74,6 +79,7 @@ class ProbabilityContext {
 
   uint32_t chance_of_changing_binary_operators_;
   uint32_t chance_of_replacing_identifiers_;
+  uint32_t chance_of_wrapping_if_conditionals_;
 };
 
 }  // namespace ast_fuzzer
