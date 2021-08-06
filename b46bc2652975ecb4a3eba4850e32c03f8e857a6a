@@ -16,6 +16,23 @@
       "message": "Do not merge, waiting for https://github.com/gpuweb/gpuweb/issues/2017 to resolve.",
       "revId": "b46bc2652975ecb4a3eba4850e32c03f8e857a6a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88a9c21_4445d891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-06T15:53:21Z",
+      "side": 1,
+      "message": "LGTM, assuming the spec clarification goes this way.",
+      "revId": "b46bc2652975ecb4a3eba4850e32c03f8e857a6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
