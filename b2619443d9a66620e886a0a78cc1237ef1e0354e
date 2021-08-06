@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c96f055_2aeac142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-06T20:52:52Z",
+      "side": 1,
+      "message": "The missing validation is already covered by https://github.com/KhronosGroup/SPIRV-Tools/issues/4221 ",
+      "revId": "b2619443d9a66620e886a0a78cc1237ef1e0354e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
