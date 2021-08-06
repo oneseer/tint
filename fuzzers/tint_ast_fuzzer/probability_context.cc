@@ -20,13 +20,15 @@ namespace ast_fuzzer {
 namespace {
 
 const std::pair<uint32_t, uint32_t> kChanceOfReplacingIdentifiers = {30, 70};
-
+const std::pair<uint32_t, uint32_t> kChanceOfWrappingIfConditionals = {30, 70};
 }  // namespace
 
 ProbabilityContext::ProbabilityContext(RandomNumberGenerator* rng)
     : rng_(rng),
       chance_of_replacing_identifiers_(
-          RandomFromRange(kChanceOfReplacingIdentifiers)) {}
+          RandomFromRange(kChanceOfReplacingIdentifiers)),
+      chance_of_wrapping_if_conditionals_(
+          RandomFromRange(kChanceOfWrappingIfConditionals)) {}
 
 uint32_t ProbabilityContext::RandomFromRange(
     std::pair<uint32_t, uint32_t> range) {
