@@ -54,18 +54,18 @@ class NodeIdMap {
   /// @param id - any value is accepted.
   /// @return a pointer to some node if `id` exists in this map.
   /// @return `nullptr` otherwise.
-  const ast::Node* GetNode(IdType id) const;
+  ast::Node* GetNode(IdType id) const;
 
   /// @brief Returns an id of the given `node`.
   /// @param node - can be a `nullptr`.
   /// @return not equal to 0 if `node` exists in this map.
   /// @return 0 otherwise.
-  IdType GetId(const ast::Node* node) const;
+  IdType GetId(ast::Node* node) const;
 
   /// @brief Adds a mapping from `node` to `id` to this map.
   /// @param node - may not be a `nullptr` and can't be present in this map.
   /// @param id - may not be 0 and can't be present in this map.
-  void Add(const ast::Node* node, IdType id);
+  void Add(ast::Node* node, IdType id);
 
   /// @brief Returns an id that is guaranteed to be unoccupied in this map.
   ///
@@ -78,8 +78,8 @@ class NodeIdMap {
  private:
   IdType fresh_id_ = 1;
 
-  std::unordered_map<const ast::Node*, IdType> node_to_id_;
-  std::unordered_map<IdType, const ast::Node*> id_to_node_;
+  std::unordered_map<ast::Node*, IdType> node_to_id_;
+  std::unordered_map<IdType, ast::Node*> id_to_node_;
 };
 
 }  // namespace ast_fuzzer

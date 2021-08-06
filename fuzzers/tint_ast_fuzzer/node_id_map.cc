@@ -23,22 +23,22 @@ namespace ast_fuzzer {
 NodeIdMap::NodeIdMap() = default;
 
 NodeIdMap::NodeIdMap(const tint::Program& program) : NodeIdMap() {
-  for (const auto* node : program.ASTNodes().Objects()) {
+  for (auto* node : program.ASTNodes().Objects()) {
     Add(node, TakeFreshId());
   }
 }
 
-NodeIdMap::IdType NodeIdMap::GetId(const ast::Node* node) const {
+NodeIdMap::IdType NodeIdMap::GetId(ast::Node* node) const {
   auto it = node_to_id_.find(node);
   return it == node_to_id_.end() ? 0 : it->second;
 }
 
-const ast::Node* NodeIdMap::GetNode(IdType id) const {
+ast::Node* NodeIdMap::GetNode(IdType id) const {
   auto it = id_to_node_.find(id);
   return it == id_to_node_.end() ? nullptr : it->second;
 }
 
-void NodeIdMap::Add(const ast::Node* node, IdType id) {
+void NodeIdMap::Add(ast::Node* node, IdType id) {
   assert(!node_to_id_.count(node) && "The node already exists in the map");
   assert(!id_to_node_.count(id) && "Id already exists in the map");
   assert(node && "`node` can't be a nullptr");
@@ -51,7 +51,7 @@ void NodeIdMap::Add(const ast::Node* node, IdType id) {
   }
 }
 
-NodeIdMap::IdType NodeIdMap::TakeFreshId() {
+NodeIdMap::IdType NodeIdMap::TakeFreshId(){
   assert(fresh_id_ != 0 && "`NodeIdMap` id has overflowed");
   return fresh_id_++;
 }
