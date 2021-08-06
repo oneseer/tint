@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e906d0_4e4197fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-06T19:44:20Z",
+      "side": 1,
+      "message": "There\u0027s already a spir-val issue here:\nhttps://github.com/KhronosGroup/SPIRV-Tools/issues/4221",
+      "parentUuid": "98c5971e_82a2df32",
+      "revId": "814a2a6c14569e725e12820433f85eb89c781745",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ef74260_8f355212",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-08-06T19:23:07Z",
       "side": 1,
       "message": "nit: \"..or a default-constructed TypeExpression\"\nCould say \"or an invalid TypeExpression\".\n\n(The default-constructed TypeExpression auto-converts to false.  It has a nullptr for the type field.)",
+      "revId": "814a2a6c14569e725e12820433f85eb89c781745",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f17076_570e3379",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-06T19:44:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ef74260_8f355212",
       "revId": "814a2a6c14569e725e12820433f85eb89c781745",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
