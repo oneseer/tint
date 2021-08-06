@@ -21,6 +21,7 @@
 #include <vector>
 
 #include "fuzzers/tint_ast_fuzzer/mutation_finders/replace_identifiers.h"
+#include "fuzzers/tint_ast_fuzzer/mutation_finders/wrap_if_conditionals.h"
 #include "fuzzers/tint_ast_fuzzer/node_id_map.h"
 
 #include "src/program_builder.h"
@@ -46,6 +47,8 @@ MutationFinderList CreateMutationFinders(
   MutationFinderList result;
   do {
     MaybeAddFinder<MutationFinderReplaceIdentifiers>(
+        enable_all_mutations, probability_context, &result);
+    MaybeAddFinder<MutationFinderWrapIfConditionals>(
         enable_all_mutations, probability_context, &result);
   } while (result.empty());
   return result;
@@ -141,7 +144,7 @@ tint::Program Mutate(tint::Program program,
     // Get all applicable mutations from some mutation finder.
     const auto& mutation_finder =
         finders[probability_context->GetRandomIndex(finders)];
-    auto mutations = mutation_finder->FindMutations(program, node_id_map,
+    auto mutations = mutation_finder->FindMutations(program, &node_id_map,
                                                     probability_context);
 
     const auto old_applied_mutations = applied_mutations;
