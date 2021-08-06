@@ -11,7 +11,6 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
 // check-spec-examples tests that WGSL specification examples compile as
 // expected.
 //
@@ -21,7 +20,7 @@
 //
 // To run:
 //   go get golang.org/x/net/html # Only required once
-//   go run tools/check-spec-examples/main.go --compiler=<path-to-tint>
+//   ./tools/check-spec-examples --compiler=<path-to-tint>
 package main
 
 import (
@@ -63,7 +62,6 @@ func main() {
 		fmt.Fprintf(out, "flags may be any combination of:\n")
 		flag.PrintDefaults()
 	}
-
 	err := run()
 	switch err {
 	case nil:
@@ -76,13 +74,11 @@ func main() {
 	}
 	os.Exit(1)
 }
-
 func run() error {
 	// Parse flags
 	compilerPath := flag.String("compiler", "tint", "path to compiler executable")
 	verbose := flag.Bool("verbose", false, "print examples that pass")
 	flag.Parse()
-
 	// Try to find the WGSL compiler
 	compiler, err := exec.LookPath(*compilerPath)
 	if err != nil {
@@ -91,7 +87,6 @@ func run() error {
 	if compiler, err = filepath.Abs(compiler); err != nil {
 		return fmt.Errorf("Failed to find WGSL compiler: %w", err)
 	}
-
 	// Check for explicit WGSL spec path
 	args := flag.Args()
 	specURL, _ := url.Parse(defaultSpecPath)
@@ -108,13 +103,11 @@ func run() error {
 			return errInvalidArg
 		}
 	}
-
 	// The specURL might just be a local file path, in which case automatically
 	// add the 'file' URL scheme
 	if specURL.Scheme == "" {
 		specURL.Scheme = "file"
 	}
-
 	// Open the spec from HTTP(S) or from a local file
 	var specContent io.ReadCloser
 	switch specURL.Scheme {
@@ -129,7 +122,6 @@ func run() error {
 		if err != nil {
 			return fmt.Errorf("Failed to load the WGSL spec from '%v': %w", specURL, err)
 		}
-
 		file, err := os.Open(specURL.Path)
 		if err != nil {
 			return fmt.Errorf("Failed to load the WGSL spec from '%v': %w", specURL, err)
@@ -139,23 +131,19 @@ func run() error {
 		return fmt.Errorf("Unsupported URL scheme: %v", specURL.Scheme)
 	}
 	defer specContent.Close()
-
 	// Create the HTML parser
 	doc, err := html.Parse(specContent)
 	if err != nil {
 		return err
 	}
-
 	// Parse all the WGSL examples
 	examples := []example{}
 	if err := gatherExamples(doc, &examples); err != nil {
 		return err
 	}
-
 	if len(examples) == 0 {
 		return fmt.Errorf("no examples found")
 	}
-
 	// Create a temporary directory to hold the examples as separate files
 	tmpDir, err := ioutil.TempDir("", "wgsl-spec-examples")
 	if err != nil {
@@ -165,11 +153,9 @@ func run() error {
 		return fmt.Errorf("Failed to create temporary directory: %w", err)
 	}
 	defer os.RemoveAll(tmpDir)
-
 	// For each compilable WGSL example...
 	for _, e := range examples {
 		exampleURL := specURL.String() + "#" + e.name
-
 		if err := tryCompile(compiler, tmpDir, e); err != nil {
 			if !e.expectError {
 				fmt.Printf("✘ %v ✘\n%v\n", exampleURL, err)
@@ -204,20 +190,17 @@ func tryCompile(compiler, wd string, e example) error {
 	if e.functionScope {
 		code = "\n[[stage(vertex)]] fn main() -> [[builtin(position)]] vec4<f32> {\n" + code + " return vec4<f32>();}\n"
 	}
-
 	addedStubFunction := false
 	for {
 		err := compile(compiler, wd, e.name, code)
 		if err == nil {
 			return nil
 		}
-
 		if !addedStubFunction {
 			code += "\n[[stage(vertex)]] fn main() {}\n"
 			addedStubFunction = true
 			continue
 		}
-
 		return err
 	}
 }
@@ -280,7 +263,6 @@ func printNodeText(node *html.Node, sb *strings.Builder) {
 	if node.Type == html.TextNode {
 		sb.WriteString(node.Data)
 	}
-
 	for child := node.FirstChild; child != nil; child = child.NextSibling {
 		printNodeText(child, sb)
 	}
