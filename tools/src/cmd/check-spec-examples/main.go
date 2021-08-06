@@ -21,7 +21,7 @@
 //
 // To run:
 //   go get golang.org/x/net/html # Only required once
-//   go run tools/check-spec-examples/main.go --compiler=<path-to-tint>
+//   ./tools/check-spec-examples --compiler=<path-to-tint>
 package main
 
 import (
