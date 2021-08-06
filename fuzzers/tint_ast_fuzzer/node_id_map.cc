@@ -51,7 +51,7 @@ void NodeIdMap::Add(const ast::Node* node, IdType id) {
   }
 }
 
-NodeIdMap::IdType NodeIdMap::TakeFreshId() {
+NodeIdMap::IdType NodeIdMap::TakeFreshId(){
   assert(fresh_id_ != 0 && "`NodeIdMap` id has overflowed");
   return fresh_id_++;
 }
