@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6019d2a2_bd4e2120",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-07T10:33:07Z",
+      "side": 1,
+      "message": "Looks good. A comment on a small formatting issue.",
+      "revId": "8dc338e94ab98a186664b5f3290d60c3f95f29d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8577a2_f5c07864",
+        "filename": "fuzzers/tint_ast_fuzzer/node_id_map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-07T10:33:07Z",
+      "side": 1,
+      "message": "A space between `if(` is missing.",
+      "revId": "8dc338e94ab98a186664b5f3290d60c3f95f29d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
