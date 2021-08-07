@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2091600d_e583fb84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-07T10:49:42Z",
+      "side": 1,
+      "message": "Pointed out some minor refactoring issues.\n\nDuring the weekly sync you correctly pointed out that the transformation would really be much less applicable if we were to disallow creation of new nodes. \n\nMaybe we should instead modify a transformation so that it always wraps an expression with an applicable unary operator? For example, the transformation will convert\n\n```\nvar a \u003d 4 + 5;\n```\n\nto \n\n```\nvar a \u003d ~(4 + 5);\n```\n\nWhat do you think? ",
+      "revId": "91322b94b279ddd45d49e8509634034a2e15d261",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80a8db1e_d6a1c0bc",
@@ -31,6 +48,81 @@
       "writtenOn": "2021-08-05T22:09:25Z",
       "side": 1,
       "message": "Is it legal for the expression to be null?\n\nIf it should always be non-null then change this to an assertion.",
+      "revId": "91322b94b279ddd45d49e8509634034a2e15d261",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de4bd4e_505792c1",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/change_unary_expression_operators.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-07T10:49:42Z",
+      "side": 1,
+      "message": "I think it can\u0027t be null. Having an assertion would be nice.",
+      "parentUuid": "80a8db1e_d6a1c0bc",
+      "revId": "91322b94b279ddd45d49e8509634034a2e15d261",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae8fc63_31e032b9",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-07T10:49:42Z",
+      "side": 1,
+      "message": "You can use `auto` here.",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "91322b94b279ddd45d49e8509634034a2e15d261",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684c0de1_a475ab8b",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-07T10:49:42Z",
+      "side": 1,
+      "message": "This should probably be an assertion.",
+      "revId": "91322b94b279ddd45d49e8509634034a2e15d261",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee3e7858_5a5fbbac",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-07T10:49:42Z",
+      "side": 1,
+      "message": "An assertion as well.",
       "revId": "91322b94b279ddd45d49e8509634034a2e15d261",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

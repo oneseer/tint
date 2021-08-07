@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7ac754_f58d2dc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-07T10:49:42Z",
+      "side": 1,
+      "message": "This hasn\u0027t been fixed. You need to do `git commit --amend` without `--no-edit` if you want to change the commit message.",
+      "parentUuid": "403ed0bb_38dfcfe1",
+      "range": {
+        "startLine": 9,
+        "startChar": 63,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "7048a676b2b90f73c13c07e1bba5b618f7090b23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "521c8823_13fff6c0",
