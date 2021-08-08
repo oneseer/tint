@@ -88,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ad16fd_5fc2a14c",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/change_unary_expression_operators.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-08T14:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6de4bd4e_505792c1",
+      "revId": "91322b94b279ddd45d49e8509634034a2e15d261",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ae8fc63_31e032b9",
@@ -101,6 +119,30 @@
       "writtenOn": "2021-08-07T10:49:42Z",
       "side": 1,
       "message": "You can use `auto` here.",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "91322b94b279ddd45d49e8509634034a2e15d261",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe61c68c_42ae8ce4",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-08T14:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ae8fc63_31e032b9",
       "range": {
         "startLine": 50,
         "startChar": 2,
@@ -128,6 +170,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a8b413_21058573",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-08T14:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "684c0de1_a475ab8b",
+      "revId": "91322b94b279ddd45d49e8509634034a2e15d261",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee3e7858_5a5fbbac",
@@ -141,6 +201,24 @@
       "writtenOn": "2021-08-07T10:49:42Z",
       "side": 1,
       "message": "An assertion as well.",
+      "revId": "91322b94b279ddd45d49e8509634034a2e15d261",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "587243d5_2372682a",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_unary_expression_operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-08T14:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee3e7858_5a5fbbac",
       "revId": "91322b94b279ddd45d49e8509634034a2e15d261",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
