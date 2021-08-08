@@ -33,6 +33,24 @@
       "message": "A space between `if(` is missing.",
       "revId": "8dc338e94ab98a186664b5f3290d60c3f95f29d7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4913f1_ad5d5dea",
+        "filename": "fuzzers/tint_ast_fuzzer/node_id_map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-08T14:38:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e8577a2_f5c07864",
+      "revId": "8dc338e94ab98a186664b5f3290d60c3f95f29d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
