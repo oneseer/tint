@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca1391b1_fbced4f6",
+        "filename": "fuzzers/tint_ast_fuzzer/node_id_map.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-09T07:35:58Z",
+      "side": 1,
+      "message": "I would keep this `TakeFreshId`. This way it is clear that the function mutates map\u0027s state and is not just a simple getter.",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "0f2f824cbe5ba71b7d72da1336981c1f359ba254",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
