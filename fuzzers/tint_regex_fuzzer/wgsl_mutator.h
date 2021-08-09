@@ -15,6 +15,7 @@
 #ifndef FUZZERS_TINT_REGEX_FUZZER_WGSL_MUTATOR_H_
 #define FUZZERS_TINT_REGEX_FUZZER_WGSL_MUTATOR_H_
 
+#include <map>
 #include <random>
 #include <string>
 #include <utility>
@@ -38,6 +39,16 @@ std::vector<size_t> FindDelimiterIndices(const std::string& delimiter,
 /// identifiers in wgsl_code.
 std::vector<std::pair<size_t, size_t>> GetIdentifiers(
     const std::string& wgsl_code);
+
+/// A function that finds all the operators in a WGSL-like string.
+/// @param wgsl_code - the WGSL-like string where the identifiers will be found.
+/// @param operators - A vector that will be updated by the function with all
+/// the operators in wgsl_code.
+/// @return a vector with the positions and the length of all the
+/// identifiers in wgsl_code.
+std::map<std::string, std::vector<size_t>> GetOperators(
+    const std::string& wgsl_code,
+    std::vector<std::string>& operators);
 
 /// A function that returns returns the starting position
 /// and the length of all the integer literals in a WGSL-like string.
@@ -94,10 +105,10 @@ void ReplaceRegion(size_t idx1,
                    size_t id2_len,
                    std::string& wgsl_code);
 
-/// Replaces an interval of length interval1_len starting at start_index
+/// Replaces an interval of length length starting at start_index
 /// with the interval interval2.
 /// @param start_index - starting position of the interval to be replaced.
-/// @param interval1_len - length of the interval to be replaced.
+/// @param length - length of the interval to be replaced.
 /// @param replacement_text - the interval that will be used as a replacement.
 /// @param wgsl_code - the WGSL-like string where the replacement will occur.
 void ReplaceInterval(size_t start_index,
@@ -150,6 +161,13 @@ bool ReplaceRandomIdentifier(std::string& wgsl_code, std::mt19937& generator);
 /// @param generator - the random number generator.
 /// @return true if a replacement happened or false otherwise.
 bool ReplaceRandomIntLiteral(std::string& wgsl_code, std::mt19937& generator);
+
+/// A function that, given WGSL-like string, generates a new WGSL-like
+/// string by swapping two randomly-chosen operators in the original string.
+/// @param wgsl_code - the initial WGSL-like string that will be mutated.
+/// @param generator - the random number generator.
+/// @return true if a swap happened or false otherwise.
+bool SwapRandomOperators(std::string& wgsl_code, std::mt19937& generator);
 
 }  // namespace regex_fuzzer
 }  // namespace fuzzers

@@ -67,6 +67,29 @@ std::vector<std::pair<size_t, size_t>> GetIdentifiers(
   return result;
 }
 
+std::map<std::string, std::vector<size_t>> GetOperators(
+    const std::string& wgsl_code,
+    std::vector<std::string>& operators) {
+  // map from an operator(string) to its occurrences in wgsl_code
+  std::map<std::string, std::vector<size_t>> result;
+  std::vector<std::string> ops = {"+",  "-",  "*", "/", "=", "<", ">",
+                                  "<=", ">=", "&", "|", "^", "!"};
+
+  for (std::string op : ops) {
+    bool op_found = false;
+    for (size_t pos = wgsl_code.find(op, 0); pos != std::string::npos;
+         pos = wgsl_code.find(op, pos + 1)) {
+      op_found = true;
+      result[op].push_back(pos);
+    }
+    if (op_found) {
+      operators.push_back(op);
+    }
+  }
+
+  return result;
+}
+
 std::vector<std::pair<size_t, size_t>> GetIntLiterals(const std::string& s) {
   std::vector<std::pair<size_t, size_t>> result;
 
@@ -261,6 +284,40 @@ bool ReplaceRandomIntLiteral(std::string& wgsl_code, std::mt19937& generator) {
 
   ReplaceInterval(literals[id1_index].first, literals[id1_index].second,
                   boundary_values[boundary_index], wgsl_code);
+
+  return true;
+}
+
+bool SwapRandomOperators(std::string& wgsl_code, std::mt19937& generator) {
+  std::vector<std::string> operators;
+  std::map<std::string, std::vector<size_t>> operators_pos =
+      GetOperators(wgsl_code, operators);
+
+  // Need at least 2 identifiers
+  if (operators.size() < 2) {
+    return false;
+  }
+
+  size_t op1_index = GetRandomIntFromRange(0, operators.size() - 1U, generator);
+
+  size_t op2_index = GetRandomIntFromRange(0, operators.size() - 1U, generator);
+
+  // The operators to be swapped must be different.
+  while (op1_index == op2_index) {
+    op2_index = GetRandomIntFromRange(0, operators.size() - 1U, generator);
+  }
+
+  std::string op1 = operators[op1_index];
+  std::string op2 = operators[op2_index];
+
+  // Pick which occurrences of the operators to swap.
+  size_t op1_1_index =
+      GetRandomIntFromRange(0, operators_pos[op1].size() - 1, generator);
+  size_t op2_1_index =
+      GetRandomIntFromRange(0, operators_pos[op2].size() - 1, generator);
+
+  SwapIntervals(operators_pos[op1][op1_1_index] - 1, op1.size() + 1,
+                operators_pos[op2][op2_1_index] - 1, op2.size() + 1, wgsl_code);
 
   return true;
 }

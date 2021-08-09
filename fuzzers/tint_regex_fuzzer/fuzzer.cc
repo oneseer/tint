@@ -35,9 +35,8 @@ enum class MutationKind {
   kSwapIntervals,
   kDeleteInterval,
   kDuplicateInterval,
-  kReplaceIdentifier,
-  kReplaceLiteral,
-  kNumMutationKinds
+  kSwapOperators,
+  kNumMutationKinds,
 };
 
 extern "C" int LLVMFuzzerInitialize(int* argc, char*** argv) {
@@ -80,14 +79,8 @@ extern "C" size_t LLVMFuzzerCustomMutator(uint8_t* data,
       }
       break;
 
-    case MutationKind::kReplaceIdentifier:
-      if (!ReplaceRandomIdentifier(wgsl_code, generator)) {
-        return 0;
-      }
-      break;
-
-    case MutationKind::kReplaceLiteral:
-      if (!ReplaceRandomIntLiteral(wgsl_code, generator)) {
+    case MutationKind::kSwapOperators:
+      if (!SwapRandomOperators(wgsl_code, generator)) {
         return 0;
       }
       break;
