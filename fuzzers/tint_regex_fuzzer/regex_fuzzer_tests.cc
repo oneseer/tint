@@ -226,14 +226,14 @@ TEST(GetIdentifierTest, GetIdentifierTest1) {
   ASSERT_EQ(ground_truth, identifiers_pos);
 }
 
-TEST(TestGetLiteralsValues, TestGetLiteralsValues1) {
+TEST(GetOperatorsTest, TestOperators) {
   std::string wgsl_code =
       "fn clamp_0acf8f() {"
       "var res: vec2<f32> = clamp(vec2<f32>(), vec2<f32>(), vec2<f32>());}"
       "[[stage(vertex)]]"
       "fn vertex_main() -> [[builtin(position)]] vec4<f32> {"
       "  clamp_0acf8f();"
-      "var foo_1: i32 = 3;"
+      "var foo_1 : i32 = 3 + 8;"
       "  return vec4<f32>();}"
       "[[stage(fragment)]]"
       "fn fragment_main() {"
@@ -241,22 +241,49 @@ TEST(TestGetLiteralsValues, TestGetLiteralsValues1) {
       "[[stage(compute), workgroup_size(1)]]"
       "fn compute_main() {"
       "var<private> foo: f32 = 0.0;"
-      "var foo_2: i32 = 10;"
+      "var foo_2 : i32 = 10/5;"
+      "  clamp_0acf8f();}";
+
+  std::vector<std::string>ops;
+  std::map<std::string, std::vector<size_t>> operators_pos =
+      GetOperators(wgsl_code, ops);
+
+  // Checks that all the operators were found.
+  std::vector<std::string> ground_truth = {"+", "-", "/", "=", "<", ">"};
+  ASSERT_EQ(ground_truth, ops);
+}
+
+TEST(GetOperatorsTest, TestPosition) {
+  std::string wgsl_code =
+      "fn clamp_0acf8f() {"
+      "var res: vec2<f32> = clamp(vec2<f32>(), vec2<f32>(), vec2<f32>());}"
+      "[[stage(vertex)]]"
+      "fn vertex_main() -> [[builtin(position)]] vec4<f32> {"
+      "  clamp_0acf8f();"
+      "var foo_1 : i32 = 3 + 8;"
+      "  return vec4<f32>();}"
+      "[[stage(fragment)]]"
+      "fn fragment_main() {"
       "  clamp_0acf8f();}"
-      "foo_1 = 5 + 7;"
-      "var foo_3 : i32 = -20;";
+      "[[stage(compute), workgroup_size(1)]]"
+      "fn compute_main() {"
+      "var<private> foo: f32 = 0.0;"
+      "var foo_2 : i32 = 10/5;"
+      "  clamp_0acf8f();}";
 
-  std::vector<std::pair<size_t, size_t>> literals_pos =
-      GetIntLiterals(wgsl_code);
+  std::vector<std::string>ops;
+  std::map<std::string, std::vector<size_t>> operators_pos =
+      GetOperators(wgsl_code, ops);
 
-  std::vector<std::string> ground_truth = {"3", "10", "5", "7", "-20"};
-
-  std::vector<std::string> result;
-
-  for (auto pos : literals_pos) {
-    result.push_back(wgsl_code.substr(pos.first, pos.second));
+  // Checks that the position of the operators is correct.
+  std::vector<std::string>result;
+  std::vector<std::string> ground_truth;
+  for(auto op_pos:operators_pos){
+    for(size_t i=0; i<op_pos.second.size(); i++){
+      ground_truth.push_back(op_pos.first);
+      result.push_back(wgsl_code.substr(op_pos.second[i], op_pos.first.size()));
+    }
   }
-
   ASSERT_EQ(ground_truth, result);
 }
 
