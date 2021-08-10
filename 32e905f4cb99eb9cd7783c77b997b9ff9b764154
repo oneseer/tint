@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67853a47_fda27fdb",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-10T21:25:39Z",
+      "side": 0,
+      "message": "Did you intend to remove these mutations?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "32e905f4cb99eb9cd7783c77b997b9ff9b764154",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d08a34_19171fed",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-10T21:25:39Z",
+      "side": 0,
+      "message": "Did you intend to remove this test (or at least to completely rewrite it)?",
+      "revId": "32e905f4cb99eb9cd7783c77b997b9ff9b764154",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

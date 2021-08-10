@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df854f6a_d4292a78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-10T21:25:39Z",
+      "side": 1,
+      "message": "Looks good. I left a bunch of small refactoring comments and some questions.\n\nIt also seems that you haven\u0027t written tests for it yet.\n\nRegarding the Kokoro - can\u0027t help here, sorry. I don\u0027t have the @google.com account. I\u0027ll ask Paul.",
+      "revId": "6c737505e3e7fd917b68877f89089773e6731a4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bea8024_71bc3180",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-10T21:25:39Z",
+      "side": 1,
+      "message": "`const auto\u0026` is better 😊",
+      "range": {
+        "startLine": 281,
+        "startChar": 7,
+        "endLine": 281,
+        "endChar": 11
+      },
+      "revId": "6c737505e3e7fd917b68877f89089773e6731a4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4f56036_cd650b3c",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-10T21:25:39Z",
+      "side": 1,
+      "message": "You can just do `for (auto pos : op_pos.second) {`.",
+      "range": {
+        "startLine": 282,
+        "startChar": 9,
+        "endLine": 282,
+        "endChar": 52
+      },
+      "revId": "6c737505e3e7fd917b68877f89089773e6731a4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b1cd77c_69cf4b5b",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-10T21:25:39Z",
+      "side": 1,
+      "message": "Nit: `const std::string\u0026` or `const auto\u0026`. Probably not necessary here, though, since the \"small string optimization\" will work.",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 18
+      },
+      "revId": "6c737505e3e7fd917b68877f89089773e6731a4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc89674_7158900a",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-10T21:25:39Z",
+      "side": 1,
+      "message": "Same thing - `const auto\u0026` to avoid unnecessary copying (if at all).",
+      "range": {
+        "startLine": 310,
+        "startChar": 2,
+        "endLine": 310,
+        "endChar": 13
+      },
+      "revId": "6c737505e3e7fd917b68877f89089773e6731a4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8afee65b_35e6468f",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-10T21:25:39Z",
+      "side": 1,
+      "message": "a map.",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "6c737505e3e7fd917b68877f89089773e6731a4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb2d622_cf72a769",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-10T21:25:39Z",
+      "side": 1,
+      "message": "A curiosity question: why these intervals? Usually it is either [a; b] or [a; b).",
+      "range": {
+        "startLine": 63,
+        "startChar": 20,
+        "endLine": 63,
+        "endChar": 32
+      },
+      "revId": "6c737505e3e7fd917b68877f89089773e6731a4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b89c0c8_920a7717",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-10T21:25:39Z",
+      "side": 1,
+      "message": "The doc should probably be updated. At least it seems we use start position and length instead of two positions.\n\nI don\u0027t mind if you do it in this PR but a separate one is also fine.",
+      "range": {
+        "startLine": 63,
+        "startChar": 27,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "6c737505e3e7fd917b68877f89089773e6731a4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
