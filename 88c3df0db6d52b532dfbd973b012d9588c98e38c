@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a154f4c9_7781500f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-10T17:48:33Z",
+      "side": 1,
+      "message": "From my tests it looks like the transformation is doing what it was supposed to do with no issue. However, there are some problems that are raised as I was testing: \n\n- Check `IsIdFreshAndValid`: just need to add it in IsApplicable once it was merged.\n- Support for Continue, continuing and fallthrough statements: if statement should not be wrapped outside of these types of statements too but the these types are inaccessible at this moment, i will figure out why exactly. \n- Inconsistence for result shader: this is probably nit and might be hard to fix, but it seems like the when generating the shader the program builder is somewhat inconsistent with spaces, for instance, when generating if statement a space will be generated automatically between if and parenthesis (e.g. if (true)), but for statement like switch, a space is not added. ",
+      "revId": "88c3df0db6d52b532dfbd973b012d9588c98e38c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
