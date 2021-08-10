@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74734b99_ea20506e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-10T21:17:46Z",
+      "side": 1,
+      "message": "LGTM, thanks for the fast turnaround on this.",
+      "revId": "011b738fa23d7b540474e01cf0cbc0d08967d65e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
