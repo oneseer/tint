@@ -81,6 +81,30 @@
       },
       "revId": "f4502856754b2d41b26916854fe967d1ecf3af4d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0824b74_871ec870",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-08-10T21:15:44Z",
+      "side": 1,
+      "message": "I have filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d1106 for follow up work.",
+      "parentUuid": "51192788_c7e1f441",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 63
+      },
+      "revId": "f4502856754b2d41b26916854fe967d1ecf3af4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
