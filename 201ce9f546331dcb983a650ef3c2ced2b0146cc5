@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "201ce9f546331dcb983a650ef3c2ced2b0146cc5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d34ae86_7b9b5e38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-10T15:40:08Z",
+      "side": 1,
+      "message": "LGTM. The Kokoro bot failure is because of some stale test outputs, which will be fixed by this CL:\nhttps://dawn-review.googlesource.com/c/tint/+/61460",
+      "revId": "201ce9f546331dcb983a650ef3c2ced2b0146cc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
