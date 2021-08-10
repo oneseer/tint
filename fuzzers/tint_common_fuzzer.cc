@@ -186,6 +186,15 @@ void ExtractMslOptions(Reader* r, writer::msl::Options* options) {
   *options = r->read<writer::msl::Options>();
 }
 
+void AddPlatformIndependentPassWithNoInputs(transform::Manager* manager) {
+  manager->Add<transform::Robustness>();
+  manager->Add<transform::FirstIndexOffset>();
+  manager->Add<transform::BindingRemapper>();
+  manager->Add<transform::Renamer>();
+  manager->Add<tint::transform::SingleEntryPoint>();
+  manager->Add<tint::transform::VertexPulling>();
+}
+
 CommonFuzzer::CommonFuzzer(InputFormat input, OutputFormat output)
     : input_(input),
       output_(output),

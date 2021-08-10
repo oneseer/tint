@@ -106,6 +106,8 @@ void ExtractHlslOptions(Reader* r, writer::hlsl::Options* options);
 
 void ExtractMslOptions(Reader* r, writer::msl::Options* options);
 
+void AddPlatformIndependentPassWithNoInputs(transform::Manager* manager);
+
 enum class InputFormat { kWGSL, kSpv, kNone };
 
 enum class OutputFormat { kWGSL, kSpv, kHLSL, kMSL, kNone };
