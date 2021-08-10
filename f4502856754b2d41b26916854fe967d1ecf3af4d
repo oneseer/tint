@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3d480af_d5f1704a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-10T20:13:27Z",
+      "side": 1,
+      "message": "Nit: tint:1104\n(to trigger the automated issue update)",
+      "revId": "f4502856754b2d41b26916854fe967d1ecf3af4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28dbc116_d99f9caa",
+        "filename": "fuzzers/tint_regex_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-10T20:13:27Z",
+      "side": 1,
+      "message": "Several of the transforms added in this function actually require the inputs to be present in order to run without failing. With the changes in this CL, I don\u0027t think the Regex or AST fuzzers will ever make it to the backends, since the transform phase will always fail. I just tested this against the ClusterFuzz case that sparked this issue and confirmed that it now passes, but only because it fails after running the transforms with an \"invalid input\" error, which we consider to be acceptable.\n\nFor these types of fuzzers, perhaps we\u0027ll need to invent (valid) inputs for any transforms that require them? I believe we have separate fuzzers that fuzz transform inputs, so I don\u0027t /think/ we\u0027d lose anything by using \"always valid\" transform inputs in the regex \u0026 AST fuzzers?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 63
+      },
+      "revId": "f4502856754b2d41b26916854fe967d1ecf3af4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
