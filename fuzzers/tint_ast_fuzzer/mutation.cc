@@ -16,6 +16,7 @@
 
 #include <cassert>
 
+#include "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.h"
 #include "fuzzers/tint_ast_fuzzer/mutations/replace_identifier.h"
 
 namespace tint {
@@ -27,6 +28,9 @@ Mutation::~Mutation() = default;
 std::unique_ptr<Mutation> Mutation::FromMessage(
     const protobufs::Mutation& message) {
   switch (message.mutation_case()) {
+    case protobufs::Mutation::kChangeBinaryExpressionOperator:
+      return std::make_unique<MutationChangeBinaryExpressionOperator>(
+          message.change_binary_expression_operator());
     case protobufs::Mutation::kReplaceIdentifier:
       return std::make_unique<MutationReplaceIdentifier>(
           message.replace_identifier());
