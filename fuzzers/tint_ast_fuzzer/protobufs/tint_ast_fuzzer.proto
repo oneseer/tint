@@ -17,7 +17,11 @@ syntax = "proto3";
 package tint.fuzzers.ast_fuzzer.protobufs;
 
 message Mutation {
-  oneof mutation { MutationReplaceIdentifier replace_identifier = 1; };
+  oneof mutation {
+    MutationReplaceIdentifier replace_identifier = 1;
+    MutationChangeBinaryExpressionOperator change_binary_expression_operator =
+        2;
+  };
 }
 
 message MutationSequence {
@@ -35,6 +39,18 @@ message MutatorState {
   // The sequence of mutations that was applied to the `program`.
   // This may not have any mutations if they are not being recorded.
   MutationSequence mutation_sequence = 2;
+}
+
+message MutationChangeBinaryExpressionOperator {
+  // This transformation changes the operator of a binary expression
+  // with a new one of the same operator type category.
+
+  // The id of a binary expression in the AST.
+  uint32 expression_id = 1;
+
+  // The binary operator that will be used in the expression instead
+  // of its current operator. An instance of ast::BinaryOp.
+  uint32 new_binary_op = 2;
 }
 
 message MutationReplaceIdentifier {

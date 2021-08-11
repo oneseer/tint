@@ -19,12 +19,16 @@ namespace fuzzers {
 namespace ast_fuzzer {
 namespace {
 
+const std::pair<uint32_t, uint32_t> kChanceOfChangingBinaryExpressionOperators =
+    {30, 70};
 const std::pair<uint32_t, uint32_t> kChanceOfReplacingIdentifiers = {30, 70};
 
 }  // namespace
 
 ProbabilityContext::ProbabilityContext(RandomNumberGenerator* rng)
     : rng_(rng),
+      chance_of_changing_binary_expression_operators_(
+          RandomFromRange(kChanceOfChangingBinaryExpressionOperators)),
       chance_of_replacing_identifiers_(
           RandomFromRange(kChanceOfReplacingIdentifiers)) {}
 
