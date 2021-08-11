@@ -34,7 +34,9 @@ set(LIBTINT_AST_FUZZER_SOURCES
         mt_rng.h
         mutation.h
         mutation_finder.h
+        mutation_finders/change_binary_expression_operators.h
         mutation_finders/replace_identifiers.h
+        mutations/change_binary_expression_operator.h
         mutations/replace_identifier.h
         mutator.h
         node_id_map.h
@@ -48,7 +50,9 @@ set(LIBTINT_AST_FUZZER_SOURCES ${LIBTINT_AST_FUZZER_SOURCES}
         mt_rng.cc
         mutation.cc
         mutation_finder.cc
+        mutation_finders/change_binary_expression_operators.cc
         mutation_finders/replace_identifiers.cc
+        mutations/change_binary_expression_operator.cc
         mutations/replace_identifier.cc
         mutator.cc
         node_id_map.cc
@@ -83,6 +87,7 @@ target_include_directories(tint_ast_fuzzer PRIVATE ${CMAKE_BINARY_DIR})
 # Add tests.
 if (${TINT_BUILD_TESTS})
     set(TEST_SOURCES
+            mutations/change_binary_expression_operator_test.cc
             mutations/replace_identifier_test.cc)
 
     add_executable(tint_ast_fuzzer_unittests ${TEST_SOURCES})
