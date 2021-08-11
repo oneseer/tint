@@ -33,6 +33,24 @@
       "message": "I\u0027d like to see a test for this one (I don\u0027t /think/ the other two can actually happen via the WGSL frontend).\n\nThere\u0027s a few `NonConstructibleType_*` tests in `var_let_validation_test.cc`, so an additional one that covers variable with an inferred type would be great.",
       "revId": "babddc9e3eb18480bda009cf41f02fa0285c97d3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26673ef_811193ae",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3387,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-11T19:47:18Z",
+      "side": 1,
+      "message": "Nevermind, David has already hit the submit button. I\u0027ll follow up with the test that I\u0027m thinking of shortly.",
+      "parentUuid": "59aa4cf9_2e03d926",
+      "revId": "babddc9e3eb18480bda009cf41f02fa0285c97d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
