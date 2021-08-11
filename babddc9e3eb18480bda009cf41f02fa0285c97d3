@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8cc3ce_86165501",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-11T19:38:07Z",
+      "side": 1,
+      "message": "LGTM, but I\u0027d be great to have a new test for the inferred type case, since it was possible to cause a crash.",
+      "revId": "babddc9e3eb18480bda009cf41f02fa0285c97d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59aa4cf9_2e03d926",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3387,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-11T19:38:07Z",
+      "side": 1,
+      "message": "I\u0027d like to see a test for this one (I don\u0027t /think/ the other two can actually happen via the WGSL frontend).\n\nThere\u0027s a few `NonConstructibleType_*` tests in `var_let_validation_test.cc`, so an additional one that covers variable with an inferred type would be great.",
+      "revId": "babddc9e3eb18480bda009cf41f02fa0285c97d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
