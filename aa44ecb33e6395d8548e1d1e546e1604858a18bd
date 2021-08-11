@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "707a6618_449dd19c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-11T18:54:05Z",
+      "side": 1,
+      "message": "Changing the operator of binary expression to another allowed type.\n- CL presubmit checked. \n- Unit tests passed. \n- clang format formatted. ",
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
