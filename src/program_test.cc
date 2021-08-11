@@ -102,5 +102,23 @@ TEST_F(ProgramTest, DiagnosticsMove) {
   EXPECT_EQ(program_b.Diagnostics().begin()->message, "an error message");
 }
 
+TEST_F(ProgramTest, ReuseMovedFromVariable) {
+  Program a;
+  Program b;
+
+  EXPECT_TRUE(a.IsValid());
+  EXPECT_TRUE(b.IsValid());
+
+  a = std::move(b);
+
+  EXPECT_TRUE(a.IsValid());
+  EXPECT_FALSE(b.IsValid());
+
+  b = std::move(a);
+
+  EXPECT_FALSE(a.IsValid());
+  EXPECT_TRUE(b.IsValid());
+}
+
 }  // namespace
 }  // namespace tint
