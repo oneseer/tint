@@ -15,6 +15,7 @@
 #ifndef FUZZERS_TINT_REGEX_FUZZER_WGSL_MUTATOR_H_
 #define FUZZERS_TINT_REGEX_FUZZER_WGSL_MUTATOR_H_
 
+#include <map>
 #include <random>
 #include <string>
 #include <utility>
@@ -48,9 +49,19 @@ std::vector<std::pair<size_t, size_t>> GetIdentifiers(
 std::vector<std::pair<size_t, size_t>> GetIntLiterals(
     const std::string& wgsl_code);
 
-/// Given 4 indices, idx1, idx2, idx3 and idx4 it swaps the regions
-/// in the interval (idx1, idx2] with the region in the interval (idx3, idx4]
-/// in wgsl_text.
+/// A function that finds all the operators in a WGSL-like string.
+/// @param wgsl_code - the WGSL-like string where the identifiers will be found.
+/// @param operators - A vector that will be updated by the function with all
+/// the operators in wgsl_code.
+/// @return a map whose keys are the operators and each key maps to the
+/// positions of the corresponding operator in wgsl_code.
+std::map<std::string, std::vector<size_t>> GetOperators(
+    const std::string& wgsl_code,
+    std::vector<std::string>& operators);
+
+/// Given 2 indices, idx1 and idx2, it swaps the region of length reg1_len
+/// starting from idx1+1, with the region of length reg2_len starting from
+/// idx2+1.
 /// @param idx1 - starting index of the first region.
 /// @param reg1_len - length of the first region.
 /// @param idx2 - starting index of the second region.
@@ -150,6 +161,13 @@ bool ReplaceRandomIdentifier(std::string& wgsl_code, std::mt19937& generator);
 /// @param generator - the random number generator.
 /// @return true if a replacement happened or false otherwise.
 bool ReplaceRandomIntLiteral(std::string& wgsl_code, std::mt19937& generator);
+
+/// A function that, given WGSL-like string, generates a new WGSL-like
+/// string by swapping two randomly-chosen operators in the original string.
+/// @param wgsl_code - the initial WGSL-like string that will be mutated.
+/// @param generator - the random number generator.
+/// @return true if a swap happened or false otherwise.
+bool SwapRandomOperators(std::string& wgsl_code, std::mt19937& generator);
 
 }  // namespace regex_fuzzer
 }  // namespace fuzzers

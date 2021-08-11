@@ -260,6 +260,67 @@ TEST(TestGetLiteralsValues, TestGetLiteralsValues1) {
   ASSERT_EQ(ground_truth, result);
 }
 
+TEST(GetOperatorsTest, TestOperators) {
+  std::string wgsl_code =
+      "fn clamp_0acf8f() {"
+      "var res: vec2<f32> = clamp(vec2<f32>(), vec2<f32>(), vec2<f32>());}"
+      "[[stage(vertex)]]"
+      "fn vertex_main() -> [[builtin(position)]] vec4<f32> {"
+      "  clamp_0acf8f();"
+      "var foo_1 : i32 = 3 + 8;"
+      "  return vec4<f32>();}"
+      "[[stage(fragment)]]"
+      "fn fragment_main() {"
+      "  clamp_0acf8f();}"
+      "[[stage(compute), workgroup_size(1)]]"
+      "fn compute_main() {"
+      "var<private> foo: f32 = 0.0;"
+      "var foo_2 : i32 = 10/5;"
+      "  clamp_0acf8f();}";
+
+  std::vector<std::string> ops;
+  std::map<std::string, std::vector<size_t>> operators_pos =
+      GetOperators(wgsl_code, ops);
+
+  // Checks that all the operators were found.
+  std::vector<std::string> ground_truth = {"+", "-", "/", "=", "<", ">"};
+  ASSERT_EQ(ground_truth, ops);
+}
+
+TEST(GetOperatorsTest, TestPosition) {
+  std::string wgsl_code =
+      "fn clamp_0acf8f() {"
+      "var res: vec2<f32> = clamp(vec2<f32>(), vec2<f32>(), vec2<f32>());}"
+      "[[stage(vertex)]]"
+      "fn vertex_main() -> [[builtin(position)]] vec4<f32> {"
+      "  clamp_0acf8f();"
+      "var foo_1 : i32 = 3 + 8;"
+      "  return vec4<f32>();}"
+      "[[stage(fragment)]]"
+      "fn fragment_main() {"
+      "  clamp_0acf8f();}"
+      "[[stage(compute), workgroup_size(1)]]"
+      "fn compute_main() {"
+      "var<private> foo: f32 = 0.0;"
+      "var foo_2 : i32 = 10/5;"
+      "  clamp_0acf8f();}";
+
+  std::vector<std::string> ops;
+  std::map<std::string, std::vector<size_t>> operators_pos =
+      GetOperators(wgsl_code, ops);
+
+  // Checks that the position of the operators is correct.
+  std::vector<std::string> result;
+  std::vector<std::string> ground_truth;
+  for (const auto& op_pos : operators_pos) {
+    for (auto pos : op_pos.second) {
+      ground_truth.push_back(op_pos.first);
+      result.push_back(wgsl_code.substr(pos, op_pos.first.size()));
+    }
+  }
+  ASSERT_EQ(ground_truth, result);
+}
+
 }  // namespace
 }  // namespace regex_fuzzer
 }  // namespace fuzzers
