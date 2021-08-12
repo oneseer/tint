@@ -260,6 +260,92 @@ TEST(TestGetLiteralsValues, TestGetLiteralsValues1) {
   ASSERT_EQ(ground_truth, result);
 }
 
+TEST(TestInsertReturn, TestFindCLosingBracket) {
+  std::string wgsl_code =
+      "fn clamp_0acf8f() {"
+      "var res: vec2<f32> = clamp(vec2<f32>(), vec2<f32>(), vec2<f32>());}"
+      "[[stage(vertex)]]"
+      "fn vertex_main() -> [[builtin(position)]] vec4<f32> {"
+      "  clamp_0acf8f();"
+      "var foo_1: i32 = 3;"
+      "  return vec4<f32>();}"
+      "[[stage(fragment)]]"
+      "fn fragment_main() {"
+      "  clamp_0acf8f();}"
+      "[[stage(compute), workgroup_size(1)]]"
+      "fn compute_main() {"
+      "var<private> foo: f32 = 0.0;"
+      "var foo_2: i32 = 10;"
+      "  clamp_0acf8f();}"
+      "foo_1 = 5 + 7;"
+      "var foo_3 : i32 = -20;";
+
+  size_t opening_bracket_pos = 18;
+  size_t closing_bracket_pos =
+      FindClosingBracket(opening_bracket_pos, wgsl_code);
+
+  // The -1 is needed since the function body starts after the left bracket.
+  std::string function_body = wgsl_code.substr(
+      opening_bracket_pos + 1, closing_bracket_pos - opening_bracket_pos - 1);
+  std::string expected =
+      "var res: vec2<f32> = clamp(vec2<f32>(), vec2<f32>(), vec2<f32>());";
+  ASSERT_EQ(expected, function_body);
+}
+
+TEST(TestInsertReturn, TestInsertReturn1) {
+  std::string wgsl_code =
+      "fn clamp_0acf8f() {"
+      "var res: vec2<f32> = clamp(vec2<f32>(), vec2<f32>(), vec2<f32>());}"
+      "[[stage(vertex)]]"
+      "fn vertex_main() -> [[builtin(position)]] vec4<f32> {"
+      "  clamp_0acf8f();"
+      "var foo_1: i32 = 3;"
+      "  return vec4<f32>();}"
+      "[[stage(fragment)]]"
+      "fn fragment_main() {"
+      "  clamp_0acf8f();}"
+      "[[stage(compute), workgroup_size(1)]]"
+      "fn compute_main() {"
+      "var<private> foo: f32 = 0.0;"
+      "var foo_2: i32 = 10;"
+      "  clamp_0acf8f();}"
+      "foo_1 = 5 + 7;"
+      "var foo_3 : i32 = -20;";
+
+  std::vector<size_t> func_pos = GetFunctionBodyPositions(wgsl_code);
+  std::vector<size_t> semicolon_pos;
+  for (size_t pos = wgsl_code.find(";", 0); pos != std::string::npos;
+       pos = wgsl_code.find(";", pos + 1)) {
+    semicolon_pos.push_back(pos);
+  }
+
+  // should insert a return true statement after the first semicolon of the
+  // first function the the WGSL-like string above.
+  wgsl_code.insert(semicolon_pos[0] + 1, "return true;");
+
+  std::string expected_wgsl_code =
+      "fn clamp_0acf8f() {"
+      "var res: vec2<f32> = clamp(vec2<f32>(), vec2<f32>(), vec2<f32>());"
+      "return true;}"
+      "[[stage(vertex)]]"
+      "fn vertex_main() -> [[builtin(position)]] vec4<f32> {"
+      "  clamp_0acf8f();"
+      "var foo_1: i32 = 3;"
+      "  return vec4<f32>();}"
+      "[[stage(fragment)]]"
+      "fn fragment_main() {"
+      "  clamp_0acf8f();}"
+      "[[stage(compute), workgroup_size(1)]]"
+      "fn compute_main() {"
+      "var<private> foo: f32 = 0.0;"
+      "var foo_2: i32 = 10;"
+      "  clamp_0acf8f();}"
+      "foo_1 = 5 + 7;"
+      "var foo_3 : i32 = -20;";
+
+  ASSERT_EQ(expected_wgsl_code, wgsl_code);
+}
+
 }  // namespace
 }  // namespace regex_fuzzer
 }  // namespace fuzzers
