@@ -41,8 +41,10 @@ set(LIBTINT_AST_FUZZER_SOURCES
         mutation.h
         mutation_finder.h
         mutation_finders/change_binary_operators.h
+        mutation_finders/delete_statements.h
         mutation_finders/replace_identifiers.h
         mutations/change_binary_operator.h
+        mutations/delete_statement.h
         mutations/replace_identifier.h
         mutator.h
         node_id_map.h
@@ -58,8 +60,10 @@ set(LIBTINT_AST_FUZZER_SOURCES ${LIBTINT_AST_FUZZER_SOURCES}
         mutation.cc
         mutation_finder.cc
         mutation_finders/change_binary_operators.cc
+        mutation_finders/delete_statements.cc
         mutation_finders/replace_identifiers.cc
         mutations/change_binary_operator.cc
+        mutations/delete_statement.cc
         mutations/replace_identifier.cc
         mutator.cc
         node_id_map.cc
@@ -97,6 +101,7 @@ add_tint_ast_fuzzer(tint_ast_wgsl_writer_fuzzer)
 if (${TINT_BUILD_TESTS})
     set(TEST_SOURCES
             mutations/change_binary_operator_test.cc
+            mutations/delete_statement_test.cc
             mutations/replace_identifier_test.cc)
 
     add_executable(tint_ast_fuzzer_unittests ${TEST_SOURCES})

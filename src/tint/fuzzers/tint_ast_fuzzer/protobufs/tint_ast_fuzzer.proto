@@ -20,6 +20,7 @@ message Mutation {
   oneof mutation {
     MutationReplaceIdentifier replace_identifier = 1;
     MutationChangeBinaryOperator change_binary_operator = 2;
+    MutationDeleteStatement delete_statement = 3;
   };
 }
 
@@ -38,6 +39,14 @@ message MutatorState {
   // The sequence of mutations that was applied to the `program`.
   // This may not have any mutations if they are not being recorded.
   MutationSequence mutation_sequence = 2;
+}
+
+message MutationDeleteStatement {
+  // This transformation delete a statement that have
+  // an allowed type.
+
+  // The id of a statement to be deleted.
+  uint32 statement_id = 1;
 }
 
 message MutationReplaceIdentifier {
