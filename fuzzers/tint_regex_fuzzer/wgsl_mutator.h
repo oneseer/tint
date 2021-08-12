@@ -15,6 +15,7 @@
 #ifndef FUZZERS_TINT_REGEX_FUZZER_WGSL_MUTATOR_H_
 #define FUZZERS_TINT_REGEX_FUZZER_WGSL_MUTATOR_H_
 
+#include <map>
 #include <random>
 #include <string>
 #include <utility>
@@ -38,6 +39,16 @@ std::vector<size_t> FindDelimiterIndices(const std::string& delimiter,
 /// identifiers in wgsl_code.
 std::vector<std::pair<size_t, size_t>> GetIdentifiers(
     const std::string& wgsl_code);
+
+/// A function that finds all the operators in a WGSL-like string.
+/// @param wgsl_code - the WGSL-like string where the identifiers will be found.
+/// @param operators - A vector that will be updated by the function with all
+/// the operators in wgsl_code.
+/// @return a vector with the positions and the length of all the
+/// identifiers in wgsl_code.
+std::map<std::string, std::vector<size_t>> GetOperators(
+    const std::string& wgsl_code,
+    std::vector<std::string>& operators);
 
 /// A function that returns returns the starting position
 /// and the length of all the integer literals in a WGSL-like string.
@@ -94,8 +105,23 @@ void ReplaceRegion(size_t idx1,
                    size_t id2_len,
                    std::string& wgsl_code);
 
-/// Replaces an interval of length `length` starting at start_index
-/// with the `replacement_text`.
+/// Wraps the region starting at start_index of length reg_len
+/// inside an if clause whose boolean condition is determined
+/// by the identifer identifier.
+/// @param start_index - starting position of the region that will be wrapped by
+/// the if-clause.
+/// @param reg_len -   length of the region that will be wrapped by the if
+/// clause.
+/// @param identifier - the identifier that will be used as a boolean condition
+/// for the if-clause.
+/// @param wgsl_code - the WGSL-like string where the modification will occur.
+void WrapRegion(size_t start_index,
+                size_t reg_len,
+                const std::string& identifier,
+                std::string& wgsl_code);
+
+/// Replaces an interval of length length starting at start_index
+/// with the interval interval2.
 /// @param start_index - starting position of the interval to be replaced.
 /// @param length - length of the interval to be replaced.
 /// @param replacement_text - the interval that will be used as a replacement.
@@ -107,34 +133,42 @@ void ReplaceInterval(size_t start_index,
 
 /// A function that, given WGSL-like string and a delimiter,
 /// generates another WGSL-like string by picking two random regions
-/// enclosed by the delimiter and swapping them.
-/// @param delimiter - the delimiter that will be used to find enclosed regions.
-/// @param wgsl_code - the initial string (WGSL code) that will be mutated.
+/// enclosed by opening_delimiter and closing_delimiter and swapping them.
+/// @param opening_delimiter - the opening delimiter of the region.
+/// @param closing_delimiter - the closing delimiter of the region.
+/// @param wgsl_code - the initial string (WGSL shader) that will be mutated.
 /// @param generator - the random number generator.
 /// @return true if a swap happened or false otherwise.
-bool SwapRandomIntervals(const std::string& delimiter,
+bool SwapRandomIntervals(const std::string& opening_delimiter,
+                         const std::string& closing_delimiter,
                          std::string& wgsl_code,
                          std::mt19937& generator);
 
 /// A function that, given a WGSL-like string and a delimiter,
 /// generates another WGSL-like string by deleting a random
-/// region enclosed by the delimiter.
-/// @param delimiter - the delimiter that will be used to find enclosed regions.
+/// region enclosed by opening_delimiter and closing_delimiter.
+/// @param opening_delimiter - the opening delimiter that will be used to find
+/// the enclosed region.
+/// @param closing_delimiter - the closing delimiter that will be used to find
+/// the enclosed region.
 /// @param wgsl_code - the initial string (WGSL code) that will be mutated.
 /// @param generator - the random number generator.
 /// @return true if a deletion happened or false otherwise.
-bool DeleteRandomInterval(const std::string& delimiter,
+bool DeleteRandomInterval(const std::string& opening_delimiter,
+                          const std::string& closing_delimiter,
                           std::string& wgsl_code,
                           std::mt19937& generator);
 
 /// A function that, given a WGSL-like string and a delimiter,
 /// generates another WGSL-like string by duplicating a random
-/// region enclosed by the delimiter.
-/// @param delimiter - the delimiter that will be used to find enclosed regions.
-/// @param wgsl_code - the initial string (WGSL code) that will be mutated.
+/// region enclosed by opening_delimiter and closing_delimiter.
+/// @param opening_delimiter - the opening delimiter of the region.
+/// @param closing_delimiter - the closing delimiter of the region.
+/// @param wgsl_code - the initial WGSL-like string that will be mutated.
 /// @param generator - the random number generator.
 /// @return true if a duplication happened or false otherwise.
-bool DuplicateRandomInterval(const std::string& delimiter,
+bool DuplicateRandomInterval(const std::string& opening_delimiter,
+                             const std::string& closing_delimiter,
                              std::string& wgsl_code,
                              std::mt19937& generator);
 
@@ -150,6 +184,26 @@ bool ReplaceRandomIdentifier(std::string& wgsl_code, std::mt19937& generator);
 /// @param generator - the random number generator.
 /// @return true if a replacement happened or false otherwise.
 bool ReplaceRandomIntLiteral(std::string& wgsl_code, std::mt19937& generator);
+
+/// A function that, given WGSL-like string, generates a new WGSL-like
+/// string by swapping two randomly-chosen operators in the original string.
+/// @param wgsl_code - the initial WGSL-like string that will be mutated.
+/// @param generator - the random number generator.
+/// @return true if a swap happened or false otherwise.
+bool SwapRandomOperators(std::string& wgsl_code, std::mt19937& generator);
+
+/// A function that, given WGSL-like string, generates a new WGSL-like
+/// string by wrapping a region delimited by opening_delimiter and
+/// clausing delimiter inside an if-clause.
+/// @param opening_delimiter - the opening delimiter of the region.
+/// @param closing_delimiter - the closing delimiter of the region.
+/// @param wgsl_code - the initial WGSL-like string that will be mutated.
+/// @param generator - the random number generator.
+/// @return true if a swap happened or false otherwise.
+bool WrapRandomInterval(const std::string& opening_delimiter,
+                        const std::string& closing_delimiter,
+                        std::string& wgsl_code,
+                        std::mt19937& generator);
 
 }  // namespace regex_fuzzer
 }  // namespace fuzzers
