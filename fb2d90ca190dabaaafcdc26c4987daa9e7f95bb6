@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64aa6259_bd7f80d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-12T19:57:26Z",
+      "side": 1,
+      "message": "I only have relatively minor feedback.\nKeep iterating on this; the more important thing is that it gets the data you need.",
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8200ed_ad8c57a0",
+        "filename": "tools/get-spec-rules",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-12T19:57:26Z",
+      "side": 1,
+      "message": "I think this should be \u0027get-spec-rules\u0027\n\nThe other Go-based script launchers match the name of the source (and the script) to the binary.",
+      "range": {
+        "startLine": 25,
+        "startChar": 26,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8002e31e_88d6b3f1",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-12T19:57:26Z",
+      "side": 1,
+      "message": "Is the HTML input given on the standard input stream?",
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7f3e07e_fc9eb0fd",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-12T19:57:26Z",
+      "side": 1,
+      "message": "Oh, it\u0027s parsed from the network copy.\n\nI\u0027d like an option to read the HTML from a local file or from standard input.  That way I can get feedback from the script while updating the spec source to fix bad or missing markup.",
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf2c07bb_2c1d1ed0",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-12T19:57:26Z",
+      "side": 1,
+      "message": "\"present\"",
+      "range": {
+        "startLine": 94,
+        "startChar": 9,
+        "endLine": 94,
+        "endChar": 17
+      },
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6b5dd1_fbc3e6bd",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-12T19:57:26Z",
+      "side": 1,
+      "message": "RFC2119 was published in 1997, so we can assume it\u0027s not changing.\nI would replace this with an explicit list, and a comment saying that the list came from the RFC.\n\n(I learned that RFC2119 has a followup, https://www.rfc-editor.org/rfc/rfc8174 which clarifies when the words take force, and don\u0027t exclusively have to be used. That\u0027s another indication the RFC2119 is not going to change: because updates go into a *new* RFC.)",
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6bdfb47_04723ff4",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-12T19:57:26Z",
+      "side": 1,
+      "message": "minimal matching: good.  That\u0027s easily missed.",
+      "range": {
+        "startLine": 211,
+        "startChar": 41,
+        "endLine": 211,
+        "endChar": 43
+      },
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "030d36bb_d17794ef",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-12T19:57:26Z",
+      "side": 1,
+      "message": "Interesting.  I learned from this that in bikeshed source:\n\n    \u003ctr algorithm\u003d\"matrix type\"\u003e\n  \nTurns into:\n\n    \u003ctr class\u003d\"algorithm\" data-algorithm\u003d\"matrix type\"\u003e",
+      "range": {
+        "startLine": 323,
+        "startChar": 2,
+        "endLine": 323,
+        "endChar": 34
+      },
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb96bb17_4401633d",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-12T19:57:26Z",
+      "side": 1,
+      "message": "This comment was copied from above.\nI suggest rewriting it.  :-)\n\nAnd at some point send feedback upstream to avoid the need for this.  The example you gave was isnan, and it looks like a mistake that the spec doesn\u0027t already have an \"algorithm\" tag on those.",
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3728445f_bf7b9793",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-12T19:57:26Z",
+      "side": 1,
+      "message": "For things like this, I suggest writing sample input/output cases to show what the intent is.",
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9062e3_2452d90e",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-12T19:57:26Z",
+      "side": 1,
+      "message": "It looks like this only applies to *leading* and *trailing* space-like characters.\nBut spaces in the middle are left untouched. Suggest updating the method comment to clarify.",
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
