@@ -37,6 +37,7 @@ enum class MutationKind {
   kDuplicateInterval,
   kReplaceIdentifier,
   kReplaceLiteral,
+  kInsertReturnStatement,
   kNumMutationKinds
 };
 
