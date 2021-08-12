@@ -48,6 +48,14 @@ std::vector<std::pair<size_t, size_t>> GetIdentifiers(
 std::vector<std::pair<size_t, size_t>> GetIntLiterals(
     const std::string& wgsl_code);
 
+/// Returns the starting_position of the function bodies
+/// in a WGSL-like string
+/// @param wgsl_code - the WGSL-like string where the functions will be
+/// searched.
+/// @return a vector with the starting position of the function bodies in
+/// wgsl_code.
+std::vector<size_t> GetFunctionsStart(const std::string& wgsl_code);
+
 /// Given 4 indices, idx1, idx2, idx3 and idx4 it swaps the regions
 /// in the interval (idx1, idx2] with the region in the interval (idx3, idx4]
 /// in wgsl_text.
@@ -151,6 +159,25 @@ bool ReplaceRandomIdentifier(std::string& wgsl_code, std::mt19937& generator);
 /// @return true if a replacement happened or false otherwise.
 bool ReplaceRandomIntLiteral(std::string& wgsl_code, std::mt19937& generator);
 
+/// Inserts a return statement in a randomly chosen function of a
+/// WGSL-like string. The return value is a randomly-chosen identifier
+/// or literal in the string.
+/// @param wgsl_code - WGSL-like string that will be mutated.
+/// @param return_statement - the return statement to be inserted in
+/// the randomly-chosen function.
+/// @param insertion_pos - the randomly-chosen position(after a semicolon)
+/// where the return statement will be inserted.
+void InsertReturnStatementAfterStart(std::string& wgsl_code,
+                                     std::string return_statement,
+                                     size_t insertion_pos);
+
+/// Inserts a return statement in a randomly chosen function of a
+/// WGSL-like string. The return value is a randomly-chosen identifier
+/// or literal in the string.
+/// @param wgsl_code - WGSL-like string that will be mutated.
+/// @param generator - the random number generator.
+/// @return true if the mutation was succesful or false otherwise.
+bool InsertReturnStatement(std::string& wgsl_code, std::mt19937& generator);
 }  // namespace regex_fuzzer
 }  // namespace fuzzers
 }  // namespace tint

@@ -90,6 +90,94 @@ std::vector<std::pair<size_t, size_t>> GetIntLiterals(const std::string& s) {
   return result;
 }
 
+std::vector<size_t> GetFunctionsStart(const std::string& wgsl_code) {
+  std::regex int_literal_regex("fn.*?(.*?)\\{");
+  std::smatch match;
+  std::vector<size_t> result;
+
+  std::string::const_iterator search_start(wgsl_code.cbegin());
+  std::string prefix = "";
+
+  while (regex_search(search_start, wgsl_code.cend(), match,
+                      int_literal_regex) == true) {
+    prefix += match.prefix();
+    prefix += match.str(0);
+    result.push_back(prefix.size() - 1);
+    search_start = match.suffix().first;
+  }
+  return result;
+}
+
+void InsertReturnStatementAfterStart(std::string& wgsl_code,
+                                     std::string return_statement,
+                                     size_t insertion_pos) {
+  wgsl_code.insert(insertion_pos, return_statement);
+}
+
+bool InsertReturnStatement(std::string& wgsl_code, std::mt19937& generator) {
+  std::vector<size_t> func_pos = GetFunctionsStart(wgsl_code);
+
+  // no function was found in wgsl_code
+  if (func_pos.size() < 1) {
+    return false;
+  }
+
+  size_t func_idx = GetRandomIntFromRange(0, func_pos.size() - 1, generator);
+
+  std::vector<std::pair<size_t, size_t>> return_value;
+
+  // add all the identifiers in the list of possible return values;
+  std::vector<std::pair<size_t, size_t>> identifiers =
+      GetIdentifiers(wgsl_code);
+  return_value.insert(return_value.end(), identifiers.begin(),
+                      identifiers.end());
+
+  // add all the integer literals in the list of possible return values;
+  std::vector<std::pair<size_t, size_t>> int_literals =
+      GetIntLiterals(wgsl_code);
+  return_value.insert(return_value.end(), int_literals.begin(),
+                      int_literals.end());
+
+  size_t ret_val_index =
+      GetRandomIntFromRange(0, return_value.size() - 1, generator);
+
+  std::string return_statement =
+      "return " +
+      wgsl_code.substr(return_value[ret_val_index].first,
+                       return_value[ret_val_index].second) +
+      ";";
+
+  // Find the corresponding right bracket
+  int cnt = 1;
+  size_t left_bracket_pos = func_pos[func_idx];
+  size_t pos = left_bracket_pos;
+  size_t right_bracket_pos = left_bracket_pos;
+
+  while (cnt > 0) {
+    left_bracket_pos = wgsl_code.find("{", pos + 1);
+    right_bracket_pos = wgsl_code.find("}", pos + 1);
+    if (left_bracket_pos < right_bracket_pos) {
+      cnt++;
+      pos = left_bracket_pos;
+    } else {
+      cnt--;
+      pos = right_bracket_pos;
+    }
+  }
+  // Insert the return statement after a randomly-chosen semicolon
+  std::vector<size_t> semicolon_pos;
+  for (pos = wgsl_code.find(";", left_bracket_pos + 1); pos < right_bracket_pos;
+       pos = wgsl_code.find(";", pos + 1)) {
+    semicolon_pos.push_back(pos);
+  }
+
+  size_t semicolon_idx =
+      GetRandomIntFromRange(0, semicolon_pos.size() - 1, generator);
+  InsertReturnStatementAfterStart(wgsl_code, return_statement,
+                                  semicolon_pos[semicolon_idx] + 1);
+  return true;
+}
+
 void SwapIntervals(size_t idx1,
                    size_t reg1_len,
                    size_t idx2,
