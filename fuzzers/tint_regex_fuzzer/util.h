@@ -27,6 +27,12 @@ inline size_t GetRandomIntFromRange(size_t lower_bound,
   std::uniform_int_distribution<size_t> dist(lower_bound, upper_bound);
   return dist(generator);
 }
+
+template <class T>
+inline T GetRandomElement(std::vector<T> vec, std::mt19937& generator) {
+  std::uniform_int_distribution<size_t> dist(0, vec.size() - 1);
+  return vec[dist(generator)];
+}
 }  // namespace regex_fuzzer
 }  // namespace fuzzers
 }  // namespace tint
