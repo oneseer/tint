@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7218aa34_b639ff27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-12T16:26:17Z",
+      "side": 1,
+      "message": "Kokoro is failing with an MSL error:\n\nerror: \u0027buffer\u0027 attribute parameter is out of bounds: must be between 0 and 30\n",
+      "revId": "d39f34a18e1e69ea4ce82e778a2992c685ba3938",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
