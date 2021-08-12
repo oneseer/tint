@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0106a80_8acea88a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-12T07:39:42Z",
+      "side": 1,
+      "message": "I\u0027m not sure this function is needed. When the mutation is applied, all entries are copied from the old node_id_map into a new one (with possible modifications introduced by the mutation). Thus, if some node needs to be removed, it just shouldn\u0027t be copied into the new map.",
+      "revId": "f96acf19d4b1beaeb7486c603e2dae241d5e043f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
