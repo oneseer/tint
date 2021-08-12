@@ -35,9 +35,9 @@ enum class MutationKind {
   kSwapIntervals,
   kDeleteInterval,
   kDuplicateInterval,
-  kReplaceIdentifier,
-  kReplaceLiteral,
-  kNumMutationKinds
+  kSwapOperators,
+  kWrapRegion,
+  kNumMutationKinds,
 };
 
 extern "C" int LLVMFuzzerInitialize(int* argc, char*** argv) {
@@ -52,42 +52,55 @@ extern "C" size_t LLVMFuzzerCustomMutator(uint8_t* data,
                                           size_t max_size,
                                           unsigned seed) {
   std::string wgsl_code(data, data + size);
-  const std::vector<std::string> delimiters{";"};
+  const std::vector<std::string> opening_delimiters{
+      ";", "{", ",", "[", "(", "<", "return", "break", "continue"};
+
+  const std::vector<std::string> closing_delimiters{
+      ";", "}", ",", "]", ")", ">", "return", "break", "continue"};
+
   std::mt19937 generator(seed);
 
-  std::string delimiter =
-      delimiters[GetRandomIntFromRange(0, delimiters.size() - 1, generator)];
+  size_t delimiter_index =
+      GetRandomIntFromRange(0, opening_delimiters.size() - 1U, generator);
 
   MutationKind mutation_kind = static_cast<MutationKind>(GetRandomIntFromRange(
       0, static_cast<size_t>(MutationKind::kNumMutationKinds) - 1, generator));
 
   switch (mutation_kind) {
     case MutationKind::kSwapIntervals:
-      if (!SwapRandomIntervals(delimiter, wgsl_code, generator)) {
+      if (!SwapRandomIntervals(opening_delimiters[delimiter_index],
+                               closing_delimiters[delimiter_index], wgsl_code,
+                               generator)) {
         return 0;
       }
       break;
 
     case MutationKind::kDeleteInterval:
-      if (!DeleteRandomInterval(delimiter, wgsl_code, generator)) {
+      if (!DeleteRandomInterval(opening_delimiters[delimiter_index],
+                                closing_delimiters[delimiter_index], wgsl_code,
+                                generator)) {
         return 0;
       }
       break;
 
     case MutationKind::kDuplicateInterval:
-      if (!DuplicateRandomInterval(delimiter, wgsl_code, generator)) {
+      if (!DuplicateRandomInterval(opening_delimiters[delimiter_index],
+                                   closing_delimiters[delimiter_index],
+                                   wgsl_code, generator)) {
         return 0;
       }
       break;
 
-    case MutationKind::kReplaceIdentifier:
-      if (!ReplaceRandomIdentifier(wgsl_code, generator)) {
+    case MutationKind::kSwapOperators:
+      if (!SwapRandomOperators(wgsl_code, generator)) {
         return 0;
       }
       break;
 
-    case MutationKind::kReplaceLiteral:
-      if (!ReplaceRandomIntLiteral(wgsl_code, generator)) {
+    case MutationKind::kWrapRegion:
+      if (!WrapRandomInterval(opening_delimiters[delimiter_index],
+                              closing_delimiters[delimiter_index], wgsl_code,
+                              generator)) {
         return 0;
       }
       break;
@@ -127,14 +140,8 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
       continue;
     }
 
-    transform::Manager transform_manager;
-    transform::DataMap transform_inputs;
-    transform_manager.Add<transform::Robustness>();
-
     CommonFuzzer fuzzer(InputFormat::kWGSL, target.output_format);
     fuzzer.EnableInspector();
-    fuzzer.SetTransformManager(&transform_manager, std::move(transform_inputs));
-
     fuzzer.Run(data, size);
   }
 

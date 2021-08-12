@@ -67,6 +67,29 @@ std::vector<std::pair<size_t, size_t>> GetIdentifiers(
   return result;
 }
 
+std::map<std::string, std::vector<size_t>> GetOperators(
+    const std::string& wgsl_code,
+    std::vector<std::string>& operators) {
+  // map from an operator(string) to its occurrences in wgsl_code
+  std::map<std::string, std::vector<size_t>> result;
+  std::vector<std::string> ops = {"+",  "-",  "*", "/", "=", "<", ">",
+                                  "<=", ">=", "&", "|", "^", "!"};
+
+  for (std::string op : ops) {
+    bool op_found = false;
+    for (size_t pos = wgsl_code.find(op, 0); pos != std::string::npos;
+         pos = wgsl_code.find(op, pos + 1)) {
+      op_found = true;
+      result[op].push_back(pos);
+    }
+    if (op_found) {
+      operators.push_back(op);
+    }
+  }
+
+  return result;
+}
+
 std::vector<std::pair<size_t, size_t>> GetIntLiterals(const std::string& s) {
   std::vector<std::pair<size_t, size_t>> result;
 
@@ -135,82 +158,115 @@ void ReplaceInterval(size_t start_index,
   wgsl_code.replace(start_index, length, replacement_text);
 }
 
-bool SwapRandomIntervals(const std::string& delimiter,
+void WrapRegion(size_t start_index,
+                size_t reg_len,
+                const std::string& identifier,
+                std::string& wgsl_code) {
+  std::string region = wgsl_code.substr(start_index + 1, reg_len - 1);
+  std::string new_statement = "if(bool(" + identifier + ")){" + region + "}";
+  wgsl_code.replace(start_index + 1, region.size(), new_statement);
+}
+
+bool SwapRandomIntervals(const std::string& opening_delimiter,
+                         const std::string& closing_delimiter,
                          std::string& wgsl_code,
                          std::mt19937& generator) {
-  std::vector<size_t> delimiter_positions =
-      FindDelimiterIndices(delimiter, wgsl_code);
+  std::vector<size_t> opening_delim_pos =
+      FindDelimiterIndices(opening_delimiter, wgsl_code);
+
+  std::vector<size_t> closing_delimiter_pos =
+      FindDelimiterIndices(closing_delimiter, wgsl_code);
 
   // Need to have at least 3 indices
-  if (delimiter_positions.size() < 3) {
+  if (opening_delim_pos.size() + closing_delimiter_pos.size() < 3) {
     return false;
   }
 
   // When generating the i-th random number, we should make sure that there are
   // at least (3-i) numbers greater than this number.
   size_t ind1 =
-      GetRandomIntFromRange(0, delimiter_positions.size() - 3U, generator);
-  size_t ind2 = GetRandomIntFromRange(
-      ind1 + 1U, delimiter_positions.size() - 2U, generator);
-  size_t ind3 =
-      GetRandomIntFromRange(ind2, delimiter_positions.size() - 2U, generator);
-  size_t ind4 = GetRandomIntFromRange(
-      ind3 + 1U, delimiter_positions.size() - 1U, generator);
+      GetRandomIntFromRange(0, opening_delim_pos.size() - 1U, generator);
+  size_t ind2 =
+      GetRandomIntFromRange(0, closing_delimiter_pos.size() - 1U, generator);
 
-  SwapIntervals(delimiter_positions[ind1],
-                delimiter_positions[ind2] - delimiter_positions[ind1],
-                delimiter_positions[ind3],
-                delimiter_positions[ind4] - delimiter_positions[ind3],
+  // closing delimiter must come after the opening delimiter.
+  while (closing_delimiter_pos[ind2] <= opening_delim_pos[ind1]) {
+    ind2 =
+        GetRandomIntFromRange(0, closing_delimiter_pos.size() - 1U, generator);
+  }
+
+  size_t ind3 =
+      GetRandomIntFromRange(ind1, opening_delim_pos.size() - 1U, generator);
+
+  size_t ind4 =
+      GetRandomIntFromRange(ind2, closing_delimiter_pos.size() - 1U, generator);
+
+  SwapIntervals(opening_delim_pos[ind1],
+                closing_delimiter_pos[ind2] - opening_delim_pos[ind1],
+                opening_delim_pos[ind3],
+                closing_delimiter_pos[ind4] - opening_delim_pos[ind3],
                 wgsl_code);
 
   return true;
 }
 
-bool DeleteRandomInterval(const std::string& delimiter,
+bool DeleteRandomInterval(const std::string& opening_delimiter,
+                          const std::string& closing_delimiter,
                           std::string& wgsl_code,
                           std::mt19937& generator) {
-  std::vector<size_t> delimiter_positions =
-      FindDelimiterIndices(delimiter, wgsl_code);
+  std::vector<size_t> op_delim_pos =
+      FindDelimiterIndices(opening_delimiter, wgsl_code);
+  std::vector<size_t> closing_delim_pos =
+      FindDelimiterIndices(closing_delimiter, wgsl_code);
 
   // Need to have at least 2 indices
-  if (delimiter_positions.size() < 2) {
+  if (op_delim_pos.size() + closing_delim_pos.size() < 2) {
     return false;
   }
 
-  size_t ind1 =
-      GetRandomIntFromRange(0, delimiter_positions.size() - 2U, generator);
-  size_t ind2 = GetRandomIntFromRange(
-      ind1 + 1U, delimiter_positions.size() - 1U, generator);
+  size_t ind1 = GetRandomIntFromRange(0, op_delim_pos.size() - 1U, generator);
+  size_t ind2 =
+      GetRandomIntFromRange(0, closing_delim_pos.size() - 1U, generator);
 
-  DeleteInterval(delimiter_positions[ind1],
-                 delimiter_positions[ind2] - delimiter_positions[ind1],
-                 wgsl_code);
+  while (closing_delim_pos[ind2] <= op_delim_pos[ind1]) {
+    ind2 = GetRandomIntFromRange(0, closing_delim_pos.size() - 1U, generator);
+  }
+
+  DeleteInterval(op_delim_pos[ind1],
+                 closing_delim_pos[ind2] - op_delim_pos[ind1], wgsl_code);
 
   return true;
 }
 
-bool DuplicateRandomInterval(const std::string& delimiter,
+bool DuplicateRandomInterval(const std::string& opening_delimiter,
+                             const std::string& closing_delimiter,
                              std::string& wgsl_code,
                              std::mt19937& generator) {
-  std::vector<size_t> delimiter_positions =
-      FindDelimiterIndices(delimiter, wgsl_code);
+  std::vector<size_t> op_delims_pos =
+      FindDelimiterIndices(opening_delimiter, wgsl_code);
+
+  std::vector<size_t> closing_delims_pos =
+      FindDelimiterIndices(closing_delimiter, wgsl_code);
 
   // Need to have at least 2 indices
-  if (delimiter_positions.size() < 2) {
+  if (op_delims_pos.size() + closing_delims_pos.size() < 2) {
     return false;
   }
 
-  size_t ind1 =
-      GetRandomIntFromRange(0, delimiter_positions.size() - 2U, generator);
-  size_t ind2 = GetRandomIntFromRange(
-      ind1 + 1U, delimiter_positions.size() - 1U, generator);
+  size_t ind1 = GetRandomIntFromRange(0, op_delims_pos.size() - 2U, generator);
+  size_t ind2 =
+      GetRandomIntFromRange(0, closing_delims_pos.size() - 1U, generator);
+
+  while (closing_delims_pos[ind2] <= op_delims_pos[ind1]) {
+    ind2 = GetRandomIntFromRange(0, closing_delims_pos.size() - 1U, generator);
+  }
 
   size_t ind3 =
-      GetRandomIntFromRange(0, delimiter_positions.size() - 1U, generator);
+      GetRandomIntFromRange(ind2, closing_delims_pos.size() - 1U, generator);
 
-  DuplicateInterval(delimiter_positions[ind1],
-                    delimiter_positions[ind2] - delimiter_positions[ind1],
-                    delimiter_positions[ind3], wgsl_code);
+  DuplicateInterval(op_delims_pos[ind1],
+                    closing_delims_pos[ind2] - op_delims_pos[ind1],
+                    closing_delims_pos[ind3], wgsl_code);
 
   return true;
 }
@@ -261,6 +317,73 @@ bool ReplaceRandomIntLiteral(std::string& wgsl_code, std::mt19937& generator) {
 
   ReplaceInterval(literals[id1_index].first, literals[id1_index].second,
                   boundary_values[boundary_index], wgsl_code);
+
+  return true;
+}
+
+bool SwapRandomOperators(std::string& wgsl_code, std::mt19937& generator) {
+  std::vector<std::string> operators;
+  std::map<std::string, std::vector<size_t>> operators_pos =
+      GetOperators(wgsl_code, operators);
+
+  // Need at least 2 identifiers
+  if (operators.size() < 2) {
+    return false;
+  }
+
+  size_t op1_index = GetRandomIntFromRange(0, operators.size() - 1U, generator);
+
+  size_t op2_index = GetRandomIntFromRange(0, operators.size() - 1U, generator);
+
+  // The operators to be swapped must be different.
+  while (op1_index == op2_index) {
+    op2_index = GetRandomIntFromRange(0, operators.size() - 1U, generator);
+  }
+
+  std::string op1 = operators[op1_index];
+  std::string op2 = operators[op2_index];
+
+  // Pick which occurrences of the operators to swap.
+  size_t op1_1_index =
+      GetRandomIntFromRange(0, operators_pos[op1].size() - 1, generator);
+  size_t op2_1_index =
+      GetRandomIntFromRange(0, operators_pos[op2].size() - 1, generator);
+
+  SwapIntervals(operators_pos[op1][op1_1_index] - 1, op1.size() + 1,
+                operators_pos[op2][op2_1_index] - 1, op2.size() + 1, wgsl_code);
+
+  return true;
+}
+
+bool WrapRandomInterval(const std::string& opening_delimiter,
+                        const std::string& closing_delimiter,
+                        std::string& wgsl_code,
+                        std::mt19937& generator) {
+  std::vector<size_t> op_delims_pos =
+      FindDelimiterIndices(opening_delimiter, wgsl_code);
+
+  std::vector<size_t> closing_delims_pos =
+      FindDelimiterIndices(closing_delimiter, wgsl_code);
+
+  // Need to have at least 2 indices
+  if (op_delims_pos.size() + closing_delims_pos.size() < 2) {
+    return false;
+  }
+
+  size_t ind1 = GetRandomIntFromRange(0, op_delims_pos.size() - 1U, generator);
+  size_t ind2 =
+      GetRandomIntFromRange(0, closing_delims_pos.size() - 1U, generator);
+
+  std::vector<std::pair<size_t, size_t>> identifiers =
+      GetIdentifiers(wgsl_code);
+
+  // Pick a random identifier that will be used as a boolean condition.
+  size_t id_ind = GetRandomIntFromRange(0, identifiers.size(), generator);
+  std::string identifier =
+      wgsl_code.substr(identifiers[id_ind].first, identifiers[id_ind].second);
+  WrapRegion(op_delims_pos[ind1],
+             closing_delims_pos[ind2] - op_delims_pos[ind1], identifier,
+             wgsl_code);
 
   return true;
 }
