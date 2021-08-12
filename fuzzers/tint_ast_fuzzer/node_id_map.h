@@ -67,6 +67,10 @@ class NodeIdMap {
   /// @param id - may not be 0 and can't be present in this map.
   void Add(const ast::Node* node, IdType id);
 
+  /// @brief Delete the mapping from `node` to `id` to this map.
+  /// @param node - may not be a `nullptr`.
+  void Delete(const ast::Node* node);
+
   /// @brief Returns whether the id is fresh by checking if it exists in
   /// the id map and the id is not 0.
   /// @param id - an id that is used to check in the map.

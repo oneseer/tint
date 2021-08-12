@@ -55,6 +55,14 @@ void NodeIdMap::Add(const ast::Node* node, IdType id) {
   }
 }
 
+void NodeIdMap::Delete(const ast::Node* node) {
+  auto* casted_node = const_cast<ast::Node*>(node);
+  assert(node && "`node` can't be a nullptr");
+
+  id_to_node_.erase(node_to_id_[casted_node]);
+  node_to_id_.erase(casted_node);
+}
+
 bool NodeIdMap::IdIsFreshAndValid(IdType id) {
   return id && !id_to_node_.count(id);
 }
