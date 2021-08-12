@@ -49,6 +49,22 @@ std::vector<std::pair<size_t, size_t>> GetIdentifiers(
 std::vector<std::pair<size_t, size_t>> GetIntLiterals(
     const std::string& wgsl_code);
 
+/// Finds the corresponding closing bracket for the opening bracket
+/// at position opening_bracket_pos.
+/// @param opening_bracket_pos - the position of the opening curly bracket.
+/// @param wgsl_code - the WGSL-like string where the closing curly bracket
+/// will be searched.
+/// @return the position of the closing bracket or 0 if there is no closing
+/// bracket.
+size_t FindClosingBracket(size_t opening_bracket_pos,
+                          const std::string& wgsl_code);
+/// Returns the starting_position of the function bodies
+/// @param wgsl_code - the WGSL-like string where the functions will be
+/// searched.
+/// @return a vector with the starting position of the function bodies in
+/// wgsl_code.
+std::vector<size_t> GetFunctionBodyPositions(const std::string& wgsl_code);
+
 /// Given 4 indices, idx1, idx2, idx3 and idx4 it swaps the regions
 /// in the interval (idx1, idx2] with the region in the interval (idx3, idx4]
 /// in wgsl_text.
@@ -154,6 +170,22 @@ bool ReplaceRandomIdentifier(std::string& wgsl_code,
 bool ReplaceRandomIntLiteral(std::string& wgsl_code,
                              RandomGenerator& generator);
 
+/// Inserts a return statement in a randomly chosen function of a
+/// WGSL-like string. The return value is a randomly-chosen identifier
+/// or literal in the string.
+/// @param wgsl_code - WGSL-like string that will be mutated.
+/// @param generator - the random number generator.
+/// @return true if the mutation was succesful or false otherwise.
+bool InsertReturnStatement(std::string& wgsl_code, RandomGenerator& generator);
+
+/// Returns a randomly-chosen element from vector v.
+/// @param v - the vector from which the random element will be selected.
+/// @param generator - the random number generator.
+/// @return a random element of vector v.
+template <typename T>
+inline T GetRandomElement(const std::vector<T>& v, RandomGenerator& generator) {
+  return v[generator.GetUInt64(0, v.size() - 1)];
+}
 }  // namespace regex_fuzzer
 }  // namespace fuzzers
 }  // namespace tint
