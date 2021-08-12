@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c2e8ab_e79faf3e",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-12T15:42:08Z",
+      "side": 1,
+      "message": "You can simplify this logic with ast::Variable::binding_point(). Note BindingPoint has an operator bool()",
+      "range": {
+        "startLine": 1602,
+        "startChar": 8,
+        "endLine": 1605,
+        "endChar": 75
+      },
+      "revId": "1bbed735773762752dd0556f0257813efc5e7598",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
