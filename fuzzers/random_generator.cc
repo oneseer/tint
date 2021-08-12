@@ -84,6 +84,5 @@ bool RandomGenerator::GetWeightedBool(uint32_t percentage) {
          "|percentage| needs to be within [0, 100]");
   return RandomUInt(&engine_, 0u, kMaxPercentage) < percentage;
 }
-
 }  // namespace fuzzers
 }  // namespace tint

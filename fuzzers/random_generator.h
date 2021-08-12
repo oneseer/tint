@@ -76,6 +76,14 @@ class RandomGenerator {
   /// of the time.
   bool GetWeightedBool(uint32_t percentage);
 
+  /// Returns a randomly-chosen element from vector v.
+  /// @param v - the vector from which the random element will be selected.
+  /// @return a random element of vector v.
+template <typename T>
+inline T GetRandomElement(const std::vector<T>& v) {
+  return v[GetUInt64(0, v.size() - 1)];
+}
+
  private:
   std::mt19937 engine_;
 
