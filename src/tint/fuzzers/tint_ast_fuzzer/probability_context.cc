@@ -22,13 +22,16 @@ namespace ast_fuzzer {
 namespace {
 
 const std::pair<uint32_t, uint32_t> kChanceOfReplacingIdentifiers = {30, 70};
+const std::pair<uint32_t, uint32_t> kChanceOfWrappingUnaryOperators = {30, 70};
 
 }  // namespace
 
 ProbabilityContext::ProbabilityContext(RandomGenerator* generator)
     : generator_(generator),
       chance_of_replacing_identifiers_(
-          RandomFromRange(kChanceOfReplacingIdentifiers)) {
+          RandomFromRange(kChanceOfReplacingIdentifiers)),
+      chance_of_wrapping_unary_operators_(
+          RandomFromRange(kChanceOfWrappingUnaryOperators)) {
   assert(generator != nullptr && "generator must not be nullptr");
 }
 
