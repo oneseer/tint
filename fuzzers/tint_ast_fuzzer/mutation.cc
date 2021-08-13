@@ -16,6 +16,7 @@
 
 #include <cassert>
 
+#include "fuzzers/tint_ast_fuzzer/mutations/convert_conditional_to_loop.h"
 #include "fuzzers/tint_ast_fuzzer/mutations/replace_identifier.h"
 
 namespace tint {
@@ -27,6 +28,9 @@ Mutation::~Mutation() = default;
 std::unique_ptr<Mutation> Mutation::FromMessage(
     const protobufs::Mutation& message) {
   switch (message.mutation_case()) {
+    case protobufs::Mutation::kConvertConditionalToLoop:
+      return std::make_unique<MutationConvertConditionalToLoop>(
+          message.convert_conditional_to_loop());
     case protobufs::Mutation::kReplaceIdentifier:
       return std::make_unique<MutationReplaceIdentifier>(
           message.replace_identifier());

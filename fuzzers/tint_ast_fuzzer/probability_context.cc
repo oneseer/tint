@@ -18,13 +18,16 @@ namespace tint {
 namespace fuzzers {
 namespace ast_fuzzer {
 namespace {
-
+const std::pair<uint32_t, uint32_t> kChanceOfConvertingConditionalsToLoops = {
+    30, 70};
 const std::pair<uint32_t, uint32_t> kChanceOfReplacingIdentifiers = {30, 70};
 
 }  // namespace
 
 ProbabilityContext::ProbabilityContext(RandomNumberGenerator* rng)
     : rng_(rng),
+      chance_of_converting_conditionals_to_loops_(
+          RandomFromRange(kChanceOfConvertingConditionalsToLoops)),
       chance_of_replacing_identifiers_(
           RandomFromRange(kChanceOfReplacingIdentifiers)) {}
 
