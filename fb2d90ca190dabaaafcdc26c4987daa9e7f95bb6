@@ -82,6 +82,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9231b298_ff72ea3c",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-13T15:17:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8002e31e_88d6b3f1",
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7f3e07e_fc9eb0fd",
@@ -177,6 +195,24 @@
       "writtenOn": "2021-08-12T19:57:26Z",
       "side": 1,
       "message": "RFC2119 was published in 1997, so we can assume it\u0027s not changing.\nI would replace this with an explicit list, and a comment saying that the list came from the RFC.\n\n(I learned that RFC2119 has a followup, https://www.rfc-editor.org/rfc/rfc8174 which clarifies when the words take force, and don\u0027t exclusively have to be used. That\u0027s another indication the RFC2119 is not going to change: because updates go into a *new* RFC.)",
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4334a09b_dd101566",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-13T15:17:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b6b5dd1_fbc3e6bd",
       "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
