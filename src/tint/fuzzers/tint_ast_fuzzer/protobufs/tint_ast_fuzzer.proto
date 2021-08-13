@@ -20,6 +20,7 @@ message Mutation {
   oneof mutation {
     MutationReplaceIdentifier replace_identifier = 1;
     MutationChangeBinaryOperator change_binary_operator = 2;
+    MutationConvertConditionalToLoop convert_conditional_to_loop = 3;
   };
 }
 
@@ -38,6 +39,46 @@ message MutatorState {
   // The sequence of mutations that was applied to the `program`.
   // This may not have any mutations if they are not being recorded.
   MutationSequence mutation_sequence = 2;
+}
+
+message MutationConvertConditionalToLoop {
+  // This transformation transforms a if statement to a semantic
+  // equivalent for loop statement.
+
+  // The id of an if statement in the AST.
+  uint32 statement_id = 1;
+
+  // A fresh id for a variable.
+  uint32 variable_fresh_id = 2;
+
+  // A fresh id for the constructor expression of the variable.
+  uint32 variable_constructor_fresh_id = 3;
+
+  // A fresh id for the initializer of the created for loop
+  // statement, which is a variable declaration type.
+  uint32 variable_stmt_fresh_id = 4;
+
+  // A fresh id of the right hand side expression of a binary
+  // expression.
+  uint32 binary_rhs_expr_fresh_id = 5;
+
+  // A fresh id
+  uint32 binary_expr_fresh_id = 6;
+
+  // A fresh id of a binary expression that is used as the
+  // condition of the created for loop statement.
+  uint32 combined_binary_expr_fresh_id = 7;
+
+  // A fresh id of the right hand side of the assignment
+  // statement.
+  uint32 assign_rhs_expr_fresh_id = 8;
+
+  // A fresh id of the assignment statement that is used as
+  // the continuing of the created for loop statement.
+  uint32 assignment_stmt_fresh_id = 9;
+
+  // A fresh id of the created for loop statement.
+  uint32 for_loop_stmt_fresh_id = 10;
 }
 
 message MutationReplaceIdentifier {
