@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c954f4f4_d86bfaa8",
+        "filename": "tools/get-spec-rules",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-13T14:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf8200ed_ad8c57a0",
+      "range": {
+        "startLine": 25,
+        "startChar": 26,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8002e31e_88d6b3f1",
@@ -75,6 +99,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47833a6_dba6d850",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-13T14:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7f3e07e_fc9eb0fd",
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf2c07bb_2c1d1ed0",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-08-12T19:57:26Z",
       "side": 1,
       "message": "\"present\"",
+      "range": {
+        "startLine": 94,
+        "startChar": 9,
+        "endLine": 94,
+        "endChar": 17
+      },
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc57d80_54d2a97b",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-13T14:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf2c07bb_2c1d1ed0",
       "range": {
         "startLine": 94,
         "startChar": 9,
@@ -140,6 +206,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e742c5d9_752e2088",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-13T14:36:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6bdfb47_04723ff4",
+      "range": {
+        "startLine": 211,
+        "startChar": 41,
+        "endLine": 211,
+        "endChar": 43
+      },
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "030d36bb_d17794ef",
         "filename": "tools/src/cmd/get-spec-rules/main.go",
         "patchSetId": 6
@@ -178,6 +268,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "371bc50f_68c05077",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-13T14:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb96bb17_4401633d",
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3728445f_bf7b9793",
@@ -195,6 +303,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4acb58c4_809656e3",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-13T14:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3728445f_bf7b9793",
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a9062e3_2452d90e",
@@ -208,6 +334,24 @@
       "writtenOn": "2021-08-12T19:57:26Z",
       "side": 1,
       "message": "It looks like this only applies to *leading* and *trailing* space-like characters.\nBut spaces in the middle are left untouched. Suggest updating the method comment to clarify.",
+      "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3cdb5b5_951419ea",
+        "filename": "tools/src/cmd/get-spec-rules/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-13T14:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a9062e3_2452d90e",
       "revId": "fb2d90ca190dabaaafcdc26c4987daa9e7f95bb6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
