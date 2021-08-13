@@ -17,7 +17,10 @@ syntax = "proto3";
 package tint.fuzzers.ast_fuzzer.protobufs;
 
 message Mutation {
-  oneof mutation { MutationReplaceIdentifier replace_identifier = 1; };
+  oneof mutation {
+    MutationReplaceIdentifier replace_identifier = 1;
+    MutationWrapUnaryOperator wrap_unary_operator = 2;
+  };
 }
 
 message MutationSequence {
@@ -45,4 +48,18 @@ message MutationReplaceIdentifier {
 
   // The id of a definition of a variable to replace the use with.
   uint32 replacement_id = 2;
+}
+
+message MutationWrapUnaryOperator {
+  // This transformation wraps an expression with a allowed unary
+  // expression operator.
+
+  // The id of the expression.
+  uint32 expression_id = 1;
+
+  // A fresh id for the created unary expression.
+  uint32 fresh_id = 2;
+
+  // The unary operator to wrap the expression with.
+  uint32 unary_op_wrapper = 3;
 }
