@@ -20,6 +20,7 @@
 #include <utility>
 #include <vector>
 
+#include "fuzzers/tint_ast_fuzzer/mutation_finders/convert_conditionals_to_loops.h"
 #include "fuzzers/tint_ast_fuzzer/mutation_finders/replace_identifiers.h"
 #include "fuzzers/tint_ast_fuzzer/node_id_map.h"
 
@@ -45,6 +46,8 @@ MutationFinderList CreateMutationFinders(
     bool enable_all_mutations) {
   MutationFinderList result;
   do {
+    MaybeAddFinder<MutationFinderConvertConditionalsToLoops>(
+        enable_all_mutations, probability_context, &result);
     MaybeAddFinder<MutationFinderReplaceIdentifiers>(
         enable_all_mutations, probability_context, &result);
   } while (result.empty());
