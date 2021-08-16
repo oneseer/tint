@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ffcdf30_1f94b924",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf5d2a0b_d975aadd",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c198f7ef_a7c73565",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-16T16:13:40Z",
       "side": 1,
       "message": "I guess you need to rename this variable?\nAlso, it looks likes this will not match functions that specify a return type. Is that right?\n\nAlso, I don\u0027t think it will match any of the examples in the spec because they all have a space before the \"{\". E.g.\n\n[[stage(compute)]]\nfn main() {\n\nvar\u003cprivate\u003e age: i32;\nfn get_age() -\u003e i32 {\n\n\nCan you add some tests for this pattern?",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52d6850_b4d4ef9c",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c198f7ef_a7c73565",
       "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e9fefa_1aaa0b5c",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c2d89c_495e6b91",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "647c024e_7852d53b",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-08-16T16:13:40Z",
       "side": 1,
       "message": "I suggest removing `prefix`. To get the position of a match, I think you can do: `match[0].first - wgsl_code.cbegin()`.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be4b2d2_51598d24",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "I don\u0027t this works because whenever we find a match, we replace the existing string with its suffix(the part after the matching position), or otherwise the regex would only find the first match. So, match[0].first returns the position with respect to the suffix, not the original string.",
+      "parentUuid": "647c024e_7852d53b",
       "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -103,6 +175,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb2b920_16c8c4bd",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04127b80_06231f3e",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb28c9e0_b4ae0325",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-08-16T16:13:40Z",
       "side": 1,
       "message": "I think you should remove this function; it doesn\u0027t currently do anything other than a text insertion, which I think can just be done directly.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4503140_6abd5571",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Yes, I agree. It contained a few lines of code at the beginning, so it seems I just left it there by inertia :).",
+      "parentUuid": "eb28c9e0_b4ae0325",
       "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -137,6 +245,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b512c7c_215ea35e",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "320224a8_bcfc21de",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1f5d56b_62e7786b",
@@ -150,6 +276,24 @@
       "writtenOn": "2021-08-16T16:13:40Z",
       "side": 1,
       "message": "Start comments with a capital letter, and end with a full stop (period). In other words, as suggested in the Google C++ style guide, use full sentences with proper punctuation and grammar.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4db8813_56f72b96",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1f5d56b_62e7786b",
       "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -171,6 +315,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0686233e_6b8b6585",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70f756bb_f7719826",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80700bf3_e7eba583",
@@ -184,6 +346,24 @@
       "writtenOn": "2021-08-16T16:13:40Z",
       "side": 1,
       "message": "Variable definitions should be close to their first use (Google C++ style guide). So move this down. Also, I don\u0027t know what func_idx means. Maybe that will be OK once it is moved down because there will be a comment explaining what is happening. But also, avoid abbreviations. E.g. `function_index` or `function_position`.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61eefc93_3ce78993",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80700bf3_e7eba583",
       "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -205,6 +385,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c30640_3b1fba49",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "627d59fc_a342b31d",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "981e72b6_331a3d50",
@@ -218,6 +416,24 @@
       "writtenOn": "2021-08-16T16:13:40Z",
       "side": 1,
       "message": "Avoid abbreviations.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab3d4f21_71094380",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e72b6_331a3d50",
       "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -239,6 +455,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68615d99_c70c27bd",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Done! Should I create another CL to propagate this change to the other areas of the code after we merge this one?",
+      "parentUuid": "3b28743e_ea799a33",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55699455_78faac65",
@@ -252,6 +486,24 @@
       "writtenOn": "2021-08-16T16:13:40Z",
       "side": 1,
       "message": "The two statements above need to be moved down to just above where they are first used.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce81365_b6a50ad0",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55699455_78faac65",
       "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -273,6 +525,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92653d4b_fbbaf303",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58a4c76f_f79180d2",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae973af3_67b4b2d3",
@@ -290,6 +560,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67d1693_6d3ccc3f",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "I think that this case is already handled, since std::string::npos is a very large number so the condition pos \u003c right_bracket_pos will be violated.",
+      "parentUuid": "ae973af3_67b4b2d3",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fc93264_a02b6816",
@@ -303,6 +591,24 @@
       "writtenOn": "2021-08-16T16:13:40Z",
       "side": 1,
       "message": "\"The return value ...\" I don\u0027t see a return value.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01bf0e9c_a3d28aeb",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-16T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fc93264_a02b6816",
       "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
