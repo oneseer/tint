@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeec8007_db8a5485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "Thanks for this contribution. I left some comments. ",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c198f7ef_a7c73565",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "I guess you need to rename this variable?\nAlso, it looks likes this will not match functions that specify a return type. Is that right?\n\nAlso, I don\u0027t think it will match any of the examples in the spec because they all have a space before the \"{\". E.g.\n\n[[stage(compute)]]\nfn main() {\n\nvar\u003cprivate\u003e age: i32;\nfn get_age() -\u003e i32 {\n\n\nCan you add some tests for this pattern?",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c2d89c_495e6b91",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "Also, I guess we should try to detect whether the function has a return type, and if not, then don\u0027t bother adding a return value to the return statement. Although, with a small probability (e.g. 1 in 100 times), you should choose randomly whether to use a return value or not.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "647c024e_7852d53b",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "I suggest removing `prefix`. To get the position of a match, I think you can do: `match[0].first - wgsl_code.cbegin()`.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04127b80_06231f3e",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "regex_search -\u003e std::regex_search\n\nI don\u0027t know how it is working without that :)",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb28c9e0_b4ae0325",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "I think you should remove this function; it doesn\u0027t currently do anything other than a text insertion, which I think can just be done directly.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320224a8_bcfc21de",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "I suggest some renaming:\n\nGetFunctionsStart -\u003e GetFunctionBodyPositions\nfunc_pos -\u003e function_body_positions\n\nThe Google C++ style guide mostly discourages abbreviations.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f5d56b_62e7786b",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "Start comments with a capital letter, and end with a full stop (period). In other words, as suggested in the Google C++ style guide, use full sentences with proper punctuation and grammar.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f756bb_f7719826",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "Use `.empty()`.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80700bf3_e7eba583",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "Variable definitions should be close to their first use (Google C++ style guide). So move this down. Also, I don\u0027t know what func_idx means. Maybe that will be OK once it is moved down because there will be a comment explaining what is happening. But also, avoid abbreviations. E.g. `function_index` or `function_position`.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627d59fc_a342b31d",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "Rename: return_values.\n\nAlso, I would maybe suggest putting a comment above this:\n\nGet all identifiers and integer literals to use as potential return values.\n\nAnd then remove the two comments below.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981e72b6_331a3d50",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "Avoid abbreviations.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b28743e_ea799a33",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "I would recommend adding functions `GetRandomIndex` (uses .size() and returns a random index) and/or `GetRandomItem` (returns an actual item from the vector). This will make the code easier to read, as you probably want to get a random element quite often.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55699455_78faac65",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "The two statements above need to be moved down to just above where they are first used.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a4c76f_f79180d2",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "I don\u0027t understand this code. It could do with a comment at the top explaining roughly what it is doing. And the variable names (e.g. cnt) could be improved. But, I assume, we could also just change it to something simple like:\n\n\n// Iterate over each character, starting immediately after the opening initial bracket. Continue until the number of open brackets - number of close brackets is 0.\n\nopen_bracket_count \u003d 1\npos \u003d left_bracket_pos + 1\nwhile open_bracket_count \u003e\u003d 1:\n   if wgsl_code[pos] \u003d\u003d \u0027{\u0027:\n     ++open_bracket_count\n   else if wgsl_code[pos] \u003d\u003d \u0027}\u0027:\n     --open_bracket_count\n   ++pos\n\nAlternatively, we could just use the next function body position, or the end of the file if there are no other function bodies below this one.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae973af3_67b4b2d3",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "`find` returns std::string:npos (i.e -1) when the string is not found; I think you will need to handle this, otherwise we might loop infinitely. Can we add tests for this somehow?",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc93264_a02b6816",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-16T16:13:40Z",
+      "side": 1,
+      "message": "\"The return value ...\" I don\u0027t see a return value.",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
