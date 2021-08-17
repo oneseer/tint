@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e914a0a_3e5c4e93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-17T09:41:16Z",
+      "side": 1,
+      "message": "Looks good!",
+      "revId": "99dd0d5044586bb30d620773397f0e48c0c19729",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8579bb8_7edd424e",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-17T09:41:16Z",
+      "side": 1,
+      "message": "CL -\u003e Cl",
+      "revId": "99dd0d5044586bb30d620773397f0e48c0c19729",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "676b03c6_09028aaf",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-17T09:41:16Z",
+      "side": 1,
+      "message": "It is great to have a test, but could you add a lot more nested brackets in the first function, instead of just one pair? Note that you can use raw string literals, which might make it easier.\n\nstd::string wgsl_code \u003d R\"(\nblah() -\u003e int {\n  if () {\n  } else {\n  }\n}\n)\";\n\nYou could also add another test that technically passes, but shows how the approach is not perfect. E.g. \n\nstd::string wgsl_code \u003d R\"(\nblah() {\n  if () {\n    // This is a comment that contains } which is not handled :-)\n  } else {\n  }\n}\n)\";\n\nIt would be good to confirm that this is the case.",
+      "revId": "99dd0d5044586bb30d620773397f0e48c0c19729",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d6c881_c9d3a07d",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-17T09:41:16Z",
+      "side": 1,
+      "message": "Is this still not used? I really think it is important to have a test for GetFunctionBodyPositions because I am not sure it is working. I suggest adding a test that _just_ tests GetFunctionBodyPositions. I.e. it confirms that it finds all functions in the string. No need to insert any return statements into the string.",
+      "revId": "99dd0d5044586bb30d620773397f0e48c0c19729",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39fa2ffe_c98b30f1",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-17T09:41:16Z",
+      "side": 1,
+      "message": "You should also check if we have gone past the end of the string. And please add a test case that currently fails for this.",
+      "revId": "99dd0d5044586bb30d620773397f0e48c0c19729",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee02dacf_6e1db1be",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-17T09:41:16Z",
+      "side": 1,
+      "message": "I suggest moving this comment above the `return_values` definition. And then I suggest moving this comment, the `return_values` definition, and the following two statements, down to just before the `return_value` definition. Then you can change to comment to:\n\nGet all identifiers and integer literals as potential return values, and randomly choose one.",
+      "revId": "99dd0d5044586bb30d620773397f0e48c0c19729",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21167ce8_63c05328",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-17T09:41:16Z",
+      "side": 1,
+      "message": "I suggest adding a comment: Pick a random function\u0027s opening bracket, find the corresponding closing bracket, and find a semi-colon within the function body.",
+      "revId": "99dd0d5044586bb30d620773397f0e48c0c19729",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a85d4431_38e315da",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-17T09:41:16Z",
+      "side": 1,
+      "message": "If you add the comment I suggested above, then I suggest you remove this comment, but add a comment just before `wgsl_code.insert(...)` saying something like:\n\nInsert the return statement immediately after the semicolon.",
+      "revId": "99dd0d5044586bb30d620773397f0e48c0c19729",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfa58fd_cf0fd6f8",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-17T09:41:16Z",
+      "side": 1,
+      "message": "Rename: semicolon_positions (just because it should be plural)",
+      "revId": "99dd0d5044586bb30d620773397f0e48c0c19729",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ffdf94_fb50fac9",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-17T09:41:16Z",
+      "side": 1,
+      "message": "Returns the starting positions of the function bodies",
+      "revId": "99dd0d5044586bb30d620773397f0e48c0c19729",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

@@ -160,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2213b33f_5d37d624",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-17T09:41:16Z",
+      "side": 1,
+      "message": "Are you sure? You don\u0027t ever replace the `wgsl_code` string, right? `search_start` is an iterator into `wgsl_code`, not a string. And `match[0].first` is (I think) also an iterator into `wgsl_code`, right?\n\nPerhaps you can first add a test case for `GetFunctionBodyPositions` that passes (as I asked for in another comment) and then we can try changing the regex code and checking if the test still passes.",
+      "parentUuid": "9be4b2d2_51598d24",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04127b80_06231f3e",
         "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
         "patchSetId": 2
@@ -473,6 +491,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8784dc7d_0ed4fcb1",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-17T09:41:16Z",
+      "side": 1,
+      "message": "Yes, that sounds good.",
+      "parentUuid": "68615d99_c70c27bd",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55699455_78faac65",
@@ -578,6 +614,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f908c42_d0337e3a",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-17T09:41:16Z",
+      "side": 1,
+      "message": "Ah yes, you are right.",
+      "parentUuid": "e67d1693_6d3ccc3f",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fc93264_a02b6816",
@@ -609,6 +663,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "2fc93264_a02b6816",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "050617e6_63c4af17",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-17T09:41:16Z",
+      "side": 1,
+      "message": "Oh I misunderstood. I though the comment was describing the return value of this function (`InsertReturnStatement`).",
+      "parentUuid": "01bf0e9c_a3d28aeb",
       "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
