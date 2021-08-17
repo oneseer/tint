@@ -3792,7 +3792,6 @@ TypedExpression FunctionEmitter::MakeOperand(
 
 TypedExpression FunctionEmitter::InferFunctionStorageClass(
     TypedExpression expr) {
-  TypedExpression result(expr);
   if (const auto* ref = expr.type->UnwrapAlias()->As<Reference>()) {
     if (ref->storage_class == ast::StorageClass::kNone) {
       expr.type = ty_.Reference(ref->type, ast::StorageClass::kFunction);
@@ -4386,6 +4385,15 @@ TypedExpression FunctionEmitter::MakeAccessChain(
         type_mgr_->FindPointerToType(pointee_type_id, storage_class);
     auto* type = parser_impl_.ConvertType(pointer_type_id, PtrAs::Ref);
     TINT_ASSERT(Reader, type && type->Is<Reference>());
+
+    // Apply the storage class remapping throughout the access chain
+    if (auto* def_info = GetDefInfo(inst.result_id())) {
+      auto* ref_type = type->As<Reference>();
+      if (def_info->storage_class != ref_type->storage_class) {
+        type = ty_.Reference(ref_type->type, def_info->storage_class);
+      }
+    }
+
     current_expr = TypedExpression{type, next_expr};
   }
   return current_expr;

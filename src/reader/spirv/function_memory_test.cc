@@ -1036,6 +1036,48 @@ TEST_F(SpvParserMemoryTest, RemapStorageBuffer_TypesAndVarDeclarations) {
   })"));
 }
 
+TEST_F(SpvParserMemoryTest, RemapStorageBuffer_ThroughAccessChain_PointerVariable) {
+  // Ensure that the remapping to "storage" for %ptr_uint
+  // is applied to the type of variable x_1
+  const auto assembly = OldStorageBufferPreamble() + R"(
+  %100 = OpFunction %void None %voidfn
+  %entry = OpLabel
+
+  %1 = OpAccessChain %ptr_uint %myvar %uint_0
+
+  OpReturn
+  OpFunctionEnd
+)";
+  auto p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModule())
+    << assembly << p->error();
+  const auto program = p->program();
+  const auto module_str = program.to_str();
+  EXPECT_THAT(module_str, HasSubstr(R"(
+  Function main_1 -> __void
+  ()
+  {
+    VariableDeclStatement{
+      VariableConst{
+        x_1
+        none
+        undefined
+        __ptr_storage__u32
+        {
+          UnaryOp[not set]{
+            address-of
+            MemberAccessor[not set]{
+              Identifier[not set]{myvar}
+              Identifier[not set]{field0}
+            }
+          }
+        }
+      }
+    }
+    Return{}
+  })"));
+}
+
 TEST_F(SpvParserMemoryTest, RemapStorageBuffer_ThroughAccessChain_NonCascaded) {
   const auto assembly = OldStorageBufferPreamble() + R"(
   %100 = OpFunction %void None %voidfn
