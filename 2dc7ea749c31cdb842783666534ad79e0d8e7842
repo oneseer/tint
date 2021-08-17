@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "284b50d2_6825fc95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001616
+      },
+      "writtenOn": "2021-08-17T21:02:55Z",
+      "side": 1,
+      "message": "This is an attempt at fixing one bug from tint:1103, the one where the pointer storage class is not the same for the variable and its constructor. I\u0027m not 100% sure if this is correct, but hopefully with some feedback I can figure it out.\n\nThere\u0027s also a problem with the pointer access not being the same, but that I don\u0027t really where to start for that. I don\u0027t see where the access is assigned for the variable type.",
+      "revId": "2dc7ea749c31cdb842783666534ad79e0d8e7842",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
