@@ -176,6 +176,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9d5d05_44bf2d3f",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-18T07:27:33Z",
+      "side": 1,
+      "message": "I added a test for `GetFunctionBodyPositions`. I agree with what you said above except that match[0].first is an iterator in the suffix, not in the original `wgsl_code` string.",
+      "parentUuid": "2213b33f_5d37d624",
+      "revId": "19e34b2df6fe733ee0fbc66345780e1a4780b4cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04127b80_06231f3e",
