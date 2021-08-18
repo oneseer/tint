@@ -543,21 +543,37 @@ Token Lexer::build_token_from_int_if_possible(Source source,
 }
 
 Token Lexer::try_hex_integer() {
+  constexpr size_t kMaxDigits = 8;  // Valid for both 32-bit integer types
   auto start = pos_;
   auto end = pos_;
+  auto has_sign = false;
 
   auto source = begin_source();
 
   if (matches(end, "-")) {
     end++;
+    has_sign = true;
   }
   if (!matches(end, "0x")) {
-    return Token();
+    return {};
   }
   end += 2;
 
   while (!is_eof() && is_hex(content_->data[end])) {
-    end += 1;
+    end++;
+
+    auto digits = end - 2 - start - (has_sign ? 1 : 0);
+    if (digits > kMaxDigits) {
+      if (has_sign) {
+        return {Token::Type::kError, source,
+                "i32 (" + content_->data.substr(start, end - start) +
+                    ") too small"};
+      } else {
+        return {Token::Type::kError, source,
+                "u32 (" + content_->data.substr(start, end - start) +
+                    ") too large"};
+      }
+    }
   }
 
   pos_ = end;
@@ -567,13 +583,16 @@ Token Lexer::try_hex_integer() {
 }
 
 Token Lexer::try_integer() {
+  constexpr size_t kMaxDigits = 10;  // Valid for both 32-bit integer types
   auto start = pos_;
   auto end = start;
+  auto has_sign = false;
 
   auto source = begin_source();
 
   if (matches(end, "-")) {
     end++;
+    has_sign = true;
   }
   if (end >= len_ || !is_digit(content_->data[end])) {
     return {};
@@ -582,6 +601,13 @@ Token Lexer::try_integer() {
   auto first = end;
   while (end < len_ && is_digit(content_->data[end])) {
     end++;
+
+    auto digits = end - start - (has_sign ? 1 : 0);
+    if (digits > kMaxDigits) {
+      return {
+          Token::Type::kError, source,
+          "u32 (" + content_->data.substr(start, end - start) + ") too large"};
+    }
   }
 
   // If the first digit is a zero this must only be zero as leading zeros
