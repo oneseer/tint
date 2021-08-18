@@ -293,7 +293,7 @@ TEST_F(LexerTest, IntegerTest_HexUnsignedTooLarge) {
 
   auto t = l.next();
   ASSERT_TRUE(t.Is(Token::Type::kError));
-  EXPECT_EQ(t.to_str(), "u32 (0xffffffffff) too large");
+  EXPECT_EQ(t.to_str(), "u32 (0xfffffffff) too large");
 }
 
 struct UnsignedIntData {
