@@ -150,6 +150,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f10adbd7_f5f069d9",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/wrap_if_conditionals.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-18T17:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e3e81fd_68d5d368",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f00e1d45_b678e278",
@@ -169,6 +193,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76cdfdd8_f46efef0",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/wrap_if_conditional.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-18T17:41:19Z",
+      "side": 1,
+      "message": "Maybe we should instead explicitly specify what type of statements are allowed to be wrapped. If none of those types met the target statement, then I guess even if its a block statement it can be safely wrapped. \n\nI don\u0027t think I assigned the old id here though. I only added ids for the expression and if statement.",
+      "parentUuid": "f00e1d45_b678e278",
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b77b8e64_cd137f9a",
         "filename": "fuzzers/tint_ast_fuzzer/mutations/wrap_if_conditional.cc",
         "patchSetId": 11
@@ -180,6 +222,30 @@
       "writtenOn": "2021-08-18T12:48:28Z",
       "side": 1,
       "message": "I\u0027m not sure if it\u0027s possible to make the shader invalid by wrapping these statements (i.e. break, continue, fallthrough) in an if but if so, then `discard` statement should probably be here too.",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 34
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "774461ff_58c1773e",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/wrap_if_conditional.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-18T17:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b77b8e64_cd137f9a",
       "range": {
         "startLine": 105,
         "startChar": 20,
@@ -213,6 +279,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "036dc710_8c57f431",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/wrap_if_conditional.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-18T17:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34d7e9ea_ca62a93d",
+      "range": {
+        "startLine": 38,
+        "startChar": 71,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee776e45_f0fd0d48",
@@ -226,6 +316,30 @@
       "writtenOn": "2021-08-18T12:48:28Z",
       "side": 1,
       "message": "This mention of `type` is a bit confusing. I understand that you are taking about types of statements (i.e. break, continue etc) but the \"type\" is usually used when talking about value types (i.e. int, float etc). Maybe it\u0027s better to remove it completely and instead use \"... may not be a variable declaration since it can go out of scope when wrapped with a conditional statement\".",
+      "range": {
+        "startLine": 53,
+        "startChar": 39,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6128586_89ab6a22",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/wrap_if_conditional.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-18T17:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee776e45_f0fd0d48",
       "range": {
         "startLine": 53,
         "startChar": 39,
@@ -259,6 +373,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f927d61_222ee1c9",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/wrap_if_conditional.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-18T17:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ac842f2_f2023bd2",
+      "range": {
+        "startLine": 55,
+        "startChar": 37,
+        "endLine": 55,
+        "endChar": 42
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70f94076_729be929",
@@ -272,6 +410,30 @@
       "writtenOn": "2021-08-18T12:48:28Z",
       "side": 1,
       "message": "an",
+      "range": {
+        "startLine": 54,
+        "startChar": 53,
+        "endLine": 54,
+        "endChar": 54
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d4ace1_c577a0ec",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-18T17:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70f94076_729be929",
       "range": {
         "startLine": 54,
         "startChar": 53,
