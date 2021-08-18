@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac95d12_b1c08003",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T12:48:28Z",
+      "side": 1,
+      "message": "an",
+      "range": {
+        "startLine": 9,
+        "startChar": 344,
+        "endLine": 9,
+        "endChar": 345
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1059a771_f4fd403b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T12:48:28Z",
+      "side": 1,
+      "message": "The wrapped statement cannot be a variable declaration since its usages might be inaccessible later in the shader.",
+      "range": {
+        "startLine": 9,
+        "startChar": 84,
+        "endLine": 9,
+        "endChar": 236
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e17d54_fe4a875a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T12:48:28Z",
+      "side": 1,
+      "message": "an (unless I\u0027m mistaken 😊)",
+      "range": {
+        "startLine": 9,
+        "startChar": 68,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254f766e_0619e330",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T12:48:28Z",
+      "side": 1,
+      "message": "paired",
+      "range": {
+        "startLine": 9,
+        "startChar": 391,
+        "endLine": 9,
+        "endChar": 395
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2600f3b_bc56cb09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T12:48:28Z",
+      "side": 1,
+      "message": "Looks really good. I added a bunch of formatting comments.\n\nI also spotted a possible bug. I left a comment below that we probably need to add a new id for the if\u0027s body as well. There is also a possible bug (I think) that will replace the field of one type (e.g. the body of a for statement - a block statement) with a totally unrelated object - an if statement. Would be good to check that it\u0027s indeed an issue and add a test for it. Also, we need to handle it in the IsApplicable (`sem::BlockStatement::Parent` might return false for these nodes).",
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e3e81fd_68d5d368",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/wrap_if_conditionals.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T12:48:28Z",
+      "side": 1,
+      "message": "a typo",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00e1d45_b678e278",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/wrap_if_conditional.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T12:48:28Z",
+      "side": 1,
+      "message": "I suppose you don\u0027t need to reassign old `statement_id` to the `clone_statement` since it will be created automatically when you clone the object using `clone_context-\u003eClone`. \n\nHowever, you might need to assign a new id to the `block_statement_node`. This brings up a different issue, though. What happens when this mutation is applied to a block statement, that is a body of an `if` statement? Currently, what will happen (I suppose) is that we will replace the `BlockStatement* const body_;` field in the `ast::IfStatement` class with an `ast::IfStatement` object. After that, all kinds of horrible things can happen since the two objects are completely unrelated. We should handle this situation in the `IsApplicable` somehow (maybe `sem::BlockStatement::Parent` will return false for these things -- need to sync with Tint team to ask). There are other places in the `ast::` namespace that have similar fields - `for` statement, `case` statement, `while`, 2 block fields in `loop` statement and maybe others.\n\nAnyway, can you adjust tests to see that the wrapped node has old id?",
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77b8e64_cd137f9a",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/wrap_if_conditional.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T12:48:28Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it\u0027s possible to make the shader invalid by wrapping these statements (i.e. break, continue, fallthrough) in an if but if so, then `discard` statement should probably be here too.",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 34
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d7e9ea_ca62a93d",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/wrap_if_conditional.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T12:48:28Z",
+      "side": 1,
+      "message": "... to wrap with an if statement",
+      "range": {
+        "startLine": 38,
+        "startChar": 71,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee776e45_f0fd0d48",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/wrap_if_conditional.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T12:48:28Z",
+      "side": 1,
+      "message": "This mention of `type` is a bit confusing. I understand that you are taking about types of statements (i.e. break, continue etc) but the \"type\" is usually used when talking about value types (i.e. int, float etc). Maybe it\u0027s better to remove it completely and instead use \"... may not be a variable declaration since it can go out of scope when wrapped with a conditional statement\".",
+      "range": {
+        "startLine": 53,
+        "startChar": 39,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac842f2_f2023bd2",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/wrap_if_conditional.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T12:48:28Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 37,
+        "endLine": 55,
+        "endChar": 42
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f94076_729be929",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T12:48:28Z",
+      "side": 1,
+      "message": "an",
+      "range": {
+        "startLine": 54,
+        "startChar": 53,
+        "endLine": 54,
+        "endChar": 54
+      },
+      "revId": "705d05ed27522d70b3f4bfd94294bf67d13901b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
