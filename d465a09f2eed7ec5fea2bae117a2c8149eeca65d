@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c279031_79b4bfc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-18T21:53:13Z",
+      "side": 1,
+      "message": "Looks good!",
+      "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d589fb_bf49c65b",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-18T21:53:13Z",
+      "side": 1,
+      "message": "I suggest you use raw string literals for all WGSL code, and format the WGSL code (i.e. use consistent indentation, closing braces should be on their own line).",
+      "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1700ae02_c363cbca",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-18T21:53:13Z",
+      "side": 1,
+      "message": "Can we just return pos - 1 here. I think it is OK if we end up returning the last character of the wgsl_code.",
+      "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f18422_a76793e4",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-18T21:53:13Z",
+      "side": 1,
+      "message": "What are the parentheses in the regex for?",
+      "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1336d6b_b3b9800a",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-18T21:53:13Z",
+      "side": 1,
+      "message": "Hopefully we can remove this and just allow right_bracket_pos to potentially be the last character in wgsl_code.",
+      "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94f2837_4652d29e",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-18T21:53:13Z",
+      "side": 1,
+      "message": "I suppose semicolon_positions could be empty, and we should check for this first and probably return or just fall back to using left_bracket_pos. And add a test for this case (that calls InsertReturnStatement and checks that wgsl_code does not change, or that wgsl_code does change, if that is what you decide to do).",
+      "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c2dab88_33755b35",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-18T21:53:13Z",
+      "side": 1,
+      "message": "Rogue spaces.",
+      "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
