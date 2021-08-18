@@ -598,21 +598,38 @@ Token Lexer::try_integer() {
   }
 
   auto first = end;
+  // If the first digit is a zero this must only be zero as leading zeros
+  // are not allowed.
+  if (first + 1 < len_) {
+    if (content_->data[first] == '0' && content_->data[first + 1] == '0') {
+      if (start != first) {
+        return {Token::Type::kError, source,
+                "i32 (" + content_->data.substr(start, end - start) +
+                    ") leading zeros are not allowed"};
+      } else {
+        return {Token::Type::kError, source,
+                "u32 (" + content_->data.substr(start, end - start) +
+                    ") leading zeros are not allowed"};
+      }
+    }
+  }
+
   while (end < len_ && is_digit(content_->data[end])) {
     end++;
 
     auto digits = end - first;
     if (digits > kMaxDigits) {
-      return {
-          Token::Type::kError, source,
-          "u32 (" + content_->data.substr(start, end - start) + ") too large"};
+      if (start != first) {
+        return {Token::Type::kError, source,
+                "i32 (" + content_->data.substr(start, end - start) +
+                    ") too small"};
+      } else {
+        return {Token::Type::kError, source,
+                "u32 (" + content_->data.substr(start, end - start) +
+                    ") too large"};
+      }
     }
   }
-
-  // If the first digit is a zero this must only be zero as leading zeros
-  // are not allowed.
-  if (content_->data[first] == '0' && (end - first != 1))
-    return {};
 
   pos_ = end;
   location_.column += (end - start);
