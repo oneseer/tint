@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e44de716_2a3977e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "Bug: tint:1085 - this line will close the issue automatically when the CL is merged.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "707a6618_449dd19c",
@@ -14,6 +37,310 @@
       "writtenOn": "2021-08-11T18:54:05Z",
       "side": 1,
       "message": "Changing the operator of binary expression to another allowed type.\n- CL presubmit checked. \n- Unit tests passed. \n- clang format formatted. ",
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "325988a7_4fd6d866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "Did a partial review. Seems good - left a bunch of comments with questions.\n\nAlso, please adjust the BUILD.gn file so that your transformation can be executed on ClusterFuzz.",
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e13cd63_4ac6674a",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/change_binary_expression_operators.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "Curiosity question: can these be null? If not, then it may be better to turn these into assertions.",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 56
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e56c3e_8c351790",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/change_binary_expression_operators.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "Better to use `std::vector::empty`.",
+      "range": {
+        "startLine": 67,
+        "startChar": 25,
+        "endLine": 67,
+        "endChar": 29
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b4598c_9ff438b8",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "Nit: can just use `auto` so that we don\u0027t write the same thing twice.",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48dbe519_83e7d389",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "Same here. Might be better to turn these into assertions. We can always turn them back into an `if` if they can be nulls.",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 54
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41463a1_82fc2225",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "I think you should use `UnwrapRef` here since either lhs or rhs can be references. https://www.w3.org/TR/WGSL/#reference-type\n\nYou should add some `var`s to your tests to expose this issue. In WGSL `let`s are immutable and don\u0027t have the runtime representation. They are equivalent to regular rvalues from C++.",
+      "range": {
+        "startLine": 128,
+        "startChar": 43,
+        "endLine": 128,
+        "endChar": 47
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d077ca_21fef2b4",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "What if rhs is a matrix?",
+      "range": {
+        "startLine": 144,
+        "startChar": 6,
+        "endLine": 144,
+        "endChar": 33
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca104151_f3beba65",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "This might be a bit restrictive since we still can add and subtract matrices if they have suitable dimensions (i.e. if they are NxN).",
+      "range": {
+        "startLine": 150,
+        "startChar": 42,
+        "endLine": 150,
+        "endChar": 70
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761b0154_1ed73dad",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "Reversed comments - the first one is subtraction.",
+      "range": {
+        "startLine": 154,
+        "startChar": 49,
+        "endLine": 154,
+        "endChar": 57
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60cc0378_7a9a7fbe",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "... or mutiplication of the matrices are square.",
+      "range": {
+        "startLine": 155,
+        "startChar": 41,
+        "endLine": 155,
+        "endChar": 52
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e2ac106_23276835",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "Same here - can do multiplication if square.",
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc11dff6_655fb65a",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d76b3b6_853f2e59",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "Having these if OK for now since we are not running fuzzed shaders but might be better to leave a comment saying that we need to adjust it for semantics preserving fuzzing (because of the division by zero).",
+      "range": {
+        "startLine": 183,
+        "startChar": 23,
+        "endLine": 183,
+        "endChar": 54
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82213eed_1c6b0337",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T18:43:34Z",
+      "side": 1,
+      "message": "It\u0027s OK to leave the `const\u0026` out since BinaryOp is an enum (i.e. copying it is the same as copying an int).",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 11
+      },
       "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
