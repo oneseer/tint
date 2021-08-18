@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ca5618_c5d24fa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-08-18T18:03:20Z",
+      "side": 1,
+      "message": "So honestly I\u0027ve been confused about this for a while. The spec defines int literal as:\n```\n-?0x[0-9a-fA-F]+ | 0 | -?[1-9][0-9]*\n```\n\nSo it doesn\u0027t seem to allow leading zeroes, but that seems... not good? Maybe this needs a spec clarification.",
+      "revId": "1c6d7e4d02f83f8ff80ccc37b3533e1348676dbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
