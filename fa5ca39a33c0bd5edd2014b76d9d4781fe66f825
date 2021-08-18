@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bfe577a_ac59617b",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-18T16:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bb1ce11_48b98322",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 65
+      },
+      "revId": "fa5ca39a33c0bd5edd2014b76d9d4781fe66f825",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6de5d425_9279ca1d",
@@ -64,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1036b3_f665ccf9",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-18T16:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6de5d425_9279ca1d",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "fa5ca39a33c0bd5edd2014b76d9d4781fe66f825",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5afecf00_6374cbcf",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-08-18T10:14:07Z",
       "side": 1,
       "message": "\"operators\"?",
+      "range": {
+        "startLine": 296,
+        "startChar": 21,
+        "endLine": 296,
+        "endChar": 32
+      },
+      "revId": "fa5ca39a33c0bd5edd2014b76d9d4781fe66f825",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1561e161_b812c58d",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-18T16:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5afecf00_6374cbcf",
       "range": {
         "startLine": 296,
         "startChar": 21,
