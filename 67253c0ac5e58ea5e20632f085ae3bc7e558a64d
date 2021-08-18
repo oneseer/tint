@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "929938f9_ce406ea1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T11:39:48Z",
+      "side": 1,
+      "message": "Looks good. Left some comments.",
+      "revId": "67253c0ac5e58ea5e20632f085ae3bc7e558a64d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b241b999_c5078e21",
+        "filename": "fuzzers/tint_regex_fuzzer/util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T11:39:48Z",
+      "side": 1,
+      "message": "`typename` is preferred.",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 15
+      },
+      "revId": "67253c0ac5e58ea5e20632f085ae3bc7e558a64d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b37309_62f39856",
+        "filename": "fuzzers/tint_regex_fuzzer/util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T11:39:48Z",
+      "side": 1,
+      "message": "Nit: `const std::vector\u003cT\u003e\u0026`.\n\nAlso, might be better to put an assertion that the vector is not empty.",
+      "range": {
+        "startLine": 32,
+        "startChar": 26,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "67253c0ac5e58ea5e20632f085ae3bc7e558a64d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9bddc1c_141c4809",
+        "filename": "fuzzers/tint_regex_fuzzer/util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T11:39:48Z",
+      "side": 1,
+      "message": "Nit: missing a space above the `} // namespace regex_fuzzer` and `#endif`.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "67253c0ac5e58ea5e20632f085ae3bc7e558a64d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb07ad5_14a71874",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T11:39:48Z",
+      "side": 1,
+      "message": "`auto search_start \u003d wgsl_code.cbegin();` is simpler.",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 62
+      },
+      "revId": "67253c0ac5e58ea5e20632f085ae3bc7e558a64d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b573859c_0887cb91",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T11:39:48Z",
+      "side": 1,
+      "message": "Nit: can remove this.",
+      "range": {
+        "startLine": 117,
+        "startChar": 42,
+        "endLine": 117,
+        "endChar": 50
+      },
+      "revId": "67253c0ac5e58ea5e20632f085ae3bc7e558a64d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7f6ab2_7312e03f",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T11:39:48Z",
+      "side": 1,
+      "message": "It seems you can get rid of `prefix` and instead use `match.suffix().first - wgsl_code.cbegin() - 1`. The `.first` part returns an iterator to the beginning of the suffix (i.e. the body of the function after \"{\"), `match.suffix().first - wgsl_code.cbegin()` returns the length of the prefix + the function header and \"{\". \"-1\" depends on whether you want to include \"{\" into the body.\n\nAlso, is there a bug in the code? It seems you are adding the `prefix()` on each iteration but are not resetting the `prefix` variable.",
+      "range": {
+        "startLine": 120,
+        "startChar": 21,
+        "endLine": 120,
+        "endChar": 34
+      },
+      "revId": "67253c0ac5e58ea5e20632f085ae3bc7e558a64d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d868185_aa253bfd",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T11:39:48Z",
+      "side": 1,
+      "message": "No need to specify this. C++ will figure it out for you. This only works for functions in certain cases though (at least in C++14). For example, you can\u0027t have `std::max(4, 5u)` since both parameters should have the same type. In that case, you need to specify the type yourself: `std::max\u003cuint32_t\u003e(4, 5u)`.",
+      "range": {
+        "startLine": 138,
+        "startChar": 23,
+        "endLine": 138,
+        "endChar": 29
+      },
+      "revId": "67253c0ac5e58ea5e20632f085ae3bc7e558a64d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e5ee7b_04a7302e",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T11:39:48Z",
+      "side": 1,
+      "message": "Same here - no need to specify this.",
+      "range": {
+        "startLine": 153,
+        "startChar": 23,
+        "endLine": 153,
+        "endChar": 29
+      },
+      "revId": "67253c0ac5e58ea5e20632f085ae3bc7e558a64d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502b1375_87c9f735",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T11:39:48Z",
+      "side": 1,
+      "message": "You can just do `auto return_values \u003d identifiers;`.",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 42
+      },
+      "revId": "67253c0ac5e58ea5e20632f085ae3bc7e558a64d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "546947d4_69bb1de7",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T11:39:48Z",
+      "side": 1,
+      "message": "Same here - no need to specify this.",
+      "range": {
+        "startLine": 168,
+        "startChar": 23,
+        "endLine": 168,
+        "endChar": 48
+      },
+      "revId": "67253c0ac5e58ea5e20632f085ae3bc7e558a64d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084a024b_56b050fe",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-08-18T11:39:48Z",
+      "side": 1,
+      "message": "I would also add smth like \"... or 0 if there is no closing bracket (i.e. the `wgsl_code` is malformed).\"",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 48
+      },
+      "revId": "67253c0ac5e58ea5e20632f085ae3bc7e558a64d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
