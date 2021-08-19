@@ -1,0 +1,176 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 0
+; Bound: 105
+; Schema: 0
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 1 1 1
+               OpName %Buffer "Buffer"
+               OpMemberName %Buffer 0 "matrix"
+               OpMemberName %Buffer 1 "vector"
+               OpName %uniform_buffer "uniform_buffer"
+               OpName %private_buffer "private_buffer"
+               OpName %NotBuffer "NotBuffer"
+               OpMemberName %NotBuffer 0 "matrix"
+               OpMemberName %NotBuffer 1 "vector"
+               OpName %private_not_buffer "private_not_buffer"
+               OpName %matrix "matrix"
+               OpName %cast_required "cast_required"
+               OpName %ua "ua"
+               OpName %ub "ub"
+               OpName %uc "uc"
+               OpName %ud "ud"
+               OpName %ue "ue"
+               OpName %pa "pa"
+               OpName %pb "pb"
+               OpName %pc "pc"
+               OpName %pd "pd"
+               OpName %pe "pe"
+               OpName %cast_not_required "cast_not_required"
+               OpName %a "a"
+               OpName %b "b"
+               OpName %c "c"
+               OpName %d "d"
+               OpName %e "e"
+               OpName %swizzled "swizzled"
+               OpName %main "main"
+               OpDecorate %Buffer Block
+               OpMemberDecorate %Buffer 0 Offset 0
+               OpMemberDecorate %Buffer 0 ColMajor
+               OpMemberDecorate %Buffer 0 MatrixStride 16
+               OpMemberDecorate %Buffer 1 Offset 64
+               OpDecorate %uniform_buffer NonWritable
+               OpDecorate %uniform_buffer DescriptorSet 0
+               OpDecorate %uniform_buffer Binding 0
+               OpMemberDecorate %NotBuffer 0 Offset 0
+               OpMemberDecorate %NotBuffer 0 ColMajor
+               OpMemberDecorate %NotBuffer 0 MatrixStride 16
+               OpMemberDecorate %NotBuffer 1 Offset 64
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+%mat4v4float = OpTypeMatrix %v4float 4
+     %Buffer = OpTypeStruct %mat4v4float %v4float
+%_ptr_Uniform_Buffer = OpTypePointer Uniform %Buffer
+%uniform_buffer = OpVariable %_ptr_Uniform_Buffer Uniform
+%_ptr_Private_Buffer = OpTypePointer Private %Buffer
+          %9 = OpConstantNull %Buffer
+%private_buffer = OpVariable %_ptr_Private_Buffer Private %9
+  %NotBuffer = OpTypeStruct %mat4v4float %v4float
+%_ptr_Private_NotBuffer = OpTypePointer Private %NotBuffer
+         %13 = OpConstantNull %NotBuffer
+%private_not_buffer = OpVariable %_ptr_Private_NotBuffer Private %13
+     %matrix = OpConstantNull %mat4v4float
+       %void = OpTypeVoid
+         %15 = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+     %uint_1 = OpConstant %uint 1
+%_ptr_Uniform_v4float = OpTypePointer Uniform %v4float
+%_ptr_Function_v4float = OpTypePointer Function %v4float
+         %27 = OpConstantNull %v4float
+%_ptr_Private_v4float = OpTypePointer Private %v4float
+%cast_required = OpFunction %void None %15
+         %18 = OpLabel
+         %ua = OpVariable %_ptr_Function_v4float Function %27
+         %ub = OpVariable %_ptr_Function_v4float Function %27
+         %uc = OpVariable %_ptr_Function_v4float Function %27
+         %ud = OpVariable %_ptr_Function_v4float Function %27
+         %ue = OpVariable %_ptr_Function_v4float Function %27
+         %pa = OpVariable %_ptr_Function_v4float Function %27
+         %pb = OpVariable %_ptr_Function_v4float Function %27
+         %pc = OpVariable %_ptr_Function_v4float Function %27
+         %pd = OpVariable %_ptr_Function_v4float Function %27
+         %pe = OpVariable %_ptr_Function_v4float Function %27
+         %22 = OpAccessChain %_ptr_Uniform_v4float %uniform_buffer %uint_1
+         %23 = OpLoad %v4float %22
+         %24 = OpMatrixTimesVector %v4float %matrix %23
+               OpStore %ua %24
+         %28 = OpAccessChain %_ptr_Uniform_v4float %uniform_buffer %uint_1
+         %29 = OpLoad %v4float %28
+         %30 = OpVectorTimesMatrix %v4float %29 %matrix
+               OpStore %ub %30
+         %32 = OpAccessChain %_ptr_Uniform_v4float %uniform_buffer %uint_1
+         %33 = OpLoad %v4float %32
+         %34 = OpFAdd %v4float %33 %27
+         %35 = OpMatrixTimesVector %v4float %matrix %34
+               OpStore %uc %35
+         %37 = OpAccessChain %_ptr_Uniform_v4float %uniform_buffer %uint_1
+         %38 = OpLoad %v4float %37
+         %39 = OpFMul %v4float %27 %38
+         %40 = OpMatrixTimesVector %v4float %matrix %39
+               OpStore %ud %40
+         %43 = OpAccessChain %_ptr_Uniform_v4float %uniform_buffer %uint_1
+         %44 = OpLoad %v4float %43
+         %42 = OpFNegate %v4float %44
+         %45 = OpMatrixTimesVector %v4float %matrix %42
+               OpStore %ue %45
+         %48 = OpAccessChain %_ptr_Private_v4float %private_buffer %uint_1
+         %49 = OpLoad %v4float %48
+         %50 = OpMatrixTimesVector %v4float %matrix %49
+               OpStore %pa %50
+         %52 = OpAccessChain %_ptr_Private_v4float %private_buffer %uint_1
+         %53 = OpLoad %v4float %52
+         %54 = OpVectorTimesMatrix %v4float %53 %matrix
+               OpStore %pb %54
+         %56 = OpAccessChain %_ptr_Private_v4float %private_buffer %uint_1
+         %57 = OpLoad %v4float %56
+         %58 = OpFAdd %v4float %57 %27
+         %59 = OpMatrixTimesVector %v4float %matrix %58
+               OpStore %pc %59
+         %61 = OpAccessChain %_ptr_Private_v4float %private_buffer %uint_1
+         %62 = OpLoad %v4float %61
+         %63 = OpFMul %v4float %27 %62
+         %64 = OpMatrixTimesVector %v4float %matrix %63
+               OpStore %pd %64
+         %67 = OpAccessChain %_ptr_Private_v4float %private_buffer %uint_1
+         %68 = OpLoad %v4float %67
+         %66 = OpFNegate %v4float %68
+         %69 = OpMatrixTimesVector %v4float %matrix %66
+               OpStore %pe %69
+               OpReturn
+               OpFunctionEnd
+%cast_not_required = OpFunction %void None %15
+         %72 = OpLabel
+          %a = OpVariable %_ptr_Function_v4float Function %27
+          %b = OpVariable %_ptr_Function_v4float Function %27
+          %c = OpVariable %_ptr_Function_v4float Function %27
+          %d = OpVariable %_ptr_Function_v4float Function %27
+          %e = OpVariable %_ptr_Function_v4float Function %27
+   %swizzled = OpVariable %_ptr_Function_v4float Function %27
+         %73 = OpAccessChain %_ptr_Private_v4float %private_not_buffer %uint_1
+         %74 = OpLoad %v4float %73
+         %75 = OpMatrixTimesVector %v4float %matrix %74
+               OpStore %a %75
+         %77 = OpAccessChain %_ptr_Private_v4float %private_not_buffer %uint_1
+         %78 = OpLoad %v4float %77
+         %79 = OpVectorTimesMatrix %v4float %78 %matrix
+               OpStore %b %79
+         %81 = OpAccessChain %_ptr_Private_v4float %private_not_buffer %uint_1
+         %82 = OpLoad %v4float %81
+         %83 = OpFAdd %v4float %82 %27
+         %84 = OpMatrixTimesVector %v4float %matrix %83
+               OpStore %c %84
+         %86 = OpAccessChain %_ptr_Private_v4float %private_not_buffer %uint_1
+         %87 = OpLoad %v4float %86
+         %88 = OpFMul %v4float %27 %87
+         %89 = OpMatrixTimesVector %v4float %matrix %88
+               OpStore %d %89
+         %92 = OpAccessChain %_ptr_Private_v4float %private_not_buffer %uint_1
+         %93 = OpLoad %v4float %92
+         %91 = OpFNegate %v4float %93
+         %94 = OpMatrixTimesVector %v4float %matrix %91
+               OpStore %e %94
+         %96 = OpAccessChain %_ptr_Uniform_v4float %uniform_buffer %uint_1
+         %97 = OpLoad %v4float %96
+         %98 = OpVectorShuffle %v4float %97 %97 0 1 2 3
+         %99 = OpMatrixTimesVector %v4float %matrix %98
+               OpStore %swizzled %99
+               OpReturn
+               OpFunctionEnd
+       %main = OpFunction %void None %15
+        %102 = OpLabel
+        %103 = OpFunctionCall %void %cast_required
+        %104 = OpFunctionCall %void %cast_not_required
+               OpReturn
+               OpFunctionEnd

@@ -325,6 +325,26 @@ bool GeneratorImpl::EmitBinary(std::ostream& out, ast::BinaryExpression* expr) {
     return true;
   };
 
+  std::function<bool()> emit_lhs = [&]() {
+    return EmitExpression(out, expr->lhs());
+  };
+  std::function<bool()> emit_rhs = [&]() {
+    return EmitExpression(out, expr->rhs());
+  };
+  auto emit_expr = [&]() {
+    ScopedParen sp(out);
+    if (!emit_lhs()) {
+      return false;
+    }
+    if (!emit_op()) {
+      return false;
+    }
+    if (!emit_rhs()) {
+      return false;
+    }
+    return true;
+  };
+
   auto signed_type_of = [&](const sem::Type* ty) -> const sem::Type* {
     if (ty->is_integer_scalar()) {
       return builder_.create<sem::I32>();
@@ -353,11 +373,11 @@ bool GeneratorImpl::EmitBinary(std::ostream& out, ast::BinaryExpression* expr) {
       lhs_type->is_float_scalar_or_vector()) {
     out << "fmod";
     ScopedParen sp(out);
-    if (!EmitExpression(out, expr->lhs())) {
+    if (!emit_lhs()) {
       return false;
     }
     out << ", ";
-    if (!EmitExpression(out, expr->rhs())) {
+    if (!emit_rhs()) {
       return false;
     }
     return true;
@@ -378,25 +398,17 @@ bool GeneratorImpl::EmitBinary(std::ostream& out, ast::BinaryExpression* expr) {
     // cases, bitcast operands to unsigned, then cast result to signed.
     ScopedBitCast outer_int_cast(this, out, target_type,
                                  signed_type_of(target_type));
-    ScopedParen sp(out);
-    {
+    emit_lhs = [&]() {
       ScopedBitCast lhs_uint_cast(this, out, lhs_type,
                                   unsigned_type_of(target_type));
-      if (!EmitExpression(out, expr->lhs())) {
-        return false;
-      }
-    }
-    if (!emit_op()) {
-      return false;
-    }
-    {
+      return EmitExpression(out, expr->lhs());
+    };
+    emit_rhs = [&]() {
       ScopedBitCast rhs_uint_cast(this, out, rhs_type,
                                   unsigned_type_of(target_type));
-      if (!EmitExpression(out, expr->rhs())) {
-        return false;
-      }
-    }
-    return true;
+      return EmitExpression(out, expr->rhs());
+    };
+    return emit_expr();
   }
 
   // Handle left bit shifting a signed value
@@ -407,36 +419,36 @@ bool GeneratorImpl::EmitBinary(std::ostream& out, ast::BinaryExpression* expr) {
     // Shift left: discards top bits, so convert first operand to unsigned
     // first, then convert result back to signed
     ScopedBitCast outer_int_cast(this, out, lhs_type, signed_type_of(lhs_type));
-    ScopedParen sp(out);
-    {
+    emit_lhs = [&]() {
       ScopedBitCast lhs_uint_cast(this, out, lhs_type,
                                   unsigned_type_of(lhs_type));
-      if (!EmitExpression(out, expr->lhs())) {
+      return EmitExpression(out, expr->lhs());
+    };
+    return emit_expr();
+  }
+
+  // Cast packed vector operands in matrix-vector arithmetic expressions to
+  // regular vector types, as they do have these operators defined.
+  if (rhs_type->Is<sem::Matrix>() && IsPackedVector(expr->lhs())) {
+    emit_lhs = [&]() {
+      if (!EmitType(out, lhs_type, "")) {
         return false;
       }
-    }
-    if (!emit_op()) {
-      return false;
-    }
-    if (!EmitExpression(out, expr->rhs())) {
-      return false;
-    }
-    return true;
+      ScopedParen sp(out);
+      return EmitExpression(out, expr->lhs());
+    };
+  }
+  if (lhs_type->Is<sem::Matrix>() && IsPackedVector(expr->rhs())) {
+    emit_rhs = [&]() {
+      if (!EmitType(out, rhs_type, "")) {
+        return false;
+      }
+      ScopedParen sp(out);
+      return EmitExpression(out, expr->rhs());
+    };
   }
 
-  // Emit as usual
-  ScopedParen sp(out);
-  if (!EmitExpression(out, expr->lhs())) {
-    return false;
-  }
-  if (!emit_op()) {
-    return false;
-  }
-  if (!EmitExpression(out, expr->rhs())) {
-    return false;
-  }
-
-  return true;
+  return emit_expr();
 }
 
 bool GeneratorImpl::EmitBreak(ast::BreakStatement*) {
@@ -2701,6 +2713,30 @@ GeneratorImpl::SizeAndAlign GeneratorImpl::MslPackedTypeSizeAndAlign(
   TINT_UNREACHABLE(Writer, diagnostics_)
       << "Unhandled type " << ty->TypeInfo().name;
   return {};
+}
+
+bool GeneratorImpl::IsPackedVector(ast::Expression* expr) {
+  // Check that the type is a vector.
+  if (!TypeOf(expr)->UnwrapRef()->Is<sem::Vector>()) {
+    return false;
+  }
+
+  if (auto* binary = expr->As<ast::BinaryExpression>()) {
+    // The result will be packed if either of the operands are packed.
+    return IsPackedVector(binary->lhs()) || IsPackedVector(binary->rhs());
+  } else if (auto* unary = expr->As<ast::UnaryOpExpression>()) {
+    // The result is packed if the operand is packed.
+    return IsPackedVector(unary->expr());
+  } else if (auto* member = expr->As<ast::MemberAccessorExpression>()) {
+    // The result is packed if this was a host-shareable struct member.
+    auto* str = TypeOf(member->structure())->UnwrapRef()->As<sem::Struct>();
+    if (str && str->IsHostShareable()) {
+      return true;
+    }
+  }
+
+  // In all other cases the result will not be packed.
+  return false;
 }
 
 template <typename F>

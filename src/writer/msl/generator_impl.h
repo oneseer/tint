@@ -343,6 +343,11 @@ class GeneratorImpl : public TextGenerator {
   /// type.
   SizeAndAlign MslPackedTypeSizeAndAlign(const sem::Type* ty);
 
+  /// Checks if an expression is vector type with a `packed_` prefix.
+  /// @param expr the expression to check
+  /// @returns true if the expression represents a packed vector type
+  bool IsPackedVector(ast::Expression* expr);
+
   using StorageClassToString =
       std::unordered_map<ast::StorageClass, std::string>;
 

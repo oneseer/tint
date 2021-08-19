@@ -1,0 +1,43 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct Buffer {
+  /* 0x0000 */ float4x4 tint_symbol;
+  /* 0x0040 */ packed_float4 vector;
+};
+struct NotBuffer {
+  float4x4 tint_symbol;
+  float4 vector;
+};
+
+constant float4x4 tint_symbol = float4x4();
+void cast_required(constant Buffer& uniform_buffer, thread Buffer* const tint_symbol_2) {
+  float4 ua = (tint_symbol * float4(uniform_buffer.vector));
+  float4 ub = (float4(uniform_buffer.vector) * tint_symbol);
+  float4 uc = (tint_symbol * float4((uniform_buffer.vector + float4())));
+  float4 ud = (tint_symbol * float4((float4() * uniform_buffer.vector)));
+  float4 ue = (tint_symbol * float4(-(uniform_buffer.vector)));
+  float4 pa = (tint_symbol * float4((*(tint_symbol_2)).vector));
+  float4 pb = (float4((*(tint_symbol_2)).vector) * tint_symbol);
+  float4 pc = (tint_symbol * float4(((*(tint_symbol_2)).vector + float4())));
+  float4 pd = (tint_symbol * float4((float4() * (*(tint_symbol_2)).vector)));
+  float4 pe = (tint_symbol * float4(-((*(tint_symbol_2)).vector)));
+}
+
+void cast_not_required(constant Buffer& uniform_buffer, thread NotBuffer* const tint_symbol_3) {
+  float4 a = (tint_symbol * (*(tint_symbol_3)).vector);
+  float4 b = ((*(tint_symbol_3)).vector * tint_symbol);
+  float4 c = (tint_symbol * ((*(tint_symbol_3)).vector + float4()));
+  float4 d = (tint_symbol * (float4() * (*(tint_symbol_3)).vector));
+  float4 e = (tint_symbol * -((*(tint_symbol_3)).vector));
+  float4 swizzled = (tint_symbol * uniform_buffer.vector.xyzw);
+}
+
+kernel void tint_symbol_1(constant Buffer& uniform_buffer [[buffer(0)]]) {
+  thread Buffer tint_symbol_4 = {};
+  thread NotBuffer tint_symbol_5 = {};
+  cast_required(uniform_buffer, &(tint_symbol_4));
+  cast_not_required(uniform_buffer, &(tint_symbol_5));
+  return;
+}
+
