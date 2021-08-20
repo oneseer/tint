@@ -1,6 +1,11 @@
 #include <metal_stdlib>
 
 using namespace metal;
+
+inline auto operator*(float4x4 lhs, packed_float4 rhs) {
+  return float4x4(lhs) * float4(rhs);
+}
+
 struct buf0 {
   /* 0x0000 */ float one;
 };
