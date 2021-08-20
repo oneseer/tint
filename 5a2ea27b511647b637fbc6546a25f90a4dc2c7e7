@@ -16,6 +16,24 @@
       "message": "+2, but I\u0027m a bit concerned that there might be other gotchas with these.\n\n(1) Does MSL allow for implicit packed to non-packed vector conversion? Can you assign a packed-vec3 to a vec3, return a packed-vec3 expression in a vec3 function, etc?\n(2) Do all the intrinsic functions work with packed vectors?\n(3) Do all the operators work for packed and non-packed operator types? (e.g. packed-vec3 * vec3)\n\nThis code is also getting a bit complex. I wonder if an alternative solution here might be to add custom operator overloads at the top of the emitted MSL?",
       "revId": "5a2ea27b511647b637fbc6546a25f90a4dc2c7e7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb88de84_b66c3b47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-20T15:47:40Z",
+      "side": 1,
+      "message": "Yes to all the listed concerns (I just tested to be sure). The only thing that doesn\u0027t work is matrix-vector arithmetic, and it\u0027s possible that is actually an MSL bug (unclear from the spec).\n\nI did consider the operator overload solution before going this route, and was on the fence about which I preferred. It works fine, although if we want to only generate them when necessary we\u0027d still need to have the slightly awkward `IsPackedVector()` check. I suppose that part doesn\u0027t really matter though - we can just always generate the operator overload if we see a matrix-vector product, and sometimes it won\u0027t be used. Also, I /think/ we don\u0027t actually need to generate packed_vec{2,4} types - these vector widths have the same alignment and size in MSL and WGSL already.\n\nI\u0027ll put up a couple of patches to do that instead and see if it looks better. Thanks for the feedback.",
+      "parentUuid": "a16a81b7_02559e00",
+      "revId": "5a2ea27b511647b637fbc6546a25f90a4dc2c7e7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
