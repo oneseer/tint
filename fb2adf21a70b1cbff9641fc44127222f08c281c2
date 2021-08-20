@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e57d797_a4d23265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-20T19:55:18Z",
+      "side": 1,
+      "message": "LMK if this is preferable to https://dawn-review.googlesource.com/c/tint/+/62401.",
+      "revId": "fb2adf21a70b1cbff9641fc44127222f08c281c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
