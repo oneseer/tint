@@ -195,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7987503_b59cc778",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2021-08-20T18:26:38Z",
+      "side": 1,
+      "message": "The assertion is fine, but that assertion can fail, which is not OK. Approximately, we write assertions to catch our mistakes. Here, the mistake is that we have forgotten to handle the case where the vector is empty. So we need to handle that case here, and not remove the assertion.",
+      "parentUuid": "ef4f60ca_c135facd",
+      "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c2dab88_33755b35",
         "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
         "patchSetId": 7
