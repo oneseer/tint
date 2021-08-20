@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "680c38e1_1f7530d3",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-20T08:10:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d589fb_bf49c65b",
+      "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1700ae02_c363cbca",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-18T21:53:13Z",
       "side": 1,
       "message": "Can we just return pos - 1 here. I think it is OK if we end up returning the last character of the wgsl_code.",
+      "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "618610c2_34d535f0",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-20T08:10:15Z",
+      "side": 1,
+      "message": "Yes, I forgot to add the condition ```open_bracket_count \u003e\u003d 1```, because the goal of this check was to ensure that a right bracket was found.",
+      "parentUuid": "1700ae02_c363cbca",
       "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d48cc75_c1ae2808",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-20T08:10:15Z",
+      "side": 1,
+      "message": "I don\u0027t think I will need it here, but in some previous version, I was using them to capture the return value of the function.",
+      "parentUuid": "c1f18422_a76793e4",
+      "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1336d6b_b3b9800a",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-08-18T21:53:13Z",
       "side": 1,
       "message": "Hopefully we can remove this and just allow right_bracket_pos to potentially be the last character in wgsl_code.",
+      "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e4ed11_d125be63",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-20T08:10:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1336d6b_b3b9800a",
       "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -103,6 +175,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4f60ca_c135facd",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-20T08:10:15Z",
+      "side": 1,
+      "message": "There is an assertion inside ```GetRandomElement``` so I think that should handle this case. Or do you suggest removing the assertion altogether and use one of the above approaches to handle empty ```semicolon_position``` ?",
+      "parentUuid": "e94f2837_4652d29e",
+      "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c2dab88_33755b35",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-08-18T21:53:13Z",
       "side": 1,
       "message": "Rogue spaces.",
+      "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef0de09_e8f0f889",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-08-20T08:10:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c2dab88_33755b35",
       "revId": "d465a09f2eed7ec5fea2bae117a2c8149eeca65d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
