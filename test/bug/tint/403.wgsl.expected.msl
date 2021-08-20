@@ -1,6 +1,11 @@
 #include <metal_stdlib>
 
 using namespace metal;
+
+inline auto operator*(float2x2 lhs, packed_float2 rhs) {
+  return float2x2(lhs) * float2(rhs);
+}
+
 struct vertexUniformBuffer1 {
   /* 0x0000 */ float2x2 transform1;
 };

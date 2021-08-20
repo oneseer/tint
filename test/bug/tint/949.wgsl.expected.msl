@@ -1,6 +1,11 @@
 #include <metal_stdlib>
 
 using namespace metal;
+
+inline auto operator*(float3x3 lhs, packed_float3 rhs) {
+  return float3x3(lhs) * float3(rhs);
+}
+
 struct lightingInfo {
   float3 diffuse;
   float3 specular;

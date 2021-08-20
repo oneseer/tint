@@ -1,6 +1,11 @@
 #include <metal_stdlib>
 
 using namespace metal;
+
+inline auto operator*(float3x4 lhs, packed_float3 rhs) {
+  return float3x4(lhs) * float3(rhs);
+}
+
 struct tint_padded_array_element {
   /* 0x0000 */ int el;
   /* 0x0004 */ int8_t tint_pad[12];

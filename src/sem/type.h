@@ -18,6 +18,7 @@
 #include <string>
 
 #include "src/sem/node.h"
+#include "src/utils/hash.h"
 
 namespace tint {
 
@@ -114,5 +115,24 @@ class Type : public Castable<Type, Node> {
 
 }  // namespace sem
 }  // namespace tint
+
+namespace std {
+
+/// Custom std::hash specialization for `std::pair<sem::Type*, sem::Type*>` so
+/// that type pairs can be used as keys for std::unordered_map and
+/// std::unordered_set.
+template <>
+class hash<std::pair<const tint::sem::Type*, const tint::sem::Type*>> {
+ public:
+  /// @param type_pair the type pair to create a hash for
+  /// @return the hash value
+  inline std::size_t operator()(
+      const std::pair<const tint::sem::Type*, const tint::sem::Type*>&
+          type_pair) const {
+    return tint::utils::Hash(type_pair.first, type_pair.second);
+  }
+};
+
+}  // namespace std
 
 #endif  // SRC_SEM_TYPE_H_

@@ -424,6 +424,52 @@ bool GeneratorImpl::EmitBinary(std::ostream& out, ast::BinaryExpression* expr) {
     return true;
   }
 
+  if ((lhs_type->Is<sem::Matrix>() && rhs_type->Is<sem::Vector>()) ||
+      (lhs_type->Is<sem::Vector>() && rhs_type->Is<sem::Matrix>())) {
+    // Overload operators for matrix-vector arithmetic where the vector operand
+    // is packed, as these overloads to not exist in the metal namespace.
+    if (!utils::GetOrCreate(matrix_vector_overloads_, {lhs_type, rhs_type},
+                            [&]() {
+                              // e.g.:
+                              // inline auto operator*(float4x4 lhs,
+                              //                       packed_float4 rhs) {
+                              //   return float4x4(lhs) * float4(rhs);
+                              // }
+                              TextBuffer b;
+                              TINT_DEFER(helpers_.Append(b));
+                              {
+                                auto decl = line(&b);
+                                decl << "inline auto operator*(";
+                                if (!EmitPackedType(decl, lhs_type, "")) {
+                                  return false;
+                                }
+                                decl << " lhs, ";
+                                if (!EmitPackedType(decl, rhs_type, "")) {
+                                  return false;
+                                }
+                                decl << " rhs) {";
+                              }
+                              {
+                                ScopedIndent si(&b);
+                                auto ret = line(&b);
+                                ret << "return ";
+                                if (!EmitType(ret, lhs_type, "")) {
+                                  return false;
+                                }
+                                ret << "(lhs) * ";
+                                if (!EmitType(ret, rhs_type, "")) {
+                                  return false;
+                                }
+                                ret << "(rhs);";
+                              }
+                              line(&b) << "}";
+                              line(&b);
+                              return true;
+                            })) {
+      return false;
+    }
+  }
+
   // Emit as usual
   ScopedParen sp(out);
   if (!EmitExpression(out, expr->lhs())) {
