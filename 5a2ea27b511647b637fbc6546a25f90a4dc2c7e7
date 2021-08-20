@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16a81b7_02559e00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-20T12:56:13Z",
+      "side": 1,
+      "message": "+2, but I\u0027m a bit concerned that there might be other gotchas with these.\n\n(1) Does MSL allow for implicit packed to non-packed vector conversion? Can you assign a packed-vec3 to a vec3, return a packed-vec3 expression in a vec3 function, etc?\n(2) Do all the intrinsic functions work with packed vectors?\n(3) Do all the operators work for packed and non-packed operator types? (e.g. packed-vec3 * vec3)\n\nThis code is also getting a bit complex. I wonder if an alternative solution here might be to add custom operator overloads at the top of the emitted MSL?",
+      "revId": "5a2ea27b511647b637fbc6546a25f90a4dc2c7e7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
