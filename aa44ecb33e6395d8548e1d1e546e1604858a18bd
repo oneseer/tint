@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cd3c2ded_34405eb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-20T22:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e44de716_2a3977e3",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "707a6618_449dd19c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -81,6 +105,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2cf01b_3c5a58fc",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/change_binary_expression_operators.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-20T22:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e13cd63_4ac6674a",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 56
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70e56c3e_8c351790",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-08-18T18:43:34Z",
       "side": 1,
       "message": "Better to use `std::vector::empty`.",
+      "range": {
+        "startLine": 67,
+        "startChar": 25,
+        "endLine": 67,
+        "endChar": 29
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d7e7c3_4882e82c",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/change_binary_expression_operators.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-20T22:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70e56c3e_8c351790",
       "range": {
         "startLine": 67,
         "startChar": 25,
@@ -127,6 +199,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "228359c6_b3c49c22",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-20T22:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30b4598c_9ff438b8",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48dbe519_83e7d389",
@@ -140,6 +236,30 @@
       "writtenOn": "2021-08-18T18:43:34Z",
       "side": 1,
       "message": "Same here. Might be better to turn these into assertions. We can always turn them back into an `if` if they can be nulls.",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 54
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1574354_2b0435bd",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-20T22:53:02Z",
+      "side": 1,
+      "message": "Done. I checked the source code and there are already tests asserting them to be not null. Should be safe to just remove it completely.",
+      "parentUuid": "48dbe519_83e7d389",
       "range": {
         "startLine": 68,
         "startChar": 2,
@@ -173,6 +293,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d89e92a_54070cf8",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-20T22:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b41463a1_82fc2225",
+      "range": {
+        "startLine": 128,
+        "startChar": 43,
+        "endLine": 128,
+        "endChar": 47
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7d077ca_21fef2b4",
@@ -186,6 +330,30 @@
       "writtenOn": "2021-08-18T18:43:34Z",
       "side": 1,
       "message": "What if rhs is a matrix?",
+      "range": {
+        "startLine": 144,
+        "startChar": 6,
+        "endLine": 144,
+        "endChar": 33
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb9e79c_ddb70e35",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-20T22:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7d077ca_21fef2b4",
       "range": {
         "startLine": 144,
         "startChar": 6,
@@ -219,6 +387,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "235e8c1e_0d5f8bd2",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-20T22:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca104151_f3beba65",
+      "range": {
+        "startLine": 150,
+        "startChar": 42,
+        "endLine": 150,
+        "endChar": 70
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "761b0154_1ed73dad",
@@ -232,6 +424,30 @@
       "writtenOn": "2021-08-18T18:43:34Z",
       "side": 1,
       "message": "Reversed comments - the first one is subtraction.",
+      "range": {
+        "startLine": 154,
+        "startChar": 49,
+        "endLine": 154,
+        "endChar": 57
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6fbae9_66873108",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-20T22:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "761b0154_1ed73dad",
       "range": {
         "startLine": 154,
         "startChar": 49,
@@ -265,6 +481,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac66561a_53a37cf5",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-20T22:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60cc0378_7a9a7fbe",
+      "range": {
+        "startLine": 155,
+        "startChar": 41,
+        "endLine": 155,
+        "endChar": 52
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e2ac106_23276835",
@@ -282,6 +522,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b718a30c_e5cf17fd",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-20T22:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2ac106_23276835",
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc11dff6_655fb65a",
@@ -295,6 +553,24 @@
       "writtenOn": "2021-08-18T18:43:34Z",
       "side": 1,
       "message": "👍",
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a57620_ea8d700b",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-20T22:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc11dff6_655fb65a",
       "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -322,6 +598,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a665970_0df8a8f4",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-20T22:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d76b3b6_853f2e59",
+      "range": {
+        "startLine": 183,
+        "startChar": 23,
+        "endLine": 183,
+        "endChar": 54
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82213eed_1c6b0337",
@@ -335,6 +635,30 @@
       "writtenOn": "2021-08-18T18:43:34Z",
       "side": 1,
       "message": "It\u0027s OK to leave the `const\u0026` out since BinaryOp is an enum (i.e. copying it is the same as copying an int).",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 11
+      },
+      "revId": "aa44ecb33e6395d8548e1d1e546e1604858a18bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba62d76_dccfb902",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/change_binary_expression_operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002806
+      },
+      "writtenOn": "2021-08-20T22:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82213eed_1c6b0337",
       "range": {
         "startLine": 86,
         "startChar": 6,
