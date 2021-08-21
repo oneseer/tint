@@ -16,6 +16,24 @@
       "message": "It\u0027d be nice if `WrapInStatement()` could just automatically only add the `ignore()` if the call expression was non-void (avoiding many of those test changes), but I guess it doesn\u0027t have the semantic info yet so can\u0027t make that distinction.",
       "revId": "8847ac73e3d1e6214d7e1ffca821989732d7c367",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc12572_7dc22982",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-21T08:47:37Z",
+      "side": 1,
+      "message": "Ack. It could probably be done by looking up the function in the AST module, and inspecting the declared return type, but that would be a bit too much magic for my liking, and a larger change than is necessary to fix this specific issue. We have to be careful about reducing the amount of risk when cherry-picking changes to the release branches.",
+      "parentUuid": "ab4dae6c_2ab3362c",
+      "revId": "8847ac73e3d1e6214d7e1ffca821989732d7c367",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
