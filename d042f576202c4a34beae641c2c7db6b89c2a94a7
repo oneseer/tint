@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f50c600_85e101e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-21T09:19:19Z",
+      "side": 1,
+      "message": "Please can we have this test case added?",
+      "range": {
+        "startLine": 12,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "d042f576202c4a34beae641c2c7db6b89c2a94a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d598f6_468e0162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-21T09:19:19Z",
+      "side": 1,
+      "message": "I think I prefer this approach. I\u0027ve added some suggestions.",
+      "revId": "d042f576202c4a34beae641c2c7db6b89c2a94a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8975273_b5f9b2b9",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-21T09:19:19Z",
+      "side": 1,
+      "message": "You could simplify this down by emitting a two templated functions:\n\n  template\u003ctypename T, int N, int M\u003e\n  inline auto operator*(packed_vec\u003cT, M\u003e lhs, matrix\u003cT, N, M\u003e rhs) {\n    return vec\u003cT, M\u003e(lhs) * rhs;\n  }\n  template\u003ctypename T, int N, int M\u003e\n  inline auto operator*(matrix\u003cT, N, M\u003e lhs, packed_vec\u003cT, N\u003e rhs) {\n    return lhs * vec\u003cT, N\u003e(rhs);\n  }\n  \nIt might be nicer to emit this the first time we emit a packed vector, instead of any matrix \u003c-\u003e vector multiply, as the former is _probably_ rarer than the latter.",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 75
+      },
+      "revId": "d042f576202c4a34beae641c2c7db6b89c2a94a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92dfc57b_06b0b1ab",
+        "filename": "test/bug/tint/1088.spvasm.expected.msl",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-21T09:19:19Z",
+      "side": 1,
+      "message": "I\u0027m curious to know why this used to compile. Is MSL just missing *some* overloads?!",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "d042f576202c4a34beae641c2c7db6b89c2a94a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
