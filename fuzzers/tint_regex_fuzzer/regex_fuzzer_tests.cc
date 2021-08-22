@@ -517,6 +517,163 @@ TEST(TestInsertReturn, TestMissingSemicolon) {
   ASSERT_EQ(expected_wgsl_code, wgsl_code);
 }
 
+TEST(TestInsertReturn, TestGetLoopPositionsFunction) {
+  std::string wgsl_code =
+      R"(fn clamp_0acf8f() {
+          var res: vec2<f32> = clamp(vec2<f32>(), vec2<f32>(), vec2<f32>())
+        }
+        [[stage(vertex)]]
+        fn vertex_main() -> [[builtin(position)]] vec4<f32> {
+          clamp_0acf8f();
+          var foo_1: i32 = 3;
+          return vec4<f32>();
+        }
+        for (var i: i32 = 0; i < 10; i = i + 1) {
+          var a: i32 = 1;
+        }
+        [[stage(fragment)]]
+        fn fragment_main() {
+          clamp_0acf8f();
+        }
+        [[stage(compute), workgroup_size(1)]]
+        fn compute_main() {
+          var<private> foo: f32 = 0.0;
+          var foo_2: i32 = 10;
+          clamp_0acf8f();
+        }
+        fn vert_main() -> [[builtin(position)]] vec4<f32> {
+          clamp_0acf8f()
+          var foo_1: i32 = 3
+          return vec4<f32>()
+        }
+        for (var i: i32 = 0; i < 10; i = i + 1) {
+          var a: i32 = 1;
+        }
+        foo_1 = 5 + 7;
+        var foo_3 : i32 = -20;)";
+
+  std::vector<size_t> function_positions = GetLoopPositions(wgsl_code);
+  std::vector<size_t> expected_positions = {338, 850};
+  ASSERT_EQ(expected_positions, function_positions);
+}
+
+TEST(TestInsertReturn, TestInsertBreakStatementMissingSemicolon) {
+  std::string wgsl_code =
+      R"(fn clamp_0acf8f() {
+          var res: vec2<f32> = clamp(vec2<f32>(), vec2<f32>(), vec2<f32>())
+        }
+        [[stage(vertex)]]
+        fn vertex_main() -> [[builtin(position)]] vec4<f32> {
+          clamp_0acf8f();
+          var foo_1: i32 = 3;
+          return vec4<f32>();
+        }
+        for (var i: i32 = 0; i < 10; i = i + 1) {
+          var a: i32 = 1
+        }
+        [[stage(fragment)]]
+        fn fragment_main() {
+          clamp_0acf8f();
+        }
+        [[stage(compute), workgroup_size(1)]]
+        fn compute_main() {
+          var<private> foo: f32 = 0.0;
+          var foo_2: i32 = 10;
+          clamp_0acf8f();
+        }
+        fn vert_main() -> [[builtin(position)]] vec4<f32> {
+          clamp_0acf8f()
+          var foo_1: i32 = 3
+          return vec4<f32>()
+        }
+        for (var i: i32 = 0; i < 10; i = i + 1) {
+          var a: i32 = 1
+        }
+        foo_1 = 5 + 7;
+        var foo_3 : i32 = -20;)";
+
+  std::mt19937 generator(0);
+  InsertBreakStatement(wgsl_code, generator);
+  // No semicolon inside the for loops so wgsl_code
+  // should remain unchanged.
+  ASSERT_EQ(wgsl_code, wgsl_code);
+}
+
+TEST(TestInsertReturn, TestInsertBreakStatement) {
+  std::string wgsl_code =
+      R"(fn clamp_0acf8f() {
+          var res: vec2<f32> = clamp(vec2<f32>(), vec2<f32>(), vec2<f32>())
+        }
+        [[stage(vertex)]]
+        fn vertex_main() -> [[builtin(position)]] vec4<f32> {
+          clamp_0acf8f();
+          var foo_1: i32 = 3;
+          return vec4<f32>();
+        }
+        for (var i: i32 = 0; i < 10; i = i + 1) {
+          var a: i32 = 1;
+        }
+        [[stage(fragment)]]
+        fn fragment_main() {
+          clamp_0acf8f();
+        }
+        [[stage(compute), workgroup_size(1)]]
+        fn compute_main() {
+          var<private> foo: f32 = 0.0;
+          var foo_2: i32 = 10;
+          clamp_0acf8f();
+        }
+        fn vert_main() -> [[builtin(position)]] vec4<f32> {
+          clamp_0acf8f()
+          var foo_1: i32 = 3
+          return vec4<f32>()
+        }
+        for (var i: i32 = 0; i < 10; i = i + 1) {
+          var a: i32 = 1;
+        }
+        foo_1 = 5 + 7;
+        var foo_3 : i32 = -20;)";
+
+  // Constant seed ensures that the same loop(the second one)
+  // will always be selected.
+  std::mt19937 generator(0);
+  InsertBreakStatement(wgsl_code, generator);
+
+  std::string expected_wgsl_code =
+      R"(fn clamp_0acf8f() {
+          var res: vec2<f32> = clamp(vec2<f32>(), vec2<f32>(), vec2<f32>())
+        }
+        [[stage(vertex)]]
+        fn vertex_main() -> [[builtin(position)]] vec4<f32> {
+          clamp_0acf8f();
+          var foo_1: i32 = 3;
+          return vec4<f32>();
+        }
+        for (var i: i32 = 0; i < 10; i = i + 1) {
+          var a: i32 = 1;
+        }
+        [[stage(fragment)]]
+        fn fragment_main() {
+          clamp_0acf8f();
+        }
+        [[stage(compute), workgroup_size(1)]]
+        fn compute_main() {
+          var<private> foo: f32 = 0.0;
+          var foo_2: i32 = 10;
+          clamp_0acf8f();
+        }
+        fn vert_main() -> [[builtin(position)]] vec4<f32> {
+          clamp_0acf8f()
+          var foo_1: i32 = 3
+          return vec4<f32>()
+        }
+        for (var i: i32 = 0; i < 10; i = i + 1) {
+          var a: i32 = 1;break;
+        }
+        foo_1 = 5 + 7;
+        var foo_3 : i32 = -20;)";
+  ASSERT_EQ(expected_wgsl_code, wgsl_code);
+}
 }  // namespace
 }  // namespace regex_fuzzer
 }  // namespace fuzzers
