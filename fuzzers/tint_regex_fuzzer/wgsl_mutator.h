@@ -57,12 +57,21 @@ std::vector<std::pair<size_t, size_t>> GetIntLiterals(
 /// bracket.
 size_t FindClosingBracket(size_t opening_bracket_pos,
                           const std::string& wgsl_code);
+
 /// Returns the starting_position of the function bodies
 /// @param wgsl_code - the WGSL-like string where the functions will be
 /// searched.
 /// @return a vector with the starting position of the function bodies in
 /// wgsl_code.
 std::vector<size_t> GetFunctionBodyPositions(const std::string& wgsl_code);
+
+/// Returns the starting_position of the body of all the loops
+/// in a WGSL-like string.
+/// @param wgsl_code - the WGSL-like string where the loops will be
+/// searched.
+/// @return a vector with the starting position of the loops' bodies in
+/// wgsl_code.
+std::vector<size_t> GetLoopPositions(const std::string& wgsl_code);
 
 /// Given 4 indices, idx1, idx2, idx3 and idx4 it swaps the regions
 /// in the interval (idx1, idx2] with the region in the interval (idx3, idx4]
@@ -174,6 +183,14 @@ bool ReplaceRandomIntLiteral(std::string& wgsl_code, std::mt19937& generator);
 /// @param generator - the random number generator.
 /// @return true if the mutation was succesful or false otherwise.
 bool InsertReturnStatement(std::string& wgsl_code, std::mt19937& generator);
+
+/// Inserts a break statement in a randomly chosen loop of a
+/// WGSL-like string.
+/// @param wgsl_code - WGSL-like string that will be mutated.
+/// @param generator - the random number generator.
+/// @return true if the mutation was succesful or false otherwise.
+bool InsertBreakStatement(std::string& wgsl_code, std::mt19937& generator);
+
 }  // namespace regex_fuzzer
 }  // namespace fuzzers
 }  // namespace tint

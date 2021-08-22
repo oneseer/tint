@@ -38,6 +38,7 @@ enum class MutationKind {
   kReplaceIdentifier,
   kReplaceLiteral,
   kInsertReturnStatement,
+  kInsertBreakStatement,
   kNumMutationKinds
 };
 
@@ -95,6 +96,12 @@ extern "C" size_t LLVMFuzzerCustomMutator(uint8_t* data,
 
     case MutationKind::kInsertReturnStatement:
       if (!InsertReturnStatement(wgsl_code, generator)) {
+        return 0;
+      }
+      break;
+
+    case MutationKind::kInsertBreakStatement:
+      if (!InsertBreakStatement(wgsl_code, generator)) {
         return 0;
       }
       break;

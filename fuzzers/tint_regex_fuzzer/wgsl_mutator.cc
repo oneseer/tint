@@ -173,6 +173,59 @@ bool InsertReturnStatement(std::string& wgsl_code, std::mt19937& generator) {
   return true;
 }
 
+std::vector<size_t> GetLoopPositions(const std::string& wgsl_code) {
+  // Finds the positions of the opening brackets
+  // of all the loops in a WGSL-like string.
+  std::regex loop_regex("for.*?\\s+\\{");
+  std::smatch match;
+  std::vector<size_t> result;
+
+  auto search_start(wgsl_code.cbegin());
+  std::string prefix = "";
+
+  while (std::regex_search(search_start, wgsl_code.cend(), match, loop_regex)) {
+    result.push_back(
+        static_cast<size_t>(match.suffix().first - wgsl_code.cbegin() - 1L));
+    search_start = match.suffix().first;
+  }
+  return result;
+}
+
+bool InsertBreakStatement(std::string& wgsl_code, std::mt19937& generator) {
+  std::vector<size_t> loop_positions = GetLoopPositions(wgsl_code);
+
+  // No loop was found in wgsl_code.
+  if (loop_positions.empty()) {
+    return false;
+  }
+
+  // Pick a random loop's opening bracket, find the corresponding closing
+  // bracket, and find a semi-colon within the loop's body.
+  size_t left_bracket_pos = GetRandomElement(loop_positions, generator);
+
+  size_t right_bracket_pos = FindClosingBracket(left_bracket_pos, wgsl_code);
+
+  if (right_bracket_pos == 0) {
+    return false;
+  }
+
+  std::vector<size_t> semicolon_positions;
+  for (size_t pos = wgsl_code.find(";", left_bracket_pos + 1);
+       pos < right_bracket_pos; pos = wgsl_code.find(";", pos + 1)) {
+    semicolon_positions.push_back(pos);
+  }
+
+  if (semicolon_positions.empty()) {
+    return false;
+  }
+
+  size_t semicolon_position = GetRandomElement(semicolon_positions, generator);
+
+  // Insert the break statement immediately after the semicolon.
+  wgsl_code.insert(semicolon_position + 1, "break;");
+  return true;
+}
+
 void SwapIntervals(size_t idx1,
                    size_t reg1_len,
                    size_t idx2,
