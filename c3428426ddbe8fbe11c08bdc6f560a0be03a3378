@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "31cc79fb_dc21ccfb",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-23T19:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b2c2367_b7e45978",
+      "range": {
+        "startLine": 2637,
+        "startChar": 0,
+        "endLine": 2637,
+        "endChar": 80
+      },
+      "revId": "c3428426ddbe8fbe11c08bdc6f560a0be03a3378",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aba5ae56_fae6d0f5",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-23T19:38:48Z",
       "side": 1,
       "message": "nit: This method name seems a bit off now.",
+      "range": {
+        "startLine": 2638,
+        "startChar": 43,
+        "endLine": 2638,
+        "endChar": 68
+      },
+      "revId": "c3428426ddbe8fbe11c08bdc6f560a0be03a3378",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "519b46f8_fabae39b",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2638,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-23T19:58:20Z",
+      "side": 1,
+      "message": "I agree, but I can\u0027t seem to conjure up anything better right now and it\u0027s at least consistent with `EmitPackedType()`. I\u0027m stuck on terrible things like \"MslOutermostBufferMemberTypeSizeAndAlign\".",
+      "parentUuid": "aba5ae56_fae6d0f5",
       "range": {
         "startLine": 2638,
         "startChar": 43,
