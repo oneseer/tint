@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "541366a5_1e154696",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-23T19:22:45Z",
+      "side": 1,
+      "message": "Not strictly necessary, but reduces the number of places where we need to generate those matrix-packed_vector operator overloads in the next patch.",
+      "revId": "c3428426ddbe8fbe11c08bdc6f560a0be03a3378",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
