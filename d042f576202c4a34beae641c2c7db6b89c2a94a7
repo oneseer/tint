@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bb7941b4_3e3a18c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-23T19:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f50c600_85e101e0",
+      "range": {
+        "startLine": 12,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "d042f576202c4a34beae641c2c7db6b89c2a94a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d8d598f6_468e0162",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe770d1d_1241523c",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-23T19:21:12Z",
+      "side": 1,
+      "message": "Good shout. I always forget we\u0027re generating a language that has proper generics.\n\nI\u0027ve added another CL to this chain that only generates packed vectors for 3-element vectors, which further reduces the places where we actually generate these overloads.",
+      "parentUuid": "d8975273_b5f9b2b9",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 75
+      },
+      "revId": "d042f576202c4a34beae641c2c7db6b89c2a94a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92dfc57b_06b0b1ab",
         "filename": "test/bug/tint/1088.spvasm.expected.msl",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2021-08-21T09:19:19Z",
       "side": 1,
       "message": "I\u0027m curious to know why this used to compile. Is MSL just missing *some* overloads?!",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "d042f576202c4a34beae641c2c7db6b89c2a94a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb9e230_76fdd2d6",
+        "filename": "test/bug/tint/1088.spvasm.expected.msl",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-23T19:21:12Z",
+      "side": 1,
+      "message": "It\u0027s missing all of the matrix-packed_vector product overloads. This patch isn\u0027t checking whether the vector is packed or not so sometimes adds this operator overload for cases where it wasn\u0027t needed, which is what happened here.\n\nThis is gone now that I\u0027m generating the overloads when we emit the packed vector type instead.",
+      "parentUuid": "92dfc57b_06b0b1ab",
       "range": {
         "startLine": 4,
         "startChar": 0,
