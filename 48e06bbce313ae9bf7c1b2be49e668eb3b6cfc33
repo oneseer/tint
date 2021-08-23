@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb8bc68d_63fa0500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-23T20:32:02Z",
+      "side": 1,
+      "message": "Looks fine with a nit.\n\nI\u0027ll note that this is only correct if we do indeed continue to disallow leading zeros on integer literals.\n\nAs you mention, we can\u0027t do the same sort of optimization for float literals (which we attempt to tokenize first), so in practice we\u0027ll still have this performance issue for pathological cases.",
+      "revId": "48e06bbce313ae9bf7c1b2be49e668eb3b6cfc33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38bb246_b6dabf0e",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-23T20:32:02Z",
+      "side": 1,
+      "message": "Nit: Might be worth doing the same i32 vs u32 error message split like you\u0027ve done with hex literals. Currently this code leads to slightly confusing error messages like this:\n\n  ../../foo.wgsl:39:11 error: u32 (-10000000000) too large\n    var x \u003d -10000000000;\n    \nAlso, I don\u0027t think there\u0027s test coverage for this new error?",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 79
+      },
+      "revId": "48e06bbce313ae9bf7c1b2be49e668eb3b6cfc33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
