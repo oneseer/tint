@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "404f583f_92e11398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-24T21:36:34Z",
+      "side": 1,
+      "message": "+1 to this. Might be worth clarifying the spec before attempting to make optimizations in this area.",
+      "parentUuid": "eb8bc68d_63fa0500",
+      "revId": "48e06bbce313ae9bf7c1b2be49e668eb3b6cfc33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f38bb246_b6dabf0e",
