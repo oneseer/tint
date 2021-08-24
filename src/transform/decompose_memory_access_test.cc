@@ -1237,6 +1237,7 @@ fn main() {
   atomicStore(&sb.a, 123);
   ignore(atomicLoad(&sb.a));
   ignore(atomicAdd(&sb.a, 123));
+  ignore(atomicSub(&sb.a, 123));
   ignore(atomicMax(&sb.a, 123));
   ignore(atomicMin(&sb.a, 123));
   ignore(atomicAnd(&sb.a, 123));
@@ -1248,6 +1249,7 @@ fn main() {
   atomicStore(&sb.b, 123u);
   ignore(atomicLoad(&sb.b));
   ignore(atomicAdd(&sb.b, 123u));
+  ignore(atomicSub(&sb.b, 123u));
   ignore(atomicMax(&sb.b, 123u));
   ignore(atomicMin(&sb.b, 123u));
   ignore(atomicAnd(&sb.b, 123u));
@@ -1373,6 +1375,7 @@ fn main() {
   atomicStore(&(w.a), 123);
   ignore(atomicLoad(&(w.a)));
   ignore(atomicAdd(&(w.a), 123));
+  ignore(atomicSub(&(w.a), 123));
   ignore(atomicMax(&(w.a), 123));
   ignore(atomicMin(&(w.a), 123));
   ignore(atomicAnd(&(w.a), 123));
@@ -1383,6 +1386,7 @@ fn main() {
   atomicStore(&(w.b), 123u);
   ignore(atomicLoad(&(w.b)));
   ignore(atomicAdd(&(w.b), 123u));
+  ignore(atomicSub(&(w.b), 123u));
   ignore(atomicMax(&(w.b), 123u));
   ignore(atomicMin(&(w.b), 123u));
   ignore(atomicAnd(&(w.b), 123u));
