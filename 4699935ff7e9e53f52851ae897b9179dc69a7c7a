@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60df70d6_a6c049e5",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-24T22:49:46Z",
+      "side": 1,
+      "message": "Happy to do this with a transform if you\u0027d prefer.",
+      "range": {
+        "startLine": 935,
+        "startChar": 0,
+        "endLine": 941,
+        "endChar": 7
+      },
+      "revId": "4699935ff7e9e53f52851ae897b9179dc69a7c7a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
