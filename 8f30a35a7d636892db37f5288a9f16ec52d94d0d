@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61fa1bd_f9900909",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-08-24T09:54:55Z",
+      "side": 1,
+      "message": "LGTM, although I\u0027m not sure I need to be an OWNER",
+      "revId": "8f30a35a7d636892db37f5288a9f16ec52d94d0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
