@@ -22,6 +22,30 @@
       },
       "revId": "91aba51253b87d5b2efec66014c1401c5ac9a0f8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14d2306_53a4df71",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-08-26T14:48:51Z",
+      "side": 1,
+      "message": "We already parenthesize binary expressions, so for this:\n  let a \u003d 3;\n  let b \u003d 2;\n  let x \u003d atomicSub(\u0026w, a + b);\n\nWe generate this:\n  InterlockedAdd(w, -(3 + 2), atomic_result_1);\n  \nI don\u0027t /think/ there\u0027s anywhere else we need additional parenthesis.",
+      "parentUuid": "eb8a3844_d0ca2e6e",
+      "range": {
+        "startLine": 1147,
+        "startChar": 10,
+        "endLine": 1147,
+        "endChar": 21
+      },
+      "revId": "91aba51253b87d5b2efec66014c1401c5ac9a0f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
