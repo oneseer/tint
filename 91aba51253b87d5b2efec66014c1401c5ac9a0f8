@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8a3844_d0ca2e6e",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-08-26T14:01:04Z",
+      "side": 1,
+      "message": "I think you need parenthesis here. Consider the expression `a+b` for arg.",
+      "range": {
+        "startLine": 1147,
+        "startChar": 10,
+        "endLine": 1147,
+        "endChar": 21
+      },
+      "revId": "91aba51253b87d5b2efec66014c1401c5ac9a0f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
