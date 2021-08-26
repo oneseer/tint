@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a70edea_92442cc2",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-08-26T19:28:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dd94d294_4da78b8b",
+      "range": {
+        "startLine": 567,
+        "startChar": 10,
+        "endLine": 567,
+        "endChar": 27
+      },
+      "revId": "80ad4dcf86698e3a83a1f1f11f12540c46e205ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f55fcfa_3659b35c",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-24T21:36:34Z",
       "side": 1,
       "message": "The literal does not have a \u0027u\u0027 suffix, so I\u0027m confused why the error states that this is \u0027u32\u0027.\n\nI also think that something like \u002710000000000 overflows i32\u0027 is a clearer error message which works for sign / type.",
+      "range": {
+        "startLine": 343,
+        "startChar": 25,
+        "endLine": 343,
+        "endChar": 52
+      },
+      "revId": "80ad4dcf86698e3a83a1f1f11f12540c46e205ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e0aee2_a48d5638",
+        "filename": "src/reader/wgsl/lexer_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-08-26T19:28:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f55fcfa_3659b35c",
       "range": {
         "startLine": 343,
         "startChar": 25,
