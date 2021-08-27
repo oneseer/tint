@@ -12,8 +12,8 @@ vars = {
   'googletest_revision': '5c8ca58edfb304b2dd5e6061f83387470826dd87',
   'gpuweb_cts_revision': '177a4faf0a7ce6f8c64b42a715c634e363912a74',
   'protobuf_revision': 'fde7cf7358ec7cd69e8db9be4f1fa6a5c431386a',
-  'spirv_headers_revision': '1d4e3a7e3a04ba205ed8cb1485f7cb7369bec609',
-  'spirv_tools_revision': '640b17b5fbc65f2aed9106ad96ba40c51fa20195',
+  'spirv_headers_revision': '449bc986ba6f4c5e10e32828783f9daef2a77644',
+  'spirv_tools_revision': 'ee30773650eca50b1cd3c913babcc2b50d7b91fd',
   'testing_revision': '2691851e49de541c3fe42fa8692ddcdee938162f',
 }
 
