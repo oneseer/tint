@@ -52,6 +52,24 @@
       "parentUuid": "31eaf52b_757d25c3",
       "revId": "1c6d7e4d02f83f8ff80ccc37b3533e1348676dbb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073fcc66_c633f854",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-27T16:51:01Z",
+      "side": 1,
+      "message": "Interestingly, that token grammar does not allow  -0\nBut Tint accepts that.\n\nI\u0027m undecided which whether the spec should be fixed.\n\nI filed https://github.com/gpuweb/gpuweb/issues/2071 to track it.",
+      "parentUuid": "60f13bbd_e41bf30e",
+      "revId": "1c6d7e4d02f83f8ff80ccc37b3533e1348676dbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
