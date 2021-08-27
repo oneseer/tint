@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d52b10d_36a7e854",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "Really impressive stuff!\nA bunch of golang nits, and a few questions about the .ts output.",
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db5e3e1b_33bfd9b9",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "return writeFile(...\n\nhere and below. Errors are otherwise dropped on the floor.",
+      "range": {
+        "startLine": 150,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 12
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe6c3f0_228ee0bd",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "Was this supposed to be tsv? Looks unreachable.",
+      "range": {
+        "startLine": 153,
+        "startChar": 41,
+        "endLine": 153,
+        "endChar": 44
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5353244b_78ac7935",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "else {\n    return fmt.Errorf(\"unsupported output file extension: %v\", *output)\n  }",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 3
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40860a8a_da424638",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "Performance in this tool isn\u0027t a major concern, but string concatenation like this can be slow.\n\nThere\u0027s a strings.Builder, which can do more efficient string building. Or alternatively, you could use slices and strings.Join():\n\n\ttsvLines \u003d append(tsvLines, strings.Join([]string{\n\t\tstrconv.Itoa(r.Number),\n\t\tr.Section,\n\t\tr.URL,\n\t\tcleanUpString(r.Description),\n\t\tr.Keyword}, \"\\t\"));\n\t\t\nAnd at the end:\n\n\ttsv :\u003d strings.Join(tsvLines, \"\\n\")",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 8
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a754cd_54232501",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "appends text to the file at path",
+      "range": {
+        "startLine": 189,
+        "startChar": 14,
+        "endLine": 189,
+        "endChar": 46
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a859c9bf_44005e07",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "Comment doesn\u0027t make much sense, this only works if the file already exists, and I think you can just replace this with ioutil.WriteFile():\nhttps://pkg.go.dev/io/ioutil#WriteFile",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 1
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5263fabf_5831da7c",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "\u0027rights\u0027 ?\n\nPlease can you elaborate on how this function works on the slice of rights? It\u0027s not obvious from the signature.",
+      "range": {
+        "startLine": 220,
+        "startChar": 67,
+        "endLine": 220,
+        "endChar": 72
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f135766_a351a3a5",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "https://pkg.go.dev/strings#Trim",
+      "range": {
+        "startLine": 571,
+        "startChar": 0,
+        "endLine": 591,
+        "endChar": 1
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f875815b_91de9475",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "unable",
+      "range": {
+        "startLine": 597,
+        "startChar": 29,
+        "endLine": 597,
+        "endChar": 36
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af893708_80d76b61",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "These can be expensive to call. I\u0027d put these just above the function as:\n\n  var (\n    reTitle \u003d regexp.MustCompile(`[^a-zA-Z0-9_]+`)\n    ...\n  )",
+      "range": {
+        "startLine": 601,
+        "startChar": 7,
+        "endLine": 601,
+        "endChar": 25
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "765ab70e_214fee29",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 623,
+        "startChar": 3,
+        "endLine": 623,
+        "endChar": 58
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf951ddc_5923c7b6",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "same as L601?",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 44
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3359d4d_c75d28d6",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "bubble up the error to the caller, and check",
+      "range": {
+        "startLine": 712,
+        "startChar": 5,
+        "endLine": 712,
+        "endChar": 14
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac75396_1d710826",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 716,
+        "startChar": 3,
+        "endLine": 716,
+        "endChar": 21
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07129cb9_40db5f28",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "Do we need to keep on appending to the file? It looks like you overwrite the file at L712, so why not just accumulate the content into a in-memory buffer and write once?",
+      "range": {
+        "startLine": 717,
+        "startChar": 7,
+        "endLine": 717,
+        "endChar": 17
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76b6269_b899163a",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-27T15:42:07Z",
+      "side": 1,
+      "message": "I see that tests are emitted in the form:\n\n  g.test(\u0027texturesamplebias,section_16_8_7_rule_0\u0027)\n\nI was under the impression that the \u0027,\u0027 was a test group delimiter, and that we should be using the g.test() API for creating task hierarchies. If that\u0027s right, we should probably try and emit the tests in a similar hierarchical way, instead of putting test delimiters into the test names",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 747,
+        "endChar": 12
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
