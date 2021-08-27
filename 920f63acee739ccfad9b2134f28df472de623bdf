@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a01a9e_ce7a2a27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-27T14:52:47Z",
+      "side": 1,
+      "message": "I\u0027m gratified you can quote small snippets of the spec that make the code really clear.  The spec snippet is the comment.  (phew!)",
+      "revId": "920f63acee739ccfad9b2134f28df472de623bdf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
