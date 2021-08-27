@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b233acf_a71b446f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-27T14:47:03Z",
+      "side": 1,
+      "message": "I double checked the writer/spirv by using \"grep \u0027^ *sem::\u0027\"",
+      "revId": "fd6d8f909cc7b72404c3553b092d9b10774bf10d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
