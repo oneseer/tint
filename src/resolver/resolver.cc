@@ -545,8 +545,9 @@ Resolver::VariableInfo* Resolver::Variable(ast::Variable* var,
         builder_->create<sem::Reference>(storage_type, storage_class, access);
   }
 
-  if (rhs_type && !ValidateVariableConstructor(var, storage_type, type_name,
-                                               rhs_type, rhs_type_name)) {
+  if (rhs_type &&
+      !ValidateVariableConstructor(var, storage_class, storage_type, type_name,
+                                   rhs_type, rhs_type_name)) {
     return nullptr;
   }
 
@@ -573,20 +574,33 @@ ast::Access Resolver::DefaultAccessForStorageClass(
 }
 
 bool Resolver::ValidateVariableConstructor(const ast::Variable* var,
+                                           ast::StorageClass storage_class,
                                            const sem::Type* storage_type,
                                            const std::string& type_name,
                                            const sem::Type* rhs_type,
                                            const std::string& rhs_type_name) {
   auto* value_type = rhs_type->UnwrapRef();  // Implicit load of RHS
 
+  auto decl = [&]() -> std::string { return var->is_const() ? "let" : "var"; };
+
   // Value type has to match storage type
   if (storage_type != value_type) {
-    std::string decl = var->is_const() ? "let" : "var";
-    AddError("cannot initialize " + decl + " of type '" + type_name +
+    AddError("cannot initialize " + decl() + " of type '" + type_name +
                  "' with value of type '" + rhs_type_name + "'",
              var->source());
     return false;
   }
+
+  if (storage_class != ast::StorageClass::kPrivate &&
+      storage_class != ast::StorageClass::kFunction) {
+    AddError(decl() + " of storage class '" + ast::str(storage_class) +
+                 "' cannot have an initializer. " + decl() +
+                 " initializers are only "
+                 "supported for 'private' and 'function' storage classes",
+             var->source());
+    return false;
+  }
+
   return true;
 }
 
