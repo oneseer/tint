@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb8c4d5b_bb90f890",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db5e3e1b_33bfd9b9",
+      "range": {
+        "startLine": 150,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 12
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fe6c3f0_228ee0bd",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-27T15:42:07Z",
       "side": 1,
       "message": "Was this supposed to be tsv? Looks unreachable.",
+      "range": {
+        "startLine": 153,
+        "startChar": 41,
+        "endLine": 153,
+        "endChar": 44
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f577122_7134f2a9",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fe6c3f0_228ee0bd",
       "range": {
         "startLine": 153,
         "startChar": 41,
@@ -87,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9304a417_2c1c90f2",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5353244b_78ac7935",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 3
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40860a8a_da424638",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-27T15:42:07Z",
       "side": 1,
       "message": "Performance in this tool isn\u0027t a major concern, but string concatenation like this can be slow.\n\nThere\u0027s a strings.Builder, which can do more efficient string building. Or alternatively, you could use slices and strings.Join():\n\n\ttsvLines \u003d append(tsvLines, strings.Join([]string{\n\t\tstrconv.Itoa(r.Number),\n\t\tr.Section,\n\t\tr.URL,\n\t\tcleanUpString(r.Description),\n\t\tr.Keyword}, \"\\t\"));\n\t\t\nAnd at the end:\n\n\ttsv :\u003d strings.Join(tsvLines, \"\\n\")",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 8
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce9006c_4a9f4819",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40860a8a_da424638",
       "range": {
         "startLine": 184,
         "startChar": 6,
@@ -133,6 +229,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce6e214_52ba3c2e",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a754cd_54232501",
+      "range": {
+        "startLine": 189,
+        "startChar": 14,
+        "endLine": 189,
+        "endChar": 46
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a859c9bf_44005e07",
@@ -156,6 +276,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53dd215d_6c52b289",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a859c9bf_44005e07",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 1
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5263fabf_5831da7c",
@@ -169,6 +313,30 @@
       "writtenOn": "2021-08-27T15:42:07Z",
       "side": 1,
       "message": "\u0027rights\u0027 ?\n\nPlease can you elaborate on how this function works on the slice of rights? It\u0027s not obvious from the signature.",
+      "range": {
+        "startLine": 220,
+        "startChar": 67,
+        "endLine": 220,
+        "endChar": 72
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2643fa2_371cc186",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5263fabf_5831da7c",
       "range": {
         "startLine": 220,
         "startChar": 67,
@@ -204,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a788291_6e1f061d",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "I\u0027m trimming them if they are more than one.\n\"\\thello\\n\\n\" -\u003e \"\\thello\"\n\"bye\\n\" -\u003e \"bye\"",
+      "parentUuid": "0f135766_a351a3a5",
+      "range": {
+        "startLine": 571,
+        "startChar": 0,
+        "endLine": 591,
+        "endChar": 1
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f875815b_91de9475",
         "filename": "tools/src/cmd/get-test-plan/main.go",
         "patchSetId": 3
@@ -215,6 +407,30 @@
       "writtenOn": "2021-08-27T15:42:07Z",
       "side": 1,
       "message": "unable",
+      "range": {
+        "startLine": 597,
+        "startChar": 29,
+        "endLine": 597,
+        "endChar": 36
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01621926_36f2b578",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f875815b_91de9475",
       "range": {
         "startLine": 597,
         "startChar": 29,
@@ -248,6 +464,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9b4a84_27a6cb29",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af893708_80d76b61",
+      "range": {
+        "startLine": 601,
+        "startChar": 7,
+        "endLine": 601,
+        "endChar": 25
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "765ab70e_214fee29",
@@ -261,6 +501,30 @@
       "writtenOn": "2021-08-27T15:42:07Z",
       "side": 1,
       "message": "remove?",
+      "range": {
+        "startLine": 623,
+        "startChar": 3,
+        "endLine": 623,
+        "endChar": 58
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38535f00_621e4f20",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "765ab70e_214fee29",
       "range": {
         "startLine": 623,
         "startChar": 3,
@@ -294,6 +558,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5191ad43_388b6ce1",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf951ddc_5923c7b6",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 44
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3359d4d_c75d28d6",
@@ -307,6 +595,30 @@
       "writtenOn": "2021-08-27T15:42:07Z",
       "side": 1,
       "message": "bubble up the error to the caller, and check",
+      "range": {
+        "startLine": 712,
+        "startChar": 5,
+        "endLine": 712,
+        "endChar": 14
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe4b0a4_53ae32a8",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3359d4d_c75d28d6",
       "range": {
         "startLine": 712,
         "startChar": 5,
@@ -340,6 +652,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6616842_b4c0f300",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cac75396_1d710826",
+      "range": {
+        "startLine": 716,
+        "startChar": 3,
+        "endLine": 716,
+        "endChar": 21
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07129cb9_40db5f28",
@@ -363,6 +699,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2408ef0_188f679b",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07129cb9_40db5f28",
+      "range": {
+        "startLine": 717,
+        "startChar": 7,
+        "endLine": 717,
+        "endChar": 17
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c76b6269_b899163a",
@@ -376,6 +736,30 @@
       "writtenOn": "2021-08-27T15:42:07Z",
       "side": 1,
       "message": "I see that tests are emitted in the form:\n\n  g.test(\u0027texturesamplebias,section_16_8_7_rule_0\u0027)\n\nI was under the impression that the \u0027,\u0027 was a test group delimiter, and that we should be using the g.test() API for creating task hierarchies. If that\u0027s right, we should probably try and emit the tests in a similar hierarchical way, instead of putting test delimiters into the test names",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 747,
+        "endChar": 12
+      },
+      "revId": "05f020516e4eac82e6ab168aa497b7f9cbfcbf4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb122532_b11a8d57",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-08-28T01:47:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c76b6269_b899163a",
       "range": {
         "startLine": 747,
         "startChar": 0,
