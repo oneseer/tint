@@ -227,7 +227,10 @@ FloatLiteralTestCase hexfloat_literal_test_cases[] = {
     {"0x0.00000000001p-126", 0.f},  // Fraction causes underflow
     {"-0x0.0000000001p-127", -0.f},
     {"0x0.01p-142", 0.f},
-    {"-0x0.01p-142", -0.f},  // Fraction causes additional underflow
+    {"-0x0.01p-142", -0.f},    // Fraction causes additional underflow
+    {"0x1.0p2147483647", 0},   // -INT_MAX
+    {"0x1.0p-2147483648", 0},  // -INT_MIN
+    {"0x1.0p2147483521", 0},   // INT_MAX - 126 (overflows when 127 bias added)
 
     // Zero with non-zero exponent -> Zero
     {"0x0p+0", 0.f},
