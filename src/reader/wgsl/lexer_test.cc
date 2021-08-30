@@ -405,9 +405,10 @@ TEST_P(IntegerTest_Invalid, Parses) {
   EXPECT_FALSE(t.Is(Token::Type::kSintLiteral));
   EXPECT_FALSE(t.Is(Token::Type::kUintLiteral));
 }
-INSTANTIATE_TEST_SUITE_P(LexerTest,
-                         IntegerTest_Invalid,
-                         testing::Values("2147483648", "4294967296u"));
+INSTANTIATE_TEST_SUITE_P(
+    LexerTest,
+    IntegerTest_Invalid,
+    testing::Values("2147483648", "4294967296u", "0000", "-00", "00u"));
 
 struct TokenData {
   const char* input;
