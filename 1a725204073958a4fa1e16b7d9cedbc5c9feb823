@@ -51,6 +51,57 @@
       "parentUuid": "e91c012c_ffa709f2",
       "revId": "1a725204073958a4fa1e16b7d9cedbc5c9feb823",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f1ae5a_5361b13d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-31T15:00:53Z",
+      "side": 1,
+      "message": "I think the code is wrong.\nI don\u0027t think the spec needs a change. However, there is no spec issue to cement that assumption.",
+      "revId": "1a725204073958a4fa1e16b7d9cedbc5c9feb823",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea1332b_f8f51309",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-31T15:00:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the check on content_-\u003edata[next] be is_digit ?",
+      "revId": "1a725204073958a4fa1e16b7d9cedbc5c9feb823",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db006ad_42aed1d1",
+        "filename": "src/reader/wgsl/lexer_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-31T15:00:53Z",
+      "side": 1,
+      "message": "Please check  \"01234\". That should fail, but I think the algorithm lets it pass.",
+      "revId": "1a725204073958a4fa1e16b7d9cedbc5c9feb823",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
