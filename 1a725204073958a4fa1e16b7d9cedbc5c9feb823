@@ -88,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b14c4f4_04f53e3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-08-31T16:10:31Z",
+      "side": 1,
+      "message": "I filed https://github.com/gpuweb/gpuweb/issues/2075 to add a Note making this very clear.",
+      "parentUuid": "d4dc121b_2e402f10",
+      "revId": "1a725204073958a4fa1e16b7d9cedbc5c9feb823",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fea1332b_f8f51309",
