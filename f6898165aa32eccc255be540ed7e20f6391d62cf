@@ -1,0 +1,475 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c08c121_5e0a667e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "Getting there! Again, mostly nits regarding docs and go style.",
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "361ed566_437fcd64",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "not necessary",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 25
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b98c9fc_669fb2a7",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "This seems very likely to slip out of sync with the spec, and will lead to unexpected behaviours.\nI\u0027m wondering if it would be better to scan for section headings and match these against a heading IDs map. The IDs look easily scannable:\n\n  \u003ch2 class\u003d\"heading settled\" data-level\u003d\"2\" id\u003d\"program-lifecycle\"\u003e\u003cspan class\u003d\"secno\"\u003e2. \u003c/span\u003e\u003cspan class\u003d\"content\"\u003eShader Lifecycle\u003c/span\u003e\u003ca class\u003d\"self-link\" href\u003d\"#program-lifecycle\"\u003e\u003c/a\u003e\u003c/h2\u003e\n\n\nHowever, they don\u0027t nest the actual content, so you\u0027d need to skip between the \u003ch2\u003e sections, and handle the last section.\n\nWith this approach, we could error if there\u0027s a section that was not found, or was not recognised. This means we\u0027d be instantly alerted to new sections, or section changes.",
+      "range": {
+        "startLine": 163,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 12
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0a9e3a_c9c6b11f",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "How about instead:\n\n    func parseIntSections(in string) ([]int, error) {\n        parts :\u003d strings.Split(in, \".\")\n        out :\u003d make([]int, len(parts))\n        for i, part :\u003d range parts {\n            var err error\n            out[i], err \u003d strconv.Atoi(part)\n            if err !\u003d nil {\n                return nil, fmt.Errorf(`cannot parse sections string \"%v\": %w`, in, err)\n            }\n        }\n        return out, nil\n    }\n\nYou can then slice the result however you need.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 1
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf59259_1c5efac5",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "These two parameters appear to be passed into a number of functions. I\u0027d recommend putting these into a structure and making these functions methods of that type:\n\n  // parser parses specification rules from HTML nodes\n  type parser struct {\n    // Please document this member\n    rules []rule\n    // Please document this member\n    num   int \n  }\n  \n  func (p *parser) getRules(node *html.Node) error {\n    // where you used rules and num, use p.rules and p.num\n    ...\n  }\n  \n  func (p *parser) getAlgorithmRule(node *html.Node, section int, subSection string) error {\n    ...\n  }",
+      "range": {
+        "startLine": 381,
+        "startChar": 31,
+        "endLine": 381,
+        "endChar": 54
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f010e968_a608ef6a",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "getKeywordRule",
+      "range": {
+        "startLine": 407,
+        "startChar": 3,
+        "endLine": 407,
+        "endChar": 21
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a24cb81_b8d42ab1",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "nit: try to keep the comment fluent.\n\n  // getNodeData builds the rule\u0027s description from the HTML node\u0027s data and all of its siblings.\n  \nor something like that.",
+      "range": {
+        "startLine": 467,
+        "startChar": 3,
+        "endLine": 468,
+        "endChar": 8
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8a2d52_7ea3616f",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "getSectionInfo returns",
+      "range": {
+        "startLine": 594,
+        "startChar": 3,
+        "endLine": 594,
+        "endChar": 20
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd95a6b_6b589e25",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "Remove, and all callsites",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 1
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd48daf_1f0fe307",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "We have the same Attr search via loop logic 3 places here. I suggest a getAttr function or something that these could use, or just inline the calls.",
+      "range": {
+        "startLine": 794,
+        "startChar": 0,
+        "endLine": 804,
+        "endChar": 1
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95fc17e_24a32fea",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "debug stuff?",
+      "range": {
+        "startLine": 808,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 15
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235708b8_83eec1b0",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me why this exists. Please can we have some comments?",
+      "range": {
+        "startLine": 841,
+        "startChar": 2,
+        "endLine": 843,
+        "endChar": 3
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd1e23d_c8037ab1",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "tests",
+      "range": {
+        "startLine": 875,
+        "startChar": 42,
+        "endLine": 875,
+        "endChar": 46
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c960ee_89889163",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "generates",
+      "range": {
+        "startLine": 875,
+        "startChar": 21,
+        "endLine": 875,
+        "endChar": 31
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6b596f_37a173c1",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "You could declare:\n\n  sectionFmt :\u003d fmt.Sprintf(\"section%%d_%%.%dd.spec.ts\", len(strconv.Itoa(end)))\n  \nhere...",
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9604f82d_fc31bea7",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "... and then replace all this with:\n\n  fileName :\u003d fmt.Sprintf(sectionFmt, section, y)",
+      "range": {
+        "startLine": 903,
+        "startChar": 0,
+        "endLine": 910,
+        "endChar": 56
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82be6b1_928d8c16",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "Can be simplified to:\n\n  testDescription :\u003d fmt.Sprintf(\"`WGSL section %v.%v execution test`\", section, y)",
+      "range": {
+        "startLine": 914,
+        "startChar": 2,
+        "endLine": 914,
+        "endChar": 79
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c1095ca_3b07ff33",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "nit: It\u0027s more idiomatic in Go to early out and avoid else blocks:\n\n  if index \u003c 0 || index \u003e\u003d len(content) {\n    return fmt.Errorf(\"cannot append to content, index %v out of range 0..%v\", index, len(content)-1)\n  }\n  \n  content[index] \u003d append(content[index], testPlan(r))",
+      "range": {
+        "startLine": 928,
+        "startChar": 2,
+        "endLine": 932,
+        "endChar": 3
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9319c12_624cc78f",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 947,
+        "startChar": 1,
+        "endLine": 947,
+        "endChar": 72
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12cab94f_95ee613f",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 948,
+        "startChar": 51,
+        "endLine": 948,
+        "endChar": 75
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8119508d_618189d3",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-08-31T09:03:40Z",
+      "side": 1,
+      "message": "no need for else, true block always returns.",
+      "range": {
+        "startLine": 968,
+        "startChar": 3,
+        "endLine": 968,
+        "endChar": 9
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
