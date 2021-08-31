@@ -26,11 +26,13 @@ Inspector& InspectorRunner::Initialize(std::string shader) {
   }
 
   file_ = std::make_unique<Source::File>("test", shader);
+#if TINT_BUILD_WGSL_READER
   program_ = std::make_unique<Program>(reader::wgsl::Parse(file_.get()));
   [&]() {
     ASSERT_TRUE(program_->IsValid())
         << diag::Formatter().format(program_->Diagnostics());
   }();
+#endif
   inspector_ = std::make_unique<Inspector>(program_.get());
   return *inspector_;
 }

@@ -122,7 +122,10 @@ const char kUsage[] = R"(Usage: tint [options] <input-file>
 #endif
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wunused-parameter"
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-parameter"
 Format parse_format(const std::string& fmt) {
+#pragma GCC diagnostic pop
 #pragma clang diagnostic pop
 #ifdef _MSC_VER
 #pragma warning(default : 4068)
@@ -153,6 +156,8 @@ Format parse_format(const std::string& fmt) {
   return Format::kNone;
 }
 
+#if TINT_BUILD_SPV_WRITER || TINT_BUILD_WGSL_WRITER || \
+    TINT_BUILD_MSL_WRITER || TINT_BUILD_HLSL_WRITER
 /// @param input input string
 /// @param suffix potential suffix string
 /// @returns true if input ends with the given suffix.
@@ -163,6 +168,7 @@ bool ends_with(const std::string& input, const std::string& suffix) {
   return (input_len >= suffix_len) &&
          (input_len - suffix_len == input.rfind(suffix));
 }
+#endif
 
 /// @param filename the filename to inspect
 /// @returns the inferred format for the filename suffix
@@ -171,7 +177,10 @@ bool ends_with(const std::string& input, const std::string& suffix) {
 #endif
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wunused-parameter"
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-parameter"
 Format infer_format(const std::string& filename) {
+#pragma GCC diagnostic pop
 #pragma clang diagnostic pop
 #ifdef _MSC_VER
 #pragma warning(default : 4068)
@@ -609,6 +618,9 @@ void PrintWGSL(std::ostream& out, const tint::Program& program) {
   tint::writer::wgsl::Options options;
   auto result = tint::writer::wgsl::Generate(&program, options);
   out << std::endl << result.wgsl << std::endl;
+#else
+  (void)out;
+  (void)program;
 #endif
 }
 
@@ -654,6 +666,8 @@ bool GenerateSpirv(const tint::Program* program, const Options& options) {
 
   return true;
 #else
+  (void)program;
+  (void)options;
   std::cerr << "SPIR-V writer not enabled in tint build" << std::endl;
   return false;
 #endif  // TINT_BUILD_SPV_WRITER
@@ -675,6 +689,8 @@ bool GenerateWgsl(const tint::Program* program, const Options& options) {
 
   return WriteFile(options.output_file, "w", result.wgsl);
 #else
+  (void)program;
+  (void)options;
   std::cerr << "WGSL writer not enabled in tint build" << std::endl;
   return false;
 #endif  // TINT_BUILD_WGSL_WRITER
@@ -788,6 +804,8 @@ bool GenerateMsl(const tint::Program* program, const Options& options) {
 
   return true;
 #else
+  (void)program;
+  (void)options;
   std::cerr << "MSL writer not enabled in tint build" << std::endl;
   return false;
 #endif  // TINT_BUILD_MSL_WRITER
@@ -841,6 +859,8 @@ bool GenerateHlsl(const tint::Program* program, const Options& options) {
 
   return true;
 #else
+  (void)program;
+  (void)options;
   std::cerr << "MSL writer not enabled in tint build" << std::endl;
   return false;
 #endif  // TINT_BUILD_HLSL_WRITER
