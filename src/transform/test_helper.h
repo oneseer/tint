@@ -53,6 +53,7 @@ class TransformTestBase : public BASE {
   /// @return the transformed output
   template <typename... TRANSFORMS>
   Output Run(std::string in, const DataMap& data = {}) {
+#if TINT_BUILD_WGSL_READER
     auto file = std::make_unique<Source::File>("test", in);
     auto program = reader::wgsl::Parse(file.get());
 
@@ -60,6 +61,11 @@ class TransformTestBase : public BASE {
     files_.emplace_back(std::move(file));
 
     return Run<TRANSFORMS...>(std::move(program), data);
+#else
+    (void)in;
+    (void)data;
+    return {};
+#endif
   }
 
   /// Transforms and returns program `program`, transformed using a transform of
@@ -92,6 +98,7 @@ class TransformTestBase : public BASE {
       return diag::Formatter(style).format(output.program.Diagnostics());
     }
 
+#if TINT_BUILD_WGSL_WRITER
     writer::wgsl::Options options;
     auto result = writer::wgsl::Generate(&output.program, options);
     if (!result.success) {
@@ -110,6 +117,9 @@ class TransformTestBase : public BASE {
       return res;
     }
     return "\n" + res + "\n";
+#else
+    return "WGSL writer is not enabled.\n";
+#endif
   }
 
  private:

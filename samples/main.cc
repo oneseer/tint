@@ -609,6 +609,9 @@ void PrintWGSL(std::ostream& out, const tint::Program& program) {
   tint::writer::wgsl::Options options;
   auto result = tint::writer::wgsl::Generate(&program, options);
   out << std::endl << result.wgsl << std::endl;
+#else
+  (void)out;
+  (void)program;
 #endif
 }
 
@@ -654,6 +657,8 @@ bool GenerateSpirv(const tint::Program* program, const Options& options) {
 
   return true;
 #else
+  (void)program;
+  (void)options;
   std::cerr << "SPIR-V writer not enabled in tint build" << std::endl;
   return false;
 #endif  // TINT_BUILD_SPV_WRITER
@@ -675,6 +680,8 @@ bool GenerateWgsl(const tint::Program* program, const Options& options) {
 
   return WriteFile(options.output_file, "w", result.wgsl);
 #else
+  (void)program;
+  (void)options;
   std::cerr << "WGSL writer not enabled in tint build" << std::endl;
   return false;
 #endif  // TINT_BUILD_WGSL_WRITER
@@ -788,6 +795,8 @@ bool GenerateMsl(const tint::Program* program, const Options& options) {
 
   return true;
 #else
+  (void)program;
+  (void)options;
   std::cerr << "MSL writer not enabled in tint build" << std::endl;
   return false;
 #endif  // TINT_BUILD_MSL_WRITER
