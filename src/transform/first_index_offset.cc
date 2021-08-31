@@ -27,7 +27,6 @@
 
 TINT_INSTANTIATE_TYPEINFO(tint::transform::FirstIndexOffset);
 TINT_INSTANTIATE_TYPEINFO(tint::transform::FirstIndexOffset::BindingPoint);
-TINT_INSTANTIATE_TYPEINFO(tint::transform::FirstIndexOffset::Data);
 
 namespace tint {
 namespace transform {
@@ -43,17 +42,6 @@ FirstIndexOffset::BindingPoint::BindingPoint() = default;
 FirstIndexOffset::BindingPoint::BindingPoint(uint32_t b, uint32_t g)
     : binding(b), group(g) {}
 FirstIndexOffset::BindingPoint::~BindingPoint() = default;
-
-FirstIndexOffset::Data::Data(bool has_vtx_index,
-                             bool has_inst_index,
-                             uint32_t first_vtx_offset,
-                             uint32_t first_inst_offset)
-    : has_vertex_index(has_vtx_index),
-      has_instance_index(has_inst_index),
-      first_vertex_offset(first_vtx_offset),
-      first_instance_offset(first_inst_offset) {}
-FirstIndexOffset::Data::Data(const Data&) = default;
-FirstIndexOffset::Data::~Data() = default;
 
 FirstIndexOffset::FirstIndexOffset() = default;
 FirstIndexOffset::~FirstIndexOffset() = default;
@@ -115,24 +103,11 @@ void FirstIndexOffset::Run(CloneContext& ctx,
     }
   }
 
-  // Byte offsets on the uniform buffer
-  uint32_t vertex_index_offset = 0;
-  uint32_t instance_index_offset = 0;
-
   if (has_vertex_index || has_instance_index) {
     // Add uniform buffer members and calculate byte offsets
-    uint32_t offset = 0;
     ast::StructMemberList members;
-    if (has_vertex_index) {
-      members.push_back(ctx.dst->Member(kFirstVertexName, ctx.dst->ty.u32()));
-      vertex_index_offset = offset;
-      offset += 4;
-    }
-    if (has_instance_index) {
-      members.push_back(ctx.dst->Member(kFirstInstanceName, ctx.dst->ty.u32()));
-      instance_index_offset = offset;
-      offset += 4;
-    }
+    members.push_back(ctx.dst->Member(kFirstVertexName, ctx.dst->ty.u32()));
+    members.push_back(ctx.dst->Member(kFirstInstanceName, ctx.dst->ty.u32()));
     auto* struct_ =
         ctx.dst->Structure(ctx.dst->Sym(), std::move(members),
                            {ctx.dst->create<ast::StructBlockDecoration>()});
@@ -172,9 +147,6 @@ void FirstIndexOffset::Run(CloneContext& ctx,
   }
 
   ctx.Clone();
-
-  outputs.Add<Data>(has_vertex_index, has_instance_index, vertex_index_offset,
-                    instance_index_offset);
 }
 
 }  // namespace transform
