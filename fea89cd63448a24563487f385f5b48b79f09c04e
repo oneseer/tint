@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde6a574_74fdda2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-01T22:25:23Z",
+      "side": 1,
+      "message": "The remaining code is wrong, and it\u0027s confusingly so. It\u0027s for an unrelated reason but it\u0027s hard to tell that.\nThe carve-out specifically for the one signed integer overflow sits in the middle and looks weird.",
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d2091dd_e18bc986",
@@ -96,6 +113,23 @@
       "side": 1,
       "message": "The point of this change is to avoid undefined behaviour. To do this, I use a uint32_t instead of an int32_t, so that overflow isn\u0027t undefined. That catches errors relating to, for example, adding the kExponentBias to the exponent below, which is what the original ClusterFuzz bug caught (see https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1240048).\n\nHaving fixed that, there\u0027s still one more UB case to handle, which is multiplying -1 with INT_MIN, which in 2\u0027s complement is that special case that produces INT_MIN (-INT_MIN \u003d\u003d INT_MIN). UBSAN trips when this happens, so I handle this special case here.\n\nIf you wish, rather than output an error, I could force this to take the same path as exponent underflow to zero by setting the exponent to INT_MIN.",
       "parentUuid": "150a7395_ed5ac152",
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7fd9d2_56a183f9",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-01T22:25:23Z",
+      "side": 1,
+      "message": "I\u0027m still confused.\n\nWhat happens with this input:\n\nvar\u003cprivate\u003e f: f32;\n[[stage(fragment)]]\nfn main() {\n   f \u003d 0x1.0p4000000000;\n}\n\n\nI currently get this output:\nvar\u003cprivate\u003e f : f32;\n\n[[stage(fragment)]]\nfn main() {\n  f \u003d 0.0;\n}\n\n\nWhich seems wrong.  That\u0027s because exponent \u003d 4000000000, exponent_sign \u003d 1.  Add the bias and you get something with the 31\u0027st bit set.\n\nSo then this static cast make signed_exponent a very negative number, and the underflow clamping occurs.  So we silently get a 0.0 output.\n\nThat\u0027s an existing underlying bug that should probably be fixed.\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d1150 for this.",
       "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -279,6 +313,30 @@
       "side": 1,
       "message": "This is the special case of -INT_MIN, which is equal to INT_MIN in 2\u0027s complement. If the user inputs this token, the code would attempt to multiply \u0027-1\u0027 with \u00272147483648\u0027, which trips UBSAN because positive 2147483648 cannot be stored in an int32_t. GCC fails to compile if you attempt to write this token, so I figured we\u0027d do the same thing. If you prefer, instead of failing with an error here, I could force it to underflow to 0 for this special case.",
       "parentUuid": "a69dba8b_11d4a27d",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 23
+      },
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "244d2f4c_6839e752",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-01T22:25:23Z",
+      "side": 1,
+      "message": "If the spec were finalized, then I would prefer an underflow.\n\nI\u0027m not too bothered one way or the other because edge cases need a revamp due to\nresolution from a few weeks ago, but not implemented in the spec\n\nhttps://github.com/gpuweb/gpuweb/issues/1769#issuecomment-894542555",
+      "parentUuid": "85e7bef2_6d1fc10c",
       "range": {
         "startLine": 311,
         "startChar": 1,
