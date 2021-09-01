@@ -227,7 +227,10 @@ FloatLiteralTestCase hexfloat_literal_test_cases[] = {
     {"0x0.00000000001p-126", 0.f},  // Fraction causes underflow
     {"-0x0.0000000001p-127", -0.f},
     {"0x0.01p-142", 0.f},
-    {"-0x0.01p-142", -0.f},  // Fraction causes additional underflow
+    {"-0x0.01p-142", -0.f},    // Fraction causes additional underflow
+    {"0x1.0p2147483647", 0},   // -INT_MAX
+    {"0x1.0p-2147483649", 0},  // -INT_MIN - 1
+    {"0x1.0p2147483521", 0},   // INT_MAX - 126 (overflows when 127 bias added)
 
     // Zero with non-zero exponent -> Zero
     {"0x0p+0", 0.f},
@@ -302,6 +305,17 @@ INSTANTIATE_TEST_SUITE_P(
     ParserImplInvalidLiteralTest_HexFloatExponentTooLarge,
     ParserImplInvalidLiteralTest,
     testing::ValuesIn(invalid_hexfloat_exponent_too_large_cases));
+
+InvalidLiteralTestCase invalid_hexfloat_exponent_cannot_be_represented[] = {
+    // -INT_MIN
+    {"0x1.0p-2147483648",
+     "1:1: exponent value for hex float cannot be represented by a signed "
+     "32-bit integer"},
+};
+INSTANTIATE_TEST_SUITE_P(
+    ParserImplInvalidLiteralTest_HexFloatExponentCannotBeRepresented,
+    ParserImplInvalidLiteralTest,
+    testing::ValuesIn(invalid_hexfloat_exponent_cannot_be_represented));
 
 InvalidLiteralTestCase invalid_hexfloat_exponent_missing_cases[] = {
     {"0x0p", "1:1: expected an exponent value for hex float"},
