@@ -74,6 +74,9 @@ sem::Constant Resolver::EvaluateConstantValue(const ast::Expression* expr,
   if (auto* e = expr->As<ast::TypeConstructorExpression>()) {
     return EvaluateConstantValue(e, type);
   }
+  if (auto* e = expr->As<ast::IdentifierExpression>()) {
+    return EvaluateConstantValue(e, type);
+  }
   return {};
 }
 
@@ -147,6 +150,22 @@ sem::Constant Resolver::EvaluateConstantValue(
   }
 
   return sem::Constant(type, std::move(elems));
+}
+
+sem::Constant Resolver::EvaluateConstantValue(
+    const ast::IdentifierExpression* ident,
+    const sem::Type* type) {
+  VariableInfo* var = nullptr;
+  bool is_global = false;
+  if (!variable_stack_.get(ident->symbol(), &var, &is_global) ||
+      !var->declaration->is_const() || !is_global ||
+      ast::HasDecoration<ast::OverrideDecoration>(
+          var->declaration->decorations())) {
+    return {};
+  }
+
+  TINT_ASSERT(Resolver, var->declaration->constructor());
+  return EvaluateConstantValue(var->declaration->constructor(), type);
 }
 
 }  // namespace resolver
