@@ -458,6 +458,8 @@ class Resolver {
   sem::Constant EvaluateConstantValue(
       const ast::TypeConstructorExpression* type_ctor,
       const sem::Type* type);
+  sem::Constant EvaluateConstantValue(const ast::IdentifierExpression* ident,
+                                      const sem::Type* type);
 
   ProgramBuilder* const builder_;
   diag::List& diagnostics_;

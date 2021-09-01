@@ -3877,11 +3877,9 @@ sem::Array* Resolver::Array(const ast::Array* arr) {
       return nullptr;
     }
 
-    auto size_source = count_expr->source();
-
     auto* ty = TypeOf(count_expr)->UnwrapRef();
     if (!ty->is_integer_scalar()) {
-      AddError("array size must be integer scalar", size_source);
+      AddError("array size must be integer scalar", count_expr->source());
       return nullptr;
     }
 
@@ -3892,22 +3890,20 @@ sem::Array* Resolver::Array(const ast::Array* arr) {
       if (!variable_stack_.get(ident->symbol(), &var, &is_global) ||
           !is_global || !var->declaration->is_const()) {
         AddError("array size identifier must be a module-scope constant",
-                 size_source);
+                 count_expr->source());
         return nullptr;
       }
       if (ast::HasDecoration<ast::OverrideDecoration>(
               var->declaration->decorations())) {
         AddError("array size expression must not be pipeline-overridable",
-                 size_source);
+                 count_expr->source());
         return nullptr;
       }
-
-      count_expr = var->declaration->constructor();
     } else if (!count_expr->Is<ast::ScalarConstructorExpression>()) {
       AddError(
           "array size expression must be either a literal or a module-scope "
           "constant",
-          size_source);
+          count_expr->source());
       return nullptr;
     }
 
@@ -3920,7 +3916,7 @@ sem::Array* Resolver::Array(const ast::Array* arr) {
 
     if (ty->is_signed_integer_scalar() ? count_val.Elements()[0].i32 < 1
                                        : count_val.Elements()[0].u32 < 1u) {
-      AddError("array size must be at least 1", size_source);
+      AddError("array size must be at least 1", count_expr->source());
       return nullptr;
     }
 
