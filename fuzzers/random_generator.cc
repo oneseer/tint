@@ -38,7 +38,7 @@ I RandomUInt(std::mt19937* engine, I lower, I upper) {
 
 }  // namespace
 
-RandomGenerator::RandomGenerator(uint32_t seed) : engine_(seed) {}
+RandomGenerator::RandomGenerator(uint64_t seed) : engine_(seed) {}
 
 uint32_t RandomGenerator::GetUInt32(uint32_t lower, uint32_t upper) {
   return RandomUInt(&engine_, lower, upper);
@@ -83,6 +83,23 @@ bool RandomGenerator::GetWeightedBool(uint32_t percentage) {
   assert(percentage <= kMaxPercentage &&
          "|percentage| needs to be within [0, 100]");
   return RandomUInt(&engine_, 0u, kMaxPercentage) < percentage;
+}
+
+uint64_t RandomGenerator::CalculateSeed(const uint8_t* data, size_t size) {
+  assert(data != nullptr && "|data| must be !nullptr");
+  assert(size > 0 && "|size| must be > 0");
+  if (size >= 8) {
+    return std::hash<uint64_t>{}(
+        *(reinterpret_cast<const uint64_t*>(data + size - 8)));
+  } else if (size >= 4) {
+    return std::hash<uint32_t>{}(
+        *(reinterpret_cast<const uint32_t*>(data + size - 4)));
+  } else if (size >= 2) {
+    return std::hash<uint16_t>{}(
+        *(reinterpret_cast<const uint16_t*>(data + size - 2)));
+  } else {
+    return std::hash<uint8_t>{}(*data);
+  }
 }
 
 }  // namespace fuzzers
