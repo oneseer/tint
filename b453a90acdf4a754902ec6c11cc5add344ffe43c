@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34747d91_388eac17",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-01T14:42:28Z",
+      "side": 1,
+      "message": "If you\u0027re wondering why I\u0027m manually negating this, it\u0027s because GCC failed to compile when I tried to do \"-std::numeric_limits\u003cint32_t\u003e::min()\" because it knows that negative INT_MIN cannot be represented as a positive value, which is what I\u0027m also trying to detect here 😊.",
+      "range": {
+        "startLine": 448,
+        "startChar": 5,
+        "endLine": 448,
+        "endChar": 69
+      },
+      "revId": "b453a90acdf4a754902ec6c11cc5add344ffe43c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
