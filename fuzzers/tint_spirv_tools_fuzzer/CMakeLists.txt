@@ -32,8 +32,10 @@ set(FUZZER_SOURCES ${FUZZER_SOURCES}
         util.h)
 
 set(FUZZER_SOURCES ${FUZZER_SOURCES}
-        ../tint_common_fuzzer.h
-        ../tint_common_fuzzer.cc)
+        ../random_generator.cc
+        ../random_generator.h
+        ../tint_common_fuzzer.cc
+        ../tint_common_fuzzer.h)
 
 function(configure_spirv_tools_fuzzer_target NAME SOURCES)
     add_executable(${NAME} ${SOURCES})
