@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fdd2f7_852d3e0a",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-01T20:52:16Z",
+      "side": 1,
+      "message": "Antonio, could comment on this?\n\nTo my understanding, C++ does not implement a hash for a vector of ints, just vector\u003cbool\u003e and bool is not guaranteed to behave like uint8_t here.\n\nIs there a better way of doing this?\nShould I just implement the override for vector\u003cuint8_t\u003e and copy the tail of |data| into a vector and has that?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 3
+      },
+      "revId": "9750c2aabd4d712746f46692f36df9d5fdfbc37f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
