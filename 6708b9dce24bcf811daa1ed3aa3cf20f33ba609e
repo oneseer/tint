@@ -16,6 +16,24 @@
       "message": "I added the pragma for GCC because it failed to build otherwise with GCC for unused parameters. However, below, I just do the cast to void on the unused params, which is simpler and works with all compilers. I can remove the pragmas here for Clang and MSVC as well.\n\nNote that the MSVC pragma also disables 4068, which is to disable the warning about \u0027unknown pragma\u0027, presumably because of the \u0027#pragma clang\u0027 line. So we wouldn\u0027t need to keep that either if we remove all the pragmas here.",
       "revId": "6708b9dce24bcf811daa1ed3aa3cf20f33ba609e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4adad0f4_ec60373d",
+        "filename": "samples/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-01T16:37:26Z",
+      "side": 1,
+      "message": "(void) is fine, and is preferable to compiler-specific smell.\n\nFWIW dawn declares a DAWN_UNUSED() macro which they like. Personally I think that it\u0027s somewhat unnecessary as `(void)expr;` is primarily used for silencing unused variable warnings, and is well-defined language behavior.",
+      "parentUuid": "46c00b1c_11aa3661",
+      "revId": "6708b9dce24bcf811daa1ed3aa3cf20f33ba609e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
