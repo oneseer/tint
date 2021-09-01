@@ -46,6 +46,30 @@
       },
       "revId": "b453a90acdf4a754902ec6c11cc5add344ffe43c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55511a11_30919172",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-01T18:23:58Z",
+      "side": 1,
+      "message": "Done, and makes more sense now 😊",
+      "parentUuid": "598bb26a_2474335d",
+      "range": {
+        "startLine": 448,
+        "startChar": 5,
+        "endLine": 448,
+        "endChar": 69
+      },
+      "revId": "b453a90acdf4a754902ec6c11cc5add344ffe43c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
