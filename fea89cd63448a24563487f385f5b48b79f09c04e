@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f927eb_743c0cd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-01T19:02:47Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right.  Am I reading the code ok?",
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d2091dd_e18bc986",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-01T19:02:47Z",
+      "side": 1,
+      "message": "This relies on wraparound of uint32_t to check for overflow, which is fine.\nBut it allows things like 4billion through.",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 5
+      },
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150a7395_ed5ac152",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-01T19:02:47Z",
+      "side": 1,
+      "message": "But the 4billion case is allowed above, and still allowed here but strays into undefined behaviour.",
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b742d66b_c2b10d56",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-01T19:02:47Z",
+      "side": 1,
+      "message": "Isn\u0027t this +INT_MAX ?",
+      "range": {
+        "startLine": 231,
+        "startChar": 34,
+        "endLine": 231,
+        "endChar": 35
+      },
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bb4a898_abdb42e0",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-01T19:02:47Z",
+      "side": 1,
+      "message": "INT_MIN - 1\n(Because I think INT_MIN is negative)",
+      "range": {
+        "startLine": 232,
+        "startChar": 34,
+        "endLine": 232,
+        "endChar": 35
+      },
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69dba8b_11d4a27d",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-01T19:02:47Z",
+      "side": 1,
+      "message": "Should this underflow, like in the cases above?",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 23
+      },
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
