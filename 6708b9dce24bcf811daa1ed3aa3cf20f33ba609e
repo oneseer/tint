@@ -34,6 +34,24 @@
       "parentUuid": "46c00b1c_11aa3661",
       "revId": "6708b9dce24bcf811daa1ed3aa3cf20f33ba609e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb71299_109454d2",
+        "filename": "samples/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-01T16:59:26Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ll fix this up. I guess the only nice thing about a macro is that with varargs, you can list all the unused vars on a single line (I haven\u0027t looked at DAWN_UNUSED so I don\u0027t know if they do that).",
+      "parentUuid": "4adad0f4_ec60373d",
+      "revId": "6708b9dce24bcf811daa1ed3aa3cf20f33ba609e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
