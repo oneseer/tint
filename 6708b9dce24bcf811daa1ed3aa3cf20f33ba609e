@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c00b1c_11aa3661",
+        "filename": "samples/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-01T13:19:01Z",
+      "side": 1,
+      "message": "I added the pragma for GCC because it failed to build otherwise with GCC for unused parameters. However, below, I just do the cast to void on the unused params, which is simpler and works with all compilers. I can remove the pragmas here for Clang and MSVC as well.\n\nNote that the MSVC pragma also disables 4068, which is to disable the warning about \u0027unknown pragma\u0027, presumably because of the \u0027#pragma clang\u0027 line. So we wouldn\u0027t need to keep that either if we remove all the pragmas here.",
+      "revId": "6708b9dce24bcf811daa1ed3aa3cf20f33ba609e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
