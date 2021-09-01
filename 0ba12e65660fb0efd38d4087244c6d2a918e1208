@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a6b20e_87dfac5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-09-01T23:02:31Z",
+      "side": 1,
+      "message": "This doesn\u0027t end up making much difference to the array size code, but is still valuable assuming we do end up doing constexpr.",
+      "revId": "0ba12e65660fb0efd38d4087244c6d2a918e1208",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
