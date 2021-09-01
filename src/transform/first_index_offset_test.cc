@@ -35,14 +35,6 @@ TEST_F(FirstIndexOffsetTest, EmptyModule) {
   auto got = Run<FirstIndexOffset>(src, std::move(config));
 
   EXPECT_EQ(expect, str(got));
-
-  auto* data = got.data.Get<FirstIndexOffset::Data>();
-
-  ASSERT_NE(data, nullptr);
-  EXPECT_EQ(data->has_vertex_index, false);
-  EXPECT_EQ(data->has_instance_index, false);
-  EXPECT_EQ(data->first_vertex_offset, 0u);
-  EXPECT_EQ(data->first_instance_offset, 0u);
 }
 
 TEST_F(FirstIndexOffsetTest, BasicModuleVertexIndex) {
@@ -62,6 +54,7 @@ fn entry([[builtin(vertex_index)]] vert_idx : u32) -> [[builtin(position)]] vec4
 [[block]]
 struct tint_symbol {
   first_vertex_index : u32;
+  first_instance_index : u32;
 };
 
 [[binding(1), group(2)]] var<uniform> tint_symbol_1 : tint_symbol;
@@ -82,14 +75,6 @@ fn entry([[builtin(vertex_index)]] vert_idx : u32) -> [[builtin(position)]] vec4
   auto got = Run<FirstIndexOffset>(src, std::move(config));
 
   EXPECT_EQ(expect, str(got));
-
-  auto* data = got.data.Get<FirstIndexOffset::Data>();
-
-  ASSERT_NE(data, nullptr);
-  EXPECT_EQ(data->has_vertex_index, true);
-  EXPECT_EQ(data->has_instance_index, false);
-  EXPECT_EQ(data->first_vertex_offset, 0u);
-  EXPECT_EQ(data->first_instance_offset, 0u);
 }
 
 TEST_F(FirstIndexOffsetTest, BasicModuleInstanceIndex) {
@@ -108,6 +93,7 @@ fn entry([[builtin(instance_index)]] inst_idx : u32) -> [[builtin(position)]] ve
   auto* expect = R"(
 [[block]]
 struct tint_symbol {
+  first_vertex_index : u32;
   first_instance_index : u32;
 };
 
@@ -129,14 +115,6 @@ fn entry([[builtin(instance_index)]] inst_idx : u32) -> [[builtin(position)]] ve
   auto got = Run<FirstIndexOffset>(src, std::move(config));
 
   EXPECT_EQ(expect, str(got));
-
-  auto* data = got.data.Get<FirstIndexOffset::Data>();
-
-  ASSERT_NE(data, nullptr);
-  EXPECT_EQ(data->has_vertex_index, false);
-  EXPECT_EQ(data->has_instance_index, true);
-  EXPECT_EQ(data->first_vertex_offset, 0u);
-  EXPECT_EQ(data->first_instance_offset, 0u);
 }
 
 TEST_F(FirstIndexOffsetTest, BasicModuleBothIndex) {
@@ -189,14 +167,6 @@ fn entry(inputs : Inputs) -> [[builtin(position)]] vec4<f32> {
   auto got = Run<FirstIndexOffset>(src, std::move(config));
 
   EXPECT_EQ(expect, str(got));
-
-  auto* data = got.data.Get<FirstIndexOffset::Data>();
-
-  ASSERT_NE(data, nullptr);
-  EXPECT_EQ(data->has_vertex_index, true);
-  EXPECT_EQ(data->has_instance_index, true);
-  EXPECT_EQ(data->first_vertex_offset, 0u);
-  EXPECT_EQ(data->first_instance_offset, 4u);
 }
 
 TEST_F(FirstIndexOffsetTest, NestedCalls) {
@@ -220,6 +190,7 @@ fn entry([[builtin(vertex_index)]] vert_idx : u32) -> [[builtin(position)]] vec4
 [[block]]
 struct tint_symbol {
   first_vertex_index : u32;
+  first_instance_index : u32;
 };
 
 [[binding(1), group(2)]] var<uniform> tint_symbol_1 : tint_symbol;
@@ -244,14 +215,6 @@ fn entry([[builtin(vertex_index)]] vert_idx : u32) -> [[builtin(position)]] vec4
   auto got = Run<FirstIndexOffset>(src, std::move(config));
 
   EXPECT_EQ(expect, str(got));
-
-  auto* data = got.data.Get<FirstIndexOffset::Data>();
-
-  ASSERT_NE(data, nullptr);
-  EXPECT_EQ(data->has_vertex_index, true);
-  EXPECT_EQ(data->has_instance_index, false);
-  EXPECT_EQ(data->first_vertex_offset, 0u);
-  EXPECT_EQ(data->first_instance_offset, 0u);
 }
 
 TEST_F(FirstIndexOffsetTest, MultipleEntryPoints) {
@@ -316,14 +279,6 @@ fn entry_c([[builtin(instance_index)]] inst_idx : u32) -> [[builtin(position)]] 
   auto got = Run<FirstIndexOffset>(src, std::move(config));
 
   EXPECT_EQ(expect, str(got));
-
-  auto* data = got.data.Get<FirstIndexOffset::Data>();
-
-  ASSERT_NE(data, nullptr);
-  EXPECT_EQ(data->has_vertex_index, true);
-  EXPECT_EQ(data->has_instance_index, true);
-  EXPECT_EQ(data->first_vertex_offset, 0u);
-  EXPECT_EQ(data->first_instance_offset, 4u);
 }
 
 }  // namespace
