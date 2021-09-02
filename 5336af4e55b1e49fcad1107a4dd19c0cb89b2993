@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26da518_dee3f950",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-02T13:35:41Z",
+      "side": 1,
+      "message": "This is a bit hidden (it won\u0027t show up in the CMake config, nor be preserved between runs of CMake).\n\nI assume there\u0027s a shell script that wraps the invocation of CMake?\nIf so, please can we make this a CMake option that sits with the other option, and set the CMake option with the env-var when invoking CMake?",
+      "range": {
+        "startLine": 544,
+        "startChar": 13,
+        "endLine": 544,
+        "endChar": 36
+      },
+      "revId": "5336af4e55b1e49fcad1107a4dd19c0cb89b2993",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
