@@ -16,6 +16,29 @@
       "message": "PTAL, I have a better hashing function now.",
       "revId": "f60d211c911e40182d3ca836c1d9ee4a4160cd38",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54b099f7_674fc10c",
+        "filename": "fuzzers/tint_black_box_fuzz_target.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-02T19:43:01Z",
+      "side": 1,
+      "message": "negative is impossible as you\u0027ve cast the long to a uint64_t. The cast here looks pointless as it is only used at L56, where you again cast it to size_t.",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "f60d211c911e40182d3ca836c1d9ee4a4160cd38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
