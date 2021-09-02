@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "046846af_027061ec",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "361ed566_437fcd64",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 25
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b98c9fc_669fb2a7",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-31T09:03:40Z",
       "side": 1,
       "message": "This seems very likely to slip out of sync with the spec, and will lead to unexpected behaviours.\nI\u0027m wondering if it would be better to scan for section headings and match these against a heading IDs map. The IDs look easily scannable:\n\n  \u003ch2 class\u003d\"heading settled\" data-level\u003d\"2\" id\u003d\"program-lifecycle\"\u003e\u003cspan class\u003d\"secno\"\u003e2. \u003c/span\u003e\u003cspan class\u003d\"content\"\u003eShader Lifecycle\u003c/span\u003e\u003ca class\u003d\"self-link\" href\u003d\"#program-lifecycle\"\u003e\u003c/a\u003e\u003c/h2\u003e\n\n\nHowever, they don\u0027t nest the actual content, so you\u0027d need to skip between the \u003ch2\u003e sections, and handle the last section.\n\nWith this approach, we could error if there\u0027s a section that was not found, or was not recognised. This means we\u0027d be instantly alerted to new sections, or section changes.",
+      "range": {
+        "startLine": 163,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 12
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce44c72d_0245bbb5",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "That\u0027s a great idea!\n\nCreated a bug for diff checker tool. I\u0027ll address in there as well.\nhttps://bugs.chromium.org/p/tint/issues/detail?id\u003d1149",
+      "parentUuid": "2b98c9fc_669fb2a7",
       "range": {
         "startLine": 163,
         "startChar": 3,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74332d15_908e718d",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "yes that\u0027s much better.",
+      "parentUuid": "3b0a9e3a_c9c6b11f",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 1
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cf59259_1c5efac5",
         "filename": "tools/src/cmd/get-test-plan/main.go",
         "patchSetId": 6
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-31T09:03:40Z",
       "side": 1,
       "message": "These two parameters appear to be passed into a number of functions. I\u0027d recommend putting these into a structure and making these functions methods of that type:\n\n  // parser parses specification rules from HTML nodes\n  type parser struct {\n    // Please document this member\n    rules []rule\n    // Please document this member\n    num   int \n  }\n  \n  func (p *parser) getRules(node *html.Node) error {\n    // where you used rules and num, use p.rules and p.num\n    ...\n  }\n  \n  func (p *parser) getAlgorithmRule(node *html.Node, section int, subSection string) error {\n    ...\n  }",
+      "range": {
+        "startLine": 381,
+        "startChar": 31,
+        "endLine": 381,
+        "endChar": 54
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9f7768_0de14e26",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cf59259_1c5efac5",
       "range": {
         "startLine": 381,
         "startChar": 31,
@@ -133,6 +229,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "019c5b40_029de672",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f010e968_a608ef6a",
+      "range": {
+        "startLine": 407,
+        "startChar": 3,
+        "endLine": 407,
+        "endChar": 21
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a24cb81_b8d42ab1",
@@ -156,6 +276,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f925f139_fd1996d9",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a24cb81_b8d42ab1",
+      "range": {
+        "startLine": 467,
+        "startChar": 3,
+        "endLine": 468,
+        "endChar": 8
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b8a2d52_7ea3616f",
@@ -169,6 +313,30 @@
       "writtenOn": "2021-08-31T09:03:40Z",
       "side": 1,
       "message": "getSectionInfo returns",
+      "range": {
+        "startLine": 594,
+        "startChar": 3,
+        "endLine": 594,
+        "endChar": 20
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2d9302_71ee6a00",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b8a2d52_7ea3616f",
       "range": {
         "startLine": 594,
         "startChar": 3,
@@ -225,6 +393,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b28acc4_7cd07f01",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffd48daf_1f0fe307",
+      "range": {
+        "startLine": 794,
+        "startChar": 0,
+        "endLine": 804,
+        "endChar": 1
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a95fc17e_24a32fea",
@@ -248,6 +440,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b6bbba_0c41bafd",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a95fc17e_24a32fea",
+      "range": {
+        "startLine": 808,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 15
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "235708b8_83eec1b0",
@@ -261,6 +477,30 @@
       "writtenOn": "2021-08-31T09:03:40Z",
       "side": 1,
       "message": "It\u0027s not clear to me why this exists. Please can we have some comments?",
+      "range": {
+        "startLine": 841,
+        "startChar": 2,
+        "endLine": 843,
+        "endChar": 3
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc78358_d894927f",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "235708b8_83eec1b0",
       "range": {
         "startLine": 841,
         "startChar": 2,
@@ -317,6 +557,54 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd3c2f4_71eaeaea",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47c960ee_89889163",
+      "range": {
+        "startLine": 875,
+        "startChar": 21,
+        "endLine": 875,
+        "endChar": 31
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c58da0f_bb6ede3a",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edd1e23d_c8037ab1",
+      "range": {
+        "startLine": 875,
+        "startChar": 42,
+        "endLine": 875,
+        "endChar": 46
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c6b596f_37a173c1",
@@ -334,6 +622,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e607f52_db35697e",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c6b596f_37a173c1",
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9604f82d_fc31bea7",
@@ -347,6 +653,30 @@
       "writtenOn": "2021-08-31T09:03:40Z",
       "side": 1,
       "message": "... and then replace all this with:\n\n  fileName :\u003d fmt.Sprintf(sectionFmt, section, y)",
+      "range": {
+        "startLine": 903,
+        "startChar": 0,
+        "endLine": 910,
+        "endChar": 56
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b06f2d_1cb8516d",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9604f82d_fc31bea7",
       "range": {
         "startLine": 903,
         "startChar": 0,
@@ -380,6 +710,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44099f6d_22ab1f99",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d82be6b1_928d8c16",
+      "range": {
+        "startLine": 914,
+        "startChar": 2,
+        "endLine": 914,
+        "endChar": 79
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c1095ca_3b07ff33",
@@ -393,6 +747,30 @@
       "writtenOn": "2021-08-31T09:03:40Z",
       "side": 1,
       "message": "nit: It\u0027s more idiomatic in Go to early out and avoid else blocks:\n\n  if index \u003c 0 || index \u003e\u003d len(content) {\n    return fmt.Errorf(\"cannot append to content, index %v out of range 0..%v\", index, len(content)-1)\n  }\n  \n  content[index] \u003d append(content[index], testPlan(r))",
+      "range": {
+        "startLine": 928,
+        "startChar": 2,
+        "endLine": 932,
+        "endChar": 3
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7214df5_361ab15f",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c1095ca_3b07ff33",
       "range": {
         "startLine": 928,
         "startChar": 2,
@@ -462,6 +840,30 @@
       "writtenOn": "2021-08-31T09:03:40Z",
       "side": 1,
       "message": "no need for else, true block always returns.",
+      "range": {
+        "startLine": 968,
+        "startChar": 3,
+        "endLine": 968,
+        "endChar": 9
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d1127d_673d0a12",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-02T16:21:47Z",
+      "side": 1,
+      "message": "yeah, I was being lazy, trying to write the function call and err checking in one line.",
+      "parentUuid": "8119508d_618189d3",
       "range": {
         "startLine": 968,
         "startChar": 3,
