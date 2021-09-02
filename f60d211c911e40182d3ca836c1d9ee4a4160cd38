@@ -102,6 +102,30 @@
       },
       "revId": "f60d211c911e40182d3ca836c1d9ee4a4160cd38",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d2b990_b37563b8",
+        "filename": "fuzzers/tint_black_box_fuzz_target.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-02T20:22:37Z",
+      "side": 1,
+      "message": "I would say the cast is worse than pointless, by casting like this, -1 will be turned into a very large positive int, so the check will not detect failures.\nI will include a fix for this in this CL, since it is trivial and I reviewed the original commit,",
+      "parentUuid": "54b099f7_674fc10c",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "f60d211c911e40182d3ca836c1d9ee4a4160cd38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
