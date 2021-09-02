@@ -16,6 +16,24 @@
       "message": "My hunch is that starting so near the beginning of the file may be a bad idea. A lot of SPIR-V will look very similar near the start - the execution model, capabilities, instruction set import - are likely to be pretty similar. I would be inclined to bump this up a bit.\n\nFor WGSL it matters less, perhaps.\n\nThere\u0027s no perfect solution, of course.",
       "revId": "fcb6601aebda8ae1a88c258d88f68acb182c5301",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12bb0ed9_9f905567",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-02T21:05:49Z",
+      "side": 1,
+      "message": "Changed to skip the first 10% (min 5 bytes) and then use 10% of the remaining (min 4 bytes \u0026 max 32 bytes)",
+      "parentUuid": "f211f0fc_52bcc7bf",
+      "revId": "fcb6601aebda8ae1a88c258d88f68acb182c5301",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

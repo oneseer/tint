@@ -94,6 +94,30 @@
       },
       "revId": "9750c2aabd4d712746f46692f36df9d5fdfbc37f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "188a3502_5d3d4e0f",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-02T21:05:49Z",
+      "side": 1,
+      "message": "I think that would work, but would have the same issue that Antonio commented on, that we are going to be copying the data for hashing. If we had string_view, which I think is C++17, that could be used to avoid the copy.\n\nI have written a follow on CL that adds a hash implementation for C-style arrays (pointer + size), that should avoid this copy entirely.",
+      "parentUuid": "690c0d25_28e156c0",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 3
+      },
+      "revId": "9750c2aabd4d712746f46692f36df9d5fdfbc37f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
