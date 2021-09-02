@@ -16,6 +16,29 @@
       "message": "Thanks for recommending the more concise syntax.",
       "revId": "cb2a74571464c899f0da0bceb4d0f671b3b030ec",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a24e4f_0db7c64f",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-02T17:16:12Z",
+      "side": 1,
+      "message": "This variable TINT_LIB_FUZZING_ENGINE is described above as \"Used by OSS-Fuzz to control which fuzzing engine to use\", but here we\u0027re using it to set link options. \n\nNormally, I would recommend naming this variable TINT_LIB_FUZZ_LINK_OPTIONS to make it clear what it\u0027s used as, but then the description for the variable would make less sense.\n\nAnother thing to consider is perhaps making this variable accept from a list of possible values (which fuzzing engine), and use this to determine what linker options to set. For example, possible options could be listed using set_property (with the added benefit of them showing up in the pull-down menu when using cmake-gui):\n\n```\nset(TINT_LIB_FUZZING_ENGINE \"\" CACHE STRING \"Used by OSS-Fuzz to control which fuzzing engine to use\")\nset_property(CACHE TINT_LIB_FUZZING_ENGINE PROPERTY STRINGS EngineA EngineB EngineC)\n```",
+      "range": {
+        "startLine": 549,
+        "startChar": 46,
+        "endLine": 549,
+        "endChar": 69
+      },
+      "revId": "cb2a74571464c899f0da0bceb4d0f671b3b030ec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
