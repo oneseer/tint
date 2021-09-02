@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d03f15f_b59146ee",
+        "filename": "src/inspector/test_inspector_runner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-02T10:31:39Z",
+      "side": 1,
+      "message": "Tests are just going to fail in weird ways when TINT_BUILD_WGSL_READER is not defined. I don\u0027t think there is value in building these tests when they will fail in unexpected ways.",
+      "revId": "d301d8afb70601bd0e4eea104c720ec413c4b239",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c839c92_94dda525",
+        "filename": "src/transform/test_helper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-02T10:31:39Z",
+      "side": 1,
+      "message": "I\u0027m not sure about attempting to handle the no-reader / no-writer cases here.\nThe transform tests *require* the ability to read and write WGSL.\n\nIf we don\u0027t have that support, we shouldn\u0027t be building these tests at all.",
+      "revId": "d301d8afb70601bd0e4eea104c720ec413c4b239",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
