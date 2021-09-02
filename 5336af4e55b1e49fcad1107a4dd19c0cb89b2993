@@ -22,6 +22,30 @@
       },
       "revId": "5336af4e55b1e49fcad1107a4dd19c0cb89b2993",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4aaba5_545f91ff",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-02T16:23:08Z",
+      "side": 1,
+      "message": "Good idea. I have had a go at doing this - please see what you think.\n\nI\u0027ll need to make a change to OSS-Fuzz for this to work, so even when we\u0027re happy let\u0027s not merge this CL until I have made said change.",
+      "parentUuid": "d26da518_dee3f950",
+      "range": {
+        "startLine": 544,
+        "startChar": 13,
+        "endLine": 544,
+        "endChar": 36
+      },
+      "revId": "5336af4e55b1e49fcad1107a4dd19c0cb89b2993",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

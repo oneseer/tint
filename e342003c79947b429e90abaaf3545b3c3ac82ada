@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0832d6f_5a307f0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-02T16:23:08Z",
+      "side": 1,
+      "message": "Thanks for the comment, Ben - I\u0027ve had a go at adding the CMake option. I\u0027m not super-confident with CMake options so would very much appreciate your feedback.",
+      "revId": "e342003c79947b429e90abaaf3545b3c3ac82ada",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
