@@ -33,6 +33,57 @@
       "message": "LGTM. Alastair for +2.",
       "revId": "9f264eaa211af4222934001db5ea8d0271d31cc4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b2ce18_58a7d46d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-02T20:17:41Z",
+      "side": 1,
+      "message": "Thanks - it\u0027s so great to have this unified!\n\nA couple of small nits about where parentheses appear in CMakeLists.txt files (I\u0027ve often wondered if there exist formatting tools for those files) - but otherwise good to go.",
+      "revId": "9f264eaa211af4222934001db5ea8d0271d31cc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d465fae_56251042",
+        "filename": "fuzzers/tint_ast_fuzzer/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-02T20:17:41Z",
+      "side": 1,
+      "message": "Nit: I would move this back to the previous line, unless it was a deliberate change (in which case I\u0027d make the same change for the .cc files below)",
+      "revId": "9f264eaa211af4222934001db5ea8d0271d31cc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c8092a8_497ce962",
+        "filename": "fuzzers/tint_ast_fuzzer/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-02T20:17:41Z",
+      "side": 1,
+      "message": "Nit: I\u0027d either revert this, or do the same to the .cc source list above.",
+      "revId": "9f264eaa211af4222934001db5ea8d0271d31cc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
