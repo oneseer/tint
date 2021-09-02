@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df549980_8e1089dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-02T10:21:58Z",
+      "side": 1,
+      "message": "Kokoro is failing with:\n\n/tmp/tint-src/fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.cc:47:7: error: member initializer \u0027rng_\u0027 does not name a non-static data member or base class\n      rng_(seed),\n      ",
+      "revId": "fa8c55bdd26cd3a98b5cda0287356b5b59e92e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
