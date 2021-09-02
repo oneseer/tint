@@ -18,6 +18,42 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "847fe168_d68fc4ea",
+        "filename": "src/inspector/test_inspector_runner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-02T17:47:57Z",
+      "side": 1,
+      "message": "Reverted this, and modified src/CMakeLists.txt to only build the inspector test files when TINT_BUILD_WGSL_READER is ON.",
+      "parentUuid": "2d03f15f_b59146ee",
+      "revId": "d301d8afb70601bd0e4eea104c720ec413c4b239",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d398b966_3ddf747f",
+        "filename": "src/inspector/test_inspector_runner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-02T17:47:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d03f15f_b59146ee",
+      "revId": "d301d8afb70601bd0e4eea104c720ec413c4b239",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c839c92_94dda525",
@@ -67,6 +103,24 @@
       "side": 1,
       "message": "The latter, if possible. Thanks!",
       "parentUuid": "3193fa99_4d72d188",
+      "revId": "d301d8afb70601bd0e4eea104c720ec413c4b239",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b652f59f_11c3babf",
+        "filename": "src/transform/test_helper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-02T17:47:57Z",
+      "side": 1,
+      "message": "Done. I modified src/CMakeLists.txt to conditionally compile spirv|msl|hlsl_test.cc when both TINT_BUILD_WGSL_READER and TINT_BUILD_WGSL_WRITER are ON.",
+      "parentUuid": "7dbc8319_4f14db8a",
       "revId": "d301d8afb70601bd0e4eea104c720ec413c4b239",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
