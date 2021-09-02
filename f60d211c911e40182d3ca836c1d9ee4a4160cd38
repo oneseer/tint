@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e47ab9_534bafaa",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-02T20:29:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f081b295_7f3c7607",
+      "revId": "f60d211c911e40182d3ca836c1d9ee4a4160cd38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c49f6945_7659173c",
@@ -58,6 +76,54 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e20744_443cbb68",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-02T20:29:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c49f6945_7659173c",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 22
+      },
+      "revId": "f60d211c911e40182d3ca836c1d9ee4a4160cd38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6eb738_62e252f3",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-02T20:29:22Z",
+      "side": 1,
+      "message": "Ack\nFiled https://bugs.chromium.org/p/tint/issues/detail?id\u003d1161",
+      "parentUuid": "c49f6945_7659173c",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 22
+      },
+      "revId": "f60d211c911e40182d3ca836c1d9ee4a4160cd38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a50754d_172ed75b",
@@ -71,6 +137,30 @@
       "writtenOn": "2021-09-02T20:21:51Z",
       "side": 1,
       "message": "Note that you probably want to add \u0027+1\u0027 here as the \u0027end\u0027 iterator points to one past the end of the sequence, and I assume kHashMaxBytes \u003d 32 means you want to hash 32 bytes, not 31.",
+      "range": {
+        "startLine": 121,
+        "startChar": 36,
+        "endLine": 121,
+        "endChar": 65
+      },
+      "revId": "f60d211c911e40182d3ca836c1d9ee4a4160cd38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc0f6c2_1089534b",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-02T20:29:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a50754d_172ed75b",
       "range": {
         "startLine": 121,
         "startChar": 36,
