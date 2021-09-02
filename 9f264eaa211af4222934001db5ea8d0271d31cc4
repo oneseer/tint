@@ -16,6 +16,23 @@
       "message": "PTAL, looks like this has gotten by the build failure on the Kokoro bots.",
       "revId": "9f264eaa211af4222934001db5ea8d0271d31cc4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bbb6465_88a62273",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-02T19:34:32Z",
+      "side": 1,
+      "message": "LGTM. Alastair for +2.",
+      "revId": "9f264eaa211af4222934001db5ea8d0271d31cc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
