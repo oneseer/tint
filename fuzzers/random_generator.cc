@@ -18,6 +18,8 @@
 #include <cassert>
 #include <vector>
 
+#include "src/utils/hash.h"
+
 namespace tint {
 namespace fuzzers {
 
@@ -38,7 +40,7 @@ I RandomUInt(std::mt19937* engine, I lower, I upper) {
 
 }  // namespace
 
-RandomGenerator::RandomGenerator(uint32_t seed) : engine_(seed) {}
+RandomGenerator::RandomGenerator(uint64_t seed) : engine_(seed) {}
 
 uint32_t RandomGenerator::GetUInt32(uint32_t lower, uint32_t upper) {
   return RandomUInt(&engine_, lower, upper);
@@ -83,6 +85,42 @@ bool RandomGenerator::GetWeightedBool(uint32_t percentage) {
   assert(percentage <= kMaxPercentage &&
          "|percentage| needs to be within [0, 100]");
   return RandomUInt(&engine_, 0u, kMaxPercentage) < percentage;
+}
+
+uint64_t RandomGenerator::CalculateSeed(const uint8_t* data, size_t size) {
+  static const size_t kHashLeadingSkipBytes = 5;
+  static const size_t kHashPecentage = 10;
+  static const size_t kHashMinBytes = 4;
+  static const size_t kHashMaxBytes = 32;
+
+  assert(data != nullptr && "|data| must be !nullptr");
+  assert(size > 0 && "|size| must be > 0");
+
+  // Handling the small sized edge cases.
+  if (size < (kHashLeadingSkipBytes + kHashMinBytes) && size >= 4) {
+    return std::hash<uint32_t>{}(*(reinterpret_cast<const uint32_t*>(data)));
+  } else if (size < 4 && size >= 2) {
+    return std::hash<uint16_t>{}(*(reinterpret_cast<const uint16_t*>(data)));
+  } else if (size == 1) {
+    return std::hash<uint8_t>{}(*data);
+  }
+
+  // For larger inputs attempting to only hash a portion of the input, since
+  // there is a tradeoff related to how sensitive the generated data is to
+  // changes in the input, which in turn affects the efficiency of the fuzzing
+  // library.
+  // Attempting to not use the leading bytes, since for valid SPIRV inputs
+  // the first 5 bytes should always be the same.
+  // Not using the end bytes, most shaders will have the same end of functions
+  // tokens at the end
+
+  size_t hash_begin = kHashLeadingSkipBytes;
+  size_t hash_size = (size - kHashLeadingSkipBytes) / kHashPecentage;
+  hash_size = std::min(std::max(hash_size, kHashMinBytes), kHashMaxBytes);
+  std::vector<uint8_t> hash_portion(data + hash_begin,
+                                    data + hash_begin + hash_size);
+
+  return tint::utils::Hash(hash_portion);
 }
 
 }  // namespace fuzzers
