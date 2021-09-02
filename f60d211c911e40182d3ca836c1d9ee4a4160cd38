@@ -20,6 +20,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f081b295_7f3c7607",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-02T20:21:51Z",
+      "side": 1,
+      "message": "These if-else conditions could be reversed to be more clear and require less compares:\n\n```\n  if (size \u003d\u003d 1) {\n    return std::hash\u003cuint8_t\u003e{}(*data);\n  } else if (size \u003c 4) {\n    return std::hash\u003cuint16_t\u003e{}(*(reinterpret_cast\u003cconst uint16_t*\u003e(data)));\n  } else if (size \u003c (kHashLeadingSkipBytes + kHashMinBytes)) {\n    return std::hash\u003cuint32_t\u003e{}(*(reinterpret_cast\u003cconst uint32_t*\u003e(data)));\n  }\n```",
+      "revId": "f60d211c911e40182d3ca836c1d9ee4a4160cd38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c49f6945_7659173c",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-02T20:21:51Z",
+      "side": 1,
+      "message": "This is fine for now, but it\u0027s worth noting that by using std::vector, we\u0027re paying the cost of allocating from the heap and copying the bytes to the allocated buffer here just to hash a value.\n\nWe may want to add support to tint::utils::Hash to take a buffer and size. In C++20, we\u0027d be able to use std::span\u003c\u003e to wrap the (data,size) pair and replace the utils::Hash overload for std::vector with one that takes std::span instead.\n\nAnyway, this is fine for this CL.",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 22
+      },
+      "revId": "f60d211c911e40182d3ca836c1d9ee4a4160cd38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a50754d_172ed75b",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-02T20:21:51Z",
+      "side": 1,
+      "message": "Note that you probably want to add \u0027+1\u0027 here as the \u0027end\u0027 iterator points to one past the end of the sequence, and I assume kHashMaxBytes \u003d 32 means you want to hash 32 bytes, not 31.",
+      "range": {
+        "startLine": 121,
+        "startChar": 36,
+        "endLine": 121,
+        "endChar": 65
+      },
+      "revId": "f60d211c911e40182d3ca836c1d9ee4a4160cd38",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54b099f7_674fc10c",
         "filename": "fuzzers/tint_black_box_fuzz_target.cc",
         "patchSetId": 3
