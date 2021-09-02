@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f211f0fc_52bcc7bf",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-02T20:31:40Z",
+      "side": 1,
+      "message": "My hunch is that starting so near the beginning of the file may be a bad idea. A lot of SPIR-V will look very similar near the start - the execution model, capabilities, instruction set import - are likely to be pretty similar. I would be inclined to bump this up a bit.\n\nFor WGSL it matters less, perhaps.\n\nThere\u0027s no perfect solution, of course.",
+      "revId": "fcb6601aebda8ae1a88c258d88f68acb182c5301",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

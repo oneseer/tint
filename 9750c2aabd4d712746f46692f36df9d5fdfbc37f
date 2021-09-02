@@ -70,6 +70,30 @@
       },
       "revId": "9750c2aabd4d712746f46692f36df9d5fdfbc37f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690c0d25_28e156c0",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-02T20:31:40Z",
+      "side": 1,
+      "message": "Would it work to do:\n\nstd::string string_data(data, size);\nstd::hash\u003cstd::string\u003e hasher;\nreturn hasher(string_data);\n\nThe syntax might not be quite right, and perhaps this could be done in a one liner, like:\n\nreturn std::hash\u003cstd::string\u003e{}(std::string(data, size));\n\nAnyway: I think that by reinterpreting the bytes of data as a std::string, we should be able to benefit from the fact that C++ provides hashing for strings.",
+      "parentUuid": "9f6c2bc0_728e4196",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 3
+      },
+      "revId": "9750c2aabd4d712746f46692f36df9d5fdfbc37f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
