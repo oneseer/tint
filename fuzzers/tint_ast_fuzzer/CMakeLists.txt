@@ -45,7 +45,8 @@ set(LIBTINT_AST_FUZZER_SOURCES
         probability_context.h
         protobufs/tint_ast_fuzzer.h
         util.h
-        ${CMAKE_CURRENT_BINARY_DIR}/protobufs/tint_ast_fuzzer.pb.h)
+        ${CMAKE_CURRENT_BINARY_DIR}/protobufs/tint_ast_fuzzer.pb.h
+        )
 
 set(LIBTINT_AST_FUZZER_SOURCES ${LIBTINT_AST_FUZZER_SOURCES}
         ../random_generator.cc
@@ -72,7 +73,8 @@ set(AST_FUZZER_SOURCES
         fuzzer.cc
         override_cli_params.h
         ../tint_common_fuzzer.cc
-        ../tint_common_fuzzer.h)
+        ../tint_common_fuzzer.h
+        )
 
 set_source_files_properties(fuzzer.cc PROPERTIES COMPILE_FLAGS -Wno-missing-prototypes)
 

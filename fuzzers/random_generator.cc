@@ -18,6 +18,8 @@
 #include <cassert>
 #include <vector>
 
+#include "src/utils/hash.h"
+
 namespace tint {
 namespace fuzzers {
 
@@ -38,7 +40,7 @@ I RandomUInt(std::mt19937* engine, I lower, I upper) {
 
 }  // namespace
 
-RandomGenerator::RandomGenerator(uint32_t seed) : engine_(seed) {}
+RandomGenerator::RandomGenerator(uint64_t seed) : engine_(seed) {}
 
 uint32_t RandomGenerator::GetUInt32(uint32_t lower, uint32_t upper) {
   return RandomUInt(&engine_, lower, upper);
@@ -83,6 +85,58 @@ bool RandomGenerator::GetWeightedBool(uint32_t percentage) {
   assert(percentage <= kMaxPercentage &&
          "|percentage| needs to be within [0, 100]");
   return RandomUInt(&engine_, 0u, kMaxPercentage) < percentage;
+}
+
+uint64_t RandomGenerator::CalculateSeed(const uint8_t* data, size_t size) {
+  static const size_t kHashMinimumSkipBytes = 5;
+  static const size_t kHashSkipPercentage = 10;
+  static const size_t kHashPecentage = 10;
+  static const size_t kHashMinBytes = 4;
+  static const size_t kHashMaxBytes = 32;
+
+  assert(data != nullptr && "|data| must be !nullptr");
+  assert(size > 0 && "|size| must be > 0");
+
+  // Handling the small sized edge cases. Hashing the end bytes.
+  if (size == 1) {
+    return std::hash<uint8_t>{}(*(data + (size - 1)));
+  } else if (size < 4) {
+    return std::hash<uint16_t>{}(
+        *(reinterpret_cast<const uint16_t*>(data + (size - 2))));
+  } else if (size < 8) {
+    return std::hash<uint32_t>{}(
+        *(reinterpret_cast<const uint32_t*>(data + (size - 4))));
+  }
+
+  // For larger inputs attempting to only hash a portion of the input, since
+  // there is a tradeoff related to how sensitive the generated data is to
+  // changes in the input, which in turn affects the efficiency of the fuzzing
+  // library.
+  // Skipping the leading bytes, since for valid SPIRV inputs
+  // the first 5 bytes should always be the same and the beginning of many
+  // shaders is boilerplate.
+  // Trying to not using the end bytes, most shaders will have the same end of
+  // function boilerplate at the end.
+
+  size_t hash_begin = 0;
+  size_t hash_size = 0;
+  if (size < (kHashMinimumSkipBytes + kHashMinBytes)) {
+    // Skipping ahead as much as possible, this will use the end bytes.
+    hash_begin = size - kHashMinBytes;
+    hash_size = kHashMinBytes;
+  } else {
+    // Skipping ahead by |kHashSkipPercentage|% and then hashing the next
+    // |kHashPecentage|%.
+    hash_begin = size / kHashSkipPercentage;
+    hash_begin = std::max(hash_begin, kHashMinimumSkipBytes);
+    hash_size = (size - hash_begin) / kHashPecentage;
+    hash_size = std::min(std::max(hash_size, kHashMinBytes), kHashMaxBytes);
+  }
+
+  std::vector<uint8_t> hash_portion(data + hash_begin,
+                                    data + hash_begin + hash_size + 1);
+
+  return tint::utils::Hash(hash_portion);
 }
 
 }  // namespace fuzzers
