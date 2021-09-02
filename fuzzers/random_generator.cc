@@ -117,10 +117,7 @@ uint64_t RandomGenerator::CalculateSeed(const uint8_t* data, size_t size) {
   size_t hash_begin = kHashLeadingSkipBytes;
   size_t hash_size = (size - kHashLeadingSkipBytes) / kHashPecentage;
   hash_size = std::min(std::max(hash_size, kHashMinBytes), kHashMaxBytes);
-  std::vector<uint8_t> hash_portion(data + hash_begin,
-                                    data + hash_begin + hash_size + 1);
-
-  return tint::utils::Hash(hash_portion);
+  return tint::utils::Hash(data + hash_begin, hash_size);
 }
 
 }  // namespace fuzzers
