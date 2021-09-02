@@ -33,6 +33,24 @@
       "message": "I\u0027m not sure about attempting to handle the no-reader / no-writer cases here.\nThe transform tests *require* the ability to read and write WGSL.\n\nIf we don\u0027t have that support, we shouldn\u0027t be building these tests at all.",
       "revId": "d301d8afb70601bd0e4eea104c720ec413c4b239",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3193fa99_4d72d188",
+        "filename": "src/transform/test_helper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-02T11:57:22Z",
+      "side": 1,
+      "message": "What do you propose? Should we remove TINT_BUILD_WGSL_READER/WRITER options? Or modify CMake to not build the transform tests if these are options are disabled?",
+      "parentUuid": "1c839c92_94dda525",
+      "revId": "d301d8afb70601bd0e4eea104c720ec413c4b239",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
