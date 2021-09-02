@@ -16,6 +16,69 @@
       "message": "Thanks for the comment, Ben - I\u0027ve had a go at adding the CMake option. I\u0027m not super-confident with CMake options so would very much appreciate your feedback.",
       "revId": "e342003c79947b429e90abaaf3545b3c3ac82ada",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096ef181_84bbf4de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-02T16:29:19Z",
+      "side": 1,
+      "message": "Thank you for the changes!\n\nAntonio is our CMake expert. Over to him for +2s",
+      "revId": "e342003c79947b429e90abaaf3545b3c3ac82ada",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7644ba06_d064bd66",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-02T16:29:19Z",
+      "side": 1,
+      "message": "I think `if(${TINT_LIB_FUZZING_ENGINE})` would suffice here.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 49
+      },
+      "revId": "e342003c79947b429e90abaaf3545b3c3ac82ada",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad74da0_ba57d992",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-02T16:29:19Z",
+      "side": 1,
+      "message": "again I think `if(${TINT_LIB_FUZZING_ENGINE})` is probably fine.",
+      "range": {
+        "startLine": 544,
+        "startChar": 6,
+        "endLine": 544,
+        "endChar": 50
+      },
+      "revId": "e342003c79947b429e90abaaf3545b3c3ac82ada",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
