@@ -69,6 +69,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7091bdd0_22371861",
+        "filename": "fuzzers/tint_ast_fuzzer/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-02T20:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d465fae_56251042",
+      "revId": "9f264eaa211af4222934001db5ea8d0271d31cc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c8092a8_497ce962",
@@ -82,6 +100,24 @@
       "writtenOn": "2021-09-02T20:17:41Z",
       "side": 1,
       "message": "Nit: I\u0027d either revert this, or do the same to the .cc source list above.",
+      "revId": "9f264eaa211af4222934001db5ea8d0271d31cc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ecbc5f8_a121d1b1",
+        "filename": "fuzzers/tint_ast_fuzzer/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-02T20:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c8092a8_497ce962",
       "revId": "9f264eaa211af4222934001db5ea8d0271d31cc4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
