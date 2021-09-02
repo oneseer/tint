@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87313339_18218ed7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-02T10:02:30Z",
+      "side": 1,
+      "message": "Fantastic stuff.\n\nI assume this is not going to be cherry-picked to M94. In which case, would you please add a file: \n\n  docs/origin-trial-changes.md`\n\nand add the content:\n  \n  # Tint changes during Origin Trial\n  \n  ## Changes for M95\n  \n  ### New Features\n  * The size of an array can now be defined using non-overridable module-scope constant\n  ",
+      "revId": "3c6fd2c1d4e3bb8a3f0c67b7fc762dd09de4770d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c457398c_69d06539",
+        "filename": "src/resolver/assignment_validation_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-02T10:02:30Z",
+      "side": 1,
+      "message": "let",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "3c6fd2c1d4e3bb8a3f0c67b7fc762dd09de4770d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257223e4_58937fe4",
+        "filename": "src/resolver/assignment_validation_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-02T10:02:30Z",
+      "side": 1,
+      "message": "let",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 8
+      },
+      "revId": "3c6fd2c1d4e3bb8a3f0c67b7fc762dd09de4770d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
