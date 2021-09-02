@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11002323_5d7f5b75",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-02T16:37:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7644ba06_d064bd66",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 49
+      },
+      "revId": "e342003c79947b429e90abaaf3545b3c3ac82ada",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ad74da0_ba57d992",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-09-02T16:29:19Z",
       "side": 1,
       "message": "again I think `if(${TINT_LIB_FUZZING_ENGINE})` is probably fine.",
+      "range": {
+        "startLine": 544,
+        "startChar": 6,
+        "endLine": 544,
+        "endChar": 50
+      },
+      "revId": "e342003c79947b429e90abaaf3545b3c3ac82ada",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82ca160_286e0fa7",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-02T16:37:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ad74da0_ba57d992",
       "range": {
         "startLine": 544,
         "startChar": 6,
