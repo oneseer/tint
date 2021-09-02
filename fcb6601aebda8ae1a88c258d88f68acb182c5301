@@ -34,6 +34,24 @@
       "parentUuid": "f211f0fc_52bcc7bf",
       "revId": "fcb6601aebda8ae1a88c258d88f68acb182c5301",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba0a879_51793dab",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-02T21:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12bb0ed9_9f905567",
+      "revId": "fcb6601aebda8ae1a88c258d88f68acb182c5301",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

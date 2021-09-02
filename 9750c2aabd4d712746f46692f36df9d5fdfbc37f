@@ -118,6 +118,30 @@
       },
       "revId": "9750c2aabd4d712746f46692f36df9d5fdfbc37f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1396d29a_2873ef7c",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-02T21:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "188a3502_5d3d4e0f",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 3
+      },
+      "revId": "9750c2aabd4d712746f46692f36df9d5fdfbc37f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
