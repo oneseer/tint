@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4ca853_5a75f63f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-03T19:38:39Z",
+      "side": 1,
+      "message": "Yep, I had already added \"Bug: tint:1150\" to the commit message.",
+      "parentUuid": "5f321958_6267123a",
+      "revId": "c0bd93fd56e79009adb68ad58d06fe0696f4e7ab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31680c39_fc15a435",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-03T18:41:48Z",
       "side": 1,
       "message": "I could quibble here. It doesn\u0027t matter what the exponent is when the mantissa is zero, because the infinitely precise result is zero.\nBut I\u0027ll take this fix.",
+      "revId": "c0bd93fd56e79009adb68ad58d06fe0696f4e7ab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33521f5e_05c3aba1",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-03T19:38:39Z",
+      "side": 1,
+      "message": "Yes, I know, but I felt it was wierd allowing arbitrarily large exponent values when the mantissa is 0. It also makes the already complex hex float parsing code slightly more complex.",
+      "parentUuid": "31680c39_fc15a435",
       "revId": "c0bd93fd56e79009adb68ad58d06fe0696f4e7ab",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
