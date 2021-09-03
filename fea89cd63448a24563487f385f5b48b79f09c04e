@@ -194,6 +194,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8254b32c_ce093eed",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-03T21:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e76f4c1_1b04cb69",
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b742d66b_c2b10d56",
