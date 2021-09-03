@@ -82,6 +82,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f120b95_810f9ab6",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-03T18:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a129b450_3918e4cf",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 5
+      },
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "150a7395_ed5ac152",
@@ -117,6 +141,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74de0b5e_a94dc383",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-03T18:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d32c2f1_ffef3b39",
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a7fd9d2_56a183f9",
@@ -130,6 +172,24 @@
       "writtenOn": "2021-09-01T22:25:23Z",
       "side": 1,
       "message": "I\u0027m still confused.\n\nWhat happens with this input:\n\nvar\u003cprivate\u003e f: f32;\n[[stage(fragment)]]\nfn main() {\n   f \u003d 0x1.0p4000000000;\n}\n\n\nI currently get this output:\nvar\u003cprivate\u003e f : f32;\n\n[[stage(fragment)]]\nfn main() {\n  f \u003d 0.0;\n}\n\n\nWhich seems wrong.  That\u0027s because exponent \u003d 4000000000, exponent_sign \u003d 1.  Add the bias and you get something with the 31\u0027st bit set.\n\nSo then this static cast make signed_exponent a very negative number, and the underflow clamping occurs.  So we silently get a 0.0 output.\n\nThat\u0027s an existing underlying bug that should probably be fixed.\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d1150 for this.",
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e76f4c1_1b04cb69",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-03T18:27:18Z",
+      "side": 1,
+      "message": "Updated the code to fail if the input exponent value is \u003e INT_MAX - 127 (bias), as discussed in chat. This means the valid range of exponents is now -2147483520 to +2147483520. With this change, we now get an error for your example here, and all the ones listed in 1150.\n\nThis also allowed me to remove the check avoiding muliplying -1 with INT_MIN since we can\u0027t input this value anymore.",
+      "parentUuid": "7a7fd9d2_56a183f9",
       "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -229,6 +289,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a11e6d_eaab9f6f",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-03T18:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1562e77_8871276c",
+      "range": {
+        "startLine": 231,
+        "startChar": 34,
+        "endLine": 231,
+        "endChar": 35
+      },
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bb4a898_abdb42e0",
@@ -266,6 +350,30 @@
       "side": 1,
       "message": "Yeah, sorry this is confusing, but it\u0027s because \"-INT_MIN - 1\" refers to only the value \u00272147483649\u0027, and not the negative (\u0027-\u0027) symbol, as the hexfloat parsing code keeps these separate until the end. But it\u0027s confusing here, so I\u0027ll put \"INT_MIN -1\" as you suggest.",
       "parentUuid": "1bb4a898_abdb42e0",
+      "range": {
+        "startLine": 232,
+        "startChar": 34,
+        "endLine": 232,
+        "endChar": 35
+      },
+      "revId": "fea89cd63448a24563487f385f5b48b79f09c04e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3401d8b7_093ecca5",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-03T18:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5eaf78b_be401176",
       "range": {
         "startLine": 232,
         "startChar": 34,
