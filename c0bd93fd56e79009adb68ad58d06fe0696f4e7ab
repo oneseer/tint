@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f321958_6267123a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-03T18:41:48Z",
+      "side": 1,
+      "message": "This should resolve https://bugs.chromium.org/p/tint/issues/detail?id\u003d1150 as well.",
+      "revId": "c0bd93fd56e79009adb68ad58d06fe0696f4e7ab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31680c39_fc15a435",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-03T18:41:48Z",
+      "side": 1,
+      "message": "I could quibble here. It doesn\u0027t matter what the exponent is when the mantissa is zero, because the infinitely precise result is zero.\nBut I\u0027ll take this fix.",
+      "revId": "c0bd93fd56e79009adb68ad58d06fe0696f4e7ab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
