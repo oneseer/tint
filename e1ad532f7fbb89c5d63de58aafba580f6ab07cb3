@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec8073e_d51d20fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-03T06:18:13Z",
+      "side": 1,
+      "message": "I think this is the right way to solve this issue. Suppressing the tautological comparison warning for the relevant lines of code also occurred to me, but seems uglier.",
+      "revId": "e1ad532f7fbb89c5d63de58aafba580f6ab07cb3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
