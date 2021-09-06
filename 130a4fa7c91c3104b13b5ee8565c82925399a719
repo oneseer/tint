@@ -33,6 +33,98 @@
       "message": "The part I was asked to review looks good to me. +1, will let others +2.",
       "revId": "130a4fa7c91c3104b13b5ee8565c82925399a719",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4305e46f_d06eb17b",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:15:36Z",
+      "side": 1,
+      "message": "This isn\u0027t used as a percentage.",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "130a4fa7c91c3104b13b5ee8565c82925399a719",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe2467f_dcdbf662",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:15:36Z",
+      "side": 1,
+      "message": "I was expecting \u0027min\u0027 here to mean there would be no attempt to hash if `size` were less than this, but it seems to be more of a \u0027desired min\u0027.",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 93,
+        "endChar": 35
+      },
+      "revId": "130a4fa7c91c3104b13b5ee8565c82925399a719",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e59cd43_8d5adf40",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:15:36Z",
+      "side": 1,
+      "message": "I think this can be simplified and reduced down to:\n\n  // Number of bytes we want to skip at the start of data for the hash.\n  // Fewer bytes may be skipped when `size` is small.\n  // Has lower precedence than kHashDesiredMinBytes.\n  static const int64_t kHashDesiredLeadingSkipBytes \u003d 5;\n  // Minimum number of bytes we want to use in the hash.\n  // Used for short buffers.\n  static const int64_t kHashDesiredMinBytes \u003d 4;\n  // Maximum number of bytes we want to use in the hash.\n  static const int64_t kHashDesiredMaxBytes \u003d 32;\n\n  int64_t size_i64 \u003d static_cast\u003cint64_t\u003e(size);\n  int64_t hash_begin_i64 \u003d std::min(\n      kHashDesiredLeadingSkipBytes,\n      std::max(size_i64 - kHashDesiredMinBytes, 0));\n  int64_t hash_end_i64 \u003d std::max(hash_begin_i64 + kHashDesiredMaxBytes, size_i64);\n\n  size_t hash_begin \u003d static_cast\u003csize_t\u003e(hash_begin_i64);\n  size_t hash_size \u003d static_cast\u003csize_t\u003e(hash_end_i64) - hash_begin;\n\n  std::vector\u003cuint8_t\u003e hash_portion(data + hash_begin,\n                                    data + hash_begin + hash_size + 1);\n\n  return tint::utils::Hash(hash_portion);",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "130a4fa7c91c3104b13b5ee8565c82925399a719",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a34be11_661fca42",
+        "filename": "fuzzers/random_generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:15:36Z",
+      "side": 1,
+      "message": "This doesn\u0027t appear to agree with the implementation.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 42
+      },
+      "revId": "130a4fa7c91c3104b13b5ee8565c82925399a719",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

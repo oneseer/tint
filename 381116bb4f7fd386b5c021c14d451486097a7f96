@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c2ac76_a0c0c4b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:15:36Z",
+      "side": 1,
+      "message": "Some nits about naming, and a suggestion to unify the code.\nJust suggestions, can be ignored.",
+      "revId": "381116bb4f7fd386b5c021c14d451486097a7f96",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
