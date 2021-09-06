@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7a1114_10cbec1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:54:51Z",
+      "side": 1,
+      "message": "Bunch more nits, but functionality looks fine!",
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a022b8_4921fae0",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:54:51Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 95,
+        "startChar": 20,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9b1185_e0fccf79",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:54:51Z",
+      "side": 1,
+      "message": "How would someone \u0027try the old version\u0027. Old version of what? Spec or tool?\n\nI\u0027d probably suggest just removing this. People should naturally file bugs if stuff doesn\u0027t work.",
+      "range": {
+        "startLine": 96,
+        "startChar": 20,
+        "endLine": 96,
+        "endChar": 92
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec83805_12a10c80",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:54:51Z",
+      "side": 1,
+      "message": "You\u0027ve called the CTS output \u0027gtest\u0027, which (I speculate) comes from the CTS pattern of using `export const g \u003d makeTestGroup` ?\n\n\u0027gtest\u0027 is commonly used as an abbreviation of Google Test - the C++ \"Google Testing and Mocking Framework\".\n\nWebGPU CTS does not refer to the testing as \u0027gtest\u0027 anywhere I could find (https://github.com/gpuweb/cts/search?q\u003dgtest)\n\nIf my assumptions above are correct, please can we rename this to \u0027cts\u0027 or something similar?",
+      "range": {
+        "startLine": 121,
+        "startChar": 23,
+        "endLine": 121,
+        "endChar": 28
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8e3a9b_97d739f4",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:54:51Z",
+      "side": 1,
+      "message": "you can use backticks for a multi-line comment:\n\n\t\t`if provided then:\n  the test plan will be written to \u003cgtest\u003e\n  validation tests: \u003cgtest\u003e/validation\n  builtin function execution tests: \u003cgtest\u003e/\u003cexecution\u003e/builtin`\n\n\nNote: I\u0027m not sure how well tabs work across all terminals. I tend to avoid them and use whitespace.",
+      "range": {
+        "startLine": 121,
+        "startChar": 35,
+        "endLine": 121,
+        "endChar": 36
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d4bac0_6ea222e2",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:54:51Z",
+      "side": 1,
+      "message": "check errors returned",
+      "range": {
+        "startLine": 164,
+        "startChar": 5,
+        "endLine": 164,
+        "endChar": 6
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c2ba3ab_1f6c41cd",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:54:51Z",
+      "side": 1,
+      "message": "getSectionRange scans all the rules and returns the rule index interval of a given section. The sections range is the interval: rules[start:end].",
+      "range": {
+        "startLine": 176,
+        "startChar": 3,
+        "endLine": 176,
+        "endChar": 75
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9224dec1_c6c1d05c",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:54:51Z",
+      "side": 1,
+      "message": "When returning multiple POD types like this, it\u0027s usually better to name them:\n\n (start, end int, err error)\n \nThis adds the named outputs as variables scoped for the whole function, so L180 and L181 would then become:\n start, end \u003d -1, -1",
+      "range": {
+        "startLine": 179,
+        "startChar": 44,
+        "endLine": 179,
+        "endChar": 61
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f8f5ee9_65661dfb",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:54:51Z",
+      "side": 1,
+      "message": "description does not include the third return value (although the only call site doesn\u0027t appear to use it?)\nI\u0027d also suggest naming the return values.",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 31
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d3aa65_bb82e5a4",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-06T16:54:51Z",
+      "side": 1,
+      "message": "Suggest using names for these return values.\n\n (fileName, builtinName string, err error)",
+      "range": {
+        "startLine": 744,
+        "startChar": 69,
+        "endLine": 744,
+        "endChar": 90
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
