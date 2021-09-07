@@ -90,7 +90,7 @@ TEST_F(ResolverArrayAccessorTest, Matrix_BothDimension_Dynamic) {
 TEST_F(ResolverArrayAccessorTest, Matrix) {
   Global("my_var", ty.mat2x3<f32>(), ast::StorageClass::kPrivate);
 
-  auto* acc = IndexAccessor("my_var", 2);
+  auto* acc = IndexAccessor("my_var", 1);
   WrapInFunction(acc);
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
@@ -106,7 +106,7 @@ TEST_F(ResolverArrayAccessorTest, Matrix) {
 TEST_F(ResolverArrayAccessorTest, Matrix_BothDimensions) {
   Global("my_var", ty.mat2x3<f32>(), ast::StorageClass::kPrivate);
 
-  auto* acc = IndexAccessor(IndexAccessor("my_var", 2), 1);
+  auto* acc = IndexAccessor(IndexAccessor("my_var", 1), 2);
   WrapInFunction(acc);
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
@@ -255,6 +255,170 @@ TEST_F(ResolverArrayAccessorTest, Array_Literal_I32) {
        },
        ast::DecorationList{});
   EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(ResolverArrayAccessorTest, OOB_Array_U32_Literal) {
+  // let a = array<f32, 3>;
+  // let x = a[3u];
+  auto* a = Const("a", nullptr, array<f32, 3>());
+  auto* x = Const("x", nullptr, IndexAccessor("a", Expr(Source{{12, 34}}, 3u)));
+  WrapInFunction(a, x);
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: index (3) is out of bounds");
+}
+
+TEST_F(ResolverArrayAccessorTest, OOB_Array_I32_Literal_TooLarge) {
+  // let a = array<f32, 3>;
+  // let x = a[3];
+  auto* a = Const("a", nullptr, array<f32, 3>());
+  auto* x = Const("x", nullptr, IndexAccessor("a", Expr(Source{{12, 34}}, 3)));
+  WrapInFunction(a, x);
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: index (3) is out of bounds");
+}
+
+TEST_F(ResolverArrayAccessorTest, OOB_Array_I32_Literal_Negative) {
+  // let a = array<f32, 3>;
+  // let x = a[-1];
+  auto* a = Const("a", nullptr, array<f32, 3>());
+  auto* x = Const("x", nullptr, IndexAccessor("a", Expr(Source{{12, 34}}, -1)));
+  WrapInFunction(a, x);
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: index (-1) is out of bounds");
+}
+
+TEST_F(ResolverArrayAccessorTest, OOB_RuntimeArray_I32_Literal_Negative) {
+  // [[block]]
+  // struct S {
+  //   a : array<f32>;
+  // };
+  // [[group(0), binding(0)]] var<storage, read> v : S;
+  // {
+  //   let x = v.a[-1];
+  // }
+  auto* s = Structure("S", {Member("a", ty.array<f32>())},
+                      {create<ast::StructBlockDecoration>()});
+  Global("v", ty.Of(s), ast::StorageClass::kStorage, ast::Access::kRead,
+         ast::DecorationList{
+             create<ast::BindingDecoration>(0),
+             create<ast::GroupDecoration>(0),
+         });
+  auto* x = Const(
+      "x", nullptr,
+      IndexAccessor(MemberAccessor("v", "a"), Expr(Source{{12, 34}}, -1)));
+  WrapInFunction(x);
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: index (-1) is out of bounds");
+}
+
+TEST_F(ResolverArrayAccessorTest, OOB_Array_I32_Literal_NegativeWrap) {
+  // var a : array<f32, 4000000000u>;
+  // let x = a[-2000000000];
+  auto* a = Var("a", ty.array(ty.f32(), 4000000000u));
+  auto* x = Const("x", nullptr,
+                  IndexAccessor("a", Expr(Source{{12, 34}}, -2000000000)));
+  WrapInFunction(a, x);
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: index (-2000000000) is out of bounds");
+}
+
+// TODO: Enable when we support more constant expressions in array accessors.
+TEST_F(ResolverArrayAccessorTest, DISABLED_OOB_Array_TypeConstructor) {
+  // let a = array<f32, 3>();
+  // let x = a[u32(3.0)];
+  auto* a = Const("a", nullptr, array<f32, 3>());
+  auto* x = Const(
+      "x", nullptr,
+      IndexAccessor("a", Expr(Construct(Source{{12, 34}}, ty.u32(), 3.f))));
+  WrapInFunction(a, x);
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: index (3) is out of bounds");
+}
+
+TEST_F(ResolverArrayAccessorTest, OOB_Matrix_U32_Literal) {
+  // let m = mat2x3<f32>();
+  // let x = m[3u];
+  auto* m = Const("m", nullptr, Construct(ty.mat2x3<f32>()));
+  auto* x = Const("x", nullptr, IndexAccessor("m", Expr(Source{{12, 34}}, 3u)));
+  WrapInFunction(m, x);
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: index (3) is out of bounds");
+}
+
+TEST_F(ResolverArrayAccessorTest, OOB_Matrix_I32_Literal_TooLarge) {
+  // let m = mat2x3<f32>();
+  // let x = m[3];
+  auto* m = Const("m", nullptr, Construct(ty.mat2x3<f32>()));
+  auto* x = Const("x", nullptr, IndexAccessor("m", Expr(Source{{12, 34}}, 3)));
+  WrapInFunction(m, x);
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: index (3) is out of bounds");
+}
+
+TEST_F(ResolverArrayAccessorTest, OOB_Matrix_I32_Literal_Negative) {
+  // let m = mat2x3<f32>();
+  // let x = m[-1];
+  auto* m = Const("m", nullptr, Construct(ty.mat2x3<f32>()));
+  auto* x = Const("x", nullptr, IndexAccessor("m", Expr(Source{{12, 34}}, -1)));
+  WrapInFunction(m, x);
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: index (-1) is out of bounds");
+}
+
+// TODO: Enable when we support more constant expressions in array accessors.
+TEST_F(ResolverArrayAccessorTest, DISABLED_OOB_Matrix_TypeConstructor) {
+  // let m = mat2x3<f32>();
+  // let x = m[u32(3.0)];
+  auto* m = Const("m", nullptr, Construct(ty.mat2x3<f32>()));
+  auto* x = Const(
+      "x", nullptr,
+      IndexAccessor("m", Expr(Construct(Source{{12, 34}}, ty.u32(), 3.f))));
+  WrapInFunction(m, x);
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: index (3) is out of bounds");
+}
+
+TEST_F(ResolverArrayAccessorTest, OOB_Vector_U32_Literal) {
+  // let v = vec3<f32>();
+  // let x = v[3u];
+  auto* m = Const("v", nullptr, Construct(ty.vec3<f32>()));
+  auto* x = Const("x", nullptr, IndexAccessor("v", Expr(Source{{12, 34}}, 3u)));
+  WrapInFunction(m, x);
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: index (3) is out of bounds");
+}
+
+TEST_F(ResolverArrayAccessorTest, OOB_Vector_I32_Literal_TooLarge) {
+  // let v = vec3<f32>();
+  // let x = v[3];
+  auto* m = Const("v", nullptr, Construct(ty.vec3<f32>()));
+  auto* x = Const("x", nullptr, IndexAccessor("v", Expr(Source{{12, 34}}, 3)));
+  WrapInFunction(m, x);
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: index (3) is out of bounds");
+}
+
+TEST_F(ResolverArrayAccessorTest, OOB_Vector_I32_Literal_Negative) {
+  // let v = vec3<f32>();
+  // let x = v[-1];
+  auto* m = Const("v", nullptr, Construct(ty.vec3<f32>()));
+  auto* x = Const("x", nullptr, IndexAccessor("v", Expr(Source{{12, 34}}, -1)));
+  WrapInFunction(m, x);
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: index (-1) is out of bounds");
+}
+
+// TODO: Enable when we support more constant expressions in array accessors.
+TEST_F(ResolverArrayAccessorTest, DISABLED_OOB_Vector_TypeConstructor) {
+  // let v = vec3<f32>();
+  // let x = v[u32(3.0)];
+  auto* m = Const("v", nullptr, Construct(ty.vec3<f32>()));
+  auto* x = Const(
+      "x", nullptr,
+      IndexAccessor("v", Expr(Construct(Source{{12, 34}}, ty.u32(), 3.f))));
+  WrapInFunction(m, x);
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: index (3) is out of bounds");
 }
 
 }  // namespace

@@ -127,7 +127,7 @@ fn f() {
   arr = Array(Inner(1, 2), Inner(3, 4));
   let vals : Array = Array(Inner(1, 2), Inner(3, 4));
   arr = vals;
-  let x = arr[3];
+  let x = arr[1];
 }
 )";
   auto* expect = R"(
@@ -149,7 +149,7 @@ fn f() {
   arr = tint_array_wrapper_1(array<tint_array_wrapper, 2u>(tint_array_wrapper(array<i32, 2u>(1, 2)), tint_array_wrapper(array<i32, 2u>(3, 4))));
   let vals : tint_array_wrapper_1 = tint_array_wrapper_1(array<tint_array_wrapper, 2u>(tint_array_wrapper(array<i32, 2u>(1, 2)), tint_array_wrapper(array<i32, 2u>(3, 4))));
   arr = vals;
-  let x = arr.arr[3];
+  let x = arr.arr[1];
 }
 )";
 
