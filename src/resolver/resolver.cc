@@ -2298,15 +2298,21 @@ bool Resolver::ArrayAccessor(ast::ArrayAccessorExpression* expr) {
     return false;
   }
 
+  uint32_t max_constexpr_index = UINT32_MAX;
   auto* res = TypeOf(expr->array());
   auto* parent_type = res->UnwrapRef();
   const sem::Type* ret = nullptr;
   if (auto* arr = parent_type->As<sem::Array>()) {
     ret = arr->ElemType();
+    if (!arr->IsRuntimeSized()) {
+      max_constexpr_index = arr->Count() - 1;
+    }
   } else if (auto* vec = parent_type->As<sem::Vector>()) {
     ret = vec->type();
+    max_constexpr_index = vec->Width() - 1;
   } else if (auto* mat = parent_type->As<sem::Matrix>()) {
     ret = builder_->create<sem::Vector>(mat->type(), mat->rows());
+    max_constexpr_index = mat->columns() - 1;
   } else {
     AddError("invalid parent type (" + parent_type->type_name() +
                  ") in array accessor",
@@ -2331,6 +2337,29 @@ bool Resolver::ArrayAccessor(ast::ArrayAccessorExpression* expr) {
                  idx->source());
         return false;
       }
+    }
+  }
+
+  auto const_idx = ConstantValueOf(idx);
+  if (const_idx) {
+    if (const_idx.Type()->Is<sem::I32>()) {
+      int32_t idx_value = const_idx.Elements()[0].i32;
+      if (idx_value < 0 ||
+          static_cast<uint32_t>(idx_value) > max_constexpr_index) {
+        AddError("index (" + std::to_string(idx_value) + ") is out of bounds",
+                 idx->source());
+        return false;
+      }
+    } else if (const_idx.Type()->Is<sem::U32>()) {
+      uint32_t idx_value = const_idx.Elements()[0].u32;
+      if (idx_value > max_constexpr_index) {
+        AddError("index (" + std::to_string(idx_value) + ") is out of bounds",
+                 idx->source());
+        return false;
+      }
+    } else {
+      TINT_ICE(Resolver, diagnostics_) << "invalid index type in bounds check";
+      return false;
     }
   }
 

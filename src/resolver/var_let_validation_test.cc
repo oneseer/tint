@@ -283,7 +283,7 @@ TEST_F(ResolverVarLetValidationTest, InferredPtrStorageAccessMismatch) {
                          });
 
   auto* expr =
-      IndexAccessor(MemberAccessor(MemberAccessor(storage, "inner"), "arr"), 4);
+      IndexAccessor(MemberAccessor(MemberAccessor(storage, "inner"), "arr"), 2);
   auto* ptr = Const(
       Source{{12, 34}}, "p",
       ty.pointer<i32>(ast::StorageClass::kStorage, ast::Access::kReadWrite),

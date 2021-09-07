@@ -217,7 +217,7 @@ TEST_F(ResolverVarLetTest, LetInheritsAccessFromOriginatingVariable) {
                          });
 
   auto* expr =
-      IndexAccessor(MemberAccessor(MemberAccessor(storage, "inner"), "arr"), 4);
+      IndexAccessor(MemberAccessor(MemberAccessor(storage, "inner"), "arr"), 2);
   auto* ptr = Const("p", nullptr, AddressOf(expr));
 
   WrapInFunction(ptr);
