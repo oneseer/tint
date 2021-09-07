@@ -120,6 +120,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fed059fe_754941af",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-07T20:21:01Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "baafe4ae_15e29946",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 329,
+        "endChar": 23
+      },
+      "revId": "8fb09fe7dc67021a32c058925d56c1bedc25fd3e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c239466a_b03efc7c",
         "filename": "src/reader/wgsl/lexer.cc",
         "patchSetId": 3
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "I had thought of changing the test on line 454 to use !is_zero\nBut then I realized that I could instead substitute seen_prior_one_bits.\n\nThis ended up staying here as documentation that seen_prior_one_bits is identical to !is_zero.\nMaybe the bare use of seen_prior_one_bits there is the weird part.\nI\u0027ll move to after 440, and change 454 to use !is_zero",
       "parentUuid": "65abd0da_230eaf3d",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 0
+      },
+      "revId": "8fb09fe7dc67021a32c058925d56c1bedc25fd3e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ead672_f12e98a9",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-07T20:21:01Z",
+      "side": 1,
+      "message": "Looks good.",
+      "parentUuid": "209b1d3e_3d5cecf0",
       "range": {
         "startLine": 427,
         "startChar": 0,
