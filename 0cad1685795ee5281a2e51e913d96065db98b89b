@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bad72188_3fc16897",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-09-07T21:21:37Z",
+      "side": 1,
+      "message": "More code deleted than added, so I guess that\u0027s still a win.",
+      "revId": "0cad1685795ee5281a2e51e913d96065db98b89b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
