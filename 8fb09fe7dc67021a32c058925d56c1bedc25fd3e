@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21d2931_2a13c648",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-07T20:38:21Z",
+      "side": 1,
+      "message": "Right. Deleted this part of it entirely. It\u0027s redundant.",
+      "parentUuid": "7ae49bbf_1f4ae785",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 50
+      },
+      "revId": "8fb09fe7dc67021a32c058925d56c1bedc25fd3e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8770f738_6f219ffb",
