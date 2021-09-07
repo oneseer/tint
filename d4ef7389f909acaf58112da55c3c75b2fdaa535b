@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50efba1_2c71db28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-07T19:19:12Z",
+      "side": 1,
+      "message": "I think this is the wrong fix.  \nI think this should be treated as a bug in the SPIR-V generator.\nI wrote more at: https://bugs.chromium.org/p/tint/issues/detail?id\u003d1167#c1\n",
+      "revId": "d4ef7389f909acaf58112da55c3c75b2fdaa535b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
