@@ -159,6 +159,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b89d6c38_d360045c",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-07T16:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74332d15_908e718d",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 1
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cf59259_1c5efac5",
@@ -360,6 +384,30 @@
       "writtenOn": "2021-08-31T09:03:40Z",
       "side": 1,
       "message": "Remove, and all callsites",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 1
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94849f37_0ec2e895",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-07T16:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bd95a6b_6b589e25",
       "range": {
         "startLine": 684,
         "startChar": 0,
@@ -817,6 +865,30 @@
       "writtenOn": "2021-08-31T09:03:40Z",
       "side": 1,
       "message": "remove?",
+      "range": {
+        "startLine": 948,
+        "startChar": 51,
+        "endLine": 948,
+        "endChar": 75
+      },
+      "revId": "f6898165aa32eccc255be540ed7e20f6391d62cf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f266bac_e28a25a3",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-07T16:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12cab94f_95ee613f",
       "range": {
         "startLine": 948,
         "startChar": 51,

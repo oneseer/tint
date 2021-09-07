@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aad6995_d8d44c03",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-07T16:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4a022b8_4921fae0",
+      "range": {
+        "startLine": 95,
+        "startChar": 20,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef9b1185_e0fccf79",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-06T16:54:51Z",
       "side": 1,
       "message": "How would someone \u0027try the old version\u0027. Old version of what? Spec or tool?\n\nI\u0027d probably suggest just removing this. People should naturally file bugs if stuff doesn\u0027t work.",
+      "range": {
+        "startLine": 96,
+        "startChar": 20,
+        "endLine": 96,
+        "endChar": 92
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f90b740_e32147b3",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-07T16:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9b1185_e0fccf79",
       "range": {
         "startLine": 96,
         "startChar": 20,
@@ -110,6 +158,54 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f96daea_d911d730",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-07T16:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bec83805_12a10c80",
+      "range": {
+        "startLine": 121,
+        "startChar": 23,
+        "endLine": 121,
+        "endChar": 28
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0da367_d60bb517",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-07T16:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d8e3a9b_97d739f4",
+      "range": {
+        "startLine": 121,
+        "startChar": 35,
+        "endLine": 121,
+        "endChar": 36
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3d4bac0_6ea222e2",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-09-06T16:54:51Z",
       "side": 1,
       "message": "check errors returned",
+      "range": {
+        "startLine": 164,
+        "startChar": 5,
+        "endLine": 164,
+        "endChar": 6
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a729d98_38f6fe9b",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-07T16:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3d4bac0_6ea222e2",
       "range": {
         "startLine": 164,
         "startChar": 5,
@@ -156,6 +276,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5f1bec_96d5a021",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-07T16:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c2ba3ab_1f6c41cd",
+      "range": {
+        "startLine": 176,
+        "startChar": 3,
+        "endLine": 176,
+        "endChar": 75
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9224dec1_c6c1d05c",
@@ -169,6 +313,30 @@
       "writtenOn": "2021-09-06T16:54:51Z",
       "side": 1,
       "message": "When returning multiple POD types like this, it\u0027s usually better to name them:\n\n (start, end int, err error)\n \nThis adds the named outputs as variables scoped for the whole function, so L180 and L181 would then become:\n start, end \u003d -1, -1",
+      "range": {
+        "startLine": 179,
+        "startChar": 44,
+        "endLine": 179,
+        "endChar": 61
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e1b645_b8a8c3d2",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-07T16:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9224dec1_c6c1d05c",
       "range": {
         "startLine": 179,
         "startChar": 44,
@@ -202,6 +370,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2f21ef_f156853b",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-07T16:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f8f5ee9_65661dfb",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 31
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4d3aa65_bb82e5a4",
@@ -215,6 +407,30 @@
       "writtenOn": "2021-09-06T16:54:51Z",
       "side": 1,
       "message": "Suggest using names for these return values.\n\n (fileName, builtinName string, err error)",
+      "range": {
+        "startLine": 744,
+        "startChar": 69,
+        "endLine": 744,
+        "endChar": 90
+      },
+      "revId": "d1be537841f9a776807930b606d29365f6ed088a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f732f5e_020adeb7",
+        "filename": "tools/src/cmd/get-test-plan/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-07T16:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4d3aa65_bb82e5a4",
       "range": {
         "startLine": 744,
         "startChar": 69,
