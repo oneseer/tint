@@ -126,87 +126,63 @@ fn f() {
   EXPECT_EQ(expect, str(got));
 }
 
-TEST_F(RobustnessTest, Array_Idx_Negative) {
-  auto* src = R"(
-var<private> a : array<f32, 3>;
-
-fn f() {
-  var b : f32 = a[-1];
-}
-)";
-
-  auto* expect = R"(
-var<private> a : array<f32, 3>;
-
-fn f() {
-  var b : f32 = a[0];
-}
-)";
-
-  auto got = Run<Robustness>(src);
-
-  EXPECT_EQ(expect, str(got));
-}
-
-TEST_F(RobustnessTest, Array_Idx_OutOfBounds) {
-  auto* src = R"(
-var<private> a : array<f32, 3>;
-
-fn f() {
-  var b : f32 = a[3];
-}
-)";
-
-  auto* expect = R"(
-var<private> a : array<f32, 3>;
-
-fn f() {
-  var b : f32 = a[2];
-}
-)";
-
-  auto got = Run<Robustness>(src);
-
-  EXPECT_EQ(expect, str(got));
-}
-
 TEST_F(RobustnessTest, LargeArrays_Idx) {
   auto* src = R"(
 [[block]]
 struct S {
   a : array<f32, 0x7fffffff>;
-  b : array<f32>;
+  b : array<f32, 0xffffffffu>;
+  rt : array<f32>;
 };
 [[group(0), binding(0)]] var<storage, read> s : S;
 
 fn f() {
+  // Note: We can't OOB index with literals as the validator will complain, so
+  // use vars instead.
+  var i_max = 0x7ffffffe;
+  var i_min = -0x7fffffff;
+  var i_neg1 = -1;
+  var u_max = 0xffffffffu;
+  var u_asize = 0x7fffffff;
+
   // Signed
-  var i32_a1 : f32 = s.a[ 0x7ffffffe];
+  var i32_a1 : f32 = s.a[i_max];
   var i32_a2 : f32 = s.a[ 1];
   var i32_a3 : f32 = s.a[ 0];
-  var i32_a4 : f32 = s.a[-1];
-  var i32_a5 : f32 = s.a[-0x7fffffff];
+  var i32_a4 : f32 = s.a[i_neg1];
+  var i32_a5 : f32 = s.a[i_min];
 
-  var i32_b1 : f32 = s.b[ 0x7ffffffe];
+  var i32_b1 : f32 = s.b[i_max];
   var i32_b2 : f32 = s.b[ 1];
   var i32_b3 : f32 = s.b[ 0];
-  var i32_b4 : f32 = s.b[-1];
-  var i32_b5 : f32 = s.b[-0x7fffffff];
+  var i32_b4 : f32 = s.b[i_neg1];
+  var i32_b5 : f32 = s.b[i_min];
+
+  var i32_rt1 : f32 = s.rt[ 0x7ffffffe];
+  var i32_rt2 : f32 = s.rt[ 1];
+  var i32_rt3 : f32 = s.rt[ 0];
+  var i32_rt4 : f32 = s.rt[i_neg1];
+  var i32_rt5 : f32 = s.rt[i_min];
 
   // Unsigned
   var u32_a1 : f32 = s.a[0u];
   var u32_a2 : f32 = s.a[1u];
   var u32_a3 : f32 = s.a[0x7ffffffeu];
-  var u32_a4 : f32 = s.a[0x7fffffffu];
-  var u32_a5 : f32 = s.a[0x80000000u];
-  var u32_a6 : f32 = s.a[0xffffffffu];
+  var u32_a4 : f32 = s.a[u_asize];
+  var u32_a5 : f32 = s.a[u_asize + 1];
+  var u32_a6 : f32 = s.a[u_max];
 
-  var u32_b1 : f32 = s.b[0u];
-  var u32_b2 : f32 = s.b[1u];
-  var u32_b3 : f32 = s.b[0x7ffffffeu];
-  var u32_b4 : f32 = s.b[0x7fffffffu];
-  var u32_b5 : f32 = s.b[0x80000000u];
-  var u32_b6 : f32 = s.b[0xffffffffu];
+  var u32_b1 : f32 = s.a[0u];
+  var u32_b2 : f32 = s.a[1u];
+  var u32_b3 : f32 = s.a[0x7ffffffeu];
+  var u32_b6 : f32 = s.a[u_max];
+
+  var u32_rt1 : f32 = s.rt[0u];
+  var u32_rt2 : f32 = s.rt[1u];
+  var u32_rt3 : f32 = s.rt[0x7ffffffeu];
+  var u32_rt4 : f32 = s.rt[0x7fffffffu];
+  var u32_rt5 : f32 = s.rt[0x80000000u];
+  var u32_rt6 : f32 = s.rt[0xffffffffu];
 }
 )";
 
@@ -214,34 +190,49 @@ fn f() {
 [[block]]
 struct S {
   a : array<f32, 2147483647>;
-  b : array<f32>;
+  b : array<f32, 4294967295u>;
+  rt : array<f32>;
 };
 
 [[group(0), binding(0)]] var<storage, read> s : S;
 
 fn f() {
-  var i32_a1 : f32 = s.a[2147483646];
+  var i_max = 2147483646;
+  var i_min = -2147483647;
+  var i_neg1 = -1;
+  var u_max = 4294967295u;
+  var u_asize = 2147483647;
+  var i32_a1 : f32 = s.a[min(u32(i_max), 2147483646u)];
   var i32_a2 : f32 = s.a[1];
   var i32_a3 : f32 = s.a[0];
-  var i32_a4 : f32 = s.a[0];
-  var i32_a5 : f32 = s.a[0];
-  var i32_b1 : f32 = s.b[min(2147483646u, (arrayLength(&(s.b)) - 1u))];
-  var i32_b2 : f32 = s.b[min(1u, (arrayLength(&(s.b)) - 1u))];
-  var i32_b3 : f32 = s.b[min(0u, (arrayLength(&(s.b)) - 1u))];
-  var i32_b4 : f32 = s.b[min(0u, (arrayLength(&(s.b)) - 1u))];
-  var i32_b5 : f32 = s.b[min(0u, (arrayLength(&(s.b)) - 1u))];
+  var i32_a4 : f32 = s.a[min(u32(i_neg1), 2147483646u)];
+  var i32_a5 : f32 = s.a[min(u32(i_min), 2147483646u)];
+  var i32_b1 : f32 = s.b[min(u32(i_max), 4294967294u)];
+  var i32_b2 : f32 = s.b[1];
+  var i32_b3 : f32 = s.b[0];
+  var i32_b4 : f32 = s.b[min(u32(i_neg1), 4294967294u)];
+  var i32_b5 : f32 = s.b[min(u32(i_min), 4294967294u)];
+  var i32_rt1 : f32 = s.rt[min(2147483646u, (arrayLength(&(s.rt)) - 1u))];
+  var i32_rt2 : f32 = s.rt[min(1u, (arrayLength(&(s.rt)) - 1u))];
+  var i32_rt3 : f32 = s.rt[min(0u, (arrayLength(&(s.rt)) - 1u))];
+  var i32_rt4 : f32 = s.rt[min(u32(i_neg1), (arrayLength(&(s.rt)) - 1u))];
+  var i32_rt5 : f32 = s.rt[min(u32(i_min), (arrayLength(&(s.rt)) - 1u))];
   var u32_a1 : f32 = s.a[0u];
   var u32_a2 : f32 = s.a[1u];
   var u32_a3 : f32 = s.a[2147483646u];
-  var u32_a4 : f32 = s.a[2147483646u];
-  var u32_a5 : f32 = s.a[2147483646u];
-  var u32_a6 : f32 = s.a[2147483646u];
-  var u32_b1 : f32 = s.b[min(0u, (arrayLength(&(s.b)) - 1u))];
-  var u32_b2 : f32 = s.b[min(1u, (arrayLength(&(s.b)) - 1u))];
-  var u32_b3 : f32 = s.b[min(2147483646u, (arrayLength(&(s.b)) - 1u))];
-  var u32_b4 : f32 = s.b[min(2147483647u, (arrayLength(&(s.b)) - 1u))];
-  var u32_b5 : f32 = s.b[min(2147483648u, (arrayLength(&(s.b)) - 1u))];
-  var u32_b6 : f32 = s.b[min(4294967295u, (arrayLength(&(s.b)) - 1u))];
+  var u32_a4 : f32 = s.a[min(u32(u_asize), 2147483646u)];
+  var u32_a5 : f32 = s.a[min(u32((u_asize + 1)), 2147483646u)];
+  var u32_a6 : f32 = s.a[min(u_max, 2147483646u)];
+  var u32_b1 : f32 = s.a[0u];
+  var u32_b2 : f32 = s.a[1u];
+  var u32_b3 : f32 = s.a[2147483646u];
+  var u32_b6 : f32 = s.a[min(u_max, 2147483646u)];
+  var u32_rt1 : f32 = s.rt[min(0u, (arrayLength(&(s.rt)) - 1u))];
+  var u32_rt2 : f32 = s.rt[min(1u, (arrayLength(&(s.rt)) - 1u))];
+  var u32_rt3 : f32 = s.rt[min(2147483646u, (arrayLength(&(s.rt)) - 1u))];
+  var u32_rt4 : f32 = s.rt[min(2147483647u, (arrayLength(&(s.rt)) - 1u))];
+  var u32_rt5 : f32 = s.rt[min(2147483648u, (arrayLength(&(s.rt)) - 1u))];
+  var u32_rt6 : f32 = s.rt[min(4294967295u, (arrayLength(&(s.rt)) - 1u))];
 }
 )";
 
@@ -298,28 +289,6 @@ fn f() {
   EXPECT_EQ(expect, str(got));
 }
 
-TEST_F(RobustnessTest, Vector_Swizzle_Idx_Scalar) {
-  auto* src = R"(
-var<private> a : vec3<f32>;
-
-fn f() {
-  var b : f32 = a.xy[2];
-}
-)";
-
-  auto* expect = R"(
-var<private> a : vec3<f32>;
-
-fn f() {
-  var b : f32 = a.xy[1];
-}
-)";
-
-  auto got = Run<Robustness>(src);
-
-  EXPECT_EQ(expect, str(got));
-}
-
 TEST_F(RobustnessTest, Vector_Swizzle_Idx_Var) {
   auto* src = R"(
 var<private> a : vec3<f32>;
@@ -363,50 +332,6 @@ var<private> c : i32;
 
 fn f() {
   var b : f32 = a.xy[min(u32(((c + 2) - 3)), 1u)];
-}
-)";
-
-  auto got = Run<Robustness>(src);
-
-  EXPECT_EQ(expect, str(got));
-}
-
-TEST_F(RobustnessTest, Vector_Idx_Negative) {
-  auto* src = R"(
-var<private> a : vec3<f32>;
-
-fn f() {
-  var b : f32 = a[-1];
-}
-)";
-
-  auto* expect = R"(
-var<private> a : vec3<f32>;
-
-fn f() {
-  var b : f32 = a[0];
-}
-)";
-
-  auto got = Run<Robustness>(src);
-
-  EXPECT_EQ(expect, str(got));
-}
-
-TEST_F(RobustnessTest, Vector_Idx_OutOfBounds) {
-  auto* src = R"(
-var<private> a : vec3<f32>;
-
-fn f() {
-  var b : f32 = a[3];
-}
-)";
-
-  auto* expect = R"(
-var<private> a : vec3<f32>;
-
-fn f() {
-  var b : f32 = a[2];
 }
 )";
 
@@ -481,94 +406,6 @@ var<private> c : i32;
 
 fn f() {
   var b : f32 = a[1][min(u32(((c + 2) - 3)), 1u)];
-}
-)";
-
-  auto got = Run<Robustness>(src);
-
-  EXPECT_EQ(expect, str(got));
-}
-
-TEST_F(RobustnessTest, Matrix_Idx_Negative_Column) {
-  auto* src = R"(
-var<private> a : mat3x2<f32>;
-
-fn f() {
-  var b : f32 = a[-1][1];
-}
-)";
-
-  auto* expect = R"(
-var<private> a : mat3x2<f32>;
-
-fn f() {
-  var b : f32 = a[0][1];
-}
-)";
-
-  auto got = Run<Robustness>(src);
-
-  EXPECT_EQ(expect, str(got));
-}
-
-TEST_F(RobustnessTest, Matrix_Idx_Negative_Row) {
-  auto* src = R"(
-var<private> a : mat3x2<f32>;
-
-fn f() {
-  var b : f32 = a[2][-1];
-}
-)";
-
-  auto* expect = R"(
-var<private> a : mat3x2<f32>;
-
-fn f() {
-  var b : f32 = a[2][0];
-}
-)";
-
-  auto got = Run<Robustness>(src);
-
-  EXPECT_EQ(expect, str(got));
-}
-
-TEST_F(RobustnessTest, Matrix_Idx_OutOfBounds_Column) {
-  auto* src = R"(
-var<private> a : mat3x2<f32>;
-
-fn f() {
-  var b : f32 = a[5][1];
-}
-)";
-
-  auto* expect = R"(
-var<private> a : mat3x2<f32>;
-
-fn f() {
-  var b : f32 = a[2][1];
-}
-)";
-
-  auto got = Run<Robustness>(src);
-
-  EXPECT_EQ(expect, str(got));
-}
-
-TEST_F(RobustnessTest, Matrix_Idx_OutOfBounds_Row) {
-  auto* src = R"(
-var<private> a : mat3x2<f32>;
-
-fn f() {
-  var b : f32 = a[2][5];
-}
-)";
-
-  auto* expect = R"(
-var<private> a : mat3x2<f32>;
-
-fn f() {
-  var b : f32 = a[2][1];
 }
 )";
 
