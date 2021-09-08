@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3a363b_7009e0ab",
+        "filename": "src/resolver/control_block_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-09-08T19:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4598167_d73be222",
+      "revId": "d4ef7389f909acaf58112da55c3c75b2fdaa535b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6e9ef3d_d80845e3",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-09-08T18:50:36Z",
       "side": 1,
       "message": "nit: similar to above.",
+      "revId": "d4ef7389f909acaf58112da55c3c75b2fdaa535b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aecd6342_25143bcf",
+        "filename": "src/resolver/control_block_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-09-08T19:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e9ef3d_d80845e3",
       "revId": "d4ef7389f909acaf58112da55c3c75b2fdaa535b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +122,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c305a393_7a39bd5f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-09-08T19:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09c41df5_7c0771bc",
+      "revId": "d4ef7389f909acaf58112da55c3c75b2fdaa535b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24bdebef_529258d4",
@@ -99,6 +153,24 @@
       "writtenOn": "2021-09-08T18:50:36Z",
       "side": 1,
       "message": "nit: recommend making the bypassed code an assignment.",
+      "revId": "d4ef7389f909acaf58112da55c3c75b2fdaa535b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce20c42_16f2cd81",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-09-08T19:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24bdebef_529258d4",
       "revId": "d4ef7389f909acaf58112da55c3c75b2fdaa535b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
