@@ -16,6 +16,91 @@
       "message": "I think this is the wrong fix.  \nI think this should be treated as a bug in the SPIR-V generator.\nI wrote more at: https://bugs.chromium.org/p/tint/issues/detail?id\u003d1167#c1\n",
       "revId": "d4ef7389f909acaf58112da55c3c75b2fdaa535b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "253b18a4_db4fa53c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-08T18:50:36Z",
+      "side": 1,
+      "message": "LGTM with nits.\nSuggest adding the discard case too.",
+      "revId": "d4ef7389f909acaf58112da55c3c75b2fdaa535b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4598167_d73be222",
+        "filename": "src/resolver/control_block_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-08T18:50:36Z",
+      "side": 1,
+      "message": "nit: The error for this case might be the \"continue can\u0027t bypass a declaration\".\n\nA slightly better test case would be:\n\n   loop {\n      var z: i32;\n      {{{continue;}}}\n      z \u003d 1;  //dead, and not a declaration.\n   }",
+      "revId": "d4ef7389f909acaf58112da55c3c75b2fdaa535b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e9ef3d_d80845e3",
+        "filename": "src/resolver/control_block_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-08T18:50:36Z",
+      "side": 1,
+      "message": "nit: similar to above.",
+      "revId": "d4ef7389f909acaf58112da55c3c75b2fdaa535b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c41df5_7c0771bc",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-08T18:50:36Z",
+      "side": 1,
+      "message": "nit: Should add discard as well.",
+      "revId": "d4ef7389f909acaf58112da55c3c75b2fdaa535b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24bdebef_529258d4",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-08T18:50:36Z",
+      "side": 1,
+      "message": "nit: recommend making the bypassed code an assignment.",
+      "revId": "d4ef7389f909acaf58112da55c3c75b2fdaa535b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
