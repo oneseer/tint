@@ -257,6 +257,24 @@ TEST_F(ResolverArrayAccessorTest, Array_Literal_I32) {
   EXPECT_TRUE(r()->Resolve()) << r()->error();
 }
 
+TEST_F(ResolverArrayAccessorTest, Exr_IndexAccessor_BadParent) {
+  // var param: vec4<f32>
+  // let x: f32 = (*(&param))[0];
+  auto* param = Var("param", ty.vec4<f32>());
+  auto* idx = Var("idx", ty.i32(), Construct(ty.i32()));
+  auto* addressOf_expr = AddressOf(param);
+  auto* accessor_expr = IndexAccessor(Source{{12, 34}}, addressOf_expr, idx);
+  auto* pointer_expr = create<ast::TypeConstructorExpression>(
+      ty.pointer<i32>(ast::StorageClass::kFunction), ExprList(accessor_expr));
+
+  WrapInFunction(param, idx, pointer_expr);
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "12:34 error: invalid array accessor expression. Expected an "
+            "indexable type , got '__ptr_function__vec_4__f32__read_write'");
+}
+
 }  // namespace
 }  // namespace resolver
 }  // namespace tint

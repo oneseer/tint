@@ -451,6 +451,27 @@ TEST_F(ResolverValidationTest, Expr_MemberAccessor_VectorSwizzle_BadIndex) {
   EXPECT_EQ(r()->error(), "3:3 error: invalid vector swizzle member");
 }
 
+TEST_F(ResolverValidationTest, Expr_MemberAccessor_BadParent) {
+  // var param: vec4<f32>
+  // let x: f32 = *(&param).x;
+  auto* param = Var("param", ty.vec4<f32>());
+  auto* x = create<ast::IdentifierExpression>(
+      Source{{Source::Location{3, 3}, Source::Location{3, 8}}},
+      Symbols().Register("x"));
+
+  auto* addressOf_expr = AddressOf(Source{{12, 34}}, param);
+  auto* accessor_expr = MemberAccessor(addressOf_expr, x);
+  auto* pointer_expr = create<ast::TypeConstructorExpression>(
+      ty.pointer<i32>(ast::StorageClass::kFunction), ExprList(accessor_expr));
+
+  WrapInFunction(Decl(param), pointer_expr);
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "12:34 error: invalid member accessor expression. Expected vector "
+            "or struct, got 'ptr<function, vec4<f32>, read_write>'");
+}
+
 TEST_F(ResolverValidationTest,
        Stmt_Loop_ContinueInLoopBodyBeforeDeclAndAfterDecl_UsageInContinuing) {
   // loop  {
