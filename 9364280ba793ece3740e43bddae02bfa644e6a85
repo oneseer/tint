@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66f7a23_f8b9b60a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2355,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-13T08:17:39Z",
+      "side": 1,
+      "message": "I think this is unnecessarily verbose. I suggest:\n\n \"cannot index type \u0027\u003cblah\u003e\u0027\"",
+      "range": {
+        "startLine": 2355,
+        "startChar": 9,
+        "endLine": 2355,
+        "endChar": 76
+      },
+      "revId": "9364280ba793ece3740e43bddae02bfa644e6a85",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c15fd65_1192f6a0",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-13T08:17:39Z",
+      "side": 1,
+      "message": "Please use TypeNameOf(), like below. This resolves to a friendly name (no __ptr_ nasties), and preserves alias names that are resolved away by the time the type reaches the semantic level.",
+      "range": {
+        "startLine": 2357,
+        "startChar": 12,
+        "endLine": 2357,
+        "endChar": 36
+      },
+      "revId": "9364280ba793ece3740e43bddae02bfa644e6a85",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
