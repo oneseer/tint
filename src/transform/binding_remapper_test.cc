@@ -390,6 +390,29 @@ fn f() {}
   EXPECT_EQ(expect, str(got));
 }
 
+TEST_F(BindingRemapperTest, InvalidAccessMode) {
+  auto* src = R"(
+[[block]]
+struct S {
+  a : f32;
+};
+
+[[group(0), binding(0)]] var<storage, read> a : S;
+)";
+
+  auto* expect = "error: invalid access mode (4)";
+
+  DataMap data;
+  data.Add<BindingRemapper::Remappings>(
+      BindingRemapper::BindingPoints{},
+      BindingRemapper::AccessControls{
+          {{0, 0}, static_cast<ast::Access>(ast::Access::kLastValid + 1)},
+      });
+  auto got = Run<BindingRemapper>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
 }  // namespace
 }  // namespace transform
 }  // namespace tint
