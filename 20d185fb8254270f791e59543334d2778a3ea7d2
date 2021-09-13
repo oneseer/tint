@@ -16,6 +16,24 @@
       "message": "I think I\u0027d prefer if all workgroup memory was allocated this way, to reduce the code branches taken. Is that your intention after landing this?",
       "revId": "20d185fb8254270f791e59543334d2778a3ea7d2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b1d0c87_1032d149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-09-13T18:54:25Z",
+      "side": 1,
+      "message": "That wasn\u0027t my intention, but that\u0027s certainly something we could do after landing the Dawn side of this if desired.",
+      "parentUuid": "dd0e2e32_324bc1f1",
+      "revId": "20d185fb8254270f791e59543334d2778a3ea7d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
