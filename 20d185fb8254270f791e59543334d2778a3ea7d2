@@ -34,6 +34,24 @@
       "parentUuid": "dd0e2e32_324bc1f1",
       "revId": "20d185fb8254270f791e59543334d2778a3ea7d2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7cb97e_4e4eb830",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-13T19:35:57Z",
+      "side": 1,
+      "message": "I think that would certainly reduce the amount of code we\u0027d have to maintain and test.",
+      "parentUuid": "9b1d0c87_1032d149",
+      "revId": "20d185fb8254270f791e59543334d2778a3ea7d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
