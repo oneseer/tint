@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee584bc1_66ec14e2",
+        "filename": "src/transform/num_workgroups_from_uniform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-09-13T13:50:51Z",
+      "side": 1,
+      "message": "Yes, added a comment.",
+      "parentUuid": "1e99a3ee_5ebf491c",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 9
+      },
+      "revId": "b4e88270c24df5b8fece50591a363d8387f8f198",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1f498f2_7112a086",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-13T13:36:29Z",
       "side": 1,
       "message": "You added helpers for these, no?",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 127,
+        "endChar": 52
+      },
+      "revId": "b4e88270c24df5b8fece50591a363d8387f8f198",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3ad90a_9fdc1d91",
+        "filename": "src/transform/num_workgroups_from_uniform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-09-13T13:50:51Z",
+      "side": 1,
+      "message": "Looks like Antonio did. Thanks Antonio!",
+      "parentUuid": "d1f498f2_7112a086",
       "range": {
         "startLine": 127,
         "startChar": 14,
