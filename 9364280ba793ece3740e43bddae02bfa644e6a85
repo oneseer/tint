@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59996355_7d1e243f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2355,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-13T15:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66f7a23_f8b9b60a",
+      "range": {
+        "startLine": 2355,
+        "startChar": 9,
+        "endLine": 2355,
+        "endChar": 76
+      },
+      "revId": "9364280ba793ece3740e43bddae02bfa644e6a85",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c15fd65_1192f6a0",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-13T08:17:39Z",
       "side": 1,
       "message": "Please use TypeNameOf(), like below. This resolves to a friendly name (no __ptr_ nasties), and preserves alias names that are resolved away by the time the type reaches the semantic level.",
+      "range": {
+        "startLine": 2357,
+        "startChar": 12,
+        "endLine": 2357,
+        "endChar": 36
+      },
+      "revId": "9364280ba793ece3740e43bddae02bfa644e6a85",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b92a8c_f021d7d9",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-09-13T15:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c15fd65_1192f6a0",
       "range": {
         "startLine": 2357,
         "startChar": 12,
