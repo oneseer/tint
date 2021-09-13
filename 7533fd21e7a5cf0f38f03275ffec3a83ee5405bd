@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60b0d9e_0bc64b04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-09-13T17:11:47Z",
+      "side": 1,
+      "message": "Manually adding Kokoro+1 due to infra flake.",
+      "revId": "7533fd21e7a5cf0f38f03275ffec3a83ee5405bd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
