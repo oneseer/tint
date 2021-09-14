@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841bafa2_6dc50647",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-09-14T20:13:10Z",
+      "side": 1,
+      "message": "Austin is now planning to work on this today so this might not be needed.\nWill remove the -2 and land this revert if that doesn\u0027t happen.",
+      "revId": "cd3242e441e5fa27b4b4ee8cae11813db3b83767",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
