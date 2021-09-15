@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36a484a_37c1e060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-15T23:18:02Z",
+      "side": 1,
+      "message": "I filed spec issue about limiting sizes of types\nhttps://github.com/gpuweb/gpuweb/issues/2118",
+      "revId": "d1d99bc7dec13bd1caaa13f8a955a4c6034aeb17",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
