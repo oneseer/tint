@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a62379_60c0a708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-15T07:12:59Z",
+      "side": 1,
+      "message": "The failure is due to disk space being exhausted - giving this kokoro + 1 until an internal CL to increase disk space lands.",
+      "revId": "ba23da90bed0b88a31177de5fa30ce7f659efe86",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3846cf7_2b728675",
