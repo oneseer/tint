@@ -16,6 +16,29 @@
       "message": "Ben, would you mind reviewing this since Ryan is away? It splits the tint fuzzers that use SPIR-V tools so that there is a different explicit target per back-end, like we did for the other fuzzers.\n\nAlso, would you be able to re-run Kokoro for me? (Looks like a flake.)\n\nThanks!",
       "revId": "ba23da90bed0b88a31177de5fa30ce7f659efe86",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3846cf7_2b728675",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-15T04:59:16Z",
+      "side": 1,
+      "message": "nit: I\u0027d quote these defines. Without the quotes, it reads like it should be some CMake var that forgot its $",
+      "range": {
+        "startLine": 65,
+        "startChar": 60,
+        "endLine": 65,
+        "endChar": 74
+      },
+      "revId": "ba23da90bed0b88a31177de5fa30ce7f659efe86",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
