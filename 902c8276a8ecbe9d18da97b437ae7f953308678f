@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b3d658_58b6c73e",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-16T18:20:12Z",
+      "side": 1,
+      "message": "übernit: This name isn\u0027t quite right any more. is_alphanum_underscore?",
+      "range": {
+        "startLine": 129,
+        "startChar": 12,
+        "endLine": 129,
+        "endChar": 23
+      },
+      "revId": "902c8276a8ecbe9d18da97b437ae7f953308678f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
