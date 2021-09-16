@@ -119,7 +119,7 @@ bool Lexer::is_eof() const {
 }
 
 bool Lexer::is_alpha(char ch) const {
-  return std::isalpha(ch) || ch == '_';
+  return std::isalpha(ch);
 }
 
 bool Lexer::is_digit(char ch) const {
@@ -127,7 +127,7 @@ bool Lexer::is_digit(char ch) const {
 }
 
 bool Lexer::is_alphanum(char ch) const {
-  return is_alpha(ch) || is_digit(ch);
+  return is_alpha(ch) || is_digit(ch) || ch == '_';
 }
 
 bool Lexer::is_hex(char ch) const {
@@ -660,7 +660,7 @@ Token Lexer::try_integer() {
 }
 
 Token Lexer::try_ident() {
-  // Must begin with an a-zA-Z_
+  // Must begin with an a-zA-Z
   if (!is_alpha(content_->data[pos_])) {
     return {};
   }
