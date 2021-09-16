@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e0bd39_1bd5e9e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-16T13:20:40Z",
+      "side": 1,
+      "message": "The Kokoro failure is a false positive (time out).",
+      "revId": "f018cedd92014d9eb18f05d638ec512bd98c2364",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
