@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "394ed653_de4239cb",
+        "filename": "test/bug/tint/1046.wgsl.expected.spvasm",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-16T15:47:36Z",
+      "side": 0,
+      "message": "Now there is no static reference to %mySampler in the entry point function.\nThat defeats one use case for ignore, which is to force the compiler stack to \"see\" that the binding slot is occupied.\n\nMaybe a solution in this case is to generate an OpCopyObject of the poitner value, and then never use it.\n\nExample:\n\n  %95 \u003d OpCopyObject %26 %mySampler",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 36
+      },
+      "revId": "d1d99bc7dec13bd1caaa13f8a955a4c6034aeb17",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
