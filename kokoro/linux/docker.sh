@@ -37,6 +37,7 @@ function status {
     echo "*****************************************************************"
     echo ""
     task_begin $@
+    df
 }
 function with_retry {
   local MAX_ATTEMPTS=5
@@ -62,10 +63,18 @@ using depot_tools
 using go-1.14.4      # Speeds up ./tools/lint
 using doxygen-1.8.18
 
-status "Cloning to clean source directory"
+# Clone the project to a new directory
 # We do this so that the docker script can be tested in a local development
-# checkout, without having the build litter the local checkout with artifacts
-SRC_DIR=/tmp/tint-src
+# checkout, without having the build litter the local checkout with artifacts.
+# Kokoro uses a /tmpfs root, where as most linux enviroments just have /tmp
+if [ -d "/tmpfs" ]; then
+    SRC_DIR=/tmpfs/tint-src
+else
+    SRC_DIR=/tmp/tint-src
+fi
+status "Cloning to clean source directory at '${SRC_DIR}'"
+
+
 mkdir -p ${SRC_DIR}
 cd ${SRC_DIR}
 git clone ${ORIGINAL_SRC_DIR} .
@@ -117,6 +126,8 @@ if [ "$BUILD_SYSTEM" == "cmake" ]; then
         cmake ${SRC_DIR} ${CMAKE_FLAGS} ${COMMON_CMAKE_FLAGS}
         cmake --build . --target tint-docs
     hide_cmds
+
+set +e # DON'T Fail on any error.
 
     status "Building tint"
     show_cmds
