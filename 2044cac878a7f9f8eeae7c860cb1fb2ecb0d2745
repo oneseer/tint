@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610e705c_e4ac9023",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-09-20T21:00:35Z",
+      "side": 1,
+      "message": "I think tests for this would go in src/reader/spirv/parser_impl_handle_test.cc but I wasn\u0027t sure how to actually build and run those tests locally.\n\nI can try to do that with some pointers, or feel free to just take over this CL.",
+      "revId": "2044cac878a7f9f8eeae7c860cb1fb2ecb0d2745",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
