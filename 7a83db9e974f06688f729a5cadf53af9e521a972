@@ -33,6 +33,24 @@
       "message": "Question: do we usually share tint enums in dawn or do we create dawn\u0027s version of enum to track the types here?\nfinding it hard to include \u003ctint/tint.h\u003e in dawn\u0027s header files.\n\nBen can you help with the review?",
       "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "701bbdd5_2de1e9b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-09-20T17:56:20Z",
+      "side": 1,
+      "message": "We usually duplicate the enum when there\u0027s a Dawn-side enum for this, I think this might be one of the first cases where the enum could be completely shared. It\u0027s probably fine to duplicate IMHO.",
+      "parentUuid": "ee30f63a_6bb3f8bc",
+      "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
