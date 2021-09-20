@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1794c13e_7d47930e",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-20T18:28:31Z",
+      "side": 1,
+      "message": "I think I didn\u0027t know (or forgot) about this feature (https://cmake.org/cmake/help/latest/variable/PROJECT-NAME_SOURCE_DIR.html)",
+      "range": {
+        "startLine": 50,
+        "startChar": 43,
+        "endLine": 50,
+        "endChar": 58
+      },
+      "revId": "cdc6a5367505c83fadbdf0ab213fe0fcd6bf5cb4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
