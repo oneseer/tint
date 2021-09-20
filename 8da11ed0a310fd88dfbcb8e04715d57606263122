@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77b18fc_f3c20fe8",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-20T20:57:17Z",
+      "side": 1,
+      "message": "This is used in the next CL, that actually fixes a bug.",
+      "revId": "8da11ed0a310fd88dfbcb8e04715d57606263122",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
