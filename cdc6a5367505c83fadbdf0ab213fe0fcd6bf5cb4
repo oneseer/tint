@@ -22,6 +22,30 @@
       },
       "revId": "cdc6a5367505c83fadbdf0ab213fe0fcd6bf5cb4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e44fc7ff_63f2dedd",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-20T18:36:14Z",
+      "side": 1,
+      "message": "I read it somewhere on the internets. I\u0027m no expert.",
+      "parentUuid": "1794c13e_7d47930e",
+      "range": {
+        "startLine": 50,
+        "startChar": 43,
+        "endLine": 50,
+        "endChar": 58
+      },
+      "revId": "cdc6a5367505c83fadbdf0ab213fe0fcd6bf5cb4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
