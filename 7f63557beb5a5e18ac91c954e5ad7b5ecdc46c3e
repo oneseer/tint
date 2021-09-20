@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2fa892b_d6536095",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-20T18:26:01Z",
+      "side": 1,
+      "message": "There\u0027s a minor log output error, but looks good.",
+      "revId": "7f63557beb5a5e18ac91c954e5ad7b5ecdc46c3e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de759c03_2a048409",
+        "filename": "kokoro/linux/docker.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-20T18:26:01Z",
+      "side": 1,
+      "message": "Should be CLONE_SRC_DIR right?",
+      "range": {
+        "startLine": 65,
+        "startChar": 48,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "7f63557beb5a5e18ac91c954e5ad7b5ecdc46c3e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
