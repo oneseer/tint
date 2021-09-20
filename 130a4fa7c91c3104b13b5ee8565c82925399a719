@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e074c8f0_3d84a53c",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-20T21:03:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4305e46f_d06eb17b",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "130a4fa7c91c3104b13b5ee8565c82925399a719",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afe2467f_dcdbf662",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-09-06T16:15:36Z",
       "side": 1,
       "message": "I was expecting \u0027min\u0027 here to mean there would be no attempt to hash if `size` were less than this, but it seems to be more of a \u0027desired min\u0027.",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 93,
+        "endChar": 35
+      },
+      "revId": "130a4fa7c91c3104b13b5ee8565c82925399a719",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "801f8e4e_514122bc",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-20T21:03:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "afe2467f_dcdbf662",
       "range": {
         "startLine": 93,
         "startChar": 22,
@@ -104,6 +152,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca445a8f_fef3cd81",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-20T21:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e59cd43_8d5adf40",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "130a4fa7c91c3104b13b5ee8565c82925399a719",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a34be11_661fca42",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-09-06T16:15:36Z",
       "side": 1,
       "message": "This doesn\u0027t appear to agree with the implementation.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 42
+      },
+      "revId": "130a4fa7c91c3104b13b5ee8565c82925399a719",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51997d43_e230e083",
+        "filename": "fuzzers/random_generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-20T21:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a34be11_661fca42",
       "range": {
         "startLine": 80,
         "startChar": 0,
