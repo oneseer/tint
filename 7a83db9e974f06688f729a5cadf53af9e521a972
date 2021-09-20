@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee30f63a_6bb3f8bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-09-20T17:54:08Z",
+      "side": 1,
+      "message": "Question: do we usually share tint enums in dawn or do we create dawn\u0027s version of enum to track the types here?\nfinding it hard to include \u003ctint/tint.h\u003e in dawn\u0027s header files.\n\nBen can you help with the review?",
+      "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
