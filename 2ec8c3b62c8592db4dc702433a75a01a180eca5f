@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a83c8bc_66ecf67e",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T18:07:53Z",
+      "side": 1,
+      "message": "std::string::data() returns a const pointer. For this you unfortunately have to generate into a temporary buffer then construct the string from that.",
+      "range": {
+        "startLine": 107,
+        "startChar": 14,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "2ec8c3b62c8592db4dc702433a75a01a180eca5f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
