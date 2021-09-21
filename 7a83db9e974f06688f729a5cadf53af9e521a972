@@ -174,6 +174,30 @@
       },
       "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef711d1_01c8e07d",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-09-21T16:07:25Z",
+      "side": 1,
+      "message": "oh yes, I saw the -1 label. But didn\u0027t see the \"src/inspector/entry_point.h:102: error: Member type (variable) of class tint::inspector::OverridableConstant is not documented\" (Wondering where to see this message)\nOnly saw \n[14:31:56] Child job: tint/linux/cmake-clang-debug-ubsan/presubmit finished with status: FAILED\n[14:31:56] Child job: tint/linux/cmake-clang-release-asan/presubmit finished with status: FAILED\n[14:31:56] Child job: tint/linux/cmake-gcc-release/presubmit finished with status: FAILED\n[14:32:04] Child job: tint/linux/cmake-clang-release/presubmit finished with status: FAILED\n[14:39:55] Child job: tint/linux/cmake-clang-release-ubsan/presubmit finished with status: FAILED\n[14:41:52] Child job: tint/linux/cmake-clang-debug-asan/presubmit finished with status: FAILED\n[14:46:42] Child job: tint/linux/cmake-gcc-debug/presubmit finished with status: FAILED\n[14:47:20] Child job: tint/linux/cmake-clang-debug/presubmit finished with status: FAILED",
+      "parentUuid": "02c911e1_186130e5",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
