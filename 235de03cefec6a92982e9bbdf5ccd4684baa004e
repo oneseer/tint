@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edab1ea4_83306b8a",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T11:21:43Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need this any more.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 3
+      },
+      "revId": "235de03cefec6a92982e9bbdf5ccd4684baa004e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c1ef11b_e9b93b32",
+        "filename": "fuzzers/random_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T11:21:43Z",
+      "side": 1,
+      "message": "fuzzers/random_generator.cc:117:16: error: no matching function for call to \u0027max\u0027\n\nEasiest fix is to be explicit about the template type:\n  std::max\u003cint64_t\u003e(size_i64 - kHashDesiredMinBytes, 0)",
+      "range": {
+        "startLine": 117,
+        "startChar": 15,
+        "endLine": 117,
+        "endChar": 61
+      },
+      "revId": "235de03cefec6a92982e9bbdf5ccd4684baa004e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23e6214_3e7bec94",
+        "filename": "fuzzers/random_generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T11:21:43Z",
+      "side": 1,
+      "message": "Would be good to have a short description of which bytes of data are used for the seed.\nDoesn\u0027t have to be exact, but stating that its towards the front of the buffer (skip N bytes) would be enough.",
+      "range": {
+        "startLine": 82,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 31
+      },
+      "revId": "235de03cefec6a92982e9bbdf5ccd4684baa004e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5896ad5b_9a8c4a1f",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T11:21:43Z",
+      "side": 1,
+      "message": "auto*\n  \nhere and below.",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 8
+      },
+      "revId": "235de03cefec6a92982e9bbdf5ccd4684baa004e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b7cd87_31b0cd08",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T11:21:43Z",
+      "side": 1,
+      "message": "I\u0027m willing to bet that your if-chain optimizations here are actually more expensive than just always calling GetNBytes().",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "235de03cefec6a92982e9bbdf5ccd4684baa004e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808f7fac_0c08061a",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T11:21:43Z",
+      "side": 1,
+      "message": "Would be nicer if this function (or a new overload) was passed the destination buffer. Pointlessly copying to another heap allocation is expensive.",
+      "range": {
+        "startLine": 122,
+        "startChar": 29,
+        "endLine": 122,
+        "endChar": 38
+      },
+      "revId": "235de03cefec6a92982e9bbdf5ccd4684baa004e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
