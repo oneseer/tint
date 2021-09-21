@@ -222,6 +222,30 @@
       },
       "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d312d792_a547cb81",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-09-21T16:55:48Z",
+      "side": 1,
+      "message": "Gotcha. Thanks",
+      "parentUuid": "e42b6815_4c102c99",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
