@@ -51,6 +51,46 @@
       "parentUuid": "ee30f63a_6bb3f8bc",
       "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5364b5ed_ddbae9ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T10:57:33Z",
+      "side": 1,
+      "message": "+1 from me.\n+2 from Ryan once he and Kokoro are happy",
+      "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c82ef5_69cad887",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T10:57:33Z",
+      "side": 1,
+      "message": "src/inspector/entry_point.h:102: error: Member type (variable) of class tint::inspector::OverridableConstant is not documented\n  \nPlease split up into a type declaration (can be nested in OverridableConstant, like this is) and member. The member needs doxygen documentation `/// blah`",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
