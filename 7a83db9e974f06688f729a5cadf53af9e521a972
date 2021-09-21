@@ -150,6 +150,30 @@
       },
       "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c911e1_186130e5",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T15:53:52Z",
+      "side": 1,
+      "message": "Kokoro is less-tightly integrated than CQ. It posts a comment to the change when it starts the tests, then replies with the success / failure message, and applies either a +1 or -1 Kokoro label. The label is shown next to the code-review labels.",
+      "parentUuid": "c036185a_1157efe4",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
