@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f177331_feedd1e8",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-21T20:56:51Z",
+      "side": 0,
+      "message": "High level design comment, since you have added a number of function declarations to this file, but only one is actually used outside of the matching .cc in production code.\n\nIt isn\u0027t immediately obvious to a reader what is an API function vs internal details when looking at the header. Realistically I need to look at the fuzzer.cc to determine what is the actual API\n\nThe very low-road solution to this, would move all the internal functions to .cc, but I think that wouldn\u0027t improve readability much, since that is mostly shuffling deck chairs.\n\nSomething like a class with static methods would be potentially slightly more readable, though not ideal.\n\nSince all of the API functions take in some common values like |wgsl_code| and |generator|, it might be worth having a concrete WGSLMutator class that takes in |generator| on construction, and then each API call takes in teh wgsl_code reference.\n\nThe utility functions could either be protected members in the .h or in an anonymous namespace in the .cc as appropriate. You can then subclass in the test file to expose the utility methods you want to test.\n\nI wouldn\u0027t go crazy with OO-ifying things like having an abstract class that each of the different transforms would implement, since that would generate a bunch of boilerplate, but I think leaning into structure and encapsulation that you get from putting things in a class could make things more readable.\n\nThat all being said, I think that this would be work for a follow up CL, I wouldn\u0027t want you to refactor all of this and also be adding functionality in one CL.",
+      "revId": "d1c6f833416865bc2ff2e8b2de79ab07fe260713",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

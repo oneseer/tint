@@ -18,6 +18,46 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3543e3_bf2edbb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-21T20:56:51Z",
+      "side": 1,
+      "message": "Apparently I woke up on the style nitpicking side of the bed this morning. Overall looks good.",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16b1818_24c4380c",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-21T20:56:51Z",
+      "side": 1,
+      "message": "style-nit: I would probably name this like this \"TEST(InsertReturnTest, FindClosingBracket)\"\n\nI find the format of TEST_F(\u003cWhat is being tested like a function name\u003eTest, \u003cOperation/Condition being tested\u003e) makes for more readable test result.\n\nIt looks like the other tests in this file are not super consistent style wise, so this isn\u0027t a blocking nit.",
+      "range": {
+        "startLine": 271,
+        "startChar": 23,
+        "endLine": 271,
+        "endChar": 27
+      },
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cc98fb6_eabc804c",
@@ -116,6 +156,24 @@
       "writtenOn": "2021-09-21T20:03:27Z",
       "side": 1,
       "message": "I wonder whether it would make sense for this to be moved to be a member of RandomGenerator?\n\n@Ryan - what do you think?",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be3ae45e_de99aa31",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-21T20:56:51Z",
+      "side": 1,
+      "message": "I think this would be better as a member of RandomGenerator, since it isn\u0027t doing anything specific to the regex fuzzer and might be more used in the future by other fuzzer. It being in RandomGenerator makes it more discoverable, and means someone won\u0027t have to move it in the future.",
+      "parentUuid": "51c8a38e_aff1934a",
       "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
