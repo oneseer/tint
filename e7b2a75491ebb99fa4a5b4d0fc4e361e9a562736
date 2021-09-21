@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04795465_0e6b74f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-21T20:03:27Z",
+      "side": 1,
+      "message": "This is looking good, Emiljano! Various comments enclosed.\n\nRyan: do you have a view on whether GetRandomElement, in wgsl_mutator.h, is useful enough that it should be turned into a member of RandomGenerator?",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc98fb6_eabc804c",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-21T20:03:27Z",
+      "side": 1,
+      "message": "Whitespace after this line.",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e2462d_eae69fd3",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-21T20:03:27Z",
+      "side": 1,
+      "message": "This is really nicely implemented!",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8806c4a4_2d98aef6",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-21T20:03:27Z",
+      "side": 1,
+      "message": "Given the (deliberately) approximate nature of this fuzzer, can you be more accurate here? Presumably it is not *the* closing bracket for the opening bracket, but rather *some* closing bracket that follows it?\n\nAlso, \"bracket\" is not that clear. I suggest saying \"brace\" if you are talking about \"{}\", \"square bracket\" if you are talking about \"[]\", and \"round bracket if you are talking about \"(\".",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b2ee0b_8af8a749",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-21T20:03:27Z",
+      "side": 1,
+      "message": "Leave a line of whitespace between this and the next function.",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b208e8c1_ed2cb0c5",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-21T20:03:27Z",
+      "side": 1,
+      "message": "Similarly, presumably this is a best-effort function based on some kind of regex - if the string is somewhat garbled the exact notion of starting positions of function bodies might not make that much sense. I suggest adapting the comment slightly.",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c8a38e_aff1934a",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-21T20:03:27Z",
+      "side": 1,
+      "message": "I wonder whether it would make sense for this to be moved to be a member of RandomGenerator?\n\n@Ryan - what do you think?",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "404d77b8_63472ac7",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-21T20:03:27Z",
+      "side": 1,
+      "message": "Note that generator.GetUInt32/64 takes a lower bound and an upper bound and returns a value that is \u003e\u003d the lower bound and \u003c the upper bound. So the \"-1\" is wrong here. (Today I did a CL to fix this elsewhere.)",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
