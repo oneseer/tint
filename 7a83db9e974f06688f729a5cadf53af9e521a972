@@ -198,6 +198,30 @@
       },
       "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e42b6815_4c102c99",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T16:35:50Z",
+      "side": 1,
+      "message": "Right - those are the results of the sub-jobs. You need to click the link at the end of the line(s) starting with \"Triggered build for child job ...\".\n\nYou still have a doxygen failure here, but now on the missing doxygen for the enum class:\n\n  src/inspector/entry_point.h:96: error: Member Type (enumeration) of class tint::inspector::OverridableConstant is not documented\n  \nYou need the doxygen for both the enum and the field.",
+      "parentUuid": "6ef711d1_01c8e07d",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
