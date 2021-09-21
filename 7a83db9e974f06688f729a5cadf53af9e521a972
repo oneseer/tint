@@ -70,6 +70,41 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a2595d_ccce9b93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-21T14:55:00Z",
+      "side": 1,
+      "message": "The current informal policy has been to duplicate things, like enums, and just having a converter function when needed.\nThis came about from wanting to avoid leaking the Tint internal enums, etc, via this API, so there are a number of things duplicated in the Inspector that exist elsewhere in Tint.\nI think having the same policy in this case, for things that could be shared from Dawn makes sense, so we don\u0027t start leaking Dawn internals into Tint.\nI want to avoid a situation where a change to some enum somewhere not on the interface between Dawn/Tint causes a roll failure, since it requires an update to the other side of the API.",
+      "parentUuid": "701bbdd5_2de1e9b5",
+      "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "922936eb_7b99cd7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-21T14:55:00Z",
+      "side": 1,
+      "message": "looks good once you add the missing doxygen comment",
+      "revId": "7a83db9e974f06688f729a5cadf53af9e521a972",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68c82ef5_69cad887",
