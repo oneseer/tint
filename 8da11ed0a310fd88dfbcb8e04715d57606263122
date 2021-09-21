@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e0f56ba_a8d826b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-21T14:44:25Z",
+      "side": 1,
+      "message": "Right. Sorry.  If you follow into the implementation, the MaybeAlias... method only did anything for array and runtime-sized array.  (The submission is already in flight, so I\u0027ll let this slide.)",
+      "parentUuid": "4df231d0_780fd10a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "8da11ed0a310fd88dfbcb8e04715d57606263122",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a77b18fc_f3c20fe8",
