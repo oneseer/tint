@@ -107,9 +107,7 @@ uint64_t RandomGenerator::CalculateSeed(const uint8_t* data, size_t size) {
       std::max(hash_begin_i64 + kHashDesiredMaxBytes, size_i64);
   size_t hash_begin = static_cast<size_t>(hash_begin_i64);
   size_t hash_size = static_cast<size_t>(hash_end_i64) - hash_begin;
-  std::vector<uint8_t> hash_portion(data + hash_begin,
-                                    data + hash_begin + hash_size + 1);
-  return tint::utils::Hash(hash_portion);
+  return tint::utils::Hash(data + hash_begin, hash_size);
 }
 
 }  // namespace fuzzers

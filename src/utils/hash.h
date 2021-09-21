@@ -62,6 +62,15 @@ void HashCombine(size_t* hash, const std::vector<T>& vector) {
 }
 
 /// HashCombine "hashes" together an existing hash and hashable values.
+template <typename T>
+void HashCombine(size_t* hash, const T* data, const size_t size) {
+  HashCombine(hash, size);
+  for (size_t i = 0; i < size; i++) {
+    HashCombine(hash, data[i]);
+  }
+}
+
+/// HashCombine "hashes" together an existing hash and hashable values.
 template <typename T, typename... ARGS>
 void HashCombine(size_t* hash, const T& value, const ARGS&... args) {
   HashCombine(hash, value);
