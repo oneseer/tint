@@ -16,6 +16,201 @@
       "message": "Hi Ben!\n\nThis patch now updated and passing all tests, and I\u0027d like to start landing it. Happy to peel off things and land them piecemeal if you\u0027d prefer.",
       "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39378b3b_78e6ae90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T10:49:48Z",
+      "side": 1,
+      "message": "Great work Stephen!\n\nA bunch of comments on things that\u0027ll need fixing eventually (okay to address after landing, you can just \u0027ack\u0027 them if you don\u0027t have time to fix).\n\nWhat does need fixing is the doxygen errors, which are failing the Kokoro presubmits. We use doxygen-1.8.18. Using a different version may cause false positives / negatives.",
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35d136a_06a4292e",
+        "filename": "src/transform/glsl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T10:49:48Z",
+      "side": 1,
+      "message": "As DecomposeMemoryAccess isn\u0027t actually used here, you can remove this comment.",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 63
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f42cb446_5894174e",
+        "filename": "src/transform/glsl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T10:49:48Z",
+      "side": 1,
+      "message": "Sanitizer transforms are now a PIMPL of the generator itself.\nSee https://dawn-review.googlesource.com/c/tint/+/63800 for migration example.",
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28418117_292cee5b",
+        "filename": "src/writer/glsl/generator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T10:49:48Z",
+      "side": 1,
+      "message": "These have now been removed from the other backends. We should do the same here.",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee619e2_ab1f3b8f",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T10:49:48Z",
+      "side": 1,
+      "message": "Not a GLSL thing, right?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 1
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06300ea_3054ae32",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T10:49:48Z",
+      "side": 1,
+      "message": "This is a hacky workaround for FXC brokenness. I think you can remove all this.",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 29
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "febeafe1_27845a38",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T10:49:48Z",
+      "side": 1,
+      "message": "All of this I believe is unreachable. You can remove the methods that are called.",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 502,
+        "endChar": 5
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e2049f_47795a43",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T10:49:48Z",
+      "side": 1,
+      "message": "This is all dependent on the DecomposMemoryAccess transform. I think you can just remove this for now.",
+      "range": {
+        "startLine": 853,
+        "startChar": 0,
+        "endLine": 857,
+        "endChar": 61
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a8f71ab_3f8d2f55",
+        "filename": "src/writer/glsl/generator_impl_variable_decl_statement_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-21T10:49:48Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right?!",
+      "range": {
+        "startLine": 65,
+        "startChar": 49,
+        "endLine": 67,
+        "endChar": 60
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
