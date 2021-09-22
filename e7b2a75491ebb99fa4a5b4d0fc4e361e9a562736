@@ -75,6 +75,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4ea2c7_057d2232",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-09-22T11:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cc98fb6_eabc804c",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8e2462d_eae69fd3",
@@ -88,6 +106,24 @@
       "writtenOn": "2021-09-21T20:03:27Z",
       "side": 1,
       "message": "This is really nicely implemented!",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd2a5b03_9f8cee24",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-09-22T11:12:59Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "b8e2462d_eae69fd3",
       "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -109,6 +145,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00905bc9_18745500",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-09-22T11:12:59Z",
+      "side": 1,
+      "message": "I think the function should return the position of the corresponding closing brace if the braces are used correctly in the function or 0 otherwise. For example, if we have ```func(){ {} }```, the function will return the position of the second brace, not the first. Am I missing a special case?",
+      "parentUuid": "8806c4a4_2d98aef6",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12b2ee0b_8af8a749",
@@ -126,6 +180,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7c5e8e_d46c2497",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-09-22T11:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12b2ee0b_8af8a749",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b208e8c1_ed2cb0c5",
@@ -139,6 +211,24 @@
       "writtenOn": "2021-09-21T20:03:27Z",
       "side": 1,
       "message": "Similarly, presumably this is a best-effort function based on some kind of regex - if the string is somewhat garbled the exact notion of starting positions of function bodies might not make that much sense. I suggest adapting the comment slightly.",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2789c9_411a38ab",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-09-22T11:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b208e8c1_ed2cb0c5",
       "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -178,6 +268,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb12316_811c7ee1",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-09-22T11:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be3ae45e_de99aa31",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "404d77b8_63472ac7",
@@ -191,6 +299,24 @@
       "writtenOn": "2021-09-21T20:03:27Z",
       "side": 1,
       "message": "Note that generator.GetUInt32/64 takes a lower bound and an upper bound and returns a value that is \u003e\u003d the lower bound and \u003c the upper bound. So the \"-1\" is wrong here. (Today I did a CL to fix this elsewhere.)",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "022cc1f8_09d4991b",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-09-22T11:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "404d77b8_63472ac7",
       "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
