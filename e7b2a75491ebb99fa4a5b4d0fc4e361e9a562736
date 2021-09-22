@@ -163,6 +163,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ee456b_c296cc88",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-22T15:41:49Z",
+      "side": 1,
+      "message": "Right, but if you had a string like:\n\nfunc() {\n{\n}\n// }\n}\n\nthen given the first { the function would return the } that comes after a comment, and this is not the closing brace for the function. All I\u0027m pointing out here is that the regex fuzzer is not properly syntax-aware, so it would be more accurate to say that the identified closing brace is *likely* to be the closing brace that corresponds to the opening brace.",
+      "parentUuid": "00905bc9_18745500",
+      "revId": "e7b2a75491ebb99fa4a5b4d0fc4e361e9a562736",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12b2ee0b_8af8a749",
