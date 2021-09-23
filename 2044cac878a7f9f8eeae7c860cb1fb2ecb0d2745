@@ -69,6 +69,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8afa5f94_3eb42e2a",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5273,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-23T22:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f6f06fc_77ae8dbf",
+      "revId": "2044cac878a7f9f8eeae7c860cb1fb2ecb0d2745",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1773afea_70b72dd0",
@@ -82,6 +100,24 @@
       "writtenOn": "2021-09-22T13:57:30Z",
       "side": 1,
       "message": "I\u0027ll move this up to be grouped with OpImageSampleImplicitLod and ExplicitLod.\n\nIt points out the Dref variants are not supported, but can be.\nAlso, the bias forms are not supported. (I tried an example).",
+      "revId": "2044cac878a7f9f8eeae7c860cb1fb2ecb0d2745",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "972f1423_95f60369",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5286,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-23T22:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1773afea_70b72dd0",
       "revId": "2044cac878a7f9f8eeae7c860cb1fb2ecb0d2745",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
