@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a08a5f_9f480ccb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-23T22:35:00Z",
+      "side": 1,
+      "message": "Requested bclayton review because I added substantially to the CL, i.e. I added the tests.  And I tweaked the implementation to allow translation of projection depth-comparison sampling (i.e. OpImageSampleProjDref* instructions)",
+      "revId": "41b72783d6e3219a5aa63ca2f6b14cca503e8fd8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
