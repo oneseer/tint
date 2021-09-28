@@ -33,6 +33,23 @@
       "message": "Do we know why it was pinned in the first place?",
       "revId": "a963f067682576949d9d2c6d1180088f225f73ac",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8eb0583_8bf0f5d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-28T15:51:40Z",
+      "side": 1,
+      "message": "I believe there were some CQ infra issues earlier today. You might want to retry.",
+      "revId": "a963f067682576949d9d2c6d1180088f225f73ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
