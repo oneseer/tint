@@ -16,6 +16,23 @@
       "message": "cool, I can edit your commit message",
       "revId": "c7da1f6921e461544aa88fda686fc68675e6e3f9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a3770a_09eda537",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-28T18:09:25Z",
+      "side": 1,
+      "message": "This has been superseded by patches from cwallez@ from the looks of it.",
+      "revId": "c7da1f6921e461544aa88fda686fc68675e6e3f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
