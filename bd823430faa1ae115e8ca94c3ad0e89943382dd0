@@ -16,6 +16,23 @@
       "message": "Hi Ryan - this DEPS update should allow the SPIR-V Tools-based fuzzers for tint to get going in OSS-Fuzz.",
       "revId": "bd823430faa1ae115e8ca94c3ad0e89943382dd0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f08934d9_a6a8fdf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-28T17:55:26Z",
+      "side": 1,
+      "message": "Could you update the commit message with what is actually being pulled in?\nYou can generate this type of commit using roll-dep from depot_tools in a fresh branch, like this:\n\nroll-dep --roll-to\u003dorigin/master third_party/spirv-tools/ # Creates a commit for the spirv-tools roll\nroll-dep --ignore-dirty-tree --roll-to\u003dorigin/master third_party/spirv-headers/ # Creates a second commit for the spirv-headers roll\ngit rebase --interactive HEAD~2 # Allows you to squash the commits together and create a unified commit message\n\nYou could also use tools/roll-all, which does roll-dep for each of the DEPS entries and invokes git rebase at the end, and drop the rolls you don\u0027t care about.",
+      "revId": "bd823430faa1ae115e8ca94c3ad0e89943382dd0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
