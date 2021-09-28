@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84288436_9410e09f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-28T15:00:31Z",
+      "side": 1,
+      "message": "Hi Ryan - this DEPS update should allow the SPIR-V Tools-based fuzzers for tint to get going in OSS-Fuzz.",
+      "revId": "bd823430faa1ae115e8ca94c3ad0e89943382dd0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
