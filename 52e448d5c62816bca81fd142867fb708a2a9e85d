@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb51959_3c9ab35b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-09-28T13:29:14Z",
+      "side": 1,
+      "message": "Ok, will do. Thanks!",
+      "parentUuid": "36cf43b1_4d93fb77",
+      "revId": "52e448d5c62816bca81fd142867fb708a2a9e85d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e7c4105_930fd871",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-28T08:48:47Z",
       "side": 1,
       "message": "Remove spaces at start of this blank line.",
+      "revId": "52e448d5c62816bca81fd142867fb708a2a9e85d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba272f8d_92c41dfd",
+        "filename": "fuzzers/random_generator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-09-28T13:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e7c4105_930fd871",
       "revId": "52e448d5c62816bca81fd142867fb708a2a9e85d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
