@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fdb1be8_b79b1438",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-28T15:40:54Z",
+      "side": 1,
+      "message": "As discussed, here\u0027s an injected bug to provide assurance that black-box fuzzing is working. I\u0027ll watch the fuzzers like a hawk once this has landed and can revert as soon as I confirm that it gets found.",
+      "revId": "e9ce126dbcb3b45644d885f8afb8d68405cad6d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
