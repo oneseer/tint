@@ -10,7 +10,7 @@ vars = {
   'buildtools_revision': 'e3db55b4639f2a331af6f3708ca1fbd22322aac3',
   'clang_revision': 'eb5ab41f3801e2085208204fd71a490573d72dfd',
   'googletest_revision': '5c8ca58edfb304b2dd5e6061f83387470826dd87',
-  'gpuweb_cts_revision': '177a4faf0a7ce6f8c64b42a715c634e363912a74',
+  'gpuweb_cts_revision': 'b0291fd966b55a5efc496772555b94842bde1085',
   'protobuf_revision': 'fde7cf7358ec7cd69e8db9be4f1fa6a5c431386a',
   'spirv_headers_revision': '1d4e3a7e3a04ba205ed8cb1485f7cb7369bec609',
   'spirv_tools_revision': '640b17b5fbc65f2aed9106ad96ba40c51fa20195',
