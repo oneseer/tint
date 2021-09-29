@@ -28,7 +28,6 @@ TEST(SwapRegionsTest, SwapIntervalsEdgeNonConsecutive) {
   std::string R1 = ";region1;", R2 = ";regionregion2;",
               R3 = ";regionregionregion3;";
   std::string all_regions = R1 + R2 + R3;
-
   // this call should swap R1 with R3.
   SwapIntervals(0, R1.length(), R1.length() + R2.length(), R3.length(),
                 all_regions);

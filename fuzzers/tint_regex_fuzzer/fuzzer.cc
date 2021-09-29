@@ -65,47 +65,40 @@ extern "C" size_t LLVMFuzzerCustomMutator(uint8_t* data,
   MutationKind mutation_kind = static_cast<MutationKind>(generator.GetUInt32(
       static_cast<uint32_t>(MutationKind::kNumMutationKinds)));
 
+  WGSLMutator* mut;
+
   switch (mutation_kind) {
     case MutationKind::kSwapIntervals:
-      if (!SwapRandomIntervals(delimiter, wgsl_code, generator)) {
-        return 0;
-      }
+      mut = new SwapIntervalsMutator(generator, delimiter);
       break;
 
     case MutationKind::kDeleteInterval:
-      if (!DeleteRandomInterval(delimiter, wgsl_code, generator)) {
-        return 0;
-      }
+      mut = new DeleteIntervalMutator(generator, delimiter);
       break;
 
     case MutationKind::kDuplicateInterval:
-      if (!DuplicateRandomInterval(delimiter, wgsl_code, generator)) {
-        return 0;
-      }
+      mut = new DuplicateIntervalMutator(generator, delimiter);
       break;
 
     case MutationKind::kReplaceIdentifier:
-      if (!ReplaceRandomIdentifier(wgsl_code, generator)) {
-        return 0;
-      }
+      mut = new ReplaceIdentifierMutator(generator);
       break;
 
     case MutationKind::kReplaceLiteral:
-      if (!ReplaceRandomIntLiteral(wgsl_code, generator)) {
-        return 0;
-      }
+      mut = new ReplaceIdentifierMutator(generator);
       break;
 
     case MutationKind::kInsertReturnStatement:
-      if (!InsertReturnStatement(wgsl_code, generator)) {
-        return 0;
-      }
+      mut = new InsertReturnStatementMutator(generator);
       break;
 
     default:
       assert(false && "Unreachable");
       return 0;
   }
+
+  if (!mut->fuzz(wgsl_code))
+    return 0;
 
   if (wgsl_code.size() > max_size) {
     return 0;
