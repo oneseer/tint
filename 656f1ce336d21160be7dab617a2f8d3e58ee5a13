@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4110331d_5e2199b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-09-29T20:21:08Z",
+      "side": 1,
+      "message": "One Kokoro VM has flaked again, but everything else passed.",
+      "revId": "656f1ce336d21160be7dab617a2f8d3e58ee5a13",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
