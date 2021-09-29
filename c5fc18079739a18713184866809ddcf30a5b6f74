@@ -16,6 +16,29 @@
       "message": "This is a reland of https://dawn-review.googlesource.com/c/tint/+/64380\n\nIt just adds some tracking to the CloneStructTypes method to avoid cloning the same struct multiple times, and there\u0027s one new unit test for this. The rest of the transform logic is unchanged from the previous version, although it\u0027s now wrapped in a State class.",
       "revId": "c5fc18079739a18713184866809ddcf30a5b6f74",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cdc2ceb_884156e7",
+        "filename": "src/transform/module_scope_var_to_entry_point_param.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-29T12:54:48Z",
+      "side": 1,
+      "message": "could be an `else if {`, which slightly reduces the nesting complexity.",
+      "range": {
+        "startLine": 187,
+        "startChar": 17,
+        "endLine": 188,
+        "endChar": 14
+      },
+      "revId": "c5fc18079739a18713184866809ddcf30a5b6f74",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
