@@ -213,6 +213,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd2e7d4f_bd4a2745",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-09-29T17:03:37Z",
+      "side": 1,
+      "message": "Hmm, not sure why I thought this was about storage textures. Anyway yes register and space is not a GLSL thing either.",
+      "parentUuid": "0f6e09be_d7b914c6",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 1
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c06300ea_3054ae32",
         "filename": "src/writer/glsl/generator_impl.cc",
         "patchSetId": 18
