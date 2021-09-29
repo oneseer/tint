@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7dd401f_e5cf2acc",
+        "filename": "src/transform/glsl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-09-29T16:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d35d136a_06a4292e",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 63
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f42cb446_5894174e",
@@ -75,6 +99,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e0c86c_14187a4f",
+        "filename": "src/transform/glsl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-09-29T16:49:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f42cb446_5894174e",
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28418117_292cee5b",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-09-21T10:49:48Z",
       "side": 1,
       "message": "These have now been removed from the other backends. We should do the same here.",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95a848f_ea53b21e",
+        "filename": "src/writer/glsl/generator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-09-29T16:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28418117_292cee5b",
       "range": {
         "startLine": 72,
         "startChar": 1,
@@ -123,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f6e09be_d7b914c6",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-09-29T16:49:19Z",
+      "side": 1,
+      "message": "No, storage textures are still outputting HLSL. There\u0027s a fair bit of stuff like that. Textures themselves are probably still broken.\n\nI thought about ripping it all out until it\u0027s done, but it seems useful to leave it in as a reference for conversion. WDYT?",
+      "parentUuid": "2ee619e2_ab1f3b8f",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 1
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c06300ea_3054ae32",
         "filename": "src/writer/glsl/generator_impl.cc",
         "patchSetId": 18
@@ -134,6 +224,30 @@
       "writtenOn": "2021-09-21T10:49:48Z",
       "side": 1,
       "message": "This is a hacky workaround for FXC brokenness. I think you can remove all this.",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 29
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "003975b8_91db8d20",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-09-29T16:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c06300ea_3054ae32",
       "range": {
         "startLine": 181,
         "startChar": 0,
@@ -167,6 +281,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1dd793_2e6c8b27",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-09-29T16:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "febeafe1_27845a38",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 502,
+        "endChar": 5
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4e2049f_47795a43",
@@ -190,6 +328,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8a63fa_b8e6d2c1",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-09-29T16:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e2049f_47795a43",
+      "range": {
+        "startLine": 853,
+        "startChar": 0,
+        "endLine": 857,
+        "endChar": 61
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a8f71ab_3f8d2f55",
@@ -203,6 +365,30 @@
       "writtenOn": "2021-09-21T10:49:48Z",
       "side": 1,
       "message": "This doesn\u0027t look right?!",
+      "range": {
+        "startLine": 65,
+        "startChar": 49,
+        "endLine": 67,
+        "endChar": 60
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27359ae6_a30b6c20",
+        "filename": "src/writer/glsl/generator_impl_variable_decl_statement_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-09-29T16:49:19Z",
+      "side": 1,
+      "message": "Ha! Yeah. I\u0027ll look into fixing this particular one, but there is lots of invalid GLSL (e.g., HLSLisms) in the unit test output right now. I just modified them to pass, even when invalid.\n\nMy plan was to enable GLSL validation for unit tests via glslang (as is done for samples in the subsequent CL) and then fix the tests.\n\nThe alternative would be to disable the tests. Which would you prefer?",
+      "parentUuid": "3a8f71ab_3f8d2f55",
       "range": {
         "startLine": 65,
         "startChar": 49,
