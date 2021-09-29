@@ -27,7 +27,6 @@ class RandomGenerator {
   /// @brief Initializes the internal engine
   /// @param seed - seed value passed to engine
   explicit RandomGenerator(uint64_t seed);
-  ~RandomGenerator() {}
 
   /// Get uint32_t value from uniform distribution.
   /// @param lower - lower bound of integer generated
