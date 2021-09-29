@@ -28,8 +28,9 @@ namespace tint {
 namespace fuzzers {
 namespace regex_fuzzer {
 
-std::vector<size_t> FindDelimiterIndices(const std::string& delimiter,
-                                         const std::string& wgsl_code) {
+std::vector<size_t> WGSLMutator::FindDelimiterIndices(
+    const std::string& delimiter,
+    const std::string& wgsl_code) {
   std::vector<size_t> result;
   for (size_t pos = wgsl_code.find(delimiter, 0); pos != std::string::npos;
        pos = wgsl_code.find(delimiter, pos + 1)) {
@@ -39,7 +40,7 @@ std::vector<size_t> FindDelimiterIndices(const std::string& delimiter,
   return result;
 }
 
-std::vector<std::pair<size_t, size_t>> GetIdentifiers(
+std::vector<std::pair<size_t, size_t>> WGSLMutator::GetIdentifiers(
     const std::string& wgsl_code) {
   std::vector<std::pair<size_t, size_t>> result;
 
@@ -66,7 +67,8 @@ std::vector<std::pair<size_t, size_t>> GetIdentifiers(
   return result;
 }
 
-std::vector<std::pair<size_t, size_t>> GetIntLiterals(const std::string& s) {
+std::vector<std::pair<size_t, size_t>> WGSLMutator::GetIntLiterals(
+    const std::string& s) {
   std::vector<std::pair<size_t, size_t>> result;
 
   // Looks for integer literals in decimal or hexadecimal form.
@@ -89,8 +91,8 @@ std::vector<std::pair<size_t, size_t>> GetIntLiterals(const std::string& s) {
   return result;
 }
 
-size_t FindClosingBrace(size_t opening_bracket_pos,
-                        const std::string& wgsl_code) {
+size_t WGSLMutator::FindClosingBrace(size_t opening_bracket_pos,
+                                     const std::string& wgsl_code) {
   size_t open_bracket_count = 1;
   size_t pos = opening_bracket_pos + 1;
   while (open_bracket_count >= 1 && pos < wgsl_code.size()) {
@@ -104,7 +106,8 @@ size_t FindClosingBrace(size_t opening_bracket_pos,
   return (pos == wgsl_code.size() && open_bracket_count >= 1) ? 0 : pos - 1;
 }
 
-std::vector<size_t> GetFunctionBodyPositions(const std::string& wgsl_code) {
+std::vector<size_t> WGSLMutator::GetFunctionBodyPositions(
+    const std::string& wgsl_code) {
   // Finds all the functions with a non-void return value.
   std::regex function_regex("fn.*?->.*?\\{");
   std::smatch match;
@@ -122,7 +125,7 @@ std::vector<size_t> GetFunctionBodyPositions(const std::string& wgsl_code) {
   return result;
 }
 
-bool InsertReturnStatement(std::string& wgsl_code, RandomGenerator& generator) {
+bool WGSLMutator::InsertReturnStatement(std::string& wgsl_code) {
   std::vector<size_t> function_body_positions =
       GetFunctionBodyPositions(wgsl_code);
 
@@ -172,11 +175,11 @@ bool InsertReturnStatement(std::string& wgsl_code, RandomGenerator& generator) {
   return true;
 }
 
-void SwapIntervals(size_t idx1,
-                   size_t reg1_len,
-                   size_t idx2,
-                   size_t reg2_len,
-                   std::string& wgsl_code) {
+void WGSLMutator::SwapIntervals(size_t idx1,
+                                size_t reg1_len,
+                                size_t idx2,
+                                size_t reg2_len,
+                                std::string& wgsl_code) {
   std::string region_1 = wgsl_code.substr(idx1 + 1, reg1_len - 1);
 
   std::string region_2 = wgsl_code.substr(idx2 + 1, reg2_len - 1);
@@ -187,39 +190,40 @@ void SwapIntervals(size_t idx1,
   wgsl_code.replace(idx1 + 1, region_1.size(), region_2);
 }
 
-void DeleteInterval(size_t idx1, size_t reg_len, std::string& wgsl_code) {
+void WGSLMutator::DeleteInterval(size_t idx1,
+                                 size_t reg_len,
+                                 std::string& wgsl_code) {
   wgsl_code.erase(idx1 + 1, reg_len - 1);
 }
 
-void DuplicateInterval(size_t idx1,
-                       size_t reg1_len,
-                       size_t idx2,
-                       std::string& wgsl_code) {
+void WGSLMutator::DuplicateInterval(size_t idx1,
+                                    size_t reg1_len,
+                                    size_t idx2,
+                                    std::string& wgsl_code) {
   std::string region = wgsl_code.substr(idx1 + 1, reg1_len - 1);
   wgsl_code.insert(idx2 + 1, region);
 }
 
-void ReplaceRegion(size_t idx1,
-                   size_t id1_len,
-                   size_t idx2,
-                   size_t id2_len,
-                   std::string& wgsl_code) {
+void WGSLMutator::ReplaceRegion(size_t idx1,
+                                size_t id1_len,
+                                size_t idx2,
+                                size_t id2_len,
+                                std::string& wgsl_code) {
   std::string region_1 = wgsl_code.substr(idx1, id1_len);
   std::string region_2 = wgsl_code.substr(idx2, id2_len);
   wgsl_code.replace(idx2, region_2.size(), region_1);
 }
 
-void ReplaceInterval(size_t start_index,
-                     size_t length,
-                     std::string replacement_text,
-                     std::string& wgsl_code) {
+void WGSLMutator::ReplaceInterval(size_t start_index,
+                                  size_t length,
+                                  std::string replacement_text,
+                                  std::string& wgsl_code) {
   std::string region_1 = wgsl_code.substr(start_index, length);
   wgsl_code.replace(start_index, length, replacement_text);
 }
 
-bool SwapRandomIntervals(const std::string& delimiter,
-                         std::string& wgsl_code,
-                         RandomGenerator& generator) {
+bool WGSLMutator::SwapRandomIntervals(const std::string& delimiter,
+                                      std::string& wgsl_code) {
   std::vector<size_t> delimiter_positions =
       FindDelimiterIndices(delimiter, wgsl_code);
 
@@ -251,9 +255,8 @@ bool SwapRandomIntervals(const std::string& delimiter,
   return true;
 }
 
-bool DeleteRandomInterval(const std::string& delimiter,
-                          std::string& wgsl_code,
-                          RandomGenerator& generator) {
+bool WGSLMutator::DeleteRandomInterval(const std::string& delimiter,
+                                       std::string& wgsl_code) {
   std::vector<size_t> delimiter_positions =
       FindDelimiterIndices(delimiter, wgsl_code);
 
@@ -275,9 +278,8 @@ bool DeleteRandomInterval(const std::string& delimiter,
   return true;
 }
 
-bool DuplicateRandomInterval(const std::string& delimiter,
-                             std::string& wgsl_code,
-                             RandomGenerator& generator) {
+bool WGSLMutator::DuplicateRandomInterval(const std::string& delimiter,
+                                          std::string& wgsl_code) {
   std::vector<size_t> delimiter_positions =
       FindDelimiterIndices(delimiter, wgsl_code);
 
@@ -301,8 +303,7 @@ bool DuplicateRandomInterval(const std::string& delimiter,
   return true;
 }
 
-bool ReplaceRandomIdentifier(std::string& wgsl_code,
-                             RandomGenerator& generator) {
+bool WGSLMutator::ReplaceRandomIdentifier(std::string& wgsl_code) {
   std::vector<std::pair<size_t, size_t>> identifiers =
       GetIdentifiers(wgsl_code);
 
@@ -328,8 +329,7 @@ bool ReplaceRandomIdentifier(std::string& wgsl_code,
   return true;
 }
 
-bool ReplaceRandomIntLiteral(std::string& wgsl_code,
-                             RandomGenerator& generator) {
+bool WGSLMutator::ReplaceRandomIntLiteral(std::string& wgsl_code) {
   std::vector<std::pair<size_t, size_t>> literals = GetIntLiterals(wgsl_code);
 
   // Need at least one integer literal

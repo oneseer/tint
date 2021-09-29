@@ -66,39 +66,40 @@ extern "C" size_t LLVMFuzzerCustomMutator(uint8_t* data,
   MutationKind mutation_kind = static_cast<MutationKind>(generator.GetUInt32(
       static_cast<uint32_t>(MutationKind::kNumMutationKinds)));
 
+  WGSLMutator mut(generator);
   switch (mutation_kind) {
     case MutationKind::kSwapIntervals:
-      if (!SwapRandomIntervals(delimiter, wgsl_code, generator)) {
+      if (!mut.SwapRandomIntervals(delimiter, wgsl_code)) {
         return 0;
       }
       break;
 
     case MutationKind::kDeleteInterval:
-      if (!DeleteRandomInterval(delimiter, wgsl_code, generator)) {
+      if (!mut.DeleteRandomInterval(delimiter, wgsl_code)) {
         return 0;
       }
       break;
 
     case MutationKind::kDuplicateInterval:
-      if (!DuplicateRandomInterval(delimiter, wgsl_code, generator)) {
+      if (!mut.DuplicateRandomInterval(delimiter, wgsl_code)) {
         return 0;
       }
       break;
 
     case MutationKind::kReplaceIdentifier:
-      if (!ReplaceRandomIdentifier(wgsl_code, generator)) {
+      if (!mut.ReplaceRandomIdentifier(wgsl_code)) {
         return 0;
       }
       break;
 
     case MutationKind::kReplaceLiteral:
-      if (!ReplaceRandomIntLiteral(wgsl_code, generator)) {
+      if (!mut.ReplaceRandomIntLiteral(wgsl_code)) {
         return 0;
       }
       break;
 
     case MutationKind::kInsertReturnStatement:
-      if (!InsertReturnStatement(wgsl_code, generator)) {
+      if (!mut.InsertReturnStatement(wgsl_code)) {
         return 0;
       }
       break;
