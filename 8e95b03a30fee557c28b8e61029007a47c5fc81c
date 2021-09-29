@@ -16,6 +16,224 @@
       "message": "PTAL",
       "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca55687d_54560cc8",
+        "filename": "fuzzers/data_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-29T14:24:59Z",
+      "side": 1,
+      "message": "I see that you\u0027re using a (member) function template here, and specializing it below. The other say I said this wasn\u0027t possible in C++, but what I should have said is that it\u0027s not recommended. The truth is that there be dragons with function template specialization, mainly because of the fact that you can also overload functions. Please see this excellent article by Herb Sutter (Microsoft dev and chair of the C++ committee) on the topic: http://www.gotw.ca/publications/mill17.htm\n\nLong story short, don\u0027t use function templates for specalization. They\u0027re a C++ footgun that looks like it works, until it doesn\u0027t. Instead, use the classic solution of making your function template invoke a class template helper, which itself can be specialized.",
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca017dc1_5448ff9e",
+        "filename": "fuzzers/data_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-29T14:24:59Z",
+      "side": 1,
+      "message": "You don\u0027t need to use std::function here. Instead, make this another template arg, named \u0027Callback\u0027 for example:\n\n  template \u003ctypename T, typename Callback\u003e\n  std::vector\u003cT\u003e vector(Callback generate) {\n  ...\n  \nDocument your expectations for Callback (takes a DataBuilder* and returns a T).\n\nWhy do this? std::function\u003c\u003e is great for when you need to _store_ a function to call later. For this to work, std::function must store the function you assign to it in memory. Depending on the size of the function object you assign to it, at worst, this may lead to a heap allocation, or at best, it will need to copy the function object into the small buffer maintained in most std::function implementations (of unspecified size).\n\nIn general, avoid using std::function if you can, and in this case, since your function, vector, simply calls the callback before returning, you can use a template arg instead. Not only will you not pay the cost of copying or heap allocating, but by using a template, the compiler can better optimize the call and typically even inline it all. Finally, using a template instead of std::function is more flexible, in that the function type doesn\u0027t have to be a perfect match, but one that can be called with implicit conversions.",
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77a02eb_abb0f324",
+        "filename": "fuzzers/data_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-29T14:24:59Z",
+      "side": 1,
+      "message": "Prefer to use \u0027size_t\u0027 for indices (or \u0027int\u0027 if you can) unless there\u0027s a good reason not to. Believe it not, using non-register-sized types, like uint8_t, this can pessimize performance on some platforms.",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bfaf40b_81b5a0d6",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-29T14:24:59Z",
+      "side": 1,
+      "message": "nit: since C++11, we can initialize data members when declaring them. This is preferable to doing it in constructor init lists, as it means we can easily add multiple constructors without repeating ourselves.",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10fb6b25_b3680af0",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-29T14:24:59Z",
+      "side": 1,
+      "message": "If you have a transform_manager_, but not transform_inputs_, that\u0027s probably a programming error, right? Consider removing this check, and asserting that transform_inputs_ is valid in the if body instead. In fact, you could assert this in SetTransformManager() instead, and assume it\u0027s valid here.",
+      "range": {
+        "startLine": 259,
+        "startChar": 25,
+        "endLine": 259,
+        "endChar": 45
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379d156e_a19d40ac",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-29T14:24:59Z",
+      "side": 1,
+      "message": "nit: if inputs are not modified, should be a const pointer to DataMap. Same for Manager above, if only const functions are called on it.",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585d7f4c_25cc9d31",
+        "filename": "fuzzers/transform_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-29T14:24:59Z",
+      "side": 1,
+      "message": "I\u0027m curious why we return pointers instead of references for these types (Manager, DataMap, DataBuilder). You don\u0027t need to change this now, but I think it\u0027s worth thinking about. Pointers have two states: nullptr or set, while references must be set to a value. If all the code assumes the value is set, it\u0027s usually better to use references.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 21
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23188c68_519abd7f",
+        "filename": "fuzzers/transform_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-29T14:24:59Z",
+      "side": 1,
+      "message": "Instead of using \u0027class\u0027 and \u0027public:\u0027, you can use \u0027struct\u0027 instead, which is public by default. This will make your code a little more compact.",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa83190_57278d45",
+        "filename": "fuzzers/transform_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-29T14:24:59Z",
+      "side": 1,
+      "message": "The more popular alternative is not to define the base template at all:\n\n  template \u003ctypename T\u003e\n  class AddTransformImpl;",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b9124cb_96485d0d",
+        "filename": "fuzzers/transform_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-29T14:24:59Z",
+      "side": 1,
+      "message": "nit: I would remove these comments if they\u0027re not auto-generated by clang-format.",
+      "range": {
+        "startLine": 77,
+        "startChar": 34,
+        "endLine": 77,
+        "endChar": 62
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
