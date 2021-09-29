@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7617823c_0c80ab2d",
+        "filename": "fuzzers/data_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-29T20:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca55687d_54560cc8",
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca017dc1_5448ff9e",
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5fd5818_29fcc2eb",
+        "filename": "fuzzers/data_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-29T20:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca017dc1_5448ff9e",
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a77a02eb_abb0f324",
@@ -65,6 +101,30 @@
       "writtenOn": "2021-09-29T14:24:59Z",
       "side": 1,
       "message": "Prefer to use \u0027size_t\u0027 for indices (or \u0027int\u0027 if you can) unless there\u0027s a good reason not to. Believe it not, using non-register-sized types, like uint8_t, this can pessimize performance on some platforms.",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25855ed8_bc10aedd",
+        "filename": "fuzzers/data_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-29T20:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a77a02eb_abb0f324",
       "range": {
         "startLine": 90,
         "startChar": 9,
@@ -100,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be290fbc_9b9d088b",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-29T20:54:07Z",
+      "side": 1,
+      "message": "Any chance you can point me to the style guide on this point?\n\nI was under the impression that the preference was towards init lists, so that all of the member values are declared in a common location, with the idea you shouldn\u0027t be declaring many different unrelated constructors for a class, which avoids the repeation issue.\n\nThat being said I wasn\u0027t able to easily find a reference in the Google \u0026 Chromium C++ style guides discussing this point either way, so this might be something that was dropped from the style guide or an idiosyncracy I picked up from another reviewer.",
+      "parentUuid": "0bfaf40b_81b5a0d6",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10fb6b25_b3680af0",
         "filename": "fuzzers/tint_common_fuzzer.cc",
         "patchSetId": 1
@@ -111,6 +195,30 @@
       "writtenOn": "2021-09-29T14:24:59Z",
       "side": 1,
       "message": "If you have a transform_manager_, but not transform_inputs_, that\u0027s probably a programming error, right? Consider removing this check, and asserting that transform_inputs_ is valid in the if body instead. In fact, you could assert this in SetTransformManager() instead, and assume it\u0027s valid here.",
+      "range": {
+        "startLine": 259,
+        "startChar": 25,
+        "endLine": 259,
+        "endChar": 45
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409fcb8c_ee11d3c3",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-29T20:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10fb6b25_b3680af0",
       "range": {
         "startLine": 259,
         "startChar": 25,
@@ -144,6 +252,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd704e89_8133258e",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-29T20:54:07Z",
+      "side": 1,
+      "message": "TintCommonFuzzer invokes transform::Manager::Run which isn\u0027t marked const.",
+      "parentUuid": "379d156e_a19d40ac",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "585d7f4c_25cc9d31",
@@ -157,6 +289,30 @@
       "writtenOn": "2021-09-29T14:24:59Z",
       "side": 1,
       "message": "I\u0027m curious why we return pointers instead of references for these types (Manager, DataMap, DataBuilder). You don\u0027t need to change this now, but I think it\u0027s worth thinking about. Pointers have two states: nullptr or set, while references must be set to a value. If all the code assumes the value is set, it\u0027s usually better to use references.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 21
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "849199d5_3dbd554d",
+        "filename": "fuzzers/transform_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-29T20:54:07Z",
+      "side": 1,
+      "message": "TintCommonFuzzer uses pointers for these values, and it does test if they are set to determine if it needs to run Transforms. I probably thought it was simpler to plumb from the existing code down here, carrying on the passing of pointers, instead of having a transition from references to pointers somewhere or changing the existing logic.",
+      "parentUuid": "585d7f4c_25cc9d31",
       "range": {
         "startLine": 39,
         "startChar": 2,
@@ -190,6 +346,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd3f846b_b66dc79b",
+        "filename": "fuzzers/transform_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-29T20:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23188c68_519abd7f",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa83190_57278d45",
@@ -213,6 +393,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07ed6c9_21798cf1",
+        "filename": "fuzzers/transform_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-29T20:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa83190_57278d45",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b9124cb_96485d0d",
@@ -226,6 +430,30 @@
       "writtenOn": "2021-09-29T14:24:59Z",
       "side": 1,
       "message": "nit: I would remove these comments if they\u0027re not auto-generated by clang-format.",
+      "range": {
+        "startLine": 77,
+        "startChar": 34,
+        "endLine": 77,
+        "endChar": 62
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7318ad_d29c85cd",
+        "filename": "fuzzers/transform_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-29T20:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b9124cb_96485d0d",
       "range": {
         "startLine": 77,
         "startChar": 34,
