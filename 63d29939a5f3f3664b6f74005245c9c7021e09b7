@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa3d3ae_3a1b241c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-09-29T18:12:56Z",
+      "side": 1,
+      "message": "One Kokoro bot failed due to VM flake, manually adding +1.",
+      "revId": "63d29939a5f3f3664b6f74005245c9c7021e09b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
