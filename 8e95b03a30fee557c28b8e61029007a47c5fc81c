@@ -206,6 +206,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f50497_45b9c0ed",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-09-30T17:56:56Z",
+      "side": 1,
+      "message": "I think I was mostly suprised on the comment, since I had been given guidance the other way previously. I am not particularly wedded to either way, so I will move the initializations to declarations, since I assume that will be more consistent with other code in Tint.",
+      "parentUuid": "80aa04a0_f3b3f802",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10fb6b25_b3680af0",
