@@ -235,6 +235,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "345be5b0_e748d684",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-30T16:33:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dd2e7d4f_bd4a2745",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 1
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c06300ea_3054ae32",
@@ -437,6 +461,30 @@
       "side": 1,
       "message": "(Also, fixed this particular bug in PS21).",
       "parentUuid": "27359ae6_a30b6c20",
+      "range": {
+        "startLine": 65,
+        "startChar": 49,
+        "endLine": 67,
+        "endChar": 60
+      },
+      "revId": "67be16bcbd162c4c4b023d2dd6ffce83d14216d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01b5d31_c2b93589",
+        "filename": "src/writer/glsl/generator_impl_variable_decl_statement_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-30T16:33:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12c6da6b_ac271c63",
       "range": {
         "startLine": 65,
         "startChar": 49,
