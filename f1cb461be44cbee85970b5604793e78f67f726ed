@@ -35,6 +35,42 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "102f9685_91d78540",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-09-30T16:48:45Z",
+      "side": 1,
+      "message": "SGTM. I\u0027ll set up a meeting.",
+      "parentUuid": "372ede5d_f489e46d",
+      "revId": "f1cb461be44cbee85970b5604793e78f67f726ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a1dc40_d161dd43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-09-30T16:48:45Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "0492727a_f1d161fc",
+      "revId": "f1cb461be44cbee85970b5604793e78f67f726ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cc9223b_d0c38640",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-09-30T16:33:16Z",
       "side": 1,
       "message": "AFAICT, this isn\u0027t used?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 61
+      },
+      "revId": "f1cb461be44cbee85970b5604793e78f67f726ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670fbf52_58f584c4",
+        "filename": "DEPS",
+        "patchSetId": 27
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-09-30T16:48:45Z",
+      "side": 1,
+      "message": "It\u0027s used in the next CL: https://dawn-review.googlesource.com/c/tint/+/61920\n\nRemoved from this CL and added to the above.",
+      "parentUuid": "2cc9223b_d0c38640",
       "range": {
         "startLine": 31,
         "startChar": 0,
