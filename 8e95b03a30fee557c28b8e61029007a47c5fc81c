@@ -182,6 +182,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80aa04a0_f3b3f802",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-09-30T13:47:28Z",
+      "side": 1,
+      "message": "I don\u0027t have a style guide to point you at, but I\u0027ve definitely read about it in places. Perhaps another way to think about it is: always initialize variables upon declaration. Doing so in the initialization list is similar to declaring a variable in one place, then initializing it in another -- although semantically this is not true.\n\nAnyway, this was a nit, and not worth debating any further 😊",
+      "parentUuid": "be290fbc_9b9d088b",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "8e95b03a30fee557c28b8e61029007a47c5fc81c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10fb6b25_b3680af0",
