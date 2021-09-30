@@ -16,6 +16,23 @@
       "message": "Found and confirmed fixed with the new CTS test runner.",
       "revId": "72694954ff80a45f3c0c3aa37e07b1ef99e7a50d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1eeb4f8_06e42713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-09-30T19:24:13Z",
+      "side": 1,
+      "message": "Please remember to update release notes.",
+      "revId": "72694954ff80a45f3c0c3aa37e07b1ef99e7a50d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
