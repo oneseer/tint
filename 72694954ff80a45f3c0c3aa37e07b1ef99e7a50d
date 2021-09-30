@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e2b1aa4_700416b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-09-30T18:18:08Z",
+      "side": 1,
+      "message": "Found and confirmed fixed with the new CTS test runner.",
+      "revId": "72694954ff80a45f3c0c3aa37e07b1ef99e7a50d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
