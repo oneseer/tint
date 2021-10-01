@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e49347_49dc8073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-01T11:00:48Z",
+      "side": 1,
+      "message": "Thanks for this attempt.\n\nHowever, I think having so many mutator classes is overkill.\n\nRyan gave advice here:\n\nhttps://dawn-review.googlesource.com/c/tint/+/61781/comments/3f177331_feedd1e8\n\nI like the idea of having a *single* WGSLMutator class that takes a generator argument on construction.\n\nThen all of the methods that were previously stand-alone methods can become public or protected methods of WGSLMutator. The public ones are the ones that actually get called from fuzzer.cc. The protected ones are the ones that shouldn\u0027t get called from fuzzer.cc, but that we\u0027d like to call from regex_fuzzer_tests.cc. And as Ryan says, subclassing can enable that. \n",
+      "revId": "b7cc9981d53629a4db192ab6ab2ff615ac5ad4ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
