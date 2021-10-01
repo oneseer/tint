@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "d5bb460b506f6b6b63a9726e1c255d3bdbbfeeca",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b59c6c7_e0f062fa",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-01T16:27:16Z",
+      "side": 1,
+      "message": "please initialise to false.",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "d5bb460b506f6b6b63a9726e1c255d3bdbbfeeca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e4f9b6_a9cc5abb",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-01T16:27:16Z",
+      "side": 1,
+      "message": "Do we need to be explicit here about the template type? Can\u0027t it be inferred from the second argument?",
+      "range": {
+        "startLine": 618,
+        "startChar": 33,
+        "endLine": 618,
+        "endChar": 39
+      },
+      "revId": "d5bb460b506f6b6b63a9726e1c255d3bdbbfeeca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
