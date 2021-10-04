@@ -83,7 +83,10 @@ if (!build_with_chromium) {
 # applied while compiling a bunch of Chromium's //base (via header inclusion)
 source_set("tint_unittests_main") {
   testonly = true
-  deps = [ ":gmock_and_gtest" ]
+  deps = [
+    ":gmock_and_gtest",
+    "${tint_root_dir}/third_party/glslang:glslang_validator",
+  ]
   if (build_with_chromium) {
     sources = [ "//gpu/tint_unittests_main.cc" ]
   } else {
