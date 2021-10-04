@@ -20,6 +20,10 @@
 #include <string>
 #include <vector>
 
+// FIXME this wrong
+#include "third_party/glslang/StandAlone/ResourceLimits.h"
+#include "third_party/glslang/glslang/Public/ShaderLang.h"
+
 #if TINT_BUILD_SPV_READER
 #include "spirv-tools/libspirv.hpp"
 #endif  // TINT_BUILD_SPV_READER
@@ -868,8 +872,21 @@ bool GenerateGlsl(const tint::Program* program, const Options& options) {
     return false;
   }
 
-  // TODO(senorblanco): implement GLSL validation
+  //  glslang::TShader shader(true ? EShLangVertex : EShLangFragment);
 
+  glslang::InitializeProcess();
+  glslang::TShader shader(EShLangVertex);
+  const char* strings[1] = {result.glsl.c_str()};
+  int lengths[1] = {result.glsl.length()};
+  shader.setStringsWithLengths(strings, lengths, 1);
+  shader.setEntryPoint("main");
+  bool glslang_result = shader.parse(&glslang::DefaultTBuiltInResource, 310,
+                                     EEsProfile, false, false, EShMsgDefault);
+  if (!glslang_result) {
+    std::cerr << "Error parsing GLSL shader:\n"
+              << shader.getInfoLog() << "\n"
+              << shader.getInfoDebugLog() << "\n";
+  }
   return true;
 #else
   std::cerr << "GLSL writer not enabled in tint build" << std::endl;
