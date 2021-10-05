@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "6fd9db52639070189367891d58a89f8bc2c4bf4f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a54fd1_f9a16e67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-05T18:17:42Z",
+      "side": 1,
+      "message": "Have you given this a quick local test for each of these fuzzers?",
+      "revId": "6fd9db52639070189367891d58a89f8bc2c4bf4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
