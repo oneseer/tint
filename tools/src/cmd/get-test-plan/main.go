@@ -962,8 +962,8 @@ func isBuiltinFunctionRule(r rule) bool {
 
 func testPlan(r rule) string {
 	sb := strings.Builder{}
-	sb.WriteString(fmt.Sprintf(unImplementedTestTemplate, r.TestName,
-		r.Sha, "`\n"+r.URL+"\n"+r.Description+"\n"+howToContribute+"`"))
+	sb.WriteString(fmt.Sprintf(unImplementedTestTemplate, r.TestName, r.Sha, r.URL,
+		"`\n"+r.Description+"\n"+howToContribute+"\n`"))
 
 	return sb.String()
 }
@@ -986,6 +986,7 @@ export const g = makeTestGroup(GPUTest);
 `
 	unImplementedTestTemplate = `g.test('%v')
   .uniqueId('%v')
+  .specURL('%v')
   .desc(
     %v
   )
@@ -994,6 +995,5 @@ export const g = makeTestGroup(GPUTest);
 `
 	howToContribute = `
 Please read the following guidelines before contributing:
-https://github.com/gpuweb/cts/blob/main/docs/plan_autogen.md
-`
+https://github.com/gpuweb/cts/blob/main/docs/plan_autogen.md`
 )
