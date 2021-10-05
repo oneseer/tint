@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37162cd2_d6f58aa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-05T13:46:44Z",
+      "side": 1,
+      "message": "Last week we agreed to use an injected fault to confirm whether or not the black box fuzzers are configured correctly. It turns out that they run a release build, so the assertion failure I tried previously didn\u0027t work. Changing it to an abort here, and again I\u0027ll watch like a hawk for the bug to be triggered so that this can be reverted if it is.",
+      "revId": "ffe405c471d1a135c49ad89cb1b1457db71a6574",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
