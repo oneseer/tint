@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19c7fff1_6ff638a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-10-07T14:10:14Z",
+      "side": 1,
+      "message": "PTAL, I have tested that Dawn ToT builds with this patch.",
+      "revId": "09e9c3cb8c70cf150b0533d179a1e19d2911fa21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
