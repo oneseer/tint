@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "ffa3bb55e5a6edeac437284b64eacad8edb50bda",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a8450d_4c511457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-08T10:19:51Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "ffa3bb55e5a6edeac437284b64eacad8edb50bda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "003a30b0_b37e278b",
+        "filename": "fuzzers/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-08T10:19:51Z",
+      "side": 1,
+      "message": "I presume that gn format added this? If not then I suggest gn-formatting the file.",
+      "revId": "ffa3bb55e5a6edeac437284b64eacad8edb50bda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
