@@ -16,6 +16,24 @@
       "message": "Was it intentional to remove this destructor? That seems irrelevant to the other refactorings, so if there is a good reason to do it I suggest doing it in a separate CL.",
       "revId": "4490b7fbaec1e5e68d11e1bbbb9d59563307d3b8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10898a8b_bdfbfb31",
+        "filename": "fuzzers/random_generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-10-09T17:49:50Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "77705a1a_bf1da6a4",
+      "revId": "4490b7fbaec1e5e68d11e1bbbb9d59563307d3b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
