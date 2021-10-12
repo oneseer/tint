@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff5a912_4627d47e",
+        "filename": "test/bug/tint/998.wgsl.expected.hlsl",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-12T21:27:53Z",
+      "side": 0,
+      "message": "Is this one actually fixed when validating with FXC? The generated code looks like it would still trigger this issue.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 136
+      },
+      "revId": "0d798da2eb95cd553f430eee6af31d51149c7b4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
