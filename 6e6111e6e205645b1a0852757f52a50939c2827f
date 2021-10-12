@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ffa360a_981dc3d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-12T13:11:07Z",
+      "side": 1,
+      "message": "Ryan, could you look at this one please? I can never remember when you should and should not define destructors in C++.",
+      "revId": "6e6111e6e205645b1a0852757f52a50939c2827f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
