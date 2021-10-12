@@ -215,7 +215,7 @@ bool GeneratorImpl::EmitCall(std::ostream& out, ast::CallExpression* expr) {
   out << "(";
 
   bool first = true;
-  const auto& params = expr->params();
+  const auto& params = expr->args();
   for (auto* param : params) {
     if (!first) {
       out << ", ";
