@@ -551,7 +551,7 @@ bool GeneratorImpl::EmitBreak(ast::BreakStatement*) {
 }
 
 bool GeneratorImpl::EmitCall(std::ostream& out, ast::CallExpression* expr) {
-  const auto& params = expr->params();
+  const auto& params = expr->args();
   auto* ident = expr->func();
   auto* call = builder_.Sem().Get(expr);
   auto* target = call->Target();
@@ -602,7 +602,7 @@ bool GeneratorImpl::EmitCall(std::ostream& out, ast::CallExpression* expr) {
     } else if (intrinsic->Type() == sem::IntrinsicType::kIsNormal) {
       return EmitIsNormalCall(out, expr, intrinsic);
     } else if (intrinsic->Type() == sem::IntrinsicType::kIgnore) {
-      return EmitExpression(out, expr->params()[0]);
+      return EmitExpression(out, expr->args()[0]);
     } else if (intrinsic->IsDataPacking()) {
       return EmitDataPackingCall(out, expr, intrinsic);
     } else if (intrinsic->IsDataUnpacking()) {
@@ -669,7 +669,7 @@ bool GeneratorImpl::EmitUniformBufferAccess(
     std::ostream& out,
     ast::CallExpression* expr,
     const transform::DecomposeMemoryAccess::Intrinsic* intrinsic) {
-  const auto& params = expr->params();
+  const auto& params = expr->args();
   auto* offset_arg = builder_.Sem().Get(params[1]);
 
   uint32_t scalar_offset_value = 0;
@@ -808,7 +808,7 @@ bool GeneratorImpl::EmitStorageBufferAccess(
     std::ostream& out,
     ast::CallExpression* expr,
     const transform::DecomposeMemoryAccess::Intrinsic* intrinsic) {
-  const auto& params = expr->params();
+  const auto& params = expr->args();
 
   using Op = transform::DecomposeMemoryAccess::Intrinsic::Op;
   using DataType = transform::DecomposeMemoryAccess::Intrinsic::DataType;
@@ -1057,7 +1057,7 @@ bool GeneratorImpl::EmitStorageAtomicCall(
       case Op::kAtomicStore: {
         // HLSL does not have an InterlockedStore, so we emulate it with
         // InterlockedExchange and discard the returned value
-        auto* value_ty = TypeOf(expr->params()[2])->UnwrapRef();
+        auto* value_ty = TypeOf(expr->args()[2])->UnwrapRef();
         auto name = UniqueIdentifier("atomicStore");
         {
           auto fn = line(&buf);
@@ -1088,7 +1088,7 @@ bool GeneratorImpl::EmitStorageAtomicCall(
         return name;
       }
       case Op::kAtomicCompareExchangeWeak: {
-        auto* value_ty = TypeOf(expr->params()[2])->UnwrapRef();
+        auto* value_ty = TypeOf(expr->args()[2])->UnwrapRef();
 
         auto name = UniqueIdentifier("atomicCompareExchangeWeak");
         {
@@ -1151,7 +1151,7 @@ bool GeneratorImpl::EmitStorageAtomicCall(
   {
     ScopedParen sp(out);
     bool first = true;
-    for (auto* arg : expr->params()) {
+    for (auto* arg : expr->args()) {
       if (!first) {
         out << ", ";
       }
@@ -1189,8 +1189,8 @@ bool GeneratorImpl::EmitWorkgroupAtomicCall(std::ostream& out,
 
     {
       ScopedParen sp(pre);
-      for (size_t i = 0; i < expr->params().size(); i++) {
-        auto* arg = expr->params()[i];
+      for (size_t i = 0; i < expr->args().size(); i++) {
+        auto* arg = expr->args()[i];
         if (i > 0) {
           pre << ", ";
         }
@@ -1220,7 +1220,7 @@ bool GeneratorImpl::EmitWorkgroupAtomicCall(std::ostream& out,
       pre << "InterlockedOr";
       {
         ScopedParen sp(pre);
-        if (!EmitExpression(pre, expr->params()[0])) {
+        if (!EmitExpression(pre, expr->args()[0])) {
           return false;
         }
         pre << ", 0, " << result;
@@ -1250,11 +1250,11 @@ bool GeneratorImpl::EmitWorkgroupAtomicCall(std::ostream& out,
       out << "InterlockedExchange";
       {
         ScopedParen sp(out);
-        if (!EmitExpression(out, expr->params()[0])) {
+        if (!EmitExpression(out, expr->args()[0])) {
           return false;
         }
         out << ", ";
-        if (!EmitExpression(out, expr->params()[1])) {
+        if (!EmitExpression(out, expr->args()[1])) {
           return false;
         }
         out << ", " << result;
@@ -1262,9 +1262,9 @@ bool GeneratorImpl::EmitWorkgroupAtomicCall(std::ostream& out,
       return true;
     }
     case sem::IntrinsicType::kAtomicCompareExchangeWeak: {
-      auto* dest = expr->params()[0];
-      auto* compare_value = expr->params()[1];
-      auto* value = expr->params()[2];
+      auto* dest = expr->args()[0];
+      auto* compare_value = expr->args()[1];
+      auto* value = expr->args()[2];
 
       std::string compare = UniqueIdentifier("atomic_compare_value");
 
@@ -1340,9 +1340,9 @@ bool GeneratorImpl::EmitWorkgroupAtomicCall(std::ostream& out,
 
 bool GeneratorImpl::EmitSelectCall(std::ostream& out,
                                    ast::CallExpression* expr) {
-  auto* expr_false = expr->params()[0];
-  auto* expr_true = expr->params()[1];
-  auto* expr_cond = expr->params()[2];
+  auto* expr_false = expr->args()[0];
+  auto* expr_true = expr->args()[1];
+  auto* expr_cond = expr->args()[2];
   ScopedParen paren(out);
   if (!EmitExpression(out, expr_cond)) {
     return false;
@@ -1366,7 +1366,7 @@ bool GeneratorImpl::EmitSelectCall(std::ostream& out,
 bool GeneratorImpl::EmitModfCall(std::ostream& out,
                                  ast::CallExpression* expr,
                                  const sem::Intrinsic* intrinsic) {
-  if (expr->params().size() == 1) {
+  if (expr->args().size() == 1) {
     return CallIntrinsicHelper(
         out, expr, intrinsic,
         [&](TextBuffer* b, const std::vector<std::string>& params) {
@@ -1403,11 +1403,11 @@ bool GeneratorImpl::EmitModfCall(std::ostream& out,
   // DEPRECATED
   out << "modf";
   ScopedParen sp(out);
-  if (!EmitExpression(out, expr->params()[0])) {
+  if (!EmitExpression(out, expr->args()[0])) {
     return false;
   }
   out << ", ";
-  if (!EmitExpression(out, expr->params()[1])) {
+  if (!EmitExpression(out, expr->args()[1])) {
     return false;
   }
   return true;
@@ -1416,7 +1416,7 @@ bool GeneratorImpl::EmitModfCall(std::ostream& out,
 bool GeneratorImpl::EmitFrexpCall(std::ostream& out,
                                   ast::CallExpression* expr,
                                   const sem::Intrinsic* intrinsic) {
-  if (expr->params().size() == 1) {
+  if (expr->args().size() == 1) {
     return CallIntrinsicHelper(
         out, expr, intrinsic,
         [&](TextBuffer* b, const std::vector<std::string>& params) {
@@ -1670,7 +1670,7 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& out,
   using Usage = sem::ParameterUsage;
 
   auto parameters = intrinsic->Parameters();
-  auto arguments = expr->params();
+  auto arguments = expr->args();
 
   // Returns the argument with the given usage
   auto arg = [&](Usage usage) {
@@ -3483,7 +3483,7 @@ bool GeneratorImpl::CallIntrinsicHelper(std::ostream& out,
   {
     ScopedParen sp(out);
     bool first = true;
-    for (auto* arg : call->params()) {
+    for (auto* arg : call->args()) {
       if (!first) {
         out << ", ";
       }

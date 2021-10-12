@@ -772,7 +772,7 @@ TEST_F(ResolverBuiltinsValidationTest, Frexp_Scalar) {
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
   EXPECT_TRUE(TypeOf(builtin)->Is<sem::F32>());
-  EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
+  EXPECT_TRUE(TypeOf(builtin->args()[1])->Is<sem::Pointer>());
 }
 
 TEST_F(ResolverBuiltinsValidationTest, Frexp_Vec2) {
@@ -782,7 +782,7 @@ TEST_F(ResolverBuiltinsValidationTest, Frexp_Vec2) {
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
   EXPECT_TRUE(TypeOf(builtin)->is_float_vector());
-  EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
+  EXPECT_TRUE(TypeOf(builtin->args()[1])->Is<sem::Pointer>());
 }
 
 TEST_F(ResolverBuiltinsValidationTest, Frexp_Vec3) {
@@ -793,7 +793,7 @@ TEST_F(ResolverBuiltinsValidationTest, Frexp_Vec3) {
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
   EXPECT_TRUE(TypeOf(builtin)->is_float_vector());
-  EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
+  EXPECT_TRUE(TypeOf(builtin->args()[1])->Is<sem::Pointer>());
 }
 
 TEST_F(ResolverBuiltinsValidationTest, Frexp_Vec4) {
@@ -804,7 +804,7 @@ TEST_F(ResolverBuiltinsValidationTest, Frexp_Vec4) {
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
   EXPECT_TRUE(TypeOf(builtin)->is_float_vector());
-  EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
+  EXPECT_TRUE(TypeOf(builtin->args()[1])->Is<sem::Pointer>());
 }
 
 TEST_F(ResolverBuiltinsValidationTest, Modf_Scalar) {
@@ -814,7 +814,7 @@ TEST_F(ResolverBuiltinsValidationTest, Modf_Scalar) {
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
   EXPECT_TRUE(TypeOf(builtin)->Is<sem::F32>());
-  EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
+  EXPECT_TRUE(TypeOf(builtin->args()[1])->Is<sem::Pointer>());
 }
 
 TEST_F(ResolverBuiltinsValidationTest, Modf_Vec2) {
@@ -824,7 +824,7 @@ TEST_F(ResolverBuiltinsValidationTest, Modf_Vec2) {
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
   EXPECT_TRUE(TypeOf(builtin)->is_float_vector());
-  EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
+  EXPECT_TRUE(TypeOf(builtin->args()[1])->Is<sem::Pointer>());
 }
 
 TEST_F(ResolverBuiltinsValidationTest, Modf_Vec3) {
@@ -835,7 +835,7 @@ TEST_F(ResolverBuiltinsValidationTest, Modf_Vec3) {
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
   EXPECT_TRUE(TypeOf(builtin)->is_float_vector());
-  EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
+  EXPECT_TRUE(TypeOf(builtin->args()[1])->Is<sem::Pointer>());
 }
 
 TEST_F(ResolverBuiltinsValidationTest, Modf_Vec4) {
@@ -846,7 +846,7 @@ TEST_F(ResolverBuiltinsValidationTest, Modf_Vec4) {
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
   EXPECT_TRUE(TypeOf(builtin)->is_float_vector());
-  EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
+  EXPECT_TRUE(TypeOf(builtin->args()[1])->Is<sem::Pointer>());
 }
 
 TEST_F(ResolverBuiltinsValidationTest, Cross_Float_Vec3) {
