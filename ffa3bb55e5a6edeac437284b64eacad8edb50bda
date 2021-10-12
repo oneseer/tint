@@ -50,6 +50,24 @@
       "message": "I presume that gn format added this? If not then I suggest gn-formatting the file.",
       "revId": "ffa3bb55e5a6edeac437284b64eacad8edb50bda",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419c95c6_9ef97750",
+        "filename": "fuzzers/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-10-12T14:23:41Z",
+      "side": 1,
+      "message": "It was added by the formatter, or atleast it doesn\u0027t think it needs to change.",
+      "parentUuid": "003a30b0_b37e278b",
+      "revId": "ffa3bb55e5a6edeac437284b64eacad8edb50bda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
