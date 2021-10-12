@@ -34,13 +34,17 @@ class Glsl : public Castable<Glsl, Transform> {
     /// Constructor
     /// @param disable_workgroup_init `true` to disable workgroup memory zero
     ///        initialization
-    explicit Config(bool disable_workgroup_init = false);
+    explicit Config(const char* entry_point,
+                    bool disable_workgroup_init = false);
 
     /// Copy constructor
     Config(const Config&);
 
     /// Destructor
     ~Config() override;
+
+    /// GLSL generator wraps a single entry point in a main() function.
+    const char* entry_point;
 
     /// Set to `true` to disable workgroup memory zero initialization
     bool disable_workgroup_init = false;
