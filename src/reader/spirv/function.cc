@@ -230,9 +230,9 @@ ast::BinaryOp ConvertBinaryOp(SpvOp opcode) {
     case SpvOpBitwiseXor:
       return ast::BinaryOp::kXor;
     case SpvOpLogicalAnd:
-      return ast::BinaryOp::kAnd;
+      return ast::BinaryOp::kLogicalAnd;
     case SpvOpLogicalOr:
-      return ast::BinaryOp::kOr;
+      return ast::BinaryOp::kLogicalOr;
     case SpvOpUGreaterThan:
     case SpvOpSGreaterThan:
     case SpvOpFOrdGreaterThan:
@@ -724,12 +724,6 @@ DefInfo::~DefInfo() = default;
 
 ast::Node* StatementBuilder::Clone(CloneContext*) const {
   return nullptr;
-}
-void StatementBuilder::to_str(const sem::Info&,
-                              std::ostream& out,
-                              size_t indent) const {
-  make_indent(out, indent);
-  out << "StatementBuilder" << std::endl;
 }
 
 FunctionEmitter::FunctionEmitter(ParserImpl* pi,
