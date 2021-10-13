@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2466c2c_2f53a89e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-13T14:32:53Z",
+      "side": 1,
+      "message": "LGTM.  Only issue is what James found (overzealous update)",
+      "revId": "c3ea056829bc646669d2969ce40a7c36130cf188",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fc8f42_3767c29e",
+        "filename": "test/bug/tint/413.spvasm.expected.spvasm",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-13T14:32:53Z",
+      "side": 1,
+      "message": "I had forgotten ImageFetch can be used with explicit Lod.\nAnd looking up stuff, yeah, it needs to be used with sampled images, like here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 54
+      },
+      "revId": "c3ea056829bc646669d2969ce40a7c36130cf188",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
