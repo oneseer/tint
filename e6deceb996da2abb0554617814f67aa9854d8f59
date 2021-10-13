@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1f1832_4e7a5c6f",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-13T20:34:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3488a5a8_43a8cccd",
+      "range": {
+        "startLine": 346,
+        "startChar": 7,
+        "endLine": 346,
+        "endChar": 20
+      },
+      "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4467eb1_2a420dc9",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-13T13:52:48Z",
       "side": 1,
       "message": "I would rename to \"has_exponent\". We\u0027re parsing a hex float, the \"binary\" part is implied. Below, you renamed the former \"has_exponent\" to \"has_exponent_digits\", so this would match better.",
+      "range": {
+        "startLine": 365,
+        "startChar": 13,
+        "endLine": 365,
+        "endChar": 33
+      },
+      "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a492d3b_28aefdd7",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-13T20:34:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4467eb1_2a420dc9",
       "range": {
         "startLine": 365,
         "startChar": 13,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b2ec722_01078cb4",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-13T20:34:30Z",
+      "side": 1,
+      "message": "I recall being tripped up by this because a later can be issued later.\n\nSo we don\u0027t know for sure it\u0027s a hex float.  We know it\u0027s *meant* to be a hex float, which isn\u0027t what the comment says.  I think I was put off by the certainty in the \"for sure\" phrasing.",
+      "parentUuid": "a67c4a02_41591a14",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 24
+      },
+      "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "561d6a08_dee2c530",
         "filename": "src/reader/wgsl/lexer.cc",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2021-10-13T13:52:48Z",
       "side": 1,
       "message": "We already matched this above and is reflected in `has_binary_exponent`. Can we ++end above, and just use the bool here?",
+      "range": {
+        "startLine": 440,
+        "startChar": 2,
+        "endLine": 440,
+        "endChar": 45
+      },
+      "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939441eb_14556544",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-13T20:34:30Z",
+      "side": 1,
+      "message": "Will do.  My stronger motivation is to make \u0027has_binary_exponent\u0027 a const.  Which meant it was a read-only operation, in my mind.",
+      "parentUuid": "561d6a08_dee2c530",
       "range": {
         "startLine": 440,
         "startChar": 2,
@@ -112,6 +208,23 @@
         "endLine": 470,
         "endChar": 56
       },
+      "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed7b46e_d5bbc269",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-13T20:34:30Z",
+      "side": 1,
+      "message": "There were already existing test cases for hex float with a \u0027p\u0027 but no extra digits.\n\nI\u0027ll add cases for capital \u0027P\u0027, and with just signs.",
       "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
