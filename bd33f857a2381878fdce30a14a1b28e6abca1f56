@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08969e79_ba8e11e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-10-13T19:50:27Z",
+      "side": 1,
+      "message": "Ben: PTAL. Thanks!\n\n(Note that this stack of CLs, up to \"Fix storage buffer structs\", will allow compute_boids.wgsl to produce valid GLSL.)\n\nHappy to split this one up into 3 or 4 if you\u0027d prefer.",
+      "revId": "bd33f857a2381878fdce30a14a1b28e6abca1f56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
