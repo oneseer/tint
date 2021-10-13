@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08127fc4_050dda47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-13T22:26:48Z",
+      "side": 1,
+      "message": "+2 with a nit, and a request for a larger change that can be done later.",
+      "revId": "4ba285d72f47c344261f3d3731ca60bc40d6f510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ab829f_19170e8b",
+        "filename": "src/transform/glsl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-13T22:26:48Z",
+      "side": 1,
+      "message": "Note: This transform should be moved into the backend. See the other backends for the new pattern.",
+      "revId": "4ba285d72f47c344261f3d3731ca60bc40d6f510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c5c3fd_cd123ddc",
+        "filename": "src/transform/glsl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-13T22:26:48Z",
+      "side": 1,
+      "message": "Consider using std::string, as this config can exist for an undefined amount of time. Plus, I really hate uninitialized fields, even if all the constructors give it a value.",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "4ba285d72f47c344261f3d3731ca60bc40d6f510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
