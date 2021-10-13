@@ -273,12 +273,10 @@ bool Resolver::ResolveInternal() {
   bool result = true;
   for (auto* node : builder_->ASTNodes().Objects()) {
     if (marked_.count(node) == 0) {
-      TINT_ICE(Resolver, diagnostics_)
-          << "AST node '" << node->TypeInfo().name
-          << "' was not reached by the resolver\n"
-          << "At: " << node->source() << "\n"
-          << "Content: " << builder_->str(node) << "\n"
-          << "Pointer: " << node;
+      TINT_ICE(Resolver, diagnostics_) << "AST node '" << node->TypeInfo().name
+                                       << "' was not reached by the resolver\n"
+                                       << "At: " << node->source() << "\n"
+                                       << "Pointer: " << node;
       result = false;
     }
   }
@@ -2125,9 +2123,9 @@ bool Resolver::Statement(ast::Statement* stmt) {
     return VariableDeclStatement(v);
   }
 
-  AddError(
-      "unknown statement type for type determination: " + builder_->str(stmt),
-      stmt->source());
+  AddError("unknown statement type for type determination: " +
+               std::string(stmt->TypeInfo().name),
+           stmt->source());
   return false;
 }
 
@@ -2542,8 +2540,8 @@ bool Resolver::ValidateTextureIntrinsicFunction(
     return false;
   }
   std::string func_name = intrinsic->str();
-  auto index =
-      sem::IndexOf(intrinsic->Parameters(), sem::ParameterUsage::kOffset);
+  auto& signature = intrinsic->Signature();
+  auto index = signature.IndexOf(sem::ParameterUsage::kOffset);
   if (index > -1) {
     auto* param = ast_call->args()[index];
     if (param->Is<ast::TypeConstructorExpression>()) {
@@ -4417,8 +4415,7 @@ bool Resolver::ValidateSwitch(const ast::SwitchStatement* s) {
       if (selector_set.find(v) != selector_set.end()) {
         AddError(
             "a literal value must not appear more than once in "
-            "the case selectors for a switch statement: '" +
-                builder_->str(selector) + "'",
+            "the case selectors for a switch statement",
             case_stmt->source());
         return false;
       }
@@ -4661,7 +4658,6 @@ void Resolver::Mark(const ast::Node* node) {
       << "AST node '" << node->TypeInfo().name
       << "' was encountered twice in the same AST of a Program\n"
       << "At: " << node->source() << "\n"
-      << "Content: " << builder_->str(node) << "\n"
       << "Pointer: " << node;
 }
 

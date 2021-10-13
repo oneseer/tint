@@ -296,7 +296,7 @@ TEST_F(ResolverControlBlockValidationTest,
   EXPECT_FALSE(r()->Resolve());
   EXPECT_EQ(r()->error(),
             "12:34 error: a literal value must not appear more than once in "
-            "the case selectors for a switch statement: '2u'");
+            "the case selectors for a switch statement");
 }
 
 TEST_F(ResolverControlBlockValidationTest,
@@ -333,7 +333,7 @@ TEST_F(ResolverControlBlockValidationTest,
   EXPECT_FALSE(r()->Resolve());
   EXPECT_EQ(r()->error(),
             "12:34 error: a literal value must not appear more than once in "
-            "the case selectors for a switch statement: '10'");
+            "the case selectors for a switch statement");
 }
 
 TEST_F(ResolverControlBlockValidationTest,
