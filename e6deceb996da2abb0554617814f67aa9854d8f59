@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3488a5a8_43a8cccd",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-10-13T13:52:48Z",
+      "side": 1,
+      "message": "I would rename to \"has_point\". We\u0027re parsing a hex float, so we don\u0027t need to say it\u0027s a \"hex\" point as it\u0027s implied.",
+      "range": {
+        "startLine": 346,
+        "startChar": 7,
+        "endLine": 346,
+        "endChar": 20
+      },
+      "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4467eb1_2a420dc9",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-10-13T13:52:48Z",
+      "side": 1,
+      "message": "I would rename to \"has_exponent\". We\u0027re parsing a hex float, the \"binary\" part is implied. Below, you renamed the former \"has_exponent\" to \"has_exponent_digits\", so this would match better.",
+      "range": {
+        "startLine": 365,
+        "startChar": 13,
+        "endLine": 365,
+        "endChar": 33
+      },
+      "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a67c4a02_41591a14",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-10-13T13:52:48Z",
+      "side": 1,
+      "message": "Not really necessary. What the comment means is that we know for sure that the token is meant to be a hex float value, so any errors implies an invalid token.",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 24
+      },
+      "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "561d6a08_dee2c530",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-10-13T13:52:48Z",
+      "side": 1,
+      "message": "We already matched this above and is reflected in `has_binary_exponent`. Can we ++end above, and just use the bool here?",
+      "range": {
+        "startLine": 440,
+        "startChar": 2,
+        "endLine": 440,
+        "endChar": 45
+      },
+      "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db0f441_87da8750",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-10-13T13:52:48Z",
+      "side": 1,
+      "message": "Can we have a test for the \u0027P\u0027 being present without digits following? e.g. \"0x0.4p\"",
+      "range": {
+        "startLine": 470,
+        "startChar": 14,
+        "endLine": 470,
+        "endChar": 56
+      },
+      "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
