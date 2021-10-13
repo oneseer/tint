@@ -896,8 +896,8 @@ bool GenerateGlsl(const tint::Program* program, const Options& options) {
     }
 
     if (options.validate) {
-      for (auto entry_pt : result.entry_points) {
-        EShLanguage lang = pipeline_stage_to_esh_language(entry_pt.second);
+      for (auto entry_point : result.entry_points) {
+        EShLanguage lang = pipeline_stage_to_esh_language(entry_point.second);
         glslang::TShader shader(lang);
         const char* strings[1] = {result.glsl.c_str()};
         int lengths[1] = {static_cast<int>(result.glsl.length())};

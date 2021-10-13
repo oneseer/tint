@@ -28,12 +28,10 @@ endif()
 if(${TINT_BUILD_GLSL_WRITER})
   target_link_libraries(tint glslang)
   target_link_libraries(tint glslang-default-resource-limits)
-  if(NOT MSVC)
-    target_compile_options(tint PRIVATE
-      -Wno-reserved-id-macro
-      -Wno-shadow-field-in-constructor
-      -Wno-shadow
-      -Wno-weak-vtables
-    )
-  endif()
+  target_compile_options(tint PRIVATE
+    -Wno-reserved-id-macro
+    -Wno-shadow-field-in-constructor
+    -Wno-shadow
+    -Wno-weak-vtables
+  )
 endif()
