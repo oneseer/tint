@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ddf834_cf39e800",
+        "filename": "src/sem/call_target.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-10-14T15:56:06Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the hash of a call target signature include the function it\u0027s calling? Do we want the same key returned for calling two separate functions with the same parameters and return type? Asking, also, because you replaced the keying off of ast::Function::type_name() in spirv writer, which would be unique per function name.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 61
+      },
+      "revId": "b8b311a38bcbb35329e1b0fb77390eb5d18f7434",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe2297b4_d714e2ad",
+        "filename": "src/sem/call_target.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-10-14T15:56:06Z",
+      "side": 1,
+      "message": "Since we hash each parameter, is it worth hashing the size?",
+      "range": {
+        "startLine": 70,
+        "startChar": 34,
+        "endLine": 70,
+        "endChar": 55
+      },
+      "revId": "b8b311a38bcbb35329e1b0fb77390eb5d18f7434",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7622627f_230f827c",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-10-14T15:56:06Z",
+      "side": 1,
+      "message": "When we move to C++17, we can make \u0027name\u0027 a std::string_view, and avoid these explicit cast shenanigans.",
+      "range": {
+        "startLine": 1415,
+        "startChar": 36,
+        "endLine": 1415,
+        "endChar": 47
+      },
+      "revId": "b8b311a38bcbb35329e1b0fb77390eb5d18f7434",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
