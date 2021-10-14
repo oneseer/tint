@@ -39,6 +39,30 @@
       },
       "revId": "d562035e5ccf18a47f335ecf42cf58c7fd1b49ae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c81fa5_f99558f1",
+        "filename": "src/clone_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-14T16:16:53Z",
+      "side": 1,
+      "message": "TINT_ASSERT_PROGRAM_IDS_EQUAL_IF_VALID() uses function overloading to obtain the program id from the type. It intentionally doesn\u0027t use virtual dispatch, so TINT_ASSERT_PROGRAM_IDS_EQUAL_IF_VALID() on a Clonable will not do anything useful.",
+      "parentUuid": "0dde83d1_d29cc99e",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 21
+      },
+      "revId": "d562035e5ccf18a47f335ecf42cf58c7fd1b49ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
