@@ -63,6 +63,30 @@
       },
       "revId": "d562035e5ccf18a47f335ecf42cf58c7fd1b49ae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e57def_09f2bf7c",
+        "filename": "src/clone_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-10-14T18:07:14Z",
+      "side": 1,
+      "message": "Aha, right. Static polymorphism 😊",
+      "parentUuid": "16c81fa5_f99558f1",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 21
+      },
+      "revId": "d562035e5ccf18a47f335ecf42cf58c7fd1b49ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
