@@ -63,6 +63,30 @@
       },
       "revId": "29d95fb3e5deed96103d75aec6212da67f59a808",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ab92a8_dd8aeefb",
+        "filename": "src/ast/array.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-14T21:24:29Z",
+      "side": 1,
+      "message": "Will fix tomorrow as a followup. I\u0027d like to get this landed before someone accidentally uses these methods again.",
+      "parentUuid": "f1151a07_58c90743",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "29d95fb3e5deed96103d75aec6212da67f59a808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
