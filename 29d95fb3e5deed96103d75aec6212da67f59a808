@@ -16,6 +16,29 @@
       "message": "Committed code is inventory: it rots and is a liability over time.\nDeletion is wonderful.",
       "revId": "29d95fb3e5deed96103d75aec6212da67f59a808",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3082525b_1fe4b54d",
+        "filename": "src/ast/array.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-14T20:18:29Z",
+      "side": 1,
+      "message": "Nit: The possibility of calling this function with a nullptr for the symbol table only existed to support the AST dumping type_name() usage. Now that is gone, this function could take a `const SymbolTable\u0026` instead and we wouldn\u0027t need this error case.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "29d95fb3e5deed96103d75aec6212da67f59a808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
