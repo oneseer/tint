@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a78944a_41504968",
+        "filename": "src/sem/call_target.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-14T16:14:08Z",
+      "side": 1,
+      "message": "\u003e Shouldn\u0027t the hash of a call target signature include the function it\u0027s calling?\n\nNo, this is about the \u0027type\u0027 of the function - its ins and outs. It\u0027s my understanding that functions with the same ins and outs get to use the same SPIR-V type.",
+      "parentUuid": "c5ddf834_cf39e800",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 61
+      },
+      "revId": "b8b311a38bcbb35329e1b0fb77390eb5d18f7434",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe2297b4_d714e2ad",
         "filename": "src/sem/call_target.cc",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-14T15:56:06Z",
       "side": 1,
       "message": "Since we hash each parameter, is it worth hashing the size?",
+      "range": {
+        "startLine": 70,
+        "startChar": 34,
+        "endLine": 70,
+        "endChar": 55
+      },
+      "revId": "b8b311a38bcbb35329e1b0fb77390eb5d18f7434",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "145494a1_deac3615",
+        "filename": "src/sem/call_target.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-14T16:14:08Z",
+      "side": 1,
+      "message": "*shrug* Seems like more entropy.",
+      "parentUuid": "fe2297b4_d714e2ad",
       "range": {
         "startLine": 70,
         "startChar": 34,
