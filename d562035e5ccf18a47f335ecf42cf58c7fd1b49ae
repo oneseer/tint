@@ -16,6 +16,29 @@
       "message": "nice.",
       "revId": "d562035e5ccf18a47f335ecf42cf58c7fd1b49ae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dde83d1_d29cc99e",
+        "filename": "src/clone_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-10-14T15:58:51Z",
+      "side": 1,
+      "message": "A little confused. If T must be a Cloneable now, why even have a function template at all? Couldn\u0027t this just be `Cloneable* Clone(Cloneable* object)` ?",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 21
+      },
+      "revId": "d562035e5ccf18a47f335ecf42cf58c7fd1b49ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
