@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd031f91_b28ae60d",
+        "filename": "src/ast/call_expression.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-10-14T08:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a45b0a67_265f5cfa",
+      "revId": "1ea0adc08bcf78adb3b5cdb8b777fa00c5ba8469",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dacdd14_c823b12c",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-14T03:25:17Z",
       "side": 1,
       "message": "Nit: and here.\nAlthough now that I look ahead there\u0027s a bunch of other places where there is now this sort of stuff:\n\n    auto\u0026 params \u003d expr-\u003eargs();\n\n...so I guess fixing all of these too is out of scope for this patch and I\u0027ll stop nitting.",
+      "revId": "1ea0adc08bcf78adb3b5cdb8b777fa00c5ba8469",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "272ab563_4ea54096",
+        "filename": "src/ast/call_expression.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-10-14T08:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dacdd14_c823b12c",
       "revId": "1ea0adc08bcf78adb3b5cdb8b777fa00c5ba8469",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
