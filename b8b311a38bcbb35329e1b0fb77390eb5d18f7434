@@ -89,6 +89,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90284260_cd5bcfa4",
+        "filename": "src/sem/call_target.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-14T20:03:16Z",
+      "side": 1,
+      "message": "tl;dr.  This is fine, for SPIR-V writer.\n\nIn SPIR-V it\u0027s fine for two functions to use have the same type.  The function type is  based on return type (or void), and ordered parameter types.\nhttps://www.khronos.org/registry/SPIR-V/specs/unified1/SPIRV.html#OpTypeFunction \n\n(Two different function types can have same return type and parameter types).\n\nThis is very close to what am trying to call an \"overload\".\n\nAs luck would have it, as part of a WGSL spec PR, I attempted to define an overload here: https://github.com/gpuweb/gpuweb/pull/2179/files#diff-709b5c343d59ae10cbabe69f9df1eee9e2dbb6e9d848632fa94357083d6e0a34R7795 \n\n\u003e A built-in function is a family of functions, all with the same name,\nbut distinguished by the number, order, and types of their [\u003dformal parameters\u003d].\nEach of these distinct function variations is called an \u003cdfn\u003eoverload\u003c/dfn\u003e.\n\n\u003e Note: In this sense, each [\u003duser-defined function\u003d] only has one overload.\n\nNote that return type is not mentioned here, because so far in WGSL (and like in C++), you can\u0027t have two different methods with the same name and same parameter types, but different result type.",
+      "parentUuid": "bd5d61aa_ce55d733",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 61
+      },
+      "revId": "b8b311a38bcbb35329e1b0fb77390eb5d18f7434",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe2297b4_d714e2ad",
