@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aebef1f8_98baeea5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-14T15:28:15Z",
+      "side": 1,
+      "message": "Committed code is inventory: it rots and is a liability over time.\nDeletion is wonderful.",
+      "revId": "29d95fb3e5deed96103d75aec6212da67f59a808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
