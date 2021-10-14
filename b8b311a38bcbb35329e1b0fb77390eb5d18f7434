@@ -130,6 +130,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a07bd01_f725ba9e",
+        "filename": "src/sem/call_target.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-10-14T21:19:01Z",
+      "side": 1,
+      "message": "The difference between an \"overload\" as you are defining it for WGSL (and in C++) and this Signature type, though, is that the function name matters for overloads. And that\u0027s precisely what I brought up here - whether the Signature type should include the function name.\n\nAnyway, it\u0027s clear that we don\u0027t need it for the spir-v writer, so it\u0027s all good.",
+      "parentUuid": "90284260_cd5bcfa4",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 61
+      },
+      "revId": "b8b311a38bcbb35329e1b0fb77390eb5d18f7434",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe2297b4_d714e2ad",
