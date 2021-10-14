@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd5d61aa_ce55d733",
+        "filename": "src/sem/call_target.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-10-14T18:24:00Z",
+      "side": 1,
+      "message": "Yeah, I think I\u0027m also a little thrown off by the name \u0027signature\u0027, which tends to include the function name: https://en.wikipedia.org/wiki/Type_signature#Signature\n\nOn that same wikipedia page, if you go to the top, it looks like they call the inputs and outputs for a function a \"type signature or type annotation\"... confusing 😊\n\nAnyway, naming is hard. But yeah, the more important issue is whether we need to hash the name for the spir-v writer usage or not. David?",
+      "parentUuid": "2a78944a_41504968",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 61
+      },
+      "revId": "b8b311a38bcbb35329e1b0fb77390eb5d18f7434",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe2297b4_d714e2ad",
         "filename": "src/sem/call_target.cc",
         "patchSetId": 3
