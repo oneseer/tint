@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1d7eb3_a33ffefa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-14T16:15:41Z",
+      "side": 1,
+      "message": "Adding dneto to confirm the SPIR-V function-type question.",
+      "revId": "b8b311a38bcbb35329e1b0fb77390eb5d18f7434",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5ddf834_cf39e800",
@@ -108,6 +125,30 @@
       "writtenOn": "2021-10-14T15:56:06Z",
       "side": 1,
       "message": "When we move to C++17, we can make \u0027name\u0027 a std::string_view, and avoid these explicit cast shenanigans.",
+      "range": {
+        "startLine": 1415,
+        "startChar": 36,
+        "endLine": 1415,
+        "endChar": 47
+      },
+      "revId": "b8b311a38bcbb35329e1b0fb77390eb5d18f7434",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb30d9cb_2e19d614",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-14T16:15:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7622627f_230f827c",
       "range": {
         "startLine": 1415,
         "startChar": 36,
