@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6cb5225_bff9b1a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-10-14T15:33:27Z",
+      "side": 1,
+      "message": "LGTM. (I assume I should +2, not +1?)",
+      "revId": "4e4b9654c5d0faa37866e7e56b9b098abdeb8f16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
