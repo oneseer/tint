@@ -237,6 +237,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3152ea49_b6154b47",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-14T20:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d245b5f3_416041a4",
+      "range": {
+        "startLine": 440,
+        "startChar": 2,
+        "endLine": 440,
+        "endChar": 45
+      },
+      "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4db0f441_87da8750",
@@ -250,6 +274,30 @@
       "writtenOn": "2021-10-13T13:52:48Z",
       "side": 1,
       "message": "Can we have a test for the \u0027P\u0027 being present without digits following? e.g. \"0x0.4p\"",
+      "range": {
+        "startLine": 470,
+        "startChar": 14,
+        "endLine": 470,
+        "endChar": 56
+      },
+      "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0dc3181_07a9e0ce",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-14T20:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4db0f441_87da8750",
       "range": {
         "startLine": 470,
         "startChar": 14,
@@ -291,6 +339,24 @@
       "side": 1,
       "message": "Right, I probably added those 😊. Sounds good.",
       "parentUuid": "2ed7b46e_d5bbc269",
+      "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d8d903_490d5a73",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-14T20:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a9f550a_3ab7536c",
       "revId": "e6deceb996da2abb0554617814f67aa9854d8f59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
