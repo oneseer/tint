@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "359cd06c_7171a267",
+        "filename": "src/transform/glsl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-10-14T13:47:12Z",
+      "side": 1,
+      "message": "Ack. Logged as https://bugs.chromium.org/p/tint/issues/detail?id\u003d1227.",
+      "parentUuid": "b8ab829f_19170e8b",
+      "revId": "4ba285d72f47c344261f3d3731ca60bc40d6f510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6c5c3fd_cd123ddc",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-10-13T22:26:48Z",
       "side": 1,
       "message": "Consider using std::string, as this config can exist for an undefined amount of time. Plus, I really hate uninitialized fields, even if all the constructors give it a value.",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "4ba285d72f47c344261f3d3731ca60bc40d6f510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63551ab_231b67c4",
+        "filename": "src/transform/glsl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-10-14T13:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6c5c3fd_cd123ddc",
       "range": {
         "startLine": 48,
         "startChar": 16,
