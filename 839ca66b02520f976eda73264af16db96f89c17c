@@ -16,6 +16,29 @@
       "message": "Found this while writing CTS tests.",
       "revId": "839ca66b02520f976eda73264af16db96f89c17c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5462cabf_d0a415ea",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-14T22:49:41Z",
+      "side": 1,
+      "message": "Very nit-picky, but:\n\nI found the \u0027entry point IO types\u0027 bit a little confusing.\n\nIt\u0027s not really that we have a special \u0027entry point IO type\u0027 as `Input` here can have any number of uses. Is it not more that you \u0027cannot use a structure type containing structure members as the type of an entry point input\u0027?\n\nIf so, my suggestion is a bit wordy. Maybe you can do better than me.",
+      "range": {
+        "startLine": 539,
+        "startChar": 26,
+        "endLine": 539,
+        "endChar": 46
+      },
+      "revId": "839ca66b02520f976eda73264af16db96f89c17c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
