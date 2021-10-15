@@ -39,6 +39,30 @@
       },
       "revId": "839ca66b02520f976eda73264af16db96f89c17c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d84e0408_3ee510be",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-15T14:01:43Z",
+      "side": 1,
+      "message": "Fair point. The spec does define an \"entry point IO type\" and associated validation rules which is where I derived this error message from, but I agree that it\u0027s not entirely clear.\n\nI\u0027ve pushed an change. LMK if it\u0027s better.",
+      "parentUuid": "5462cabf_d0a415ea",
+      "range": {
+        "startLine": 539,
+        "startChar": 26,
+        "endLine": 539,
+        "endChar": 46
+      },
+      "revId": "839ca66b02520f976eda73264af16db96f89c17c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
