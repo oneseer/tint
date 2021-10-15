@@ -63,6 +63,30 @@
       },
       "revId": "839ca66b02520f976eda73264af16db96f89c17c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f124562c_c2a95bb3",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-15T14:37:12Z",
+      "side": 1,
+      "message": "Works for me. Thanks!",
+      "parentUuid": "d84e0408_3ee510be",
+      "range": {
+        "startLine": 539,
+        "startChar": 26,
+        "endLine": 539,
+        "endChar": 46
+      },
+      "revId": "839ca66b02520f976eda73264af16db96f89c17c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
