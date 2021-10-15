@@ -16,6 +16,63 @@
       "message": "How many times has this function been written in a C++ codebase?",
       "revId": "e2b1f3aed1a65dae63664d43aef68746869dd0f7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94fda7d5_f43ff540",
+        "filename": "src/utils/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-15T17:03:59Z",
+      "side": 1,
+      "message": "nit: \"occurrences\"\n\nWill post a patch for this.",
+      "range": {
+        "startLine": 26,
+        "startChar": 34,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "e2b1f3aed1a65dae63664d43aef68746869dd0f7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6072c5_054dfb71",
+        "filename": "src/utils/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-15T17:03:59Z",
+      "side": 1,
+      "message": "nit: could have saved this length in a const before the loop.",
+      "revId": "e2b1f3aed1a65dae63664d43aef68746869dd0f7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26796a4e_b7585d85",
+        "filename": "src/utils/string_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-15T17:03:59Z",
+      "side": 1,
+      "message": "Please add a test where the replacement text includes the search text.\n\n     ReplaceAll(\"aabbcc\", \"c\", \"cxyc\")\n     \nThat would prove that the pos +\u003d line is actually needed.\nI\u0027ll post a patch for this.",
+      "revId": "e2b1f3aed1a65dae63664d43aef68746869dd0f7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
