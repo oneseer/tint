@@ -65,7 +65,7 @@ std::vector<const sem::Variable*> GetAllVarsInScope(
       }
 
       if (const auto* var_node = tint::As<ast::VariableDeclStatement>(stmt)) {
-        const auto* sem_var = program.Sem().Get(var_node->variable());
+        const auto* sem_var = program.Sem().Get(var_node->variable);
         if (pred(sem_var)) {
           result.push_back(sem_var);
         }
