@@ -33,6 +33,24 @@
       "message": "Thinking about this a bit, I would actually recommend going the opposite direction, and explictly delete the copy constructor for RandomGenerator, since copying it feels like a pretty good potential foot gun for making tests non-reproducible.\n\n",
       "revId": "6e6111e6e205645b1a0852757f52a50939c2827f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e639a529_252e8617",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-10-16T09:52:20Z",
+      "side": 1,
+      "message": "Thanks for the suggestion Ryan. But in the WGSLMutator class, I would want to do something like the following: \n```WGSLMutator(RandomGenerator gen) : generator(gen){}```, \nand I get an error when I delete the copy constructor for RandomGenerator.",
+      "parentUuid": "1dfb22f2_a7eeb713",
+      "revId": "6e6111e6e205645b1a0852757f52a50939c2827f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
