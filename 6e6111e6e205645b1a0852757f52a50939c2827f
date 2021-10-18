@@ -51,6 +51,24 @@
       "parentUuid": "1dfb22f2_a7eeb713",
       "revId": "6e6111e6e205645b1a0852757f52a50939c2827f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22fc960_c6e237a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-10-18T00:37:09Z",
+      "side": 1,
+      "message": "I would recommend passing the RandomNumber generator in by pointer or reference instead of by value, or creating it closer to the context that it is needed. tint_ast_fuzzer and tine_regex_fuzzer appear to do this already for examples.\n\nI think passing by value is an antipattern in this case, since it creates multiple instances of a data structure that should only exist once per run. It maybe safe in sequential code, but I can construct threaded examples where differences in execution order can affect reproducibility and generally having to reason about multiple PRNGs seems over complex.\n\nI am going to take another pass at RandomGenerator on Monday (tomorrow) to see if I can nail down the API to prevent this type of usage and make it more user friendly.",
+      "parentUuid": "e639a529_252e8617",
+      "revId": "6e6111e6e205645b1a0852757f52a50939c2827f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
