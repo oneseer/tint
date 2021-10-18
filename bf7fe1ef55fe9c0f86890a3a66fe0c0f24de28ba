@@ -16,6 +16,24 @@
       "message": "?\nSeems wrong.  This is assigned to only once, during the completion action scheduled at a EmitContinuingStart.",
       "revId": "bf7fe1ef55fe9c0f86890a3a66fe0c0f24de28ba",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea9ff456_e169c4c5",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-18T16:53:53Z",
+      "side": 1,
+      "message": "Your second sentence statement is correct, but I don\u0027t see how this contradicts the comment. Can you please elaborate?",
+      "parentUuid": "6eaf893d_dd06e606",
+      "revId": "bf7fe1ef55fe9c0f86890a3a66fe0c0f24de28ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
