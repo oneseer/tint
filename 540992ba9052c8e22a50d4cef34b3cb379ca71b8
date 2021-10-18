@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd66a967_02f99431",
+        "filename": "src/ast/variable.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-18T16:16:55Z",
+      "side": 0,
+      "message": "Nice.",
+      "revId": "540992ba9052c8e22a50d4cef34b3cb379ca71b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

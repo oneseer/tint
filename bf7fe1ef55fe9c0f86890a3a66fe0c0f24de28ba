@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eaf893d_dd06e606",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-18T16:16:55Z",
+      "side": 1,
+      "message": "?\nSeems wrong.  This is assigned to only once, during the completion action scheduled at a EmitContinuingStart.",
+      "revId": "bf7fe1ef55fe9c0f86890a3a66fe0c0f24de28ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
