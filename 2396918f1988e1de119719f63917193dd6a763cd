@@ -16,6 +16,23 @@
       "message": "PTAL\nCan you confirm that this is the correct way to remove copy and assign from these classes? it has been awhile since I have done this",
       "revId": "2396918f1988e1de119719f63917193dd6a763cd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb267ce_b2fed35e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-18T18:07:40Z",
+      "side": 1,
+      "message": "Yup. LGTM.",
+      "revId": "2396918f1988e1de119719f63917193dd6a763cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
