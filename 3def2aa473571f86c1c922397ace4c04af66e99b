@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd4f69b_4d2859d1",
+        "filename": "src/transform/robustness.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-10-18T21:13:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0c73096_e01e8b70",
+      "range": {
+        "startLine": 58,
+        "startChar": 24,
+        "endLine": 58,
+        "endChar": 74
+      },
+      "revId": "3def2aa473571f86c1c922397ace4c04af66e99b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c98ea385_d6c0ff14",
@@ -81,6 +105,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "892b210a_c0bb0841",
+        "filename": "src/transform/robustness.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-10-18T21:13:46Z",
+      "side": 1,
+      "message": "No, we are converting from the API Robustness::StorageClass enum to the internal ast::StorageClass.\n\nThis allows the API enum to only have the storage classes there are implementations for.",
+      "parentUuid": "c98ea385_d6c0ff14",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 47
+      },
+      "revId": "3def2aa473571f86c1c922397ace4c04af66e99b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30cb554c_2058560d",
@@ -94,6 +142,24 @@
       "writtenOn": "2021-10-18T20:08:01Z",
       "side": 1,
       "message": "nit: unordered_set is a bit overkill when a bitmask would work but sounds good.",
+      "revId": "3def2aa473571f86c1c922397ace4c04af66e99b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "070df968_562ece12",
+        "filename": "src/transform/robustness.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-10-18T21:13:46Z",
+      "side": 1,
+      "message": "Ack, if I did a C style bitmask it would be lighter weight, but at the cost of loss of some type safety in the API.",
+      "parentUuid": "30cb554c_2058560d",
       "revId": "3def2aa473571f86c1c922397ace4c04af66e99b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
