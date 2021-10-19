@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f26fc4_66cf5f3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-19T17:22:11Z",
+      "side": 1,
+      "message": "Thanks for your patience.",
+      "revId": "bf7fe1ef55fe9c0f86890a3a66fe0c0f24de28ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eaf893d_dd06e606",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "Your second sentence statement is correct, but I don\u0027t see how this contradicts the comment. Can you please elaborate?",
       "parentUuid": "6eaf893d_dd06e606",
+      "revId": "bf7fe1ef55fe9c0f86890a3a66fe0c0f24de28ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a77894b5_ad5a5f76",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-19T17:22:11Z",
+      "side": 1,
+      "message": "The EmitContinuingStart method schedules a completion action which is executed *after* all the statements in the continuing block have been created.  So after this \u0027continuing\u0027 field is assigned, the thing it points to is no longer mutated.\nThat\u0027s why I don\u0027t think \u0027mutable\u0027 needs to be here.\nI don\u0027t think this case is any different from the other statement builders.\n\nI\u0027ll download your patch and see what happens when removing this \u0027mutable\u0027.\n\n....\n\n\nAh, I see.  In EmitContinuingStart, we have\n   loop_candidate\u003d LastSTatement(); // which returns a const *\n   loop \u003d loop_candidate-\u003eAs\u003cLoopStatementBuilder\u003e() // still const *\nAnd then the copmletion action assigns to the member of the loop, and that\u0027s where things go wrong.\n\nI was reading mutable as making the contents of the field modifiable, rather than that slot of the structure being modifyiable.",
+      "parentUuid": "ea9ff456_e169c4c5",
       "revId": "bf7fe1ef55fe9c0f86890a3a66fe0c0f24de28ba",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
