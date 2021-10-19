@@ -32,6 +32,17 @@
 #include "src/program.h"
 #include "src/utils/hash.h"
 
+// Wrapping this in a macro so it can be a one-liner in the code, but not
+// introducing another level in the stack trace. This will help with de-dupping
+// ClusterFuzz issues.
+#define CHECK_INSPECTOR(inspector)                          \
+  do {                                                      \
+    if (inspector.has_error()) {                            \
+      FatalError(program->Diagnostics(),                    \
+                 "Inspector failed: " + inspector.error()); \
+    }                                                       \
+  } while (false)
+
 namespace tint {
 namespace fuzzers {
 
@@ -170,86 +181,7 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
   }
 #endif  // TINT_BUILD_SPV_READER
 
-  if (inspector_enabled_) {
-    inspector::Inspector inspector(&program);
-
-    auto entry_points = inspector.GetEntryPoints();
-    if (inspector.has_error()) {
-      diagnostics_.add_error(tint::diag::System::Inspector, inspector.error());
-      return 0;
-    }
-
-    for (auto& ep : entry_points) {
-      auto remapped_name = inspector.GetRemappedNameForEntryPoint(ep.name);
-      if (inspector.has_error()) {
-        diagnostics_.add_error(tint::diag::System::Inspector,
-                               inspector.error());
-        return 0;
-      }
-
-      auto constant_ids = inspector.GetConstantIDs();
-      if (inspector.has_error()) {
-        diagnostics_.add_error(tint::diag::System::Inspector,
-                               inspector.error());
-        return 0;
-      }
-
-      auto uniform_bindings =
-          inspector.GetUniformBufferResourceBindings(ep.name);
-      if (inspector.has_error()) {
-        diagnostics_.add_error(tint::diag::System::Inspector,
-                               inspector.error());
-        return 0;
-      }
-
-      auto storage_bindings =
-          inspector.GetStorageBufferResourceBindings(ep.name);
-      if (inspector.has_error()) {
-        diagnostics_.add_error(tint::diag::System::Inspector,
-                               inspector.error());
-        return 0;
-      }
-
-      auto readonly_bindings =
-          inspector.GetReadOnlyStorageBufferResourceBindings(ep.name);
-      if (inspector.has_error()) {
-        diagnostics_.add_error(tint::diag::System::Inspector,
-                               inspector.error());
-        return 0;
-      }
-
-      auto sampler_bindings = inspector.GetSamplerResourceBindings(ep.name);
-      if (inspector.has_error()) {
-        diagnostics_.add_error(tint::diag::System::Inspector,
-                               inspector.error());
-        return 0;
-      }
-
-      auto comparison_sampler_bindings =
-          inspector.GetComparisonSamplerResourceBindings(ep.name);
-      if (inspector.has_error()) {
-        diagnostics_.add_error(tint::diag::System::Inspector,
-                               inspector.error());
-        return 0;
-      }
-
-      auto sampled_texture_bindings =
-          inspector.GetSampledTextureResourceBindings(ep.name);
-      if (inspector.has_error()) {
-        diagnostics_.add_error(tint::diag::System::Inspector,
-                               inspector.error());
-        return 0;
-      }
-
-      auto multisampled_texture_bindings =
-          inspector.GetMultisampledTextureResourceBindings(ep.name);
-      if (inspector.has_error()) {
-        diagnostics_.add_error(tint::diag::System::Inspector,
-                               inspector.error());
-        return 0;
-      }
-    }
-  }
+  RunInspector(&program);
 
   if (transform_manager_) {
     auto out = transform_manager_->Run(&program, *transform_inputs_);
@@ -267,6 +199,7 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
     }
 
     program = std::move(out.program);
+    RunInspector(&program);
   }
 
   switch (output_) {
@@ -323,6 +256,78 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
   }
 
   return 0;
+}
+
+void CommonFuzzer::RunInspector(Program* program) {
+  inspector::Inspector inspector(program);
+
+  auto entry_points = inspector.GetEntryPoints();
+  CHECK_INSPECTOR(inspector);
+
+  auto constant_ids = inspector.GetConstantIDs();
+  CHECK_INSPECTOR(inspector);
+
+  auto constant_name_to_id = inspector.GetConstantNameToIdMap();
+  CHECK_INSPECTOR(inspector);
+
+  for (auto& ep : entry_points) {
+    auto remapped_name = inspector.GetRemappedNameForEntryPoint(ep.name);
+    CHECK_INSPECTOR(inspector);
+
+    auto storage_size = inspector.GetStorageSize(ep.name);
+    storage_size = 0;  // Silencing unused variable warning
+    CHECK_INSPECTOR(inspector);
+
+    auto resource_bindings = inspector.GetResourceBindings(ep.name);
+    CHECK_INSPECTOR(inspector);
+
+    auto uniform_bindings = inspector.GetUniformBufferResourceBindings(ep.name);
+    CHECK_INSPECTOR(inspector);
+
+    auto storage_bindings = inspector.GetStorageBufferResourceBindings(ep.name);
+    CHECK_INSPECTOR(inspector);
+
+    auto readonly_bindings =
+        inspector.GetReadOnlyStorageBufferResourceBindings(ep.name);
+    CHECK_INSPECTOR(inspector);
+
+    auto sampler_bindings = inspector.GetSamplerResourceBindings(ep.name);
+    CHECK_INSPECTOR(inspector);
+
+    auto comparison_sampler_bindings =
+        inspector.GetComparisonSamplerResourceBindings(ep.name);
+    CHECK_INSPECTOR(inspector);
+
+    auto sampled_texture_bindings =
+        inspector.GetSampledTextureResourceBindings(ep.name);
+    CHECK_INSPECTOR(inspector);
+
+    auto multisampled_texture_bindings =
+        inspector.GetMultisampledTextureResourceBindings(ep.name);
+    CHECK_INSPECTOR(inspector);
+
+    auto writeonly__bindings =
+        inspector.GetWriteOnlyStorageTextureResourceBindings(ep.name);
+    CHECK_INSPECTOR(inspector);
+
+    auto depth_bindings = inspector.GetDepthTextureResourceBindings(ep.name);
+    CHECK_INSPECTOR(inspector);
+
+    auto depth_multisampled_bindings =
+        inspector.GetDepthMultisampledTextureResourceBindings(ep.name);
+    CHECK_INSPECTOR(inspector);
+
+    auto external_bindings =
+        inspector.GetExternalTextureResourceBindings(ep.name);
+    CHECK_INSPECTOR(inspector);
+
+    auto sampler_texture_uses = inspector.GetSamplerTextureUses(ep.name);
+    CHECK_INSPECTOR(inspector);
+
+    auto workgroup_storage = inspector.GetWorkgroupStorageSize(ep.name);
+    workgroup_storage = 0;  // Silencing unused variable warning
+    CHECK_INSPECTOR(inspector);
+  }
 }
 
 }  // namespace fuzzers
