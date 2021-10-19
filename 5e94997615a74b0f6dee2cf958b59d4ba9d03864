@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7359bd6a_71fdeebd",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-10-19T15:37:43Z",
+      "side": 1,
+      "message": "nit: FATAL_ERROR(diags, msg_string)\nhttps://google.github.io/styleguide/cppguide.html#Macro_Names",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "5e94997615a74b0f6dee2cf958b59d4ba9d03864",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
