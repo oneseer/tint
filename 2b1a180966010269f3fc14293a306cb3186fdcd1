@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "2b1a180966010269f3fc14293a306cb3186fdcd1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea6a976_521a2085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-19T20:50:27Z",
+      "side": 1,
+      "message": "Looks great!\n\nSome minor nits.",
+      "revId": "2b1a180966010269f3fc14293a306cb3186fdcd1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a9cec6_8e3299fa",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-19T20:50:27Z",
+      "side": 1,
+      "message": "de-dupping -\u003e de-duping",
+      "revId": "2b1a180966010269f3fc14293a306cb3186fdcd1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34541139_5f91f867",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-19T20:50:27Z",
+      "side": 1,
+      "message": "In this and all the other inspector calls, is there any point declaring a result variable (auto entry_points in this case)?\n\nCould you just do:\n\ninspector.GetEntryPoints();\n\n?\n\nMaybe the receiving variable is to avoid [[nodiscard]]-related warnings/errors.",
+      "revId": "2b1a180966010269f3fc14293a306cb3186fdcd1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25715f4d_c2e1cb6a",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-19T20:50:27Z",
+      "side": 1,
+      "message": "Nit: should it be \"uniform storage buffers\"?",
+      "revId": "2b1a180966010269f3fc14293a306cb3186fdcd1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
