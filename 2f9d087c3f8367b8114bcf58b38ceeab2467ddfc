@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046e041d_d8af9ee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-19T16:48:15Z",
+      "side": 1,
+      "message": "LGTM, leaving +2 for Ben.",
+      "revId": "2f9d087c3f8367b8114bcf58b38ceeab2467ddfc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
