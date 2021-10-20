@@ -1235,28 +1235,28 @@ struct SB {
 [[stage(compute), workgroup_size(1)]]
 fn main() {
   atomicStore(&sb.a, 123);
-  ignore(atomicLoad(&sb.a));
-  ignore(atomicAdd(&sb.a, 123));
-  ignore(atomicSub(&sb.a, 123));
-  ignore(atomicMax(&sb.a, 123));
-  ignore(atomicMin(&sb.a, 123));
-  ignore(atomicAnd(&sb.a, 123));
-  ignore(atomicOr(&sb.a, 123));
-  ignore(atomicXor(&sb.a, 123));
-  ignore(atomicExchange(&sb.a, 123));
-  ignore(atomicCompareExchangeWeak(&sb.a, 123, 345));
+  _ = atomicLoad(&sb.a);
+  _ = atomicAdd(&sb.a, 123);
+  _ = atomicSub(&sb.a, 123);
+  _ = atomicMax(&sb.a, 123);
+  _ = atomicMin(&sb.a, 123);
+  _ = atomicAnd(&sb.a, 123);
+  _ = atomicOr(&sb.a, 123);
+  _ = atomicXor(&sb.a, 123);
+  _ = atomicExchange(&sb.a, 123);
+  _ = atomicCompareExchangeWeak(&sb.a, 123, 345);
 
   atomicStore(&sb.b, 123u);
-  ignore(atomicLoad(&sb.b));
-  ignore(atomicAdd(&sb.b, 123u));
-  ignore(atomicSub(&sb.b, 123u));
-  ignore(atomicMax(&sb.b, 123u));
-  ignore(atomicMin(&sb.b, 123u));
-  ignore(atomicAnd(&sb.b, 123u));
-  ignore(atomicOr(&sb.b, 123u));
-  ignore(atomicXor(&sb.b, 123u));
-  ignore(atomicExchange(&sb.b, 123u));
-  ignore(atomicCompareExchangeWeak(&sb.b, 123u, 345u));
+  _ = atomicLoad(&sb.b);
+  _ = atomicAdd(&sb.b, 123u);
+  _ = atomicSub(&sb.b, 123u);
+  _ = atomicMax(&sb.b, 123u);
+  _ = atomicMin(&sb.b, 123u);
+  _ = atomicAnd(&sb.b, 123u);
+  _ = atomicOr(&sb.b, 123u);
+  _ = atomicXor(&sb.b, 123u);
+  _ = atomicExchange(&sb.b, 123u);
+  _ = atomicCompareExchangeWeak(&sb.b, 123u, 345u);
 }
 )";
 
@@ -1339,27 +1339,27 @@ fn tint_symbol_21([[internal(disable_validation__ignore_constructible_function_p
 [[stage(compute), workgroup_size(1)]]
 fn main() {
   tint_symbol(sb, 16u, 123);
-  ignore(tint_symbol_1(sb, 16u));
-  ignore(tint_symbol_2(sb, 16u, 123));
-  ignore(tint_symbol_3(sb, 16u, 123));
-  ignore(tint_symbol_4(sb, 16u, 123));
-  ignore(tint_symbol_5(sb, 16u, 123));
-  ignore(tint_symbol_6(sb, 16u, 123));
-  ignore(tint_symbol_7(sb, 16u, 123));
-  ignore(tint_symbol_8(sb, 16u, 123));
-  ignore(tint_symbol_9(sb, 16u, 123));
-  ignore(tint_symbol_10(sb, 16u, 123, 345));
+  _ = tint_symbol_1(sb, 16u);
+  _ = tint_symbol_2(sb, 16u, 123);
+  _ = tint_symbol_3(sb, 16u, 123);
+  _ = tint_symbol_4(sb, 16u, 123);
+  _ = tint_symbol_5(sb, 16u, 123);
+  _ = tint_symbol_6(sb, 16u, 123);
+  _ = tint_symbol_7(sb, 16u, 123);
+  _ = tint_symbol_8(sb, 16u, 123);
+  _ = tint_symbol_9(sb, 16u, 123);
+  _ = tint_symbol_10(sb, 16u, 123, 345);
   tint_symbol_11(sb, 20u, 123u);
-  ignore(tint_symbol_12(sb, 20u));
-  ignore(tint_symbol_13(sb, 20u, 123u));
-  ignore(tint_symbol_14(sb, 20u, 123u));
-  ignore(tint_symbol_15(sb, 20u, 123u));
-  ignore(tint_symbol_16(sb, 20u, 123u));
-  ignore(tint_symbol_17(sb, 20u, 123u));
-  ignore(tint_symbol_18(sb, 20u, 123u));
-  ignore(tint_symbol_19(sb, 20u, 123u));
-  ignore(tint_symbol_20(sb, 20u, 123u));
-  ignore(tint_symbol_21(sb, 20u, 123u, 345u));
+  _ = tint_symbol_12(sb, 20u);
+  _ = tint_symbol_13(sb, 20u, 123u);
+  _ = tint_symbol_14(sb, 20u, 123u);
+  _ = tint_symbol_15(sb, 20u, 123u);
+  _ = tint_symbol_16(sb, 20u, 123u);
+  _ = tint_symbol_17(sb, 20u, 123u);
+  _ = tint_symbol_18(sb, 20u, 123u);
+  _ = tint_symbol_19(sb, 20u, 123u);
+  _ = tint_symbol_20(sb, 20u, 123u);
+  _ = tint_symbol_21(sb, 20u, 123u, 345u);
 }
 )";
 
@@ -1381,27 +1381,27 @@ var<workgroup> w : S;
 [[stage(compute), workgroup_size(1)]]
 fn main() {
   atomicStore(&(w.a), 123);
-  ignore(atomicLoad(&(w.a)));
-  ignore(atomicAdd(&(w.a), 123));
-  ignore(atomicSub(&(w.a), 123));
-  ignore(atomicMax(&(w.a), 123));
-  ignore(atomicMin(&(w.a), 123));
-  ignore(atomicAnd(&(w.a), 123));
-  ignore(atomicOr(&(w.a), 123));
-  ignore(atomicXor(&(w.a), 123));
-  ignore(atomicExchange(&(w.a), 123));
-  ignore(atomicCompareExchangeWeak(&(w.a), 123, 345));
+  _ = atomicLoad(&(w.a));
+  _ = atomicAdd(&(w.a), 123);
+  _ = atomicSub(&(w.a), 123);
+  _ = atomicMax(&(w.a), 123);
+  _ = atomicMin(&(w.a), 123);
+  _ = atomicAnd(&(w.a), 123);
+  _ = atomicOr(&(w.a), 123);
+  _ = atomicXor(&(w.a), 123);
+  _ = atomicExchange(&(w.a), 123);
+  _ = atomicCompareExchangeWeak(&(w.a), 123, 345);
   atomicStore(&(w.b), 123u);
-  ignore(atomicLoad(&(w.b)));
-  ignore(atomicAdd(&(w.b), 123u));
-  ignore(atomicSub(&(w.b), 123u));
-  ignore(atomicMax(&(w.b), 123u));
-  ignore(atomicMin(&(w.b), 123u));
-  ignore(atomicAnd(&(w.b), 123u));
-  ignore(atomicOr(&(w.b), 123u));
-  ignore(atomicXor(&(w.b), 123u));
-  ignore(atomicExchange(&(w.b), 123u));
-  ignore(atomicCompareExchangeWeak(&(w.b), 123u, 345u));
+  _ = atomicLoad(&(w.b));
+  _ = atomicAdd(&(w.b), 123u);
+  _ = atomicSub(&(w.b), 123u);
+  _ = atomicMax(&(w.b), 123u);
+  _ = atomicMin(&(w.b), 123u);
+  _ = atomicAnd(&(w.b), 123u);
+  _ = atomicOr(&(w.b), 123u);
+  _ = atomicXor(&(w.b), 123u);
+  _ = atomicExchange(&(w.b), 123u);
+  _ = atomicCompareExchangeWeak(&(w.b), 123u, 345u);
 }
 )";
 
