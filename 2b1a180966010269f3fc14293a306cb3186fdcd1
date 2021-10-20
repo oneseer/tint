@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d045809_aedb8aa3",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-10-20T00:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a9cec6_8e3299fa",
+      "revId": "2b1a180966010269f3fc14293a306cb3186fdcd1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34541139_5f91f867",
@@ -69,6 +87,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8d9c99_19736700",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-10-20T00:08:07Z",
+      "side": 1,
+      "message": "For entry_points specifically, the code is iterating over it below, but I see your point for the other cases.\n\nThe assignments are mostly there to emulate how we expect the API to be used and exercise that data can actually come out of the API.\n\nRemoving the assignment makes me vaguely uncomfortable, since it gives the compiler the oppertunity to do something smart where the returned value is never actually assigned to something outside the scope of the calling function and thus the sanitizers miss an improper allocation or lifetime issue.\n\nTo fully exercise this, I would probably want to have an inner scope for accessing the API, and have the results copied out to something that lives beyond the lifetime of the inspector object, just to be sure, but that I think would be appropriate for a follow on CL if we wanted that level of checking.",
+      "parentUuid": "34541139_5f91f867",
+      "revId": "2b1a180966010269f3fc14293a306cb3186fdcd1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25715f4d_c2e1cb6a",
@@ -82,6 +118,24 @@
       "writtenOn": "2021-10-19T20:50:27Z",
       "side": 1,
       "message": "Nit: should it be \"uniform storage buffers\"?",
+      "revId": "2b1a180966010269f3fc14293a306cb3186fdcd1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6117b34d_f3e2cfc3",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-10-20T00:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25715f4d_c2e1cb6a",
       "revId": "2b1a180966010269f3fc14293a306cb3186fdcd1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
