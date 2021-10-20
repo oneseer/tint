@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52596824_0a0a7b09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-20T19:24:38Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s great feedback.",
+      "revId": "84408b9b7e928db1ff0237a83506594d50fca458",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f6c9c89_c86e5ab6",
@@ -41,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4720aa9_96a50dd8",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-20T19:24:38Z",
+      "side": 1,
+      "message": "Right.  It should. We can give a better error message this way.",
+      "parentUuid": "3f6c9c89_c86e5ab6",
+      "range": {
+        "startLine": 253,
+        "startChar": 6,
+        "endLine": 253,
+        "endChar": 16
+      },
+      "revId": "84408b9b7e928db1ff0237a83506594d50fca458",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4bbd457_1d260a78",
@@ -54,6 +95,30 @@
       "writtenOn": "2021-10-20T18:15:33Z",
       "side": 1,
       "message": "Should we also add:\n\n\"1.e\" // Need exponent digits",
+      "range": {
+        "startLine": 177,
+        "startChar": 41,
+        "endLine": 177,
+        "endChar": 47
+      },
+      "revId": "84408b9b7e928db1ff0237a83506594d50fca458",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88280b4_4f877f8f",
+        "filename": "src/reader/wgsl/lexer_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-20T19:24:38Z",
+      "side": 1,
+      "message": "ooh, good catch.",
+      "parentUuid": "c4bbd457_1d260a78",
       "range": {
         "startLine": 177,
         "startChar": 41,
