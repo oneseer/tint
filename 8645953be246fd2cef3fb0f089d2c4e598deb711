@@ -22,6 +22,30 @@
       },
       "revId": "8645953be246fd2cef3fb0f089d2c4e598deb711",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8845dd0f_9740d6d8",
+        "filename": "test/loops/continue_in_switch.wgsl.expected.hlsl",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-20T15:56:19Z",
+      "side": 0,
+      "message": "Good spot! Fixed.",
+      "parentUuid": "55cbbec5_482426d9",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 101
+      },
+      "revId": "8645953be246fd2cef3fb0f089d2c4e598deb711",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
