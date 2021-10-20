@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f13a1e3_143fb0fe",
+        "filename": "src/resolver/assignment_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-20T12:55:29Z",
+      "side": 1,
+      "message": "Note: Ignore() is modified to use a phony assignment in the next change. This test passes for both forms.",
+      "range": {
+        "startLine": 341,
+        "startChar": 17,
+        "endLine": 341,
+        "endChar": 23
+      },
+      "revId": "f702a73d744efd9fd681b169aedb8ca60a8a0967",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
