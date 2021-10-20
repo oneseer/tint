@@ -1,0 +1,298 @@
+package main
+
+import (
+	"flag"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strings"
+	// "diff-test-plan/plan"
+)
+
+const (
+	latestPublishedVersion     = "https://www.w3.org/TR/WGSL/"
+	previousVersion            = "https://www.w3.org/TR/2021/WD-WGSL-20211018/"
+	ctsPath                    = "https://github.com/gpuweb/cts/tree/main/src/webgpu/shader"
+	localCtsDirectory          = "/Users/sarahmashay/Desktop/git-clone/cts/src/webgpu/shader"
+	exprimentalCtsDirectoryOld = "/Users/sarahmashay/Desktop/git-clone/cts/src/webgpu/shader/execution/builtin/getDiffOld"
+	exprimentalCtsDirectoryNew = "/Users/sarahmashay/Desktop/git-clone/cts/src/webgpu/shader/execution/builtin/getDiffNew"
+	exprimentalCtsDirectory    = "/Users/sarahmashay/Desktop/git-clone/cts/src/webgpu/shader/execution/builtin/"
+)
+
+func DiffRun() error {
+	output := flag.String("output", "", "output file")
+	oldPath := flag.String("old-path", exprimentalCtsDirectoryOld, "old path")
+	newPath := flag.String("new-path", exprimentalCtsDirectory+"getDiffRemoved", "new path")
+	flag.Parse()
+	// args := flag.Args()
+
+	// if len(args) < 2 {
+	// 	fmt.Println(args)
+	// 	return errors.New("invalid arguments")
+	// }
+
+	added, removed, unchanged, err := RunDiff(*oldPath, *newPath)
+
+	if err != nil {
+		return err
+	}
+
+	result_added := strings.Join(added, "\n")
+	result_removed := strings.Join(removed, "\n")
+	result_unchanged := strings.Join(unchanged, "\n")
+	if *output == "" {
+		fmt.Println("ADDED: ")
+		fmt.Println(result_added)
+		fmt.Println("REMOVED: ")
+		fmt.Println(result_removed)
+		fmt.Println("UNCHANGED: ")
+		fmt.Println(result_unchanged)
+	}
+
+	return nil
+}
+
+func getDiffRuleSlices(a, b *[]Rule) (diff, same []Rule) {
+	mb := make(map[string]struct{}, len(*b))
+	for _, x := range *b {
+		mb[x.Sha] = struct{}{}
+	}
+	for _, x := range *a {
+		if _, found := mb[x.Sha]; !found {
+			diff = append(diff, x)
+		} else {
+			same = append(same, x)
+		}
+	}
+	return diff, same
+}
+
+func getDiffStringSlices(a, b []string) (diff, same []string) {
+	mb := make(map[string]struct{}, len(b))
+	for _, x := range b {
+		mb[x] = struct{}{}
+	}
+	for _, x := range a {
+		if _, found := mb[x]; !found {
+			diff = append(diff, x)
+		} else {
+			same = append(same, x)
+		}
+	}
+	return diff, same
+}
+
+var (
+	reTestName = regexp.MustCompile(`g\.test\(\'(?P<testName>.*)\'\)\n  .uniqueId`)
+	reUniqueId = regexp.MustCompile(`uniqueId\(\'(?P<uniqueId>[0-9a-f]+)\'\)`)
+	reSpecURL  = regexp.MustCompile(`specURL\(\'(?P<specUrl>[https:\/\/www.w3.org\/TR\/].*)\'\)`)
+)
+
+func ReadCTSDir(root string, rules *[]Rule) ([]string, error) {
+	var files []string
+	err := filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
+		files = append(files, path)
+		return nil
+	})
+	if err != nil {
+		panic(err)
+	}
+
+	allIds := []string{}
+	for _, file := range files {
+		foundIds := []string{}
+		foundURLs := []string{}
+		foundTestNames := []string{}
+		if filepath.Ext(file) == ".ts" {
+			buff, err := ioutil.ReadFile(file)
+			if err != nil {
+				return []string{}, err
+			}
+			content := string(buff)
+			idTemplate := "$uniqueId"
+			specURLTemplate := "$specUrl"
+			testNameTemplate := "$testName"
+			for _, submatches := range reUniqueId.FindAllStringSubmatchIndex(content, -1) {
+				id := []byte{}
+				id = reUniqueId.ExpandString(id, idTemplate, content, submatches)
+				foundIds = append(foundIds, string(id))
+				allIds = append(allIds, string(id))
+			}
+			for _, submatches := range reSpecURL.FindAllStringSubmatchIndex(content, -1) {
+				specUrl := []byte{}
+				specUrl = reSpecURL.ExpandString(specUrl, specURLTemplate, content, submatches)
+				foundURLs = append(foundURLs, string(specUrl))
+
+			}
+			for _, submatches := range reTestName.FindAllStringSubmatchIndex(content, -1) {
+				testName := []byte{}
+				testName = reTestName.ExpandString(testName, testNameTemplate, content, submatches)
+				foundTestNames = append(foundTestNames, string(testName))
+			}
+		}
+		if len(foundIds) != len(foundURLs) || len(foundURLs) != len(foundTestNames) {
+			return []string{}, fmt.Errorf("unexpected difference in length of submatches")
+		}
+
+		for i, id := range foundIds {
+			rule := Rule{Sha: string(id), URL: foundURLs[i], TestName: foundTestNames[i], Keyword: file}
+			*rules = append(*rules, rule)
+		}
+
+		fmt.Println(foundIds)
+		fmt.Println(foundURLs)
+		fmt.Println(foundTestNames)
+	}
+
+	return allIds, nil
+}
+
+func getRuleIDs(path string, rules *[]Rule) ([]string, error) {
+	ids := []string{}
+	// path is a cts directory
+	if !strings.Contains(path, "http") {
+		fileInfo, err := os.Stat(path)
+		if err != nil {
+			return []string{}, err
+		}
+
+		if fileInfo.IsDir() {
+			ids, err = ReadCTSDir(path, rules)
+			if err != nil {
+				return []string{}, err
+			}
+			return ids, nil
+		}
+	}
+
+	// path is a spec url or a spec file
+	specRules, err := GetRules([]string{path})
+	if err != nil {
+		return []string{}, err
+	}
+	for _, r := range specRules {
+		ids = append(ids, r.Sha)
+	}
+	return ids, nil
+}
+
+func GetRules(args []string) ([]Rule, error) {
+	// if len(args) == 0 {
+	// 	return []Rule{}, fmt.Errorf("cannot get rules from empty arg")
+	// }
+	// if filepath.Ext(args[0]) == ".ts" {
+	// 	return getCtsIds(args)
+	// } else {
+	// empty maps
+	for t := range testNamesSet {
+		delete(testNamesSet, t)
+	}
+	for s := range sha1sSet {
+		delete(sha1sSet, s)
+	}
+	// Parse spec
+	spec, err := ParseSpec(args)
+	if err != nil {
+		return nil, err
+	}
+
+	parser, err := Parse(spec)
+	if err != nil {
+		return nil, err
+	}
+	return parser.rules, nil
+	// }
+}
+
+func sortRules(rules []Rule) {
+	sort.SliceStable(rules, func(i, j int) bool {
+		str := []string{rules[i].Sha, rules[j].Sha}
+		sort.Strings(str)
+		return str[0] == rules[i].Sha
+	})
+}
+
+func printRules(rules []Rule, title string) {
+	txt, _ := concatRules(rules)
+	separator := "---------------------------------------------------\n"
+	fmt.Println(separator + title + ":\n" + txt)
+}
+
+func RunDiff(old, new string) (added, removed, unchanged []string, err error) {
+	oldRules := []Rule{}
+	oldIDs, err := getRuleIDs(old, &oldRules)
+	if err != nil {
+		return []string{}, []string{}, []string{}, err
+	}
+
+	newRules := []Rule{}
+	newIDs, err := getRuleIDs(new, &newRules)
+	if err != nil {
+		return []string{}, []string{}, []string{}, err
+	}
+
+	sortRules(oldRules)
+	sortRules(newRules)
+	addedRules, _ := getDiffRuleSlices(&oldRules, &newRules)
+	removedRules, unchangedRules := getDiffRuleSlices(&newRules, &oldRules)
+	printRules(unchangedRules, "UNCHANGED RULES")
+	printRules(removedRules, "REMOVED RULES")
+	printRules(addedRules, "ADDED RULES")
+	sort.Strings(oldIDs)
+	sort.Strings(newIDs)
+	added, _ = getDiffStringSlices(newIDs, oldIDs)
+	removed, unchanged = getDiffStringSlices(oldIDs, newIDs)
+	fmt.Println("ID:")
+	fmt.Println(oldIDs)
+	fmt.Println(newIDs)
+	fmt.Println(added)
+	fmt.Println(removed)
+	fmt.Println(unchanged)
+	return added, removed, unchanged, nil
+}
+
+// g.test('testName')
+//   .uniqueId('uniqueId')
+//   .specURL('specURL')
+//   .desc(`desc`)
+//   .params(u => <...>)
+//   .fn(<...>);
+
+// g.test(<name>)
+//   .uniqueId(<unique-id>)
+//   .specURL(<url>)
+//   .desc(<description>)
+//   .params(u => <...>)
+//   .unimplemented();
+
+func GetCtsIds(files []string) ([]string, error) {
+	buff, err := ioutil.ReadFile(files[0])
+	if err != nil {
+		return []string{}, err
+	}
+	content := string(buff)
+	// fmt.Println(content)
+
+	foundIds := []string{}
+	foundURLs := []string{}
+	idTemplate := "$uniqueId"
+	specURLTemplate := "$specUrl"
+	for _, submatches := range reUniqueId.FindAllStringSubmatchIndex(content, -1) {
+		id := []byte{}
+		id = reUniqueId.ExpandString(id, idTemplate, content, submatches)
+		foundIds = append(foundIds, string(id))
+	}
+	for _, submatches := range reSpecURL.FindAllStringSubmatchIndex(content, -1) {
+		specUrl := []byte{}
+		specUrl = reSpecURL.ExpandString(specUrl, specURLTemplate, content, submatches)
+		foundURLs = append(foundURLs, string(specUrl))
+	}
+
+	fmt.Println(foundIds)
+	fmt.Println(foundURLs)
+
+	return foundIds, nil
+}
