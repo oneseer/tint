@@ -16,6 +16,52 @@
       "message": "This has two parts.\nUsing \u0027E\u0027for the exponent is already in the spec.\nAllowing the mantissa not to have a decimal point is not yet in the spec.",
       "revId": "84408b9b7e928db1ff0237a83506594d50fca458",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6c9c89_c86e5ab6",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-10-20T18:15:33Z",
+      "side": 1,
+      "message": "Unlike the hex float code, here we don\u0027t return an error in cases like this. Shouldn\u0027t we?",
+      "range": {
+        "startLine": 253,
+        "startChar": 6,
+        "endLine": 253,
+        "endChar": 16
+      },
+      "revId": "84408b9b7e928db1ff0237a83506594d50fca458",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4bbd457_1d260a78",
+        "filename": "src/reader/wgsl/lexer_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-10-20T18:15:33Z",
+      "side": 1,
+      "message": "Should we also add:\n\n\"1.e\" // Need exponent digits",
+      "range": {
+        "startLine": 177,
+        "startChar": 41,
+        "endLine": 177,
+        "endChar": 47
+      },
+      "revId": "84408b9b7e928db1ff0237a83506594d50fca458",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
