@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "05050b8d_f9115f9d",
+        "filename": "src/resolver/assignment_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-20T19:28:13Z",
+      "side": 1,
+      "message": "This isn\u0027t valid as per the WGSL spec right now, nor is the `_ \u003d ssbo;` case above. The type of the assignment must be constructible|pointer|texture|sampler. Runtime arrays (and structs that contains them) are not constructible.\n\nThe same is true of atomics and structures containing atomics.\n\nThere\u0027s a note in the Phony Assignment section of the spec that says you should use a pointer instead for these cases.",
+      "range": {
+        "startLine": 320,
+        "startChar": 1,
+        "endLine": 320,
+        "endChar": 20
+      },
+      "revId": "f702a73d744efd9fd681b169aedb8ca60a8a0967",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1f13a1e3_143fb0fe",
@@ -19,6 +42,46 @@
         "startChar": 17,
         "endLine": 341,
         "endChar": 23
+      },
+      "revId": "f702a73d744efd9fd681b169aedb8ca60a8a0967",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a30867_27d36133",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4475,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-20T19:28:13Z",
+      "side": 1,
+      "message": "No it can\u0027t, see my comment in assignment_validation_test.cc.",
+      "revId": "f702a73d744efd9fd681b169aedb8ca60a8a0967",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac71503f_bbb3cd4f",
+        "filename": "src/transform/decompose_memory_access.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-20T19:28:13Z",
+      "side": 1,
+      "message": "This shouldn\u0027t happen, as per the missing validation rules that I pointed out above.",
+      "range": {
+        "startLine": 919,
+        "startChar": 69,
+        "endLine": 920,
+        "endChar": 59
       },
       "revId": "f702a73d744efd9fd681b169aedb8ca60a8a0967",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
