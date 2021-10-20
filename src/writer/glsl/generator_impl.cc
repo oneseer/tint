@@ -201,10 +201,14 @@ bool GeneratorImpl::EmitBitcast(std::ostream& out,
 
 bool GeneratorImpl::EmitAssign(const ast::AssignmentStatement* stmt) {
   auto out = line();
-  if (!EmitExpression(out, stmt->lhs)) {
-    return false;
+  if (stmt->lhs->Is<ast::PhonyExpression>()) {
+    out << "(void) ";
+  } else {
+    if (!EmitExpression(out, stmt->lhs)) {
+      return false;
+    }
+    out << " = ";
   }
-  out << " = ";
   if (!EmitExpression(out, stmt->rhs)) {
     return false;
   }

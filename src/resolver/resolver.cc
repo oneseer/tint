@@ -2316,7 +2316,8 @@ bool Resolver::TraverseExpressions(const ast::Expression* root,
     } else if (auto* unary = expr->As<ast::UnaryOpExpression>()) {
       add(unary->expr);
     } else if (expr->IsAnyOf<ast::ScalarConstructorExpression,
-                             ast::IdentifierExpression>()) {
+                             ast::IdentifierExpression,
+                             ast::PhonyExpression>()) {
       // Leaf expression
     } else {
       TINT_ICE(Resolver, diagnostics_)
@@ -2352,6 +2353,8 @@ bool Resolver::Expression(const ast::Expression* root) {
       ok = MemberAccessor(member);
     } else if (auto* unary = expr->As<ast::UnaryOpExpression>()) {
       ok = UnaryOp(unary);
+    } else if (expr->Is<ast::PhonyExpression>()) {
+      ok = true;  // No-op
     } else {
       TINT_ICE(Resolver, diagnostics_)
           << "unhandled expression type: " << expr->TypeInfo().name;
@@ -4462,10 +4465,16 @@ bool Resolver::Assignment(const ast::AssignmentStatement* a) {
   if (!Expression(a->lhs) || !Expression(a->rhs)) {
     return false;
   }
+
   return ValidateAssignment(a);
 }
 
 bool Resolver::ValidateAssignment(const ast::AssignmentStatement* a) {
+  if (a->lhs->Is<ast::PhonyExpression>()) {
+    // https://www.w3.org/TR/WGSL/#phony-assignment-section
+    return true;  // RHS can be anything.
+  }
+
   // https://gpuweb.github.io/gpuweb/wgsl/#assignment-statement
   auto const* lhs_type = TypeOf(a->lhs);
   auto const* rhs_type = TypeOf(a->rhs);

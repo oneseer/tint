@@ -913,6 +913,19 @@ void DecomposeMemoryAccess::Run(CloneContext& ctx, const DataMap&, DataMap&) {
       // Move the LHS access to a store.
       if (auto lhs = state.TakeAccess(assign->lhs)) {
         state.stores.emplace_back(Store{assign, lhs});
+      } else if (assign->lhs->Is<ast::PhonyExpression>()) {
+        // _ = Y
+
+        // If Y is an memory access, don't transform it into a load, as it
+        // may refer to a structure holding a runtime array, which cannot be
+        // loaded. Instead replace Y with the underlying storage / uniform
+        // buffer variable.
+        if (auto access = state.TakeAccess(assign->rhs)) {
+          ctx.Replace(assign->rhs, [=, &ctx] {
+            return ctx.CloneWithoutTransform(access.var->Declaration());
+          });
+        }
+        continue;
       }
     }
 

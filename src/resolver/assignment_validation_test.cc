@@ -293,6 +293,68 @@ TEST_F(ResolverAssignmentValidationTest, AssignNonConstructible_RuntimeArray) {
             "56:78 error: storage type of assignment must be constructible");
 }
 
+TEST_F(ResolverAssignmentValidationTest, AssignToPhony_Pass) {
+  // [[block]]
+  // struct SSBO {
+  //   i:   i32;
+  //   arr: array<i32>;
+  // };
+  // [[block]]
+  // struct UBO {
+  //   i:   i32;
+  // };
+  // [[group(0), binding(0)]] var tex texture_2d;
+  // [[group(0), binding(1)]] var smp sampler;
+  // [[group(0), binding(2)]] var<uniform> ubo : UBO;
+  // [[group(0), binding(3)]] var<storage, read_write> ssbo : SSBO;
+  // var<workgroup> wg : array<f32, 10>
+  // fn f() {
+  //   _ = 1;
+  //   _ = 2u;
+  //   _ = 3.0;
+  //   _ = vec2<bool>();
+  //   _ = tex;
+  //   _ = smp;
+  //   _ = ssbo;
+  //   _ = ssbo.i;
+  //   _ = ssbo.arr;
+  //   _ = ubo;
+  //   _ = ubo.i;
+  //   _ = wg;
+  //   _ = wg[3];
+  // }
+  auto* ssbo = Structure("SSBO",
+                         {
+                             Member("i", ty.i32()),
+                             Member("arr", ty.array<i32>()),
+                         },
+                         {StructBlock()});
+  auto* ubo = Structure("UBO", {Member("i", ty.i32())}, {StructBlock()});
+  Global("tex", ty.sampled_texture(ast::TextureDimension::k2d, ty.f32()),
+         GroupAndBinding(0, 0));
+  Global("smp", ty.sampler(ast::SamplerKind::kSampler), GroupAndBinding(0, 1));
+  Global("ubo", ty.Of(ubo), ast::StorageClass::kUniform, GroupAndBinding(0, 2));
+  Global("ssbo", ty.Of(ssbo), ast::StorageClass::kStorage,
+         GroupAndBinding(0, 3));
+  Global("wg", ty.array<f32, 10>(), ast::StorageClass::kWorkgroup);
+
+  WrapInFunction(Ignore(1),                              //
+                 Ignore(2),                              //
+                 Ignore(3),                              //
+                 Ignore(vec2<bool>()),                   //
+                 Ignore("tex"),                          //
+                 Ignore("smp"),                          //
+                 Ignore("ssbo"),                         //
+                 Ignore(MemberAccessor("ssbo", "i")),    //
+                 Ignore(MemberAccessor("ssbo", "arr")),  //
+                 Ignore("ubo"),                          //
+                 Ignore(MemberAccessor("ubo", "i")),     //
+                 Ignore("wg"),                           //
+                 Ignore(IndexAccessor("wg", 3)));
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
 }  // namespace
 }  // namespace resolver
 }  // namespace tint

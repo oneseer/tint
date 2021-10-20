@@ -1412,6 +1412,85 @@ fn main() {
   EXPECT_EQ(expect, str(got));
 }
 
+TEST_F(DecomposeMemoryAccessTest, PhonyAssignment) {
+  auto* src = R"(
+[[block]]
+struct S {
+  i : i32;
+  arr : array<u32>;
+};
+
+[[group(0), binding(0)]] var<storage, read_write> s : S;
+
+[[stage(compute), workgroup_size(1)]]
+fn main() {
+  _ = s;
+  _ = s.i;
+  _ = s.arr;
+}
+)";
+
+  auto* expect = R"(
+[[block]]
+struct S {
+  i : i32;
+  arr : array<u32>;
+};
+
+[[group(0), binding(0)]] var<storage, read_write> s : S;
+
+[[stage(compute), workgroup_size(1)]]
+fn main() {
+  _ = s;
+  _ = s;
+  _ = s;
+}
+)";
+
+  auto got = Run<DecomposeMemoryAccess>(src);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(DecomposeMemoryAccessTest, Ignore) {  // [DEPRECATED]
+  auto* src = R"(
+[[block]]
+struct S {
+  i : i32;
+  arr : array<u32>;
+};
+
+[[group(0), binding(0)]] var<storage, read_write> s : S;
+
+[[stage(compute), workgroup_size(1)]]
+fn main() {
+  ignore(s);
+  ignore(s.i);
+  ignore(s.arr);
+}
+)";
+
+  auto* expect = R"(
+[[block]]
+struct S {
+  i : i32;
+  arr : array<u32>;
+};
+
+[[group(0), binding(0)]] var<storage, read_write> s : S;
+
+[[stage(compute), workgroup_size(1)]]
+fn main() {
+  ignore(s);
+  ignore(s);
+  ignore(s);
+}
+)";
+
+  auto got = Run<DecomposeMemoryAccess>(src);
+
+  EXPECT_EQ(expect, str(got));
+}
 }  // namespace
 }  // namespace transform
 }  // namespace tint
