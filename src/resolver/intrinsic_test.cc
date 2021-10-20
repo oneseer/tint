@@ -1943,9 +1943,10 @@ TEST_P(ResolverIntrinsicTest_Texture, Call) {
   param.BuildSamplerVariable(this);
 
   auto* call = Call(param.function, param.args(this));
-  auto* stmt = ast::intrinsic::test::ReturnsVoid(param.overload)
-                   ? create<ast::CallStatement>(call)
-                   : Ignore(call);
+  auto* stmt =
+      ast::intrinsic::test::ReturnsVoid(param.overload)
+          ? static_cast<const ast::Statement*>(create<ast::CallStatement>(call))
+          : static_cast<const ast::Statement*>(Ignore(call));
   Func("func", {}, ty.void_(), {stmt}, {Stage(ast::PipelineStage::kFragment)});
 
   ASSERT_TRUE(r()->Resolve()) << r()->error();

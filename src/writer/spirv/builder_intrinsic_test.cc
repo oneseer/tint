@@ -1486,27 +1486,27 @@ TEST_F(IntrinsicBuilderTest, Call_Modf) {
   ASSERT_TRUE(b.Build()) << b.error();
   auto got = DumpBuilder(b);
   auto* expect = R"(OpCapability Shader
-%10 = OpExtInstImport "GLSL.std.450"
+%9 = OpExtInstImport "GLSL.std.450"
 OpMemoryModel Logical GLSL450
 OpEntryPoint Fragment %3 "a_func"
 OpExecutionMode %3 OriginUpperLeft
 OpName %3 "a_func"
-OpName %7 "_modf_result_vec2"
-OpMemberName %7 0 "fract"
-OpMemberName %7 1 "whole"
-OpMemberDecorate %7 0 Offset 0
-OpMemberDecorate %7 1 Offset 8
+OpName %6 "_modf_result_vec2"
+OpMemberName %6 0 "fract"
+OpMemberName %6 1 "whole"
+OpMemberDecorate %6 0 Offset 0
+OpMemberDecorate %6 1 Offset 8
 %2 = OpTypeVoid
 %1 = OpTypeFunction %2
-%9 = OpTypeFloat 32
-%8 = OpTypeVector %9 2
-%7 = OpTypeStruct %8 %8
-%11 = OpConstant %9 1
-%12 = OpConstant %9 2
-%13 = OpConstantComposite %8 %11 %12
+%8 = OpTypeFloat 32
+%7 = OpTypeVector %8 2
+%6 = OpTypeStruct %7 %7
+%10 = OpConstant %8 1
+%11 = OpConstant %8 2
+%12 = OpConstantComposite %7 %10 %11
 %3 = OpFunction %2 None %1
 %4 = OpLabel
-%6 = OpExtInst %7 %10 ModfStruct %13
+%5 = OpExtInst %6 %9 ModfStruct %12
 OpReturn
 OpFunctionEnd
 )";
@@ -1525,29 +1525,29 @@ TEST_F(IntrinsicBuilderTest, Call_Frexp) {
   ASSERT_TRUE(b.Build()) << b.error();
   auto got = DumpBuilder(b);
   auto* expect = R"(OpCapability Shader
-%12 = OpExtInstImport "GLSL.std.450"
+%11 = OpExtInstImport "GLSL.std.450"
 OpMemoryModel Logical GLSL450
 OpEntryPoint Fragment %3 "a_func"
 OpExecutionMode %3 OriginUpperLeft
 OpName %3 "a_func"
-OpName %7 "_frexp_result_vec2"
-OpMemberName %7 0 "sig"
-OpMemberName %7 1 "exp"
-OpMemberDecorate %7 0 Offset 0
-OpMemberDecorate %7 1 Offset 8
+OpName %6 "_frexp_result_vec2"
+OpMemberName %6 0 "sig"
+OpMemberName %6 1 "exp"
+OpMemberDecorate %6 0 Offset 0
+OpMemberDecorate %6 1 Offset 8
 %2 = OpTypeVoid
 %1 = OpTypeFunction %2
-%9 = OpTypeFloat 32
-%8 = OpTypeVector %9 2
-%11 = OpTypeInt 32 1
-%10 = OpTypeVector %11 2
-%7 = OpTypeStruct %8 %10
-%13 = OpConstant %9 1
-%14 = OpConstant %9 2
-%15 = OpConstantComposite %8 %13 %14
+%8 = OpTypeFloat 32
+%7 = OpTypeVector %8 2
+%10 = OpTypeInt 32 1
+%9 = OpTypeVector %10 2
+%6 = OpTypeStruct %7 %9
+%12 = OpConstant %8 1
+%13 = OpConstant %8 2
+%14 = OpConstantComposite %7 %12 %13
 %3 = OpFunction %2 None %1
 %4 = OpLabel
-%6 = OpExtInst %7 %12 FrexpStruct %15
+%5 = OpExtInst %6 %11 FrexpStruct %14
 OpReturn
 OpFunctionEnd
 )";
@@ -1661,12 +1661,12 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength) {
 %1 = OpVariable %2 StorageBuffer
 %7 = OpTypeVoid
 %6 = OpTypeFunction %7
-%12 = OpTypeInt 32 0
+%11 = OpTypeInt 32 0
 )";
   auto got_types = DumpInstructions(b.types());
   EXPECT_EQ(expected_types, got_types);
 
-  auto* expected_instructions = R"(%11 = OpArrayLength %12 %1 0
+  auto* expected_instructions = R"(%10 = OpArrayLength %11 %1 0
 )";
   auto got_instructions = DumpInstructions(b.functions()[0].instructions());
   EXPECT_EQ(expected_instructions, got_instructions);
@@ -1710,12 +1710,12 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength_OtherMembersInStruct) {
 %1 = OpVariable %2 StorageBuffer
 %7 = OpTypeVoid
 %6 = OpTypeFunction %7
-%12 = OpTypeInt 32 0
+%11 = OpTypeInt 32 0
 )";
   auto got_types = DumpInstructions(b.types());
   EXPECT_EQ(expected_types, got_types);
 
-  auto* expected_instructions = R"(%11 = OpArrayLength %12 %1 1
+  auto* expected_instructions = R"(%10 = OpArrayLength %11 %1 1
 )";
   auto got_instructions = DumpInstructions(b.functions()[0].instructions());
   EXPECT_EQ(expected_instructions, got_instructions);
@@ -1759,12 +1759,12 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength_ViaLets) {
 %1 = OpVariable %2 StorageBuffer
 %7 = OpTypeVoid
 %6 = OpTypeFunction %7
-%12 = OpTypeInt 32 0
+%11 = OpTypeInt 32 0
 )";
   auto got_types = DumpInstructions(b.types());
   EXPECT_EQ(expected_types, got_types);
 
-  auto* expected_instructions = R"(%11 = OpArrayLength %12 %1 0
+  auto* expected_instructions = R"(%10 = OpArrayLength %11 %1 0
 )";
   auto got_instructions = DumpInstructions(b.functions()[0].instructions());
   EXPECT_EQ(expected_instructions, got_instructions);
@@ -1821,12 +1821,12 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength_ViaLets_WithPtrNoise) {
 %1 = OpVariable %2 StorageBuffer
 %7 = OpTypeVoid
 %6 = OpTypeFunction %7
-%12 = OpTypeInt 32 0
+%11 = OpTypeInt 32 0
 )";
   auto got_types = DumpInstructions(b.types());
   EXPECT_EQ(expected_types, got_types);
 
-  auto* expected_instructions = R"(%11 = OpArrayLength %12 %1 0
+  auto* expected_instructions = R"(%10 = OpArrayLength %11 %1 0
 )";
   auto got_instructions = DumpInstructions(b.functions()[0].instructions());
   EXPECT_EQ(expected_instructions, got_instructions);
