@@ -210,43 +210,55 @@ Token Lexer::try_float() {
   auto end = pos_;
 
   auto source = begin_source();
+  bool has_mantissa_digits = false;
 
   if (matches(end, "-")) {
     end++;
   }
   while (end < len_ && is_digit(content_->data[end])) {
+    has_mantissa_digits = true;
     end++;
   }
 
-  if (end >= len_ || !matches(end, ".")) {
-    return {};
+  bool has_point = false;
+  if (end < len_ && matches(end, ".")) {
+    has_point = true;
+    end++;
   }
-  end++;
 
   while (end < len_ && is_digit(content_->data[end])) {
+    has_mantissa_digits = true;
     end++;
+  }
+
+  if (!has_mantissa_digits) {
+    return {};
   }
 
   // Parse the exponent if one exists
-  if (end < len_ && matches(end, "e")) {
+  bool has_exponent = false;
+  if (end < len_ && (matches(end, "e") || matches(end, "E"))) {
     end++;
     if (end < len_ && (matches(end, "+") || matches(end, "-"))) {
       end++;
     }
 
-    auto exp_start = end;
     while (end < len_ && isdigit(content_->data[end])) {
+      has_exponent = true;
       end++;
     }
 
-    // Must have an exponent
-    if (exp_start == end)
+    // If an 'e' or 'E' was present, then the number part must also be present.
+    if (!has_exponent)
       return {};
   }
 
-  auto str = content_->data.substr(start, end - start);
-  if (str == "." || str == "-.")
+  if (!has_point && !has_exponent) {
+    // If it only has digits then it's an integer.
     return {};
+  }
+
+  const auto str = content_->data.substr(start, end - start);
 
   pos_ = end;
   location_.column += (end - start);
