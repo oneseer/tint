@@ -35,6 +35,40 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2909d16_0b9a45d5",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-21T23:04:50Z",
+      "side": 1,
+      "message": "Should be added to `test/BUILD.gn` as well.",
+      "revId": "285b0256a497f5dc181e4b2b0248abb087aee286",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50963084_72131965",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4413,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-21T23:04:50Z",
+      "side": 1,
+      "message": "Nit: We use \"constructible\" instead of \"constructable\" in the spec.",
+      "revId": "285b0256a497f5dc181e4b2b0248abb087aee286",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ac133fa5_4ff72186",
