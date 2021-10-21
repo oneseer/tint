@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1da9a9e_bab44adc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-21T17:15:56Z",
+      "side": 1,
+      "message": "So I\u0027ve significantly reworked this. There\u0027s a new transform that will strip out phony assignments, while preserving the side-effects (function call expressions).\n\nThis means that the backends do not even see the phony assignments. I\u0027m 95% certain this is fine.",
+      "revId": "5c1444760eaf15700215632e1b9798548928bf9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7a77f1_c86e62c8",
+        "filename": "src/transform/remove_phonies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-21T17:15:56Z",
+      "side": 1,
+      "message": "Note: this is likely reachable by placing a phony assignment inside a for-loop.\nI\u0027m going to investigate this, but would appreciate feedback on the change in the meantime.",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "5c1444760eaf15700215632e1b9798548928bf9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
