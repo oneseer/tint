@@ -129,6 +129,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c4a1bb_e27d675d",
+        "filename": "src/transform/decompose_memory_access.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-21T17:13:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac71503f_bbb3cd4f",
+      "range": {
+        "startLine": 919,
+        "startChar": 69,
+        "endLine": 920,
+        "endChar": 59
+      },
+      "revId": "f702a73d744efd9fd681b169aedb8ca60a8a0967",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25f61179_03473f02",
@@ -152,6 +176,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c30c58f_9ab46d22",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-21T17:13:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25f61179_03473f02",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 21
+      },
+      "revId": "f702a73d744efd9fd681b169aedb8ca60a8a0967",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c6331e3_9ab14aa1",
@@ -165,6 +213,24 @@
       "writtenOn": "2021-10-20T18:44:53Z",
       "side": 1,
       "message": "What happens if you have\n\n  _ \u003d s.arr[foo(15)];\n  \nThe function call to foo(15) should still occur, and not be swept away by the decompose-memory-access transform.",
+      "revId": "f702a73d744efd9fd681b169aedb8ca60a8a0967",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "308baab2_369770ed",
+        "filename": "test/statements/assign/phony/runtime_array.wgsl",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-21T17:13:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c6331e3_9ab14aa1",
       "revId": "f702a73d744efd9fd681b169aedb8ca60a8a0967",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
