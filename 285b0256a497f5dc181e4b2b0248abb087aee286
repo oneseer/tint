@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d9e2fd_99f779cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-21T22:46:00Z",
+      "side": 1,
+      "message": "This is beautiful.",
+      "revId": "285b0256a497f5dc181e4b2b0248abb087aee286",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac133fa5_4ff72186",
+        "filename": "src/transform/remove_phonies.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-21T22:46:00Z",
+      "side": 1,
+      "message": "This is really smart and tidy.",
+      "revId": "285b0256a497f5dc181e4b2b0248abb087aee286",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

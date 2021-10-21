@@ -87,6 +87,30 @@
       },
       "revId": "5c1444760eaf15700215632e1b9798548928bf9c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "903ac15f_15eaf5c3",
+        "filename": "src/transform/remove_phonies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-10-21T22:46:00Z",
+      "side": 1,
+      "message": "You see.  \u0027for\u0027 loops are complicated.  :-)",
+      "parentUuid": "11f48181_a3da020e",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "5c1444760eaf15700215632e1b9798548928bf9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
