@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e9f88483_df08c83e",
+        "filename": "src/resolver/assignment_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-21T17:09:42Z",
+      "side": 1,
+      "message": "Thanks. I had somehow convinced myself that we agreed the RHS could be anything, and my eyes were blind when checking the spec. Done.",
+      "parentUuid": "05050b8d_f9115f9d",
+      "range": {
+        "startLine": 320,
+        "startChar": 1,
+        "endLine": 320,
+        "endChar": 20
+      },
+      "revId": "f702a73d744efd9fd681b169aedb8ca60a8a0967",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1f13a1e3_143fb0fe",
         "filename": "src/resolver/assignment_validation_test.cc",
         "patchSetId": 1
@@ -60,6 +84,24 @@
       "writtenOn": "2021-10-20T19:28:13Z",
       "side": 1,
       "message": "No it can\u0027t, see my comment in assignment_validation_test.cc.",
+      "revId": "f702a73d744efd9fd681b169aedb8ca60a8a0967",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00870fb0_0e08d654",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4475,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-21T17:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54a30867_27d36133",
       "revId": "f702a73d744efd9fd681b169aedb8ca60a8a0967",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
