@@ -1,0 +1,33 @@
+SKIP: FAILED
+
+#version 310 es
+precision mediump float;
+
+struct S {
+  uint field0;
+  uint field1[0];
+};
+
+S myvar;
+
+void main_1() {
+  myvar.field1[1u] = 0u;
+  return;
+}
+
+void tint_symbol() {
+  main_1();
+  return;
+}
+void main() {
+  tint_symbol();
+}
+
+
+Error parsing GLSL shader:
+ERROR: 0:6: '' : array size must be a positive integer
+ERROR: 0:6: '' : compilation terminated 
+ERROR: 2 compilation errors.  No code generated.
+
+
+

@@ -1,0 +1,70 @@
+SKIP: FAILED
+
+#version 310 es
+precision mediump float;
+
+vec4 tint_symbol = vec4(0.0f, 0.0f, 0.0f, 0.0f);
+vec4 x_GLF_color = vec4(0.0f, 0.0f, 0.0f, 0.0f);
+
+vec3 f_mf22_(inout mat2 m) {
+  while (true) {
+    return vec3(1.0f, 1.0f, 1.0f);
+  }
+  return vec3(0.0f, 0.0f, 0.0f);
+}
+
+void main_1() {
+  mat2 param = mat2(0.0f, 0.0f, 0.0f, 0.0f);
+  mat2 x_38_phi = mat2(0.0f, 0.0f, 0.0f, 0.0f);
+  float x_34 = tint_symbol.x;
+  x_38_phi = mat2(vec2(0.0f, 0.0f), vec2(0.0f, 0.0f));
+  if ((x_34 >= 0.0f)) {
+    x_38_phi = mat2(vec2(1.0f, 0.0f), vec2(0.0f, 1.0f));
+  }
+  mat2 x_38 = x_38_phi;
+  param = (x_38 * x_38);
+  vec3 x_40 = f_mf22_(param);
+  x_GLF_color = vec4(1.0f, 0.0f, 0.0f, 1.0f);
+  return;
+}
+
+struct main_out {
+  vec4 x_GLF_color_1;
+};
+struct tint_symbol_3 {
+  vec4 gl_FragCoord_param;
+};
+struct tint_symbol_4 {
+  vec4 x_GLF_color_1;
+};
+
+main_out tint_symbol_1_inner(vec4 gl_FragCoord_param) {
+  tint_symbol = gl_FragCoord_param;
+  main_1();
+  main_out tint_symbol_5 = main_out(x_GLF_color);
+  return tint_symbol_5;
+}
+
+tint_symbol_4 tint_symbol_1(tint_symbol_3 tint_symbol_2) {
+  main_out inner_result = tint_symbol_1_inner(tint_symbol_2.gl_FragCoord_param);
+  tint_symbol_4 wrapper_result = tint_symbol_4(vec4(0.0f, 0.0f, 0.0f, 0.0f));
+  wrapper_result.x_GLF_color_1 = inner_result.x_GLF_color_1;
+  return wrapper_result;
+}
+out vec4 x_GLF_color_1;
+void main() {
+  tint_symbol_3 inputs;
+  inputs.gl_FragCoord_param = gl_Position;
+  tint_symbol_4 outputs;
+  outputs = tint_symbol_1(inputs);
+  x_GLF_color_1 = outputs.x_GLF_color_1;
+}
+
+
+Error parsing GLSL shader:
+ERROR: 0:39: 'gl_FragCoord_param' : identifiers starting with "gl_" are reserved 
+ERROR: 0:39: '' : compilation terminated 
+ERROR: 2 compilation errors.  No code generated.
+
+
+
