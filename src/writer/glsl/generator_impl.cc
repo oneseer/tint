@@ -130,8 +130,11 @@ bool GeneratorImpl::Generate() {
         return false;
       }
     } else if (auto* str = decl->As<ast::Struct>()) {
-      if (!EmitStructType(current_buffer_, builder_.Sem().Get(str))) {
-        return false;
+      auto* ty = builder_.Sem().Get(str);
+      if (!str->IsBlockDecorated()) {
+        if (!EmitStructType(current_buffer_, ty)) {
+          return false;
+        }
       }
     } else if (auto* func = decl->As<ast::Function>()) {
       if (func->IsEntryPoint()) {
@@ -1460,23 +1463,9 @@ bool GeneratorImpl::EmitFunction(ast::Function* func) {
   {
     auto out = line();
     auto name = builder_.Symbols().NameFor(func->symbol);
-    // If the function returns an array, then we need to declare a typedef for
-    // this.
-    if (sem->ReturnType()->Is<sem::Array>()) {
-      auto typedef_name = UniqueIdentifier(name + "_ret");
-      auto pre = line();
-      pre << "typedef ";
-      if (!EmitTypeAndName(pre, sem->ReturnType(), ast::StorageClass::kNone,
-                           ast::Access::kReadWrite, typedef_name)) {
-        return false;
-      }
-      pre << ";";
-      out << typedef_name;
-    } else {
-      if (!EmitType(out, sem->ReturnType(), ast::StorageClass::kNone,
-                    ast::Access::kReadWrite, "")) {
-        return false;
-      }
+    if (!EmitType(out, sem->ReturnType(), ast::StorageClass::kNone,
+                  ast::Access::kReadWrite, "")) {
+      return false;
     }
 
     out << " " << name << "(";
@@ -1553,12 +1542,19 @@ bool GeneratorImpl::EmitGlobalVariable(ast::Variable* global) {
 bool GeneratorImpl::EmitUniformVariable(const sem::Variable* var) {
   auto* decl = var->Declaration();
   auto* type = var->Type()->UnwrapRef();
-  auto out = line();
-  if (!EmitTypeAndName(out, type, ast::StorageClass::kUniform, var->Access(),
-                       builder_.Symbols().NameFor(decl->symbol))) {
+  auto* str = type->As<sem::Struct>();
+  if (!str) {
+    TINT_ICE(Writer, builder_.Diagnostics())
+        << "storage variable must be of struct type";
     return false;
   }
-  out << ";";
+  ast::VariableBindingPoint bp = decl->BindingPoint();
+  line() << "layout (set = " << bp.group->value
+         << ", binding = " << bp.binding->value << ") uniform "
+         << StructName(str) << " {";
+  EmitStructMembers(current_buffer_, str);
+  auto name = builder_.Symbols().NameFor(decl->symbol);
+  line() << "} " << name << ";";
 
   return true;
 }
@@ -1566,14 +1562,19 @@ bool GeneratorImpl::EmitUniformVariable(const sem::Variable* var) {
 bool GeneratorImpl::EmitStorageVariable(const sem::Variable* var) {
   auto* decl = var->Declaration();
   auto* type = var->Type()->UnwrapRef();
-  auto out = line();
-  if (!EmitTypeAndName(out, type, ast::StorageClass::kStorage, var->Access(),
-                       builder_.Symbols().NameFor(decl->symbol))) {
+  auto* str = type->As<sem::Struct>();
+  if (!str) {
+    TINT_ICE(Writer, builder_.Diagnostics())
+        << "storage variable must be of struct type";
     return false;
   }
-
-  out << ";";
-
+  ast::VariableBindingPoint bp = decl->BindingPoint();
+  line() << "layout (set = " << bp.group->value
+         << ", binding = " << bp.binding->value << ") buffer "
+         << StructName(str) << " {";
+  EmitStructMembers(current_buffer_, str);
+  auto name = builder_.Symbols().NameFor(decl->symbol);
+  line() << "} " << name << ";";
   return true;
 }
 
@@ -2303,7 +2304,11 @@ bool GeneratorImpl::EmitType(std::ostream& out,
       }
     }
     for (uint32_t size : sizes) {
-      out << "[" << size << "]";
+      if (size > 0) {
+        out << "[" << size << "]";
+      } else {
+        out << "[]";
+      }
     }
   } else if (type->Is<sem::Bool>()) {
     out << "bool";
@@ -2444,42 +2449,44 @@ bool GeneratorImpl::EmitTypeAndName(std::ostream& out,
 bool GeneratorImpl::EmitStructType(TextBuffer* b, const sem::Struct* str) {
   auto storage_class_uses = str->StorageClassUsage();
   line(b) << "struct " << StructName(str) << " {";
-  {
-    ScopedIndent si(b);
-    for (auto* mem : str->Members()) {
-      auto name = builder_.Symbols().NameFor(mem->Name());
+  EmitStructMembers(b, str);
+  line(b) << "};";
 
-      auto* ty = mem->Type();
+  return true;
+}
 
-      auto out = line(b);
+bool GeneratorImpl::EmitStructMembers(TextBuffer* b, const sem::Struct* str) {
+  ScopedIndent si(b);
+  for (auto* mem : str->Members()) {
+    auto name = builder_.Symbols().NameFor(mem->Name());
 
-      std::string pre, post;
+    auto* ty = mem->Type();
 
-      if (auto* decl = mem->Declaration()) {
-        for (auto* deco : decl->decorations) {
-          if (auto* interpolate = deco->As<ast::InterpolateDecoration>()) {
-            auto mod = interpolation_to_modifiers(interpolate->type,
-                                                  interpolate->sampling);
-            if (mod.empty()) {
-              diagnostics_.add_error(diag::System::Writer,
-                                     "unsupported interpolation");
-              return false;
-            }
+    auto out = line(b);
+
+    std::string pre, post;
+
+    if (auto* decl = mem->Declaration()) {
+      for (auto* deco : decl->decorations) {
+        if (auto* interpolate = deco->As<ast::InterpolateDecoration>()) {
+          auto mod = interpolation_to_modifiers(interpolate->type,
+                                                interpolate->sampling);
+          if (mod.empty()) {
+            diagnostics_.add_error(diag::System::Writer,
+                                   "unsupported interpolation");
+            return false;
           }
         }
       }
-
-      out << pre;
-      if (!EmitTypeAndName(out, ty, ast::StorageClass::kNone,
-                           ast::Access::kReadWrite, name)) {
-        return false;
-      }
-      out << post << ";";
     }
+
+    out << pre;
+    if (!EmitTypeAndName(out, ty, ast::StorageClass::kNone,
+                         ast::Access::kReadWrite, name)) {
+      return false;
+    }
+    out << post << ";";
   }
-
-  line(b) << "};";
-
   return true;
 }
 
