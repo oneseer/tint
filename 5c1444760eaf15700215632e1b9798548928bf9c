@@ -39,6 +39,30 @@
       },
       "revId": "5c1444760eaf15700215632e1b9798548928bf9c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648d7e3f_402bc8b4",
+        "filename": "src/transform/remove_phonies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-21T17:49:49Z",
+      "side": 1,
+      "message": "Yup, these are problematic:\n\n  for (_ \u003d x(); ;) {}\n  for (; ; _ \u003d x()) {}",
+      "parentUuid": "4d7a77f1_c86e62c8",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "5c1444760eaf15700215632e1b9798548928bf9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
