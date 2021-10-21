@@ -16,6 +16,29 @@
       "message": "Ben: PTAL. Thanks!",
       "revId": "2a87b0a9c1dfa3e5d694630267b149de4b94d020",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f82ade47_00794dcb",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-21T18:15:04Z",
+      "side": 1,
+      "message": "FYI: The WG is discussing removing this restriction, and removing the [[block]] annotation.",
+      "range": {
+        "startLine": 1560,
+        "startChar": 0,
+        "endLine": 1561,
+        "endChar": 53
+      },
+      "revId": "2a87b0a9c1dfa3e5d694630267b149de4b94d020",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
