@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb1d180d_2ee5c47f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-21T15:56:45Z",
+      "side": 1,
+      "message": "Maybe include that the warnings are temporary, and that these are going to become errors.",
+      "revId": "438a18bbd2ac38063225381afdf5a7766e584239",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07bdc912_a8a65d74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-21T15:56:45Z",
+      "side": 1,
+      "message": "Please can you add a note to docs/origin-trial-changes.md ?",
+      "revId": "438a18bbd2ac38063225381afdf5a7766e584239",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
