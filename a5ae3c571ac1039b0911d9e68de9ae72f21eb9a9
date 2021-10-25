@@ -39,6 +39,30 @@
       },
       "revId": "a5ae3c571ac1039b0911d9e68de9ae72f21eb9a9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d5e643_e1497c01",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-10-25T17:31:53Z",
+      "side": 1,
+      "message": "Ack, will switch.\n\nNot as far as I can tell. It could be used in GL calls for introspection, but that isn\u0027t done in Dawn, presumably because we have explicit set \u0026 binding decorations.",
+      "parentUuid": "288ae467_9b73fe51",
+      "range": {
+        "startLine": 1556,
+        "startChar": 13,
+        "endLine": 1556,
+        "endChar": 36
+      },
+      "revId": "a5ae3c571ac1039b0911d9e68de9ae72f21eb9a9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
