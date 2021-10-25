@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75304782_52f32fec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-25T19:35:32Z",
+      "side": 1,
+      "message": "LGTM with nit.",
+      "revId": "8f7f6153bba91e952f4492d73ff3810274917a0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611c1a01_92ba5a78",
+        "filename": "src/reader/spirv/function_composite_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-25T19:35:32Z",
+      "side": 1,
+      "message": "Nit: Remove debug spam.",
+      "range": {
+        "startLine": 850,
+        "startChar": 2,
+        "endLine": 850,
+        "endChar": 37
+      },
+      "revId": "8f7f6153bba91e952f4492d73ff3810274917a0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
