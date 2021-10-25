@@ -1553,9 +1553,10 @@ bool GeneratorImpl::EmitUniformVariable(const sem::Variable* var) {
     return false;
   }
   ast::VariableBindingPoint bp = decl->BindingPoint();
+  Symbol s = builder_.Symbols().New(StructName(str));
   line() << "layout (set = " << bp.group->value
          << ", binding = " << bp.binding->value << ") uniform "
-         << StructName(str) << " {";
+         << builder_.Symbols().NameFor(s) << " {";
   EmitStructMembers(current_buffer_, str);
   auto name = builder_.Symbols().NameFor(decl->symbol);
   line() << "} " << name << ";";
@@ -1573,9 +1574,10 @@ bool GeneratorImpl::EmitStorageVariable(const sem::Variable* var) {
     return false;
   }
   ast::VariableBindingPoint bp = decl->BindingPoint();
+  Symbol s = builder_.Symbols().New(StructName(str));
   line() << "layout (set = " << bp.group->value
          << ", binding = " << bp.binding->value << ") buffer "
-         << StructName(str) << " {";
+         << builder_.Symbols().NameFor(s) << " {";
   EmitStructMembers(current_buffer_, str);
   auto name = builder_.Symbols().NameFor(decl->symbol);
   line() << "} " << name << ";";
