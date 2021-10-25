@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada375df_58ef1280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-25T09:00:19Z",
+      "side": 1,
+      "message": "Brilliant stuff. Two nits.",
+      "revId": "a1a549a570daca70696218f8af06d9165f004a5d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2957d8_40c7ba9e",
+        "filename": "src/transform/vectorize_scalar_matrix_constructors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-25T09:00:19Z",
+      "side": 1,
+      "message": "nit: it is generally safer to use:\n ReplaceAll([\u0026](const ast::TypeConstructorExpression* constructor) { ... });",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 67
+      },
+      "revId": "a1a549a570daca70696218f8af06d9165f004a5d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2779d2_41655815",
+        "filename": "src/transform/vectorize_scalar_matrix_constructors_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-25T09:00:19Z",
+      "side": 1,
+      "message": "übernit: you might want to consider using the new utils::ReplaceAll() utility in utils/string.h.\n\nThat would let you use placeholder tokens (\u0027$mat_type\u0027, \u0027$columns\u0027), which makes the template a bit more readable.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 3
+      },
+      "revId": "a1a549a570daca70696218f8af06d9165f004a5d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
