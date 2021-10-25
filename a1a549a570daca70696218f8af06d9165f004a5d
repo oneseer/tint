@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "349f0e6b_cad14aee",
+        "filename": "src/transform/vectorize_scalar_matrix_constructors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-25T16:12:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2957d8_40c7ba9e",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 67
+      },
+      "revId": "a1a549a570daca70696218f8af06d9165f004a5d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab2779d2_41655815",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-25T09:00:19Z",
       "side": 1,
       "message": "übernit: you might want to consider using the new utils::ReplaceAll() utility in utils/string.h.\n\nThat would let you use placeholder tokens (\u0027$mat_type\u0027, \u0027$columns\u0027), which makes the template a bit more readable.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 3
+      },
+      "revId": "a1a549a570daca70696218f8af06d9165f004a5d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f569b7b_114861cb",
+        "filename": "src/transform/vectorize_scalar_matrix_constructors_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-25T16:12:42Z",
+      "side": 1,
+      "message": "Done.\nMuch nicer, thanks.",
+      "parentUuid": "ab2779d2_41655815",
       "range": {
         "startLine": 90,
         "startChar": 0,
