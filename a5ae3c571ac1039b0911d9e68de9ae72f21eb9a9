@@ -16,6 +16,29 @@
       "message": "Ben: PTAL. Thanks!",
       "revId": "a5ae3c571ac1039b0911d9e68de9ae72f21eb9a9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "288ae467_9b73fe51",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-25T16:57:48Z",
+      "side": 1,
+      "message": "To generate a unique identifier at the writer level, use: UniqueIdentifier(StructName(str)).\n\nTo confirm: the name here isn\u0027t actually referred to anywhere else?",
+      "range": {
+        "startLine": 1556,
+        "startChar": 13,
+        "endLine": 1556,
+        "endChar": 36
+      },
+      "revId": "a5ae3c571ac1039b0911d9e68de9ae72f21eb9a9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
