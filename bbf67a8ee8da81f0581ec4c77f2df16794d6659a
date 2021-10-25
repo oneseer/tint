@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a4f09b1_042b4649",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-25T19:17:55Z",
+      "side": 1,
+      "message": "This doesn\u0027t work if there was no ID specified in the `override` decoration.\n\nYou should use the `ConstantId()` method from `sem::GlobalVariable` instead.",
+      "range": {
+        "startLine": 1355,
+        "startChar": 44,
+        "endLine": 1355,
+        "endChar": 59
+      },
+      "revId": "bbf67a8ee8da81f0581ec4c77f2df16794d6659a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
