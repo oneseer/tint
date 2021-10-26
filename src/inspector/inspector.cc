@@ -213,6 +213,10 @@ std::vector<EntryPoint> Inspector::GetEntryPoints() {
 
         overridable_constant.is_initialized =
             global->Declaration()->constructor;
+        overridable_constant.is_numeric_id_specified =
+            ast::GetDecoration<ast::OverrideDecoration>(
+                global->Declaration()->decorations)
+                ->has_value;
 
         entry_point.overridable_constants.push_back(overridable_constant);
       }

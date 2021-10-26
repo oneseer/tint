@@ -106,6 +106,10 @@ struct OverridableConstant {
 
   /// Does this pipeline overridable constant have an initializer?
   bool is_initialized = false;
+
+  /// Does this pipeline overridable constant have a numeric ID specified
+  /// explicitly?
+  bool is_numeric_id_specified = false;
 };
 
 /// Reflection data for an entry point in the shader.
