@@ -588,6 +588,18 @@ bool GeneratorImpl::EmitIntrinsicCall(std::ostream& out,
       out << "))";
       return true;
     }
+    case sem::IntrinsicType::kQuantizeToF16: {
+      std::string width = "";
+      if (auto* vec = intrinsic->ReturnType()->As<sem::Vector>()) {
+        width = std::to_string(vec->Width());
+      }
+      out << "float" << width << "(half" << width << "(";
+      if (!EmitExpression(out, expr->args[0])) {
+        return false;
+      }
+      out << "))";
+      return true;
+    }
     // TODO(crbug.com/tint/661): Combine sequential barriers to a single
     // instruction.
     case sem::IntrinsicType::kStorageBarrier: {

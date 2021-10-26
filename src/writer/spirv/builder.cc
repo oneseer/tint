@@ -2585,6 +2585,9 @@ uint32_t Builder::GenerateIntrinsic(const ast::CallExpression* call,
       }
       return result_id;
     }
+    case IntrinsicType::kQuantizeToF16:
+      op = spv::Op::OpQuantizeToF16;
+      break;
     case IntrinsicType::kReverseBits:
       op = spv::Op::OpBitReverse;
       break;

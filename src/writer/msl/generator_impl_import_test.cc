@@ -97,6 +97,17 @@ TEST_F(MslGeneratorImplTest, MslImportData_SingleParamTest_ScalarLength) {
   EXPECT_EQ(out.str(), R"(fabs(2.0f))");
 }
 
+TEST_F(MslGeneratorImplTest, MslImportData_SingleParamTest_QuantizeToF16) {
+  auto* expr = Call("quantizeToF16", 2.f);
+  WrapInFunction(expr);
+
+  GeneratorImpl& gen = Build();
+
+  std::stringstream out;
+  ASSERT_TRUE(gen.EmitCall(out, expr)) << gen.error();
+  EXPECT_EQ(out.str(), "float(half(2.0f))");
+}
+
 using MslImportData_DualParam_ScalarTest = TestParamHelper<MslImportData>;
 TEST_P(MslImportData_DualParam_ScalarTest, Float) {
   auto param = GetParam();

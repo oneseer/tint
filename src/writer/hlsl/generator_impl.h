@@ -212,6 +212,14 @@ class GeneratorImpl : public TextGenerator {
   bool EmitDataUnpackingCall(std::ostream& out,
                              const ast::CallExpression* expr,
                              const sem::Intrinsic* intrinsic);
+  /// Handles generating a call to the `quantizeToF16()` intrinsic
+  /// @param out the output of the expression stream
+  /// @param expr the call expression
+  /// @param intrinsic the semantic information for the intrinsic
+  /// @returns true if the call expression is emitted
+  bool EmitQuantizeToF16Call(std::ostream& out,
+                             const ast::CallExpression* expr,
+                             const sem::Intrinsic* intrinsic);
   /// Handles a case statement
   /// @param s the switch statement
   /// @param case_idx the index of the switch case in the switch statement

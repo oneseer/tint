@@ -192,6 +192,9 @@ IntrinsicType ParseIntrinsicType(const std::string& name) {
   if (name == "pow") {
     return IntrinsicType::kPow;
   }
+  if (name == "quantizeToF16") {
+    return IntrinsicType::kQuantizeToF16;
+  }
   if (name == "reflect") {
     return IntrinsicType::kReflect;
   }
@@ -442,6 +445,8 @@ const char* str(IntrinsicType i) {
       return "pack4x8unorm";
     case IntrinsicType::kPow:
       return "pow";
+    case IntrinsicType::kQuantizeToF16:
+      return "quantizeToF16";
     case IntrinsicType::kReflect:
       return "reflect";
     case IntrinsicType::kRefract:
