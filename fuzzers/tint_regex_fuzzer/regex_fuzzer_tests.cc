@@ -23,6 +23,60 @@ namespace fuzzers {
 namespace regex_fuzzer {
 namespace {
 
+class WGSLMutatorTest : public WGSLMutator {
+ public:
+  WGSLMutatorTest(RandomGenerator* gen) : WGSLMutator(gen) {}
+
+  std::vector<std::pair<size_t, size_t>> TestGetIdentifiers(
+      const std::string& wgsl_code) {
+    return GetIdentifiers(wgsl_code);
+  }
+
+  std::vector<std::pair<size_t, size_t>> TestGetIntLiterals(
+      const std::string& wgsl_code) {
+    return GetIntLiterals(wgsl_code);
+  }
+
+  size_t TestFindClosingBrace(size_t opening_bracket_pos,
+                              const std::string& wgsl_code) {
+    return FindClosingBrace(opening_bracket_pos, wgsl_code);
+  }
+
+  std::vector<size_t> TestGetFunctionBodyPositions(
+      const std::string& wgsl_code) {
+    return GetFunctionBodyPositions(wgsl_code);
+  }
+
+  void TestSwapIntervals(size_t idx1,
+                         size_t reg1_len,
+                         size_t idx2,
+                         size_t reg2_len,
+                         std::string& wgsl_code) {
+    return SwapIntervals(idx1, reg1_len, idx2, reg2_len, wgsl_code);
+  }
+
+  void TestDeleteInterval(size_t idx1, size_t reg_len, std::string& wgsl_code) {
+    return DeleteInterval(idx1, reg_len, wgsl_code);
+  }
+
+  void TestDuplicateInterval(size_t idx1,
+                             size_t reg1_len,
+                             size_t idx2,
+                             std::string& wgsl_code) {
+    return DuplicateInterval(idx1, reg1_len, idx2, wgsl_code);
+  }
+
+  void TestReplaceRegion(size_t idx1,
+                         size_t id1_len,
+                         size_t idx2,
+                         size_t id2_len,
+                         std::string& wgsl_code) {
+    return ReplaceRegion(idx1, id1_len, idx2, id2_len, wgsl_code);
+  }
+};
+
+RandomGenerator generator(0);
+WGSLMutatorTest test_mut(&generator);
 // Swaps two non-consecutive regions in the edge
 TEST(SwapRegionsTest, SwapIntervalsEdgeNonConsecutive) {
   std::string R1 = ";region1;", R2 = ";regionregion2;",
@@ -30,8 +84,8 @@ TEST(SwapRegionsTest, SwapIntervalsEdgeNonConsecutive) {
   std::string all_regions = R1 + R2 + R3;
 
   // this call should swap R1 with R3.
-  SwapIntervals(0, R1.length(), R1.length() + R2.length(), R3.length(),
-                all_regions);
+  test_mut.TestSwapIntervals(0, R1.length(), R1.length() + R2.length(),
+                             R3.length(), all_regions);
 
   ASSERT_EQ(R3 + R2 + R1, all_regions);
 }
@@ -44,9 +98,9 @@ TEST(SwapRegionsTest, SwapIntervalsNonConsecutiveNonEdge) {
   std::string all_regions = R1 + R2 + R3 + R4 + R5;
 
   // this call should swap R2 with R4.
-  SwapIntervals(R1.length(), R2.length(),
-                R1.length() + R2.length() + R3.length(), R4.length(),
-                all_regions);
+  test_mut.TestSwapIntervals(R1.length(), R2.length(),
+                             R1.length() + R2.length() + R3.length(),
+                             R4.length(), all_regions);
 
   ASSERT_EQ(R1 + R4 + R3 + R2 + R5, all_regions);
 }
@@ -60,8 +114,9 @@ TEST(SwapRegionsTest, SwapIntervalsConsecutiveEdge) {
   std::string all_regions = R1 + R2 + R3 + R4;
 
   // this call should swap R2 with R3.
-  SwapIntervals(R1.length(), R2.length(), R1.length() + R2.length(),
-                R3.length(), all_regions);
+  test_mut.TestSwapIntervals(R1.length(), R2.length(),
+                             R1.length() + R2.length(), R3.length(),
+                             all_regions);
 
   ASSERT_EQ(R1 + R3 + R2 + R4, all_regions);
 }
@@ -75,9 +130,10 @@ TEST(SwapRegionsTest, SwapIntervalsConsecutiveNonEdge) {
   std::string all_regions = R1 + R2 + R3 + R4 + R5;
 
   // this call should swap R4 with R5.
-  SwapIntervals(R1.length() + R2.length() + R3.length(), R4.length(),
-                R1.length() + R2.length() + R3.length() + R4.length(),
-                R5.length(), all_regions);
+  test_mut.TestSwapIntervals(
+      R1.length() + R2.length() + R3.length(), R4.length(),
+      R1.length() + R2.length() + R3.length() + R4.length(), R5.length(),
+      all_regions);
 
   ASSERT_EQ(R1 + R2 + R3 + R5 + R4, all_regions);
 }
@@ -90,7 +146,7 @@ TEST(DeleteRegionTest, DeleteFirstRegion) {
   std::string all_regions = R1 + R2 + R3 + R4 + R5;
 
   // This call should delete R1.
-  DeleteInterval(0, R1.length(), all_regions);
+  test_mut.TestDeleteInterval(0, R1.length(), all_regions);
 
   ASSERT_EQ(";" + R2 + R3 + R4 + R5, all_regions);
 }
@@ -103,8 +159,9 @@ TEST(DeleteRegionTest, DeleteLastRegion) {
   std::string all_regions = R1 + R2 + R3 + R4 + R5;
 
   // This call should delete R5.
-  DeleteInterval(R1.length() + R2.length() + R3.length() + R4.length(),
-                 R5.length(), all_regions);
+  test_mut.TestDeleteInterval(
+      R1.length() + R2.length() + R3.length() + R4.length(), R5.length(),
+      all_regions);
 
   ASSERT_EQ(R1 + R2 + R3 + R4 + ";", all_regions);
 }
@@ -117,7 +174,8 @@ TEST(DeleteRegionTest, DeleteMiddleRegion) {
   std::string all_regions = R1 + R2 + R3 + R4 + R5;
 
   // This call should delete R3.
-  DeleteInterval(R1.length() + R2.length(), R3.length(), all_regions);
+  test_mut.TestDeleteInterval(R1.length() + R2.length(), R3.length(),
+                              all_regions);
 
   ASSERT_EQ(R1 + R2 + ";" + R4 + R5, all_regions);
 }
@@ -129,9 +187,9 @@ TEST(InsertRegionTest, InsertRegionTest1) {
   std::string all_regions = R1 + R2 + R3 + R4 + R5;
 
   // This call should insert R2 after R4.
-  DuplicateInterval(R1.length(), R2.length(),
-                    R1.length() + R2.length() + R3.length() + R4.length() - 1,
-                    all_regions);
+  test_mut.TestDuplicateInterval(
+      R1.length(), R2.length(),
+      R1.length() + R2.length() + R3.length() + R4.length() - 1, all_regions);
 
   ASSERT_EQ(R1 + R2 + R3 + R4 + R2.substr(1, R2.size() - 1) + R5, all_regions);
 }
@@ -144,8 +202,8 @@ TEST(InsertRegionTest, InsertRegionTest2) {
   std::string all_regions = R1 + R2 + R3 + R4 + R5;
 
   // This call should insert R3 after R1.
-  DuplicateInterval(R1.length() + R2.length(), R3.length(), R1.length() - 1,
-                    all_regions);
+  test_mut.TestDuplicateInterval(R1.length() + R2.length(), R3.length(),
+                                 R1.length() - 1, all_regions);
 
   ASSERT_EQ(R1 + R3.substr(1, R3.length() - 1) + R2 + R3 + R4 + R5,
             all_regions);
@@ -159,8 +217,8 @@ TEST(InsertRegionTest, InsertRegionTest3) {
   std::string all_regions = R1 + R2 + R3 + R4 + R5;
 
   // This call should insert R2 after R5.
-  DuplicateInterval(R1.length(), R2.length(), all_regions.length() - 1,
-                    all_regions);
+  test_mut.TestDuplicateInterval(R1.length(), R2.length(),
+                                 all_regions.length() - 1, all_regions);
 
   ASSERT_EQ(R1 + R2 + R3 + R4 + R5 + R2.substr(1, R2.length() - 1),
             all_regions);
@@ -173,8 +231,8 @@ TEST(ReplaceIdentifierTest, ReplaceIdentifierTest1) {
   std::string all_regions = R1 + R2 + R3 + R4 + R5;
 
   // Replaces R3 with R1.
-  ReplaceRegion(0, R1.length(), R1.length() + R2.length(), R3.length(),
-                all_regions);
+  test_mut.TestReplaceRegion(0, R1.length(), R1.length() + R2.length(),
+                             R3.length(), all_regions);
 
   ASSERT_EQ(R1 + R2 + R1 + R4 + R5, all_regions);
 }
@@ -186,9 +244,10 @@ TEST(ReplaceIdentifierTest, ReplaceIdentifierTest2) {
   std::string all_regions = R1 + R2 + R3 + R4 + R5;
 
   // Replaces R5 with R3.
-  ReplaceRegion(R1.length() + R2.length(), R3.length(),
-                R1.length() + R2.length() + R3.length() + R4.length(),
-                R5.length(), all_regions);
+  test_mut.TestReplaceRegion(
+      R1.length() + R2.length(), R3.length(),
+      R1.length() + R2.length() + R3.length() + R4.length(), R5.length(),
+      all_regions);
 
   ASSERT_EQ(R1 + R2 + R3 + R4 + R3, all_regions);
 }
@@ -214,7 +273,7 @@ TEST(GetIdentifierTest, GetIdentifierTest1) {
       })";
 
   std::vector<std::pair<size_t, size_t>> identifiers_pos =
-      GetIdentifiers(wgsl_code);
+      test_mut.TestGetIdentifiers(wgsl_code);
 
   std::vector<std::pair<size_t, size_t>> ground_truth = {
       std::make_pair(3, 12),   std::make_pair(28, 3),  std::make_pair(37, 4),
@@ -255,7 +314,7 @@ TEST(TestGetLiteralsValues, TestGetLiteralsValues1) {
       var foo_3 : i32 = -20;)";
 
   std::vector<std::pair<size_t, size_t>> literals_pos =
-      GetIntLiterals(wgsl_code);
+      test_mut.TestGetIntLiterals(wgsl_code);
 
   std::vector<std::string> ground_truth = {"3", "10", "5", "7", "-20"};
 
@@ -297,7 +356,8 @@ TEST(InsertReturnTest, FindClosingBrace) {
         var foo_3 : i32 = -20;
       )";
   size_t opening_bracket_pos = 18;
-  size_t closing_bracket_pos = FindClosingBrace(opening_bracket_pos, wgsl_code);
+  size_t closing_bracket_pos =
+      test_mut.TestFindClosingBrace(opening_bracket_pos, wgsl_code);
 
   // The -1 is needed since the function body starts after the left bracket.
   std::string function_body = wgsl_code.substr(
@@ -342,7 +402,8 @@ TEST(InsertReturnTest, FindClosingBraceFailing) {
       foo_1 = 5 + 7;
       var foo_3 : i32 = -20;)";
   size_t opening_bracket_pos = 18;
-  size_t closing_bracket_pos = FindClosingBrace(opening_bracket_pos, wgsl_code);
+  size_t closing_bracket_pos =
+      test_mut.TestFindClosingBrace(opening_bracket_pos, wgsl_code);
 
   // The -1 is needed since the function body starts after the left bracket.
   std::string function_body = wgsl_code.substr(
@@ -446,7 +507,8 @@ TEST(TestInsertReturn, TestFunctionPositions) {
         foo_1 = 5 + 7;
         var foo_3 : i32 = -20;)";
 
-  std::vector<size_t> function_positions = GetFunctionBodyPositions(wgsl_code);
+  std::vector<size_t> function_positions =
+      test_mut.TestGetFunctionBodyPositions(wgsl_code);
   std::vector<size_t> expected_positions = {193, 622};
   ASSERT_EQ(expected_positions, function_positions);
 }
@@ -480,8 +542,7 @@ TEST(TestInsertReturn, TestMissingSemicolon) {
         foo_1 = 5 + 7;
         var foo_3 : i32 = -20;)";
 
-  RandomGenerator generator(0);
-  InsertReturnStatement(wgsl_code, generator);
+  test_mut.InsertReturnStatement(wgsl_code);
 
   // No semicolons found in the function's body, so wgsl_code
   // should remain unchanged.
