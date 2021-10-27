@@ -16,6 +16,46 @@
       "message": "Thanks for the review!",
       "revId": "b3852a29c8e2b802abd19917683fd2b0fb17cb1f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c985c89_b5519382",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-10-27T18:08:28Z",
+      "side": 1,
+      "message": "This should be safe, since the underlying member is zero initialized in GlobalVariable, thus we are not returning an uninitialize int.",
+      "revId": "b3852a29c8e2b802abd19917683fd2b0fb17cb1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048519ac_a9c70940",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-10-27T18:08:28Z",
+      "side": 1,
+      "message": "This isn\u0027t safe, GetDecoration(...) returns null if the decoration isn\u0027t present.\n\nSomething like this should work:\n\nauto* override_deco \u003d ast::GetDecoration\u003cast::OverrideDecoration\u003e(global-\u003eDeclaration()-\u003edecorations);\noverridable_constant.is_numeric_id_specified \u003d override_deco ? override_deco-\u003ehas_value : false;",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 28
+      },
+      "revId": "b3852a29c8e2b802abd19917683fd2b0fb17cb1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
