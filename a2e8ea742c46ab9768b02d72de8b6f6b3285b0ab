@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c20f389_365fdf98",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-27T08:53:20Z",
+      "side": 1,
+      "message": "Given that we have the name here, it seems natural to add a numeric_id field:\n\n // Explicit numeric id of the constant (if provided).\n // Used iff is_numeric_id_specified is true.\n uint32_t numeric_id \u003d 0;",
+      "revId": "a2e8ea742c46ab9768b02d72de8b6f6b3285b0ab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
