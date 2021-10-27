@@ -51,6 +51,24 @@
       "parentUuid": "7c20f389_365fdf98",
       "revId": "a2e8ea742c46ab9768b02d72de8b6f6b3285b0ab",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8574eaf_223c71ed",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-10-27T17:35:13Z",
+      "side": 1,
+      "message": "Done. use uint16_t as that seems to be the type of ConstantId()",
+      "parentUuid": "e0a9fcf6_8cb9c4ba",
+      "revId": "a2e8ea742c46ab9768b02d72de8b6f6b3285b0ab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
