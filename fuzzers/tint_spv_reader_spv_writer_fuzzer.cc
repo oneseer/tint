@@ -21,9 +21,10 @@ namespace tint {
 namespace fuzzers {
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
-  DataBuilder b(data, size);
+  RandomGenerator rng(data, size);
+  DataBuilder db(&rng);
   writer::spirv::Options options;
-  GenerateSpirvOptions(&b, &options);
+  GenerateSpirvOptions(&db, &options);
   tint::fuzzers::ReaderWriterFuzzer fuzzer(InputFormat::kSpv,
                                            OutputFormat::kSpv);
   fuzzer.SetOptionsSpirv(options);

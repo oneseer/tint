@@ -35,8 +35,15 @@ class ReaderWriterFuzzer : public CommonFuzzer {
   }
 
   int Run(const uint8_t* data, size_t size) {
+    // This code assumes that fuzzers that don't declare a TransformManager are
+    // not generating other random data, so related objects needed to be built
+    // here.
+    // If this is no longer true a mechanism should be provided to pass the
+    // pointers into this class, so duplicates are not constructed.
     if (!tm_set_) {
-      tb_ = std::make_unique<TransformBuilder>(data, size);
+      rng_ = std::make_unique<RandomGenerator>(data, size);
+      db_ = std::make_unique<DataBuilder>(rng_.get());
+      tb_ = std::make_unique<TransformBuilder>(db_.get());
       tb_->AddTransform<tint::transform::Robustness>();
       SetTransformManager(tb_->manager(), tb_->data_map());
     }
@@ -46,6 +53,8 @@ class ReaderWriterFuzzer : public CommonFuzzer {
 
  private:
   bool tm_set_ = false;
+  std::unique_ptr<RandomGenerator> rng_;
+  std::unique_ptr<DataBuilder> db_;
   std::unique_ptr<TransformBuilder> tb_;
 };
 

@@ -28,15 +28,11 @@ namespace fuzzers {
 /// Builder for generic pseudo-random data using a data buffer as seed
 class DataBuilder {
  public:
-  /// @brief Initialize internal random number generation using data as seed
-  /// @param data - pointer to a data buffer to use as a seed
-  /// @param size - size of data buffer
-  explicit DataBuilder(const uint8_t* data, size_t size)
-      : generator_(data, size) {}
-
-  /// @brief Initialize internal random number generation using seed value
-  /// @param seed - value to use as seed
-  explicit DataBuilder(uint64_t seed) : generator_(seed) {}
+  /// @brief Initialize using provided generator
+  /// @param generator - pointer to generator to use, must not be nullptr
+  explicit DataBuilder(RandomGenerator* generator) : generator_(generator) {
+    assert(generator != nullptr && "|generator| must be !nullptr");
+  }
 
   ~DataBuilder() = default;
   DataBuilder(DataBuilder&&) = default;
@@ -84,11 +80,11 @@ class DataBuilder {
   /// @returns a random enum class entry
   template <typename T>
   T enum_class(uint32_t count) {
-    return static_cast<T>(generator_.Get4Bytes() % count);
+    return static_cast<T>(generator_->Get4Bytes() % count);
   }
 
  private:
-  RandomGenerator generator_;
+  RandomGenerator* generator_;
 
   // Disallow copy & assign
   DataBuilder(const DataBuilder&) = delete;
@@ -101,7 +97,7 @@ class DataBuilder {
     assert(out != nullptr && "|out| cannot be nullptr");
     assert(n > 0 && "|n| must be > 0");
 
-    generator_.GetNBytes(reinterpret_cast<uint8_t*>(out), n);
+    generator_->GetNBytes(reinterpret_cast<uint8_t*>(out), n);
   }
 
   /// Implementation of ::build<T>()
@@ -131,7 +127,7 @@ class DataBuilder {
       }
       std::vector<uint8_t> source(count);
       b->build(source.data(), count);
-      return std::string(source.begin(), source.end());
+      return {source.begin(), source.end()};
     }
   };
 
@@ -141,7 +137,7 @@ class DataBuilder {
     /// Generate a pseudo-random bool
     /// @param b - data builder to use
     /// @returns a boolean with even odds of being true or false
-    static bool impl(DataBuilder* b) { return b->generator_.GetBool(); }
+    static bool impl(DataBuilder* b) { return b->generator_->GetBool(); }
   };
 };
 

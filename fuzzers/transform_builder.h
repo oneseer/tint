@@ -29,16 +29,17 @@ namespace fuzzers {
 /// manager.
 class TransformBuilder {
  public:
-  /// @brief Initialize the data source using a data buffer as a seed
-  /// @param data - pointer to a data buffer to use as a seed
-  /// @param size - size of data buffer
-  explicit TransformBuilder(const uint8_t* data, size_t size)
-      : builder_(data, size) {}
-  ~TransformBuilder() {}
+  /// @brief Initialize using provided builder
+  /// @param builder - pointer to builder to use, must be not nullptr
+  explicit TransformBuilder(DataBuilder* builder) : builder_(builder) {
+    assert(builder != nullptr && "|builder| must be !nullptr");
+  }
+
+  ~TransformBuilder() = default;
 
   transform::Manager* manager() { return &manager_; }
   transform::DataMap* data_map() { return &data_map_; }
-  DataBuilder* builder() { return &builder_; }
+  DataBuilder* builder() { return builder_; }
 
   /// Adds a transform and needed data to |manager_| and |data_map_|.
   /// @tparam T - A class that inherits from transform::Transform and has an
@@ -62,7 +63,7 @@ class TransformBuilder {
   }
 
  private:
-  DataBuilder builder_;
+  DataBuilder* builder_;
   transform::Manager manager_;
   transform::DataMap data_map_;
 

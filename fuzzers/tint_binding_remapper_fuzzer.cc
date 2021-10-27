@@ -20,7 +20,9 @@ namespace tint {
 namespace fuzzers {
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
-  TransformBuilder tb(data, size);
+  RandomGenerator rng(data, size);
+  DataBuilder db(&rng);
+  TransformBuilder tb(&db);
   tb.AddTransform<transform::BindingRemapper>();
 
   fuzzers::CommonFuzzer fuzzer(InputFormat::kWGSL, OutputFormat::kWGSL);

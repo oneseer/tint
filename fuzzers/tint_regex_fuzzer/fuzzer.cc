@@ -138,7 +138,9 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
       continue;
     }
 
-    TransformBuilder tb(data, size);
+    RandomGenerator rng(data, size);
+    DataBuilder db(&rng);
+    TransformBuilder tb(&db);
     tb.AddTransform<tint::transform::Robustness>();
 
     CommonFuzzer fuzzer(InputFormat::kWGSL, target.output_format);

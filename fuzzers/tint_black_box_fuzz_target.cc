@@ -106,7 +106,8 @@ int main(int argc, const char** argv) {
     return 0;
   }
 
-  tint::fuzzers::DataBuilder builder(data.data(), data.size());
+  tint::fuzzers::RandomGenerator rng(data.data(), data.size());
+  tint::fuzzers::DataBuilder builder(&rng);
 
   TargetLanguage target_language;
 
