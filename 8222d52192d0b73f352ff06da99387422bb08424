@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "22bbeef0_f951e889",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-28T12:11:21Z",
+      "side": 1,
+      "message": "No, just a cleanup.\n\nIn terms of the generated MSL, there\u0027s these differences:\n1. The buffer parameters are generated as pointers instead of references.\n2. They\u0027re at the start of the entry point parameter list instead of at the end.\n3. Some of the pointers this transform captures in lets are not folded away, because we run this transform later in the pipeline.",
+      "parentUuid": "4da54c3d_de1bca97",
+      "revId": "8222d52192d0b73f352ff06da99387422bb08424",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eb97c803_15cf8be3",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-10-28T09:50:19Z",
       "side": 1,
       "message": "random thought: We could remove the \u0027disable_validation__\u0027 prefix on all this. The suffix gives us enough context of what\u0027s going on.",
+      "range": {
+        "startLine": 279,
+        "startChar": 36,
+        "endLine": 279,
+        "endChar": 56
+      },
+      "revId": "8222d52192d0b73f352ff06da99387422bb08424",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f68943_de466898",
+        "filename": "src/transform/module_scope_var_to_entry_point_param_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-28T12:11:21Z",
+      "side": 1,
+      "message": "Agreed, I did wonder this as well.",
+      "parentUuid": "eb97c803_15cf8be3",
       "range": {
         "startLine": 279,
         "startChar": 36,
@@ -77,6 +119,30 @@
       "writtenOn": "2021-10-28T09:50:19Z",
       "side": 1,
       "message": "nit: Define kInvalidIndex at the top of this function, using std::numerical_limits\u003cuint32_t\u003e::max(), and use it here and below.\n\nAlso: I assume there\u0027s no possible way for a binding to be authored with the index 0xffffffff?",
+      "range": {
+        "startLine": 1546,
+        "startChar": 13,
+        "endLine": 1546,
+        "endChar": 23
+      },
+      "revId": "8222d52192d0b73f352ff06da99387422bb08424",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54385789_089469f7",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-10-28T12:11:21Z",
+      "side": 1,
+      "message": "Done.\n\nThe maximum valid binding index in MSL is 30, so anything larger would always have to be remapped earlier in the flow.",
+      "parentUuid": "e0093f08_17e6b698",
       "range": {
         "startLine": 1546,
         "startChar": 13,
