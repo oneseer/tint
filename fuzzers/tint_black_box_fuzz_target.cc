@@ -107,7 +107,6 @@ int main(int argc, const char** argv) {
   }
 
   tint::fuzzers::DataBuilder builder(data.data(), data.size());
-
   TargetLanguage target_language;
 
   if (argc == 3) {
