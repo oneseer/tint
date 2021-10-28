@@ -39,6 +39,30 @@
       },
       "revId": "dde3951559a5c3c720fdd706d7409e87f843555c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "248127be_0260c5e1",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-10-28T17:41:28Z",
+      "side": 1,
+      "message": "We do use the internal objects, but never do we create a TransformBuilder and pull out the RandomGenerator or something like that.\n\nAfter thinking about this a bit, I think you have a very good point about determinism.\n\nIt would be better to have multiple seperate instances of the random generator with the same seed as needed, instead of having a shared root RNG. This avoid spotential execution order issues, and is in line with my never copy thoughts from other CLs.\n\nI have rewritten the code so that TransformBuilder has a seed based constructor and removed any ways to access the internal state of TB, DB and RG. This will allow me to experiment with replacing the fuzzing framework with something that generates the seed values for  us and prevents potential issues with multiple things using the same RG.\n\nIf you need a TB and RG in the same fuzzer you should create each. I think this is probably the best way to organize things.\n\nThanks for the feedback on this CL.",
+      "parentUuid": "d43034e7_d3235014",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 29
+      },
+      "revId": "dde3951559a5c3c720fdd706d7409e87f843555c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
