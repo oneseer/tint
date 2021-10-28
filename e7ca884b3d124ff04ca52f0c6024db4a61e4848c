@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c1bf7f2_4c8566f1",
+        "filename": "src/transform/module_scope_var_to_entry_point_param_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-28T09:50:19Z",
+      "side": 0,
+      "message": "Why did you kill this test?",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 1
+      },
+      "revId": "e7ca884b3d124ff04ca52f0c6024db4a61e4848c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
