@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "dde3951559a5c3c720fdd706d7409e87f843555c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43034e7_d3235014",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-10-28T09:15:03Z",
+      "side": 1,
+      "message": "This seems to be the common pattern here, where TransformBuilder exclusively owns the DataBuilder, and the DataBuilder exclusively owns the RandomGenerator.\n\nWill we want to use the RandomGenerator outside of the DataBuilder, or the DataBuilder outside of the TransformBuilder?\n\nIf the answer is no, then we should probably switch to using unique_ptr, as passing raw pointers around always poses a danger for use-after-free.\n\nIf the answer is yes, I\u0027m curious to know how this interacts with determinism with the fuzzers. If you have two or more users of the RandomGenerator, you\u0027ll be re-spinning the random wheel at places that you might not be expecting. Is this an issue?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 29
+      },
+      "revId": "dde3951559a5c3c720fdd706d7409e87f843555c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
