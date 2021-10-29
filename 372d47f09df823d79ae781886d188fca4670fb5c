@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea104ec_9252e488",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-29T15:27:54Z",
+      "side": 1,
+      "message": "Looks promising! Some changes requested.",
+      "revId": "372d47f09df823d79ae781886d188fca4670fb5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b0c3f7_ecac34a2",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-29T15:27:54Z",
+      "side": 1,
+      "message": "Mark as explicit.",
+      "revId": "372d47f09df823d79ae781886d188fca4670fb5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4858c2_fae62d08",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-29T15:27:54Z",
+      "side": 1,
+      "message": "You can get rid of all these \"Test...\" methods, and do:\n\nusing WGSLMutator::GetIdentifiers;\n\nusing WGSLMutator::FindClosingBrace;\n\netc.\n\nSee\n\nhttps://blog.knatten.org/2011/08/12/modify-visibility-in-a-subclass-to-allow-testing/\n\nAlthough I think this is a dangerous feature of C++ in general, I favour its use in this scenario where you\u0027re otherwise writing a lot of redundant forwarding code.",
+      "revId": "372d47f09df823d79ae781886d188fca4670fb5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f7886b_ea0328ea",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-29T15:27:54Z",
+      "side": 1,
+      "message": "Get rid of these global variables (\"generator\" and \"test_mut\").\n\nInstead, declare them repeatedly in every test.\n\nIf they are global they will be created once and re-used for all the tests. For \"generator\" that\u0027s a problem.\n\nAlso, global variables of class type are not considered good practice in C++.\n\nIf you don\u0027t like the idea of declaring these again and again in each test, then read about test fixtures (TEST_F in Google test). I don\u0027t use them much, but they\u0027re designed to avoid this kind of redundancy.",
+      "revId": "372d47f09df823d79ae781886d188fca4670fb5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29eada2c_77bf3dca",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-29T15:27:54Z",
+      "side": 1,
+      "message": "See declaration order in Google style:\n\nhttps://google.github.io/styleguide/cppguide.html#Declaration_Order\n\npublic, then protected, then private.",
+      "revId": "372d47f09df823d79ae781886d188fca4670fb5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebcc1f01_a4109dbc",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-10-29T15:27:54Z",
+      "side": 1,
+      "message": "Use an initializer list and an empty constructor body.\n\nMark the constructor \"explicit\" so that a RandomGenerator* can\u0027t be implicitly converted into a WGSLMutator.",
+      "revId": "372d47f09df823d79ae781886d188fca4670fb5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
