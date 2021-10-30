@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e560f72f_16d4a00e",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-10-30T17:41:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b0c3f7_ecac34a2",
+      "revId": "372d47f09df823d79ae781886d188fca4670fb5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f4858c2_fae62d08",
@@ -48,6 +66,42 @@
       "writtenOn": "2021-10-29T15:27:54Z",
       "side": 1,
       "message": "You can get rid of all these \"Test...\" methods, and do:\n\nusing WGSLMutator::GetIdentifiers;\n\nusing WGSLMutator::FindClosingBrace;\n\netc.\n\nSee\n\nhttps://blog.knatten.org/2011/08/12/modify-visibility-in-a-subclass-to-allow-testing/\n\nAlthough I think this is a dangerous feature of C++ in general, I favour its use in this scenario where you\u0027re otherwise writing a lot of redundant forwarding code.",
+      "revId": "372d47f09df823d79ae781886d188fca4670fb5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "542561ae_26d17bfa",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-10-30T17:41:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f4858c2_fae62d08",
+      "revId": "372d47f09df823d79ae781886d188fca4670fb5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49729e36_27dfc2a0",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-10-30T17:41:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f4858c2_fae62d08",
       "revId": "372d47f09df823d79ae781886d188fca4670fb5c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +123,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f6a92e_47e01f4c",
+        "filename": "fuzzers/tint_regex_fuzzer/regex_fuzzer_tests.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-10-30T17:41:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8f7886b_ea0328ea",
+      "revId": "372d47f09df823d79ae781886d188fca4670fb5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29eada2c_77bf3dca",
@@ -86,6 +158,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "805059f2_2017ee33",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-10-30T17:41:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29eada2c_77bf3dca",
+      "revId": "372d47f09df823d79ae781886d188fca4670fb5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebcc1f01_a4109dbc",
@@ -99,6 +189,24 @@
       "writtenOn": "2021-10-29T15:27:54Z",
       "side": 1,
       "message": "Use an initializer list and an empty constructor body.\n\nMark the constructor \"explicit\" so that a RandomGenerator* can\u0027t be implicitly converted into a WGSLMutator.",
+      "revId": "372d47f09df823d79ae781886d188fca4670fb5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a15cb6_f75f514c",
+        "filename": "fuzzers/tint_regex_fuzzer/wgsl_mutator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002771
+      },
+      "writtenOn": "2021-10-30T17:41:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebcc1f01_a4109dbc",
       "revId": "372d47f09df823d79ae781886d188fca4670fb5c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
