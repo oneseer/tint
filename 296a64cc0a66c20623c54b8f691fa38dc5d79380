@@ -33,6 +33,23 @@
       "message": "+2, but non-autosubmit, as I\u0027d prefer the author to submit when in comes to config changes like this.",
       "revId": "296a64cc0a66c20623c54b8f691fa38dc5d79380",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b58c00_34ba06ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-01T16:00:06Z",
+      "side": 1,
+      "message": "LGTM. not sure if you have the other CL somewehere, but this line:\nhttps://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipes/tint.py;l\u003d5?q\u003drecipes%2Frecipes%2Ftint.py\n\nneeds to change to PY2+PY3, then you land the current CL to use PY3, then you change PY2+PY3 -\u003e PY3",
+      "revId": "296a64cc0a66c20623c54b8f691fa38dc5d79380",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
