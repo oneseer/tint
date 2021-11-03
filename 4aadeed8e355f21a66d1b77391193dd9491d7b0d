@@ -22,6 +22,30 @@
       },
       "revId": "4aadeed8e355f21a66d1b77391193dd9491d7b0d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6c957b_75514f70",
+        "filename": "docs/origin-trial-changes.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-03T17:19:05Z",
+      "side": 1,
+      "message": "Ack, will bump to notes for M98 if needed.",
+      "parentUuid": "6166f050_a98a3ff3",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 64
+      },
+      "revId": "4aadeed8e355f21a66d1b77391193dd9491d7b0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
