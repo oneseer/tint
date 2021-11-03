@@ -183,7 +183,7 @@ class Resolver {
   bool LoopStatement(const ast::LoopStatement*);
   sem::Expression* MemberAccessor(const ast::MemberAccessorExpression*);
   bool Parameter(const ast::Variable* param);
-  bool Return(const ast::ReturnStatement* ret);
+  bool Return(const ast::ReturnStatement*);
   bool Statement(const ast::Statement*);
   bool Statements(const ast::StatementList&);
   bool SwitchStatement(const ast::SwitchStatement* s);
