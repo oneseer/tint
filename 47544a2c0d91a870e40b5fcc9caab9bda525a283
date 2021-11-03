@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb89e52_202890c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-03T22:04:57Z",
+      "side": 1,
+      "message": "The code looks good.\n\nPossible nit: whether to add test case with a non-constant index.\n\nAlso, there are changes in test output due to change in \"mod\" definition.  Is that intentional/accidental?  Or is that necessary becuase the baseline has been failing for some time, while other language changes have accumulated.",
+      "revId": "47544a2c0d91a870e40b5fcc9caab9bda525a283",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b02d17ce_31a05976",
+        "filename": "src/reader/spirv/function_memory_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-03T22:04:57Z",
+      "side": 1,
+      "message": "Should there be a test case where the index is non-constant?\nThat should exercise case where an array-access is generated.\n\nI know your code doesn\u0027t depend on it.  And it should be \"safe\" against name collisions because SPIR-V IDs are unique across the entire module.",
+      "revId": "47544a2c0d91a870e40b5fcc9caab9bda525a283",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee74f5ed_17fb01ff",
+        "filename": "test/vk-gl-cts/graphicsfuzz/spv-composite-phi/0.wgsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-03T22:04:57Z",
+      "side": 1,
+      "message": "This seems unrelated?",
+      "revId": "47544a2c0d91a870e40b5fcc9caab9bda525a283",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01931e31_4658f49a",
+        "filename": "test/vk-gl-cts/graphicsfuzz/spv-composite-phi/1.wgsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-03T22:04:57Z",
+      "side": 1,
+      "message": "unrelated",
+      "revId": "47544a2c0d91a870e40b5fcc9caab9bda525a283",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca62156_a2b44164",
+        "filename": "test/vk-gl-cts/graphicsfuzz/spv-stable-colorgrid-modulo-O-move-block-down/1.wgsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-03T22:04:57Z",
+      "side": 1,
+      "message": "unrelated",
+      "revId": "47544a2c0d91a870e40b5fcc9caab9bda525a283",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0742a91c_27ab4fc7",
+        "filename": "test/vk-gl-cts/graphicsfuzz/stable-colorgrid-modulo-double-always-false-discard/1.wgsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-03T22:04:57Z",
+      "side": 1,
+      "message": "unrelated",
+      "revId": "47544a2c0d91a870e40b5fcc9caab9bda525a283",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
