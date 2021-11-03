@@ -800,6 +800,10 @@ bool Resolver::Statements(const ast::StatementList& stmts) {
     if (!sem) {
       return false;
     }
+    // s1 s2:(B1∖{Next}) ∪ B2
+    auto& behaviors = current_statement_->Behaviors();
+    behaviors.Remove(sem::Behavior::kNext);
+    behaviors.Add(sem->Behaviors());
   }
   if (!ValidateStatements(stmts)) {
     return false;
@@ -942,8 +946,10 @@ sem::BlockStatement* Resolver::BlockStatement(const ast::BlockStatement* stmt) {
   auto* sem = builder_->create<sem::BlockStatement>(
       stmt->As<ast::BlockStatement>(), current_compound_statement_,
       current_function_);
-  return StatementScope(stmt, sem,
-                        [&] { return Statements(stmt->statements); });
+  return StatementScope(stmt, sem, [&] {
+    sem->Behaviors().Add(sem::Behavior::kNext);
+    return Statements(stmt->statements) ? sem : nullptr;
+  });
 }
 
 sem::LoopStatement* Resolver::LoopStatement(const ast::LoopStatement* stmt) {
@@ -2248,6 +2254,8 @@ sem::Statement* Resolver::ReturnStatement(const ast::ReturnStatement* stmt) {
       }
     }
 
+    current_statement_->Behaviors().Add(sem::Behavior::kReturn);
+
     // Validate after processing the return value expression so that its type is
     // available for validation.
     return ValidateReturn(stmt);
@@ -2302,6 +2310,8 @@ sem::Statement* Resolver::VariableDeclStatement(
       current_block_->AddDecl(stmt->variable);
     }
 
+    current_statement_->Behaviors().Add(sem::Behavior::kNext);
+
     if (!ValidateVariable(var)) {
       return false;
     }
@@ -2330,7 +2340,11 @@ sem::Statement* Resolver::AssignmentStatement(
 sem::Statement* Resolver::BreakStatement(const ast::BreakStatement* stmt) {
   auto* sem = builder_->create<sem::Statement>(
       stmt, current_compound_statement_, current_function_);
-  return StatementScope(stmt, sem, [&] { return ValidateBreakStatement(sem); });
+  return StatementScope(stmt, sem, [&] {
+    sem->Behaviors().Add(sem::Behavior::kBreak);
+
+    return ValidateBreakStatement(sem);
+  });
 }
 
 sem::Statement* Resolver::CallStatement(const ast::CallStatement* stmt) {
@@ -2366,6 +2380,7 @@ sem::Statement* Resolver::DiscardStatement(const ast::DiscardStatement* stmt) {
   auto* sem = builder_->create<sem::Statement>(
       stmt, current_compound_statement_, current_function_);
   return StatementScope(stmt, sem, [&] {
+    sem->Behaviors().Add(sem::Behavior::kDiscard);
     current_function_->SetHasDiscard();
 
     return ValidateDiscardStatement(sem);
@@ -2376,7 +2391,11 @@ sem::Statement* Resolver::FallthroughStatement(
     const ast::FallthroughStatement* stmt) {
   auto* sem = builder_->create<sem::Statement>(
       stmt, current_compound_statement_, current_function_);
-  return StatementScope(stmt, sem, [&] { return true; });
+  return StatementScope(stmt, sem, [&] {
+    sem->Behaviors().Add(sem::Behavior::kFallthrough);
+
+    return true;
+  });
 }
 
 bool Resolver::ApplyStorageClassUsageToType(ast::StorageClass sc,
