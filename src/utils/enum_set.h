@@ -102,7 +102,7 @@ struct EnumSet {
 
   /// @param e the enum value
   /// @return true if the set contains `e`
-  inline bool Contains(Enum e) { return (set & Bit(e)) != 0; }
+  inline bool Contains(Enum e) const { return (set & Bit(e)) != 0; }
 
   /// Equality operator
   /// @param rhs the other EnumSet to compare this to
