@@ -56,6 +56,22 @@ struct EnumSet {
     return *this;
   }
 
+  /// Adds all of s to this set
+  /// @param s the enum value
+  /// @return this set so calls can be chained
+  inline EnumSet& Add(EnumSet s) {
+    set |= s.set;
+    return *this;
+  }
+
+  /// Removes all of s from this set
+  /// @param s the enum value
+  /// @return this set so calls can be chained
+  inline EnumSet& Remove(EnumSet s) {
+    set &= ~s.set;
+    return *this;
+  }
+
   /// @param e the enum value
   /// @return true if the set contains `e`
   inline bool Contains(Enum e) { return (set & Bit(e)) != 0; }
