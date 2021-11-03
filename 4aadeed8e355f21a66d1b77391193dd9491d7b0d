@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6166f050_a98a3ff3",
+        "filename": "docs/origin-trial-changes.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-03T16:59:24Z",
+      "side": 1,
+      "message": "Note: the branch point for M97 is tomorrow (Nov 4th), so if you don\u0027t land this before then, this\u0027ll either need to be cherry-picked or moved into a new section.",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 64
+      },
+      "revId": "4aadeed8e355f21a66d1b77391193dd9491d7b0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
