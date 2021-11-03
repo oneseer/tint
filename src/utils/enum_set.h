@@ -76,6 +76,22 @@ struct EnumSet {
   /// @return this set so calls can be chained
   inline EnumSet& Remove(EnumSet s) { return (*this = *this - s); }
 
+  /// Adds all the given values to this set
+  /// @param values the values to add
+  /// @return this set so calls can be chained
+  template <typename... VALUES>
+  inline EnumSet& Add(VALUES... values) {
+    return Add(EnumSet(std::forward<VALUES>(values)...));
+  }
+
+  /// Removes all the given values from this set
+  /// @param values the values to remove
+  /// @return this set so calls can be chained
+  template <typename... VALUES>
+  inline EnumSet& Remove(VALUES... values) {
+    return Remove(EnumSet(std::forward<VALUES>(values)...));
+  }
+
   /// @param s the other set
   /// @returns the union of this set with s (this ∪ rhs)
   inline EnumSet operator+(EnumSet s) const {
@@ -92,6 +108,22 @@ struct EnumSet {
     return out;
   }
 
+  /// @param e the enum value
+  /// @returns a copy of this set with e added
+  inline EnumSet operator+(Enum e) const {
+    EnumSet out;
+    out.set = set | Bit(e);
+    return out;
+  }
+
+  /// @param e the enum value
+  /// @returns a copy of this set with e removed
+  inline EnumSet operator-(Enum e) const {
+    EnumSet out;
+    out.set = set & ~Bit(e);
+    return out;
+  }
+
   /// @param s the other set
   /// @returns the intersection of this set with s (this ∩ rhs)
   inline EnumSet operator&(EnumSet s) const {
@@ -103,6 +135,9 @@ struct EnumSet {
   /// @param e the enum value
   /// @return true if the set contains `e`
   inline bool Contains(Enum e) const { return (set & Bit(e)) != 0; }
+
+  /// @return true if the set is empty
+  inline bool Empty() const { return set == 0; }
 
   /// Equality operator
   /// @param rhs the other EnumSet to compare this to
