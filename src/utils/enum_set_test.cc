@@ -60,7 +60,7 @@ TEST(EnumSetTest, ConstructWithMultiple) {
   EXPECT_TRUE(set.Contains(E::C));
 }
 
-TEST(EnumSetTest, Add) {
+TEST(EnumSetTest, AddEnum) {
   EnumSet<E> set;
   set.Add(E::B);
   EXPECT_FALSE(set.Contains(E::A));
@@ -68,9 +68,25 @@ TEST(EnumSetTest, Add) {
   EXPECT_FALSE(set.Contains(E::C));
 }
 
-TEST(EnumSetTest, Remove) {
+TEST(EnumSetTest, RemoveEnum) {
   EnumSet<E> set(E::A, E::B);
   set.Remove(E::B);
+  EXPECT_TRUE(set.Contains(E::A));
+  EXPECT_FALSE(set.Contains(E::B));
+  EXPECT_FALSE(set.Contains(E::C));
+}
+
+TEST(EnumSetTest, AddEnumSet) {
+  EnumSet<E> set;
+  set.Add(EnumSet<E>{E::B, E::C});
+  EXPECT_FALSE(set.Contains(E::A));
+  EXPECT_TRUE(set.Contains(E::B));
+  EXPECT_TRUE(set.Contains(E::C));
+}
+
+TEST(EnumSetTest, RemoveEnumSet) {
+  EnumSet<E> set(E::A, E::B);
+  set.Remove(EnumSet<E>{E::B, E::C});
   EXPECT_TRUE(set.Contains(E::A));
   EXPECT_FALSE(set.Contains(E::B));
   EXPECT_FALSE(set.Contains(E::C));
