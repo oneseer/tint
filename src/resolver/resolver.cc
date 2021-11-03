@@ -2110,7 +2110,7 @@ bool Resolver::Statement(const ast::Statement* stmt) {
   }
 
   // Non-Compound statements
-  sem::Statement* sem_statement = builder_->create<sem::Statement>(
+  auto* sem_statement = builder_->create<sem::Statement>(
       stmt, current_compound_statement_, current_function_);
   builder_->Sem().Add(stmt, sem_statement);
   TINT_SCOPED_ASSIGNMENT(current_statement_, sem_statement);
