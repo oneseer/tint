@@ -3515,6 +3515,8 @@ bool Resolver::VariableDeclStatement(const ast::VariableDeclStatement* stmt) {
     current_block_->AddDecl(stmt->variable);
   }
 
+  current_statement_->AddBehavior(sem::Behavior::kNext);
+
   if (!ValidateVariable(var)) {
     return false;
   }
@@ -4219,6 +4221,8 @@ bool Resolver::Return(const ast::ReturnStatement* ret) {
       return false;
     }
   }
+
+  current_statement_->AddBehavior(sem::Behavior::kReturn);
 
   // Validate after processing the return value expression so that its type is
   // available for validation.
