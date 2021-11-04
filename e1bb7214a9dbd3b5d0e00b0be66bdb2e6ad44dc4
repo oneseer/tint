@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b2fab5c_9019f92e",
+        "filename": "src/utils/unique_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-04T19:55:04Z",
+      "side": 1,
+      "message": "This isn\u0027t a move constructor, right? A move constructor would take a UniqueVector\u0026\u0026 as input. This is just a regular constructor for std::vetor\u003cT\u003e (or we can call it an explicit conversion constructor).\n\nConsider making this constructor accept (const std::vector\u0026) so that a UniqueVector can be constructed from an l-value std::vector - there\u0027s no reason to disallow it that I can see.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "e1bb7214a9dbd3b5d0e00b0be66bdb2e6ad44dc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
