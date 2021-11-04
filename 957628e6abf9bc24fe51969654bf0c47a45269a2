@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "984fb6df_ca11f6b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-04T20:12:54Z",
+      "side": 1,
+      "message": "Couple of nits, otherwise looks great!",
+      "revId": "957628e6abf9bc24fe51969654bf0c47a45269a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65e0646_9e5a2195",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2984,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-04T20:12:54Z",
+      "side": 1,
+      "message": "Please add a `BUG(crbug.com/tint/1188): ` prefix, so there\u0027s some context when someone wonders WTF this is all about.",
+      "revId": "957628e6abf9bc24fe51969654bf0c47a45269a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d449c32_2552c74d",
+        "filename": "src/writer/hlsl/generator_impl_switch_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-04T20:12:54Z",
+      "side": 1,
+      "message": "Just wanted to say, this is SO MUCH NICER.\nGreat job on these helpers.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "957628e6abf9bc24fe51969654bf0c47a45269a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b21ee9_75288aad",
+        "filename": "test/switch/common.wgsl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-04T20:12:54Z",
+      "side": 1,
+      "message": "Please can you move these tests into `test/statements/switch` ?",
+      "revId": "957628e6abf9bc24fe51969654bf0c47a45269a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
