@@ -22,6 +22,30 @@
       },
       "revId": "e1bb7214a9dbd3b5d0e00b0be66bdb2e6ad44dc4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2506a4d0_92e8c4b5",
+        "filename": "src/utils/unique_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-04T20:55:42Z",
+      "side": 1,
+      "message": "Updated the comment.\n\n\u003e Consider making this constructor accept (const std::vector\u0026) so that a UniqueVector can be constructed from an l-value std::vector - there\u0027s no reason to disallow it that I can see.\n\nMeh. This is the constructor we need right now. I\u0027d prefer to add code as and when we need it. Especially as I\u0027m uncertain how good the C++ -\u003e WASM compilers are at stripping unused code.",
+      "parentUuid": "6b2fab5c_9019f92e",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "e1bb7214a9dbd3b5d0e00b0be66bdb2e6ad44dc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
