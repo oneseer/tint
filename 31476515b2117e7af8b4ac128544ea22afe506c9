@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b6d105_d9df4e79",
+        "filename": "src/utils/enum_set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-04T20:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f7a503d_c33fad4b",
+      "range": {
+        "startLine": 122,
+        "startChar": 13,
+        "endLine": 122,
+        "endChar": 45
+      },
+      "revId": "31476515b2117e7af8b4ac128544ea22afe506c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "609361f3_318446c4",
@@ -64,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d65918_dce2d8be",
+        "filename": "src/utils/enum_set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-04T20:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "609361f3_318446c4",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 54
+      },
+      "revId": "31476515b2117e7af8b4ac128544ea22afe506c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0ab7ac9_21989868",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-11-04T19:49:09Z",
       "side": 1,
       "message": "Can you add one more test to iterate over an empty EnumSet, to make sure begin() \u003d\u003d end()?",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "31476515b2117e7af8b4ac128544ea22afe506c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70db47aa_2bbad396",
+        "filename": "src/utils/enum_set_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-04T20:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0ab7ac9_21989868",
       "range": {
         "startLine": 121,
         "startChar": 0,
