@@ -46,6 +46,30 @@
       },
       "revId": "e1bb7214a9dbd3b5d0e00b0be66bdb2e6ad44dc4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e0b225_ddfb3b9c",
+        "filename": "src/utils/unique_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-04T21:18:46Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand how this relates to code stripping, but okay!",
+      "parentUuid": "2506a4d0_92e8c4b5",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "e1bb7214a9dbd3b5d0e00b0be66bdb2e6ad44dc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
