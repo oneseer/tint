@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4967feaf_43f20fb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-04T19:49:09Z",
+      "side": 1,
+      "message": "Looks great, just a few minor things.",
+      "revId": "31476515b2117e7af8b4ac128544ea22afe506c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7a503d_c33fad4b",
+        "filename": "src/utils/enum_set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-04T19:49:09Z",
+      "side": 1,
+      "message": "Prefer \u0027*this !\u003d rhs\u0027 to avoid copy-paste bugs",
+      "range": {
+        "startLine": 122,
+        "startChar": 13,
+        "endLine": 122,
+        "endChar": 45
+      },
+      "revId": "31476515b2117e7af8b4ac128544ea22afe506c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609361f3_318446c4",
+        "filename": "src/utils/enum_set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-04T19:49:09Z",
+      "side": 1,
+      "message": "Consider mentioning that this returns a read-only iterator. Unlike std::bitset, there\u0027s no way to modify the bits via the iterator.",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 54
+      },
+      "revId": "31476515b2117e7af8b4ac128544ea22afe506c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ab7ac9_21989868",
+        "filename": "src/utils/enum_set_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-04T19:49:09Z",
+      "side": 1,
+      "message": "Can you add one more test to iterate over an empty EnumSet, to make sure begin() \u003d\u003d end()?",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "31476515b2117e7af8b4ac128544ea22afe506c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
