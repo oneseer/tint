@@ -177,21 +177,45 @@ bool GeneratorImpl::EmitArrayAccessor(
 
 bool GeneratorImpl::EmitBitcast(std::ostream& out,
                                 const ast::BitcastExpression* expr) {
-  auto* type = TypeOf(expr);
-  if (auto* vec = type->UnwrapRef()->As<sem::Vector>()) {
-    type = vec->type();
+  auto* src_type = TypeOf(expr->expr);
+  auto* dst_type = TypeOf(expr);
+  if (src_type == dst_type) {
+    return EmitExpression(out, expr->expr);
+  }
+  auto* src_component_type = src_type;
+  auto* dst_component_type = dst_type;
+  if (auto* vec = src_type->UnwrapRef()->As<sem::Vector>()) {
+    src_component_type = vec->type();
+  }
+  if (auto* vec = dst_type->UnwrapRef()->As<sem::Vector>()) {
+    dst_component_type = vec->type();
   }
 
-  if (!type->is_integer_scalar() && !type->is_float_scalar()) {
-    diagnostics_.add_error(diag::System::Writer,
-                           "Unable to do bitcast to type " + type->type_name());
+  if (!dst_component_type->is_integer_scalar() &&
+      !dst_component_type->is_float_scalar()) {
+    diagnostics_.add_error(
+        diag::System::Writer,
+        "Unable to do bitcast to type " + dst_type->type_name());
     return false;
   }
 
-  out << "as";
-  if (!EmitType(out, type, ast::StorageClass::kNone, ast::Access::kReadWrite,
-                "")) {
-    return false;
+  if (src_component_type->is_float_scalar() &&
+      dst_component_type->is_unsigned_integer_scalar()) {
+    out << "floatBitsToUint";
+  } else if (src_component_type->is_float_scalar() &&
+             dst_component_type->is_integer_scalar()) {
+    out << "floatBitsToInt";
+  } else if (src_component_type->is_unsigned_integer_scalar() &&
+             dst_component_type->is_float_scalar()) {
+    out << "uintBitsToFloat";
+  } else if (src_component_type->is_integer_scalar() &&
+             dst_component_type->is_float_scalar()) {
+    out << "intBitsToFloat";
+  } else {
+    if (!EmitType(out, dst_type, ast::StorageClass::kNone,
+                  ast::Access::kReadWrite, "")) {
+      return false;
+    }
   }
   out << "(";
   if (!EmitExpression(out, expr->expr)) {
