@@ -27,10 +27,10 @@ namespace sem {
 
 /// Info holds all the resolved semantic information for a Program.
 class Info {
+ public:
   /// Placeholder type used by Get() to provide a default value for EXPLICIT_SEM
   using InferFromAST = std::nullptr_t;
 
- public:
   /// Constructor
   Info();
 
