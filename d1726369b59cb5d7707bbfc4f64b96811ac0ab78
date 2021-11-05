@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be9a9c2_69338968",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-05T15:44:35Z",
+      "side": 1,
+      "message": "Yes. I planned to do as you suggested. Just not addressing const-correctness in this CL.",
+      "parentUuid": "1beab55d_481c381d",
+      "range": {
+        "startLine": 636,
+        "startChar": 4,
+        "endLine": 636,
+        "endChar": 14
+      },
+      "revId": "d1726369b59cb5d7707bbfc4f64b96811ac0ab78",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5806e3b5_86a4041d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-05T15:17:31Z",
       "side": 1,
       "message": "It\u0027s a bit weird now that a bunch of these functions still return bool, while others now return a sem node. Is this a matter of continuing this type of refactoring in the future?",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "d1726369b59cb5d7707bbfc4f64b96811ac0ab78",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d936405a_9414e0e1",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-05T15:44:35Z",
+      "side": 1,
+      "message": "Expressions return sem nodes, others return booleans.\nI see the comment is wrong at the top, so I can move those out. It\u0027s minor, so I\u0027ll probably do this as a follow up, as out-of-order decls is going to require more code shuffling.",
+      "parentUuid": "5806e3b5_86a4041d",
       "range": {
         "startLine": 167,
         "startChar": 0,
