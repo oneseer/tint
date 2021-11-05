@@ -74,8 +74,6 @@ set(TINT_LIB_SRCS
   ast/call_statement.h
   ast/case_statement.cc
   ast/case_statement.h
-  ast/constructor_expression.cc
-  ast/constructor_expression.h
   ast/continue_statement.cc
   ast/continue_statement.h
   ast/decoration.cc
@@ -179,8 +177,6 @@ set(TINT_LIB_SRCS
   ast/texture.cc
   ast/texture.h
   ast/traverse_expressions.h
-  ast/type_constructor_expression.cc
-  ast/type_constructor_expression.h
   ast/type_name.cc
   ast/type_name.h
   ast/ast_type.cc  # TODO(bclayton) - rename to type.cc
@@ -642,7 +638,6 @@ if(${TINT_BUILD_TESTS})
     ast/test_helper.h
     ast/texture_test.cc
     ast/traverse_expressions_test.cc
-    ast/type_constructor_expression_test.cc
     ast/u32_test.cc
     ast/uint_literal_test.cc
     ast/unary_op_expression_test.cc
