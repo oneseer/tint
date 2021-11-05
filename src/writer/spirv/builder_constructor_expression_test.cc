@@ -1689,7 +1689,7 @@ TEST_F(SpvBuilderConstructorTest,
 
   spirv::Builder& b = Build();
 
-  EXPECT_TRUE(b.is_constructor_const(t, true));
+  EXPECT_TRUE(b.IsConstructorConst(t));
   EXPECT_FALSE(b.has_error());
 }
 
@@ -1705,7 +1705,7 @@ TEST_F(SpvBuilderConstructorTest, IsConstructorConst_GlobalVector_WithIdent) {
 
   spirv::Builder& b = Build();
 
-  EXPECT_FALSE(b.is_constructor_const(t, true));
+  EXPECT_FALSE(b.IsConstructorConst(t));
   EXPECT_TRUE(b.has_error());
   EXPECT_EQ(b.error(), "constructor must be a constant expression");
 }
@@ -1720,7 +1720,7 @@ TEST_F(SpvBuilderConstructorTest,
 
   spirv::Builder& b = Build();
 
-  EXPECT_TRUE(b.is_constructor_const(t, true));
+  EXPECT_TRUE(b.IsConstructorConst(t));
   EXPECT_FALSE(b.has_error());
 }
 
@@ -1733,7 +1733,7 @@ TEST_F(SpvBuilderConstructorTest,
 
   spirv::Builder& b = Build();
 
-  EXPECT_FALSE(b.is_constructor_const(t, true));
+  EXPECT_FALSE(b.IsConstructorConst(t));
   EXPECT_FALSE(b.has_error());
 }
 
@@ -1746,7 +1746,7 @@ TEST_F(SpvBuilderConstructorTest,
 
   spirv::Builder& b = Build();
 
-  EXPECT_FALSE(b.is_constructor_const(t, true));
+  EXPECT_FALSE(b.IsConstructorConst(t));
   EXPECT_FALSE(b.has_error());
 }
 
@@ -1759,7 +1759,7 @@ TEST_F(SpvBuilderConstructorTest,
 
   spirv::Builder& b = Build();
 
-  EXPECT_TRUE(b.is_constructor_const(t, false));
+  EXPECT_TRUE(b.IsConstructorConst(t));
   EXPECT_FALSE(b.has_error());
 }
 
@@ -1775,7 +1775,7 @@ TEST_F(SpvBuilderConstructorTest, IsConstructorConst_Vector_WithIdent) {
 
   spirv::Builder& b = Build();
 
-  EXPECT_FALSE(b.is_constructor_const(t, false));
+  EXPECT_FALSE(b.IsConstructorConst(t));
   EXPECT_FALSE(b.has_error());
 }
 
@@ -1792,7 +1792,7 @@ TEST_F(SpvBuilderConstructorTest,
 
   spirv::Builder& b = Build();
 
-  EXPECT_TRUE(b.is_constructor_const(t, false));
+  EXPECT_TRUE(b.IsConstructorConst(t));
   EXPECT_FALSE(b.has_error());
 }
 
@@ -1805,7 +1805,7 @@ TEST_F(SpvBuilderConstructorTest,
 
   spirv::Builder& b = Build();
 
-  EXPECT_FALSE(b.is_constructor_const(t, false));
+  EXPECT_FALSE(b.IsConstructorConst(t));
   EXPECT_FALSE(b.has_error());
 }
 
@@ -1815,7 +1815,7 @@ TEST_F(SpvBuilderConstructorTest, IsConstructorConst_BitCastScalars) {
 
   spirv::Builder& b = Build();
 
-  EXPECT_FALSE(b.is_constructor_const(t, false));
+  EXPECT_FALSE(b.IsConstructorConst(t));
   EXPECT_FALSE(b.has_error());
 }
 
@@ -1830,7 +1830,7 @@ TEST_F(SpvBuilderConstructorTest, IsConstructorConst_Struct) {
 
   spirv::Builder& b = Build();
 
-  EXPECT_TRUE(b.is_constructor_const(t, false));
+  EXPECT_TRUE(b.IsConstructorConst(t));
   EXPECT_FALSE(b.has_error());
 }
 
@@ -1849,7 +1849,7 @@ TEST_F(SpvBuilderConstructorTest,
 
   spirv::Builder& b = Build();
 
-  EXPECT_FALSE(b.is_constructor_const(t, false));
+  EXPECT_FALSE(b.IsConstructorConst(t));
   EXPECT_FALSE(b.has_error());
 }
 

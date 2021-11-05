@@ -15,6 +15,7 @@
 #include "src/resolver/resolver.h"
 
 #include "src/sem/constant.h"
+#include "src/sem/type_constructor.h"
 #include "src/utils/get_or_create.h"
 
 namespace tint {
@@ -32,8 +33,12 @@ sem::Constant Resolver::EvaluateConstantValue(const ast::Expression* expr,
   if (auto* e = expr->As<ast::LiteralExpression>()) {
     return EvaluateConstantValue(e, type);
   }
-  if (auto* e = expr->As<ast::TypeConstructorExpression>()) {
-    return EvaluateConstantValue(e, type);
+  if (auto* e = expr->As<ast::CallExpression>()) {
+    if (auto* call = builder_->Sem().Get(e)) {
+      if (auto* ctor = call->Target()->As<sem::TypeConstructor>()) {
+        return EvaluateConstantValue(call, ctor);
+      }
+    }
   }
   return {};
 }
@@ -58,9 +63,9 @@ sem::Constant Resolver::EvaluateConstantValue(
 }
 
 sem::Constant Resolver::EvaluateConstantValue(
-    const ast::TypeConstructorExpression* type_ctor,
-    const sem::Type* type) {
-  auto& ctor_values = type_ctor->values;
+    const sem::Call* call,
+    const sem::TypeConstructor* ctor) {
+  auto* type = ctor->ReturnType();
   auto* vec = type->As<sem::Vector>();
 
   // For now, only fold scalars and vectors
@@ -71,8 +76,10 @@ sem::Constant Resolver::EvaluateConstantValue(
   auto* elem_type = vec ? vec->type() : type;
   int result_size = vec ? static_cast<int>(vec->Width()) : 1;
 
+  auto& args = call->Arguments();
+
   // For zero value init, return 0s
-  if (ctor_values.empty()) {
+  if (args.empty()) {
     if (elem_type->Is<sem::I32>()) {
       return sem::Constant(type, sem::Constant::Scalars(result_size, 0));
     }
@@ -90,12 +97,11 @@ sem::Constant Resolver::EvaluateConstantValue(
   // Build value for type_ctor from each child value by casting to
   // type_ctor's type.
   sem::Constant::Scalars elems;
-  for (auto* cv : ctor_values) {
-    auto* expr = builder_->Sem().Get(cv);
-    if (!expr || !expr->ConstantValue()) {
+  for (auto* arg : args) {
+    if (!arg || !arg->ConstantValue()) {
       return {};
     }
-    auto cast = ConstantCast(expr->ConstantValue(), elem_type);
+    auto cast = ConstantCast(arg->ConstantValue(), elem_type);
     elems.insert(elems.end(), cast.Elements().begin(), cast.Elements().end());
   }
 

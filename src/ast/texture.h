@@ -62,7 +62,7 @@ bool IsTextureArray(TextureDimension dim);
 int NumCoordinateAxes(TextureDimension dim);
 
 /// A texture type.
-class Texture : public Castable<Texture, Type> {
+class Texture : public Castable<Texture, CoreType> {
  public:
   /// Constructor
   /// @param pid the identifier of the program that owns this node

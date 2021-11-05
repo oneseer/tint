@@ -27,15 +27,18 @@
 #include "src/symbol_table.h"
 
 TINT_INSTANTIATE_TYPEINFO(tint::ast::Type);
+TINT_INSTANTIATE_TYPEINFO(tint::ast::CoreType);
 
 namespace tint {
 namespace ast {
 
 Type::Type(ProgramID pid, const Source& src) : Base(pid, src) {}
-
 Type::Type(Type&&) = default;
-
 Type::~Type() = default;
+
+CoreType::CoreType(ProgramID pid, const Source& src) : Base(pid, src) {}
+CoreType::CoreType(CoreType&&) = default;
+CoreType::~CoreType() = default;
 
 }  // namespace ast
 }  // namespace tint
