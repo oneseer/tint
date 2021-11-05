@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "491e6b59_2d4984ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-05T15:17:31Z",
+      "side": 1,
+      "message": "I went through about 1/2 of this, but it would take too long to really dig into all the changes, so I\u0027m going to +2 because overall it looks good. I understand what you\u0027re doing here, and I like that we no longer have these interim types (VariableInfo, FunctionInfo) to then build the final semantic types. The code is simpler and cleaner. Good job!",
+      "revId": "d1726369b59cb5d7707bbfc4f64b96811ac0ab78",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1beab55d_481c381d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-05T15:17:31Z",
+      "side": 1,
+      "message": "I think the way we can fix these is by having Builder define both a const and non-const version of \u0027Builder::Sem()\u0027. Then here in the Resolver, we have a pointer to non-const Builder, so we can get the non-const Sem() and get modifiable sem objects from it. Post-resolver types will have a pointer to const Builder, so they only get const Sem(), etc.",
+      "range": {
+        "startLine": 636,
+        "startChar": 4,
+        "endLine": 636,
+        "endChar": 14
+      },
+      "revId": "d1726369b59cb5d7707bbfc4f64b96811ac0ab78",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5806e3b5_86a4041d",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-05T15:17:31Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird now that a bunch of these functions still return bool, while others now return a sem node. Is this a matter of continuing this type of refactoring in the future?",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "d1726369b59cb5d7707bbfc4f64b96811ac0ab78",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282b4917_05237a62",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-05T15:17:31Z",
+      "side": 1,
+      "message": "Since this is a private member function template, you could actually define it in the .cpp file instead of inline here.",
+      "revId": "d1726369b59cb5d7707bbfc4f64b96811ac0ab78",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
