@@ -9,7 +9,7 @@ static const bool o = WGSL_SPEC_CONSTANT_1234;
 void main() {
   return;
 }
-/tmp/tint_4uqZfq:2:2: error: spec constant required for constant id 1234
+/tmp/tint_zwznqj:2:2: error: spec constant required for constant id 1234
 #error spec constant required for constant id 1234
  ^
 
