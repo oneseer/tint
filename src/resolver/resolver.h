@@ -234,7 +234,7 @@ class Resolver {
   bool ValidateStatements(const ast::StatementList& stmts);
   bool ValidateStorageTexture(const ast::StorageTexture* t);
   bool ValidateStructure(const sem::Struct* str);
-  bool ValidateStructureConstructor(const ast::TypeConstructorExpression* ctor,
+  bool ValidateStructureConstructor(const ast::CallExpression* ctor,
                                     const sem::Struct* struct_type);
   bool ValidateSwitch(const ast::SwitchStatement* s);
   bool ValidateVariable(const sem::Variable* var);
@@ -243,13 +243,16 @@ class Resolver {
                                    const sem::Type* storage_type,
                                    const sem::Type* rhs_type);
   bool ValidateVector(const sem::Vector* ty, const Source& source);
-  bool ValidateVectorConstructor(const ast::TypeConstructorExpression* ctor,
-                                 const sem::Vector* vec_type);
-  bool ValidateMatrixConstructor(const ast::TypeConstructorExpression* ctor,
-                                 const sem::Matrix* matrix_type);
-  bool ValidateScalarConstructor(const ast::TypeConstructorExpression* ctor,
-                                 const sem::Type* type);
-  bool ValidateArrayConstructor(const ast::TypeConstructorExpression* ctor,
+  bool ValidateVectorConstructor(const ast::CallExpression* ctor,
+                                 const sem::Vector* vec_type,
+                                 const std::string& type_name);
+  bool ValidateMatrixConstructor(const ast::CallExpression* ctor,
+                                 const sem::Matrix* matrix_type,
+                                 const std::string& type_name);
+  bool ValidateScalarConstructor(const ast::CallExpression* ctor,
+                                 const sem::Type* type,
+                                 const std::string& type_name);
+  bool ValidateArrayConstructor(const ast::CallExpression* ctor,
                                 const sem::Array* arr_type);
   bool ValidateTypeDecl(const ast::TypeDecl* named_type) const;
   bool ValidateTextureIntrinsicFunction(const sem::Call* call);
@@ -378,9 +381,8 @@ class Resolver {
                                       const sem::Type* type);
   sem::Constant EvaluateConstantValue(const ast::Literal* literal,
                                       const sem::Type* type);
-  sem::Constant EvaluateConstantValue(
-      const ast::TypeConstructorExpression* type_ctor,
-      const sem::Type* type);
+  sem::Constant EvaluateConstantValue(const ast::CallExpression* type_ctor,
+                                      const sem::Type* type);
 
   /// Sem is a helper for obtaining the semantic node for the given AST node.
   template <typename SEM = sem::Info::InferFromAST,
