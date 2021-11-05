@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "500196d0_b5e77d5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-05T18:32:16Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "aba232c44b5326930034577fa21588951be073ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5f1f62_126c4427",
+        "filename": "src/resolver/intrinsic_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-05T18:32:16Z",
+      "side": 1,
+      "message": "Ok, this varies the component type while also varying the vector length.  That\u0027s fine, as those are almost certainly treated as orthogonal.",
+      "revId": "aba232c44b5326930034577fa21588951be073ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

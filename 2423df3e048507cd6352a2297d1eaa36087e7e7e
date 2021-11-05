@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf01936_779e0584",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-05T18:32:16Z",
+      "side": 0,
+      "message": "Unrelated, but ok.",
+      "revId": "2423df3e048507cd6352a2297d1eaa36087e7e7e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
