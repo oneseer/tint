@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7bb70c_b5dbbea6",
+        "filename": "docs/end-to-end-tests.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-05T15:20:17Z",
+      "side": 1,
+      "message": "Not important for this change, but I think we should rename the script to \u0027end-to-end-tests\u0027 to make it more clear what it\u0027s for, and to make it more clear that this document refers to that.",
+      "range": {
+        "startLine": 19,
+        "startChar": 49,
+        "endLine": 19,
+        "endChar": 60
+      },
+      "revId": "b56b0e8bcc20c2b0b80eb0306d0ff4e244a449bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
