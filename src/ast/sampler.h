@@ -17,7 +17,7 @@
 
 #include <string>
 
-#include "src/ast/type.h"
+#include "src/ast/core_type.h"
 
 namespace tint {
 namespace ast {
@@ -36,7 +36,7 @@ enum class SamplerKind {
 std::ostream& operator<<(std::ostream& out, SamplerKind kind);
 
 /// A sampler type.
-class Sampler : public Castable<Sampler, Type> {
+class Sampler : public Castable<Sampler, CoreType> {
  public:
   /// Constructor
   /// @param pid the identifier of the program that owns this node

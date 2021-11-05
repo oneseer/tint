@@ -17,7 +17,7 @@
 
 #include <string>
 
-#include "src/ast/type.h"
+#include "src/ast/core_type.h"
 
 // X11 likes to #define Bool leading to confusing error messages.
 // If its defined, undefine it.
@@ -29,7 +29,7 @@ namespace tint {
 namespace ast {
 
 /// A boolean type
-class Bool : public Castable<Bool, Type> {
+class Bool : public Castable<Bool, CoreType> {
  public:
   /// Constructor
   /// @param pid the identifier of the program that owns this node

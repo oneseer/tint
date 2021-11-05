@@ -17,13 +17,13 @@
 
 #include <string>
 
-#include "src/ast/type.h"
+#include "src/ast/core_type.h"
 
 namespace tint {
 namespace ast {
 
 /// An atomic type.
-class Atomic : public Castable<Atomic, Type> {
+class Atomic : public Castable<Atomic, CoreType> {
  public:
   /// Constructor
   /// @param pid the identifier of the program that owns this node

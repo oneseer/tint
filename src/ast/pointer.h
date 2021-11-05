@@ -18,14 +18,14 @@
 #include <string>
 
 #include "src/ast/access.h"
+#include "src/ast/core_type.h"
 #include "src/ast/storage_class.h"
-#include "src/ast/type.h"
 
 namespace tint {
 namespace ast {
 
 /// A pointer type.
-class Pointer : public Castable<Pointer, Type> {
+class Pointer : public Castable<Pointer, CoreType> {
  public:
   /// Constructor
   /// @param pid the identifier of the program that owns this node

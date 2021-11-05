@@ -17,13 +17,13 @@
 
 #include <string>
 
-#include "src/ast/type.h"
+#include "src/ast/core_type.h"
 
 namespace tint {
 namespace ast {
 
 /// A vector type.
-class Vector : public Castable<Vector, Type> {
+class Vector : public Castable<Vector, CoreType> {
  public:
   /// Constructor
   /// @param pid the identifier of the program that owns this node

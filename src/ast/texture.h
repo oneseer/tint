@@ -15,7 +15,7 @@
 #ifndef SRC_AST_TEXTURE_H_
 #define SRC_AST_TEXTURE_H_
 
-#include "src/ast/type.h"
+#include "src/ast/core_type.h"
 
 namespace tint {
 namespace ast {
@@ -62,7 +62,7 @@ bool IsTextureArray(TextureDimension dim);
 int NumCoordinateAxes(TextureDimension dim);
 
 /// A texture type.
-class Texture : public Castable<Texture, Type> {
+class Texture : public Castable<Texture, CoreType> {
  public:
   /// Constructor
   /// @param pid the identifier of the program that owns this node

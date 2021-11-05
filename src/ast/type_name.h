@@ -17,13 +17,13 @@
 
 #include <string>
 
-#include "src/ast/type.h"
+#include "src/ast/core_type.h"
 
 namespace tint {
 namespace ast {
 
 /// A named type (i.e. struct or alias)
-class TypeName : public Castable<TypeName, Type> {
+class TypeName : public Castable<TypeName, CoreType> {
  public:
   /// Constructor
   /// @param pid the identifier of the program that owns this node

@@ -33,6 +33,8 @@ class Type : public Castable<Type, Node> {
  public:
   /// Move constructor
   Type(Type&&);
+
+  /// Destructor
   ~Type() override;
 
   /// @param symbols the program's symbol table
