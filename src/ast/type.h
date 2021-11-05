@@ -33,6 +33,8 @@ class Type : public Castable<Type, Node> {
  public:
   /// Move constructor
   Type(Type&&);
+
+  /// Destructor
   ~Type() override;
 
   /// @param symbols the program's symbol table
@@ -45,6 +47,22 @@ class Type : public Castable<Type, Node> {
   /// @param pid the identifier of the program that owns this node
   /// @param src the source of this node
   Type(ProgramID pid, const Source& src);
+};
+
+/// Base class for non-user declared types (i.e. not a TypeName)
+class CoreType : public Castable<CoreType, Type> {
+ public:
+  /// Move constructor
+  CoreType(CoreType&&);
+
+  /// Destructor
+  ~CoreType() override;
+
+ protected:
+  /// Constructor
+  /// @param pid the identifier of the program that owns this node
+  /// @param src the source of this node
+  CoreType(ProgramID pid, const Source& src);
 };
 
 }  // namespace ast
