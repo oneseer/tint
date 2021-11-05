@@ -28,10 +28,11 @@ void F3(int, S, float) {}
 TEST(ParamType, Function) {
   F1({});        // Avoid unused method warning
   F3(0, {}, 0);  // Avoid unused method warning
-  static_assert(std::is_same<ParamTypeT<decltype(&F1), 0>, S>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(&F3), 0>, int>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(&F3), 1>, S>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(&F3), 2>, float>::value, "");
+  static_assert(std::is_same<ParameterType<decltype(&F1), 0>, S>::value, "");
+  static_assert(std::is_same<ParameterType<decltype(&F3), 0>, int>::value, "");
+  static_assert(std::is_same<ParameterType<decltype(&F3), 1>, S>::value, "");
+  static_assert(std::is_same<ParameterType<decltype(&F3), 2>, float>::value,
+                "");
 }
 
 TEST(ParamType, Method) {
@@ -42,10 +43,11 @@ TEST(ParamType, Method) {
   };
   C().F1({});        // Avoid unused method warning
   C().F3(0, {}, 0);  // Avoid unused method warning
-  static_assert(std::is_same<ParamTypeT<decltype(&C::F1), 0>, S>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(&C::F3), 0>, int>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(&C::F3), 1>, S>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(&C::F3), 2>, float>::value,
+  static_assert(std::is_same<ParameterType<decltype(&C::F1), 0>, S>::value, "");
+  static_assert(std::is_same<ParameterType<decltype(&C::F3), 0>, int>::value,
+                "");
+  static_assert(std::is_same<ParameterType<decltype(&C::F3), 1>, S>::value, "");
+  static_assert(std::is_same<ParameterType<decltype(&C::F3), 2>, float>::value,
                 "");
 }
 
@@ -57,10 +59,11 @@ TEST(ParamType, ConstMethod) {
   };
   C().F1({});        // Avoid unused method warning
   C().F3(0, {}, 0);  // Avoid unused method warning
-  static_assert(std::is_same<ParamTypeT<decltype(&C::F1), 0>, S>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(&C::F3), 0>, int>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(&C::F3), 1>, S>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(&C::F3), 2>, float>::value,
+  static_assert(std::is_same<ParameterType<decltype(&C::F1), 0>, S>::value, "");
+  static_assert(std::is_same<ParameterType<decltype(&C::F3), 0>, int>::value,
+                "");
+  static_assert(std::is_same<ParameterType<decltype(&C::F3), 1>, S>::value, "");
+  static_assert(std::is_same<ParameterType<decltype(&C::F3), 2>, float>::value,
                 "");
 }
 
@@ -72,29 +75,30 @@ TEST(ParamType, StaticMethod) {
   };
   C::F1({});        // Avoid unused method warning
   C::F3(0, {}, 0);  // Avoid unused method warning
-  static_assert(std::is_same<ParamTypeT<decltype(&C::F1), 0>, S>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(&C::F3), 0>, int>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(&C::F3), 1>, S>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(&C::F3), 2>, float>::value,
+  static_assert(std::is_same<ParameterType<decltype(&C::F1), 0>, S>::value, "");
+  static_assert(std::is_same<ParameterType<decltype(&C::F3), 0>, int>::value,
+                "");
+  static_assert(std::is_same<ParameterType<decltype(&C::F3), 1>, S>::value, "");
+  static_assert(std::is_same<ParameterType<decltype(&C::F3), 2>, float>::value,
                 "");
 }
 
 TEST(ParamType, FunctionLike) {
   using F1 = std::function<void(S)>;
   using F3 = std::function<void(int, S, float)>;
-  static_assert(std::is_same<ParamTypeT<F1, 0>, S>::value, "");
-  static_assert(std::is_same<ParamTypeT<F3, 0>, int>::value, "");
-  static_assert(std::is_same<ParamTypeT<F3, 1>, S>::value, "");
-  static_assert(std::is_same<ParamTypeT<F3, 2>, float>::value, "");
+  static_assert(std::is_same<ParameterType<F1, 0>, S>::value, "");
+  static_assert(std::is_same<ParameterType<F3, 0>, int>::value, "");
+  static_assert(std::is_same<ParameterType<F3, 1>, S>::value, "");
+  static_assert(std::is_same<ParameterType<F3, 2>, float>::value, "");
 }
 
 TEST(ParamType, Lambda) {
   auto l1 = [](S) {};
   auto l3 = [](int, S, float) {};
-  static_assert(std::is_same<ParamTypeT<decltype(l1), 0>, S>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(l3), 0>, int>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(l3), 1>, S>::value, "");
-  static_assert(std::is_same<ParamTypeT<decltype(l3), 2>, float>::value, "");
+  static_assert(std::is_same<ParameterType<decltype(l1), 0>, S>::value, "");
+  static_assert(std::is_same<ParameterType<decltype(l3), 0>, int>::value, "");
+  static_assert(std::is_same<ParameterType<decltype(l3), 1>, S>::value, "");
+  static_assert(std::is_same<ParameterType<decltype(l3), 2>, float>::value, "");
 }
 
 }  // namespace traits
