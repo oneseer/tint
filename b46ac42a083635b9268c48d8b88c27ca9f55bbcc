@@ -16,6 +16,24 @@
       "message": "Nit: perhaps \"spirv-val and glslang are statically linked\", if that\u0027s relevant to this comment",
       "revId": "b46ac42a083635b9268c48d8b88c27ca9f55bbcc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54600c4_ad972f90",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-05T22:43:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0926e88b_47a82ed3",
+      "revId": "b46ac42a083635b9268c48d8b88c27ca9f55bbcc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
