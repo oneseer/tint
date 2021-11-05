@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db38d0c_022dd882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-05T22:35:58Z",
+      "side": 1,
+      "message": "Thanks for doing this!\n\nLet\u0027s go ahead and land it. Although I\u0027m sure there will be mass-rebaselines to come, the tools should make that easy. And at least the compute, SSBO and UBO stuff is plausible now.",
+      "revId": "4763b029e560427c24eac1dab56ee5b8a6e2e773",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc8d251_a9f40ec1",
+        "filename": "test/bug/tint/1046.wgsl.expected.glsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-05T22:35:58Z",
+      "side": 1,
+      "message": "Interesting. Looks like some renaming/collision-avoidance of in \u0026 out params will be necessary.",
+      "revId": "4763b029e560427c24eac1dab56ee5b8a6e2e773",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

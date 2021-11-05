@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50090f38_b21c5f7c",
+        "filename": "test/array/assign_to_function_var.wgsl.expected.glsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-05T22:35:58Z",
+      "side": 0,
+      "message": "These empty files are a bit of a problem. I suspects it\u0027s because the GLSL writer iterates over all entry points (generating a shader for each) but these tests don\u0027t have any. Perhaps we could special-case zero entry points, and just emit code for everything and insert a dummy main() to satisfy glslang.\n\nI\u0027ve logged this as https://bugs.chromium.org/p/tint/issues/detail?id\u003d1268.",
+      "revId": "b46ac42a083635b9268c48d8b88c27ca9f55bbcc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7f381e_6eb02afe",
+        "filename": "test/bug/fxc/dyn_array_idx/write/function_via_param.wgsl.expected.hlsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-05T22:35:58Z",
+      "side": 0,
+      "message": "Nit: might want to mention in the desc that this CL also contains some HLSL updates.",
+      "revId": "b46ac42a083635b9268c48d8b88c27ca9f55bbcc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
