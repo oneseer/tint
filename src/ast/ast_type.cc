@@ -32,10 +32,11 @@ namespace tint {
 namespace ast {
 
 Type::Type(ProgramID pid, const Source& src) : Base(pid, src) {}
-
 Type::Type(Type&&) = default;
-
 Type::~Type() = default;
+
+CoreType::CoreType(ProgramID pid, const Source& src) : Base(pid, src) {}
+CoreType::CoreType(CoreType&&) = default;
 
 }  // namespace ast
 }  // namespace tint

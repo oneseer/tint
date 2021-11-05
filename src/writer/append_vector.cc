@@ -23,10 +23,9 @@ namespace writer {
 
 namespace {
 
-const ast::TypeConstructorExpression* AsVectorConstructor(
-    ProgramBuilder* b,
-    const ast::Expression* expr) {
-  if (auto* constructor = expr->As<ast::TypeConstructorExpression>()) {
+const ast::CallExpression* AsVectorConstructor(ProgramBuilder* b,
+                                               const ast::Expression* expr) {
+  if (auto* constructor = expr->As<ast::CallExpression>()) {
     if (b->TypeOf(constructor)->Is<sem::Vector>()) {
       return constructor;
     }
@@ -36,10 +35,9 @@ const ast::TypeConstructorExpression* AsVectorConstructor(
 
 }  // namespace
 
-const ast::TypeConstructorExpression* AppendVector(
-    ProgramBuilder* b,
-    const ast::Expression* vector,
-    const ast::Expression* scalar) {
+const sem::Call* AppendVector(ProgramBuilder* b,
+                              const ast::Expression* vector,
+                              const ast::Expression* scalar) {
   uint32_t packed_size;
   const sem::Type* packed_el_sem_ty;
   auto* vector_sem = b->Sem().Get(vector);

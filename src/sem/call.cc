@@ -25,8 +25,9 @@ namespace sem {
 Call::Call(const ast::CallExpression* declaration,
            const CallTarget* target,
            std::vector<const sem::Expression*> arguments,
-           Statement* statement)
-    : Base(declaration, target->ReturnType(), statement, Constant{}),
+           Statement* statement,
+           Constant constant)
+    : Base(declaration, target->ReturnType(), statement, std::move(constant)),
       target_(target),
       arguments_(std::move(arguments)) {}
 
