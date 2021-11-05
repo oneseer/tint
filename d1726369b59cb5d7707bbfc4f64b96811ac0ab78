@@ -112,6 +112,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e32fe9_006f744c",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-05T16:37:39Z",
+      "side": 1,
+      "message": "Did it anyway.",
+      "parentUuid": "d936405a_9414e0e1",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "d1726369b59cb5d7707bbfc4f64b96811ac0ab78",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "282b4917_05237a62",
@@ -125,6 +149,24 @@
       "writtenOn": "2021-11-05T15:17:31Z",
       "side": 1,
       "message": "Since this is a private member function template, you could actually define it in the .cpp file instead of inline here.",
+      "revId": "d1726369b59cb5d7707bbfc4f64b96811ac0ab78",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f980a3d_e79ecd9b",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-05T16:37:39Z",
+      "side": 1,
+      "message": "Was a bit complicated due to the use of `auto` and the meta-template stuff, but done.",
+      "parentUuid": "282b4917_05237a62",
       "revId": "d1726369b59cb5d7707bbfc4f64b96811ac0ab78",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
