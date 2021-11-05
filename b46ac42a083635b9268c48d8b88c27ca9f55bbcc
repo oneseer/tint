@@ -33,6 +33,24 @@
       "message": "Nit: might want to mention in the desc that this CL also contains some HLSL updates.",
       "revId": "b46ac42a083635b9268c48d8b88c27ca9f55bbcc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5bceed_b9bab123",
+        "filename": "test/bug/fxc/dyn_array_idx/write/function_via_param.wgsl.expected.hlsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-05T22:45:04Z",
+      "side": 0,
+      "message": "That\u0027s unintentional. Thanks for spotting.",
+      "parentUuid": "8f7f381e_6eb02afe",
+      "revId": "b46ac42a083635b9268c48d8b88c27ca9f55bbcc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
