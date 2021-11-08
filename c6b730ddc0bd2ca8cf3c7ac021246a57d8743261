@@ -16,6 +16,23 @@
       "message": "Ben: PTAL. Thanks!",
       "revId": "c6b730ddc0bd2ca8cf3c7ac021246a57d8743261",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb17c87_25948148",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T15:44:15Z",
+      "side": 1,
+      "message": "I don\u0027t think \u0027%\u0027 currently maps to GLSL\u0027s mod().\n\nSee: https://github.com/gpuweb/gpuweb/pull/1945\n\u003e GLSL \u0027mod\u0027 builtin: defined as (x - y*floor(x/y))\n\nWGSL\u0027s operator % () currently maps to OpFRem, which is: (x - y * trunc(x/y))\n\nThere are discussions right now to change either WGSL\u0027s floating point modulo or integer modulo, as they\u0027re inconsistent. \n\nI think the current plan is to change the integer modulo (https://github.com/gpuweb/gpuweb/pull/2187). But the WG might change their mind.",
+      "revId": "c6b730ddc0bd2ca8cf3c7ac021246a57d8743261",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
