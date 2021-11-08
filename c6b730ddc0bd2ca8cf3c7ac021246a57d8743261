@@ -51,6 +51,24 @@
       "parentUuid": "9eb17c87_25948148",
       "revId": "c6b730ddc0bd2ca8cf3c7ac021246a57d8743261",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9a343a_9b0ce5ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-08T17:15:34Z",
+      "side": 1,
+      "message": "It looks like, for OpFRem, SPIRV-Cross emits exactly the actual expression above: (x - y * trunc(x/y)). So that\u0027s what I\u0027ve done as well.",
+      "parentUuid": "157cf4b8_08176d39",
+      "revId": "c6b730ddc0bd2ca8cf3c7ac021246a57d8743261",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
