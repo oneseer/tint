@@ -140,6 +140,9 @@ SanitizedResult Sanitize(const Program* in,
   // Simplify cleans up messy `*(&(expr))` expressions from InlinePointerLets.
   manager.Add<transform::Simplify>();
   manager.Add<transform::RemovePhonies>();
+  // CalculateArrayLength must come after InlinePointerLets and Simplify, as
+  // it assumes that the form of the array length argument is &var.array.
+  manager.Add<transform::CalculateArrayLength>();
   // DecomposeMemoryAccess must come after:
   // * InlinePointerLets, as we cannot take the address of calls to
   //   DecomposeMemoryAccess::Intrinsic.
@@ -148,10 +151,6 @@ SanitizedResult Sanitize(const Program* in,
   // * RemovePhonies, as phonies can be assigned a pointer to a
   //   non-constructible buffer, or dynamic array, which DMA cannot cope with.
   manager.Add<transform::DecomposeMemoryAccess>();
-  // CalculateArrayLength must come after DecomposeMemoryAccess, as
-  // DecomposeMemoryAccess special-cases the arrayLength() intrinsic, which
-  // will be transformed by CalculateArrayLength
-  manager.Add<transform::CalculateArrayLength>();
   manager.Add<transform::ExternalTextureTransform>();
   manager.Add<transform::PromoteInitializersToConstVar>();
   manager.Add<transform::PadArrayElements>();

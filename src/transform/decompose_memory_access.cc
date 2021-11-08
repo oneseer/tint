@@ -31,11 +31,13 @@
 #include "src/sem/array.h"
 #include "src/sem/atomic_type.h"
 #include "src/sem/call.h"
+#include "src/sem/function.h"
 #include "src/sem/member_accessor_expression.h"
 #include "src/sem/reference_type.h"
 #include "src/sem/statement.h"
 #include "src/sem/struct.h"
 #include "src/sem/variable.h"
+#include "src/transform/calculate_array_length.h"
 #include "src/utils/get_or_create.h"
 #include "src/utils/hash.h"
 
@@ -918,6 +920,17 @@ void DecomposeMemoryAccess::Run(CloneContext& ctx, const DataMap&, DataMap&) {
 
     if (auto* call_expr = node->As<ast::CallExpression>()) {
       auto* call = sem.Get(call_expr);
+      if (auto* function = call->Target()->As<sem::Function>()) {
+        if (ast::HasDecoration<
+                transform::CalculateArrayLength::BufferSizeIntrinsic>(
+                function->Declaration()->decorations)) {
+          // BufferSizeIntrinsic(X, &result)
+          // Don't convert X into a load, this intrinsic actually requires the
+          // real pointer.
+          state.TakeAccess(call_expr->args[0]);
+          continue;
+        }
+      }
       if (auto* intrinsic = call->Target()->As<sem::Intrinsic>()) {
         if (intrinsic->Type() == sem::IntrinsicType::kIgnore) {  // [DEPRECATED]
           // ignore(X)
@@ -930,13 +943,6 @@ void DecomposeMemoryAccess::Run(CloneContext& ctx, const DataMap&, DataMap&) {
               return ctx.CloneWithoutTransform(access.var->Declaration());
             });
           }
-          continue;
-        }
-        if (intrinsic->Type() == sem::IntrinsicType::kArrayLength) {
-          // arrayLength(X)
-          // Don't convert X into a load, this intrinsic actually requires the
-          // real pointer.
-          state.TakeAccess(call_expr->args[0]);
           continue;
         }
         if (intrinsic->IsAtomic()) {
