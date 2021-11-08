@@ -137,6 +137,7 @@ SanitizedResult Sanitize(const Program* in,
   // only accessed directly via member accessors.
   manager.Add<transform::NumWorkgroupsFromUniform>();
   manager.Add<transform::InlinePointerLets>();
+  manager.Add<transform::CalculateArrayLength>();
   // Simplify cleans up messy `*(&(expr))` expressions from InlinePointerLets.
   manager.Add<transform::Simplify>();
   manager.Add<transform::RemovePhonies>();
@@ -148,10 +149,6 @@ SanitizedResult Sanitize(const Program* in,
   // * RemovePhonies, as phonies can be assigned a pointer to a
   //   non-constructible buffer, or dynamic array, which DMA cannot cope with.
   manager.Add<transform::DecomposeMemoryAccess>();
-  // CalculateArrayLength must come after DecomposeMemoryAccess, as
-  // DecomposeMemoryAccess special-cases the arrayLength() intrinsic, which
-  // will be transformed by CalculateArrayLength
-  manager.Add<transform::CalculateArrayLength>();
   manager.Add<transform::ExternalTextureTransform>();
   manager.Add<transform::PromoteInitializersToConstVar>();
   manager.Add<transform::PadArrayElements>();
