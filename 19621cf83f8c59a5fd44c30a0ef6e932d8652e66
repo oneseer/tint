@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec5878d_a13a6759",
+        "filename": "src/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T13:34:22Z",
+      "side": 1,
+      "message": "Please also add these file to the CMakeLists",
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f531928_8c461454",
+        "filename": "src/transform/multiplanar_external_texture_transform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T13:34:22Z",
+      "side": 1,
+      "message": "A lot of the verbosity of AST construction can be significantly reduced by using the helpers in ProgramBuilder.h.\nI\u0027ve added a suggestion for createTexFnExtStatementList(), but the other functions in this file can also be reduced similarly.",
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7869076_29243a10",
+        "filename": "src/transform/multiplanar_external_texture_transform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T13:34:22Z",
+      "side": 1,
+      "message": "multiplanar_external_texture_transform.cc:36:17: error: constructor parameter \u0027bindingsMap\u0027 shadows the field \u0027bindingsMap\u0027 of \u0027NewBindingPoints\u0027 [-Werror,-Wshadow-field-in-constructor]",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6d83fe_5a0fbb27",
+        "filename": "src/transform/multiplanar_external_texture_transform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T13:34:22Z",
+      "side": 1,
+      "message": "rm newline",
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254fc556_387a9160",
+        "filename": "src/transform/multiplanar_external_texture_transform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T13:34:22Z",
+      "side": 1,
+      "message": "This function makes several passes of the AST, and uses CloneContext::Replace(), which is deprecated in favour of either ReplaceAll() or the Replace() that takes a callback.\n\nI\u0027d recommend trying to restructure this to use ReplaceAll(), which I believe could be used to reduce the code to a single AST pass, and avoids some nasty pitfalls where you can end up with orphaned AST nodes. Note: You can register multiple replacements with ReplaceAll(), while still only performing a single pass of the AST.\n\nsrc/transform/pad_array_elements.cc might provide some good examples.",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 45
+      },
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2abb97b_d6e000c9",
+        "filename": "src/transform/multiplanar_external_texture_transform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T13:34:22Z",
+      "side": 1,
+      "message": "If you take advantage of the helpers in ProgramBuilder.h, this can be reduced significantly:\n\n{\n  using f32 \u003d ProgramBuilder::f32;\n\n  auto\u0026 b \u003d *ctx.dst;\n\n  const ast::CallExpression* singlePlaneCall;\n  const ast::CallExpression* plane0Call;\n  const ast::CallExpression* plane1Call;\n  if (callType \u003d\u003d sem::IntrinsicType::kTextureSampleLevel) {\n    // textureSampleLevel(plane0, smp, coord.xy, 0.0);\n    singlePlaneCall \u003d b.Call(\"textureSampleLevel\", syms.plane0Sym, syms.smpSym,\n                             syms.coordSym, 0.0f);\n    // textureSampleLevel(plane0, smp, coord.xy, 0.0);\n    plane0Call \u003d b.Call(\"textureSampleLevel\", syms.plane0Sym, syms.smpSym,\n                        syms.coordSym, 0.0f);\n    // textureSampleLevel(plane1, smp, coord.xy, 0.0);\n    plane1Call \u003d b.Call(\"textureSampleLevel\", syms.plane1Sym, syms.smpSym,\n                        syms.coordSym, 0.0f);\n  } else if (callType \u003d\u003d sem::IntrinsicType::kTextureLoad) {\n    // textureLoad(plane0, coords.xy, 0);\n    singlePlaneCall \u003d b.Call(\"textureLoad\", syms.plane0Sym, syms.coordSym, 0);\n    // textureLoad(plane0, coords.xy, 0);\n    plane0Call \u003d b.Call(\"textureLoad\", syms.plane0Sym, syms.coordSym, 0);\n    // textureLoad(plane1, coords.xy, 0);\n    plane1Call \u003d b.Call(\"textureLoad\", syms.plane1Sym, syms.coordSym, 0);\n  }\n\n  return {\n      // if (params.numPlanes \u003d\u003d 1u) {\n      //    return singlePlaneCall\n      // }\n      b.If(b.create\u003cast::BinaryExpression\u003e(\n               ast::BinaryOp::kEqual,\n               b.MemberAccessor(syms.paramsSym, syms.numPlanes), b.Expr(1u)),\n           b.Block(b.Return(singlePlaneCall))),\n\n      // let y \u003d plane0Call.r - 0.0625;\n      b.Decl(b.Const(\"y\", nullptr,\n                     b.Sub(b.MemberAccessor(plane0Call, \"r\"), 0.0625f))),\n\n      // let uv \u003d plane1Call.rg - 0.5;\n      b.Decl(b.Const(\"uv\", nullptr,\n                     b.Sub(b.MemberAccessor(plane1Call, \"rg\"), 0.5f))),\n\n      // let u \u003d uv.x;\n\n      b.Decl(b.Const(\"u\", nullptr, b.MemberAccessor(\"uv\", \"x\"))),\n\n      // let v \u003d uv.y;\n\n      b.Decl(b.Const(\"v\", nullptr, b.MemberAccessor(\"uv\", \"y\"))),\n\n      // let r \u003d 1.164 * y + params.vr * v;\n      b.Decl(b.Const(\n          \"r\", nullptr,\n          b.Add(b.Mul(1.164f, \"y\"),\n                b.Mul(b.MemberAccessor(syms.paramsSym, syms.vr), \"v\")))),\n\n      // let g \u003d 1.164 * y - params.ug * u - params.vg * v;\n      b.Decl(b.Const(\n          \"g\", nullptr,\n          b.Sub(b.Sub(b.Mul(1.164f, \"y\"),\n                      b.Mul(b.MemberAccessor(syms.paramsSym, syms.ug), \"u\")),\n                b.Mul(b.MemberAccessor(syms.paramsSym, syms.vg), \"v\")))),\n\n      // let b \u003d 1.164 * y + params.ub * u;\n      b.Decl(b.Const(\n          \"b\", nullptr,\n          b.Add(b.Mul(1.164f, \"y\"),\n                b.Mul(b.MemberAccessor(syms.paramsSym, syms.ub), \"u\")))),\n\n      // return vec4\u003cf32\u003e(r, g, b, 1.0);\n      b.Return(b.vec4\u003cf32\u003e(\"r\", \"g\", \"b\", 1.0f)),\n  };\n}",
+      "range": {
+        "startLine": 378,
+        "startChar": 33,
+        "endLine": 595,
+        "endChar": 1
+      },
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59af488a_c2846b62",
+        "filename": "src/transform/multiplanar_external_texture_transform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T13:34:22Z",
+      "side": 1,
+      "message": "Tint uses doxygen-1.8.18 for comments / documentation. Comments like this need triple slashes (///)\nPlease install that and ensure that all warnings are addressed.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 2
+      },
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5752bab1_8230bb47",
+        "filename": "src/transform/multiplanar_external_texture_transform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T13:34:22Z",
+      "side": 1,
+      "message": "This doesn\u0027t appear to be part of the public API. Can it be moved into the transform class or cc file (see below)?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c57564_7b692489",
+        "filename": "src/transform/multiplanar_external_texture_transform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T13:34:22Z",
+      "side": 1,
+      "message": "As this class is already in a transform namespace, we can drop the Transform suffix.",
+      "range": {
+        "startLine": 46,
+        "startChar": 32,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a73e0670_803088bd",
+        "filename": "src/transform/multiplanar_external_texture_transform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T13:34:22Z",
+      "side": 1,
+      "message": "Do we need two separate transforms (ExternalTextureTransform and MultiplanarExternalTextureTransform), or can they be combined?",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28170f59_68a9e66b",
+        "filename": "src/transform/multiplanar_external_texture_transform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T13:34:22Z",
+      "side": 1,
+      "message": "You may wish to PIMPL this with a \u0027struct State;\u0027, which is defined and used privately inside the .cc file. That way you keep the public header free from implementation details.\n\nSee src/transform/module_scope_var_to_entry_point_param.[h,cc] for an example of this.",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "598dbfca_9fee91f5",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T13:34:22Z",
+      "side": 1,
+      "message": "Please also add this file to the CMakeLists",
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
