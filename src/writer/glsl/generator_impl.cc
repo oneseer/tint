@@ -273,6 +273,21 @@ bool GeneratorImpl::EmitBinary(std::ostream& out,
     return true;
   }
 
+  if (expr->op == ast::BinaryOp::kModulo &&
+      (TypeOf(expr->lhs)->UnwrapRef()->is_float_scalar_or_vector() ||
+       TypeOf(expr->rhs)->UnwrapRef()->is_float_scalar_or_vector())) {
+    out << "mod(";
+    if (!EmitExpression(out, expr->lhs)) {
+      return false;
+    }
+    out << ", ";
+    if (!EmitExpression(out, expr->rhs)) {
+      return false;
+    }
+    out << ")";
+    return true;
+  }
+
   out << "(";
   if (!EmitExpression(out, expr->lhs)) {
     return false;
