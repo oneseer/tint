@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854f618d_fd089a44",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T17:52:12Z",
+      "side": 1,
+      "message": "You need to generate a helper function for this.\n\nConsider: `a() % b()`.\nWith this code, you\u0027ll end up calling a and b more than once.\n\nSee writer::hlsl::GeneratorImpl::EmitModfCall() for HLSL\u0027s implementation.",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 5
+      },
+      "revId": "44a9bf00210eb4256e300db69a7bb7f1b81afc25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
