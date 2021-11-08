@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "726fb4a4_dfdb2569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-08T13:35:32Z",
+      "side": 1,
+      "message": "Great start. There\u0027s a lot of helpers that can reduce the verbosity of this code. I\u0027d also like to try and reduce the use of CloneContext::Replace(), if possible.\n",
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ec5878d_a13a6759",
