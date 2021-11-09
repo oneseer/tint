@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de57cc8d_a3121504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-09T18:36:16Z",
+      "side": 1,
+      "message": "PTAL! tbh, not sure if this is the best way to do this. I think it\u0027s the first transform which adds decorations to the AST which are processed by another (internal) transform later. Open to other ideas!",
+      "revId": "c15cc47ce36f25be809b7e3d60695830fe7c0af0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d817f1c2_bb7ca428",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-09T18:36:16Z",
+      "side": 1,
+      "message": "this moved from before to after buffer_size_result is declared, which changed the symbol naming of a bunch of variables in the tests",
+      "range": {
+        "startLine": 332,
+        "startChar": 15,
+        "endLine": 333,
+        "endChar": 67
+      },
+      "revId": "c15cc47ce36f25be809b7e3d60695830fe7c0af0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca5517b8_7e2b46d1",
+        "filename": "src/writer/msl/generator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-09T18:36:16Z",
+      "side": 1,
+      "message": "include isn\u0027t needed.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "c15cc47ce36f25be809b7e3d60695830fe7c0af0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

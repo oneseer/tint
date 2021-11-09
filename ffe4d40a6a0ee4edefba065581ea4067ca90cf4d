@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f52c3a_533627c5",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-09T18:36:16Z",
+      "side": 1,
+      "message": "I factored this out of the existing loop below but I have some questions below.",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "ffe4d40a6a0ee4edefba065581ea4067ca90cf4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44dc76fd_3d5e3174",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-09T18:36:16Z",
+      "side": 1,
+      "message": "this ASSERT is new, and it seems like it never fails (in tests at least).\n\nIs it the case that we *always* resolve to a variable now? (cause of other transforms like InlinePointerLets and Simplify), or how would one write a test that doesn\u0027t resolve to a variable?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 64
+      },
+      "revId": "ffe4d40a6a0ee4edefba065581ea4067ca90cf4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7bf91e_dee9b774",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-09T18:36:16Z",
+      "side": 1,
+      "message": "didn\u0027t change",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 4
+      },
+      "revId": "ffe4d40a6a0ee4edefba065581ea4067ca90cf4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b814a267_c1bdffa8",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-09T18:36:16Z",
+      "side": 1,
+      "message": "I wanted to do something where the array_type at [1] was a placeholder and gets renamed once we know how big the array needs to be. I couldn\u0027t figure out a good way to do this but I feel like it should be possible.\nIf it were, then we could do the replacement of array_type later and this wouldn\u0027t need to be a two-pass transform.",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 14
+      },
+      "revId": "ffe4d40a6a0ee4edefba065581ea4067ca90cf4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cffbb8dd_03bdd847",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-09T18:36:16Z",
+      "side": 1,
+      "message": "[1]",
+      "range": {
+        "startLine": 239,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 0
+      },
+      "revId": "ffe4d40a6a0ee4edefba065581ea4067ca90cf4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
