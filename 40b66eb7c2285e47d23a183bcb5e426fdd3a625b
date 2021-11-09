@@ -39,6 +39,30 @@
       },
       "revId": "40b66eb7c2285e47d23a183bcb5e426fdd3a625b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd00d9d_05093086",
+        "filename": "src/transform/decompose_memory_access.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-09T15:29:58Z",
+      "side": 1,
+      "message": "decided to remove it.",
+      "parentUuid": "f1dfdd10_a28d8b35",
+      "range": {
+        "startLine": 952,
+        "startChar": 16,
+        "endLine": 952,
+        "endChar": 26
+      },
+      "revId": "40b66eb7c2285e47d23a183bcb5e426fdd3a625b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
