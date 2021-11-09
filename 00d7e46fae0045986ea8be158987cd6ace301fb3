@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e780dd_dabd1f5a",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-09T20:16:30Z",
+      "side": 1,
+      "message": "nit: put the FromSlash() here, to keep the list more readable?",
+      "range": {
+        "startLine": 622,
+        "startChar": 28,
+        "endLine": 622,
+        "endChar": 35
+      },
+      "revId": "00d7e46fae0045986ea8be158987cd6ace301fb3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
