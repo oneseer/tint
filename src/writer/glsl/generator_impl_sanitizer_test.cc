@@ -57,9 +57,9 @@ layout (set = 2, binding = 1) buffer my_struct_1 {
 } b;
 
 void a_func() {
-  uint tint_symbol_1 = 0u;
-  b.GetDimensions(tint_symbol_1);
-  uint tint_symbol_2 = ((tint_symbol_1 - 0u) / 4u);
+  uint tint_symbol = 0u;
+  b.GetDimensions(tint_symbol);
+  uint tint_symbol_2 = ((tint_symbol - 0u) / 4u);
   uint len = tint_symbol_2;
   return;
 }
@@ -109,9 +109,9 @@ layout (set = 2, binding = 1) buffer my_struct_1 {
 } b;
 
 void a_func() {
-  uint tint_symbol_1 = 0u;
-  b.GetDimensions(tint_symbol_1);
-  uint tint_symbol_2 = ((tint_symbol_1 - 4u) / 4u);
+  uint tint_symbol = 0u;
+  b.GetDimensions(tint_symbol);
+  uint tint_symbol_2 = ((tint_symbol - 4u) / 4u);
   uint len = tint_symbol_2;
   return;
 }
@@ -162,9 +162,9 @@ layout (set = 2, binding = 1) buffer my_struct_1 {
 } b;
 
 void a_func() {
-  uint tint_symbol_1 = 0u;
-  b.GetDimensions(tint_symbol_1);
-  uint tint_symbol_2 = ((tint_symbol_1 - 0u) / 4u);
+  uint tint_symbol = 0u;
+  b.GetDimensions(tint_symbol);
+  uint tint_symbol_2 = ((tint_symbol - 0u) / 4u);
   uint len = tint_symbol_2;
   return;
 }

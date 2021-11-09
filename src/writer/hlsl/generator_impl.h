@@ -51,8 +51,21 @@ namespace hlsl {
 
 /// The result of sanitizing a program for generation.
 struct SanitizedResult {
+  /// Constructor
+  SanitizedResult(Program program,
+                  std::unordered_map<sem::BindingPoint, uint32_t>
+                      extrinsic_buffer_size_ubo_to_size);
+  /// Destructor
+  ~SanitizedResult();
+  /// Move constructor
+  SanitizedResult(SanitizedResult&&);
+
   /// The sanitized program.
   Program program;
+  /// The mapping of uniform buffers need to hold extrinsic buffer sizes, and
+  /// how large they must be.
+  std::unordered_map<sem::BindingPoint, uint32_t>
+      extrinsic_buffer_size_ubo_to_size;
 };
 
 /// Sanitize a program in preparation for generating HLSL.
