@@ -56,6 +56,7 @@
 #include "src/sem/vector_type.h"
 #include "src/sem/void_type.h"
 #include "src/transform/array_length_from_uniform.h"
+#include "src/transform/calculate_array_length.h"
 #include "src/transform/canonicalize_entry_point_io.h"
 #include "src/transform/external_texture_transform.h"
 #include "src/transform/inline_pointer_lets.h"
@@ -110,6 +111,17 @@ class ScopedBitCast {
 };
 }  // namespace
 
+SanitizedResult::SanitizedResult(Program program,
+                                 bool needs_storage_buffer_sizes,
+                                 std::unordered_map<sem::BindingPoint, uint32_t>
+                                     extrinsic_buffer_size_ubo_to_size)
+    : program(std::move(program)),
+      needs_storage_buffer_sizes(needs_storage_buffer_sizes),
+      extrinsic_buffer_size_ubo_to_size(
+          std::move(extrinsic_buffer_size_ubo_to_size)) {}
+SanitizedResult::~SanitizedResult() = default;
+SanitizedResult::SanitizedResult(SanitizedResult&&) = default;
+
 SanitizedResult Sanitize(const Program* in,
                          uint32_t buffer_size_ubo_index,
                          uint32_t fixed_sample_mask,
@@ -158,13 +170,12 @@ SanitizedResult Sanitize(const Program* in,
   internal_inputs.Add<transform::CanonicalizeEntryPointIO::Config>(
       std::move(entry_point_io_cfg));
   auto out = manager.Run(in, internal_inputs);
-  if (!out.program.IsValid()) {
-    return {std::move(out.program)};
-  }
 
   return {std::move(out.program),
           out.data.Get<transform::ArrayLengthFromUniform::Result>()
-              ->needs_buffer_sizes};
+              ->needs_buffer_sizes,
+          std::move(out.data.Get<transform::CalculateArrayLength::Result>()
+                        ->extrinsic_buffer_size_ubo_to_size)};
 }
 
 GeneratorImpl::GeneratorImpl(const Program* program) : TextGenerator(program) {}

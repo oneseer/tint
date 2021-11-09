@@ -20,6 +20,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "src/sem/binding_point.h"
 #include "src/writer/text.h"
 
 namespace tint {
@@ -80,6 +81,11 @@ struct Result {
   /// Each entry in the vector is the size of the workgroup allocation that
   /// should be created for that index.
   std::unordered_map<std::string, std::vector<uint32_t>> workgroup_allocations;
+
+  /// The mapping of uniform buffers need to hold extrinsic buffer sizes, and
+  /// how large they must be.
+  std::unordered_map<sem::BindingPoint, uint32_t>
+      extrinsic_buffer_size_ubo_to_size;
 };
 
 /// Generate MSL for a program, according to a set of configuration options. The

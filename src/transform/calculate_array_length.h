@@ -18,6 +18,7 @@
 #include <string>
 
 #include "src/ast/internal_decoration.h"
+#include "src/transform/extrinsic_buffer_size_from_uniform.h"
 #include "src/transform/transform.h"
 
 namespace tint {
@@ -49,6 +50,25 @@ class CalculateArrayLength : public Castable<CalculateArrayLength, Transform> {
     /// @param ctx the clone context
     /// @return the newly cloned object
     const BufferSizeIntrinsic* Clone(CloneContext* ctx) const override;
+  };
+
+  /// Information produced about what the transform did.
+  struct Result : public Castable<Result, transform::Data> {
+    /// Constructor
+    /// @param extrinsic_buffer_size_ubo_to_size The mapping of uniform buffers
+    /// used to hold extrinsic buffer sizes, and how large they must be.
+    explicit Result(
+        ExtrinsicBufferSizeUBOToSize extrinsic_buffer_size_ubo_to_size);
+
+    /// Copy constructor
+    Result(const Result&);
+
+    /// Destructor
+    ~Result() override;
+
+    /// The mapping of uniform buffers used to hold extrinsic buffer sizes, and
+    /// how large they must be.
+    const ExtrinsicBufferSizeUBOToSize extrinsic_buffer_size_ubo_to_size;
   };
 
   /// Constructor

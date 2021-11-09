@@ -51,9 +51,9 @@ TEST_F(HlslSanitizerTest, Call_ArrayLength) {
   auto* expect = R"(ByteAddressBuffer b : register(t1, space2);
 
 void a_func() {
-  uint tint_symbol_1 = 0u;
-  b.GetDimensions(tint_symbol_1);
-  const uint tint_symbol_2 = ((tint_symbol_1 - 0u) / 4u);
+  uint tint_symbol = 0u;
+  b.GetDimensions(tint_symbol);
+  const uint tint_symbol_2 = ((tint_symbol - 0u) / 4u);
   uint len = tint_symbol_2;
   return;
 }
@@ -91,9 +91,9 @@ TEST_F(HlslSanitizerTest, Call_ArrayLength_OtherMembersInStruct) {
   auto* expect = R"(ByteAddressBuffer b : register(t1, space2);
 
 void a_func() {
-  uint tint_symbol_1 = 0u;
-  b.GetDimensions(tint_symbol_1);
-  const uint tint_symbol_2 = ((tint_symbol_1 - 4u) / 4u);
+  uint tint_symbol = 0u;
+  b.GetDimensions(tint_symbol);
+  const uint tint_symbol_2 = ((tint_symbol - 4u) / 4u);
   uint len = tint_symbol_2;
   return;
 }
@@ -133,9 +133,9 @@ TEST_F(HlslSanitizerTest, Call_ArrayLength_ViaLets) {
   auto* expect = R"(ByteAddressBuffer b : register(t1, space2);
 
 void a_func() {
-  uint tint_symbol_1 = 0u;
-  b.GetDimensions(tint_symbol_1);
-  const uint tint_symbol_2 = ((tint_symbol_1 - 0u) / 4u);
+  uint tint_symbol = 0u;
+  b.GetDimensions(tint_symbol);
+  const uint tint_symbol_2 = ((tint_symbol - 0u) / 4u);
   uint len = tint_symbol_2;
   return;
 }
