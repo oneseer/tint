@@ -37,6 +37,7 @@
 #include "src/ast/unary_op_expression.h"
 #include "src/program.h"
 #include "src/scope_stack.h"
+#include "src/sem/binding_point.h"
 #include "src/sem/struct.h"
 #include "src/writer/text_generator.h"
 
@@ -53,10 +54,24 @@ namespace msl {
 
 /// The result of sanitizing a program for generation.
 struct SanitizedResult {
+  /// Constructor
+  SanitizedResult(Program program,
+                  bool needs_storage_buffer_sizes,
+                  std::unordered_map<sem::BindingPoint, uint32_t>
+                      extrinsic_buffer_size_ubo_to_size);
+  /// Destructor
+  ~SanitizedResult();
+  /// Move constructor
+  SanitizedResult(SanitizedResult&&);
+
   /// The sanitized program.
   Program program;
   /// True if the shader needs a UBO of buffer sizes.
   bool needs_storage_buffer_sizes = false;
+  /// The mapping of uniform buffers need to hold extrinsic buffer sizes, and
+  /// how large they must be.
+  std::unordered_map<sem::BindingPoint, uint32_t>
+      extrinsic_buffer_size_ubo_to_size;
 };
 
 /// Sanitize a program in preparation for generating MSL.

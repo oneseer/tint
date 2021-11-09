@@ -25,12 +25,14 @@
 #include "src/sem/statement.h"
 #include "src/sem/struct.h"
 #include "src/sem/variable.h"
+#include "src/transform/extrinsic_buffer_size_from_uniform.h"
 #include "src/utils/get_or_create.h"
 #include "src/utils/hash.h"
 
 TINT_INSTANTIATE_TYPEINFO(tint::transform::CalculateArrayLength);
 TINT_INSTANTIATE_TYPEINFO(
     tint::transform::CalculateArrayLength::BufferSizeIntrinsic);
+TINT_INSTANTIATE_TYPEINFO(tint::transform::CalculateArrayLength::Result);
 
 namespace tint {
 namespace transform {
@@ -52,64 +54,9 @@ struct ArrayUsage {
   };
 };
 
-}  // namespace
-
-CalculateArrayLength::BufferSizeIntrinsic::BufferSizeIntrinsic(ProgramID pid)
-    : Base(pid) {}
-CalculateArrayLength::BufferSizeIntrinsic::~BufferSizeIntrinsic() = default;
-std::string CalculateArrayLength::BufferSizeIntrinsic::InternalName() const {
-  return "intrinsic_buffer_size";
-}
-
-const CalculateArrayLength::BufferSizeIntrinsic*
-CalculateArrayLength::BufferSizeIntrinsic::Clone(CloneContext* ctx) const {
-  return ctx->dst->ASTNodes().Create<CalculateArrayLength::BufferSizeIntrinsic>(
-      ctx->dst->ID());
-}
-
-CalculateArrayLength::CalculateArrayLength() = default;
-CalculateArrayLength::~CalculateArrayLength() = default;
-
-void CalculateArrayLength::Run(CloneContext& ctx, const DataMap&, DataMap&) {
+template <typename F>
+void IterateStorageBuffersUsedInArrayLength(CloneContext& ctx, F&& functor) {
   auto& sem = ctx.src->Sem();
-
-  // get_buffer_size_intrinsic() emits the function decorated with
-  // BufferSizeIntrinsic that is transformed by the HLSL writer into a call to
-  // [RW]ByteAddressBuffer.GetDimensions().
-  std::unordered_map<const sem::Struct*, Symbol> buffer_size_intrinsics;
-  auto get_buffer_size_intrinsic = [&](const sem::Struct* buffer_type) {
-    return utils::GetOrCreate(buffer_size_intrinsics, buffer_type, [&] {
-      auto name = ctx.dst->Sym();
-      auto* buffer_typename =
-          ctx.dst->ty.type_name(ctx.Clone(buffer_type->Declaration()->name));
-      auto* disable_validation = ctx.dst->Disable(
-          ast::DisabledValidation::kIgnoreConstructibleFunctionParameter);
-      auto* func = ctx.dst->create<ast::Function>(
-          name,
-          ast::VariableList{
-              // Note: The buffer parameter requires the kStorage StorageClass
-              // in order for HLSL to emit this as a ByteAddressBuffer.
-              ctx.dst->create<ast::Variable>(
-                  ctx.dst->Sym("buffer"), ast::StorageClass::kStorage,
-                  ast::Access::kUndefined, buffer_typename, true, nullptr,
-                  ast::DecorationList{disable_validation}),
-              ctx.dst->Param("result",
-                             ctx.dst->ty.pointer(ctx.dst->ty.u32(),
-                                                 ast::StorageClass::kFunction)),
-          },
-          ctx.dst->ty.void_(), nullptr,
-          ast::DecorationList{
-              ctx.dst->ASTNodes().Create<BufferSizeIntrinsic>(ctx.dst->ID()),
-          },
-          ast::DecorationList{});
-      ctx.InsertAfter(ctx.src->AST().GlobalDeclarations(),
-                      buffer_type->Declaration(), func);
-      return name;
-    });
-  };
-
-  std::unordered_map<ArrayUsage, Symbol, ArrayUsage::Hasher>
-      array_length_by_usage;
 
   // Find all the arrayLength() calls...
   for (auto* node : ctx.src->ASTNodes().Objects()) {
@@ -153,10 +100,6 @@ void CalculateArrayLength::Run(CloneContext& ctx, const DataMap&, DataMap&) {
           auto* storage_buffer_type =
               storage_buffer_sem->Type()->UnwrapRef()->As<sem::Struct>();
 
-          // Generate BufferSizeIntrinsic for this storage type if we haven't
-          // already
-          auto buffer_size = get_buffer_size_intrinsic(storage_buffer_type);
-
           if (!storage_buffer_type) {
             TINT_ICE(Transform, ctx.dst->Diagnostics())
                 << "arrayLength(X.Y) expected X to be sem::Struct, got "
@@ -164,73 +107,270 @@ void CalculateArrayLength::Run(CloneContext& ctx, const DataMap&, DataMap&) {
             break;
           }
 
-          // Find the current statement block
-          auto* block = call->Stmt()->Block()->Declaration();
-
           // If the storage_buffer_expr is resolves to a variable (typically
           // true) then key the array_length from the variable. If not, key off
           // the expression semantic node, which will be unique per call to
           // arrayLength().
           const sem::Node* storage_buffer_usage = storage_buffer_sem;
+          const ast::Variable* storage_buffer_var = nullptr;
           if (auto* user = storage_buffer_sem->As<sem::VariableUser>()) {
+            storage_buffer_var = user->Variable()->Declaration();
             storage_buffer_usage = user->Variable();
           }
+          TINT_ASSERT(Transform, storage_buffer_var != nullptr);
 
-          auto array_length = utils::GetOrCreate(
-              array_length_by_usage, {block, storage_buffer_usage}, [&] {
-                // First time this array length is used for this block.
-                // Let's calculate it.
+          functor(call_expr, storage_buffer_expr, storage_buffer_type,
+                  storage_buffer_var, storage_buffer_usage);
+        }
+      }
+    }
+  }
+}
 
-                // Semantic info for the runtime array structure member
-                auto* array_member_sem = storage_buffer_type->Members().back();
+}  // namespace
 
-                // Construct the variable that'll hold the result of
-                // RWByteAddressBuffer.GetDimensions()
-                auto* buffer_size_result = ctx.dst->Decl(
-                    ctx.dst->Var(ctx.dst->Sym(), ctx.dst->ty.u32(),
-                                 ast::StorageClass::kNone, ctx.dst->Expr(0u)));
+CalculateArrayLength::BufferSizeIntrinsic::BufferSizeIntrinsic(ProgramID pid)
+    : Base(pid) {}
+CalculateArrayLength::BufferSizeIntrinsic::~BufferSizeIntrinsic() = default;
+std::string CalculateArrayLength::BufferSizeIntrinsic::InternalName() const {
+  return "intrinsic_buffer_size";
+}
+
+const CalculateArrayLength::BufferSizeIntrinsic*
+CalculateArrayLength::BufferSizeIntrinsic::Clone(CloneContext* ctx) const {
+  return ctx->dst->ASTNodes().Create<CalculateArrayLength::BufferSizeIntrinsic>(
+      ctx->dst->ID());
+}
+
+CalculateArrayLength::Result::Result(
+    ExtrinsicBufferSizeUBOToSize extrinsic_buffer_size_ubo_to_size)
+    : extrinsic_buffer_size_ubo_to_size(
+          std::move(extrinsic_buffer_size_ubo_to_size)) {}
+CalculateArrayLength::Result::~Result() = default;
+
+CalculateArrayLength::CalculateArrayLength() = default;
+CalculateArrayLength::~CalculateArrayLength() = default;
+
+void CalculateArrayLength::Run(CloneContext& ctx,
+                               const DataMap&,
+                               DataMap& outputs) {
+  auto& sem = ctx.src->Sem();
+
+  // get_buffer_size_intrinsic() emits the function decorated with
+  // BufferSizeIntrinsic that is transformed by the HLSL writer into a call to
+  // [RW]ByteAddressBuffer.GetDimensions().
+  std::unordered_map<const sem::Struct*, Symbol> buffer_size_intrinsics;
+  auto get_buffer_size_intrinsic = [&](const sem::Struct* buffer_type) {
+    return utils::GetOrCreate(buffer_size_intrinsics, buffer_type, [&] {
+      auto name = ctx.dst->Sym();
+      auto* buffer_typename =
+          ctx.dst->ty.type_name(ctx.Clone(buffer_type->Declaration()->name));
+      auto* disable_validation = ctx.dst->Disable(
+          ast::DisabledValidation::kIgnoreConstructibleFunctionParameter);
+      auto* func = ctx.dst->create<ast::Function>(
+          name,
+          ast::VariableList{
+              // Note: The buffer parameter requires the kStorage StorageClass
+              // in order for HLSL to emit this as a ByteAddressBuffer.
+              ctx.dst->create<ast::Variable>(
+                  ctx.dst->Sym("buffer"), ast::StorageClass::kStorage,
+                  ast::Access::kUndefined, buffer_typename, true, nullptr,
+                  ast::DecorationList{disable_validation}),
+              ctx.dst->Param("result",
+                             ctx.dst->ty.pointer(ctx.dst->ty.u32(),
+                                                 ast::StorageClass::kFunction)),
+          },
+          ctx.dst->ty.void_(), nullptr,
+          ast::DecorationList{
+              ctx.dst->ASTNodes().Create<BufferSizeIntrinsic>(ctx.dst->ID()),
+          },
+          ast::DecorationList{});
+      ctx.InsertAfter(ctx.src->AST().GlobalDeclarations(),
+                      buffer_type->Declaration(), func);
+      return name;
+    });
+  };
+
+  const char* kExtrinsicBufferSizeMemberName = "extrinsic_buffer_size";
+  struct ExtrinsicBufferSizeUboInfo {
+    const ast::Variable* struct_var;
+    uint32_t num_values;
+  };
+
+  std::unordered_map<sem::BindingPoint, ExtrinsicBufferSizeUboInfo>
+      extrinsic_buffer_size_ubo_by_binding;
+
+  // Find all globals with the BufferSizeFromUniform decoration used in
+  // arrayLength expressions and compute the array size needed to hold the
+  // uniforms.
+  IterateStorageBuffersUsedInArrayLength(
+      ctx, [&](const ast::CallExpression*, const ast::Expression*,
+               const sem::Struct*, const ast::Variable* storage_buffer_var,
+               const sem::Node*) {
+        auto* dec = ast::GetDecoration<
+            ExtrinsicBufferSizeFromUniform::BufferSizeFromUniform>(
+            storage_buffer_var->decorations);
+        if (dec != nullptr) {
+          uint32_t min_num_values = dec->size_index + 1;
+
+          auto it = extrinsic_buffer_size_ubo_by_binding.find(dec->ubo_binding);
+          if (it == extrinsic_buffer_size_ubo_by_binding.end()) {
+            extrinsic_buffer_size_ubo_by_binding.emplace(
+                dec->ubo_binding,
+                ExtrinsicBufferSizeUboInfo{nullptr, min_num_values});
+          } else {
+            if (it->second.num_values < min_num_values) {
+              // Change the array length to be large enough to fit the requested
+              // array index.
+              it->second.num_values = min_num_values;
+            }
+          }
+        }
+      });
+
+  // get_extrinsic_buffer_size() emits an expression that indexes into
+  // |ubo_binding| to get the size of a buffer.
+  auto get_extrinsic_buffer_size = [&](sem::BindingPoint ubo_binding,
+                                       uint32_t index) {
+    auto it = extrinsic_buffer_size_ubo_by_binding.find(ubo_binding);
+    TINT_ASSERT(Transform, it != extrinsic_buffer_size_ubo_by_binding.end());
+
+    if (it->second.struct_var == nullptr) {
+      auto* array_type = ctx.dst->ty.array(ctx.dst->ty.vec4(ctx.dst->ty.u32()),
+                                           (it->second.num_values + 3) / 4);
+
+      auto* buffer_size_struct = ctx.dst->Structure(
+          ctx.dst->Sym(),
+          ast::StructMemberList{
+              ctx.dst->Member(kExtrinsicBufferSizeMemberName, array_type)},
+          ast::DecorationList{ctx.dst->create<ast::StructBlockDecoration>()});
+
+      auto* struct_var = ctx.dst->Global(
+          ctx.dst->Sym(), ctx.dst->ty.Of(buffer_size_struct),
+          ast::StorageClass::kUniform,
+          ast::DecorationList{
+              ctx.dst->create<ast::GroupDecoration>(ubo_binding.group),
+              ctx.dst->create<ast::BindingDecoration>(ubo_binding.binding)});
+
+      it->second.struct_var = struct_var;
+    }
+
+    // Index into an array<vec4<u32>, N>, where N is 1/4 number of
+    // elements. We do this because UBOs require an element stride
+    // that is 16-byte aligned.
+    uint32_t array_index = index / 4;
+    uint32_t vec_index = index % 4;
+    auto* buffer_size = ctx.dst->IndexAccessor(
+        ctx.dst->IndexAccessor(
+            ctx.dst->MemberAccessor(it->second.struct_var,
+                                    kExtrinsicBufferSizeMemberName),
+            array_index),
+        vec_index);
+
+    return buffer_size;
+  };
+
+  std::unordered_map<ArrayUsage, Symbol, ArrayUsage::Hasher>
+      array_length_by_usage;
+
+  // Find all arrayLength expressions used with storage buffers,
+  // and replace it with a new expression to compute the length based
+  // on the size of the array.
+  IterateStorageBuffersUsedInArrayLength(
+      ctx, [&](const ast::CallExpression* call_expr,
+               const ast::Expression* storage_buffer_expr,
+               const sem::Struct* storage_buffer_type,
+               const ast::Variable* storage_buffer_var,
+               const sem::Node* storage_buffer_usage) {
+        auto* call = sem.Get(call_expr);
+
+        // Find the current statement block
+        auto* block = call->Stmt()->Block()->Declaration();
+
+        auto array_length = utils::GetOrCreate(
+            array_length_by_usage, {block, storage_buffer_usage}, [&] {
+              // First time this array length is used for this block.
+              // Let's calculate it.
+
+              // Semantic info for the runtime array structure member
+              auto* array_member_sem = storage_buffer_type->Members().back();
+
+              const auto* extrinsic_buffer_size_dec =
+                  storage_buffer_var != nullptr
+                      ? ast::GetDecoration<ExtrinsicBufferSizeFromUniform::
+                                               BufferSizeFromUniform>(
+                            storage_buffer_var->decorations)
+                      : nullptr;
+
+              const ast::Expression* buffer_size_initializer;
+              if (extrinsic_buffer_size_dec) {
+                buffer_size_initializer = get_extrinsic_buffer_size(
+                    extrinsic_buffer_size_dec->ubo_binding,
+                    extrinsic_buffer_size_dec->size_index);
+              } else {
+                buffer_size_initializer = ctx.dst->Expr(0u);
+              }
+
+              // Construct the variable that'll hold the result of
+              // the extrinsic buffer size load or
+              // RWByteAddressBuffer.GetDimensions()
+              auto* buffer_size_result = ctx.dst->Decl(ctx.dst->Var(
+                  ctx.dst->Sym(), ctx.dst->ty.u32(), ast::StorageClass::kNone,
+                  buffer_size_initializer));
+
+              ctx.InsertBefore(block->statements, block->statements[0],
+                               buffer_size_result);
+
+              if (!extrinsic_buffer_size_dec) {
+                // Generate BufferSizeIntrinsic for this storage type if we
+                // haven't already
+                auto intrinsic_buffer_size =
+                    get_buffer_size_intrinsic(storage_buffer_type);
 
                 // Call storage_buffer.GetDimensions(&buffer_size_result)
                 auto* call_get_dims = ctx.dst->CallStmt(ctx.dst->Call(
                     // BufferSizeIntrinsic(X, ARGS...) is
                     // translated to:
                     //  X.GetDimensions(ARGS..) by the writer
-                    buffer_size, ctx.Clone(storage_buffer_expr),
+                    intrinsic_buffer_size, ctx.Clone(storage_buffer_expr),
                     ctx.dst->AddressOf(
                         ctx.dst->Expr(buffer_size_result->variable->symbol))));
-
-                // Calculate actual array length
-                //                total_storage_buffer_size - array_offset
-                // array_length = ----------------------------------------
-                //                             array_stride
-                auto name = ctx.dst->Sym();
-                uint32_t array_offset = array_member_sem->Offset();
-                uint32_t array_stride = array_member_sem->Size();
-                auto* array_length_var = ctx.dst->Decl(ctx.dst->Const(
-                    name, ctx.dst->ty.u32(),
-                    ctx.dst->Div(
-                        ctx.dst->Sub(buffer_size_result->variable->symbol,
-                                     array_offset),
-                        array_stride)));
-
-                // Insert the array length calculations at the top of the block
-                ctx.InsertBefore(block->statements, block->statements[0],
-                                 buffer_size_result);
                 ctx.InsertBefore(block->statements, block->statements[0],
                                  call_get_dims);
-                ctx.InsertBefore(block->statements, block->statements[0],
-                                 array_length_var);
-                return name;
-              });
+              }
 
-          // Replace the call to arrayLength() with the array length variable
-          ctx.Replace(call_expr, ctx.dst->Expr(array_length));
-        }
-      }
-    }
-  }
+              // Calculate actual array length
+              //                total_storage_buffer_size - array_offset
+              // array_length = ----------------------------------------
+              //                             array_stride
+              auto name = ctx.dst->Sym();
+              uint32_t array_offset = array_member_sem->Offset();
+              uint32_t array_stride = array_member_sem->Size();
+              auto* array_length_var = ctx.dst->Decl(ctx.dst->Const(
+                  name, ctx.dst->ty.u32(),
+                  ctx.dst->Div(
+                      ctx.dst->Sub(buffer_size_result->variable->symbol,
+                                   array_offset),
+                      array_stride)));
+
+              // Insert the array length calculations at the top of the block
+              ctx.InsertBefore(block->statements, block->statements[0],
+                               array_length_var);
+              return name;
+            });
+
+        // Replace the call to arrayLength() with the array length variable
+        ctx.Replace(call_expr, ctx.dst->Expr(array_length));
+      });
 
   ctx.Clone();
+
+  ExtrinsicBufferSizeUBOToSize buffer_size_ubo_to_size;
+  for (const auto& it : extrinsic_buffer_size_ubo_by_binding) {
+    buffer_size_ubo_to_size.emplace(it.first,
+                                    sizeof(uint32_t) * it.second.num_values);
+  }
+  outputs.Add<Result>(buffer_size_ubo_to_size);
 }
 
 }  // namespace transform
