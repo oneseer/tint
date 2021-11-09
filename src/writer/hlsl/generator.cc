@@ -35,6 +35,8 @@ Result Generate(const Program* program, const Options& options) {
     result.error = sanitized_result.program.Diagnostics().str();
     return result;
   }
+  result.used_extrinsic_buffer_size_indices =
+      std::move(sanitized_result.used_extrinsic_buffer_size_indices);
 
   // Generate the HLSL code.
   auto impl = std::make_unique<GeneratorImpl>(&sanitized_result.program);

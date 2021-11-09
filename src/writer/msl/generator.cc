@@ -14,6 +14,8 @@
 
 #include "src/writer/msl/generator.h"
 
+#include <utility>
+
 #include "src/writer/msl/generator_impl.h"
 
 namespace tint {
@@ -38,6 +40,8 @@ Result Generate(const Program* program, const Options& options) {
   }
   result.needs_storage_buffer_sizes =
       sanitized_result.needs_storage_buffer_sizes;
+  result.used_extrinsic_buffer_size_indices =
+      std::move(sanitized_result.used_extrinsic_buffer_size_indices);
 
   // Generate the MSL code.
   auto impl = std::make_unique<GeneratorImpl>(&sanitized_result.program);

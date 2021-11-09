@@ -115,6 +115,15 @@ std::ostream& operator<<(std::ostream& s, const RegisterAndSpace& rs) {
 
 }  // namespace
 
+SanitizedResult::SanitizedResult(Program program,
+                                 transform::UsedExtrinsicBufferSizeIndices
+                                     used_extrinsic_buffer_size_indices)
+    : program(std::move(program)),
+      used_extrinsic_buffer_size_indices(
+          std::move(used_extrinsic_buffer_size_indices)) {}
+SanitizedResult::~SanitizedResult() = default;
+SanitizedResult::SanitizedResult(SanitizedResult&&) = default;
+
 SanitizedResult Sanitize(const Program* in,
                          sem::BindingPoint root_constant_binding_point,
                          bool disable_workgroup_init) {
@@ -150,6 +159,8 @@ SanitizedResult Sanitize(const Program* in,
   // `*(&(intrinsic_load()))` expressions.
   // * RemovePhonies, as phonies can be assigned a pointer to a
   //   non-constructible buffer, or dynamic array, which DMA cannot cope with.
+  // * CalculateArrayLength, as uniform buffer loads may be added by
+  // CalculateArrayLength which need to be decomposed.
   manager.Add<transform::DecomposeMemoryAccess>();
   manager.Add<transform::ExternalTextureTransform>();
   manager.Add<transform::PromoteInitializersToConstVar>();
@@ -161,9 +172,11 @@ SanitizedResult Sanitize(const Program* in,
   data.Add<transform::NumWorkgroupsFromUniform::Config>(
       root_constant_binding_point);
 
-  SanitizedResult result;
-  result.program = std::move(manager.Run(in, data).program);
-  return result;
+  auto out = manager.Run(in, data);
+
+  return {std::move(out.program),
+          std::move(out.data.Get<transform::CalculateArrayLength::Result>()
+                        ->used_extrinsic_buffer_size_indices)};
 }
 
 GeneratorImpl::GeneratorImpl(const Program* program) : TextGenerator(program) {}

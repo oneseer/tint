@@ -37,7 +37,9 @@
 #include "src/ast/unary_op_expression.h"
 #include "src/program.h"
 #include "src/scope_stack.h"
+#include "src/sem/binding_point.h"
 #include "src/sem/struct.h"
+#include "src/transform/extrinsic_buffer_size_from_uniform.h"
 #include "src/writer/text_generator.h"
 
 namespace tint {
@@ -53,10 +55,22 @@ namespace msl {
 
 /// The result of sanitizing a program for generation.
 struct SanitizedResult {
+  /// Constructor
+  SanitizedResult(Program program,
+                  bool needs_storage_buffer_sizes,
+                  transform::UsedExtrinsicBufferSizeIndices
+                      used_extrinsic_buffer_size_indices);
+  /// Destructor
+  ~SanitizedResult();
+  /// Move constructor
+  SanitizedResult(SanitizedResult&&);
+
   /// The sanitized program.
   Program program;
   /// True if the shader needs a UBO of buffer sizes.
   bool needs_storage_buffer_sizes = false;
+  /// The list of buffer size indices used for each ubo binding.
+  transform::UsedExtrinsicBufferSizeIndices used_extrinsic_buffer_size_indices;
 };
 
 /// Sanitize a program in preparation for generating MSL.
