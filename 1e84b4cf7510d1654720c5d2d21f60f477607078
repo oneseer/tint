@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735610f4_a85a6ef4",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2355,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-09T20:20:10Z",
+      "side": 1,
+      "message": "Can\u0027t we inline this in EmitFunctionBodyWithDiscard()? I don\u0027t see anything that requires this lambda?",
+      "range": {
+        "startLine": 2353,
+        "startChar": 0,
+        "endLine": 2355,
+        "endChar": 4
+      },
+      "revId": "1e84b4cf7510d1654720c5d2d21f60f477607078",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
