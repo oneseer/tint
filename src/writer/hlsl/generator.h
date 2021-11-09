@@ -17,6 +17,7 @@
 
 #include <memory>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -65,6 +66,11 @@ struct Result {
 
   /// The list of entry points in the generated HLSL.
   std::vector<std::pair<std::string, ast::PipelineStage>> entry_points;
+
+  /// The mapping of uniform buffers need to hold extrinsic buffer sizes, and
+  /// how large they must be.
+  std::unordered_map<sem::BindingPoint, uint32_t>
+      extrinsic_buffer_size_ubo_to_size;
 };
 
 /// Generate HLSL for a program, according to a set of configuration options.
