@@ -46,6 +46,30 @@
       },
       "revId": "1e84b4cf7510d1654720c5d2d21f60f477607078",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766b4a49_b79d6b8e",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2355,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-09T21:36:56Z",
+      "side": 1,
+      "message": "Went ahead and removed the lambda.",
+      "parentUuid": "28a0af1e_ed9a0724",
+      "range": {
+        "startLine": 2353,
+        "startChar": 0,
+        "endLine": 2355,
+        "endChar": 4
+      },
+      "revId": "1e84b4cf7510d1654720c5d2d21f60f477607078",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
