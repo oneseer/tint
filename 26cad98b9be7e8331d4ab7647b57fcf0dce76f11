@@ -3,6 +3,241 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1041982_05ab0ef2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "There\u0027s a weird mix of private and exported symbols in this code.\nYou\u0027ve put everything in the \u0027main\u0027 package. I\u0027d suggest moving the bulk of this code out into separate packages in subdirectories of the main package. This will force you to determine what should be exported and what\u0027s private implementation detail. It will also help with reviewing, as we can break up this code and we review each package separately.\n\nOne other trick I\u0027d recommend is having the _test.go files use a different package name (if testing package foo, use package foo_test) - this forces the tests to use the package\u0027s public API, which is typically what you want to test.",
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238e51d9_a2842600",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "I\u0027ve done a pass over this, but there\u0027s an awful lot of code here to review.\nI\u0027d suggest separating the code out into separate standalone packages, which we can review in bite-sized pieces. We could start with the \u0027levenshtein\u0027, \u0027specurl\u0027 and \u0027patch\u0027 packages, as these should have no dependencies on other packages, and build up from there.",
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7955427_bc4d370f",
+        "filename": "tools/src/cmd/test-plan-diff/cts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "index on what?",
+      "range": {
+        "startLine": 34,
+        "startChar": 29,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee869c3_009aee45",
+        "filename": "tools/src/cmd/test-plan-diff/cts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "1-based?",
+      "range": {
+        "startLine": 35,
+        "startChar": 29,
+        "endLine": 35,
+        "endChar": 40
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a2548a_36cfeb84",
+        "filename": "tools/src/cmd/test-plan-diff/cts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "again: index on what, and what if there isn\u0027t a next? Would a length / count be more appropriate for the end case?",
+      "range": {
+        "startLine": 36,
+        "startChar": 29,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b119c071_4eb6f24f",
+        "filename": "tools/src/cmd/test-plan-diff/cts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "UniqueId",
+      "range": {
+        "startLine": 37,
+        "startChar": 44,
+        "endLine": 37,
+        "endChar": 51
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0016b060_1f3f370c",
+        "filename": "tools/src/cmd/test-plan-diff/cts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 92,
+        "startChar": 73,
+        "endLine": 92,
+        "endChar": 74
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3878b2d2_2e270b06",
+        "filename": "tools/src/cmd/test-plan-diff/cts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 92,
+        "startChar": 26,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc72a11_9a99a5ab",
+        "filename": "tools/src/cmd/test-plan-diff/cts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "It\u0027s more common to return the lists, and concatenate them if needed. You\u0027ll then remove all the * noise.",
+      "range": {
+        "startLine": 93,
+        "startChar": 29,
+        "endLine": 93,
+        "endChar": 66
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8126ae05_b79b9bad",
+        "filename": "tools/src/cmd/test-plan-diff/levenshtein_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "I would have expected unit tests in this file that directly test the levenshtein() function. These tests look good, but should probably be in rule_test.go",
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e141d7_a2620c6d",
+        "filename": "tools/src/cmd/test-plan-diff/patch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "Is this used?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7989e392_58926e43",
         "filename": "tools/src/cmd/test-plan-diff/plan.go",
         "patchSetId": 2
@@ -14,6 +249,351 @@
       "writtenOn": "2021-11-10T09:41:17Z",
       "side": 1,
       "message": "Please do not review this file in this round.\nThis is a copy of get-test-plan/main.go. I got to figure out how to make this package then import it in test-plan-diff/main.go instead of copying.",
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bbbd17b_01fbfd12",
+        "filename": "tools/src/cmd/test-plan-diff/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "doesn\u0027t match function name",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e3b5217_1f65daae",
+        "filename": "tools/src/cmd/test-plan-diff/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "This will callback for directories as well as files.",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08975249_5543f1ae",
+        "filename": "tools/src/cmd/test-plan-diff/rule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "Comment does not match function",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 3
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22e7801a_b44f3ceb",
+        "filename": "tools/src/cmd/test-plan-diff/rule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "golint moans about exported symbols like this without docs.\nI\u0027d recommend enabling golint in vscode and trying to address these.",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 17
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fd2eb31_156a7db6",
+        "filename": "tools/src/cmd/test-plan-diff/rule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "I\u0027ve tried scanning the code to find out when these rules may not be valid - but I\u0027m struggling. When can this be false?",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 13
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e83c46_34355686",
+        "filename": "tools/src/cmd/test-plan-diff/rule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "doesn\u0027t appear to match code",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 53
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74919b59_65abb8c3",
+        "filename": "tools/src/cmd/test-plan-diff/rule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "\u0027minRule\u0027 is leaking implementation out of the function. I\u0027d suggest \u0027rule\u0027 or \u0027nearest\u0027 (if you want these outputs named)",
+      "range": {
+        "startLine": 111,
+        "startChar": 62,
+        "endLine": 111,
+        "endChar": 69
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1a102b7_ab7f90af",
+        "filename": "tools/src/cmd/test-plan-diff/rule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "This type and its methods are complex enough that they deserve documentation and tests.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 19
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "836ac3ce_96e364fe",
+        "filename": "tools/src/cmd/test-plan-diff/rule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "It\u0027s more common to a have a newCache() function.",
+      "range": {
+        "startLine": 138,
+        "startChar": 5,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a5aff9_676894d5",
+        "filename": "tools/src/cmd/test-plan-diff/rule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "rm",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 3
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97bc08a5_bd1cf5f0",
+        "filename": "tools/src/cmd/test-plan-diff/rule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "Make this a constant?",
+      "range": {
+        "startLine": 188,
+        "startChar": 14,
+        "endLine": 188,
+        "endChar": 28
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c00b153_99bdd78d",
+        "filename": "tools/src/cmd/test-plan-diff/url.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "Could do with a comment to describe what this string looks like.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9d04e8_2e997a7a",
+        "filename": "tools/src/cmd/test-plan-diff/url.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "Please can we have some tests?",
+      "range": {
+        "startLine": 44,
+        "startChar": 20,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d60d11_509196cd",
+        "filename": "tools/src/cmd/test-plan-diff/url.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "Given that this is a pure-factory instead of RMW function, I\u0027d suggest:\n\n  parseSpecURL(path string) (specURL, error)",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875d1cec_25189458",
+        "filename": "tools/src/cmd/test-plan-diff/url.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:23:20Z",
+      "side": 1,
+      "message": "rm?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 42
+      },
       "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
