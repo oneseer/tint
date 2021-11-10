@@ -39,6 +39,30 @@
       },
       "revId": "2593ebfca47d626571ac99ced80bd8feede70d8d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ba15bc_8c9960d5",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-10T14:35:59Z",
+      "side": 1,
+      "message": "Yeah, there\u0027s a balance to strike between clarity of code and using RAII. I\u0027ll leave it like this for now.",
+      "parentUuid": "0349cd04_e427f78e",
+      "range": {
+        "startLine": 2353,
+        "startChar": 0,
+        "endLine": 2367,
+        "endChar": 14
+      },
+      "revId": "2593ebfca47d626571ac99ced80bd8feede70d8d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
