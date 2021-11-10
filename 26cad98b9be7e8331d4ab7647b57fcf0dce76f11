@@ -198,6 +198,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b44dde7c_0fd61517",
+        "filename": "tools/src/cmd/test-plan-diff/levenshtein.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-10T16:08:13Z",
+      "side": 1,
+      "message": "Please give a method comment.\nI happened to recall that the levenshtein metric is the edit distance (or one of them). Please reference https://en.wikipedia.org/wiki/Levenshtein_distance  for the algorithm, because the concept and algorithm are not immediately obvious.\n\nSide note: I believe this algorithm is not in the Go standard library, so that justifies writing it here.  I saw some online packages but it\u0027s reasonable to not add a dependency for such little code.\n\nThis code needs tests.",
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8126ae05_b79b9bad",
         "filename": "tools/src/cmd/test-plan-diff/levenshtein_test.go",
         "patchSetId": 2
