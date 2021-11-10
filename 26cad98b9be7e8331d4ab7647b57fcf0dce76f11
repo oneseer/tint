@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7989e392_58926e43",
+        "filename": "tools/src/cmd/test-plan-diff/plan.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-11-10T09:41:17Z",
+      "side": 1,
+      "message": "Please do not review this file in this round.\nThis is a copy of get-test-plan/main.go. I got to figure out how to make this package then import it in test-plan-diff/main.go instead of copying.",
+      "revId": "26cad98b9be7e8331d4ab7647b57fcf0dce76f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
