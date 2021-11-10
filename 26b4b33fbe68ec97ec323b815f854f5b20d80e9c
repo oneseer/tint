@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6d7c31_9512fdef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-10T23:38:36Z",
+      "side": 1,
+      "message": "Still have a couple things to address, but I marked a few things resolved.",
+      "revId": "26b4b33fbe68ec97ec323b815f854f5b20d80e9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
