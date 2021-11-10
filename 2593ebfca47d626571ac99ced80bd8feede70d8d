@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af9dfb2_3dbf5e9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T12:02:09Z",
+      "side": 1,
+      "message": "Still LGTM, with one entirely-ignorable suggestion for reducing the code a bit.",
+      "revId": "2593ebfca47d626571ac99ced80bd8feede70d8d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0349cd04_e427f78e",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T12:02:09Z",
+      "side": 1,
+      "message": "übernit: Could be simplified to:\n\n TINT_DEFER(line() \u003c\u003c \"}\");\n\n if (sem-\u003eHasDiscard() \u0026\u0026 !sem-\u003eReturnType()-\u003eIs\u003csem::Void\u003e()) {\n   // BUG(crbug.com/tint/1081): work around non-void functions with discard\n   // failing compilation sometimes\n   return EmitFunctionBodyWithDiscard(func);\n }\n return EmitStatementsWithIndent(func-\u003ebody-\u003estatements);",
+      "range": {
+        "startLine": 2353,
+        "startChar": 0,
+        "endLine": 2367,
+        "endChar": 14
+      },
+      "revId": "2593ebfca47d626571ac99ced80bd8feede70d8d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
