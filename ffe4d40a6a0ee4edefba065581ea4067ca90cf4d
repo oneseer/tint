@@ -47,6 +47,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "880f3003_c53cee33",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-10T11:58:23Z",
+      "side": 1,
+      "message": "I can\u0027t think of a way that the storage buffer is not a variable. I think I was just being defensive, but I should have commented this.\nPlease update the comment above and use a TINT_ICE - it forces you to provide the diagnostics.",
+      "parentUuid": "44dc76fd_3d5e3174",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 64
+      },
+      "revId": "ffe4d40a6a0ee4edefba065581ea4067ca90cf4d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "df7bf91e_dee9b774",
