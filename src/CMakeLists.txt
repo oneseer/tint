@@ -730,6 +730,7 @@ if(${TINT_BUILD_TESTS})
     utils/scoped_assignment_test.cc
     utils/string_test.cc
     utils/unique_vector_test.cc
+    utils/vectors_equal_test.cc
     writer/append_vector_test.cc
     writer/float_to_string_test.cc
     writer/text_generator_test.cc
