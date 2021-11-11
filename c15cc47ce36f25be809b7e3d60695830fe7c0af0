@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b8114a4_7a47fc52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-11T19:14:16Z",
+      "side": 1,
+      "message": "ok, I missed this yesterday when we chatted:\n\n```\n  void ArrayLengthFromUniform::Run(CloneContext\u0026 ctx,\n                                   const DataMap\u0026 inputs,\n                                   DataMap\u0026 outputs) {\n    if (!Requires\u003cInlinePointerLets, Simplify\u003e(ctx)) {\n      return;\n    }\n```\n:( \n\nbut maybe we can just forcefully run both InlinePointerLets and Simplify if you try to run ArrayLengthFromUniform? Or we can make those transforms public too. I haven\u0027t looked into whether they have additional dependencies.",
+      "parentUuid": "e72deda8_c6f8d5b2",
+      "revId": "c15cc47ce36f25be809b7e3d60695830fe7c0af0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "185a33ec_07eb491f",
         "filename": "src/transform/calculate_array_length.cc",
         "patchSetId": 5
