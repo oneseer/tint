@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b676cc8_f0ce3c02",
+        "filename": "src/utils/transform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-11T16:31:44Z",
+      "side": 1,
+      "message": "This all looks okay, but can be simplified quite a bit using expression SFINAE: https://godbolt.org/z/oqaeYTjKv\n\nWhat do you think?",
+      "range": {
+        "startLine": 76,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 26
+      },
+      "revId": "96cd81222fd109102a463721efe0c0f95dbadeb2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
