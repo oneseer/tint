@@ -16,6 +16,23 @@
       "message": "Real complex stuff.",
       "revId": "700afe780f95e70ff21de72382901efdac0ad119",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecec3bc7_061f5a03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-11T14:59:19Z",
+      "side": 1,
+      "message": "Why do we need this? operator\u003d\u003d already does this for std::vector: https://en.cppreference.com/w/cpp/container/vector/operator_cmp",
+      "revId": "700afe780f95e70ff21de72382901efdac0ad119",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
