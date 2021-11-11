@@ -195,6 +195,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b406d8d_6e6c9771",
+        "filename": "src/transform/multiplanar_external_texture_transform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-11T23:29:49Z",
+      "side": 1,
+      "message": "I\u0027ve restructured the code a bit so that we\u0027re only doing 1 full AST pass. We must emit the common functions/struct before replacing anything - and before we do that we must know if texture_external exists in the code at all. For this reason, I think I need to go through the AST manually once. I store the necessary objects so I can iterate through a reduced set later on - and I think it makes sense to use Replace (with a callback) in this scenario over ReplaceAll (which seems to iterate through all objects of a specific type)\n\nIt\u0027s very possible I\u0027m misunderstanding ReplaceAll, so lmk if you think this is the case.",
+      "parentUuid": "254fc556_387a9160",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 45
+      },
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2abb97b_d6e000c9",
         "filename": "src/transform/multiplanar_external_texture_transform.cc",
         "patchSetId": 8
@@ -441,6 +465,30 @@
       "writtenOn": "2021-11-08T13:34:22Z",
       "side": 1,
       "message": "You may wish to PIMPL this with a \u0027struct State;\u0027, which is defined and used privately inside the .cc file. That way you keep the public header free from implementation details.\n\nSee src/transform/module_scope_var_to_entry_point_param.[h,cc] for an example of this.",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5bdc72_cabf4cf4",
+        "filename": "src/transform/multiplanar_external_texture_transform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-11T23:29:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28170f59_68a9e66b",
       "range": {
         "startLine": 69,
         "startChar": 2,
