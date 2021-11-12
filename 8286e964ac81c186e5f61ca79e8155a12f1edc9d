@@ -16,6 +16,23 @@
       "message": "Thanks for the fix.\nRoll failure: \nhttps://dawn-review.googlesource.com/c/dawn/+/69164\nhttps://ci.chromium.org/ui/p/chromium/builders/try/linux-dawn-rel/10166/overview",
       "revId": "8286e964ac81c186e5f61ca79e8155a12f1edc9d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73170a5_2b173449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-12T11:31:52Z",
+      "side": 1,
+      "message": "+1 on kokoro, as it doesn\u0027t test GN",
+      "revId": "8286e964ac81c186e5f61ca79e8155a12f1edc9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
