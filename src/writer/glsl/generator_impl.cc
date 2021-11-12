@@ -62,32 +62,6 @@ bool last_is_break_or_fallthrough(const ast::BlockStatement* stmts) {
   return IsAnyOf<ast::BreakStatement, ast::FallthroughStatement>(stmts->Last());
 }
 
-const char* image_format_to_rwtexture_type(ast::ImageFormat image_format) {
-  switch (image_format) {
-    case ast::ImageFormat::kRgba8Unorm:
-    case ast::ImageFormat::kRgba8Snorm:
-    case ast::ImageFormat::kRgba16Float:
-    case ast::ImageFormat::kR32Float:
-    case ast::ImageFormat::kRg32Float:
-    case ast::ImageFormat::kRgba32Float:
-      return "float4";
-    case ast::ImageFormat::kRgba8Uint:
-    case ast::ImageFormat::kRgba16Uint:
-    case ast::ImageFormat::kR32Uint:
-    case ast::ImageFormat::kRg32Uint:
-    case ast::ImageFormat::kRgba32Uint:
-      return "uint4";
-    case ast::ImageFormat::kRgba8Sint:
-    case ast::ImageFormat::kRgba16Sint:
-    case ast::ImageFormat::kR32Sint:
-    case ast::ImageFormat::kRg32Sint:
-    case ast::ImageFormat::kRgba32Sint:
-      return "int4";
-    default:
-      return nullptr;
-  }
-}
-
 }  // namespace
 
 GeneratorImpl::GeneratorImpl(const Program* program) : TextGenerator(program) {}
@@ -1111,9 +1085,6 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& out,
       break;
   }
 
-  if (!EmitExpression(out, texture))
-    return false;
-
   // If pack_level_in_coords is true, then the mip level will be appended as the
   // last value of the coordinates argument. If the WGSL intrinsic overload does
   // not have a level parameter and pack_level_in_coords is true, then a zero
@@ -1124,16 +1095,14 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& out,
 
   switch (intrinsic->Type()) {
     case sem::IntrinsicType::kTextureSample:
-      out << ".Sample(";
-      break;
     case sem::IntrinsicType::kTextureSampleBias:
-      out << ".SampleBias(";
+      out << "texture(";
       break;
     case sem::IntrinsicType::kTextureSampleLevel:
       out << ".SampleLevel(";
       break;
     case sem::IntrinsicType::kTextureSampleGrad:
-      out << ".SampleGrad(";
+      out << "textureGrad(";
       break;
     case sem::IntrinsicType::kTextureSampleCompare:
       out << ".SampleCmp(";
@@ -1144,7 +1113,7 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& out,
       glsl_ret_width = 1;
       break;
     case sem::IntrinsicType::kTextureLoad:
-      out << ".Load(";
+      out << "texelFetch(";
       // Multisampled textures do not support mip-levels.
       if (!texture_type->Is<sem::MultisampledTexture>()) {
         pack_level_in_coords = true;
@@ -1161,11 +1130,10 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& out,
       return false;
   }
 
-  if (auto* sampler = arg(Usage::kSampler)) {
-    if (!EmitExpression(out, sampler))
-      return false;
-    out << ", ";
-  }
+  if (!EmitExpression(out, texture))
+    return false;
+
+  out << ", ";
 
   auto* param_coords = arg(Usage::kCoords);
   if (!param_coords) {
@@ -1339,7 +1307,7 @@ std::string GeneratorImpl::generate_builtin_name(
     case sem::IntrinsicType::kIsNan:
       return "isnan";
     case sem::IntrinsicType::kMix:
-      return "lerp";
+      return "mix";
     case sem::IntrinsicType::kReverseBits:
       return "reversebits";
     case sem::IntrinsicType::kSmoothStep:
@@ -1671,6 +1639,10 @@ bool GeneratorImpl::EmitHandleVariable(const sem::Variable* var) {
 
   auto name = builder_.Symbols().NameFor(decl->symbol);
   auto* type = var->Type()->UnwrapRef();
+  if (type->As<sem::Sampler>()) {
+    // GLSL ignores Sampler variables.
+    return true;
+  }
   if (!EmitTypeAndName(out, type, var->StorageClass(), var->Access(), name)) {
     return false;
   }
@@ -1758,10 +1730,21 @@ sem::Type* GeneratorImpl::builtin_type(ast::Builtin builtin) {
   }
 }
 
-const char* GeneratorImpl::builtin_to_string(ast::Builtin builtin) const {
+const char* GeneratorImpl::builtin_to_string(ast::Builtin builtin,
+                                             ast::PipelineStage stage) {
   switch (builtin) {
     case ast::Builtin::kPosition:
-      return "gl_Position";
+      switch (stage) {
+        case ast::PipelineStage::kVertex:
+          return "gl_Position";
+        case ast::PipelineStage::kFragment:
+          return "gl_FragCoord";
+        default:
+          TINT_ICE(Writer, builder_.Diagnostics())
+              << "position builtin unexpected in this pipeline stage";
+          return "";
+      }
+      break;
     case ast::Builtin::kVertexIndex:
       return "gl_VertexID";
     case ast::Builtin::kInstanceIndex:
@@ -1959,10 +1942,10 @@ bool GeneratorImpl::EmitEntryPointFunction(const ast::Function* func) {
             return false;
           }
           out << "(";
-          out << builtin_to_string(builtin->builtin);
+          out << builtin_to_string(builtin->builtin, func->PipelineStage());
           out << ")";
         } else {
-          out << builtin_to_string(builtin->builtin);
+          out << builtin_to_string(builtin->builtin, func->PipelineStage());
         }
       } else {
         out << name;
@@ -1992,7 +1975,7 @@ bool GeneratorImpl::EmitEntryPointFunction(const ast::Function* func) {
       out << "  ";
       if (auto* builtin = ast::GetDecoration<ast::BuiltinDecoration>(
               member->Declaration()->decorations)) {
-        out << builtin_to_string(builtin->builtin);
+        out << builtin_to_string(builtin->builtin, func->PipelineStage());
       } else {
         out << name;
       }
@@ -2417,23 +2400,31 @@ bool GeneratorImpl::EmitType(std::ostream& out,
            "with the InlinePointerLets transform";
     return false;
   } else if (auto* sampler = type->As<sem::Sampler>()) {
-    out << "Sampler";
-    if (sampler->IsComparison()) {
-      out << "Comparison";
-    }
-    out << "State";
+    TINT_ICE(Writer, diagnostics_)
+        << "Attempting to emit Sampler type. Unsupported by GLSL";
+    return false;
   } else if (auto* str = type->As<sem::Struct>()) {
     out << StructName(str);
   } else if (auto* tex = type->As<sem::Texture>()) {
-    auto* storage = tex->As<sem::StorageTexture>();
     auto* ms = tex->As<sem::MultisampledTexture>();
     auto* depth_ms = tex->As<sem::DepthMultisampledTexture>();
     auto* sampled = tex->As<sem::SampledTexture>();
 
-    if (storage && storage->access() != ast::Access::kRead) {
-      out << "RW";
+    out << "uniform ";
+
+    if (sampled || ms) {
+      auto* subtype = sampled ? sampled->type() : ms->type();
+      if (subtype->Is<sem::F32>()) {
+      } else if (subtype->Is<sem::I32>()) {
+        out << "i";
+      } else if (subtype->Is<sem::U32>()) {
+        out << "u";
+      } else {
+        TINT_ICE(Writer, diagnostics_) << "Unsupported texture type";
+        return false;
+      }
     }
-    out << "Texture";
+    out << "sampler";
 
     switch (tex->dim()) {
       case ast::TextureDimension::k1d:
@@ -2458,34 +2449,6 @@ bool GeneratorImpl::EmitType(std::ostream& out,
         TINT_UNREACHABLE(Writer, diagnostics_)
             << "unexpected TextureDimension " << tex->dim();
         return false;
-    }
-
-    if (storage) {
-      auto* component = image_format_to_rwtexture_type(storage->image_format());
-      if (component == nullptr) {
-        TINT_ICE(Writer, diagnostics_)
-            << "Unsupported StorageTexture ImageFormat: "
-            << static_cast<int>(storage->image_format());
-        return false;
-      }
-      out << "<" << component << ">";
-    } else if (depth_ms) {
-      out << "<float4>";
-    } else if (sampled || ms) {
-      auto* subtype = sampled ? sampled->type() : ms->type();
-      out << "<";
-      if (subtype->Is<sem::F32>()) {
-        out << "float4";
-      } else if (subtype->Is<sem::I32>()) {
-        out << "int4";
-      } else if (subtype->Is<sem::U32>()) {
-        out << "uint4";
-      } else {
-        TINT_ICE(Writer, diagnostics_)
-            << "Unsupported multisampled texture type";
-        return false;
-      }
-      out << ">";
     }
   } else if (type->Is<sem::U32>()) {
     out << "uint";
