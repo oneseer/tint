@@ -16,6 +16,23 @@
       "message": "Ben: PTAL. Thanks!",
       "revId": "962bd24d1088ec8a1802b3ac94c93fc0b7a41f45",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ded3159_ecc6e758",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-12T20:22:48Z",
+      "side": 1,
+      "message": "Ben: PTAL. Thanks!",
+      "revId": "962bd24d1088ec8a1802b3ac94c93fc0b7a41f45",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
