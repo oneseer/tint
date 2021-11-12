@@ -163,8 +163,8 @@ SanitizedResult Sanitize(const Program* in,
   }
 
   return {std::move(out.program),
-          out.data.Get<transform::ArrayLengthFromUniform::Result>()
-              ->needs_buffer_sizes};
+          !out.data.Get<transform::ArrayLengthFromUniform::Result>()
+               ->used_size_indices.empty()};
 }
 
 GeneratorImpl::GeneratorImpl(const Program* program) : TextGenerator(program) {}
