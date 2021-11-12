@@ -16,6 +16,167 @@
       "message": "Thanks for the initial review, Ben. I believe this is ready for another pass.",
       "revId": "dd301c2a0ad8b0f3d8d3a72e86e756d577725fc4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d2ec0e_2ffa5b3e",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-12T12:48:15Z",
+      "side": 1,
+      "message": "As each of these exist inside a structure, which need to be explicitly accessed, there\u0027s no need to create unique names for these. As such, you can just use \"numPlanes\" in all places you currently have state.numPlanesSym, etc.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "dd301c2a0ad8b0f3d8d3a72e86e756d577725fc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620683f5_5779dbcf",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-12T12:48:15Z",
+      "side": 1,
+      "message": "I believe this will always be the same as:\n\n  intrinsic-\u003eParameters()[0]-\u003eType()-\u003eIs\u003csem::ExternalTexture\u003e()\n\nThen you don\u0027t need to look up the var at all.",
+      "range": {
+        "startLine": 118,
+        "startChar": 14,
+        "endLine": 121,
+        "endChar": 46
+      },
+      "revId": "dd301c2a0ad8b0f3d8d3a72e86e756d577725fc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d5a507_f62933a4",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-12T12:48:15Z",
+      "side": 1,
+      "message": "As the member names do not need to use Symbols().New(), you can inline the call to createParamsStructMemberList() here:\n\n    b.Structure(state.externalTextureParamsStructSym,\n                {b.Member(\"numPlanes\", b.ty.u32()), b.Member(\"vr\", b.ty.f32()),\n                 b.Member(\"ug\", b.ty.f32()), b.Member(\"vg\", b.ty.f32()),\n                 b.Member(\"ub\", b.ty.f32())},\n                {b.StructBlock()});",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 54
+      },
+      "revId": "dd301c2a0ad8b0f3d8d3a72e86e756d577725fc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af51b3fa_7e82eb5d",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-12T12:48:15Z",
+      "side": 1,
+      "message": "You\u0027re assuming decoration order here which is not guaranteed. Use var-\u003eBindingPoint().",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 67
+      },
+      "revId": "dd301c2a0ad8b0f3d8d3a72e86e756d577725fc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ff746c_e32fdb56",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-12T12:48:15Z",
+      "side": 1,
+      "message": "Again, parameters are allowed to shadow module-scope variables, and as the function body is fully under your control, so you can inline all the parameter names in your AST without risk of symbol collision. Once done, you can remove this function.",
+      "range": {
+        "startLine": 306,
+        "startChar": 50,
+        "endLine": 306,
+        "endChar": 78
+      },
+      "revId": "dd301c2a0ad8b0f3d8d3a72e86e756d577725fc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540d06fd_2e044bbd",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-12T12:48:15Z",
+      "side": 1,
+      "message": "Same thing here.",
+      "range": {
+        "startLine": 325,
+        "startChar": 46,
+        "endLine": 325,
+        "endChar": 73
+      },
+      "revId": "dd301c2a0ad8b0f3d8d3a72e86e756d577725fc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0412a4dc_1977be68",
+        "filename": "src/transform/multiplanar_external_texture.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-12T12:48:15Z",
+      "side": 1,
+      "message": "Can be moved into State, or an anonymous namespace of the .cc file?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 4
+      },
+      "revId": "dd301c2a0ad8b0f3d8d3a72e86e756d577725fc4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

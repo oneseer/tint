@@ -219,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89bfa2f7_52359173",
+        "filename": "src/transform/multiplanar_external_texture_transform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-12T12:48:15Z",
+      "side": 1,
+      "message": "\u003e We must emit the common functions/struct before replacing anything - and before we do that we must know if texture_external exists in the code at all. For this reason, I think I need to go through the AST manually once.\n\nI still think you can do this in a single pass with ReplaceAll().\n\nThe registered callback(s) for ctx.ReplaceAll() will be called as it walks the AST.\nThe callbacks are guaranteed to be called in a depth-first dependency order (leaf nodes first), and ReplaceAll() is guaranteed to only add the cloned module-scope declaration to ctx.dst after all of its dependent nodes have been visited. So, with these rules:\n\n* You can lazily construct the ExternalTextureParams structures, and textureSampleExternal() functions *within* the callback for a ReplaceAll(). The call to b.Structure() / b.Function() will insert the structure / function *just before* the currently traversed module-scope node. So, you can call b.Function() from within a ctx.ReplaceAll([](const ast::CallExpression*){...}) callback, and the new function will sit just above the function that owns the call expression.\n* You can use utils::GetOrCreate() to perform this lazy construction from within the ReplaceAll() callbacks. utils::GetOrCreate() is great for lazy-construction patterns like this. You could elegantly use it on a std::unordered_map\u003cconst sem::Variable*, NewBindingSymbols\u003e, where the sem::Variable pointers are your external_textures.\n* You can register any number of ReplaceAll() callbacks, so long as the type hierarchies do not overlap. I think you\u0027d only have to register for the ast::Variable, and ast::CallExpression node types. Note that while you may have many callbacks, there\u0027s only one walk of the AST.\n\nI think if you did this, the code would reduce substantially, and you\u0027d end up touching less memory.",
+      "parentUuid": "5b406d8d_6e6c9771",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 45
+      },
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2abb97b_d6e000c9",
         "filename": "src/transform/multiplanar_external_texture_transform.cc",
         "patchSetId": 8
