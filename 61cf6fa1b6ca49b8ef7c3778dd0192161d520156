@@ -1,0 +1,316 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5cc6c3a_4616b74a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "Some really nice work here.\nThe taxonomy is pretty clear and compelling (modulo the naming of \"TypeCast\").\n\nI think the conversion code is too broad in at least one spot.",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97926c51_ac0561eb",
+        "filename": "src/ast/call_expression.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "nit: assert that name is not nullptr.",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21b9ec9_d97b7397",
+        "filename": "src/ast/call_expression.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "nit: assert type is not nullptr.",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3974c061_c11694a3",
+        "filename": "src/ast/call_expression.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "The commit message clearly describes this as 4 options.\nIt\u0027s best to put that text here too.\n\nAlso, TypeCast below is a \"conversion\" in the WGSL spec.  I commented on that below, repeatedly, as I had to suss that out. Best to call it \"TypeConversion\", I think.\n\nThey are always:\n  - target of the call is a scalar type or vector type\n  - take a single argument (scalar for scalar, and pointwise for vector)\n  - type of target !\u003d type of the argument",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee6704d_50f6c3a7",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2479,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "suggest \"type_ctor_or_conversion\"",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b058ba3f_b968f3bf",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2487,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "WGSL type conversion dos not support matrix.\n\nhttps://gpuweb.github.io/gpuweb/wgsl/#conversion-expr",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8676eda2_a3398855",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2779,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "I\u0027m confused as to what a TypeCast here maps to in the spec.\n\nAfter rereading, I think it\u0027s type conversion https://gpuweb.github.io/gpuweb/wgsl/#conversion-expr.\n\nBest to rename or comment in the header.\n\nI got confused between \"bitcast\" vs. \"conversion\".\nThe bitcast in the spec ends up treated an intrinsic call in this code.",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50498228_400979ae",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "conversions only support scalars and vectors.\n\n(Maybe it\u0027s my confusion about what a TypeCast is supposed to be.)",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4027948_e13d1972",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2843,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "suggest \"as\":\n\n\"it is not valid to have a type-constructor call as a call statement.\"\n\n\nBut why would that be a problem?   We might want to do that for side-effects of evaluating its argument.\nIt seems valid to me.",
+      "range": {
+        "startLine": 2843,
+        "startChar": 64,
+        "endLine": 2843,
+        "endChar": 70
+      },
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d55db962_597bf9f0",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "This maps to a \"conversion expression\" in the spec.\nI\u0027d probably prefer to rename this to TypeConversion to align it better, and avoid confusion with \"bitcast\".",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d4b78b_a2238e51",
+        "filename": "src/resolver/type_constructor_validation_test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "Yeah,  \"Conversion\" in the test name, but \"TypeCast\" in the results, e.g. at line 870",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa137d3_29f2d9e0",
+        "filename": "src/resolver/type_constructor_validation_test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "You\u0027ve got two vector cases generating TypeCast.\nPlease add a scalar case that generates TypeCast.",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7cb96a_0e5937ca",
+        "filename": "src/resolver/type_constructor_validation_test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2262,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "I don\u0027t think these two are errors, by the spec.",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492183d2_4b0667fc",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "yeah..  better \"Conversion\" than \"Cast\"",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b4c6e8_82467c76",
+        "filename": "src/writer/glsl/generator_impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "\"an\" -\u003e \"a\"",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0909ad7_350f0f06",
+        "filename": "src/writer/glsl/generator_impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "\"an\" -\u003e \"a\"",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c75f52_3583f503",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "These seem to be a really nice cleanup.",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "552258c1_6642adff",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-12T20:01:53Z",
+      "side": 1,
+      "message": "How is this program handled:\n\n```\nlet u \u003d u32(1.5);\n```",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
