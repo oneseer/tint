@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "391951d1_9e0e6a12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002966
+      },
+      "writtenOn": "2021-11-12T02:07:30Z",
+      "side": 1,
+      "message": "PTAL and land if looks good",
+      "revId": "fc7106a96ceaa59929308df6d0c10b976611a197",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
