@@ -200,6 +200,80 @@ TEST_F(ResolverVarLetValidationTest, GlobalLetRedeclared) {
       "12:34 error: redefinition of 'l'\nnote: previous definition is here");
 }
 
+TEST_F(ResolverVarLetValidationTest, GlobalVar_UnknownType) {
+  // var<private> V : UNKNOWN;
+
+  Global("V", ty.type_name(Source{{12, 34}}, "UNKNOWN"));
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: unknown type: 'UNKNOWN'");
+}
+
+TEST_F(ResolverVarLetValidationTest, GlobalLet_UnknownType) {
+  // let V : UNKNOWN = 1;
+
+  GlobalConst("V", ty.type_name(Source{{12, 34}}, "UNKNOWN"), Expr(1));
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: unknown type: 'UNKNOWN'");
+}
+
+TEST_F(ResolverVarLetValidationTest, GlobalVar_RecursiveDependency_Direct) {
+  // var<private> V : i32 = V;
+
+  Global("V", ty.i32(), Expr(Source{{12, 34}}, "V"));
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            R"(error: cyclic dependency found: 'V' -> 'V'
+12:34 note: var 'V' references var 'V' here)");
+}
+
+TEST_F(ResolverVarLetValidationTest, GlobalLet_RecursiveDependency_Direct) {
+  // let V : i32 = V;
+
+  GlobalConst("V", ty.i32(), Expr(Source{{12, 34}}, "V"));
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            R"(error: cyclic dependency found: 'V' -> 'V'
+12:34 note: let 'V' references let 'V' here)");
+}
+
+TEST_F(ResolverVarLetValidationTest, GlobalVar_RecursiveDependency_Indirect) {
+  // 1: var<private> Y : i32 = Z;
+  // 2: var<private> X : i32 = Y;
+  // 3: var<private> Z : i32 = X;
+
+  Global("Y", ty.i32(), Expr(Source{{1, 10}}, "Z"));
+  Global("X", ty.i32(), Expr(Source{{2, 10}}, "Y"));
+  Global("Z", ty.i32(), Expr(Source{{3, 10}}, "X"));
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            R"(error: cyclic dependency found: 'Z' -> 'X' -> 'Y' -> 'Z'
+3:10 note: var 'Z' references var 'X' here
+2:10 note: var 'X' references var 'Y' here
+1:10 note: var 'Y' references var 'Z' here)");
+}
+
+TEST_F(ResolverVarLetValidationTest, GlobalLet_RecursiveDependency_Indirect) {
+  // 1: let Y : i32 = Z;
+  // 2: let X : i32 = Y;
+  // 3: let Z : i32 = X;
+
+  GlobalConst("Y", ty.i32(), Expr(Source{{1, 10}}, "Z"));
+  GlobalConst("X", ty.i32(), Expr(Source{{2, 10}}, "Y"));
+  GlobalConst("Z", ty.i32(), Expr(Source{{3, 10}}, "X"));
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            R"(error: cyclic dependency found: 'Z' -> 'X' -> 'Y' -> 'Z'
+3:10 note: let 'Z' references let 'X' here
+2:10 note: let 'X' references let 'Y' here
+1:10 note: let 'Y' references let 'Z' here)");
+}
+
 TEST_F(ResolverVarLetValidationTest, GlobalVarRedeclaredAsLocal) {
   // var v : f32 = 2.1;
   // fn my_func() {
