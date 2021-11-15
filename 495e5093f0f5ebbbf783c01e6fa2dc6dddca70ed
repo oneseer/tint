@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "026fc145_e35ec27a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-15T12:05:25Z",
+      "side": 1,
+      "message": "Good stuff, Stephen!",
+      "revId": "495e5093f0f5ebbbf783c01e6fa2dc6dddca70ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2a9574_e24f0959",
+        "filename": "src/transform/glsl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-15T12:05:25Z",
+      "side": 1,
+      "message": "If there are any inter-transform dependencies, its usually good to comment them here - this is the type of information that is very quickly forgotten.",
+      "revId": "495e5093f0f5ebbbf783c01e6fa2dc6dddca70ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0703cf06_d9a7a32a",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2395,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-15T12:05:25Z",
+      "side": 1,
+      "message": "/src/tint/src/writer/glsl/generator_impl.cc: In member function \u0027bool tint::writer::glsl::GeneratorImpl::EmitType(std::ostream\u0026, const tint::sem::Type*, tint::ast::StorageClass, tint::ast::Access, const string\u0026, bool*)\u0027:\n/src/tint/src/writer/glsl/generator_impl.cc:2395:20: error: unused variable \u0027sampler\u0027 [-Werror\u003dunused-variable]\n 2395 |   } else if (auto* sampler \u003d type-\u003eAs\u003csem::Sampler\u003e()) {\n      |                    ^~~~~~~\n      \n      \nChange to:\n\n  } else if (type-\u003eIs\u003csem::Sampler\u003e()) {",
+      "range": {
+        "startLine": 2395,
+        "startChar": 13,
+        "endLine": 2395,
+        "endChar": 53
+      },
+      "revId": "495e5093f0f5ebbbf783c01e6fa2dc6dddca70ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0daa7d2_5f91796c",
+        "filename": "src/writer/glsl/generator_impl_intrinsic_texture_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-15T12:05:25Z",
+      "side": 1,
+      "message": "Does this pass glslang validation? I\u0027m somewhat surprised \u0027texture\u0027 isn\u0027t reserved, and therefor renamed.\n\nNote for some backends we do actually validate these tests, although the end-to-end tests also have very good coverage for this.",
+      "range": {
+        "startLine": 84,
+        "startChar": 16,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "495e5093f0f5ebbbf783c01e6fa2dc6dddca70ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
