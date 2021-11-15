@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6361ef7_ab21efd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-15T12:12:44Z",
+      "side": 1,
+      "message": "Looks good to me, but I\u0027m suffering from a heavy cold and my head is not at 100%.\n\nJames for +2.",
+      "revId": "33e583ce188cc77e25fe8687c784ce75420782a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9faa37f3_ef25f448",
+        "filename": "src/transform/array_length_from_uniform.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-15T12:12:44Z",
+      "side": 1,
+      "message": "GCC is moaning that these parameters are not used. Just remove the names, leave the types.",
+      "range": {
+        "startLine": 123,
+        "startChar": 42,
+        "endLine": 123,
+        "endChar": 51
+      },
+      "revId": "33e583ce188cc77e25fe8687c784ce75420782a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
