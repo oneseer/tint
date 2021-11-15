@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e825315_9feec49f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-15T19:41:54Z",
+      "side": 1,
+      "message": "The changes to the transform LGTM, but I am concerned about making this transform public. This pushes the burden of knowing which transforms are required for any particular backend out into the users of libtint (which is more than just Dawn), and means downstream usages need to know more about all of the transforms than they should need to. We deliberately went in the opposite direction a couple of months ago when we moved these sorts of transforms into the backends.\n\nAfter chatting with Ben, I think we should keep this transform private, and have the HLSL generator invoke it automatically (similar to how MSL currently does it). This would mean passing the set of bindings that need to be replaced in through the HLSL generator Options struct and returning the result via the generator Result struct. It\u0027s a little extra work, but I think it\u0027s worth it.\n\nIf that\u0027s too much to ask (I know that you\u0027ve already spent a lot of time on this), then we could land this change without the `tint.h` bit, and either Ben or myself could take care of the plumbing through the HLSL generator inputs/outputs as a followup.",
+      "revId": "fe2c47d8f831edfe514c4abd7426b0935360251c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "317ffe10_15c88a70",
+        "filename": "src/transform/array_length_from_uniform.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-15T19:41:54Z",
+      "side": 1,
+      "message": "Rename this parameter to fix the Kokoro error.",
+      "revId": "fe2c47d8f831edfe514c4abd7426b0935360251c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
