@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2859a9b7_1c236ac3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-15T17:08:06Z",
+      "side": 1,
+      "message": "FYI.  this clarification has not yet landed\nhttps://github.com/gpuweb/gpuweb/pull/2295",
+      "revId": "205844afcd76b3c2f65b9efbfd9d3217eeebe5d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
