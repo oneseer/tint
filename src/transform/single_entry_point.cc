@@ -14,7 +14,7 @@
 
 #include "src/transform/single_entry_point.h"
 
-#include <unordered_set>
+#include <unordered_map>
 #include <utility>
 
 #include "src/program_builder.h"
@@ -62,9 +62,10 @@ void SingleEntryPoint::Run(CloneContext& ctx, const DataMap& inputs, DataMap&) {
   auto& sem = ctx.src->Sem();
 
   // Build set of referenced module-scope variables for faster lookups later.
-  std::unordered_set<const ast::Variable*> referenced_vars;
+  std::unordered_map<const ast::Variable*, const tint::sem::Variable*>
+      referenced_vars;
   for (auto* var : sem.Get(entry_point)->ReferencedModuleVariables()) {
-    referenced_vars.emplace(var->Declaration());
+    referenced_vars.emplace(var->Declaration(), var);
   }
 
   // Clone any module-scope variables, types, and functions that are statically
@@ -74,8 +75,28 @@ void SingleEntryPoint::Run(CloneContext& ctx, const DataMap& inputs, DataMap&) {
       // TODO(jrprice): Strip unused types.
       ctx.dst->AST().AddTypeDecl(ctx.Clone(ty));
     } else if (auto* var = decl->As<ast::Variable>()) {
-      if (var->is_const || referenced_vars.count(var)) {
-        ctx.dst->AST().AddGlobalVariable(ctx.Clone(var));
+      auto it = referenced_vars.find(var);
+      if (it != referenced_vars.end()) {
+        auto* dst_var = ctx.Clone(var);
+
+        if (dst_var->is_const) {
+          if (auto* deco = ast::GetDecoration<ast::OverrideDecoration>(
+                  dst_var->decorations)) {
+            // It is an overridable constant
+            if (!deco->has_value) {
+              // If the decoration doesn't have numeric ID specified explicitly
+              // Make their ids explicitly assigned in the decoration so that
+              // they won't be affected by other stripped away constants
+              auto* global = it->second->As<sem::GlobalVariable>();
+              const ast::OverrideDecoration new_deco(
+                  deco->program_id, deco->source, global->ConstantId());
+
+              ctx.Replace(deco, &new_deco);
+            }
+          }
+        }
+
+        ctx.dst->AST().AddGlobalVariable(dst_var);
       }
     } else if (auto* func = decl->As<ast::Function>()) {
       if (sem.Get(func)->HasAncestorEntryPoint(entry_point->symbol)) {
