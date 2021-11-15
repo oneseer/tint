@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0d253d_860db221",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-15T17:07:06Z",
+      "side": 1,
+      "message": "I was noodling around with must-terminate-a-block-comment, and this problem confused me. I think it\u0027s a pre-requisite.",
+      "revId": "9247d2e7f7a582bc329a4ec593eaf2466b44d76c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
