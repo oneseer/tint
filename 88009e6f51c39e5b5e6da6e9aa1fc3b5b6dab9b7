@@ -16,6 +16,24 @@
       "message": "I guess the idea is that this should have already failed in the resolver?\n(And prepare for the day when we add constexpr)",
       "revId": "88009e6f51c39e5b5e6da6e9aa1fc3b5b6dab9b7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1ad208_16735201",
+        "filename": "src/writer/spirv/builder_constructor_expression_test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-15T10:35:41Z",
+      "side": 0,
+      "message": "Yeah. This was erroring for logic that would have been caught much earlier. This type of code will unnecessarily bloat any WASM efforts, and didn\u0027t stand out as particularly special compared to the hundreds of other validation rules we also handle in the resolver, that this writer also relies on.",
+      "parentUuid": "1fdcb0c9_3c1ffc49",
+      "revId": "88009e6f51c39e5b5e6da6e9aa1fc3b5b6dab9b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
