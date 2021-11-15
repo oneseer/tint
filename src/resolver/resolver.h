@@ -139,6 +139,8 @@ class Resolver {
     sem::Type* const sem;
   };
 
+  bool BuildDependencyGraph();
+
   /// Resolves the program, without creating final the semantic nodes.
   /// @returns true on success, false on error
   bool ResolveInternal();
