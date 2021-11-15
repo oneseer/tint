@@ -54,6 +54,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "493f990b_b6330357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-15T20:14:12Z",
+      "side": 1,
+      "message": "ok, based on that I think putting it in the options struct makes more sense; I\u0027m happy to update this CL to do that",
+      "parentUuid": "3cac3aba_ca394283",
+      "revId": "fe2c47d8f831edfe514c4abd7426b0935360251c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "317ffe10_15c88a70",
