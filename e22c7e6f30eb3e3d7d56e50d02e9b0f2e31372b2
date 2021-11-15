@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca445914_e7eccb88",
+        "filename": "tools/src/cmd/fix-tests/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-15T19:38:29Z",
+      "side": 1,
+      "message": "The escaping of the dash character here is necessary as soon as another character is added after it because it is then interpreted as a range dash (e.g. A-Z).",
+      "range": {
+        "startLine": 147,
+        "startChar": 43,
+        "endLine": 147,
+        "endChar": 44
+      },
+      "revId": "e22c7e6f30eb3e3d7d56e50d02e9b0f2e31372b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
