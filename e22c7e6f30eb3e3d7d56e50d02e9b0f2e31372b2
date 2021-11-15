@@ -22,6 +22,53 @@
       },
       "revId": "e22c7e6f30eb3e3d7d56e50d02e9b0f2e31372b2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82ab1e8_7d0b2956",
+        "filename": "tools/src/cmd/fix-tests/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-15T20:13:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ca445914_e7eccb88",
+      "range": {
+        "startLine": 147,
+        "startChar": 43,
+        "endLine": 147,
+        "endChar": 44
+      },
+      "revId": "e22c7e6f30eb3e3d7d56e50d02e9b0f2e31372b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942b97aa_d63b12bd",
+        "filename": "tools/src/cmd/fix-tests/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-15T20:13:24Z",
+      "side": 1,
+      "message": "sourcePath is absolute, so why do we go abs -\u003e rel -\u003e abs?\n\nCan\u0027t this all be reduced to:\n\n sourcePath :\u003d file \n if !filepath.IsAbs(sourcePath) {\n   sourcePath \u003d filepath.Join(wd, file)\n }",
+      "range": {
+        "startLine": 223,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 26
+      },
+      "revId": "e22c7e6f30eb3e3d7d56e50d02e9b0f2e31372b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
