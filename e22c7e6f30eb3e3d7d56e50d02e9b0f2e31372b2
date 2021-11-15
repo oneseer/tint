@@ -69,6 +69,30 @@
       },
       "revId": "e22c7e6f30eb3e3d7d56e50d02e9b0f2e31372b2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6bc9468_f3554f28",
+        "filename": "tools/src/cmd/fix-tests/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-15T21:08:04Z",
+      "side": 1,
+      "message": "Because I was trying too hard to get \u0027file\u0027 a relative path. Completely unnecessarily, of course. Updated!",
+      "parentUuid": "942b97aa_d63b12bd",
+      "range": {
+        "startLine": 223,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 26
+      },
+      "revId": "e22c7e6f30eb3e3d7d56e50d02e9b0f2e31372b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
