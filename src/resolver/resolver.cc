@@ -95,6 +95,10 @@ bool Resolver::Resolve() {
     return false;
   }
 
+  if (!BuildDependencyGraph()) {
+    return false;
+  }
+
   bool result = ResolveInternal();
 
   if (!result && !diagnostics_.contains_errors()) {
@@ -910,8 +914,7 @@ bool Resolver::Statement(const ast::Statement* stmt) {
     return VariableDeclStatement(v);
   }
 
-  AddError("unknown statement type for type determination: " +
-               std::string(stmt->TypeInfo().name),
+  AddError("unknown statement type: " + std::string(stmt->TypeInfo().name),
            stmt->source);
   return false;
 }
@@ -1524,7 +1527,7 @@ sem::Expression* Resolver::Identifier(const ast::IdentifierExpression* expr) {
     return nullptr;
   }
 
-  AddError("identifier must be declared before use: " + name, expr->source);
+  AddError("unknown identifier: '" + name + "'", expr->source);
   return nullptr;
 }
 
