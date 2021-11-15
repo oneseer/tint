@@ -1980,7 +1980,7 @@ TEST_F(ResolverTest, ASTNodeNotReached) {
   EXPECT_FATAL_FAILURE(
       {
         ProgramBuilder builder;
-        builder.Expr("1");
+        builder.Expr("expr");
         Resolver(&builder).Resolve();
       },
       "internal compiler error: AST node 'tint::ast::IdentifierExpression' was "
@@ -1991,14 +1991,14 @@ TEST_F(ResolverTest, ASTNodeReachedTwice) {
   EXPECT_FATAL_FAILURE(
       {
         ProgramBuilder builder;
-        auto* expr = builder.Expr("1");
-        auto* usesExprTwice = builder.Add(expr, expr);
-        builder.Global("g", builder.ty.i32(), ast::StorageClass::kPrivate,
-                       usesExprTwice);
+        auto* g =
+            builder.Var("g", builder.ty.i32(), ast::StorageClass::kPrivate);
+        builder.AST().AddGlobalVariable(g);
+        builder.AST().AddGlobalVariable(g);
         Resolver(&builder).Resolve();
       },
-      "internal compiler error: AST node 'tint::ast::IdentifierExpression' was "
-      "encountered twice in the same AST of a Program");
+      "internal compiler error: AST node 'tint::ast::Variable' was encountered "
+      "twice in the same AST of a Program");
 }
 
 TEST_F(ResolverTest, UnaryOp_Not) {
