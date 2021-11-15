@@ -243,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3264d25e_5e4be3f9",
+        "filename": "src/transform/multiplanar_external_texture_transform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-15T23:09:05Z",
+      "side": 1,
+      "message": "I changed everything to instead use two ReplaceAll calls as suggested. One negative is that it changes the order of how things are emitted and the resulting wgsl is a bit jumbled, though it is valid. \n\nI didn\u0027t totally understand the suggestion for utils::GetOrCreate. What I have reads pretty straightforward in my opinion - when accessing the unordered_map we always know whether or not the key exists so I don\u0027t see the value being added. I\u0027ll spend more time on this if you think it\u0027s important.",
+      "parentUuid": "89bfa2f7_52359173",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 45
+      },
+      "revId": "19621cf83f8c59a5fd44c30a0ef6e932d8652e66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2abb97b_d6e000c9",
         "filename": "src/transform/multiplanar_external_texture_transform.cc",
         "patchSetId": 8
