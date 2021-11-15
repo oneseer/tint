@@ -139,6 +139,12 @@ class Resolver {
     sem::Type* const sem;
   };
 
+  /// Performs global dependency analysis, raising errors if cyclic dependencies
+  /// are found.
+  /// @note Will also error if globals are declared out-of-order.
+  ///       See: crbug.com/tint/1266
+  bool BuildDependencyGraph();
+
   /// Resolves the program, without creating final the semantic nodes.
   /// @returns true on success, false on error
   bool ResolveInternal();

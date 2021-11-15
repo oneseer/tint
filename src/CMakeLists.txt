@@ -240,6 +240,7 @@ set(TINT_LIB_SRCS
   reader/reader.h
   resolver/resolver.cc
   resolver/resolver_constants.cc
+  resolver/resolver_dependency_graph.cc
   resolver/resolver_validation.cc
   resolver/resolver.h
   scope_stack.h
@@ -683,6 +684,7 @@ if(${TINT_BUILD_TESTS})
     resolver/ptr_ref_test.cc
     resolver/ptr_ref_validation_test.cc
     resolver/resolver_constants_test.cc
+    resolver/resolver_dependency_graph_validation_test.cc
     resolver/resolver_test_helper.cc
     resolver/resolver_test_helper.h
     resolver/resolver_test.cc
