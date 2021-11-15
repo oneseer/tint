@@ -211,6 +211,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b84a3f_63fd2f7d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2487,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-15T19:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35af456_b3ce1718",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8676eda2_a3398855",
