@@ -144,9 +144,9 @@ var (
 	// Regular expression to match a test declaration
 	reTests = regexp.MustCompile(`TEST(?:_[FP])?\([ \n]*(\w+),[ \n]*(\w+)\)`)
 	// Regular expression to match a `EXPECT_EQ(a, b)` failure for strings
-	reExpectEq = regexp.MustCompile(`([./\\\w_-]*):(\d+).*\nExpected equality of these values:\n(?:.|\n)*?(?:Which is: |  )"((?:.|\n)*?[^\\])"\n(?:.|\n)*?(?:Which is: |  )"((?:.|\n)*?[^\\])"`)
+	reExpectEq = regexp.MustCompile(`([./\\\w_\-:]*):(\d+).*\nExpected equality of these values:\n(?:.|\n)*?(?:Which is: |  )"((?:.|\n)*?[^\\])"\n(?:.|\n)*?(?:Which is: |  )"((?:.|\n)*?[^\\])"`)
 	// Regular expression to match a `EXPECT_THAT(a, HasSubstr(b))` failure for strings
-	reExpectHasSubstr = regexp.MustCompile(`([./\\\w_-]*):(\d+).*\nValue of: .*\nExpected: has substring "((?:.|\n)*?[^\\])"\n  Actual: "((?:.|\n)*?[^\\])"`)
+	reExpectHasSubstr = regexp.MustCompile(`([./\\\w_\-:]*):(\d+).*\nValue of: .*\nExpected: has substring "((?:.|\n)*?[^\\])"\n  Actual: "((?:.|\n)*?[^\\])"`)
 )
 
 func processFailure(test, wd, failure string) error {
@@ -217,6 +217,20 @@ func processFailure(test, wd, failure string) error {
 		}
 	} else {
 		return fmt.Errorf("Cannot fix this type of failure")
+	}
+
+	// If filepath is absolute, make it relative to the build directory
+	if filepath.IsAbs(file) {
+		buildRoot, err := filepath.Abs(wd)
+		if err != nil {
+			return fmt.Errorf("Failed to get absolute path of build root '%v'", wd, err)
+		}
+		rel_file, err := filepath.Rel(buildRoot, file)
+		if err != nil {
+			return fmt.Errorf("Failed to determine relative path of file '%v' from build root '%v': %w",
+				file, buildRoot, err)
+		}
+		file = rel_file
 	}
 
 	// Get the path to the source file containing the test failure
