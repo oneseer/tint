@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60918402_2c9dce64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-15T19:50:55Z",
+      "side": 1,
+      "message": "what\u0027s the decision criteria for making something a transform vs on the generator options struct?\n\nI do have this version of the change https://dawn-review.googlesource.com/c/tint/+/68882 which is kind of what you described, but it achieves it via a transform which adds some metadata consumed by a later CalculateArrayLength internal transform. It\u0027s more complex than just moving everything into the options struct, but it would generalize to both HLSL and MSL instead of duplicating the bindings configuration that is passed into the HLSL and MSL options structs.",
+      "parentUuid": "1e825315_9feec49f",
+      "revId": "fe2c47d8f831edfe514c4abd7426b0935360251c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "317ffe10_15c88a70",
