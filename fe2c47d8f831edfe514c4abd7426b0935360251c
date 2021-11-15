@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cac3aba_ca394283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-15T20:05:20Z",
+      "side": 1,
+      "message": "This isn\u0027t something we\u0027ve pinned down concretely, but in my mind there are two questions for a transform to determine whether it should be public or private:\n\n1. Is this transform required in order to generate valid shader code?\nIf yes, then it should be internal and run automatically. If I have a valid tint::Program object, I should be able to feed it into a backend and get valid shader code out without having to know about any additional constraints (IMO).\n  \n2. Does this transform produce an invalid WGSL AST (i.e. by using [[disable_validation]] attributes)?\nIf yes, then it should be private, because Bad Things can happen if we start exposing invalid ASTs outside of Tint.\n\nOne exception to these rules right now is the BindingRemapper, which is maybe relevant to this discussion. I personally would like to see the BindingRemapper be made into a private transform, since it answers \"yes\" to both of the above questions. I could see Dawn passing a list of binding remappings to the HLSL generator instead of invoking the transform directly, and with each remapping could be flag to indicate whether it is a DynamicStorageBuffer or not - the Tint generator can then take care of running BindingRemapper and ArrayLengthFromUniform with the correct configs. This is a not something we\u0027ve agreed to do though.\n\nw.r.t. your other patch: duplicating the binding configurations in both the HLSL and MSL generator options struct is a little annoying, but I don\u0027t think its /too/ bad. I do see some value in unifying CalculateArrayLength and ArrayLengthFromUniform though, since they both employ the same logic for actually calculating the array length. I could see a change that combines them, but I don\u0027t think it needs to be done right now (unless you especially wanted to).",
+      "parentUuid": "60918402_2c9dce64",
+      "revId": "fe2c47d8f831edfe514c4abd7426b0935360251c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "317ffe10_15c88a70",
