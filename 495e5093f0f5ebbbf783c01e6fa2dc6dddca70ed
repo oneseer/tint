@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b893ea_cb936016",
+        "filename": "src/transform/glsl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-15T16:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc2a9574_e24f0959",
+      "revId": "495e5093f0f5ebbbf783c01e6fa2dc6dddca70ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0703cf06_d9a7a32a",
@@ -58,6 +76,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "032a0385_5b5d3db9",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2395,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-15T16:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0703cf06_d9a7a32a",
+      "range": {
+        "startLine": 2395,
+        "startChar": 13,
+        "endLine": 2395,
+        "endChar": 53
+      },
+      "revId": "495e5093f0f5ebbbf783c01e6fa2dc6dddca70ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0daa7d2_5f91796c",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-11-15T12:05:25Z",
       "side": 1,
       "message": "Does this pass glslang validation? I\u0027m somewhat surprised \u0027texture\u0027 isn\u0027t reserved, and therefor renamed.\n\nNote for some backends we do actually validate these tests, although the end-to-end tests also have very good coverage for this.",
+      "range": {
+        "startLine": 84,
+        "startChar": 16,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "495e5093f0f5ebbbf783c01e6fa2dc6dddca70ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7db71b5_6c561077",
+        "filename": "src/writer/glsl/generator_impl_intrinsic_texture_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-15T16:58:21Z",
+      "side": 1,
+      "message": "Nope, it doesn\u0027t pass. Thanks for catching.\n\nI took the list of reserved words from the GLSL ES 3.1 spec, but it looks like that doesn\u0027t include builtins. Added them.",
+      "parentUuid": "a0daa7d2_5f91796c",
       "range": {
         "startLine": 84,
         "startChar": 16,
