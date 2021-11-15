@@ -24,52 +24,63 @@ namespace {
 
 using ResolverCallValidationTest = ResolverTest;
 
-TEST_F(ResolverCallValidationTest, Recursive_Invalid) {
-  // fn main() {main(); }
+TEST_F(ResolverCallValidationTest, RecursiveCall_Direct) {
+  // fn main() { main(); }
 
-  SetSource(Source::Location{12, 34});
-  auto* call_expr = Call("main");
-  ast::VariableList params0;
-
-  Func("main", params0, ty.void_(),
-       ast::StatementList{
-           CallStmt(call_expr),
-       },
-       ast::DecorationList{
-           Stage(ast::PipelineStage::kVertex),
-       });
+  Func(Source{{12, 34}}, "main", {}, ty.void_(),
+       {CallStmt(Call(Source{{56, 78}}, "main"))});
 
   EXPECT_FALSE(r()->Resolve());
 
   EXPECT_EQ(r()->error(),
-            "12:34 error: recursion is not permitted. 'main' attempted to call "
-            "itself.");
+            R"(12:34 error: cyclic dependency found: 'main' -> 'main'
+56:78 note: function 'main' calls function 'main' here)");
+}
+
+TEST_F(ResolverCallValidationTest, RecursiveCall_Indirect) {
+  // 1: fn a() { b(); }
+  // 2: fn e() { }
+  // 3: fn d() { e(); b(); }
+  // 4: fn c() { d(); }
+  // 5: fn b() { c(); }
+
+  Func("a", {}, ty.void_(), {CallStmt(Call(Source{{1, 10}}, "b"))});
+  Func("e", {}, ty.void_(), {});
+  Func("d", {}, ty.void_(),
+       {
+           CallStmt(Call(Source{{3, 10}}, "e")),
+           CallStmt(Call(Source{{3, 10}}, "b")),
+       });
+  Func("c", {}, ty.void_(), {CallStmt(Call(Source{{4, 10}}, "d"))});
+  Func(Source{{12, 34}}, "b", {}, ty.void_(),
+       {CallStmt(Call(Source{{5, 10}}, "c"))});
+
+  EXPECT_FALSE(r()->Resolve());
+
+  EXPECT_EQ(r()->error(),
+            R"(12:34 error: cyclic dependency found: 'b' -> 'c' -> 'd' -> 'b'
+5:10 note: function 'b' calls function 'c' here
+4:10 note: function 'c' calls function 'd' here
+1:10 note: function 'd' calls function 'b' here)");
 }
 
 TEST_F(ResolverCallValidationTest, Undeclared_Invalid) {
   // fn main() {func(); return; }
   // fn func() { return; }
 
-  SetSource(Source::Location{12, 34});
-  auto* call_expr = Call("func");
-  ast::VariableList params0;
-
-  Func("main", params0, ty.f32(),
-       ast::StatementList{
-           CallStmt(call_expr),
+  Func("main", {}, ty.f32(),
+       {
+           CallStmt(Call(Source{{12, 34}}, "func")),
            Return(),
-       },
-       ast::DecorationList{});
+       });
 
-  Func("func", params0, ty.f32(),
-       ast::StatementList{
-           Return(),
-       },
-       ast::DecorationList{});
+  Func("func", {}, ty.f32(), {Return()});
 
   EXPECT_FALSE(r()->Resolve());
 
-  EXPECT_EQ(r()->error(), "12:34 error: unable to find called function: func");
+  EXPECT_EQ(r()->error(),
+            R"(12:34 error: function 'func' used before it has been declared
+note: function 'func' declared here)");
 }
 
 TEST_F(ResolverCallValidationTest, TooFewArgs) {
@@ -115,11 +126,10 @@ TEST_F(ResolverCallValidationTest, UnusedRetval) {
   Func("func", {}, ty.f32(), {Return(Expr(1.0f))}, {});
 
   Func("main", {}, ty.void_(),
-       ast::StatementList{
+       {
            CallStmt(Source{{12, 34}}, Call("func")),
            Return(),
-       },
-       {});
+       });
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
 }
@@ -133,7 +143,7 @@ TEST_F(ResolverCallValidationTest, PointerArgument_VariableIdentExpr) {
   auto* param = Param("p", ty.pointer<i32>(ast::StorageClass::kFunction));
   Func("foo", {param}, ty.void_(), {});
   Func("main", {}, ty.void_(),
-       ast::StatementList{
+       {
            Decl(Var("z", ty.i32(), Expr(1))),
            CallStmt(Call("foo", AddressOf(Source{{12, 34}}, Expr("z")))),
        });
@@ -150,7 +160,7 @@ TEST_F(ResolverCallValidationTest, PointerArgument_ConstIdentExpr) {
   auto* param = Param("p", ty.pointer<i32>(ast::StorageClass::kFunction));
   Func("foo", {param}, ty.void_(), {});
   Func("main", {}, ty.void_(),
-       ast::StatementList{
+       {
            Decl(Const("z", ty.i32(), Expr(1))),
            CallStmt(Call("foo", AddressOf(Expr(Source{{12, 34}}, "z")))),
        });
@@ -170,7 +180,7 @@ TEST_F(ResolverCallValidationTest, PointerArgument_NotIdentExprVar) {
   auto* param = Param("p", ty.pointer<i32>(ast::StorageClass::kFunction));
   Func("foo", {param}, ty.void_(), {});
   Func("main", {}, ty.void_(),
-       ast::StatementList{
+       {
            Decl(Var("v", ty.Of(S))),
            CallStmt(Call(
                "foo", AddressOf(Source{{12, 34}}, MemberAccessor("v", "m")))),
@@ -193,7 +203,7 @@ TEST_F(ResolverCallValidationTest, PointerArgument_AddressOfMemberAccessor) {
   auto* param = Param("p", ty.pointer<i32>(ast::StorageClass::kFunction));
   Func("foo", {param}, ty.void_(), {});
   Func("main", {}, ty.void_(),
-       ast::StatementList{
+       {
            Decl(Const("v", ty.Of(S), Construct(ty.Of(S)))),
            CallStmt(Call("foo", AddressOf(Expr(Source{{12, 34}},
                                                MemberAccessor("v", "m"))))),

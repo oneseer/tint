@@ -416,6 +416,85 @@ TEST_F(ResolverTypeValidationTest, RuntimeArrayInFunction_Fail) {
             "a struct");
 }
 
+TEST_F(ResolverTypeValidationTest, Alias_UnknownType) {
+  // type T = UNKNOWN;
+
+  Alias("T", ty.type_name(Source{{12, 34}}, "UNKNOWN"));
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: unknown type: 'UNKNOWN'");
+}
+
+TEST_F(ResolverTypeValidationTest, Alias_RecursiveDependency_Direct) {
+  // type T = T;
+
+  Alias(Source{{12, 34}}, "T", ty.type_name(Source{{56, 78}}, "T"));
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            R"(12:34 error: cyclic dependency found: 'T' -> 'T'
+56:78 note: alias 'T' references alias 'T' here)");
+}
+
+TEST_F(ResolverTypeValidationTest, Alias_RecursiveDependency_Indirect) {
+  // 1: type Y = Z;
+  // 2: type X = Y;
+  // 3: type Z = X;
+
+  Alias("Y", ty.type_name(Source{{1, 10}}, "Z"));
+  Alias("X", ty.type_name(Source{{2, 10}}, "Y"));
+  Alias("Z", ty.type_name(Source{{3, 10}}, "X"));
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            R"(error: cyclic dependency found: 'Z' -> 'X' -> 'Y' -> 'Z'
+3:10 note: alias 'Z' references alias 'X' here
+2:10 note: alias 'X' references alias 'Y' here
+1:10 note: alias 'Y' references alias 'Z' here)");
+}
+
+TEST_F(ResolverTypeValidationTest, Struct_Member_UnknownType) {
+  // struct S {
+  //   a: UNKNOWN;
+  // };
+
+  Structure("S", {Member("a", ty.type_name(Source{{12, 34}}, "UNKNOWN"))});
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: unknown type: 'UNKNOWN'");
+}
+
+TEST_F(ResolverTypeValidationTest, Struct_RecursiveDependency_Direct) {
+  // struct S {
+  //   a: S;
+  // };
+
+  Structure(Source{{12, 34}}, "S",
+            {Member("a", ty.type_name(Source{{56, 78}}, "S"))});
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            R"(12:34 error: cyclic dependency found: 'S' -> 'S'
+56:78 note: struct 'S' references struct 'S' here)");
+}
+
+TEST_F(ResolverTypeValidationTest, Struct_RecursiveDependency_Indirect) {
+  // 1: struct Y { z: Z; };
+  // 2: struct X { y: Y; };
+  // 3: struct Z { x: X; };
+
+  Structure("Y", {Member("z", ty.type_name(Source{{1, 10}}, "Z"))});
+  Structure("X", {Member("y", ty.type_name(Source{{2, 10}}, "Y"))});
+  Structure("Z", {Member("x", ty.type_name(Source{{3, 10}}, "X"))});
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            R"(error: cyclic dependency found: 'Z' -> 'X' -> 'Y' -> 'Z'
+3:10 note: struct 'Z' references struct 'X' here
+2:10 note: struct 'X' references struct 'Y' here
+1:10 note: struct 'Y' references struct 'Z' here)");
+}
+
 TEST_F(ResolverTypeValidationTest, Struct_TooBig) {
   // struct Foo {
   //   a: array<f32, 0x20000000>;
