@@ -195,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a35af456_b3ce1718",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2487,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-15T15:12:50Z",
+      "side": 1,
+      "message": "Please add a comment saying that the matrix case is not exercised.",
+      "parentUuid": "ee3d1e79_93c46b68",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8676eda2_a3398855",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 14
@@ -265,6 +283,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57b43811_64bd7b17",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-15T15:12:50Z",
+      "side": 1,
+      "message": "Please add a comment saying this is dead code right now, and why you want to leave it in here. \nIf we ever look at coverage analysis, this will show up and it will be a mystery as to why.",
+      "parentUuid": "8551c40b_269698ac",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4027948_e13d1972",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 14
@@ -300,6 +336,30 @@
       "side": 1,
       "message": "You don\u0027t allow:\n\n 123;\n \nSo why would we allow:\n\n i32(1);\n vec2\u003ci32\u003e(1,2);\n \nAFAICT this is not valid in the grammar.",
       "parentUuid": "f4027948_e13d1972",
+      "range": {
+        "startLine": 2843,
+        "startChar": 64,
+        "endLine": 2843,
+        "endChar": 70
+      },
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b967a828_39d028c5",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2843,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-15T15:12:50Z",
+      "side": 1,
+      "message": "I see, thanks\n\nThat\u0027s an ambiguity in the grammar...\n\nprimary expression can be\n    ident argument_expression_list\n    type_decl argument_expression_list\n    \nThat should probably be fixed. I\u0027ll raise this internally.",
+      "parentUuid": "40cb95b3_e76c21b9",
       "range": {
         "startLine": 2843,
         "startChar": 64,
@@ -446,6 +506,24 @@
       "side": 1,
       "message": "That seems very odd. We don\u0027t allow expressions-as-statements anywhere other than function / builtin calls. Why would `i32(1)` or `u32(1)` be permitted as a statement?",
       "parentUuid": "4c7cb96a_0e5937ca",
+      "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28105c1c_6bfc880e",
+        "filename": "src/resolver/type_constructor_validation_test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2262,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-15T15:12:50Z",
+      "side": 1,
+      "message": "It\u0027s more grey when using a struct or type alias, and when the arguments have side effects.\n\nOne way to solve this is to require brace-enclosed arguments for these cases.\n\nI\u0027ve already logged this for discussion, so resolving this for now.",
+      "parentUuid": "3975a944_79c2edf9",
       "revId": "61cf6fa1b6ca49b8ef7c3778dd0192161d520156",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },

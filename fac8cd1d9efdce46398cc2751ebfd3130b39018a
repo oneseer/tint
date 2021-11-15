@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784bc0e2_c2eb2fc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-15T15:12:50Z",
+      "side": 1,
+      "message": "LGTM with nit:  Please add a comment about the matrix case conversions being dead for now.",
+      "revId": "fac8cd1d9efdce46398cc2751ebfd3130b39018a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3324aac4_fcd3aba9",
+        "filename": "src/writer/spirv/builder_constructor_expression_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-15T15:12:50Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "fac8cd1d9efdce46398cc2751ebfd3130b39018a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
