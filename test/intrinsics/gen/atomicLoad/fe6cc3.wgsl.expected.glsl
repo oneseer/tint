@@ -9,9 +9,7 @@ layout (binding = 0) buffer SB_RW_1 {
 } sb_rw;
 
 void atomicLoad_fe6cc3() {
-  uint atomic_result = 0u;
-  InterlockedOr(sb_rw.arg_0, 0, atomic_result);
-  uint res = atomic_result;
+  uint res = atomicOr(sb_rw.arg_0, 0);
 }
 
 void fragment_main() {
@@ -24,9 +22,10 @@ void main() {
 
 
 Error parsing GLSL shader:
-ERROR: 0:11: 'InterlockedOr' : no matching overloaded function found 
-ERROR: 0:11: '' : compilation terminated 
-ERROR: 2 compilation errors.  No code generated.
+ERROR: 0:10: 'atomicOr' : no matching overloaded function found 
+ERROR: 0:10: '=' :  cannot convert from ' const float' to ' temp mediump uint'
+ERROR: 0:10: '' : compilation terminated 
+ERROR: 3 compilation errors.  No code generated.
 
 
 
@@ -39,9 +38,7 @@ layout (binding = 0) buffer SB_RW_1 {
 } sb_rw;
 
 void atomicLoad_fe6cc3() {
-  uint atomic_result = 0u;
-  InterlockedOr(sb_rw.arg_0, 0, atomic_result);
-  uint res = atomic_result;
+  uint res = atomicOr(sb_rw.arg_0, 0);
 }
 
 layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
@@ -55,9 +52,10 @@ void main() {
 
 
 Error parsing GLSL shader:
-ERROR: 0:11: 'InterlockedOr' : no matching overloaded function found 
-ERROR: 0:11: '' : compilation terminated 
-ERROR: 2 compilation errors.  No code generated.
+ERROR: 0:10: 'atomicOr' : no matching overloaded function found 
+ERROR: 0:10: '=' :  cannot convert from ' const float' to ' temp highp uint'
+ERROR: 0:10: '' : compilation terminated 
+ERROR: 3 compilation errors.  No code generated.
 
 
 
