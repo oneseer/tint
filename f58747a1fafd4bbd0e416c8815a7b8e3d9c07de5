@@ -1,0 +1,233 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0487dc_7aebc6a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-16T14:08:05Z",
+      "side": 1,
+      "message": "Looking much nicer! Thank you for all the changes so far.\n\nThere\u0027s one hairy case which we\u0027ll need to address, but I\u0027m happy to emit an error for this now, and follow up with a fix.\nI\u0027ve copied the Kokoro bot failures to their relevant lines.\nI\u0027ve added a bunch of nits, which you\u0027re free to ignore for now.\n",
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77231119_9a6f828e",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-16T14:08:05Z",
+      "side": 1,
+      "message": "übernit member fields are snake_case.",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c711fdc_d58a69c9",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-16T14:08:05Z",
+      "side": 1,
+      "message": "übernit: you could flip this to reduce the scope of this block\n\n  if (!::tint::Is\u003cast::ExternalTexture\u003e(var-\u003etype)) {\n    return nullptr; // Not interested in this type\n  }\n  ...",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 54
+      },
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87202f15_e1dde425",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-16T14:08:05Z",
+      "side": 1,
+      "message": "übernit: pointless double map lookup. You can reuse the iterator.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 51
+      },
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17dbf4ab_16e5f1d8",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-16T14:08:05Z",
+      "side": 1,
+      "message": "übernit: locals are also snake_case.",
+      "range": {
+        "startLine": 138,
+        "startChar": 24,
+        "endLine": 138,
+        "endChar": 38
+      },
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6970ed5_e67cf470",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-16T14:08:05Z",
+      "side": 1,
+      "message": "Argument evaluation order is undefined in C++, and Clone() has a tendency of generating new symbols, which can lead to non-deterministic output due to different symbol id allocations.\nPlease move out to separate statements.",
+      "range": {
+        "startLine": 158,
+        "startChar": 19,
+        "endLine": 158,
+        "endChar": 46
+      },
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "386772c5_9eb7de6f",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-16T14:08:05Z",
+      "side": 1,
+      "message": "übernit: Again, we can reduce the scope of the if-block by flipping the logic:\n\n  auto* intrinsic \u003d sem.Get(expr)-\u003eTarget()-\u003eAs\u003csem::Intrinsic\u003e();\n  if (!intrinsic \u0026\u0026 \n      !intrinsic-\u003eParameters().empty() \u0026\u0026\n      intrinsic-\u003eParameters()[0]-\u003eType()-\u003eIs\u003csem::ExternalTexture\u003e()) {\n    return nullptr; // Only interested in external-texture intrinsics.\n  }",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 74
+      },
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7cdd39_1340a50d",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-16T14:08:05Z",
+      "side": 1,
+      "message": "Not all intrinsics have parameters (see workgroupBarrier(), storageBarrier()), so you need to check the size first.",
+      "range": {
+        "startLine": 169,
+        "startChar": 10,
+        "endLine": 169,
+        "endChar": 44
+      },
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dbd0775_d9114ff3",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-16T14:08:05Z",
+      "side": 1,
+      "message": "We\u0027re not handling the cases where a texture is passed by a user-declared function parameter. Textures and samplers can be passed as parameters to functions:\n\n  fn f(t : texture_2d\u003cf32\u003e, s : sampler) {\n      textureSample(t, s, vec2\u003cf32\u003e(1.0, 2.0));\n  }\n\n  [[group(0), binding(0)]] var T : texture_2d\u003cf32\u003e;\n  [[group(0), binding(1)]] var S : sampler;\n\n  [[stage(fragment)]]\n  fn main() {\n      f(T, S);\n  }\n\nYou\u0027ll likely need to replace all external-texture function-parameters with the set of plane textures, and the UBO.\n\nSorry, I should have spotted this earlier.\n\nI don\u0027t mind if you want to add a test for this, catch these cases and emit a diagnostic error for now, and try to address this as another change.",
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177bae9c_7cf39ffe",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-16T14:08:05Z",
+      "side": 1,
+      "message": "T:\\tmp\\tint-temp\\tint-src\\src\\transform\\multiplanar_external_texture.cc(290,12): error C2220: the following warning is treated as an error [T:\\tmp\\tint-temp\\tint-build\\src\\libtint.vcxproj]\nT:\\tmp\\tint-temp\\tint-src\\src\\transform\\multiplanar_external_texture.cc(290,12): warning C4100: \u0027state\u0027: unreferenced formal parameter [T:\\tmp\\tint-temp\\tint-build\\src\\libtint.vcxproj]",
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a770a163_30061e3a",
+        "filename": "src/transform/multiplanar_external_texture_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-16T14:08:05Z",
+      "side": 1,
+      "message": "src/transform/multiplanar_external_texture_test.cc:372:  Redundant blank line at the end of a code block should be deleted.  [whitespace/blank_line] [3]",
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
