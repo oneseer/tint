@@ -3,14 +3,11 @@ SKIP: FAILED
 #version 310 es
 precision mediump float;
 
-groupshared uint arg_0;
+shared uint arg_0;
 
 void atomicCompareExchangeWeak_b2ab2c() {
-  uvec2 atomic_result = uvec2(0u, 0u);
   uint atomic_compare_value = 1u;
-  InterlockedCompareExchange(arg_0, atomic_compare_value, 1u, atomic_result.x);
-  atomic_result.y = atomic_result.x == atomic_compare_value;
-  uvec2 res = atomic_result;
+  uvec2 res = atomicCompareExchange(arg_0, atomic_compare_value, 1u);
 }
 
 struct tint_symbol_1 {
@@ -19,10 +16,9 @@ struct tint_symbol_1 {
 
 void compute_main_inner(uint local_invocation_index) {
   {
-    uint atomic_result_1 = 0u;
-    InterlockedExchange(arg_0, 0u, atomic_result_1);
+    atomicExchange(arg_0, 0u);
   }
-  GroupMemoryBarrierWithGroupSync();
+  memoryBarrierShared();
   atomicCompareExchangeWeak_b2ab2c();
 }
 
@@ -39,8 +35,10 @@ void main() {
 
 
 Error parsing GLSL shader:
-ERROR: 0:4: '' :  syntax error, unexpected IDENTIFIER
-ERROR: 1 compilation errors.  No code generated.
+ERROR: 0:8: 'atomicCompareExchange' : no matching overloaded function found 
+ERROR: 0:8: '=' :  cannot convert from ' const float' to ' temp highp 2-component vector of uint'
+ERROR: 0:8: '' : compilation terminated 
+ERROR: 3 compilation errors.  No code generated.
 
 
 
