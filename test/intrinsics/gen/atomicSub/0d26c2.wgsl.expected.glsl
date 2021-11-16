@@ -3,12 +3,10 @@ SKIP: FAILED
 #version 310 es
 precision mediump float;
 
-groupshared uint arg_0;
+shared uint arg_0;
 
 void atomicSub_0d26c2() {
-  uint atomic_result = 0u;
-  InterlockedAdd(arg_0, 1u, atomic_result);
-  uint res = atomic_result;
+  uint res = atomicAdd(arg_0, 1u);
 }
 
 struct tint_symbol_1 {
@@ -17,10 +15,9 @@ struct tint_symbol_1 {
 
 void compute_main_inner(uint local_invocation_index) {
   {
-    uint atomic_result_1 = 0u;
-    InterlockedExchange(arg_0, 0u, atomic_result_1);
+    (atomicExchange(arg_0, 0u, 0));
   }
-  GroupMemoryBarrierWithGroupSync();
+  memoryBarrierShared();
   atomicSub_0d26c2();
 }
 
@@ -37,8 +34,9 @@ void main() {
 
 
 Error parsing GLSL shader:
-ERROR: 0:4: '' :  syntax error, unexpected IDENTIFIER
-ERROR: 1 compilation errors.  No code generated.
+ERROR: 0:16: 'atomicExchange' : no matching overloaded function found 
+ERROR: 0:16: '' : compilation terminated 
+ERROR: 2 compilation errors.  No code generated.
 
 
 
