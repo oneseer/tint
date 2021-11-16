@@ -16,6 +16,29 @@
       "message": "Ben: PTAL. Thanks!",
       "revId": "d86e21f5accee93d3732d31ef740a34417d89c10",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ea34c5_b4866499",
+        "filename": "src/transform/renamer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-16T17:34:45Z",
+      "side": 1,
+      "message": "https://www.cplusplus.com/reference/string/string/compare/\n\n\u003e len\n\u003e Length of compared string (if the string is shorter, as many characters as possible).\n\u003e A value of string::npos indicates all characters until the end of the string.\n\nSo I think we\u0027re fine if name_in.size() \u003c 3 ?",
+      "range": {
+        "startLine": 1313,
+        "startChar": 31,
+        "endLine": 1313,
+        "endChar": 32
+      },
+      "revId": "d86e21f5accee93d3732d31ef740a34417d89c10",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
