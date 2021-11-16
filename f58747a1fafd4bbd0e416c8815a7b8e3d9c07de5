@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e08f22_104e020a",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-16T20:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77231119_9a6f828e",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c711fdc_d58a69c9",
@@ -87,6 +111,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb4defe_6a60de19",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-16T20:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87202f15_e1dde425",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 51
+      },
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17dbf4ab_16e5f1d8",
@@ -100,6 +148,30 @@
       "writtenOn": "2021-11-16T14:08:05Z",
       "side": 1,
       "message": "übernit: locals are also snake_case.",
+      "range": {
+        "startLine": 138,
+        "startChar": 24,
+        "endLine": 138,
+        "endChar": 38
+      },
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "368a74c4_d3993299",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-16T20:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17dbf4ab_16e5f1d8",
       "range": {
         "startLine": 138,
         "startChar": 24,
@@ -133,6 +205,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33cbed11_25776218",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-16T20:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6970ed5_e67cf470",
+      "range": {
+        "startLine": 158,
+        "startChar": 19,
+        "endLine": 158,
+        "endChar": 46
+      },
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "386772c5_9eb7de6f",
@@ -146,6 +242,30 @@
       "writtenOn": "2021-11-16T14:08:05Z",
       "side": 1,
       "message": "übernit: Again, we can reduce the scope of the if-block by flipping the logic:\n\n  auto* intrinsic \u003d sem.Get(expr)-\u003eTarget()-\u003eAs\u003csem::Intrinsic\u003e();\n  if (!intrinsic \u0026\u0026 \n      !intrinsic-\u003eParameters().empty() \u0026\u0026\n      intrinsic-\u003eParameters()[0]-\u003eType()-\u003eIs\u003csem::ExternalTexture\u003e()) {\n    return nullptr; // Only interested in external-texture intrinsics.\n  }",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 74
+      },
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb09406_5eeb8fe6",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-16T20:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "386772c5_9eb7de6f",
       "range": {
         "startLine": 168,
         "startChar": 4,
@@ -179,6 +299,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe5db20_af8119b7",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-16T20:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff7cdd39_1340a50d",
+      "range": {
+        "startLine": 169,
+        "startChar": 10,
+        "endLine": 169,
+        "endChar": 44
+      },
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dbd0775_d9114ff3",
@@ -192,6 +336,24 @@
       "writtenOn": "2021-11-16T14:08:05Z",
       "side": 1,
       "message": "We\u0027re not handling the cases where a texture is passed by a user-declared function parameter. Textures and samplers can be passed as parameters to functions:\n\n  fn f(t : texture_2d\u003cf32\u003e, s : sampler) {\n      textureSample(t, s, vec2\u003cf32\u003e(1.0, 2.0));\n  }\n\n  [[group(0), binding(0)]] var T : texture_2d\u003cf32\u003e;\n  [[group(0), binding(1)]] var S : sampler;\n\n  [[stage(fragment)]]\n  fn main() {\n      f(T, S);\n  }\n\nYou\u0027ll likely need to replace all external-texture function-parameters with the set of plane textures, and the UBO.\n\nSorry, I should have spotted this earlier.\n\nI don\u0027t mind if you want to add a test for this, catch these cases and emit a diagnostic error for now, and try to address this as another change.",
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c93a2e76_6b86bb64",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-16T20:51:45Z",
+      "side": 1,
+      "message": "Ah, I missed it too. I now emit an error early in the first ReplaceAll.",
+      "parentUuid": "7dbd0775_d9114ff3",
       "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -213,6 +375,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e85a33ce_994bb2b9",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-16T20:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "177bae9c_7cf39ffe",
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a770a163_30061e3a",
@@ -226,6 +406,24 @@
       "writtenOn": "2021-11-16T14:08:05Z",
       "side": 1,
       "message": "src/transform/multiplanar_external_texture_test.cc:372:  Redundant blank line at the end of a code block should be deleted.  [whitespace/blank_line] [3]",
+      "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8680a6_50882fa7",
+        "filename": "src/transform/multiplanar_external_texture_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-16T20:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a770a163_30061e3a",
       "revId": "f58747a1fafd4bbd0e416c8815a7b8e3d9c07de5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

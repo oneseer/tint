@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c437f6_e31d057e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-16T20:51:45Z",
+      "side": 1,
+      "message": "I think I\u0027ve addressed everything. Thanks for the help.",
+      "revId": "e3a9f023c0aa491becf26f91355d01ceec043d1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
