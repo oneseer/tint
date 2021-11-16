@@ -16,6 +16,46 @@
       "message": "LGTM. James for +2",
       "revId": "dd38e102e8a616ba44798f0fe909183834299c41",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acbf793a_f147b16d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-16T16:11:32Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "dd38e102e8a616ba44798f0fe909183834299c41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b5fdbb_9bb8e2ef",
+        "filename": "src/transform/single_entry_point.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-16T16:11:32Z",
+      "side": 1,
+      "message": "Nit: FYI, you can go from `ast::Variable` to `sem::Variable` by doing `sem.Get(ast_var)`, so you could keep this as a set instead of a map.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 22
+      },
+      "revId": "dd38e102e8a616ba44798f0fe909183834299c41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
