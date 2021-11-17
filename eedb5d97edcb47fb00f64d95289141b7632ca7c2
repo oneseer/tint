@@ -56,6 +56,30 @@
       },
       "revId": "eedb5d97edcb47fb00f64d95289141b7632ca7c2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b08dec7_069077f6",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-17T15:25:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbc9d8f3_1b8bea67",
+      "range": {
+        "startLine": 500,
+        "startChar": 37,
+        "endLine": 500,
+        "endChar": 47
+      },
+      "revId": "eedb5d97edcb47fb00f64d95289141b7632ca7c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
