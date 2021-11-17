@@ -16,6 +16,69 @@
       "message": "I think I\u0027ve addressed everything. Thanks for the help.",
       "revId": "e3a9f023c0aa491becf26f91355d01ceec043d1d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "562c8ce5_78a7f16b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-17T12:08:08Z",
+      "side": 1,
+      "message": "Fantastic work!\nAdded a couple of minor nits that can be done as part of the followup change.",
+      "revId": "e3a9f023c0aa491becf26f91355d01ceec043d1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f77b61_63282bde",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-17T12:08:08Z",
+      "side": 1,
+      "message": "I think the \u0027ext_tex_\u0027 prefix is superfluous given that this is in the \u0027MultiplanarExternalTexture\u0027 class.",
+      "range": {
+        "startLine": 191,
+        "startChar": 11,
+        "endLine": 191,
+        "endChar": 19
+      },
+      "revId": "e3a9f023c0aa491becf26f91355d01ceec043d1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4420ecb_bbd40c07",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-17T12:08:08Z",
+      "side": 1,
+      "message": "While all control flows assign to this before reading, I\u0027d still recommend assigning this nullptr. Undefined pointers are scary, especially in security-critical code like Tint. The compiler can always remove the redundant assignment.",
+      "range": {
+        "startLine": 213,
+        "startChar": 34,
+        "endLine": 213,
+        "endChar": 35
+      },
+      "revId": "e3a9f023c0aa491becf26f91355d01ceec043d1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
