@@ -16,6 +16,24 @@
       "message": "I really don\u0027t like the splitting of cpp files like this for a few reaons:\n\n- It forces me to search for data/functions that are part of the class in multiple files, rather than in the same file. Yes, F12 can get me to a specific instance of a function/data member, but I often want to jump to each usage of one of these, and normally Ctrl+F3/F3 is sufficient (i.e. find next in current file).\n\n- It becomes more difficult to use private helpers that we\u0027d normally put into an anonymous namespace at the top of the cpp file, if they need to be used by member functions that have been split across cpps.\n\n- I can\u0027t just use my header-flip key combo to switch between header and implementation, which is a fairly common thing to do when working in a class. We used to have a header-flip problem when the semantic node files were named sem_*.cpp, and it was a relief when I fixed this for this reason.\n\n- Most importantly, it hides the fact that the class is just too big. I\u0027d prefer having a very long cpp file that keeps reminding us that we need to factor it out into smaller types properly.\n\nIn the end, it\u0027s idiomatic in C++ to split interface from implementation in single header and cpp file, and not doing this is a code smell. Even if we say we\u0027ll fix this later, I would still prefer having to deal with a larger cpp file for now than having to deal with split cpps.\n\nNow you\u0027re the tech lead, so if you say this is the way we\u0027re going, then I\u0027ll hit the +2 and move on without issue. I just wanted to share my opinion on this first.",
       "revId": "50a2a58feefc7206fc50b28733d77e6328c04dba",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18309eab_307a3487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-17T18:22:16Z",
+      "side": 1,
+      "message": "As discussed over video chat, I\u0027m going to +2 this, but we\u0027ll explore better ways to slice the Resolver so that it stops being the blob class that it has become.",
+      "parentUuid": "298186b2_f77371a4",
+      "revId": "50a2a58feefc7206fc50b28733d77e6328c04dba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
