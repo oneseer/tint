@@ -22,6 +22,30 @@
       },
       "revId": "d1d99bc7dec13bd1caaa13f8a955a4c6034aeb17",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f22bffd9_0349fa12",
+        "filename": "test/bug/tint/1046.wgsl.expected.spvasm",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-17T18:21:06Z",
+      "side": 0,
+      "message": "Is this still a problem, David? If so, would you mind creating a bug for it? I want to resolve this issue as it appears as My Turn in my Gerrit dashboard.",
+      "parentUuid": "394ed653_de4239cb",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 36
+      },
+      "revId": "d1d99bc7dec13bd1caaa13f8a955a4c6034aeb17",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
