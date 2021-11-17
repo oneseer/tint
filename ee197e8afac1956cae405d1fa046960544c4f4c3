@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17ea829_7df855d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-17T21:59:46Z",
+      "side": 1,
+      "message": "Ben: PTAL. Thanks!\n\nI\u0027m not 100% sure the atomicCompareExchangeWeak() impl is correct, but at least\nit passes validation.",
+      "revId": "ee197e8afac1956cae405d1fa046960544c4f4c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
