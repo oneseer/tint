@@ -72,6 +72,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c01cf3_776181e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-17T02:29:41Z",
+      "side": 1,
+      "message": "OK, this CL has been updated as requested.",
+      "parentUuid": "493f990b_b6330357",
+      "revId": "fe2c47d8f831edfe514c4abd7426b0935360251c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "317ffe10_15c88a70",
@@ -85,6 +103,24 @@
       "writtenOn": "2021-11-15T19:41:54Z",
       "side": 1,
       "message": "Rename this parameter to fix the Kokoro error.",
+      "revId": "fe2c47d8f831edfe514c4abd7426b0935360251c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d26d230_7f71370b",
+        "filename": "src/transform/array_length_from_uniform.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-17T02:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "317ffe10_15c88a70",
       "revId": "fe2c47d8f831edfe514c4abd7426b0935360251c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
