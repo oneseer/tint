@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae6b245_d7de644e",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-17T23:03:03Z",
+      "side": 1,
+      "message": "Need to check for `ty \u003d\u003d nullptr` before this",
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
