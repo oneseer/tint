@@ -34,6 +34,24 @@
       "parentUuid": "d174a543_a16a4693",
       "revId": "fa691cbd99caf2989fda855560226baf43e64f63",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a368e4d2_12df3f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-11-17T21:24:46Z",
+      "side": 1,
+      "message": "EXPECT_DEATH and ASSERT_DEATH cause build failures due to triggering -Wcovered-switch-default\n\nhttps://github.com/google/googletest/pull/3457",
+      "parentUuid": "9665bc6f_041a75c5",
+      "revId": "fa691cbd99caf2989fda855560226baf43e64f63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
