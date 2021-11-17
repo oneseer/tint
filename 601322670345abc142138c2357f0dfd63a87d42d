@@ -1,6 +1,114 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6059f7_c7afd6c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-17T23:09:37Z",
+      "side": 1,
+      "message": "Looking pretty good!",
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b413f8_f1ae1b9d",
+        "filename": "src/resolver/call_validation_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-17T23:09:37Z",
+      "side": 1,
+      "message": "That\u0027s weird /  wrong.  The note implies that it was declared.",
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9481996_36963f2a",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-17T23:09:37Z",
+      "side": 1,
+      "message": "Should this check equality of the other two fields? (same with the hasher)\n\nIf not, then should the struct be called \"DependencyTarget\" ? But then the other fields don\u0027t make sense.",
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c2b016_94b831f2",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-17T23:09:37Z",
+      "side": 1,
+      "message": "Are non-const references allowable by the project style?\nChromium used to forbid it.  I prefer not to allow it (except for output-stream-like uses)\n\nIt would be just as easy to have these be pointers, but immediately dereference them to store in the members.",
+      "range": {
+        "startLine": 153,
+        "startChar": 64,
+        "endLine": 153,
+        "endChar": 76
+      },
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc3ffb1_91999228",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-17T23:09:37Z",
+      "side": 1,
+      "message": "This has indeterminate traversal order. That means diagnostics output can vary from one environment to another.\nBetter to make this deterministic order.\nBest: visit in source location order. That\u0027s likely the most understandable?",
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a337360b_1f9faa68",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-17T23:09:37Z",
+      "side": 1,
+      "message": "I think there is no test for this?\nCheck for a dependency on return type.",
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ae6b245_d7de644e",
@@ -14,6 +122,114 @@
       "writtenOn": "2021-11-17T23:03:03Z",
       "side": 1,
       "message": "Need to check for `ty \u003d\u003d nullptr` before this",
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be5e60ed_ff528b70",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-17T23:09:37Z",
+      "side": 1,
+      "message": "Better to prefix this with TINT_",
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b78f4f12_a0cadece",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-17T23:09:37Z",
+      "side": 1,
+      "message": "the exit function returns void",
+      "range": {
+        "startLine": 445,
+        "startChar": 53,
+        "endLine": 445,
+        "endChar": 57
+      },
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e51de55e_dec7c95c",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-17T23:09:37Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this is.\n\nOh. The invariant is:\n - While an Entry{g,i} exists, the algorithm has visited the dependencies g.deps[k] for  k \u003c i, and not yet visited the rest.",
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79abef3f_f9c2c506",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-17T23:09:37Z",
+      "side": 1,
+      "message": "What\u0027s going on here?\n...\nOk, I got it now.\nWould be understandable if the dep_index field were explained better above.",
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5afb3fbf_835bcf87",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-17T23:09:37Z",
+      "side": 1,
+      "message": "I\u0027m confused as to why the root doesn\u0027t appear first in the stack anyway, so you would not need this logic?\n(Maybe I\u0027m just tired and haven\u0027t followed the caller\u0027s logic closely enough.)",
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619c290d_c2009a77",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-17T23:09:37Z",
+      "side": 1,
+      "message": "Better to prefix this with TINT_",
       "revId": "601322670345abc142138c2357f0dfd63a87d42d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
