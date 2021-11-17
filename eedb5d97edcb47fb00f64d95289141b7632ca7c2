@@ -16,6 +16,46 @@
       "message": "FYI. The spec change is https://github.com/gpuweb/gpuweb/pull/2307 which just landed",
       "revId": "eedb5d97edcb47fb00f64d95289141b7632ca7c2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fcf103d_20f9b458",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-17T14:51:45Z",
+      "side": 1,
+      "message": "Minor spelling mistake in a comment.",
+      "revId": "eedb5d97edcb47fb00f64d95289141b7632ca7c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc9d8f3_1b8bea67",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-17T14:51:45Z",
+      "side": 1,
+      "message": "spelling: Otherwise",
+      "range": {
+        "startLine": 500,
+        "startChar": 37,
+        "endLine": 500,
+        "endChar": 47
+      },
+      "revId": "eedb5d97edcb47fb00f64d95289141b7632ca7c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
