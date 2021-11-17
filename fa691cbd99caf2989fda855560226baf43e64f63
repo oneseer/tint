@@ -16,6 +16,24 @@
       "message": "PTAL, this hasn\u0027t been rolled since 2020 and there is a KI that was fixed in July that I am hitting in a new test I am writing.",
       "revId": "fa691cbd99caf2989fda855560226baf43e64f63",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9665bc6f_041a75c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-17T21:11:43Z",
+      "side": 1,
+      "message": "Hey Ryan, what exactly is the issue you\u0027re hitting with your new test? What\u0027s the fix?",
+      "parentUuid": "d174a543_a16a4693",
+      "revId": "fa691cbd99caf2989fda855560226baf43e64f63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
