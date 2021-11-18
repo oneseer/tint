@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e229ca1d_128c5e9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-18T12:11:18Z",
+      "side": 1,
+      "message": "As discussed, these are about to be removed from the spec:\nhttps://github.com/gpuweb/gpuweb/pull/2311\n\nBut there will be a period of deprecation, and it would be nicer to be able to remove the GLSL implementation at the same time as everything else, so a revert is cleaner. So... LGTM!",
+      "revId": "4e1d202615b33f3664b8dc11f008d2316893ab6e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
