@@ -52,6 +52,23 @@
       "parentUuid": "9665bc6f_041a75c5",
       "revId": "fa691cbd99caf2989fda855560226baf43e64f63",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39c1af4_6feef76c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-18T12:13:59Z",
+      "side": 1,
+      "message": "Doesn\u0027t gtest require absl now?\nHow come we don\u0027t need absl in our DEPS?",
+      "revId": "fa691cbd99caf2989fda855560226baf43e64f63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
