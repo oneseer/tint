@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa9ab22_94260ebe",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-18T18:29:06Z",
+      "side": 1,
+      "message": "Done. Good idea!",
+      "parentUuid": "d63dabf8_755841aa",
+      "range": {
+        "startLine": 638,
+        "startChar": 12,
+        "endLine": 638,
+        "endChar": 28
+      },
+      "revId": "1dfbbbea4e271597c2e534b0fb25a0e73b6d640d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "503994ed_a7b42e1f",
@@ -41,6 +65,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6d5eec_e2237809",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-18T18:29:06Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "503994ed_a7b42e1f",
+      "revId": "1dfbbbea4e271597c2e534b0fb25a0e73b6d640d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e3fd419_d710c571",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-11-18T12:09:42Z",
       "side": 1,
       "message": "I\u0027d be cautious about doing this sort of thing. There\u0027s a lot of code out there that expects types to be comparable by pointer. This stack pointer is not going to match any existing types. Maybe emit the element type, and append a \u00272\u0027?",
+      "range": {
+        "startLine": 657,
+        "startChar": 34,
+        "endLine": 657,
+        "endChar": 46
+      },
+      "revId": "1dfbbbea4e271597c2e534b0fb25a0e73b6d640d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377e4b1d_9b95b06f",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-11-18T18:29:06Z",
+      "side": 1,
+      "message": "Thanks, I was not sure about this. Removed in the move to CallIntrinsicHelper.",
+      "parentUuid": "5e3fd419_d710c571",
       "range": {
         "startLine": 657,
         "startChar": 34,
