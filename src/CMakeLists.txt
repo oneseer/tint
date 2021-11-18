@@ -1077,6 +1077,14 @@ if(${TINT_BUILD_TESTS})
     )
   endif()
 
+  if (${TINT_BUILD_FUZZERS})
+    list(APPEND TINT_TEST_SRCS
+      ../fuzzers/random_generator.cc
+      ../fuzzers/random_generator.h
+      ../fuzzers/random_generator_test.cc
+    )
+  endif()
+
   add_executable(tint_unittests ${TINT_TEST_SRCS})
 
   if(NOT MSVC)
