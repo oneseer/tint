@@ -25,7 +25,7 @@ struct tint_symbol_3 {
 };
 
 void tint_symbol_1_inner(uvec3 GlobalInvocationID) {
-  ivec2 size = textureSize(src);
+  ivec2 size = textureSize(src, 0);
   ivec2 dstTexCoord = ivec2(GlobalInvocationID.xy);
   ivec2 srcTexCoord = dstTexCoord;
   if ((uniforms.dstTextureFlipY == 1u)) {
@@ -67,9 +67,9 @@ void main() {
 
 
 Error parsing GLSL shader:
-ERROR: 0:26: 'textureSize' : no matching overloaded function found 
-ERROR: 0:26: '=' :  cannot convert from ' const float' to ' temp highp 2-component vector of int'
-ERROR: 0:26: '' : compilation terminated 
+ERROR: 0:32: 'texelFetch' : no matching overloaded function found 
+ERROR: 0:32: '=' :  cannot convert from ' const float' to ' temp mediump 4-component vector of float'
+ERROR: 0:32: '' : compilation terminated 
 ERROR: 3 compilation errors.  No code generated.
 
 

@@ -12,7 +12,7 @@ void main_1() {
   srcValue = x_18;
   uint x_22 = srcValue.x;
   srcValue.x = (x_22 + uint(1));
-  imageStore(Dst, ivec2(0, 0), srcValue).x;
+  imageStore(Dst, ivec2(0, 0), srcValue);
   return;
 }
 

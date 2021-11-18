@@ -1,3 +1,5 @@
+SKIP: FAILED
+
 #version 310 es
 precision mediump float;
 
@@ -6,7 +8,7 @@ vec4 tint_symbol_1 = vec4(0.0f, 0.0f, 0.0f, 0.0f);
 
 void textureDimensions_f60bdb() {
   ivec2 res = ivec2(0, 0);
-  ivec2 x_16 = ivec2(textureSize(arg_0));
+  ivec2 x_16 = ivec2(textureSize(arg_0, 0));
   res = x_16;
   return;
 }
@@ -49,6 +51,13 @@ void main() {
 }
 
 
+Error parsing GLSL shader:
+ERROR: 0:9: 'textureSize' : no matching overloaded function found 
+ERROR: 0:9: '' : compilation terminated 
+ERROR: 2 compilation errors.  No code generated.
+
+
+
 #version 310 es
 precision mediump float;
 
@@ -56,7 +65,7 @@ uniform highp sampler2DMS arg_0;
 
 void textureDimensions_f60bdb() {
   ivec2 res = ivec2(0, 0);
-  ivec2 x_16 = ivec2(textureSize(arg_0));
+  ivec2 x_16 = ivec2(textureSize(arg_0, 0));
   res = x_16;
   return;
 }
@@ -82,6 +91,13 @@ void main() {
 }
 
 
+Error parsing GLSL shader:
+ERROR: 0:8: 'textureSize' : no matching overloaded function found 
+ERROR: 0:8: '' : compilation terminated 
+ERROR: 2 compilation errors.  No code generated.
+
+
+
 #version 310 es
 precision mediump float;
 
@@ -89,7 +105,7 @@ uniform highp sampler2DMS arg_0;
 
 void textureDimensions_f60bdb() {
   ivec2 res = ivec2(0, 0);
-  ivec2 x_16 = ivec2(textureSize(arg_0));
+  ivec2 x_16 = ivec2(textureSize(arg_0, 0));
   res = x_16;
   return;
 }
@@ -114,5 +130,12 @@ void compute_main() {
 void main() {
   compute_main();
 }
+
+
+Error parsing GLSL shader:
+ERROR: 0:8: 'textureSize' : no matching overloaded function found 
+ERROR: 0:8: '' : compilation terminated 
+ERROR: 2 compilation errors.  No code generated.
+
 
 

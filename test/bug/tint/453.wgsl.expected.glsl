@@ -13,7 +13,7 @@ void tint_symbol() {
   srcValue = x_22;
   uint x_24 = srcValue.x;
   uint x_25 = (x_24 + 1u);
-  imageStore(Dst, ivec2(0, 0), srcValue.xxxx).x;
+  imageStore(Dst, ivec2(0, 0), srcValue.xxxx);
   return;
 }
 void main() {
