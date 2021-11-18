@@ -69,6 +69,24 @@
       "message": "Doesn\u0027t gtest require absl now?\nHow come we don\u0027t need absl in our DEPS?",
       "revId": "fa691cbd99caf2989fda855560226baf43e64f63",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a38c6ef_84f2b3c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-11-18T15:24:33Z",
+      "side": 1,
+      "message": "No, gtest is planning on adding absl as a dependency, but the current OSS version does not yet require it. They have so far only adopted absl\u0027s live @ HEAD model of dev according to their README",
+      "parentUuid": "f39c1af4_6feef76c",
+      "revId": "fa691cbd99caf2989fda855560226baf43e64f63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
