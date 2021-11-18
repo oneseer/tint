@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63dabf8_755841aa",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-18T12:09:42Z",
+      "side": 1,
+      "message": "We typically only use tint::As\u003cT\u003e() if the object can be nullptr.\nGiven that you\u0027re attempting to dereference the pointer immediately after, I\u0027d use the method form:\n\n  TypeOf(expr-\u003eargs[0])-\u003eUnwrapPtr()-\u003eAs\u003csem::Atomic()-\u003e...\n  \nHowever, in this case, you could just look at the intrinsic return type. Then there\u0027s no pointer or reference to worry about:\n\n  intrinsic-\u003eReturnType()-\u003eIs\u003csem::U32\u003e()",
+      "range": {
+        "startLine": 638,
+        "startChar": 12,
+        "endLine": 638,
+        "endChar": 28
+      },
+      "revId": "1dfbbbea4e271597c2e534b0fb25a0e73b6d640d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503994ed_a7b42e1f",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-18T12:09:42Z",
+      "side": 1,
+      "message": "I know the HLSL writer inlines this logic, but it will probably have to be updated to create a new helper function. The reason being that there are places where we do not want to / cannot decompose a call expression like this into multiple statements. For example, consider a atomicCompareExchangeWeak() call in the increment part of a for-loop.\n\nI\u0027d recommend using CallIntrinsicHelper(), which lazily builds a new helper function for the intrinsic. That way we transform the intrinsic call into a simple function call, removing the need for multiple statements.",
+      "revId": "1dfbbbea4e271597c2e534b0fb25a0e73b6d640d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3fd419_d710c571",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-18T12:09:42Z",
+      "side": 1,
+      "message": "I\u0027d be cautious about doing this sort of thing. There\u0027s a lot of code out there that expects types to be comparable by pointer. This stack pointer is not going to match any existing types. Maybe emit the element type, and append a \u00272\u0027?",
+      "range": {
+        "startLine": 657,
+        "startChar": 34,
+        "endLine": 657,
+        "endChar": 46
+      },
+      "revId": "1dfbbbea4e271597c2e534b0fb25a0e73b6d640d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
