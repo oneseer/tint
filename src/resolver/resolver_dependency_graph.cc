@@ -184,20 +184,24 @@ class DependencyScanner {
     TINT_SCOPED_ASSIGNMENT(current_global, global);
 
     if (auto* str = global->node->As<ast::Struct>()) {
+      Declare(str->name, str);
       for (auto* member : str->members) {
         AddTypeDependency(member->type);
       }
       return;
     }
     if (auto* alias = global->node->As<ast::Alias>()) {
+      Declare(alias->name, alias);
       AddTypeDependency(alias->type);
       return;
     }
     if (auto* func = global->node->As<ast::Function>()) {
+      Declare(func->symbol, func);
       TraverseFunction(func);
       return;
     }
     if (auto* var = global->node->As<ast::Variable>()) {
+      Declare(var->symbol, var);
       AddTypeDependency(var->type);
       if (var->constructor) {
         TraverseExpression(var->constructor);
@@ -210,11 +214,11 @@ class DependencyScanner {
  private:
   /// Traverses the function determining global dependencies.
   void TraverseFunction(const ast::Function* func) {
-    locals_stack.Push();
-    TINT_DEFER(locals_stack.Pop());
+    scope_stack.Push();
+    TINT_DEFER(scope_stack.Pop());
 
     for (auto* param : func->params) {
-      locals_stack.Set(param->symbol, param);
+      scope_stack.Set(param->symbol, param);
       AddTypeDependency(param->type);
     }
     TraverseStatement(func->body);
@@ -239,8 +243,8 @@ class DependencyScanner {
       return;
     }
     if (auto* b = stmt->As<ast::BlockStatement>()) {
-      locals_stack.Push();
-      TINT_DEFER(locals_stack.Pop());
+      scope_stack.Push();
+      TINT_DEFER(scope_stack.Pop());
       TraverseStatements(b->statements);
       return;
     }
@@ -249,16 +253,16 @@ class DependencyScanner {
       return;
     }
     if (auto* l = stmt->As<ast::ForLoopStatement>()) {
-      locals_stack.Push();
-      TINT_DEFER(locals_stack.Pop());
+      scope_stack.Push();
+      TINT_DEFER(scope_stack.Pop());
       TraverseStatement(l->initializer);
       TraverseExpression(l->condition);
       TraverseStatement(l->continuing);
       return;
     }
     if (auto* l = stmt->As<ast::LoopStatement>()) {
-      locals_stack.Push();
-      TINT_DEFER(locals_stack.Pop());
+      scope_stack.Push();
+      TINT_DEFER(scope_stack.Pop());
 
       TraverseStatements(l->body->statements);
       TraverseStatement(l->continuing);
@@ -288,7 +292,7 @@ class DependencyScanner {
       return;
     }
     if (auto* v = stmt->As<ast::VariableDeclStatement>()) {
-      locals_stack.Set(v->variable->symbol, v->variable);
+      Declare(v->variable->symbol, v->variable);
       AddTypeDependency(v->variable->type);
       TraverseExpression(v->variable->constructor);
       return;
@@ -303,6 +307,17 @@ class DependencyScanner {
              stmt->source);
   }
 
+  /// Adds the symbol definition to the current scope, raising an error if two
+  /// symbols match within the same scope.
+  void Declare(Symbol symbol, const ast::Node* node) {
+    if (auto* old = scope_stack.Set(symbol, node)) {
+      auto name = symbols.NameFor(symbol);
+      AddError(diagnostics, "redeclaration of '" + name + "'", node->source);
+      AddNote(diagnostics, "'" + name + "' previously declared here",
+              old->source);
+    }
+  }
+
   /// Traverses the expression determining global dependencies.
   void TraverseExpression(const ast::Expression* root) {
     if (!root) {
@@ -311,7 +326,10 @@ class DependencyScanner {
     ast::TraverseExpressions(
         root, diagnostics_, [&](const ast::Expression* expr) {
           if (auto* ident = expr->As<ast::IdentifierExpression>()) {
-            if (!locals_stack.Get(ident->symbol)) {
+            auto* node = scope_stack.Get(ident->symbol);
+            auto global_it = globals.find(ident->symbol);
+            if (global_it != globals.end() &&
+                (node == nullptr || node == global_it->second->node)) {
               AddGlobalDependency(ident->symbol, ident->source, "identifier",
                                   "references");
             }
@@ -370,7 +388,7 @@ class DependencyScanner {
   diag::List& diagnostics_;
   DependencyEdges& dependency_edges_;
 
-  ScopeStack<const ast::Variable*> locals_stack;
+  ScopeStack<const ast::Node*> scope_stack;
   Global* current_global = nullptr;
 };
 

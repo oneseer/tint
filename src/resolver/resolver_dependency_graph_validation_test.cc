@@ -24,6 +24,11 @@ namespace {
 
 using ResolverDependencyGraphValidationTest = ResolverTest;
 
+////////////////////////////////////////////////////////////////////////////////
+// Used-before-declarated tests
+////////////////////////////////////////////////////////////////////////////////
+namespace used_before_decl_tests {
+
 TEST_F(ResolverDependencyGraphValidationTest, FuncCallBeforeDecl) {
   // fn A() { B(); }
   // fn B() {}
@@ -132,6 +137,59 @@ TEST_F(ResolverDependencyGraphValidationTest, VarUsedBeforeDecl) {
 56:78 note: var 'G' declared here)");
 }
 
+}  // namespace used_before_decl_tests
+
+////////////////////////////////////////////////////////////////////////////////
+// Not-declared tests
+////////////////////////////////////////////////////////////////////////////////
+namespace undeclared_tests {
+
+TEST_F(ResolverDependencyGraphValidationTest, Alias_UnknownType) {
+  // type T = UNKNOWN;
+
+  Alias("T", ty.type_name(Source{{12, 34}}, "UNKNOWN"));
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: unknown type: 'UNKNOWN'");
+}
+
+TEST_F(ResolverDependencyGraphValidationTest, Struct_Member_UnknownType) {
+  // struct S {
+  //   a: UNKNOWN;
+  // };
+
+  Structure("S", {Member("a", ty.type_name(Source{{12, 34}}, "UNKNOWN"))});
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "12:34 error: unknown type: 'UNKNOWN'");
+}
+
+TEST_F(ResolverDependencyGraphValidationTest, GlobalVar_UnknownType) {
+  // var<private> V : UNKNOWN;
+
+  Global(Source{{12, 34}}, "V", ty.type_name(Source{{56, 78}}, "UNKNOWN"));
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "56:78 error: unknown type: 'UNKNOWN'");
+}
+
+TEST_F(ResolverDependencyGraphValidationTest, GlobalLet_UnknownType) {
+  // let V : UNKNOWN = 1;
+
+  GlobalConst(Source{{12, 34}}, "V", ty.type_name(Source{{56, 78}}, "UNKNOWN"),
+              Expr(1));
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(), "56:78 error: unknown type: 'UNKNOWN'");
+}
+
+}  // namespace undeclared_tests
+
+////////////////////////////////////////////////////////////////////////////////
+// Recursive dependency tests
+////////////////////////////////////////////////////////////////////////////////
+namespace recursive_tests {
+
 TEST_F(ResolverDependencyGraphValidationTest, RecursiveCall_Direct) {
   // fn main() { main(); }
 
@@ -174,15 +232,6 @@ TEST_F(ResolverDependencyGraphValidationTest, RecursiveCall_Indirect) {
 3:10 note: function 'd' calls function 'b' here)");
 }
 
-TEST_F(ResolverDependencyGraphValidationTest, Alias_UnknownType) {
-  // type T = UNKNOWN;
-
-  Alias("T", ty.type_name(Source{{12, 34}}, "UNKNOWN"));
-
-  EXPECT_FALSE(r()->Resolve());
-  EXPECT_EQ(r()->error(), "12:34 error: unknown type: 'UNKNOWN'");
-}
-
 TEST_F(ResolverDependencyGraphValidationTest,
        Alias_RecursiveDependency_Direct) {
   // type T = T;
@@ -211,17 +260,6 @@ TEST_F(ResolverDependencyGraphValidationTest,
 1:10 note: alias 'Y' references alias 'Z' here
 3:10 note: alias 'Z' references alias 'X' here
 2:10 note: alias 'X' references alias 'Y' here)");
-}
-
-TEST_F(ResolverDependencyGraphValidationTest, Struct_Member_UnknownType) {
-  // struct S {
-  //   a: UNKNOWN;
-  // };
-
-  Structure("S", {Member("a", ty.type_name(Source{{12, 34}}, "UNKNOWN"))});
-
-  EXPECT_FALSE(r()->Resolve());
-  EXPECT_EQ(r()->error(), "12:34 error: unknown type: 'UNKNOWN'");
 }
 
 TEST_F(ResolverDependencyGraphValidationTest,
@@ -258,25 +296,6 @@ TEST_F(ResolverDependencyGraphValidationTest,
 1:10 note: struct 'Y' references struct 'Z' here
 3:10 note: struct 'Z' references struct 'X' here
 2:10 note: struct 'X' references struct 'Y' here)");
-}
-
-TEST_F(ResolverDependencyGraphValidationTest, GlobalVar_UnknownType) {
-  // var<private> V : UNKNOWN;
-
-  Global(Source{{12, 34}}, "V", ty.type_name(Source{{56, 78}}, "UNKNOWN"));
-
-  EXPECT_FALSE(r()->Resolve());
-  EXPECT_EQ(r()->error(), "56:78 error: unknown type: 'UNKNOWN'");
-}
-
-TEST_F(ResolverDependencyGraphValidationTest, GlobalLet_UnknownType) {
-  // let V : UNKNOWN = 1;
-
-  GlobalConst(Source{{12, 34}}, "V", ty.type_name(Source{{56, 78}}, "UNKNOWN"),
-              Expr(1));
-
-  EXPECT_FALSE(r()->Resolve());
-  EXPECT_EQ(r()->error(), "56:78 error: unknown type: 'UNKNOWN'");
 }
 
 TEST_F(ResolverDependencyGraphValidationTest,
@@ -366,6 +385,111 @@ TEST_F(ResolverDependencyGraphValidationTest, Mixed_RecursiveDependencies) {
 4:10 note: var 'Z' references let 'L' here
 5:10 note: let 'L' references var 'Z' here)");
 }
+
+}  // namespace recursive_tests
+
+////////////////////////////////////////////////////////////////////////////////
+// Redeclaration tests
+////////////////////////////////////////////////////////////////////////////////
+namespace redeclaration_tests {
+
+enum class DeclKind {
+  GlobalVar,
+  GlobalLet,
+  Alias,
+  Struct,
+  Function,
+  LocalVar,
+  LocalLet,
+};
+
+inline std::ostream& operator<<(std::ostream& out, const DeclKind& k) {
+  switch (k) {
+    case DeclKind::GlobalVar:
+      return out << "global var";
+    case DeclKind::GlobalLet:
+      return out << "global let";
+    case DeclKind::Alias:
+      return out << "alias";
+    case DeclKind::Struct:
+      return out << "struct";
+    case DeclKind::Function:
+      return out << "function";
+    case DeclKind::LocalVar:
+      return out << "local var";
+    case DeclKind::LocalLet:
+      return out << "local let";
+  }
+  return out << "<unknown>";
+}
+
+DeclKind kAllDeclKinds[] = {
+    DeclKind::GlobalVar, DeclKind::GlobalLet, DeclKind::Alias,
+    DeclKind::Struct,    DeclKind::Function,  DeclKind::LocalVar,
+    DeclKind::LocalLet,
+};
+
+using ResolverDependencyRedeclarationTest =
+    ResolverTestWithParam<std::tuple<DeclKind, DeclKind>>;
+
+TEST_P(ResolverDependencyRedeclarationTest, Test) {
+  const auto symbol = Sym("SYMBOL");
+
+  std::vector<const ast::Statement*> func_stmts;
+  struct DeclInfo {
+    std::string kind;
+    bool is_global;
+  };
+  auto declare = [&](Source source, DeclKind k) -> DeclInfo {
+    switch (k) {
+      case DeclKind::GlobalVar:
+        Global(source, symbol, ty.i32());
+        return {"var", true};
+      case DeclKind::GlobalLet:
+        GlobalConst(source, symbol, ty.i32(), Expr(1));
+        return {"let", true};
+      case DeclKind::Alias:
+        Alias(source, symbol, ty.i32());
+        return {"alias", true};
+      case DeclKind::Struct:
+        Structure(source, symbol, {Member("m", ty.i32())});
+        return {"struct", true};
+      case DeclKind::Function:
+        Func(source, symbol, {}, ty.void_(), {});
+        return {"function", true};
+      case DeclKind::LocalVar:
+        func_stmts.emplace_back(Decl(Var(source, symbol, ty.i32())));
+        return {"var", false};
+      case DeclKind::LocalLet:
+        func_stmts.emplace_back(Decl(Const(source, symbol, ty.i32(), Expr(1))));
+        return {"let", false};
+    }
+    return {"<unknown>", false};
+  };
+
+  auto a = declare(Source{{12, 34}}, std::get<0>(GetParam()));
+  auto b = declare(Source{{56, 78}}, std::get<1>(GetParam()));
+
+  if (func_stmts.size()) {
+    Func("func", {}, ty.void_(), {Block(func_stmts)});
+  }
+
+  if (a.is_global == b.is_global) {
+    EXPECT_FALSE(r()->Resolve());
+    EXPECT_EQ(r()->error(),
+              R"(56:78 error: redeclaration of 'SYMBOL'
+12:34 note: 'SYMBOL' previously declared here)");
+  } else {
+    EXPECT_TRUE(r()->Resolve()) << r()->error();
+  }
+}
+
+INSTANTIATE_TEST_SUITE_P(ResolverTest,
+                         ResolverDependencyRedeclarationTest,
+                         testing::Combine(testing::ValuesIn(kAllDeclKinds),
+                                          testing::ValuesIn(kAllDeclKinds)));
+
+}  // namespace redeclaration_tests
 
 }  // namespace
 }  // namespace resolver

@@ -384,7 +384,8 @@ class Resolver {
   /// the given node has not already been seen. Diamonds in the AST are
   /// illegal.
   /// @param node the AST node.
-  void Mark(const ast::Node* node);
+  /// @returns true on success, false on error
+  bool Mark(const ast::Node* node);
 
   /// Adds the given error message to the diagnostics
   void AddError(const std::string& msg, const Source& source) const;
