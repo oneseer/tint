@@ -1,0 +1,29 @@
+# *********************************** NOTE ***********************************
+# The contents of this file affect the way a WGSL spec is parsed. ie. the test
+# plan corresponding with these unique ids is ignored.
+# Each line of this file must be either empty, a comment (start with #),
+# or a unique id (32-bit hexadecimal number).
+# ****************************************************************************
+
+# Ignore rules extracted from introductory sections
+b3de8cbf9d75683d
+46885a2b0e1a2acf
+b060b6d360655325
+a9553e0e6bd3ff42
+4ba9928aa1b318e0
+3342d82da29eb4f5
+b0d5f3f5987e02af
+a5d4d16fb9dd769a
+e893008a4033f1a0
+c2ba881248ef32ce
+bcfb8f633f1d58e5
+6b3f537cbf0c94e8
+a421eec7682c1bc7
+01ae2bac3f77b013
+
+# Ignore issues that contain a keyword
+f1d5824171163aeb
+
+# Ignore this rule to prevent creating one test plan for all of the spec
+f986b5d537c2af80
+35b046f99843772d
