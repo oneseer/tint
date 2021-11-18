@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6a1248_7473a7f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-18T22:55:43Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think this is relevant any more.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "c1e68c11948831c73cd7b6efdc7ff06e50d63a4a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5caf38c_0c20994a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-18T22:55:43Z",
+      "side": 1,
+      "message": "This is great stuff, thanks for all your patience both with our requests and also with Kokoro.",
+      "revId": "c1e68c11948831c73cd7b6efdc7ff06e50d63a4a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
