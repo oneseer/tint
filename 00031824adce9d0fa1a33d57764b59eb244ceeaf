@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00088e60_ba73e230",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-18T15:06:10Z",
+      "side": 1,
+      "message": "LGTM modulo making that struct into a class. It\u0027s too complicated to be a struct.",
+      "revId": "00031824adce9d0fa1a33d57764b59eb244ceeaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d6a5e6_bb1e51de",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-18T15:06:10Z",
+      "side": 1,
+      "message": "nit:  I briefly got lost looking for \u0027current_global\u0027.\n\nI think this struct should be a class. (as per style guide)\nIt does too much, and has private members.  And that would change \u0027current_global\u0027 to \u0027current_global_\u0027, which would improve readability.",
+      "revId": "00031824adce9d0fa1a33d57764b59eb244ceeaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8a35ea_6e8c2bb2",
+        "filename": "src/resolver/resolver_dependency_graph_validation_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-18T15:06:10Z",
+      "side": 1,
+      "message": "Thank you. :-)",
+      "revId": "00031824adce9d0fa1a33d57764b59eb244ceeaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d56df6ca_3a825607",
+        "filename": "src/resolver/resolver_dependency_graph_validation_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-18T15:06:10Z",
+      "side": 1,
+      "message": "Right, this exercises the \"get into a cycle, but not right away\" case",
+      "revId": "00031824adce9d0fa1a33d57764b59eb244ceeaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

@@ -152,6 +152,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b45596d0_2fe45695",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-18T15:06:10Z",
+      "side": 1,
+      "message": "Right, I knew Google and Chromium style guide permitted them.  I wasn\u0027t sure about Tint\u0027s house style going along, but it\u0027s your call. (I\u0027ve been resisting in SPIRV-Tools: different developer base.)",
+      "parentUuid": "080f9dc1_d85beebd",
+      "range": {
+        "startLine": 153,
+        "startChar": 64,
+        "endLine": 153,
+        "endChar": 76
+      },
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cc3ffb1_91999228",
@@ -409,6 +433,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ca28dc_141fedd6",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-18T15:06:10Z",
+      "side": 1,
+      "message": "Much nicer.  The comments are just the right level of description (for me, today...)",
+      "parentUuid": "d7bf8567_db920dca",
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5afb3fbf_835bcf87",
@@ -440,6 +482,24 @@
       "side": 1,
       "message": "The cycle doesn\u0027t necessarily begin at the start of the stack. The entire dependency tree is traversed for the global, and cycles may appear after a non-cyclic chain.",
       "parentUuid": "5afb3fbf_835bcf87",
+      "revId": "601322670345abc142138c2357f0dfd63a87d42d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad521aa_dfe6f754",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-18T15:06:10Z",
+      "side": 1,
+      "message": "Ah, the pollard rho.\n(Why on earth do I remember that...)",
+      "parentUuid": "bd41f651_4dcf90cc",
       "revId": "601322670345abc142138c2357f0dfd63a87d42d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
