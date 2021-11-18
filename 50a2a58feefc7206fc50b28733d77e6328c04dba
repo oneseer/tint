@@ -34,6 +34,24 @@
       "parentUuid": "298186b2_f77371a4",
       "revId": "50a2a58feefc7206fc50b28733d77e6328c04dba",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2725ac31_f320b2f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-18T11:22:22Z",
+      "side": 1,
+      "message": "Created crbug.com/tint/1313, and linked to this in the CL description.",
+      "parentUuid": "18309eab_307a3487",
+      "revId": "50a2a58feefc7206fc50b28733d77e6328c04dba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
