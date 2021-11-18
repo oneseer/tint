@@ -15,6 +15,7 @@
 #ifndef FUZZERS_RANDOM_GENERATOR_H_
 #define FUZZERS_RANDOM_GENERATOR_H_
 
+#include <memory>
 #include <random>
 #include <vector>
 
@@ -24,8 +25,42 @@ namespace fuzzers {
 /// Pseudo random generator utility class for fuzzing
 class RandomGenerator {
  public:
-  /// @brief Initializes the internal engine
-  /// @param seed - seed value passed to engine
+  /// Wrapper around STL implementation to allow swizzling in tests.
+  class Delegate {
+   public:
+    /// @brief Initializes the engine
+    /// @param seed - seed value passed to |engine_|
+    explicit Delegate(uint64_t seed);
+    virtual ~Delegate() = default;
+    Delegate(Delegate&&) = default;
+
+    /// Generate random uint32_t value from uniform distribution.
+    /// @param lower - lower bound of integer generated
+    /// @param upper - upper bound of integer generated
+    /// @returns i, where lower <= i < upper
+    virtual uint32_t RandomUInt32(uint32_t lower, uint32_t upper);
+
+    /// Get random uint64_t value from uniform distribution.
+    /// @param lower - lower bound of integer generated
+    /// @param upper - upper bound of integer generated
+    /// @returns i, where lower <= i < upper
+    virtual uint64_t RandomUInt64(uint64_t lower, uint64_t upper);
+
+    /// Get N bytes of pseudo-random data
+    /// @param dest - memory location to store data
+    /// @param n - number of bytes of data to generate
+    virtual void RandomNBytes(uint8_t* dest, size_t n);
+
+   private:
+    // Disallow copy & assign
+    Delegate(const Delegate&) = delete;
+    Delegate& operator=(const Delegate&) = delete;
+
+    std::mt19937_64 engine_;
+  };  // class Delegate
+
+  /// @brief Initializes the delegate
+  /// @param seed - seed value passed to |delegate_|
   explicit RandomGenerator(uint64_t seed);
 
   /// @brief Wrapper that invokes CalculateSeed for caller
@@ -70,7 +105,7 @@ class RandomGenerator {
 
   /// Get N bytes of pseudo-random data
   /// @param dest - memory location to store data
-  /// @param n - number of bytes of data to generate
+  /// @param n - number of bytes of data to get
   void GetNBytes(uint8_t* dest, size_t n);
 
   /// Get random bool with even odds
@@ -83,6 +118,14 @@ class RandomGenerator {
   /// of the time.
   bool GetWeightedBool(uint32_t percentage);
 
+  /// Returns a randomly-chosen element from vector v.
+  /// @param v - the vector from which the random element will be selected.
+  /// @return a random element of vector v.
+  template <typename T>
+  inline T GetRandomElement(const std::vector<T>& v) {
+    return v[GetUInt64(0, v.size())];
+  }
+
   /// Calculate a seed value based on a blob of data.
   /// Currently hashes bytes near the front of the buffer, after skipping N
   /// bytes.
@@ -90,17 +133,10 @@ class RandomGenerator {
   /// @param size - number of elements in |data|, must be > 0
   static uint64_t CalculateSeed(const uint8_t* data, size_t size);
 
-  /// Returns a randomly-chosen element from vector v.
-  /// @param v - the vector from which the random element will be selected.
-  /// @return a random element of vector v.
-  template <typename T>
-  inline T GetRandomElement(const std::vector<T>& v) {
-    return v[GetUInt64(0, v.size() - 1)];
-  }
+ protected:
+  std::unique_ptr<Delegate> delegate_;
 
  private:
-  std::mt19937_64 engine_;
-
   // Disallow copy & assign
   RandomGenerator(const RandomGenerator&) = delete;
   RandomGenerator& operator=(const RandomGenerator&) = delete;
