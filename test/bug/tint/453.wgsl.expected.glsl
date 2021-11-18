@@ -9,11 +9,11 @@ uniform highp writeonly image2D Dst;
 layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
 void tint_symbol() {
   uvec4 srcValue = uvec4(0u, 0u, 0u, 0u);
-  uvec4 x_22 = texelFetch(Src, ivec3(0, 0, 0));
+  uvec4 x_22 = texelFetch(Src, ivec2(0, 0), 0);
   srcValue = x_22;
   uint x_24 = srcValue.x;
   uint x_25 = (x_24 + 1u);
-  imageStore(Dst, ivec2(0, 0), srcValue.xxxx).x;
+  imageStore(Dst, ivec2(0, 0), srcValue.xxxx);
   return;
 }
 void main() {
@@ -22,10 +22,9 @@ void main() {
 
 
 Error parsing GLSL shader:
-ERROR: 0:10: 'texelFetch' : no matching overloaded function found 
-ERROR: 0:10: '=' :  cannot convert from ' const float' to ' temp highp 4-component vector of uint'
-ERROR: 0:10: '' : compilation terminated 
-ERROR: 3 compilation errors.  No code generated.
+ERROR: 0:14: 'imageStore' : no matching overloaded function found 
+ERROR: 0:14: '' : compilation terminated 
+ERROR: 2 compilation errors.  No code generated.
 
 
 

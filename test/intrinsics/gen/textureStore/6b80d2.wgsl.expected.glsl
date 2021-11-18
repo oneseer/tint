@@ -6,7 +6,7 @@ precision mediump float;
 uniform highp writeonly image1D arg_0;
 
 void textureStore_6b80d2() {
-  imageStore(arg_0, 1, ivec4(0, 0, 0, 0)).x;
+  imageStore(arg_0, 1, ivec4(0, 0, 0, 0));
 }
 
 struct tint_symbol {
@@ -45,7 +45,7 @@ precision mediump float;
 uniform highp writeonly image1D arg_0;
 
 void textureStore_6b80d2() {
-  imageStore(arg_0, 1, ivec4(0, 0, 0, 0)).x;
+  imageStore(arg_0, 1, ivec4(0, 0, 0, 0));
 }
 
 struct tint_symbol {
@@ -74,7 +74,7 @@ precision mediump float;
 uniform highp writeonly image1D arg_0;
 
 void textureStore_6b80d2() {
-  imageStore(arg_0, 1, ivec4(0, 0, 0, 0)).x;
+  imageStore(arg_0, 1, ivec4(0, 0, 0, 0));
 }
 
 struct tint_symbol {
