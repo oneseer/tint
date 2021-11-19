@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac73fd88_6f3d7b79",
+        "filename": "fuzzers/random_generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-19T19:00:45Z",
+      "side": 1,
+      "message": "Overall, this is going in the right direction, but I have some recommendations to make this simpler and easier to use:\n\n- This class, Delegate, is both a base class and an implementation, which is generally something to avoid. I recommend making this an abstract class - only pure virtual functions with no data/implementation.\n\n- Once Delegate is abstract, I would implement a derived class like MersenneTwisterDelegate, that implements the interface in terms of std::mt19937_64  as you have here.\n\n- Then, have the RandomGenerator constructors take in a std::unique_ptr\u003cDelegate\u003e parameter. If you like, this can be a default parameter that equals std::make_unique\u003cMersenneTwisterDelegate\u003e().\n\nWith this in place, you can now construct a RandomGenerator with any Delegate implementation, or just use the default. This has benefits over the current implementation:\n\n1. Currently, you have to be very careful and make sure all virtual functions of Delegate are overridden in a derived class, otherwise it will use the mt19937_64 engine, and do the wrong thing. This is the consequene of mixing a base class with implementation.\n\n2. Currently, to override (or \"swizzle\" as you call it) the delegate, RandomGenerator first creates the mt19937_64 one, and you then have to call a function \"delegate()\" that returns a reference to the internal unique_ptr to be able to set it. Not only are we needlessly allocating the first one, but we\u0027re exposing the internals of the class, which breaks encapsulation, and is generally a \"bad idea\"(TM).\n\n3. Your code will actually become simpler. You won\u0027t need to expose the internal unique_ptr as protected, and you won\u0027t need to derive RandomGenerator in order to gain access to it. You\u0027ll only have to implement your own Delegate types and feed them into the constructor of RandomGenerator.\n\nI hope this makes sense. One minor nit: I\u0027m not a huge fan of the name Delegate here, but I can\u0027t think of a much better one. Maybe just \"Engine\"?\n\nI would also consider extracting Delegate (or whatever we call it) out of RandomGenerator so that you can stick it in a separate header. This will allow you to then implement MersenneTwisterDelegate in its owner header/cpp file, and any others you might decide you want to use. This is just a suggestion. If you prefer to keep these classes as inner types of RandomGenerator, that\u0027s fine as well, but may make it a bit harder to read the code.",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "c54452ddd4a35791bd167a97ffbd7abf58623811",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
