@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "481d6d83_9ffbf554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-19T04:40:40Z",
+      "side": 1,
+      "message": "nit: Please add a test that catches the dependency from the for loop header.",
+      "revId": "cc7857c2e9a62356fd8fe5b72cf2309544d5a8bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d84a9291_cc54b563",
+        "filename": "src/resolver/resolver_dependency_graph.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-19T04:40:40Z",
+      "side": 1,
+      "message": "I\u0027m glad you caught this.\n\nnit: I guess no test exercises this.",
+      "revId": "cc7857c2e9a62356fd8fe5b72cf2309544d5a8bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
