@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "78f2abe5_871e7ae9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-19T00:16:40Z",
+      "side": 1,
+      "message": "Thanks the update - much clearer to me now.",
+      "parentUuid": "bbddea7c_be2125f7",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "c1e68c11948831c73cd7b6efdc7ff06e50d63a4a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b5caf38c_0c20994a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 14
