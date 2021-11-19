@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8142fecb_9b259f9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-19T18:02:52Z",
+      "side": 1,
+      "message": "This is incredibly thorough.\nNice job.\n\nIt\u0027s nearly complete, but missing test coverage of:\n- break, continue, discard, fallthrough statements. (These are covered in the feature code)\n- let and var that infer the type.  Don\u0027t need exhaustive coverage of these, just one or two to ensure the traverals are robust in having a null type for an ast::Variable\n\nThis can be addressed in a followup CL",
+      "revId": "cccecffcd360e5eb8ebb9f55c681471d7fdbfb24",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "784bd770_f2a908ae",
+        "filename": "src/resolver/dependency_graph.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-19T18:02:52Z",
+      "side": 1,
+      "message": "nit:  can we have a null function body?",
+      "revId": "cccecffcd360e5eb8ebb9f55c681471d7fdbfb24",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

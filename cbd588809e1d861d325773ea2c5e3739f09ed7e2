@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e34b58_8b72f412",
+        "filename": "src/resolver/dependency_graph_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-19T18:02:52Z",
+      "side": 1,
+      "message": "This is an amazingly thorough enumeration of the various decls and uses.\n\nIt seems it misses the case of var and let decls that infer the type.\nProbably would need extra variations for {Global|Local|NestedLocal}{Var|Let}TypeInferred\n\nCan do this in a followup CL.",
+      "revId": "cbd588809e1d861d325773ea2c5e3739f09ed7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c39e3f_0b942ac2",
+        "filename": "src/resolver/dependency_graph_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-19T18:02:52Z",
+      "side": 1,
+      "message": "The TypeInferred variant would use nullptr for the type.",
+      "range": {
+        "startLine": 330,
+        "startChar": 43,
+        "endLine": 330,
+        "endChar": 54
+      },
+      "revId": "cbd588809e1d861d325773ea2c5e3739f09ed7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d84312_598e1f4a",
+        "filename": "src/resolver/dependency_graph_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-19T18:02:52Z",
+      "side": 1,
+      "message": "nit: missing Break, Continue, Discard, fallthrough\n\nCan land in a followup.",
+      "revId": "cbd588809e1d861d325773ea2c5e3739f09ed7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d68339b_07aa729a",
+        "filename": "src/scope_stack.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-19T18:02:52Z",
+      "side": 1,
+      "message": "No request to change, but I wonder this is an actually good place for std::swap.\n\n  std::swap(stack_.back()[symbol], val);\n  return val;\n  \n  \nCppreference says T must be MoveAssignable and MoveConstructible, which strongly suggests it uses moves semantics.",
+      "revId": "cbd588809e1d861d325773ea2c5e3739f09ed7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
