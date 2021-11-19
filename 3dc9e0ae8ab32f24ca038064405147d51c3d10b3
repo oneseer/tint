@@ -139,6 +139,24 @@
       "parentUuid": "ec821511_8f34a13a",
       "revId": "3dc9e0ae8ab32f24ca038064405147d51c3d10b3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c4224a_7a615360",
+        "filename": "src/reader/wgsl/lexer_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-19T21:02:02Z",
+      "side": 1,
+      "message": "Yes, test that \"_\" does not match as an identifier.u",
+      "parentUuid": "f76b63bc_f2722ba4",
+      "revId": "3dc9e0ae8ab32f24ca038064405147d51c3d10b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
