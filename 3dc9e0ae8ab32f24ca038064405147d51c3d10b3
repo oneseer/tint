@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f83357_9b95cdc8",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-19T19:58:48Z",
+      "side": 1,
+      "message": "Please use is_alphanum_underscore",
+      "revId": "3dc9e0ae8ab32f24ca038064405147d51c3d10b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6831fed_9a287aa5",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-19T19:58:48Z",
+      "side": 1,
+      "message": "I guess this relies on the fact that the try_* functions are only called when we know there is at least one character still to be consumed.\nThen we know pos_ will advance at least once by the time we get here.\n(Already relied on this at line 728.)",
+      "revId": "3dc9e0ae8ab32f24ca038064405147d51c3d10b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3b2df1_d119cb55",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-19T19:58:48Z",
+      "side": 1,
+      "message": "Alternately could have saved the the column value from before, and restored it here.",
+      "revId": "3dc9e0ae8ab32f24ca038064405147d51c3d10b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec821511_8f34a13a",
+        "filename": "src/reader/wgsl/lexer_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-19T19:58:48Z",
+      "side": 1,
+      "message": "Please also check the single underscore case.",
+      "revId": "3dc9e0ae8ab32f24ca038064405147d51c3d10b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
