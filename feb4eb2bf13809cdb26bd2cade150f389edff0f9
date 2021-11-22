@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72dcd40c_ee476b63",
+        "filename": "tools/tint-generate-coverage",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-22T19:24:41Z",
+      "side": 1,
+      "message": "nit:  This should be \"$@\"  just in case there are spaces in arguments.\nIt\u0027s a special case and somewhat magical.",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "feb4eb2bf13809cdb26bd2cade150f389edff0f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
