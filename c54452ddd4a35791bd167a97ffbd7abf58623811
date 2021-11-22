@@ -22,6 +22,30 @@
       },
       "revId": "c54452ddd4a35791bd167a97ffbd7abf58623811",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ca0709_f6386914",
+        "filename": "fuzzers/random_generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-11-22T22:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac73fd88_6f3d7b79",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "c54452ddd4a35791bd167a97ffbd7abf58623811",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
