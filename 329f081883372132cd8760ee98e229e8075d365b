@@ -133,6 +133,24 @@
       "parentUuid": "affc9fe3_f90b2bd2",
       "revId": "329f081883372132cd8760ee98e229e8075d365b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d7543b_aa756697",
+        "filename": "src/resolver/dependency_graph_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-22T20:31:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8880c695_a6d614fa",
+      "revId": "329f081883372132cd8760ee98e229e8075d365b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
