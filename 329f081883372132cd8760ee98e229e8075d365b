@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf9ead9_b8772963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-22T18:30:43Z",
+      "side": 1,
+      "message": "nit: some dead cases in the type traversal.\n\nI\u0027m not sure if you intended more cases for local lets, and nested local var and nested local let. ",
+      "revId": "329f081883372132cd8760ee98e229e8075d365b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18469ed6_a5e47fb9",
+        "filename": "src/resolver/dependency_graph.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-22T18:30:43Z",
+      "side": 1,
+      "message": "Missing struct?\n\nI guess because in WGSL we can\u0027t write a struct inline.",
+      "revId": "329f081883372132cd8760ee98e229e8075d365b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51de630d_4f471c88",
+        "filename": "src/resolver/dependency_graph.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-22T18:30:43Z",
+      "side": 1,
+      "message": "these are covered above, and so this is dead.",
+      "range": {
+        "startLine": 371,
+        "startChar": 20,
+        "endLine": 372,
+        "endChar": 71
+      },
+      "revId": "329f081883372132cd8760ee98e229e8075d365b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "affc9fe3_f90b2bd2",
+        "filename": "src/resolver/dependency_graph_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-22T18:30:43Z",
+      "side": 1,
+      "message": "Missing these?\n\nLocalLetArrayElemType\nLocalLetArraySizeValue\nLocalLetVectorElemType\nLocalLetMatrixElemType",
+      "revId": "329f081883372132cd8760ee98e229e8075d365b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
