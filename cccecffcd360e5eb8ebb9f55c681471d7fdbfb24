@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d152c508_6a1a361f",
+        "filename": "src/resolver/dependency_graph.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-22T09:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86f44232_61bc9519",
+      "revId": "cccecffcd360e5eb8ebb9f55c681471d7fdbfb24",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "784bd770_f2a908ae",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-11-19T18:02:52Z",
       "side": 1,
       "message": "nit:  can we have a null function body?",
+      "revId": "cccecffcd360e5eb8ebb9f55c681471d7fdbfb24",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c09faf3_d70ad136",
+        "filename": "src/resolver/dependency_graph.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-22T09:42:54Z",
+      "side": 1,
+      "message": "Yes. Not in the grammar / parser, but it is used by some backend sanitizer transforms to declare a stub backend-intrinsic function, which is understood by the specific backend. For example, the transform::DecomposeMemoryAccess::Intrinsic is applied to a stub function, to produce a HLSL-specific intrinsic call:\n\n [[internal(intrinsic_load_storage_i32)]]\n [[internal(disable_validation__function_has_no_body)]]\n fn tint_symbol([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32) -\u003e i32\n\n\nThis allows the resolver to validate that the arguments all match, but keeps the implementation opaque.",
+      "parentUuid": "784bd770_f2a908ae",
       "revId": "cccecffcd360e5eb8ebb9f55c681471d7fdbfb24",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -75,6 +111,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "271d9262_d5ab05f4",
+        "filename": "src/resolver/dependency_graph.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-22T09:42:54Z",
+      "side": 1,
+      "message": "Correct. That\u0027s the responsibility of the Resolver\u0027s validator. I don\u0027t want to add too much stuff to this dependency analysis pass. I\u0027ve created crbug.com/tint/1318 to track this.",
+      "parentUuid": "8e2baf07_2bf24acb",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 44
+      },
+      "revId": "cccecffcd360e5eb8ebb9f55c681471d7fdbfb24",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee165878_e9bb0247",
@@ -92,6 +152,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9acd02b9_17d09784",
+        "filename": "src/resolver/dependency_graph.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-22T09:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee165878_e9bb0247",
+      "revId": "cccecffcd360e5eb8ebb9f55c681471d7fdbfb24",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47e4a5be_a5e41568",
@@ -105,6 +183,30 @@
       "writtenOn": "2021-11-19T19:17:39Z",
       "side": 1,
       "message": "If WGSL ends up /not/ supporting out-of-order module-scope declarations, would we still produce a \"cyclic dependency\" error here, as opposed to just a \"used before declared\" error?",
+      "range": {
+        "startLine": 646,
+        "startChar": 0,
+        "endLine": 649,
+        "endChar": 51
+      },
+      "revId": "cccecffcd360e5eb8ebb9f55c681471d7fdbfb24",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13af1fe_26fd153c",
+        "filename": "src/resolver/dependency_graph_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-22T09:42:54Z",
+      "side": 1,
+      "message": "Yes. This is intentional - if you have a cyclic dependency, and you get a \"used before declared\" error, most people will just shuffle code and still get the same error for a different symbol. It\u0027s nicer to know that you have a cycle that actually requires some thought to fix.",
+      "parentUuid": "47e4a5be_a5e41568",
       "range": {
         "startLine": 646,
         "startChar": 0,

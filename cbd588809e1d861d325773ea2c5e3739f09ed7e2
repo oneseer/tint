@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "374876dd_403efb87",
+        "filename": "src/resolver/dependency_graph_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-22T09:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e34b58_8b72f412",
+      "revId": "cbd588809e1d861d325773ea2c5e3739f09ed7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8c39e3f_0b942ac2",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-19T18:02:52Z",
       "side": 1,
       "message": "The TypeInferred variant would use nullptr for the type.",
+      "range": {
+        "startLine": 330,
+        "startChar": 43,
+        "endLine": 330,
+        "endChar": 54
+      },
+      "revId": "cbd588809e1d861d325773ea2c5e3739f09ed7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b51b21_e07ab96b",
+        "filename": "src/resolver/dependency_graph_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-22T09:42:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b8c39e3f_0b942ac2",
       "range": {
         "startLine": 330,
         "startChar": 43,
@@ -58,6 +100,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0e3f26_9b22b346",
+        "filename": "src/resolver/dependency_graph_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-22T09:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84d84312_598e1f4a",
+      "revId": "cbd588809e1d861d325773ea2c5e3739f09ed7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d68339b_07aa729a",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-11-19T18:02:52Z",
       "side": 1,
       "message": "No request to change, but I wonder this is an actually good place for std::swap.\n\n  std::swap(stack_.back()[symbol], val);\n  return val;\n  \n  \nCppreference says T must be MoveAssignable and MoveConstructible, which strongly suggests it uses moves semantics.",
+      "revId": "cbd588809e1d861d325773ea2c5e3739f09ed7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "663863d7_09d8539e",
+        "filename": "src/scope_stack.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-22T09:42:54Z",
+      "side": 1,
+      "message": "I actually had it this way originally, and thought you\u0027d be grumpy about the assignment to the parameter. Done - but I\u0027m now going to push for WGSL parameters to be assignable. ;)",
+      "parentUuid": "6d68339b_07aa729a",
       "revId": "cbd588809e1d861d325773ea2c5e3739f09ed7e2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
