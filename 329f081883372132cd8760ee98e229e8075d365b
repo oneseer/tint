@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6b1542_33f3e3a1",
+        "filename": "src/resolver/dependency_graph.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-22T18:50:08Z",
+      "side": 1,
+      "message": "Correct. Struct and Alias do not derive from ast::Type, so the code wouldn\u0027t even compile.",
+      "parentUuid": "18469ed6_a5e47fb9",
+      "revId": "329f081883372132cd8760ee98e229e8075d365b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51de630d_4f471c88",
@@ -58,6 +76,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "928048b0_66f82a6c",
+        "filename": "src/resolver/dependency_graph.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-22T18:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51de630d_4f471c88",
+      "range": {
+        "startLine": 371,
+        "startChar": 20,
+        "endLine": 372,
+        "endChar": 71
+      },
+      "revId": "329f081883372132cd8760ee98e229e8075d365b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "affc9fe3_f90b2bd2",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-11-22T18:30:43Z",
       "side": 1,
       "message": "Missing these?\n\nLocalLetArrayElemType\nLocalLetArraySizeValue\nLocalLetVectorElemType\nLocalLetMatrixElemType",
+      "revId": "329f081883372132cd8760ee98e229e8075d365b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8880c695_a6d614fa",
+        "filename": "src/resolver/dependency_graph_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-22T18:50:08Z",
+      "side": 1,
+      "message": "I decided to omit these as the dependency graph logic doesn\u0027t actually do anything different between const and non-const. I cover the full list for let and var at global scope, and do a more sparse list for the nested cases.",
+      "parentUuid": "affc9fe3_f90b2bd2",
       "revId": "329f081883372132cd8760ee98e229e8075d365b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
