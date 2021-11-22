@@ -25,8 +25,9 @@
 #include "src/sem/statement.h"
 #include "src/sem/struct.h"
 #include "src/sem/variable.h"
-#include "src/utils/map.h"
+#include "src/transform/simplify_pointers.h"
 #include "src/utils/hash.h"
+#include "src/utils/map.h"
 
 TINT_INSTANTIATE_TYPEINFO(tint::transform::CalculateArrayLength);
 TINT_INSTANTIATE_TYPEINFO(
@@ -72,6 +73,9 @@ CalculateArrayLength::~CalculateArrayLength() = default;
 
 void CalculateArrayLength::Run(CloneContext& ctx, const DataMap&, DataMap&) {
   auto& sem = ctx.src->Sem();
+  if (!Requires<SimplifyPointers>(ctx)) {
+    return;
+  }
 
   // get_buffer_size_intrinsic() emits the function decorated with
   // BufferSizeIntrinsic that is transformed by the HLSL writer into a call to
@@ -167,17 +171,12 @@ void CalculateArrayLength::Run(CloneContext& ctx, const DataMap&, DataMap&) {
           // Find the current statement block
           auto* block = call->Stmt()->Block()->Declaration();
 
-          // If the storage_buffer_expr is resolves to a variable (typically
-          // true) then key the array_length from the variable. If not, key off
-          // the expression semantic node, which will be unique per call to
-          // arrayLength().
-          const sem::Node* storage_buffer_usage = storage_buffer_sem;
-          if (auto* user = storage_buffer_sem->As<sem::VariableUser>()) {
-            storage_buffer_usage = user->Variable();
-          }
+          // If the storage_buffer_expr must resolve to a variable
+          auto* storage_buffer_var =
+              storage_buffer_sem->As<sem::VariableUser>()->Variable();
 
           auto array_length = utils::GetOrCreate(
-              array_length_by_usage, {block, storage_buffer_usage}, [&] {
+              array_length_by_usage, {block, storage_buffer_var}, [&] {
                 // First time this array length is used for this block.
                 // Let's calculate it.
 
@@ -213,13 +212,26 @@ void CalculateArrayLength::Run(CloneContext& ctx, const DataMap&, DataMap&) {
                                      array_offset),
                         array_stride)));
 
-                // Insert the array length calculations at the top of the block
-                ctx.InsertBefore(block->statements, block->statements[0],
-                                 buffer_size_result);
-                ctx.InsertBefore(block->statements, block->statements[0],
-                                 call_get_dims);
-                ctx.InsertBefore(block->statements, block->statements[0],
-                                 array_length_var);
+                if (auto* storage_buffer_local =
+                        storage_buffer_var->As<sem::LocalVariable>()) {
+                  // Insert the array length calculations at the top of the
+                  // block
+                  auto* storage_buffer_stmt = storage_buffer_local->Statement();
+                  auto* b = storage_buffer_stmt->Block()->Declaration();
+                  auto* s = storage_buffer_stmt->Declaration();
+                  ctx.InsertAfter(b->statements, s, buffer_size_result);
+                  ctx.InsertAfter(b->statements, s, call_get_dims);
+                  ctx.InsertAfter(b->statements, s, array_length_var);
+                } else {
+                  // Insert the array length calculations at the top of the
+                  // block
+                  ctx.InsertBefore(block->statements, block->statements[0],
+                                   buffer_size_result);
+                  ctx.InsertBefore(block->statements, block->statements[0],
+                                   call_get_dims);
+                  ctx.InsertBefore(block->statements, block->statements[0],
+                                   array_length_var);
+                }
                 return name;
               });
 
