@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d36070a_3364ad73",
+        "filename": "tools/src/cmd/intrinsic-gen/gen/generate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-22T15:16:23Z",
+      "side": 1,
+      "message": "nit: TrimRight is not used?",
+      "revId": "48c5f2fbd1c78eb1c648d5690fe75171fa585885",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
