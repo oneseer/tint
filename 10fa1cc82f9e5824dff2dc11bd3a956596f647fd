@@ -39,6 +39,24 @@
       "message": "As always, for loops make life hard. I get an ICE for this case:\n\n    for (let p \u003d \u0026x[foo()]; ;)",
       "revId": "10fa1cc82f9e5824dff2dc11bd3a956596f647fd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362565f9_0c0bbb2d",
+        "filename": "src/transform/simplify_pointers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-23T16:30:34Z",
+      "side": 1,
+      "message": "That said, this same ICE is present in the existing code too, so this isn\u0027t a regression and doesn\u0027t have to block this particular CL.",
+      "parentUuid": "d7673bed_432bdafd",
+      "revId": "10fa1cc82f9e5824dff2dc11bd3a956596f647fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
