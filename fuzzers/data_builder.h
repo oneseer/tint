@@ -18,12 +18,41 @@
 #include <cassert>
 #include <functional>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include "fuzzers/random_generator.h"
+#include "src/writer/hlsl/generator.h"
+#include "src/writer/msl/generator.h"
 
 namespace tint {
 namespace fuzzers {
+
+/// Copies data into an out pointer without destroying the original
+/// value, and then forgets the source value.
+/// @tparam T - type of data
+/// @param dest - the out pointer to copy into
+/// @param source - the source value
+template <typename T>
+static void ForgetAndInitialize(T* dest, T source = {}) {
+  // Copy the source value into the destination pointer
+  memcpy(dest, &source, sizeof(T));
+
+  // U is a helper union that is constructed from T, but
+  // never destructs it. This lets the above memcpy
+  // effectively move |source| into |dest| without
+  // double-destructing the moved value. |dest| now has
+  // ownership, and we forget |source|.
+  union U {
+    U(T v) : v(std::move(v)) {}
+    ~U() {}
+
+    T v;
+    int dummy;
+  };
+
+  U(std::move(source));
+}
 
 /// Builder for generic pseudo-random data
 class DataBuilder {
@@ -144,6 +173,71 @@ class DataBuilder {
     /// @param b - data builder to use
     /// @returns a boolean with even odds of being true or false
     static bool impl(DataBuilder* b) { return b->generator_.GetBool(); }
+  };
+
+  /// Specialization for writer::msl::Options
+  template <>
+  struct BuildImpl<writer::msl::Options> {
+    /// Generate a pseudo-random writer::msl::Options struct
+    /// @param b - data builder to use
+    /// @returns writer::msl::Options filled with pseudo-random data
+    static writer::msl::Options impl(DataBuilder* b) {
+      writer::msl::Options out{};
+      b->build(&out, sizeof(writer::msl::Options));
+
+      // This map was initialized with random data pointing to garbage.
+      // Copy a default-initialized empty map into it to clear it to nothing
+      // without invoking any actual destructors which would dereference
+      // garbage.
+      ForgetAndInitialize(
+          &out.array_length_from_uniform.bindpoint_to_size_index);
+
+      // Randomly initialize the contents of the map.
+      out.array_length_from_uniform.bindpoint_to_size_index =
+          b->build<std::unordered_map<sem::BindingPoint, uint32_t>>();
+      return out;
+    }
+  };
+
+  /// Specialization for writer::hlsl::Options
+  template <>
+  struct BuildImpl<writer::hlsl::Options> {
+    /// Generate a pseudo-random writer::hlsl::Options struct
+    /// @param b - data builder to use
+    /// @returns writer::hlsl::Options filled with pseudo-random data
+    static writer::hlsl::Options impl(DataBuilder* b) {
+      writer::hlsl::Options out{};
+      b->build(&out, sizeof(writer::hlsl::Options));
+
+      // This map was initialized with random data pointing to garbage.
+      // Copy a default-initialized empty map into it to clear it to nothing
+      // without invoking any actual destructors which would dereference
+      // garbage.
+      ForgetAndInitialize(
+          &out.array_length_from_uniform.bindpoint_to_size_index);
+
+      // Randomly initialize the contents of the map.
+      out.array_length_from_uniform.bindpoint_to_size_index =
+          b->build<std::unordered_map<sem::BindingPoint, uint32_t>>();
+      return out;
+    }
+  };
+
+  /// Specialization for std::unordered_map<K, V>
+  template <typename K, typename V>
+  struct BuildImpl<std::unordered_map<K, V>> {
+    /// Generate a pseudo-random std::unordered_map<K, V>
+    /// @param b - data builder to use
+    /// @returns std::unordered_map<K, V> filled with
+    /// pseudo-random data
+    static std::unordered_map<K, V> impl(DataBuilder* b) {
+      std::unordered_map<K, V> out;
+      uint8_t count = b->build<uint8_t>();
+      for (uint8_t i = 0; i < count; ++i) {
+        out.emplace(b->build<K>(), b->build<V>());
+      }
+      return out;
+    }
   };
 };
 
