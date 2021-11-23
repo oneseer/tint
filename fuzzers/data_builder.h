@@ -28,32 +28,6 @@
 namespace tint {
 namespace fuzzers {
 
-/// Copies data into an out pointer without destroying the original
-/// value, and then forgets the source value.
-/// @tparam T - type of data
-/// @param dest - the out pointer to copy into
-/// @param source - the source value
-template <typename T>
-static void ForgetAndInitialize(T* dest, T source = {}) {
-  // Copy the source value into the destination pointer
-  memcpy(dest, &source, sizeof(T));
-
-  // U is a helper union that is constructed from T, but
-  // never destructs it. This lets the above memcpy
-  // effectively move |source| into |dest| without
-  // double-destructing the moved value. |dest| now has
-  // ownership, and we forget |source|.
-  union U {
-    U(T v) : v(std::move(v)) {}
-    ~U() {}
-
-    T v;
-    int dummy;
-  };
-
-  U(std::move(source));
-}
-
 /// Builder for generic pseudo-random data
 class DataBuilder {
  public:
@@ -135,6 +109,14 @@ class DataBuilder {
     generator_.GetNBytes(reinterpret_cast<uint8_t*>(out), n);
   }
 
+  /// Generate pseudo-random data of a specific type into an output var
+  /// @tparam T - type of data to produce
+  /// @param out - output var to generate into
+  template <typename T>
+  void build(T& out) {
+    out = build<T>();
+  }
+
   /// Implementation of ::build<T>()
   /// @tparam T - type of data to produce
   template <typename T>
@@ -183,18 +165,15 @@ class DataBuilder {
     /// @returns writer::msl::Options filled with pseudo-random data
     static writer::msl::Options impl(DataBuilder* b) {
       writer::msl::Options out{};
-      b->build(&out, sizeof(writer::msl::Options));
-
-      // This map was initialized with random data pointing to garbage.
-      // Copy a default-initialized empty map into it to clear it to nothing
-      // without invoking any actual destructors which would dereference
-      // garbage.
-      ForgetAndInitialize(
-          &out.array_length_from_uniform.bindpoint_to_size_index);
-
-      // Randomly initialize the contents of the map.
-      out.array_length_from_uniform.bindpoint_to_size_index =
-          b->build<std::unordered_map<sem::BindingPoint, uint32_t>>();
+      b->build(out.buffer_size_ubo_index);
+      b->build(out.fixed_sample_mask);
+      b->build(out.emit_vertex_point_size);
+      b->build(out.disable_workgroup_init);
+      b->build(out.array_length_from_uniform.ubo_binding);
+      b->build(out.array_length_from_uniform.bindpoint_to_size_index);
+      static_assert(
+          sizeof(out) == 64,
+          "Please update BuildImpl<writer::msl::Options> to set all members");
       return out;
     }
   };
@@ -207,18 +186,13 @@ class DataBuilder {
     /// @returns writer::hlsl::Options filled with pseudo-random data
     static writer::hlsl::Options impl(DataBuilder* b) {
       writer::hlsl::Options out{};
-      b->build(&out, sizeof(writer::hlsl::Options));
-
-      // This map was initialized with random data pointing to garbage.
-      // Copy a default-initialized empty map into it to clear it to nothing
-      // without invoking any actual destructors which would dereference
-      // garbage.
-      ForgetAndInitialize(
-          &out.array_length_from_uniform.bindpoint_to_size_index);
-
-      // Randomly initialize the contents of the map.
-      out.array_length_from_uniform.bindpoint_to_size_index =
-          b->build<std::unordered_map<sem::BindingPoint, uint32_t>>();
+      b->build(out.root_constant_binding_point);
+      b->build(out.disable_workgroup_init);
+      b->build(out.array_length_from_uniform.ubo_binding);
+      b->build(out.array_length_from_uniform.bindpoint_to_size_index);
+      static_assert(
+          sizeof(out) == 64,
+          "Please update BuildImpl<writer::hlsl::Options> to set all members");
       return out;
     }
   };
