@@ -105,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61dfe765_7a1aaf7a",
+        "filename": "src/resolver/function_validation_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-23T18:10:40Z",
+      "side": 1,
+      "message": "Figured that was the case. Got it.",
+      "parentUuid": "869c4a04_1b65a850",
+      "revId": "238aa8303c8c5eb43b86e30e3bd86f664ba350e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7a101db_3f6fa1e9",
