@@ -51,6 +51,24 @@
       "message": "Antonio, can you take a look at this and comment on your opinion on how to tackle it?",
       "revId": "5086186515934c02f171fc26809b8727382e2bdd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee577136_891d1926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-23T22:37:18Z",
+      "side": 1,
+      "message": "I agree with Ryan. As much as I appreciate the cleverness of the hack, messing around with the bits of a std::unordered_map is asking for trouble, and likely UB. I would recommend going with https://dawn-review.googlesource.com/c/tint/+/70702.",
+      "parentUuid": "8777a2b3_a63d1043",
+      "revId": "5086186515934c02f171fc26809b8727382e2bdd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
