@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ccd308_181e0478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2021-11-23T22:19:35Z",
+      "side": 1,
+      "message": "Verified with blaze local build. This should fix the issue.",
+      "revId": "5bf94ddc128b2d6580fa8dd6af01b8dc61b2ec08",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
