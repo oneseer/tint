@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c70d600_99072a8d",
+        "filename": "src/transform/simplify_pointers.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-23T18:08:23Z",
+      "side": 0,
+      "message": "This first line is missing.",
+      "revId": "71a47f6656caec1b1cefcbd6dad2783497307d82",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
