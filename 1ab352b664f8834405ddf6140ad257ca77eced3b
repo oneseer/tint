@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d6e874_99ee35fb",
+        "filename": "src/utils/map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-23T17:02:18Z",
+      "side": 1,
+      "message": "How about naming this \u0027LookupOrReturn\u0027 in the same vein as \u0027GetOrCreate\u0027? I also wouldn\u0027t be against removing the default \u0027\u003d{}\u0027 and forcing us to pass that in explicitly at the call sites.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "1ab352b664f8834405ddf6140ad257ca77eced3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
