@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a64e2258_8b01282d",
+        "filename": "src/transform/simplify_pointers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-23T17:05:07Z",
+      "side": 1,
+      "message": "I actually think this code is cleaner in the more generic form, and if we support more than one, this should still work.",
+      "parentUuid": "18bc1d2c_a2bd8ecc",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 7
+      },
+      "revId": "10fa1cc82f9e5824dff2dc11bd3a956596f647fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7673bed_432bdafd",
         "filename": "src/transform/simplify_pointers.cc",
         "patchSetId": 1
@@ -73,6 +97,24 @@
       "side": 1,
       "message": "I opened crbug.com/tint/1321 to track this, whether you decide to tackle it here or not.",
       "parentUuid": "362565f9_0c0bbb2d",
+      "revId": "10fa1cc82f9e5824dff2dc11bd3a956596f647fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "775499e1_63d70551",
+        "filename": "src/transform/simplify_pointers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-23T17:05:07Z",
+      "side": 1,
+      "message": "Great spot! Fixed.",
+      "parentUuid": "5db90649_8029ac8e",
       "revId": "10fa1cc82f9e5824dff2dc11bd3a956596f647fd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
