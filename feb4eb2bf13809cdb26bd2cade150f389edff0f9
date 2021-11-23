@@ -22,6 +22,30 @@
       },
       "revId": "feb4eb2bf13809cdb26bd2cade150f389edff0f9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca12573_54f49adf",
+        "filename": "tools/tint-generate-coverage",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-23T15:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72dcd40c_ee476b63",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "feb4eb2bf13809cdb26bd2cade150f389edff0f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
