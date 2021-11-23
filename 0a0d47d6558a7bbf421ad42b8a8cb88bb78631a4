@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26881251_6d0ef509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-23T17:15:51Z",
+      "side": 1,
+      "message": "Looking really good.\nI\u0027ve reviewed the resolver and sem parts.\nTODO: review transforms and writers",
+      "revId": "0a0d47d6558a7bbf421ad42b8a8cb88bb78631a4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95625053_8a83810c",
+        "filename": "src/resolver/var_let_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-23T17:15:51Z",
+      "side": 1,
+      "message": "Humour me.  Please add a case like this, which should work:\n\n\n     fn a(a: i32) { }\n     \nI guess this goes toward the bottom, in the param shadows BLAH section.",
+      "revId": "0a0d47d6558a7bbf421ad42b8a8cb88bb78631a4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c4d842_9a8f133c",
+        "filename": "src/resolver/var_let_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-23T17:15:51Z",
+      "side": 1,
+      "message": "Hilarious.",
+      "range": {
+        "startLine": 299,
+        "startChar": 11,
+        "endLine": 299,
+        "endChar": 12
+      },
+      "revId": "0a0d47d6558a7bbf421ad42b8a8cb88bb78631a4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

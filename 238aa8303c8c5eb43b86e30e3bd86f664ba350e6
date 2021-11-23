@@ -16,6 +16,97 @@
       "message": "still reviewing....",
       "revId": "238aa8303c8c5eb43b86e30e3bd86f664ba350e6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1806698b_a22a0fc6",
+        "filename": "src/resolver/dependency_graph.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-23T17:15:51Z",
+      "side": 1,
+      "message": "Do you have a definition of \"shadows\" somewhere?\n\nA declaration D_inner **shadows** declaration D_outer if the D_inner is declared in the scope of D_outer and they declare the same name.  WGSL allows this, but only if their scopes end at different places.",
+      "revId": "238aa8303c8c5eb43b86e30e3bd86f664ba350e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7167cf44_07a589da",
+        "filename": "src/resolver/function_validation_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-23T17:15:51Z",
+      "side": 1,
+      "message": "Nice.  I had to look at the details of function parameter scope. This lines up with the spec.",
+      "revId": "238aa8303c8c5eb43b86e30e3bd86f664ba350e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe6670c_75d0d56b",
+        "filename": "src/resolver/function_validation_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-23T17:15:51Z",
+      "side": 1,
+      "message": "question/nit: It\u0027s not clear to me why ASSERT_TRUE is better than EXPECT_TRUE here.  No further test code needs to be guarded from executing when the test fails.",
+      "revId": "238aa8303c8c5eb43b86e30e3bd86f664ba350e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a101db_3f6fa1e9",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-23T17:15:51Z",
+      "side": 1,
+      "message": "Question: Is there an ordering constraint?  Does this have to wait until other data is built?",
+      "revId": "238aa8303c8c5eb43b86e30e3bd86f664ba350e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588c8840_3d22bc43",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-23T17:15:51Z",
+      "side": 1,
+      "message": "\"sem\" on line 415 is not const.  Where does the const-ness come from?\nFrom the As template function?",
+      "range": {
+        "startLine": 422,
+        "startChar": 11,
+        "endLine": 422,
+        "endChar": 21
+      },
+      "revId": "238aa8303c8c5eb43b86e30e3bd86f664ba350e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
