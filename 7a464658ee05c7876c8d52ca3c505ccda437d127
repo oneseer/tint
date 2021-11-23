@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b066ac65_ac4b640b",
+        "filename": "fuzzers/data_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-23T22:37:22Z",
+      "side": 1,
+      "message": "Will this work on all compilers/configurations? With alignment, padding, and std::unordered_map implementations being different, we probably can\u0027t guarantee the size here.\n\nPerhaps we can solve this by simply adding a comment after the last data member in the Options structs that warn about updating the BuildImpls when adding a new member?\n\nThere are other solutions we could look at, like using a compile-time typelist and generating a struct from that, but it\u0027s overkill for what we need here.",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 78
+      },
+      "revId": "7a464658ee05c7876c8d52ca3c505ccda437d127",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
