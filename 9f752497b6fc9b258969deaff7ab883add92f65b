@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "394771f6_989fc568",
+        "filename": "src/transform/num_workgroups_from_uniform_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-23T18:23:00Z",
+      "side": 1,
+      "message": "It\u0027s a transitive dependency on CanonicalizeEntryPointIO.",
+      "parentUuid": "1407ff08_39e52388",
+      "revId": "9f752497b6fc9b258969deaff7ab883add92f65b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e64e4f91_3037cad5",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-23T18:08:23Z",
       "side": 1,
       "message": "Please also add \n\n   param/function.wgsl\n   \n   \nfn f(f:i32) -\u003e i32 { return f; /*or more interesting body*/ }",
+      "revId": "9f752497b6fc9b258969deaff7ab883add92f65b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb598ce0_671b0d49",
+        "filename": "test/shadowing/param/let.wgsl",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-23T18:23:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e64e4f91_3037cad5",
       "revId": "9f752497b6fc9b258969deaff7ab883add92f65b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

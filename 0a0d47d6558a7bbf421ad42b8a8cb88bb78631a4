@@ -93,6 +93,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c2ff63_3580c3be",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-23T18:23:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d509523_81c078f6",
+      "revId": "0a0d47d6558a7bbf421ad42b8a8cb88bb78631a4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a675e99d_7b38e361",
@@ -106,6 +124,24 @@
       "writtenOn": "2021-11-23T18:08:23Z",
       "side": 1,
       "message": "nit:  Should probably use  \n\n  _ \u003d x + x;\n  \n\nbecause ignore will be going away.",
+      "revId": "0a0d47d6558a7bbf421ad42b8a8cb88bb78631a4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f1b434_55eba903",
+        "filename": "src/transform/fold_trivial_single_use_lets_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-23T18:23:00Z",
+      "side": 1,
+      "message": "Ack. I didn\u0027t make this change to try and reduce the amount of unnecessary churn. Done, because you asked.",
+      "parentUuid": "a675e99d_7b38e361",
       "revId": "0a0d47d6558a7bbf421ad42b8a8cb88bb78631a4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -127,6 +163,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "759a8827_fc910394",
+        "filename": "src/transform/unshadow.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-23T18:23:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "933fbbfd_280f0eb5",
+      "revId": "0a0d47d6558a7bbf421ad42b8a8cb88bb78631a4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6830962_06af3a83",
@@ -140,6 +194,24 @@
       "writtenOn": "2021-11-23T18:08:23Z",
       "side": 1,
       "message": "Please add ParamShadowsFunction\n\n  fn a(a:bool) { }\n  \nShould yield\n \n \n  fn a(a_1: bool) { }",
+      "revId": "0a0d47d6558a7bbf421ad42b8a8cb88bb78631a4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a541f1_f79aad40",
+        "filename": "src/transform/unshadow_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-23T18:23:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6830962_06af3a83",
       "revId": "0a0d47d6558a7bbf421ad42b8a8cb88bb78631a4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
