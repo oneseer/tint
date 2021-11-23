@@ -69,6 +69,24 @@
       "parentUuid": "8777a2b3_a63d1043",
       "revId": "5086186515934c02f171fc26809b8727382e2bdd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3180e0af_1893bf3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-23T23:29:51Z",
+      "side": 1,
+      "message": "Ok, I updated this CL to use that version, PTAL!",
+      "parentUuid": "ee577136_891d1926",
+      "revId": "5086186515934c02f171fc26809b8727382e2bdd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
