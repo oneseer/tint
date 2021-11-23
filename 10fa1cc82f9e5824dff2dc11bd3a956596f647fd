@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18bc1d2c_a2bd8ecc",
+        "filename": "src/transform/simplify_pointers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-23T16:24:33Z",
+      "side": 1,
+      "message": "abs(op.indirections) should never be \u003e1 (for now). Maybe we should assert that and make this an if/else rather than these for loops, since we can\u0027t test the \u003e1 case until WGSL changes.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 7
+      },
+      "revId": "10fa1cc82f9e5824dff2dc11bd3a956596f647fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7673bed_432bdafd",
+        "filename": "src/transform/simplify_pointers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-23T16:24:33Z",
+      "side": 1,
+      "message": "As always, for loops make life hard. I get an ICE for this case:\n\n    for (let p \u003d \u0026x[foo()]; ;)",
+      "revId": "10fa1cc82f9e5824dff2dc11bd3a956596f647fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
