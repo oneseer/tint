@@ -57,6 +57,24 @@
       "parentUuid": "d7673bed_432bdafd",
       "revId": "10fa1cc82f9e5824dff2dc11bd3a956596f647fd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db90649_8029ac8e",
+        "filename": "src/transform/simplify_pointers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-23T16:34:13Z",
+      "side": 1,
+      "message": "I opened crbug.com/tint/1321 to track this, whether you decide to tackle it here or not.",
+      "parentUuid": "362565f9_0c0bbb2d",
+      "revId": "10fa1cc82f9e5824dff2dc11bd3a956596f647fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
