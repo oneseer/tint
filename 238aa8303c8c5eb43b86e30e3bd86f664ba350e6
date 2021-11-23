@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "83a216f0_e1522144",
+        "filename": "src/resolver/dependency_graph.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-23T18:00:05Z",
+      "side": 1,
+      "message": "Added a definition.",
+      "parentUuid": "1806698b_a22a0fc6",
+      "revId": "238aa8303c8c5eb43b86e30e3bd86f664ba350e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7167cf44_07a589da",
         "filename": "src/resolver/function_validation_test.cc",
         "patchSetId": 7
@@ -69,6 +87,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "869c4a04_1b65a850",
+        "filename": "src/resolver/function_validation_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-23T18:00:05Z",
+      "side": 1,
+      "message": "Because this stuff is always copy-pasted, and new logic is shoved in below the EXPECT_TRUE(r()-\u003eBuild()) calls.\nNew logic often depends on the resolve passing, otherwise you end up with nullptr-dereferences, crashing the tests. This is a problem I\u0027ve spent way too long fighting.",
+      "parentUuid": "abe6670c_75d0d56b",
+      "revId": "238aa8303c8c5eb43b86e30e3bd86f664ba350e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7a101db_3f6fa1e9",
@@ -86,6 +122,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa4ba7da_2180ec82",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-23T18:00:05Z",
+      "side": 1,
+      "message": "Yes. Added a comment.",
+      "parentUuid": "e7a101db_3f6fa1e9",
+      "revId": "238aa8303c8c5eb43b86e30e3bd86f664ba350e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "588c8840_3d22bc43",
@@ -99,6 +153,30 @@
       "writtenOn": "2021-11-23T17:15:51Z",
       "side": 1,
       "message": "\"sem\" on line 415 is not const.  Where does the const-ness come from?\nFrom the As template function?",
+      "range": {
+        "startLine": 422,
+        "startChar": 11,
+        "endLine": 422,
+        "endChar": 21
+      },
+      "revId": "238aa8303c8c5eb43b86e30e3bd86f664ba350e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4024610a_885787ba",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-23T18:00:05Z",
+      "side": 1,
+      "message": "Sem().Get() always returns a const pointer. Resolver is the only thing that is allowed to modify semantic nodes.\n\nWe\u0027re not const-correct yet. tint:745 tracks the effort to clean all this up.",
+      "parentUuid": "588c8840_3d22bc43",
       "range": {
         "startLine": 422,
         "startChar": 11,
