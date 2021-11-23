@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "374bfdb1_cb3ae24e",
+        "filename": "test/shadowing/param/function.wgsl",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-23T18:40:13Z",
+      "side": 1,
+      "message": "Should there be expected output files too?",
+      "revId": "99d53d946a62b314427deb0f5ebe16737ff22e20",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
