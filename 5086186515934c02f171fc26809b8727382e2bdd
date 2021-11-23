@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef04b5cb_9e56d96f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-11-23T19:43:36Z",
+      "side": 1,
+      "message": "Ryan, PTAL!\nThis version has a pretty massive hack.\nThe alternative is https://dawn-review.googlesource.com/c/tint/+/70702/1 where we explicitly initialize all of the members of the options struct. Downside of that version is we need some fragile checks to ensure all of the members were set by the fuzzer.\n\nLet me know what you prefer, or if you have any better ideas.",
+      "revId": "5086186515934c02f171fc26809b8727382e2bdd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
