@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b42c7c44_733ef737",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-23T19:17:05Z",
+      "side": 1,
+      "message": "LGTM with nit (which is only in a previously committed comment).",
+      "revId": "2543b655bab8dff7761f6b072bb6c0248e072326",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7042a3ac_ff616967",
+        "filename": "src/resolver/function_validation_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-23T19:17:05Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 430,
+        "startChar": 47,
+        "endLine": 430,
+        "endChar": 48
+      },
+      "revId": "2543b655bab8dff7761f6b072bb6c0248e072326",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
