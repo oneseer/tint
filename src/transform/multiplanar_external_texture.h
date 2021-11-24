@@ -97,6 +97,13 @@ class MultiplanarExternalTexture
   /// and TextureLoadExternal functions.
   ast::StatementList createTexFnExtStatementList(ProgramBuilder& b,
                                                  sem::IntrinsicType callType);
+
+  /// Creates the ExternalTextureParams struct, which is required before
+  /// unpacking a texture_external.
+  /// @param b a reference to the ProgramBuilder associated with the destination
+  /// context
+  /// @param state a reference to the transform state
+  void createExtTexParamsStruct(ProgramBuilder& b, State& state);
 };
 
 }  // namespace transform

@@ -33,15 +33,15 @@ namespace {
 /// This struct stores symbols for new bindings created as a result of
 /// transforming a texture_external instance.
 struct NewBindingSymbols {
-  Symbol ext_tex_params_binding_sym;
-  Symbol ext_tex_plane_1_binding_sym;
+  Symbol params_binding_sym;
+  Symbol plane_1_binding_sym;
 };
 }  // namespace
 
 /// State holds the current transform state
 struct MultiplanarExternalTexture::State {
   /// Symbol for the ExternalTextureParams struct
-  Symbol external_texture_params_struct_sym;
+  Symbol params_struct_sym;
 
   /// Symbol for the textureLoadExternal function
   Symbol texture_load_external_sym;
@@ -95,30 +95,16 @@ void MultiplanarExternalTexture::Run(CloneContext& ctx,
       return nullptr;
     }
 
-    // If the decorations are empty, then this must be a texture_external being
-    // passed as a function parameter. We need to unpack this into multiple
-    // parameters - but this hasn't been implemented so produce an error.
+    // If the decorations are empty, then this must be a texture_external passed
+    // as a function parameter. These variables are transformed elsewhere.
     if (var->decorations.empty()) {
-      b.Diagnostics().add_error(
-          diag::System::Transform,
-          "transforming a texture_external passed as a user-defined function "
-          "parameter has not been implemented.");
       return nullptr;
     }
 
     // If we find a texture_external binding, we know we must emit the
     // ExternalTextureParams struct.
-    if (!state.external_texture_params_struct_sym.IsValid()) {
-      ast::StructMemberList member_list = {
-          b.Member("numPlanes", b.ty.u32()), b.Member("vr", b.ty.f32()),
-          b.Member("ug", b.ty.f32()), b.Member("vg", b.ty.f32()),
-          b.Member("ub", b.ty.f32())};
-
-      state.external_texture_params_struct_sym =
-          b.Symbols().New("ExternalTextureParams");
-
-      b.Structure(state.external_texture_params_struct_sym, member_list,
-                  ast::DecorationList{b.StructBlock()});
+    if (!state.params_struct_sym.IsValid()) {
+      createExtTexParamsStruct(b, state);
     }
 
     // The binding points for the newly introduced bindings must have been
@@ -142,18 +128,16 @@ void MultiplanarExternalTexture::Run(CloneContext& ctx,
 
     // Symbols for the newly created bindings must be saved so they can be
     // passed as parameters later. These are placed in a map and keyed by
-    // the symbol associated with the texture_external binding that
-    // corresponds with the new bindings.
+    // the source symbol associated with the texture_external binding that
+    // corresponds with the new destination bindings.
     NewBindingSymbols new_binding_syms;
-    new_binding_syms.ext_tex_plane_1_binding_sym =
-        b.Symbols().New("ext_tex_plane_1");
-    b.Global(new_binding_syms.ext_tex_plane_1_binding_sym,
+    new_binding_syms.plane_1_binding_sym = b.Symbols().New("ext_tex_plane_1");
+    b.Global(new_binding_syms.plane_1_binding_sym,
              b.ty.sampled_texture(ast::TextureDimension::k2d, b.ty.f32()),
              b.GroupAndBinding(bps.plane_1.group, bps.plane_1.binding));
 
-    new_binding_syms.ext_tex_params_binding_sym =
-        b.Symbols().New("ext_tex_params");
-    b.Global(new_binding_syms.ext_tex_params_binding_sym,
+    new_binding_syms.params_binding_sym = b.Symbols().New("ext_tex_params");
+    b.Global(new_binding_syms.params_binding_sym,
              b.ty.type_name("ExternalTextureParams"),
              ast::StorageClass::kUniform,
              b.GroupAndBinding(bps.params.group, bps.params.binding));
@@ -163,7 +147,7 @@ void MultiplanarExternalTexture::Run(CloneContext& ctx,
     auto cloned_sym = ctx.Clone(var->symbol);
     ast::DecorationList cloned_decorations = ctx.Clone(var->decorations);
     const ast::Expression* cloned_constructor = ctx.Clone(var->constructor);
-    state.new_binding_symbols[cloned_sym] = new_binding_syms;
+    state.new_binding_symbols[var->symbol] = new_binding_syms;
 
     return b.Var(cloned_sym,
                  b.ty.sampled_texture(ast::TextureDimension::k2d, b.ty.f32()),
@@ -176,115 +160,220 @@ void MultiplanarExternalTexture::Run(CloneContext& ctx,
                      -> const ast::CallExpression* {
     auto* intrinsic = sem.Get(expr)->Target()->As<sem::Intrinsic>();
 
-    if (!intrinsic ||
-        !intrinsic->Parameters()[0]->Type()->Is<sem::ExternalTexture>() ||
-        intrinsic->Parameters().empty() ||
-        intrinsic->Type() == sem::IntrinsicType::kTextureDimensions) {
-      return nullptr;
+    if (intrinsic && !intrinsic->Parameters().empty() &&
+        intrinsic->Parameters()[0]->Type()->Is<sem::ExternalTexture>() &&
+        intrinsic->Type() != sem::IntrinsicType::kTextureDimensions) {
+      // Lookup the symbols for the new bindings using the symbol from the
+      // original texture_external.
+      Symbol plane_1_binding_sym =
+          state
+              .new_binding_symbols
+                  [expr->args[0]->As<ast::IdentifierExpression>()->symbol]
+              .plane_1_binding_sym;
+      Symbol params_binding_sym =
+          state
+              .new_binding_symbols
+                  [expr->args[0]->As<ast::IdentifierExpression>()->symbol]
+              .params_binding_sym;
+
+      // If valid new binding locations were not provided earlier, we would
+      // have been unable to create these symbols. An error message was
+      // emitted earlier, so just return early to avoid internal compiler
+      // errors and retain a clean error message.
+      if (!plane_1_binding_sym.IsValid() || !params_binding_sym.IsValid()) {
+        return nullptr;
+      }
+
+      ast::IdentifierExpression* exp = nullptr;
+      ast::ExpressionList params;
+      const ast::Expression* plane_0_binding_param = ctx.Clone(expr->args[0]);
+
+      if (intrinsic->Type() == sem::IntrinsicType::kTextureLoad) {
+        if (expr->args.size() != 2) {
+          TINT_ICE(Transform, b.Diagnostics())
+              << "expected textureLoad call with a texture_external "
+                 "to "
+                 "have 2 parameters, found "
+              << expr->args.size() << " parameters";
+        }
+
+        if (!state.texture_load_external_sym.IsValid()) {
+          state.texture_load_external_sym =
+              b.Symbols().New("textureLoadExternal");
+
+          // Emit the textureLoadExternal function.
+          ast::VariableList var_list = {
+              b.Param("plane0", b.ty.sampled_texture(ast::TextureDimension::k2d,
+                                                     b.ty.f32())),
+              b.Param("plane1", b.ty.sampled_texture(ast::TextureDimension::k2d,
+                                                     b.ty.f32())),
+              b.Param("coord", b.ty.vec2(b.ty.i32())),
+              b.Param("params", b.ty.type_name(state.params_struct_sym))};
+
+          ast::StatementList statement_list =
+              createTexFnExtStatementList(b, sem::IntrinsicType::kTextureLoad);
+
+          b.Func(state.texture_load_external_sym, var_list,
+                 b.ty.vec4(b.ty.f32()), statement_list, {});
+        }
+
+        exp = b.create<ast::IdentifierExpression>(
+            state.texture_load_external_sym);
+        params = {plane_0_binding_param, b.Expr(plane_1_binding_sym),
+                  ctx.Clone(expr->args[1]), b.Expr(params_binding_sym)};
+      } else if (intrinsic->Type() == sem::IntrinsicType::kTextureSampleLevel) {
+        if (expr->args.size() != 3) {
+          TINT_ICE(Transform, b.Diagnostics())
+              << "expected textureSampleLevel call with a "
+                 "texture_external to have 3 parameters, found "
+              << expr->args.size() << " parameters";
+        }
+
+        if (!state.texture_sample_external_sym.IsValid()) {
+          state.texture_sample_external_sym =
+              b.Symbols().New("textureSampleExternal");
+
+          // Emit the textureSampleExternal function.
+          ast::VariableList varList = {
+              b.Param("plane0", b.ty.sampled_texture(ast::TextureDimension::k2d,
+                                                     b.ty.f32())),
+              b.Param("plane1", b.ty.sampled_texture(ast::TextureDimension::k2d,
+                                                     b.ty.f32())),
+              b.Param("smp", b.ty.sampler(ast::SamplerKind::kSampler)),
+              b.Param("coord", b.ty.vec2(b.ty.f32())),
+              b.Param("params", b.ty.type_name(state.params_struct_sym))};
+
+          ast::StatementList statementList = createTexFnExtStatementList(
+              b, sem::IntrinsicType::kTextureSampleLevel);
+
+          b.Func(state.texture_sample_external_sym, varList,
+                 b.ty.vec4(b.ty.f32()), statementList, {});
+        }
+
+        exp = b.create<ast::IdentifierExpression>(
+            state.texture_sample_external_sym);
+        params = {plane_0_binding_param, b.Expr(plane_1_binding_sym),
+                  ctx.Clone(expr->args[1]), ctx.Clone(expr->args[2]),
+                  b.Expr(params_binding_sym)};
+      }
+
+      return b.Call(exp, params);
+    } else if (!intrinsic) {
+      // The call expression may be to a user-defined function that contains a
+      // texture_external parameter.
+      ast::ExpressionList param_list;
+      bool transform_required = false;
+      // We must check every parameter in the call.
+      for (const ast::Expression* arg : expr->args) {
+        const ast::IdentifierExpression* id_expr =
+            arg->As<ast::IdentifierExpression>();
+        if (!id_expr) {
+          continue;
+        }
+
+        // Check if a parameter is a texture_external by trying to find
+        // it in the transform state.
+        Symbol sym = arg->As<ast::IdentifierExpression>()->symbol;
+        if (state.new_binding_symbols.find(sym) !=
+            state.new_binding_symbols.end()) {
+          if (!transform_required) {
+            transform_required = true;
+            // We only clone parameters preceding a texture_external when
+            // the texture_external is found.
+            for (uint32_t i = 0; expr->args[i] != arg; i++) {
+              param_list.push_back(ctx.Clone(expr->args[i]));
+            }
+          }
+          // When we find a texture_external, we must unpack it into its
+          // components.
+          param_list.push_back(b.Expr(ctx.Clone(sym)));
+          param_list.push_back(b.Expr(
+              state
+                  .new_binding_symbols[arg->As<ast::IdentifierExpression>()
+                                           ->symbol]
+                  .plane_1_binding_sym));
+          param_list.push_back(b.Expr(
+              state
+                  .new_binding_symbols[arg->As<ast::IdentifierExpression>()
+                                           ->symbol]
+                  .params_binding_sym));
+        } else {
+          if (transform_required) {
+            param_list.push_back(ctx.Clone(arg));
+          }
+        }
+      }
+
+      if (transform_required) {
+        ast::IdentifierExpression* call = b.create<ast::IdentifierExpression>(
+            ctx.Clone(expr->target.name->symbol));
+        return b.Call(call, param_list);
+      }
     }
 
-    const ast::Expression* ext_tex_plane_0_binding_param =
-        ctx.Clone(expr->args[0]);
+    return nullptr;
+  });
 
-    // Lookup the symbols for the new bindings using the symbol from the
-    // original texture_external.
-    Symbol ext_tex_plane_1_binding_sym =
-        state
-            .new_binding_symbols[ext_tex_plane_0_binding_param
-                                     ->As<ast::IdentifierExpression>()
-                                     ->symbol]
-            .ext_tex_plane_1_binding_sym;
-    Symbol ext_tex_params_binding_sym =
-        state
-            .new_binding_symbols[ext_tex_plane_0_binding_param
-                                     ->As<ast::IdentifierExpression>()
-                                     ->symbol]
-            .ext_tex_params_binding_sym;
+  // We must check the param lists of all remaining functions for
+  // texture_external usages.
+  ctx.ReplaceAll([&](const ast::Function* fn) -> const ast::Function* {
+    ast::VariableList params = fn->params;
+    ast::VariableList new_params = {};
+    bool fn_requires_replacement = false;
 
-    // If valid new binding locations were not provided earlier, we would
-    // have been unable to create these symbols. An error message was
-    // emitted earlier, so just return early to avoid internal compiler
-    // errors and retain a clean error message.
-    if (!ext_tex_plane_1_binding_sym.IsValid() ||
-        !ext_tex_params_binding_sym.IsValid()) {
-      return nullptr;
+    for (const ast::Variable* var : params) {
+      if (::tint::Is<ast::ExternalTexture>(var->type)) {
+        if (!fn_requires_replacement) {
+          fn_requires_replacement = true;
+          // If we find a texture_external, we must ensure the
+          // ExternalTextureParams struct exists.
+          if (!state.params_struct_sym.IsValid()) {
+            createExtTexParamsStruct(b, state);
+          }
+          // We only clone parameters preceding a texture_external when the
+          // texture_external is found.
+          for (int i = 0; params[i] != var; i++) {
+            new_params.push_back(ctx.Clone(var));
+          }
+        }
+
+        // When a texture_external external is found, we insert all components
+        // the texture_external into the parameter list. We must also place the
+        // new symbols into the transform state so they can be used when
+        // transforming function calls.
+        Symbol cloned_sym = ctx.Clone(var->symbol);
+        new_params.push_back(b.Param(
+            ctx.Clone(var->symbol),
+            b.ty.sampled_texture(ast::TextureDimension::k2d, b.ty.f32())));
+        NewBindingSymbols new_binding_syms;
+        new_binding_syms.plane_1_binding_sym =
+            b.Symbols().New("ext_tex_plane_1");
+        new_params.push_back(b.Param(
+            new_binding_syms.plane_1_binding_sym,
+            b.ty.sampled_texture(ast::TextureDimension::k2d, b.ty.f32())));
+        new_binding_syms.params_binding_sym = b.Symbols().New("ext_tex_params");
+        new_params.push_back(b.Param(new_binding_syms.params_binding_sym,
+                                     b.ty.type_name(state.params_struct_sym)));
+        state.new_binding_symbols[var->symbol] = new_binding_syms;
+      } else {
+        // We retain the original order of parameters by simply re-inserting the
+        // parameter when we find it is not a texture_external.
+        if (fn_requires_replacement) {
+          new_params.push_back(ctx.Clone(var));
+        }
+      }
     }
 
-    ast::IdentifierExpression* exp;
-    ast::ExpressionList params;
-
-    if (intrinsic->Type() == sem::IntrinsicType::kTextureLoad) {
-      if (expr->args.size() != 2) {
-        TINT_ICE(Transform, b.Diagnostics())
-            << "expected textureLoad call with a texture_external "
-               "to "
-               "have 2 parameters, found "
-            << expr->args.size() << " parameters";
-      }
-
-      if (!state.texture_load_external_sym.IsValid()) {
-        state.texture_load_external_sym =
-            b.Symbols().New("textureLoadExternal");
-
-        // Emit the textureLoadExternal function.
-        ast::VariableList var_list = {
-            b.Param("plane0", b.ty.sampled_texture(ast::TextureDimension::k2d,
-                                                   b.ty.f32())),
-            b.Param("plane1", b.ty.sampled_texture(ast::TextureDimension::k2d,
-                                                   b.ty.f32())),
-            b.Param("coord", b.ty.vec2(b.ty.i32())),
-            b.Param("params",
-                    b.ty.type_name(state.external_texture_params_struct_sym))};
-
-        ast::StatementList statement_list =
-            createTexFnExtStatementList(b, sem::IntrinsicType::kTextureLoad);
-
-        b.Func(state.texture_load_external_sym, var_list, b.ty.vec4(b.ty.f32()),
-               statement_list, {});
-      }
-
-      exp =
-          b.create<ast::IdentifierExpression>(state.texture_load_external_sym);
-      params = {ext_tex_plane_0_binding_param,
-                b.Expr(ext_tex_plane_1_binding_sym), ctx.Clone(expr->args[1]),
-                b.Expr(ext_tex_params_binding_sym)};
-    } else if (intrinsic->Type() == sem::IntrinsicType::kTextureSampleLevel) {
-      if (expr->args.size() != 3) {
-        TINT_ICE(Transform, b.Diagnostics())
-            << "expected textureSampleLevel call with a "
-               "texture_external to have 3 parameters, found "
-            << expr->args.size() << " parameters";
-      }
-
-      if (!state.texture_sample_external_sym.IsValid()) {
-        state.texture_sample_external_sym =
-            b.Symbols().New("textureSampleExternal");
-
-        // Emit the textureSampleExternal function.
-        ast::VariableList varList = {
-            b.Param("plane0", b.ty.sampled_texture(ast::TextureDimension::k2d,
-                                                   b.ty.f32())),
-            b.Param("plane1", b.ty.sampled_texture(ast::TextureDimension::k2d,
-                                                   b.ty.f32())),
-            b.Param("smp", b.ty.sampler(ast::SamplerKind::kSampler)),
-            b.Param("coord", b.ty.vec2(b.ty.f32())),
-            b.Param("params",
-                    b.ty.type_name(state.external_texture_params_struct_sym))};
-
-        ast::StatementList statementList = createTexFnExtStatementList(
-            b, sem::IntrinsicType::kTextureSampleLevel);
-
-        b.Func(state.texture_sample_external_sym, varList,
-               b.ty.vec4(b.ty.f32()), statementList, {});
-      }
-      exp = b.create<ast::IdentifierExpression>(
-          state.texture_sample_external_sym);
-      params = {ext_tex_plane_0_binding_param,
-                b.Expr(ext_tex_plane_1_binding_sym), ctx.Clone(expr->args[1]),
-                ctx.Clone(expr->args[2]), b.Expr(ext_tex_params_binding_sym)};
+    if (fn_requires_replacement) {
+      const ast::BlockStatement* cloned_body = ctx.Clone(fn->body);
+      Symbol cloned_sym = ctx.Clone(fn->symbol);
+      const ast::Type* cloned_ret = ctx.Clone(fn->return_type);
+      return b.create<ast::Function>(cloned_sym, new_params, cloned_ret,
+                                     cloned_body, ast::DecorationList{},
+                                     ast::DecorationList{});
     }
 
-    return b.Call(exp, params);
+    return nullptr;
   });
 
   ctx.Clone();
@@ -350,6 +439,19 @@ ast::StatementList MultiplanarExternalTexture::createTexFnExtStatementList(
       // return vec4<f32>(r, g, b, 1.0);
       b.Return(b.vec4<f32>("r", "g", "b", 1.0f)),
   };
+}
+
+void MultiplanarExternalTexture::createExtTexParamsStruct(ProgramBuilder& b,
+                                                          State& state) {
+  ast::StructMemberList member_list = {
+      b.Member("numPlanes", b.ty.u32()), b.Member("vr", b.ty.f32()),
+      b.Member("ug", b.ty.f32()), b.Member("vg", b.ty.f32()),
+      b.Member("ub", b.ty.f32())};
+
+  state.params_struct_sym = b.Symbols().New("ExternalTextureParams");
+
+  b.Structure(state.params_struct_sym, member_list,
+              ast::DecorationList{b.StructBlock()});
 }
 
 }  // namespace transform
