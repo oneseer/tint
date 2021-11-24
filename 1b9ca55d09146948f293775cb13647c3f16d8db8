@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3fda29d_df8d7b26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-24T23:35:05Z",
+      "side": 1,
+      "message": "PTAL. I\u0027ll be out of office until the 29th, so take your time. ",
+      "revId": "1b9ca55d09146948f293775cb13647c3f16d8db8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
