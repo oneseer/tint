@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9d95d1_75a25cc7",
+        "filename": "test.wgsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-25T15:44:54Z",
+      "side": 1,
+      "message": "Will remove.",
+      "revId": "0b1020aac33bd4976a5e95553194f3266be6bc3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
