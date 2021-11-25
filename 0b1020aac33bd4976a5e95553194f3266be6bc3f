@@ -16,6 +16,24 @@
       "message": "Will remove.",
       "revId": "0b1020aac33bd4976a5e95553194f3266be6bc3f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c48762_f0e276b3",
+        "filename": "test.wgsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-25T15:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9d95d1_75a25cc7",
+      "revId": "0b1020aac33bd4976a5e95553194f3266be6bc3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
