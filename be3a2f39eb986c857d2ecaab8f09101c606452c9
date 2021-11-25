@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7127d8d_076f1e59",
+        "filename": ".gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-25T13:36:31Z",
+      "side": 1,
+      "message": "I normally wouldn\u0027t sanction adding ignores for individual habits like this. Why not create these test files in your build folder?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "be3a2f39eb986c857d2ecaab8f09101c606452c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
