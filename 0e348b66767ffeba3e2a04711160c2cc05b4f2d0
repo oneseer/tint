@@ -56,6 +56,24 @@
       "message": "Please add a test showing that if you pop_back enough that empty() returns true again.",
       "revId": "0e348b66767ffeba3e2a04711160c2cc05b4f2d0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f001f7_892344bc",
+        "filename": "src/utils/unique_vector_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-25T17:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb0089b7_0a0f639a",
+      "revId": "0e348b66767ffeba3e2a04711160c2cc05b4f2d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
