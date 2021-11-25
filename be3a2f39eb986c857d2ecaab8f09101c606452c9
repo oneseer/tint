@@ -22,6 +22,30 @@
       },
       "revId": "be3a2f39eb986c857d2ecaab8f09101c606452c9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951bcb1a_fb3b2431",
+        "filename": ".gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-25T13:38:35Z",
+      "side": 1,
+      "message": "Because I test from workspace root, always.\nWhat\u0027s the harm in adding this ignore, for a file that will almost certainly never be added?",
+      "parentUuid": "d7127d8d_076f1e59",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "be3a2f39eb986c857d2ecaab8f09101c606452c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
