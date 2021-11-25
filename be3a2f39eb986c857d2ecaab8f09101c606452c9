@@ -70,6 +70,30 @@
       },
       "revId": "be3a2f39eb986c857d2ecaab8f09101c606452c9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8469a312_866de63b",
+        "filename": ".gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-25T13:51:31Z",
+      "side": 1,
+      "message": "Understood, but I don\u0027t think having a test.wgsl file at the root of a compiler checkout that compiles .wgsl files as _that unusual_.\n\nThe .gitignore line is prefixed with \u0027/\u0027, so we\u0027re only going to target this one file.\n\nAs I\u0027ve accidentally checked in and then removed this file 3 times this year, I\u0027m going to land this. Habits are hard to break. Especially if breaking the habit requires more typing. That just isn\u0027t going to happen. 😊",
+      "parentUuid": "374a9e02_f0953810",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "be3a2f39eb986c857d2ecaab8f09101c606452c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
