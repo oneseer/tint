@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ad0e4e_28b0cfdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-25T17:00:22Z",
+      "side": 1,
+      "message": "The main fix looks great.\nPlease add another test case for the empty() method on the unique vector.",
+      "revId": "0e348b66767ffeba3e2a04711160c2cc05b4f2d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a70b116_b8e8d7de",
+        "filename": "src/resolver/dependency_graph.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-25T17:00:22Z",
+      "side": 1,
+      "message": "heh.  bit rot occurred.",
+      "range": {
+        "startLine": 744,
+        "startChar": 22,
+        "endLine": 744,
+        "endChar": 29
+      },
+      "revId": "0e348b66767ffeba3e2a04711160c2cc05b4f2d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0089b7_0a0f639a",
+        "filename": "src/utils/unique_vector_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-11-25T17:00:22Z",
+      "side": 1,
+      "message": "Please add a test showing that if you pop_back enough that empty() returns true again.",
+      "revId": "0e348b66767ffeba3e2a04711160c2cc05b4f2d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
