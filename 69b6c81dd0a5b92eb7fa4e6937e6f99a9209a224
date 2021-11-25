@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be76c5f7_d89d6859",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-11-25T13:36:54Z",
+      "side": 1,
+      "message": "Kokoro is failing due to an unrelated windows VM issue. Manual +1 for Kokoro",
+      "revId": "69b6c81dd0a5b92eb7fa4e6937e6f99a9209a224",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
