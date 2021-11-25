@@ -46,6 +46,30 @@
       },
       "revId": "be3a2f39eb986c857d2ecaab8f09101c606452c9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "374a9e02_f0953810",
+        "filename": ".gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-11-25T13:46:34Z",
+      "side": 1,
+      "message": "Just saying it\u0027s unusal to add bespoke entries like this to gitignore for individual habits. Like if I like naming my test files \"whatevs.wgsl\", you probably don\u0027t want to see that in the .gitignore. Further, I would ask devs to look over their CLs both locally and on Gerrit. Anyway, I\u0027ll let you decide.",
+      "parentUuid": "951bcb1a_fb3b2431",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "be3a2f39eb986c857d2ecaab8f09101c606452c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
