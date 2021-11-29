@@ -94,6 +94,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92162141_eee5ee92",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-29T23:48:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28dcece2_d569265e",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 44
+      },
+      "revId": "1b9ca55d09146948f293775cb13647c3f16d8db8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb0e9e4a_e140ee33",
@@ -107,6 +131,30 @@
       "writtenOn": "2021-11-29T22:12:02Z",
       "side": 1,
       "message": "Nit: Could just do `b.Expr(state.texture_load_external_sym)` here.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 45
+      },
+      "revId": "1b9ca55d09146948f293775cb13647c3f16d8db8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "180a680a_a5f2894f",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-29T23:48:13Z",
+      "side": 1,
+      "message": "This was the result of some factored out code that doesn\u0027t make a lot of sense anymore. Had to factor-in the return call to get around b.Expr\u0027s const return.",
+      "parentUuid": "bb0e9e4a_e140ee33",
       "range": {
         "startLine": 220,
         "startChar": 0,
@@ -140,6 +188,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45baa075_38d94ebf",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-29T23:48:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30456148_8bd6b617",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 47
+      },
+      "revId": "1b9ca55d09146948f293775cb13647c3f16d8db8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83a26b3d_b65ffd75",
@@ -163,6 +235,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee94cc15_7ad8c8a1",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-29T23:48:13Z",
+      "side": 1,
+      "message": "Good call. I found a bug from the new test.",
+      "parentUuid": "83a26b3d_b65ffd75",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 13
+      },
+      "revId": "1b9ca55d09146948f293775cb13647c3f16d8db8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "778a72a9_98a5bdfd",
@@ -176,6 +272,30 @@
       "writtenOn": "2021-11-29T22:12:02Z",
       "side": 1,
       "message": "Nit: You\u0027ve already captured the arg symbol as `sym` above, so can just reuse that here (and below).",
+      "range": {
+        "startLine": 292,
+        "startChar": 39,
+        "endLine": 293,
+        "endChar": 51
+      },
+      "revId": "1b9ca55d09146948f293775cb13647c3f16d8db8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d970dd_b7bf97da",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-29T23:48:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "778a72a9_98a5bdfd",
       "range": {
         "startLine": 292,
         "startChar": 39,
