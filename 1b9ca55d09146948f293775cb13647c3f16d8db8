@@ -52,6 +52,138 @@
       "parentUuid": "5548d761_337ff050",
       "revId": "1b9ca55d09146948f293775cb13647c3f16d8db8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51715ca5_8d3ddd98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-29T22:12:02Z",
+      "side": 1,
+      "message": "Looks good to me, just some nits.",
+      "revId": "1b9ca55d09146948f293775cb13647c3f16d8db8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28dcece2_d569265e",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-29T22:12:02Z",
+      "side": 1,
+      "message": "Nit: Slightly weird formatting here?",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 44
+      },
+      "revId": "1b9ca55d09146948f293775cb13647c3f16d8db8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0e9e4a_e140ee33",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-29T22:12:02Z",
+      "side": 1,
+      "message": "Nit: Could just do `b.Expr(state.texture_load_external_sym)` here.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 45
+      },
+      "revId": "1b9ca55d09146948f293775cb13647c3f16d8db8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30456148_8bd6b617",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-29T22:12:02Z",
+      "side": 1,
+      "message": "Nit: Could just do `b.Expr(state.texture_sample_external_sym)` here.",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 47
+      },
+      "revId": "1b9ca55d09146948f293775cb13647c3f16d8db8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a26b3d_b65ffd75",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-29T22:12:02Z",
+      "side": 1,
+      "message": "übernit: It looks like all of the tests you\u0027ve added have use the external texture as the first function parameter, which means there\u0027s no test coverage for this particular loop. Would be great to have a test that has parameters both before and after the external texture to cover this.",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 13
+      },
+      "revId": "1b9ca55d09146948f293775cb13647c3f16d8db8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778a72a9_98a5bdfd",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-29T22:12:02Z",
+      "side": 1,
+      "message": "Nit: You\u0027ve already captured the arg symbol as `sym` above, so can just reuse that here (and below).",
+      "range": {
+        "startLine": 292,
+        "startChar": 39,
+        "endLine": 293,
+        "endChar": 51
+      },
+      "revId": "1b9ca55d09146948f293775cb13647c3f16d8db8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
