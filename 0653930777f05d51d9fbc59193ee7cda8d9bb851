@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b48f936_d5ac66b7",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-30T22:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94339e43_c42a2a47",
+      "range": {
+        "startLine": 36,
+        "startChar": 23,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7de61017_9d0bdbd9",
@@ -75,6 +99,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "952cbe65_ba48cfa4",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-30T22:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7de61017_9d0bdbd9",
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7d92984_4832dd7c",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-11-30T14:38:38Z",
       "side": 1,
       "message": "Can be reduced a little with:\n\n    auto\u0026 syms \u003d state.new_binding_symbols[var-\u003esymbol];\n    syms.plane_0 \u003d ctx.Clone(var-\u003esymbol);\n    syms.plane_1 \u003d b.Symbols().New(\"ext_tex_plane_1\");\n    ...",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 39
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "338f2fb1_5c8d148d",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-30T22:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7d92984_4832dd7c",
       "range": {
         "startLine": 133,
         "startChar": 4,
@@ -121,6 +187,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80abcd8d_a7337bdb",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-30T22:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27f5dcd2_84dc17f2",
+      "range": {
+        "startLine": 165,
+        "startChar": 69,
+        "endLine": 165,
+        "endChar": 70
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5c8bada_97414243",
@@ -144,6 +234,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72775d3c_d4441a2a",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-30T22:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5c8bada_97414243",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 7
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c82efe5_51b69f8e",
@@ -157,6 +271,30 @@
       "writtenOn": "2021-11-30T14:38:38Z",
       "side": 1,
       "message": "You should test that Target() is a sem::Function.\nRecently two new CallTarget classes were added: TypeConstructor and TypeConversion. While both of these calls will not allow for an external texture parameter, this will make the code more future-proof.",
+      "range": {
+        "startLine": 258,
+        "startChar": 15,
+        "endLine": 258,
+        "endChar": 25
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911426f3_f3f9dc85",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-30T22:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c82efe5_51b69f8e",
       "range": {
         "startLine": 258,
         "startChar": 15,
@@ -203,6 +341,30 @@
       "writtenOn": "2021-11-30T14:38:38Z",
       "side": 1,
       "message": "Using ctx.Replace() and ctx.InsertAfter() this can be reduced to:\n\n      // The call expression may be to a user-defined function that contains a\n      // texture_external parameter. These need to be expanded out to the\n      // multiple plane textures and the texture parameters structure.\n      for (const ast::Expression* arg : expr-\u003eargs) {\n        if (auto* id_expr \u003d arg-\u003eAs\u003cast::IdentifierExpression\u003e()) {\n          // Check if a parameter is a texture_external by trying to find\n          // it in the transform state.\n          auto it \u003d state.new_binding_symbols.find(id_expr-\u003esymbol);\n          if (it !\u003d state.new_binding_symbols.end()) {\n            auto\u0026 syms \u003d it-\u003esecond;\n            // When we find a texture_external, we must unpack it into its\n            // components.\n            ctx.Replace(id_expr, b.Expr(syms.plane_0));\n            ctx.InsertAfter(expr-\u003eargs, id_expr, b.Expr(syms.plane_1));\n            ctx.InsertAfter(expr-\u003eargs, id_expr, b.Expr(syms.params));\n          }\n        }\n      }",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 0
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7186fbaa_1894faca",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-30T22:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d2368d_eac6b19e",
       "range": {
         "startLine": 259,
         "startChar": 0,
@@ -276,6 +438,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a56c89_b5d9e751",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-30T22:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4f96331_830814c5",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 5
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "417061ad_d71f087b",
@@ -299,6 +485,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21f4cb8_e3a0e6e9",
+        "filename": "src/transform/multiplanar_external_texture.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-30T22:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "417061ad_d71f087b",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 65
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7725889_a4170942",
@@ -312,6 +522,24 @@
       "writtenOn": "2021-11-30T14:38:38Z",
       "side": 1,
       "message": "nit: unindented.",
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c0a61a_22e0e06c",
+        "filename": "src/transform/multiplanar_external_texture_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-11-30T22:49:30Z",
+      "side": 1,
+      "message": "I think everything is uniform now.",
+      "parentUuid": "a7725889_a4170942",
       "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
