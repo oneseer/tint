@@ -20,6 +20,201 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7c12d81e_a4426665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-30T14:38:38Z",
+      "side": 1,
+      "message": "Looking good. Some suggestions to reduce the code further.",
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94339e43_c42a2a47",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-30T14:38:38Z",
+      "side": 1,
+      "message": "nit: I think the \u0027_binding_sym\u0027 suffix here is unnecessary given the name of the structure, so this could just be:\n\n /// This struct stores symbols for new bindings created as a result of\n /// transforming a texture_external instance.\n struct NewBindingSymbols {\n   Symbol params;\n   Symbol plane_0;\n   Symbol plane_1;\n };",
+      "range": {
+        "startLine": 36,
+        "startChar": 23,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de61017_9d0bdbd9",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-30T14:38:38Z",
+      "side": 1,
+      "message": "I\u0027d recommend adding \u0027plane_0\u0027, even though it\u0027s the cloned symbol used to look up this structure. It keeps code symmetrical, and reduces accidental use of the pre-cloned symbol for the first plane.",
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d92984_4832dd7c",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-30T14:38:38Z",
+      "side": 1,
+      "message": "Can be reduced a little with:\n\n    auto\u0026 syms \u003d state.new_binding_symbols[var-\u003esymbol];\n    syms.plane_0 \u003d ctx.Clone(var-\u003esymbol);\n    syms.plane_1 \u003d b.Symbols().New(\"ext_tex_plane_1\");\n    ...",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 39
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f5dcd2_84dc17f2",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-30T14:38:38Z",
+      "side": 1,
+      "message": "This function is getting unruly. I\u0027d suggest splitting these if-blocks up into separate functions or methods of State.",
+      "range": {
+        "startLine": 165,
+        "startChar": 69,
+        "endLine": 165,
+        "endChar": 70
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c8bada_97414243",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-30T14:38:38Z",
+      "side": 1,
+      "message": "I\u0027d recommend replacing this with:\n\n      auto it \u003d state.new_binding_symbols.find(\n          expr-\u003eargs[0]-\u003eAs\u003cast::IdentifierExpression\u003e()-\u003esymbol);\n      if (it \u003d\u003d state.new_binding_symbols.end()) {\n        // If valid new binding locations were not provided earlier, we would\n        // have been unable to create these symbols. An error message was\n        // emitted earlier, so just return early to avoid internal compiler\n        // errors and retain a clean error message.\n        return nullptr;\n      }\n      auto\u0026 syms \u003d it-\u003esecond;\n\nThis involves fewer map lookups, and you\u0027re not going to insert zero-initialized entries into the new_binding_symbols map when the key does not exist.\n\nYou can then replace the use of \u0027plane_1_binding_sym\u0027 with \u0027syms.plane_1\u0027, etc.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 7
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c82efe5_51b69f8e",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-30T14:38:38Z",
+      "side": 1,
+      "message": "You should test that Target() is a sem::Function.\nRecently two new CallTarget classes were added: TypeConstructor and TypeConversion. While both of these calls will not allow for an external texture parameter, this will make the code more future-proof.",
+      "range": {
+        "startLine": 258,
+        "startChar": 15,
+        "endLine": 258,
+        "endChar": 25
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16bd12dd_83b250f2",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-30T14:38:38Z",
+      "side": 1,
+      "message": "Not sure I understand why you needed this condition.",
+      "range": {
+        "startLine": 276,
+        "startChar": 10,
+        "endLine": 276,
+        "endChar": 36
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d2368d_eac6b19e",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-30T14:38:38Z",
+      "side": 1,
+      "message": "Using ctx.Replace() and ctx.InsertAfter() this can be reduced to:\n\n      // The call expression may be to a user-defined function that contains a\n      // texture_external parameter. These need to be expanded out to the\n      // multiple plane textures and the texture parameters structure.\n      for (const ast::Expression* arg : expr-\u003eargs) {\n        if (auto* id_expr \u003d arg-\u003eAs\u003cast::IdentifierExpression\u003e()) {\n          // Check if a parameter is a texture_external by trying to find\n          // it in the transform state.\n          auto it \u003d state.new_binding_symbols.find(id_expr-\u003esymbol);\n          if (it !\u003d state.new_binding_symbols.end()) {\n            auto\u0026 syms \u003d it-\u003esecond;\n            // When we find a texture_external, we must unpack it into its\n            // components.\n            ctx.Replace(id_expr, b.Expr(syms.plane_0));\n            ctx.InsertAfter(expr-\u003eargs, id_expr, b.Expr(syms.plane_1));\n            ctx.InsertAfter(expr-\u003eargs, id_expr, b.Expr(syms.params));\n          }\n        }\n      }",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 0
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "de492e5b_afb8a22f",
         "filename": "src/transform/multiplanar_external_texture.cc",
         "patchSetId": 2
@@ -31,6 +226,92 @@
       "writtenOn": "2021-11-29T23:48:13Z",
       "side": 1,
       "message": "This change was for a bug found from the added test.",
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eaffa38_2501b53c",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-30T14:38:38Z",
+      "side": 1,
+      "message": "note: you were dropping decorations here.",
+      "range": {
+        "startLine": 363,
+        "startChar": 50,
+        "endLine": 364,
+        "endChar": 58
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f96331_830814c5",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-30T14:38:38Z",
+      "side": 1,
+      "message": "Using ctx.Replace() and ctx.InsertAfter() this can be reduced to:\n\n  // We must update all the texture_external parameters for user declared\n  // functions.\n  ctx.ReplaceAll([\u0026](const ast::Function* fn) -\u003e const ast::Function* {\n    for (const ast::Variable* param : fn-\u003eparams) {\n      if (::tint::Is\u003cast::ExternalTexture\u003e(param-\u003etype)) {\n        // If we find a texture_external, we must ensure the\n        // ExternalTextureParams struct exists.\n        if (!state.params_struct_sym.IsValid()) {\n          createExtTexParamsStruct(b, state);\n        }\n\n        // When a texture_external is found, we insert all components\n        // the texture_external into the parameter list. We must also place the\n        // new symbols into the transform state so they can be used when\n        // transforming function calls.\n        auto\u0026 syms \u003d state.new_binding_symbols[param-\u003esymbol];\n        syms.plane_0 \u003d ctx.Clone(param-\u003esymbol);\n        syms.plane_1 \u003d b.Symbols().New(\"ext_tex_plane_1\");\n        syms.params \u003d b.Symbols().New(\"ext_tex_params\");\n\n        auto tex2d_f32 \u003d [\u0026] {\n          return b.ty.sampled_texture(ast::TextureDimension::k2d, b.ty.f32());\n        };\n\n        ctx.Replace(param, b.Param(syms.plane_0, tex2d_f32()));\n        ctx.InsertAfter(fn-\u003eparams, param, b.Param(syms.plane_1, tex2d_f32()));\n        ctx.InsertAfter(\n            fn-\u003eparams, param,\n            b.Param(syms.params, b.ty.type_name(state.params_struct_sym)));\n      }\n    }\n\n    // Clone the function. This will use the Replace() and InsertAfter() calls\n    // above.\n    return nullptr;\n  });",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 5
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417061ad_d71f087b",
+        "filename": "src/transform/multiplanar_external_texture.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-30T14:38:38Z",
+      "side": 1,
+      "message": "nit: You can place the body of Run() into the State struct, and then these prototypes do not need to be declared in the header",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 65
+      },
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7725889_a4170942",
+        "filename": "src/transform/multiplanar_external_texture_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-11-30T14:38:38Z",
+      "side": 1,
+      "message": "nit: unindented.",
       "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
