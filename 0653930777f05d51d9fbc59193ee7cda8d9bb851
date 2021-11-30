@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cbc68ef4_f0758609",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-11-30T03:37:16Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "0653930777f05d51d9fbc59193ee7cda8d9bb851",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "de492e5b_afb8a22f",
         "filename": "src/transform/multiplanar_external_texture.cc",
         "patchSetId": 2
