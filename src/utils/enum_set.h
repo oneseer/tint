@@ -40,6 +40,16 @@ struct EnumSet {
   template <typename... VALUES>
   explicit constexpr EnumSet(VALUES... values) : set(Union(values...)) {}
 
+  /// Copy assignment operator.
+  /// @param set the set to assign to this set
+  /// @return this set so calls can be chained
+  inline EnumSet& operator=(const EnumSet& set) = default;
+
+  /// Copy assignment operator.
+  /// @param e the enum value
+  /// @return this set so calls can be chained
+  inline EnumSet& operator=(Enum e) { return *this = EnumSet{e}; }
+
   /// Adds e to this set
   /// @param e the enum value
   /// @return this set so calls can be chained
@@ -54,6 +64,40 @@ struct EnumSet {
   inline EnumSet& Remove(Enum e) {
     set &= ~Bit(e);
     return *this;
+  }
+
+  /// Adds all of s to this set
+  /// @param s the enum value
+  /// @return this set so calls can be chained
+  inline EnumSet& Add(EnumSet s) { return (*this = *this + s); }
+
+  /// Removes all of s from this set
+  /// @param s the enum value
+  /// @return this set so calls can be chained
+  inline EnumSet& Remove(EnumSet s) { return (*this = *this - s); }
+
+  /// @param s the other set
+  /// @returns the union of this set with s (this ∪ rhs)
+  inline EnumSet operator+(EnumSet s) const {
+    EnumSet out;
+    out.set = set | s.set;
+    return out;
+  }
+
+  /// @param s the other set
+  /// @returns the set of entries found in this but not in s (this \ s)
+  inline EnumSet operator-(EnumSet s) const {
+    EnumSet out;
+    out.set = set & ~s.set;
+    return out;
+  }
+
+  /// @param s the other set
+  /// @returns the intersection of this set with s (this ∩ rhs)
+  inline EnumSet operator&(EnumSet s) const {
+    EnumSet out;
+    out.set = set & s.set;
+    return out;
   }
 
   /// @param e the enum value
