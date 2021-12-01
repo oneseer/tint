@@ -1000,10 +1000,12 @@ bool Resolver::ValidateFunction(const sem::Function* func) {
     }
 
     if (decl->body) {
-      if (!decl->body->Last() ||
-          !decl->body->Last()->Is<ast::ReturnStatement>()) {
-        AddError("non-void function must end with a return statement",
-                 decl->source);
+      sem::Behaviors behaviors{sem::Behavior::kNext};
+      if (auto* last = decl->body->Last()) {
+        behaviors = Sem(decl->body->Last())->Behaviors();
+      }
+      if (behaviors.Contains(sem::Behavior::kNext)) {
+        AddError("missing return at end of function", decl->source);
         return false;
       }
     } else if (IsValidationEnabled(
@@ -1334,24 +1336,13 @@ bool Resolver::ValidateEntryPoint(const sem::Function* func) {
 }
 
 bool Resolver::ValidateStatements(const ast::StatementList& stmts) {
-  bool unreachable = false;
+  bool next_unreachable = false;
   for (auto* stmt : stmts) {
-    if (unreachable) {
+    if (next_unreachable) {
       AddError("code is unreachable", stmt->source);
       return false;
     }
-
-    auto* nested_stmt = stmt;
-    while (auto* block = nested_stmt->As<ast::BlockStatement>()) {
-      if (block->Empty()) {
-        break;
-      }
-      nested_stmt = block->statements.back();
-    }
-    if (nested_stmt->IsAnyOf<ast::ReturnStatement, ast::BreakStatement,
-                             ast::ContinueStatement, ast::DiscardStatement>()) {
-      unreachable = true;
-    }
+    next_unreachable = !Sem(stmt)->Behaviors().Contains(sem::Behavior::kNext);
   }
   return true;
 }
