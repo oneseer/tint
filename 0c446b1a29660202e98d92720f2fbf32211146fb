@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc35fa1_16f3394e",
+        "filename": "src/sem/variable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-12-01T16:17:13Z",
+      "side": 1,
+      "message": "I think this needs to explicitly initialized to nullptr (here or in the Variable constructor). Probably also worth having a test that checks that Constructor() returns nullptr for variables that don\u0027t have initializers.",
+      "revId": "0c446b1a29660202e98d92720f2fbf32211146fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
