@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9cb7937_a2692db1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-01T17:10:01Z",
+      "side": 1,
+      "message": "Thanks for finding spec bugs!",
+      "revId": "3329a388ad4bb8d89736f6c42c0de04471b21135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28552a18_4e4df448",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-01T17:10:01Z",
+      "side": 1,
+      "message": "Please add a comment saying that if {Next} is not in this list, that an error will be thrown in ValidateStatements.\nThat way the code reader can see that the  \"Next in B1\" condition from the spec is checked.",
+      "revId": "3329a388ad4bb8d89736f6c42c0de04471b21135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c1fbb6d_3940bfda",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-01T17:10:01Z",
+      "side": 1,
+      "message": "Should generate an error if continuing-\u003eBehaviors() contains any of Continue, Return, Discard.",
+      "revId": "3329a388ad4bb8d89736f6c42c0de04471b21135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf31d3a0_c059eb80",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-01T17:10:01Z",
+      "side": 1,
+      "message": "Also remove \"Next\", since the desugaring makes this a \"s1 followed by s2\" case.",
+      "revId": "3329a388ad4bb8d89736f6c42c0de04471b21135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e82fd2d_96206427",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-01T17:10:01Z",
+      "side": 1,
+      "message": "Also remove Next",
+      "revId": "3329a388ad4bb8d89736f6c42c0de04471b21135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c202c4_a3737a21",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-01T17:10:01Z",
+      "side": 1,
+      "message": "Generate an error if cont-\u003eBehaviors() contains any of Continue, Return, Discard.",
+      "revId": "3329a388ad4bb8d89736f6c42c0de04471b21135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "553db62f_de06ec00",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-01T17:10:01Z",
+      "side": 1,
+      "message": "I think there\u0027s another spec bug here.\n\nIn     \n   e1[e2]\n   \nI think we\u0027ll evaluate e1 before e2 (pending a PR by Robin for agreed-upon order of evaluation).  In that case it\u0027s a lot like statement sequence.\n\nInstead of\n    B1  union   B2\n    \nshould be\n\n   ( B1 - {Next})  union B2\n   \n\nI filed https://github.com/gpuweb/gpuweb/issues/2366",
+      "revId": "3329a388ad4bb8d89736f6c42c0de04471b21135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b2c4a2_4f5b5263",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-01T17:10:01Z",
+      "side": 1,
+      "message": "If the return expression is e, then also add e\u0027s behaviours, without Next",
+      "revId": "3329a388ad4bb8d89736f6c42c0de04471b21135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa31ae1e_caad2bb8",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-01T17:10:01Z",
+      "side": 1,
+      "message": "Good\n\nAnother variant of https://github.com/gpuweb/gpuweb/issues/2366\n\nExample:\n\n switch(1) { default: { discard } }\n \nShould have behaviour {Discard}, not {Discard,Next}",
+      "revId": "3329a388ad4bb8d89736f6c42c0de04471b21135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb9517e_ee71215f",
+        "filename": "src/resolver/resolver_behavior_test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-01T17:10:01Z",
+      "side": 1,
+      "message": "Good thanks!",
+      "revId": "3329a388ad4bb8d89736f6c42c0de04471b21135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2059c1_eae2fb81",
+        "filename": "src/resolver/resolver_validation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-01T17:10:01Z",
+      "side": 1,
+      "message": "Maybe also ICE if an expression has a behaviour other than {Next}, {Next,Discard}",
+      "revId": "3329a388ad4bb8d89736f6c42c0de04471b21135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
