@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b72540_172345ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-01T10:44:46Z",
+      "side": 1,
+      "message": "Looks great. Just have a bunch of (mostly) stylistic nits.\n\nIf you don\u0027t have time to make the edits (or would simply prefer not to!), I\u0027ll land this tomorrow.\n\nThank you again for your patience. Really impressive stuff!",
+      "revId": "2a5cc827b315e3795a1dabb8c4a63c116c4f7009",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9382307a_467c4eb2",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-01T10:44:46Z",
+      "side": 1,
+      "message": "nit: explicit not needed as you have two constructor parameters.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 10
+      },
+      "revId": "2a5cc827b315e3795a1dabb8c4a63c116c4f7009",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44369981_ea492eb2",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-01T10:44:46Z",
+      "side": 1,
+      "message": "nit: no need for the else, as the true block ends with a return.",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 14
+      },
+      "revId": "2a5cc827b315e3795a1dabb8c4a63c116c4f7009",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6458b51e_79c6d67a",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-01T10:44:46Z",
+      "side": 1,
+      "message": "nit: No need to split this into a local declaration and then assignment.\n\nCan just be:\n\n  BindingPoints bps \u003d it-\u003esecond;\n\nor\n\n  const BindingPoints\u0026 bps \u003d it-\u003esecond;",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 13
+      },
+      "revId": "2a5cc827b315e3795a1dabb8c4a63c116c4f7009",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1741255_557101fe",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-01T10:44:46Z",
+      "side": 1,
+      "message": "still needed after the check above?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 13
+      },
+      "revId": "2a5cc827b315e3795a1dabb8c4a63c116c4f7009",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac9a21b9_0f1d85ab",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-01T10:44:46Z",
+      "side": 1,
+      "message": "übernit: No need for else here as the true-block ends with a return. Removing would likely reduce line wrapping.",
+      "range": {
+        "startLine": 174,
+        "startChar": 14,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "2a5cc827b315e3795a1dabb8c4a63c116c4f7009",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
