@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "666a1efd_3db8088a",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-12-01T22:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9382307a_467c4eb2",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 10
+      },
+      "revId": "2a5cc827b315e3795a1dabb8c4a63c116c4f7009",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44369981_ea492eb2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-01T10:44:46Z",
       "side": 1,
       "message": "nit: no need for the else, as the true block ends with a return.",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 14
+      },
+      "revId": "2a5cc827b315e3795a1dabb8c4a63c116c4f7009",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8908c3b_00a19072",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-12-01T22:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44369981_ea492eb2",
       "range": {
         "startLine": 118,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94da837d_8ab2f6cb",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-12-01T22:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6458b51e_79c6d67a",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 13
+      },
+      "revId": "2a5cc827b315e3795a1dabb8c4a63c116c4f7009",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1741255_557101fe",
@@ -110,6 +182,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb36a710_77e7ceba",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-12-01T22:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1741255_557101fe",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 13
+      },
+      "revId": "2a5cc827b315e3795a1dabb8c4a63c116c4f7009",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac9a21b9_0f1d85ab",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-12-01T10:44:46Z",
       "side": 1,
       "message": "übernit: No need for else here as the true-block ends with a return. Removing would likely reduce line wrapping.",
+      "range": {
+        "startLine": 174,
+        "startChar": 14,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "2a5cc827b315e3795a1dabb8c4a63c116c4f7009",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feaad2c1_d26413b9",
+        "filename": "src/transform/multiplanar_external_texture.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-12-01T22:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac9a21b9_0f1d85ab",
       "range": {
         "startLine": 174,
         "startChar": 14,
