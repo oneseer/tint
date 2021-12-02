@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f687302c_c1229f41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-02T23:49:04Z",
+      "side": 1,
+      "message": "Only nits.",
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b947d5e_2b5db605",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-02T23:49:04Z",
+      "side": 1,
+      "message": "nit: the test name is out of date?",
+      "range": {
+        "startLine": 483,
+        "startChar": 32,
+        "endLine": 483,
+        "endChar": 42
+      },
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ae0c99_21647df8",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-02T23:49:04Z",
+      "side": 1,
+      "message": "nit: Stale comment is invalid.",
+      "range": {
+        "startLine": 486,
+        "startChar": 25,
+        "endLine": 486,
+        "endChar": 43
+      },
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5847cc0d_ff8ab5d3",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-02T23:49:04Z",
+      "side": 1,
+      "message": "nit: This is pretty interesting. I guess the AST is possible, but it should fail validation somehow. I could see this test being slightly flaky because of order of validation.",
+      "range": {
+        "startLine": 890,
+        "startChar": 12,
+        "endLine": 890,
+        "endChar": 27
+      },
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ad8ff94_923fe321",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-02T23:49:04Z",
+      "side": 1,
+      "message": "nit: similar here.",
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c155e007_6a4bd5ff",
+        "filename": "src/transform/remove_unreachable_statements_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-02T23:49:04Z",
+      "side": 1,
+      "message": "Interestingly, we can also remove this return.  :-)",
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d51566_0bc7e935",
+        "filename": "src/transform/remove_unreachable_statements_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-02T23:49:04Z",
+      "side": 1,
+      "message": "nit: these are duplicates of ConditionalDiscard, etc.",
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
