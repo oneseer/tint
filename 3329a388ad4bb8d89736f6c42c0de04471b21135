@@ -228,6 +228,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5f910b_82a4396b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-02T19:57:16Z",
+      "side": 1,
+      "message": "agreed. thanks",
+      "parentUuid": "9e8d1c99_2bad789d",
+      "revId": "3329a388ad4bb8d89736f6c42c0de04471b21135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8b2c4a2_4f5b5263",
@@ -294,6 +312,24 @@
       "side": 1,
       "message": "This is exactly tested with StmtSwitch_CondLiteral_DefaultDiscard, no?",
       "parentUuid": "aa31ae1e_caad2bb8",
+      "revId": "3329a388ad4bb8d89736f6c42c0de04471b21135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc6bf39_1a488803",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-02T19:57:16Z",
+      "side": 1,
+      "message": "Yes. I wrote this note before I saw the test. :-)",
+      "parentUuid": "bdde74f7_0d023fb0",
       "revId": "3329a388ad4bb8d89736f6c42c0de04471b21135",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
