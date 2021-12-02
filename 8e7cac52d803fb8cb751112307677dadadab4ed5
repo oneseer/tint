@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "45caa5ba_3cb8fad2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-12-02T00:46:58Z",
+      "side": 1,
+      "message": "Example build:\n\nhttps://chromium-review.googlesource.com/c/chromium/src/+/3312006/2\n\nhttps://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket/8829009812995394449/+/u/compile/raw_io.output_text_failure_summary_",
+      "revId": "8e7cac52d803fb8cb751112307677dadadab4ed5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9213c823_8b6c7281",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
