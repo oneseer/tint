@@ -16,6 +16,23 @@
       "message": "Looks like everything is resolved. Thanks for the reviews, Ben + James.",
       "revId": "20dadec0aed599c615d5fd3c6e39600806955ddc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c3806bc_402a0b59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-02T15:01:05Z",
+      "side": 1,
+      "message": "Looks great. Thank you very much for all the changes!",
+      "revId": "20dadec0aed599c615d5fd3c6e39600806955ddc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
