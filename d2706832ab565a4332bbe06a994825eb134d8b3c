@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94bc186e_ccfd966f",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-02T23:24:32Z",
+      "side": 1,
+      "message": "At first I thought this was a validation error anyway.\n\nBut I think it happen when dead code can be relaxed:\n\n fn foo() -\u003e i32 { \n    var r \u003d 0;\n    return r;\n    r \u003d 1;\n    // need something here.\n }",
+      "revId": "d2706832ab565a4332bbe06a994825eb134d8b3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "054a2dab_aebf0de2",
+        "filename": "src/writer/spirv/builder_call_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-02T23:24:32Z",
+      "side": 1,
+      "message": "This is wrong.",
+      "revId": "d2706832ab565a4332bbe06a994825eb134d8b3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b42dee7_e088e92f",
+        "filename": "src/writer/spirv/builder_switch_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-02T23:24:32Z",
+      "side": 1,
+      "message": "This is in the wrong place.",
+      "revId": "d2706832ab565a4332bbe06a994825eb134d8b3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
