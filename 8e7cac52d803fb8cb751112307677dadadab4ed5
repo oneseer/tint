@@ -33,6 +33,23 @@
       "message": "I don\u0027t know how to land reverts in Tint so here\u0027s me making an attempt.",
       "revId": "8e7cac52d803fb8cb751112307677dadadab4ed5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb2d778_7a1fa5af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-12-02T02:59:07Z",
+      "side": 1,
+      "message": "Looks like I probably can\u0027t land this as I don\u0027t have Owners-Override. Will let Ben or someone take care of it.",
+      "revId": "8e7cac52d803fb8cb751112307677dadadab4ed5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
