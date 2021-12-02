@@ -129,6 +129,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb5ff061_d962b7b9",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-12-02T20:14:03Z",
+      "side": 1,
+      "message": "Unnecessary, and I\u0027m not sure if it should be a validation error to be explicit here.",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 49
+      },
+      "revId": "a3686120a252669ffa6238375ce728b7b4e45759",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9303d19_8b314769",
         "filename": "src/transform/localize_struct_array_assignment_test.cc",
         "patchSetId": 2
