@@ -50,6 +50,23 @@
       "message": "Looks like I probably can\u0027t land this as I don\u0027t have Owners-Override. Will let Ben or someone take care of it.",
       "revId": "8e7cac52d803fb8cb751112307677dadadab4ed5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bada518c_2d1d3d38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-02T14:57:51Z",
+      "side": 1,
+      "message": "Should be fixed with: https://dawn-review.googlesource.com/c/tint/+/71600, which is currently being processed by the chromium autoroller.",
+      "revId": "8e7cac52d803fb8cb751112307677dadadab4ed5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
