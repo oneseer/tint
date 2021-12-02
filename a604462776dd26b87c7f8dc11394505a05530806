@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a610921a_8e372b40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-12-02T11:04:40Z",
+      "side": 1,
+      "message": "Should unblock the dawn-\u003echromium autoroller.",
+      "revId": "a604462776dd26b87c7f8dc11394505a05530806",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
