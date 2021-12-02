@@ -64,8 +64,8 @@ OpReturnValue %7
 OpFunctionEnd
 %10 = OpFunction %9 None %8
 %11 = OpLabel
-%12 = OpFunctionCall %2 %3 %13 %13
 OpReturn
+%12 = OpFunctionCall %2 %3 %13 %13
 OpFunctionEnd
 )");
 }
@@ -110,8 +110,8 @@ OpReturnValue %7
 OpFunctionEnd
 %10 = OpFunction %9 None %8
 %11 = OpLabel
-%12 = OpFunctionCall %2 %3 %13 %13
 OpReturn
+%12 = OpFunctionCall %2 %3 %13 %13
 OpFunctionEnd
 )");
 }

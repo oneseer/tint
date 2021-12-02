@@ -90,6 +90,7 @@ OpName %8 "a_func"
 %16 = OpConstant %3 2
 %8 = OpFunction %7 None %6
 %9 = OpLabel
+OpReturn
 %11 = OpLoad %3 %5
 OpSelectionMerge %10 None
 OpSwitch %11 %12 1 %13 2 %14
@@ -102,7 +103,6 @@ OpBranch %10
 %12 = OpLabel
 OpBranch %10
 %10 = OpLabel
-OpReturn
 OpFunctionEnd
 )");
 }
@@ -152,6 +152,7 @@ OpName %11 "a_func"
 %19 = OpConstant %3 2
 %11 = OpFunction %10 None %9
 %12 = OpLabel
+OpReturn
 %14 = OpLoad %7 %5
 OpSelectionMerge %13 None
 OpSwitch %14 %15 1 %16 2 %17
@@ -164,7 +165,6 @@ OpBranch %13
 %15 = OpLabel
 OpBranch %13
 %13 = OpLabel
-OpReturn
 OpFunctionEnd
 )");
 }
@@ -212,6 +212,7 @@ OpName %8 "a_func"
 %13 = OpConstant %3 1
 %8 = OpFunction %7 None %6
 %9 = OpLabel
+OpReturn
 %11 = OpLoad %3 %5
 OpSelectionMerge %10 None
 OpSwitch %11 %12
@@ -219,7 +220,6 @@ OpSwitch %11 %12
 OpStore %1 %13
 OpBranch %10
 %10 = OpLabel
-OpReturn
 OpFunctionEnd
 )");
 }
@@ -286,6 +286,7 @@ OpName %8 "a_func"
 %17 = OpConstant %3 3
 %8 = OpFunction %7 None %6
 %9 = OpLabel
+OpReturn
 %11 = OpLoad %3 %5
 OpSelectionMerge %10 None
 OpSwitch %11 %12 1 %13 2 %14 3 %14
@@ -299,7 +300,6 @@ OpBranch %10
 OpStore %1 %17
 OpBranch %10
 %10 = OpLabel
-OpReturn
 OpFunctionEnd
 )");
 }
@@ -367,6 +367,7 @@ OpName %8 "a_func"
 %17 = OpConstant %3 3
 %8 = OpFunction %7 None %6
 %9 = OpLabel
+OpReturn
 %11 = OpLoad %3 %5
 OpSelectionMerge %10 None
 OpSwitch %11 %12 1 %13 2 %14
@@ -380,7 +381,6 @@ OpBranch %10
 OpStore %1 %17
 OpBranch %10
 %10 = OpLabel
-OpReturn
 OpFunctionEnd
 )");
 }
@@ -433,6 +433,7 @@ OpName %8 "a_func"
 %18 = OpConstant %3 1
 %8 = OpFunction %7 None %6
 %9 = OpLabel
+OpReturn
 %11 = OpLoad %3 %5
 OpSelectionMerge %10 None
 OpSwitch %11 %12 1 %13
@@ -447,7 +448,6 @@ OpBranch %10
 %12 = OpLabel
 OpBranch %10
 %10 = OpLabel
-OpReturn
 OpFunctionEnd
 )");
 }
