@@ -69,6 +69,24 @@
       "parentUuid": "820eaae7_30d5d475",
       "revId": "9956e3177dc240f6199f686fc8f3e879b81e70c8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f47bf1e_8db8af35",
+        "filename": "src/writer/spirv/builder_if_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-12-03T17:11:55Z",
+      "side": 1,
+      "message": "Done: https://dawn-review.googlesource.com/c/tint/+/71682",
+      "parentUuid": "820eaae7_30d5d475",
+      "revId": "9956e3177dc240f6199f686fc8f3e879b81e70c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
