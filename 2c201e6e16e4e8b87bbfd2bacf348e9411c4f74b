@@ -16,6 +16,24 @@
       "message": "nit: Is this related?",
       "revId": "2c201e6e16e4e8b87bbfd2bacf348e9411c4f74b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3ff48d6_7c64bbff",
+        "filename": "test/bug/chromium/1273451.wgsl.expected.msl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-03T21:10:26Z",
+      "side": 1,
+      "message": "We don\u0027t conditionally include this based on builtin / type usages. We could, but we don\u0027t.\n\nI\u0027ve been more concerned about the \u0027using namespace metal\u0027. I think we should just be explicit with our namespacing (assuming it doesn\u0027t pull in operator overloads or something bonkers).",
+      "parentUuid": "4b761d82_49a4061d",
+      "revId": "2c201e6e16e4e8b87bbfd2bacf348e9411c4f74b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
