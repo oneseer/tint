@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3449013b_b75da93e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-12-03T22:24:40Z",
+      "side": 1,
+      "message": "If we\u0027ve established that Metal 1.2 is the minimum bar, then Dawn should probably also do this.",
+      "revId": "222cb20ca9b7380570c9b13a83562a98116aa3cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
