@@ -1131,13 +1131,16 @@ sem::Expression* Resolver::Bitcast(const ast::BitcastExpression* expr) {
   if (!ty) {
     return nullptr;
   }
-  if (ty->Is<sem::Pointer>()) {
-    AddError("cannot cast to a pointer", expr->source);
+
+  auto val = EvaluateConstantValue(expr, ty);
+  auto* sem =
+      builder_->create<sem::Expression>(expr, ty, current_statement_, val);
+
+  if (!ValidateBitcast(expr, ty)) {
     return nullptr;
   }
 
-  auto val = EvaluateConstantValue(expr, ty);
-  return builder_->create<sem::Expression>(expr, ty, current_statement_, val);
+  return sem;
 }
 
 sem::Call* Resolver::Call(const ast::CallExpression* expr) {
