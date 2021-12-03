@@ -87,6 +87,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f92ea9d9_84275e18",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-03T12:27:57Z",
+      "side": 1,
+      "message": "See the CL description.",
+      "parentUuid": "5847cc0d_ff8ab5d3",
+      "range": {
+        "startLine": 890,
+        "startChar": 12,
+        "endLine": 890,
+        "endChar": 27
+      },
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ad8ff94_923fe321",
@@ -106,6 +130,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "65bfa664_12f7531a",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-03T12:27:57Z",
+      "side": 1,
+      "message": "See the CL description.",
+      "parentUuid": "4ad8ff94_923fe321",
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c155e007_6a4bd5ff",
         "filename": "src/transform/remove_unreachable_statements_test.cc",
         "patchSetId": 5
@@ -117,6 +159,24 @@
       "writtenOn": "2021-12-02T23:49:04Z",
       "side": 1,
       "message": "Interestingly, we can also remove this return.  :-)",
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "920df364_ef83aa77",
+        "filename": "src/transform/remove_unreachable_statements_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-03T12:27:57Z",
+      "side": 1,
+      "message": "We could... but it is reachable 😊",
+      "parentUuid": "c155e007_6a4bd5ff",
       "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
