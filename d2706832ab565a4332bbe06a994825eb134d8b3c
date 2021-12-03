@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a500fc_3e5a7f0a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-03T15:34:34Z",
+      "side": 1,
+      "message": "Right.  I think this isn\u0027t exercised in the tests, from what I can see.",
+      "parentUuid": "39add394_c598054f",
+      "revId": "d2706832ab565a4332bbe06a994825eb134d8b3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "054a2dab_aebf0de2",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "4b42dee7_e088e92f",
+      "revId": "d2706832ab565a4332bbe06a994825eb134d8b3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b5a224_7b34783c",
+        "filename": "src/writer/spirv/builder_switch_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-03T15:34:34Z",
+      "side": 1,
+      "message": "Oh, it\u0027s just bunch of tests with invalid AST.  That\u0027s a relief, because I couldn\u0027t see the bug in the feature code. :-)",
+      "parentUuid": "054b281b_29da2394",
       "revId": "d2706832ab565a4332bbe06a994825eb134d8b3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb9a284_a50cd674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-03T15:34:34Z",
+      "side": 1,
+      "message": "I think this needs one more test.\n",
+      "revId": "9956e3177dc240f6199f686fc8f3e879b81e70c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f23d15d_f8b01af4",
+        "filename": "src/writer/spirv/builder_if_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-03T15:34:34Z",
+      "side": 1,
+      "message": "I\u0027d like to see this case:\n\n     if (true) { return true; } else { return true; }\n     \nThen the SPIR-V would have a merge block that has nothing in it.  But the feature code should automatically generate a return false.",
+      "revId": "9956e3177dc240f6199f686fc8f3e879b81e70c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
