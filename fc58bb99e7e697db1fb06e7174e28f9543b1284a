@@ -159,6 +159,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9983d6f6_824ed205",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-03T15:12:13Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "f92ea9d9_84275e18",
+      "range": {
+        "startLine": 890,
+        "startChar": 12,
+        "endLine": 890,
+        "endChar": 27
+      },
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ad8ff94_923fe321",
@@ -190,6 +214,24 @@
       "side": 1,
       "message": "See the CL description.",
       "parentUuid": "4ad8ff94_923fe321",
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86b2108_522574b6",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-03T15:12:13Z",
+      "side": 1,
+      "message": "\u003e See the CL description.\n\nack",
+      "parentUuid": "65bfa664_12f7531a",
       "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
