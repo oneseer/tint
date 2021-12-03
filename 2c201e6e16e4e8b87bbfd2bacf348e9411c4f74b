@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b761d82_49a4061d",
+        "filename": "test/bug/chromium/1273451.wgsl.expected.msl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-03T21:08:18Z",
+      "side": 1,
+      "message": "nit: Is this related?",
+      "revId": "2c201e6e16e4e8b87bbfd2bacf348e9411c4f74b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
