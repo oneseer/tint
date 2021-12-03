@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "962f974f_d9e65624",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-12-03T16:15:04Z",
+      "side": 1,
+      "message": "LGTM, I often want this too.",
+      "revId": "028bd002f5c173e97b6b275a6d91f95ed89a2dba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aafdda4_91368cf1",
+        "filename": "samples/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-12-03T16:15:04Z",
+      "side": 1,
+      "message": "Nit: I think you could just re-use the other `Format` enum for this (I don\u0027t think it matters that some formats are only outputs).",
+      "range": {
+        "startLine": 963,
+        "startChar": 0,
+        "endLine": 968,
+        "endChar": 4
+      },
+      "revId": "028bd002f5c173e97b6b275a6d91f95ed89a2dba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
