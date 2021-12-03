@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39add394_c598054f",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-12-03T13:04:12Z",
+      "side": 1,
+      "message": "It can happen for the following:\n\n fn f() -\u003e i32 {\n   if (true) {\n     return 1;\n   } else {\n     return 2;\n   }\n   // With the new behavior analysis, we no longer need a return here.\n   // However, the SPIR-V writer will still attempt to create a label,\n   // and so will also need to stub a return here.\n }",
+      "parentUuid": "94bc186e_ccfd966f",
+      "revId": "d2706832ab565a4332bbe06a994825eb134d8b3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "054a2dab_aebf0de2",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd48bc0_8b98bf4f",
+        "filename": "src/writer/spirv/builder_call_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-12-03T13:04:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "054a2dab_aebf0de2",
+      "revId": "d2706832ab565a4332bbe06a994825eb134d8b3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b42dee7_e088e92f",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-12-02T23:24:32Z",
       "side": 1,
       "message": "This is in the wrong place.",
+      "revId": "d2706832ab565a4332bbe06a994825eb134d8b3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "054b281b_29da2394",
+        "filename": "src/writer/spirv/builder_switch_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-12-03T13:04:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b42dee7_e088e92f",
       "revId": "d2706832ab565a4332bbe06a994825eb134d8b3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
