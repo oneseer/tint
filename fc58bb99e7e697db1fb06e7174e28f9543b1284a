@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5cc00d6_38c2696a",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-03T12:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b947d5e_2b5db605",
+      "range": {
+        "startLine": 483,
+        "startChar": 32,
+        "endLine": 483,
+        "endChar": 42
+      },
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22ae0c99_21647df8",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-02T23:49:04Z",
       "side": 1,
       "message": "nit: Stale comment is invalid.",
+      "range": {
+        "startLine": 486,
+        "startChar": 25,
+        "endLine": 486,
+        "endChar": 43
+      },
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d61edd90_379207cf",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-03T12:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22ae0c99_21647df8",
       "range": {
         "startLine": 486,
         "startChar": 25,
@@ -194,6 +242,24 @@
       "writtenOn": "2021-12-02T23:49:04Z",
       "side": 1,
       "message": "nit: these are duplicates of ConditionalDiscard, etc.",
+      "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab6d2a0_9346e788",
+        "filename": "src/transform/remove_unreachable_statements_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-03T12:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29d51566_0bc7e935",
       "revId": "fc58bb99e7e697db1fb06e7174e28f9543b1284a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
