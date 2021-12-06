@@ -575,6 +575,25 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
+    case ValidTextureOverload::kGather2dF32:
+    case ValidTextureOverload::kGather2dOffsetF32:
+    case ValidTextureOverload::kGather2dArrayF32:
+    case ValidTextureOverload::kGather2dArrayOffsetF32:
+    case ValidTextureOverload::kGatherCubeF32:
+    case ValidTextureOverload::kGatherCubeArrayF32:
+    case ValidTextureOverload::kGatherDepth2dF32:
+    case ValidTextureOverload::kGatherDepth2dOffsetF32:
+    case ValidTextureOverload::kGatherDepth2dArrayF32:
+    case ValidTextureOverload::kGatherDepth2dArrayOffsetF32:
+    case ValidTextureOverload::kGatherDepthCubeF32:
+    case ValidTextureOverload::kGatherDepthCubeArrayF32:
+    case ValidTextureOverload::kGatherCompareDepth2dF32:
+    case ValidTextureOverload::kGatherCompareDepth2dOffsetF32:
+    case ValidTextureOverload::kGatherCompareDepth2dArrayF32:
+    case ValidTextureOverload::kGatherCompareDepth2dArrayOffsetF32:
+    case ValidTextureOverload::kGatherCompareDepthCubeF32:
+    case ValidTextureOverload::kGatherCompareDepthCubeArrayF32:
+      return {R"(TODO(crbug.com/tint/1330))", "", ""};
     case ValidTextureOverload::kNumLayers2dArray:
       return {R"(
 %4 = OpTypeFloat 32
