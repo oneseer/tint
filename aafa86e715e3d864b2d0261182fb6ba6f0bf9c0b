@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5330dd59_13ecef8b",
+        "filename": "src/val/hlsl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-06T21:07:05Z",
+      "side": 1,
+      "message": "Can we match the flags here too?",
+      "revId": "aafa86e715e3d864b2d0261182fb6ba6f0bf9c0b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4db3279_fde73612",
+        "filename": "src/val/hlsl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-06T21:07:05Z",
+      "side": 1,
+      "message": "I\u0027m guessing you don\u0027t want this commented out?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 49
+      },
+      "revId": "aafa86e715e3d864b2d0261182fb6ba6f0bf9c0b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
