@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04b5feb2_0018dfc9",
+        "filename": "src/val/hlsl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-06T21:08:59Z",
+      "side": 1,
+      "message": "Yes, good call.",
+      "parentUuid": "5330dd59_13ecef8b",
+      "revId": "aafa86e715e3d864b2d0261182fb6ba6f0bf9c0b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4db3279_fde73612",
         "filename": "src/val/hlsl.cc",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2021-12-06T21:07:05Z",
       "side": 1,
       "message": "I\u0027m guessing you don\u0027t want this commented out?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 49
+      },
+      "revId": "aafa86e715e3d864b2d0261182fb6ba6f0bf9c0b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b05b0b26_7a7367cd",
+        "filename": "src/val/hlsl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-06T21:08:59Z",
+      "side": 1,
+      "message": "Yeah, oops. Was testing something.",
+      "parentUuid": "d4db3279_fde73612",
       "range": {
         "startLine": 135,
         "startChar": 0,
