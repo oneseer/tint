@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b441d46_2f16ef37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-08T20:56:25Z",
+      "side": 1,
+      "message": "Note, we\u0027ve committed end-to-end tests for GLSL, but they\u0027re not run by default.\n\nPlease can you try running: ./test/test-all.sh \u003cpath-to-tint\u003e --generate-expected --format glsl",
+      "revId": "4ae7deae22a12074dda5011f4bdffe0220cc567c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
