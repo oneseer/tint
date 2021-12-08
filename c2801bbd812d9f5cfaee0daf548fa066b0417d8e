@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7179735_f6a7637d",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-12-08T20:18:46Z",
+      "side": 0,
+      "message": "For the parser, it is no longer an error. The matrix and vector types, *in the AST*, may now omit the type. The resolver ensures that the type is provided when not used as a vector or matrix constructor.\n\nAdded more tests for the resolver.",
+      "parentUuid": "d3962b59_bca3764d",
+      "revId": "c2801bbd812d9f5cfaee0daf548fa066b0417d8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9bfd152_c9e258c7",
         "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2021-12-08T19:44:35Z",
       "side": 0,
       "message": "Should still be an error.\n\n\nPlease enable this again and change the message.",
+      "revId": "c2801bbd812d9f5cfaee0daf548fa066b0417d8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc804ed9_4a1fbc4d",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-12-08T20:18:46Z",
+      "side": 0,
+      "message": "Added more tests for the resolver.",
+      "parentUuid": "b9bfd152_c9e258c7",
       "revId": "c2801bbd812d9f5cfaee0daf548fa066b0417d8e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

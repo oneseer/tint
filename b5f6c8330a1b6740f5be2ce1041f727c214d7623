@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9cceb80_8b05b703",
+        "filename": "src/ast/matrix.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-12-08T20:18:46Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "a24ee6cf_0910dc88",
+      "revId": "b5f6c8330a1b6740f5be2ce1041f727c214d7623",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2d8f79cf_335e0e33",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-12-08T19:44:35Z",
       "side": 1,
       "message": "This case is only valid if the target type is also a matrix.\n\nE.g. this is bad, but appears to be allowed.\n\n   vec(mat2x2\u003cf32\u003e())\n   \nActually, there is no matrix constructor from another matrix anyway.\nSo this whole mat case at 1268 is invalid, I think.",
+      "revId": "b5f6c8330a1b6740f5be2ce1041f727c214d7623",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70f1b7b_408cf215",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-12-08T20:18:46Z",
+      "side": 1,
+      "message": "This is just attempting to infer the element type.\nOnce that is done, regular validation is performed on the constructor, as we do for explicitly typed constructors. So I don\u0027t  think this is invalid?",
+      "parentUuid": "540e1984_f0308cfb",
       "revId": "b5f6c8330a1b6740f5be2ce1041f727c214d7623",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
