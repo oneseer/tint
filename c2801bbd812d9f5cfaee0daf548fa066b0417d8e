@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "145f3896_8f4d2a27",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-08T20:46:34Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "a7179735_f6a7637d",
+      "revId": "c2801bbd812d9f5cfaee0daf548fa066b0417d8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9bfd152_c9e258c7",
@@ -67,6 +85,24 @@
       "side": 0,
       "message": "Added more tests for the resolver.",
       "parentUuid": "b9bfd152_c9e258c7",
+      "revId": "c2801bbd812d9f5cfaee0daf548fa066b0417d8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b639dda_c85c3f49",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-08T20:46:34Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "fc804ed9_4a1fbc4d",
       "revId": "c2801bbd812d9f5cfaee0daf548fa066b0417d8e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

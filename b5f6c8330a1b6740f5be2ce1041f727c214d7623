@@ -104,6 +104,24 @@
       "parentUuid": "540e1984_f0308cfb",
       "revId": "b5f6c8330a1b6740f5be2ce1041f727c214d7623",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56b905d_b810da0a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-08T20:46:34Z",
+      "side": 1,
+      "message": "Ok, then it\u0027s a nit that this case shouldn\u0027t occur in valid source.",
+      "parentUuid": "d70f1b7b_408cf215",
+      "revId": "b5f6c8330a1b6740f5be2ce1041f727c214d7623",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
