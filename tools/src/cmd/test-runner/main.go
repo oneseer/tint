@@ -618,7 +618,7 @@ func loadExpectedFile(path string, format outputFormat) string {
 func saveExpectedFile(path string, format outputFormat, content string) error {
 	// Don't generate expected results for certain directories that contain
 	// large corpora of tests for which the generated code is uninteresting.
-	for _, exclude := range []string{"/test/unittest/", "/test/vk-gl-cts/"} {
+	for _, exclude := range []string{"/test/unittest/"} {
 		if strings.Contains(path, filepath.FromSlash(exclude)) {
 			return nil
 		}
