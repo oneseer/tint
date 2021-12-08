@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb8a1839_3e535119",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-08T19:52:25Z",
+      "side": 1,
+      "message": "Kokoro failure was infra related. +1\u0027ing Kokoro.",
+      "revId": "0b7d225d4a8dff775ad2a74b51a35cbf5d35c507",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
