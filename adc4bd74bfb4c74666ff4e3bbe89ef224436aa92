@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d696b2e_f5e02e44",
+        "filename": "docs/origin-trial-changes.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-12-08T20:23:08Z",
+      "side": 1,
+      "message": "Will bump this to M99 release notes if this doesn\u0027t land today (which it probably won\u0027t).",
+      "revId": "adc4bd74bfb4c74666ff4e3bbe89ef224436aa92",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
