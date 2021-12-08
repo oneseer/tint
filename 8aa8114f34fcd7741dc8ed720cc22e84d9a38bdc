@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "972e7e1b_fa660057",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-08T02:03:13Z",
+      "side": 1,
+      "message": "nit: I\u0027d just replace \"case \" with \"  case \"",
+      "range": {
+        "startLine": 380,
+        "startChar": 12,
+        "endLine": 380,
+        "endChar": 40
+      },
+      "revId": "8aa8114f34fcd7741dc8ed720cc22e84d9a38bdc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aead7df4_a883f447",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-08T02:03:13Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 66
+      },
+      "revId": "8aa8114f34fcd7741dc8ed720cc22e84d9a38bdc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b77470d_f8ad034c",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-08T02:03:13Z",
+      "side": 1,
+      "message": "nit: hoist this to a var? It\u0027s used twice.",
+      "range": {
+        "startLine": 596,
+        "startChar": 12,
+        "endLine": 596,
+        "endChar": 51
+      },
+      "revId": "8aa8114f34fcd7741dc8ed720cc22e84d9a38bdc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f026087d_91da5e3e",
+        "filename": "src/writer/hlsl/generator_impl_assign_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-08T02:03:13Z",
+      "side": 1,
+      "message": "I try to avoid using WrapInFunction() if the function is to be included in the test expectation. WrapInFunction() was intended to just make the statements reachable, and doesn\u0027t make any particular guarantees about how those statements are reached. For example, we may want to change WrapInFunction() to emit a non-entrypoint function, or a different kind of stage, or to have a different function name, etc. This type of usage would mean we have to fix up a whole bunch of tests.\n\nI\u0027d recommend changing this to:\n\n  Func(\"fn\", {}, ty.void_(),\n       {\n           Decl(Var(\"lhs\", ty.i32())),\n           Decl(Var(\"rhs\", ty.i32())),\n           Assign(\"lhs\", \"rhs\"),\n       });\n\nIt\u0027s one extra line, but I think it\u0027s a bit nicer as it\u0027s all less magical.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "8aa8114f34fcd7741dc8ed720cc22e84d9a38bdc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13efd7c_1bb44761",
+        "filename": "src/writer/hlsl/generator_impl_assign_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-08T02:03:13Z",
+      "side": 1,
+      "message": "Just a heads up. HLSL and WGSL store their matrices in a transposed way:\n\nHLSL\u0027s matrices are: [type][num-rows][num-columns]\nWGSL\u0027s matrices are: mat[num-columns][num-rows]\u003c[type]\u003e\n\nIndexing a matrix in WGSL returns you a column.\nIndexing a matrix in HLSL returns you a row.\n\nTint just treats HLSL\u0027s matrices as: [type][num-columns][num-rows]. So a mat2x3\u003cf32\u003e translates to a float2x3, despite them being a transpose of each other.\nThis is all required for ensuring that matrices are stored logically the same in memory, and that indexing pulls out the same sized vector.\n\nOne consequence of all this is that, we need to swap the binary-op order of `a * b` when `a` and/or `b` are matrices (which is a transposed-multiply).\n\n-----\n\nWhy am I pointing this out? Because for someone who reads this HLSL, they might be confused by the fact the \u0027int col\u0027 is used to index a matrix, when actually it\u0027s a row.\n\nGiven that we have everything flipped elsewhere, I\u0027m not suggesting you make a change, but I wanted to make sure you\u0027re aware of all this.",
+      "range": {
+        "startLine": 126,
+        "startChar": 40,
+        "endLine": 126,
+        "endChar": 61
+      },
+      "revId": "8aa8114f34fcd7741dc8ed720cc22e84d9a38bdc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
