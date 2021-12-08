@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3962b59_bca3764d",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-08T19:44:35Z",
+      "side": 0,
+      "message": "This should still be an error.\nAll the spec change did was to add overloads to construct vectors and matrices inferring the component type.\n\nI see there is code in the generic type resolver that will error out if a vector type is resolved that doesn\u0027t have a component type.\nBut I\u0027d like to see this kind of test to check it.\n\nSo, please add this back but update the message.",
+      "revId": "c2801bbd812d9f5cfaee0daf548fa066b0417d8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9bfd152_c9e258c7",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-08T19:44:35Z",
+      "side": 0,
+      "message": "Should still be an error.\n\n\nPlease enable this again and change the message.",
+      "revId": "c2801bbd812d9f5cfaee0daf548fa066b0417d8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

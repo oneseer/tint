@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24ee6cf_0910dc88",
+        "filename": "src/ast/matrix.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-08T19:44:35Z",
+      "side": 1,
+      "message": "nit: better to say \"The type of matrix components\"\n\nAlso, \"May be null\" could be expanded to \"May be null, to indicate this matrix type will have its component type inferred from context\"",
+      "revId": "b5f6c8330a1b6740f5be2ce1041f727c214d7623",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d8f79cf_335e0e33",
+        "filename": "src/ast/vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-08T19:44:35Z",
+      "side": 1,
+      "message": "This is nicer, yeah",
+      "revId": "b5f6c8330a1b6740f5be2ce1041f727c214d7623",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540e1984_f0308cfb",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-08T19:44:35Z",
+      "side": 1,
+      "message": "This case is only valid if the target type is also a matrix.\n\nE.g. this is bad, but appears to be allowed.\n\n   vec(mat2x2\u003cf32\u003e())\n   \nActually, there is no matrix constructor from another matrix anyway.\nSo this whole mat case at 1268 is invalid, I think.",
+      "revId": "b5f6c8330a1b6740f5be2ce1041f727c214d7623",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
