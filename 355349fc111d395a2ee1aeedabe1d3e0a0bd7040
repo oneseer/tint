@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "318921c4_0cc2605f",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-09T15:38:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db36769f_1dd4bac9",
+      "range": {
+        "startLine": 665,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 0
+      },
+      "revId": "355349fc111d395a2ee1aeedabe1d3e0a0bd7040",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "016bfb54_c7d60bc2",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I\u0027m not so sure.  FileContent takes a std::string constructor.\nBut std::string(\"\\0a\"); ends up with length 0. (I tried it....)",
       "parentUuid": "016bfb54_c7d60bc2",
+      "range": {
+        "startLine": 145,
+        "startChar": 30,
+        "endLine": 145,
+        "endChar": 64
+      },
+      "revId": "355349fc111d395a2ee1aeedabe1d3e0a0bd7040",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75f5ad6_5a1a1449",
+        "filename": "src/reader/wgsl/lexer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-09T15:38:38Z",
+      "side": 1,
+      "message": "ah, okay.",
+      "parentUuid": "38be26c7_7d58c455",
       "range": {
         "startLine": 145,
         "startChar": 30,
