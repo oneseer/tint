@@ -34,6 +34,41 @@
       "parentUuid": "a7ee9af2_ee17f447",
       "revId": "c7c80c053d341ddad3d93b0d0dc1696d99a83ba3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c680e3e1_efed871e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-12-09T17:50:47Z",
+      "side": 1,
+      "message": "My mistake; it\u0027s just ComputeBoids that\u0027s broken. (CppHelloTriangle is broken, but that\u0027s unrelated to this patch.)",
+      "parentUuid": "a7ee9af2_ee17f447",
+      "revId": "c7c80c053d341ddad3d93b0d0dc1696d99a83ba3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "588a5307_75a9f51d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-12-09T17:50:47Z",
+      "side": 1,
+      "message": "\u003e What sort of % of end-to-end GLSL tests are passing?\n\u003e Really, that should be our first line of defence for breakages.\n\nDue to lack of support for combined samplers, the pass rate is pretty low, so we\u0027re not running them in Dawn yet (we\u0027re still using SPIRV-Cross). I was hoping to get combined samplers done and then switch Dawn over to Tint/GLSL.\n\nWe could switch now and suppress everything, but then we reduce coverage of the GLSL backend in Dawn signifcantly.",
+      "revId": "c7c80c053d341ddad3d93b0d0dc1696d99a83ba3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
