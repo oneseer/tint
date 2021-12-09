@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65fde3d5_6c047c51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-12-09T15:49:58Z",
+      "side": 1,
+      "message": "This may be ok, but I\u0027d like to test it against the Dawn \"ComputeBoids\" sample. IIRC, that one was problematic wrt block-decorated structs.",
+      "revId": "0b75c67cc835abc56cc1cca31d80cdca1a55e2d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
