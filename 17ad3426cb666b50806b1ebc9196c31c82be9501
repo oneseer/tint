@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d97830_fec9642f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-09T02:02:10Z",
+      "side": 1,
+      "message": "Refactored the code and improved it quite a bit since you last looked at it. PTAL again.",
+      "revId": "17ad3426cb666b50806b1ebc9196c31c82be9501",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

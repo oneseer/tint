@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4165f993_370c319a",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-09T02:02:10Z",
+      "side": 1,
+      "message": "I decided to do something similar, except I made a Impl class for the whole thing, which I prefer (more idiomatic PIMPL). I\u0027ve since added more helpers, so it definitely cleans things up!",
+      "parentUuid": "26f222fd_8493e4c3",
+      "revId": "a3686120a252669ffa6238375ce728b7b4e45759",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1352e090_5b80f533",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-12-02T20:05:52Z",
       "side": 1,
       "message": "That\u0027s the default. No need to be explicit.",
+      "range": {
+        "startLine": 64,
+        "startChar": 28,
+        "endLine": 64,
+        "endChar": 61
+      },
+      "revId": "a3686120a252669ffa6238375ce728b7b4e45759",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83dc265_d02ac3ce",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-09T02:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1352e090_5b80f533",
       "range": {
         "startLine": 64,
         "startChar": 28,
@@ -64,6 +106,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c32ae86a_b45f66b7",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-09T02:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddf3d358_c08896a2",
+      "range": {
+        "startLine": 69,
+        "startChar": 12,
+        "endLine": 69,
+        "endChar": 21
+      },
+      "revId": "a3686120a252669ffa6238375ce728b7b4e45759",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7985247_7dfbd75a",
@@ -81,6 +147,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "209fff37_2e82311a",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-09T02:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7985247_7dfbd75a",
+      "revId": "a3686120a252669ffa6238375ce728b7b4e45759",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7327203_d58101ac",
@@ -94,6 +178,30 @@
       "writtenOn": "2021-12-02T20:05:52Z",
       "side": 1,
       "message": "So any time you find yourself needing to use the same AST expression twice, this should set off alarm bells about expressions with side effects.\nGiven this input:\n\n  [[block]] struct Uniforms {\n    i : u32;\n    j : u32;\n  };\n\n  struct InnerS {\n    v : i32;\n  };\n\n  struct S1 {\n    a2 : array\u003cInnerS, 8\u003e;\n  };\n\n  struct OuterS {\n    a1 : array\u003cS1, 8\u003e;\n  };\n\n  [[group(1), binding(4)]] var\u003cuniform\u003e uniforms : Uniforms;\n\n  fn funcWithSideEffect() -\u003e i32 {\n    return 0;\n  }\n\n  [[stage(compute), workgroup_size(1)]]\n  fn main() {\n    var v : InnerS;\n    var s : OuterS;\n    s.a1[funcWithSideEffect()].a2[uniforms.j] \u003d v;\n  }\n\nYou\u0027ll currently get the following:\n\n  [[stage(compute), workgroup_size(1)]]\n  fn main() {\n    var v : InnerS;\n    var s : OuterS;\n    {\n      var\u003cfunction\u003e tint_symbol : array\u003cS1, 8u\u003e \u003d s.a1;\n      var\u003cfunction\u003e tint_symbol_1 : array\u003cInnerS, 8u\u003e \u003d tint_symbol[funcWithSideEffect()].a2;\n      tint_symbol_1[uniforms.j] \u003d v;\n      tint_symbol[funcWithSideEffect()].a2 \u003d tint_symbol_1;\n      s.a1 \u003d tint_symbol;\n    }\n  }\n  \nNote that funcWithSideEffect() is now called twice.\n\nThe easiest solution here is to take the address of the mem_access expression and place it into a let. You can then safely dereference this twice:\n\n  [[stage(compute), workgroup_size(1)]]\n  fn main() {\n    var v : InnerS;\n    var s : OuterS;\n    {\n      let tint_symbol_1 \u003d \u0026(s.a1);\n      var\u003cfunction\u003e tint_symbol_2 \u003d *(tint_symbol_1);\n      let tint_symbol \u003d \u0026(tint_symbol_2[funcWithSideEffect()].a2);\n      var\u003cfunction\u003e tint_symbol_3 \u003d *(tint_symbol);\n      tint_symbol_3[uniforms.j] \u003d v;\n      *(tint_symbol) \u003d tint_symbol_3;\n      *(tint_symbol_1) \u003d tint_symbol_2;\n    }\n  }\n  \nThis was my local change to produce this:\n\n    auto mem_access_ptr \u003d b.Symbols().New();\n    {\n      // Indexing a member access expr?\n      auto* mem_access \u003d\n          index_access-\u003eobject-\u003eAs\u003cast::MemberAccessorExpression\u003e();\n      if (!mem_access) {\n        return nullptr;\n      }\n\n      // Store the address of the member access into a let\n      insert_before_stmts.push_back(b.Decl(b.Const(\n          mem_access_ptr, nullptr, b.AddressOf(ctx.Clone(mem_access)))));\n    }\n    \nIf you go with this, please add tests for this edge case.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 56
+      },
+      "revId": "a3686120a252669ffa6238375ce728b7b4e45759",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294ad56b_1b2319f4",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-09T02:02:10Z",
+      "side": 1,
+      "message": "Thank you for this. Made all the changes and added tests.",
+      "parentUuid": "a7327203_d58101ac",
       "range": {
         "startLine": 133,
         "startChar": 0,
@@ -127,6 +235,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd4f06c_07c15d6b",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-09T02:02:10Z",
+      "side": 1,
+      "message": "Yeah, but since this isn\u0027t generated code that the user sees, I wonder if it\u0027s more useful to us to see the type in the intermediate output? Anyway, I\u0027ll make the change as it simplifies the code.",
+      "parentUuid": "292b020b_8be11cbc",
+      "range": {
+        "startLine": 149,
+        "startChar": 34,
+        "endLine": 149,
+        "endChar": 72
+      },
+      "revId": "a3686120a252669ffa6238375ce728b7b4e45759",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb5ff061_d962b7b9",
@@ -150,6 +282,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4dcfc0_4bdaa299",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-09T02:02:10Z",
+      "side": 1,
+      "message": "The spec says that for function-scoped, the storage declaration is optional: https://www.w3.org/TR/WGSL/#function-scope-variables\n\nSo we shouldn\u0027t be failing on validation. But yeah, I\u0027ll remove this. I think I got this from another transform.",
+      "parentUuid": "fb5ff061_d962b7b9",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 49
+      },
+      "revId": "a3686120a252669ffa6238375ce728b7b4e45759",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9303d19_8b314769",
@@ -163,6 +319,24 @@
       "writtenOn": "2021-12-02T20:05:52Z",
       "side": 1,
       "message": "It\u0027s good habit to start with some basic empty-module and simple no-op cases.\nFor the no-change cases, just assign expect \u003d src.",
+      "revId": "a3686120a252669ffa6238375ce728b7b4e45759",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f6e3d9_8662e323",
+        "filename": "src/transform/localize_struct_array_assignment_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-09T02:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9303d19_8b314769",
       "revId": "a3686120a252669ffa6238375ce728b7b4e45759",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
