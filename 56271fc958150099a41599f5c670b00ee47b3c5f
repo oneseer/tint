@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d095ea_e8223a3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-09T02:03:26Z",
+      "side": 1,
+      "message": "As I wrote in the commit message, I intend to fold this into the parent commit, but kept it separate for now for review purposes. I could keep it separate for now, since we don\u0027t actually validate with FXC on Kokoro yet.",
+      "revId": "56271fc958150099a41599f5c670b00ee47b3c5f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
