@@ -33,6 +33,24 @@
       "message": "Argh, because I clicked the rebase button, I\u0027m now apparently the \u0027uploader\u0027 and therefor my +2 is meaningless. You\u0027ll have to +2 this too to land!",
       "revId": "c230214ad1a798859797670234255287bb19f48f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b61cbe2_52d65b23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-09T22:34:18Z",
+      "side": 1,
+      "message": "And I was looking at a stale version of this page and just rebased it myself...",
+      "parentUuid": "f6b7c1a0_2d86b630",
+      "revId": "c230214ad1a798859797670234255287bb19f48f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
