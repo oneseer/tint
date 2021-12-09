@@ -16,6 +16,23 @@
       "message": "Addresses the first issue described at: https://github.com/google/iree/issues/7840",
       "revId": "d495c71a3e33d36b5cd415bf5fe74897083aabbf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c13ba4f_ecb9ee65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-09T15:42:21Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d495c71a3e33d36b5cd415bf5fe74897083aabbf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
