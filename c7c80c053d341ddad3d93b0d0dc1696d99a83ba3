@@ -16,6 +16,24 @@
       "message": "Yes, this actually breaks all of the Dawn samples (when Dawn patch https://dawn-review.googlesource.com/c/dawn/+/67980 is applied). I realize this is a bit of a burden to test, but is there a way we could revert this change until we figure out the problem?\n\n(Or perhaps the Dawn samples need to be updated first?)",
       "revId": "c7c80c053d341ddad3d93b0d0dc1696d99a83ba3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3895add_e557f888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-09T16:05:40Z",
+      "side": 1,
+      "message": "What sort of % of end-to-end GLSL tests are passing?\nReally, that should be our first line of defence for breakages.",
+      "parentUuid": "a7ee9af2_ee17f447",
+      "revId": "c7c80c053d341ddad3d93b0d0dc1696d99a83ba3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
