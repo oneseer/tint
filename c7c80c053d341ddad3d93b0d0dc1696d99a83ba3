@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ee9af2_ee17f447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-12-09T15:59:31Z",
+      "side": 1,
+      "message": "Yes, this actually breaks all of the Dawn samples (when Dawn patch https://dawn-review.googlesource.com/c/dawn/+/67980 is applied). I realize this is a bit of a burden to test, but is there a way we could revert this change until we figure out the problem?\n\n(Or perhaps the Dawn samples need to be updated first?)",
+      "revId": "c7c80c053d341ddad3d93b0d0dc1696d99a83ba3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
