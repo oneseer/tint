@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141fd02c_88ced819",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-09T09:26:08Z",
+      "side": 1,
+      "message": "Seemingly unrelated, and (appears) to be a no-op?",
+      "range": {
+        "startLine": 665,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 0
+      },
+      "revId": "355349fc111d395a2ee1aeedabe1d3e0a0bd7040",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016bfb54_c7d60bc2",
+        "filename": "src/reader/wgsl/lexer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-09T09:26:08Z",
+      "side": 1,
+      "message": "FYI: Could be written as:\n\n  \"// \\0 \"",
+      "range": {
+        "startLine": 145,
+        "startChar": 30,
+        "endLine": 145,
+        "endChar": 64
+      },
+      "revId": "355349fc111d395a2ee1aeedabe1d3e0a0bd7040",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
