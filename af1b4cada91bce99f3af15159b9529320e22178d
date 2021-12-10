@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b9618f_3fdcdc4e",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-10T21:37:09Z",
+      "side": 1,
+      "message": "I\u0027m sure I saw that in a style guide somewhere.  :-)",
+      "parentUuid": "830b9a6c_634f542d",
+      "range": {
+        "startLine": 399,
+        "startChar": 4,
+        "endLine": 399,
+        "endChar": 40
+      },
+      "revId": "af1b4cada91bce99f3af15159b9529320e22178d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3324a697_5d71bd35",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-10T18:08:38Z",
       "side": 1,
       "message": "nit: ditto",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 38
+      },
+      "revId": "af1b4cada91bce99f3af15159b9529320e22178d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff736de5_50231a08",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-10T21:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3324a697_5d71bd35",
       "range": {
         "startLine": 423,
         "startChar": 0,
