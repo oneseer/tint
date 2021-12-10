@@ -671,6 +671,30 @@
       },
       "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86216ac1_fbf96e3d",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T21:41:41Z",
+      "side": 1,
+      "message": "Okay, I added an UnsetTransformApplied function to the builder and am using it to usnet SimplifyPointers.",
+      "parentUuid": "7ef9fc69_971c39fa",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 45
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
