@@ -695,6 +695,30 @@
       },
       "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0afaa81b_6da88771",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T21:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86216ac1_fbf96e3d",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 45
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
