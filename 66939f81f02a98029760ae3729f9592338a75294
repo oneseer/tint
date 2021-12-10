@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "770184a6_80c8c12a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T17:22:14Z",
+      "side": 1,
+      "message": "Getting there!\n\nI think you can make this transform work without the dependency on SimplifyPointers, but I\u0027m happy to try that as a followup.",
+      "revId": "66939f81f02a98029760ae3729f9592338a75294",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f48bb60_a8e3b24c",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T17:22:14Z",
+      "side": 1,
+      "message": "nit: This test is actually redundant. Runtime sized arrays can only exist in storage buffers, and you\u0027re excluding the \u0027storage\u0027 storage class at L146",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "66939f81f02a98029760ae3729f9592338a75294",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc988f2f_592ce802",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T17:22:14Z",
+      "side": 1,
+      "message": "Please add: \n\n  if (!Requires\u003cSimplifyPointers\u003e(ctx)) {\n    return;\n  }",
+      "revId": "66939f81f02a98029760ae3729f9592338a75294",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7516726a_f78dbc32",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T17:22:14Z",
+      "side": 1,
+      "message": "nit: its",
+      "range": {
+        "startLine": 210,
+        "startChar": 69,
+        "endLine": 210,
+        "endChar": 73
+      },
+      "revId": "66939f81f02a98029760ae3729f9592338a75294",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

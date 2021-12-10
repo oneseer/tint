@@ -457,6 +457,76 @@
       },
       "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d78af3b_d87db3e1",
+        "filename": "src/transform/localize_struct_array_assignment.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T17:22:14Z",
+      "side": 1,
+      "message": "Okay, then please change the other names. I prefer consistency over idiomatic.",
+      "parentUuid": "0aa4c79e_e45d8003",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec791ec_d907d241",
+        "filename": "src/transform/localize_struct_array_assignment_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T17:22:14Z",
+      "side": 1,
+      "message": "This is an interesting case to be testing (assignment to a dereferenced pointer), which is not included in any of the positive tests. I presume it\u0027s not tested in the positive cases because you depend on the SimplifyPointers transform... in which case I\u0027m not sure why this is in the negative cases.",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 11
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5877ccd1_93389c28",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T17:22:14Z",
+      "side": 1,
+      "message": "I\u0027m a little concerned with having transformed run twice. As Requires\u003cSimplifyPointers\u003e(ctx) doesn\u0027t give you the faith that everything is pointer-free. There\u0027s also the performance concern.\n\nI wonder if for something like:\n\n  let p \u003d \u0026s.a1[getNextIndex()].a2[uniforms.j];\n\n  getNextIndex();\n  \n  if (blah) {\n    *p \u003d 100;\n  } else {\n    *p \u003d 200;\n  }\n  \nyou could transform this into:\n\n  let tint_symbol \u003d \u0026(s.a1);\n  var tint_symbol_1 \u003d *(tint_symbol);\n  let tint_symbol_2 \u003d \u0026(tint_symbol_1[getNextIndex()].a2);\n  var tint_symbol_3 \u003d *(tint_symbol_2);\n\n  getNextIndex();\n\n  if (blah) {\n    {\n      tint_symbol_3[uniforms.j] \u003d 100;\n      *(tint_symbol_2) \u003d tint_symbol_3;\n      *(tint_symbol) \u003d tint_symbol_1;\n    }\n  } else {\n    {\n      tint_symbol_3[uniforms.j] \u003d 200;\n      *(tint_symbol_2) \u003d tint_symbol_3;\n      *(tint_symbol) \u003d tint_symbol_1;\n    }\n  }\n  \n\nJust food for thought. I won\u0027t block this change given that you filed tint:1340",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 45
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
