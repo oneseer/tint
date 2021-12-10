@@ -647,6 +647,30 @@
       },
       "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef9fc69_971c39fa",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T21:12:08Z",
+      "side": 1,
+      "message": "\u003e I gave another reason in my original comment\n\nI did not understand that your original comment. What you just said here makes sense - introducing pointers does indeed invalidate the SimplifyPointers that came before. I\u0027ll see about removing it from TransformsApplied().\n\nThis brings up the bigger point about how later transforms in the pipeline are more constrained by earlier ones. Anything after SimplifyPointers must not add pointers. There are probably other examples. If this happens more often, we may need to think of a way to specify transforms that invalidate others so that they\u0027re automatically removed from the list.",
+      "parentUuid": "3aa46d4c_939424a5",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 45
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
