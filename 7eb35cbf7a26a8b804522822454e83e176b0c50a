@@ -130,6 +130,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3114a9fc_73d97a74",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T20:47:08Z",
+      "side": 1,
+      "message": "heh, that was supposed to be a note to myself to figure out whether this needed changing. I think this is better. Thanks.",
+      "parentUuid": "fe64a260_c4387144",
+      "range": {
+        "startLine": 84,
+        "startChar": 31,
+        "endLine": 84,
+        "endChar": 63
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0aae3255_a450467b",
@@ -591,6 +615,30 @@
       "side": 1,
       "message": "\u003e I\u0027m a little concerned with having transformed run twice. As Requires\u003cSimplifyPointers\u003e(ctx) doesn\u0027t give you the faith that everything is pointer-free. There\u0027s also the performance concern.\n\nYeah, hence my TODO. Having said that, I don\u0027t think there\u0027s anything wrong with running transforms more than once other than for performance reasons. If a transform makes another one easier to write - like in this case - then I think it\u0027s fine to run it again if necessary, making each transform simpler.\n\n\u003e you could transform this into: ...\n\nYes, but I\u0027d have to detect the indexing on the rhs of assignments, and replace writes through pointers. This is more complicated than the current transform, which is already complicated enough I think. Relying on SimplifyPointers to canonicalize writes to struct.array in this way makes the transform simpler.\n\nIf we see that this doesn\u0027t cover all cases, then I\u0027ll definitely revisit.\n\n\u003e Just food for thought. I won\u0027t block this change given that you filed tint:1340\n\nI appreciate that 😊",
       "parentUuid": "5877ccd1_93389c28",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 45
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa46d4c_939424a5",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T20:47:08Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t think there\u0027s anything wrong with running transforms more than once other than for performance reasons.\n\nI gave another reason in my original comment - the SimplifyPointers transform has been marked as run, but you\u0027ve re-introduced pointers back into the program. The guards that were in place to prevent ICE / UB have now gone. Maybe this transform can remove SimplfiyPointers from the ProgramBuilder::TransformsApplied() list before returning?",
+      "parentUuid": "7cc3d71e_5ae5658c",
       "range": {
         "startLine": 155,
         "startChar": 2,

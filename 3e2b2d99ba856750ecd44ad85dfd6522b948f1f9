@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0267f47_91f364c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T20:47:08Z",
+      "side": 1,
+      "message": "I think this is looking great. Thank you for all the changes.\nAdded another re-iteration about SimplifyPointers being in the applied-transformation list, yet this transform introduces new pointers.\n\nI\u0027ve added James to do a review (he\u0027s good at spotting stuff I\u0027ve become blind to). You can wait for his review, or land now and address any comments he might have later. Your call.",
+      "revId": "3e2b2d99ba856750ecd44ad85dfd6522b948f1f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
