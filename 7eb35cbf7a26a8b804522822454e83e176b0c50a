@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d46769_e3ecfe87",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T16:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0293b894_283d6a8f",
+      "range": {
+        "startLine": 55,
+        "startChar": 45,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "848e8aed_4ae5c40c",
@@ -41,6 +65,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8119149c_99d7ffbe",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T16:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "848e8aed_4ae5c40c",
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "512e79fb_b209a14a",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-12-10T15:40:16Z",
       "side": 1,
       "message": "NOTE: What about pointer derefs?",
+      "range": {
+        "startLine": 84,
+        "startChar": 31,
+        "endLine": 84,
+        "endChar": 63
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe64a260_c4387144",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T16:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "512e79fb_b209a14a",
       "range": {
         "startLine": 84,
         "startChar": 31,
@@ -110,6 +176,54 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "435be02a_4e5883f2",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T16:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52749e2f_475d9ee1",
+      "range": {
+        "startLine": 103,
+        "startChar": 19,
+        "endLine": 103,
+        "endChar": 21
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77a3924_1d941e97",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T16:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aae3255_a450467b",
+      "range": {
+        "startLine": 103,
+        "startChar": 37,
+        "endLine": 103,
+        "endChar": 44
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4397b4a7_794af62c",
@@ -123,6 +237,30 @@
       "writtenOn": "2021-12-10T15:40:16Z",
       "side": 1,
       "message": "As discussed, I think this is unnecessary.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c1b11e_fa7bf1c0",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T16:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4397b4a7_794af62c",
       "range": {
         "startLine": 105,
         "startChar": 0,
@@ -156,6 +294,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6829e55c_53fa6bb8",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T16:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ebf31d9_48320aa1",
+      "range": {
+        "startLine": 113,
+        "startChar": 27,
+        "endLine": 113,
+        "endChar": 40
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52b172b2_cb378413",
@@ -169,6 +331,30 @@
       "writtenOn": "2021-12-10T15:40:16Z",
       "side": 1,
       "message": "Internal means something different in Tint. Suggest renaming.",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 17
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e045169_333c4ca4",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T16:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52b172b2_cb378413",
       "range": {
         "startLine": 120,
         "startChar": 7,
@@ -202,6 +388,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee10e95f_6228345f",
+        "filename": "src/transform/localize_struct_array_assignment.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T16:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bd7dbc2_b3e66a94",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3a92149_8ebd3a16",
@@ -215,6 +425,30 @@
       "writtenOn": "2021-12-10T15:40:16Z",
       "side": 1,
       "message": "Ubernit: this is called \u0027State\u0027 everywhere else.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa4c79e_e45d8003",
+        "filename": "src/transform/localize_struct_array_assignment.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T16:50:14Z",
+      "side": 1,
+      "message": "This isn\u0027t the same as State everwhere else. This is really the PIMPL design pattern where \"Impl\" is the type name used. I think this pattern is probably what we should be using in other transforms instead, as it\u0027s more idiomatic.",
+      "parentUuid": "d3a92149_8ebd3a16",
       "range": {
         "startLine": 47,
         "startChar": 8,
