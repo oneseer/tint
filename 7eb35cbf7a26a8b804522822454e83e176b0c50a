@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0293b894_283d6a8f",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T15:40:16Z",
+      "side": 1,
+      "message": "Expressions cannot contain assignments. I suggest something like:\n\n /// @returns true if `expr` contains an index accessor expression to a structure member of a fixed-size array type, with compile-time unknown index value.",
+      "range": {
+        "startLine": 55,
+        "startChar": 45,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848e8aed_4ae5c40c",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T15:40:16Z",
+      "side": 1,
+      "message": "I suggest adding a link to:\n\nhttps://www.w3.org/TR/WGSL/#originating-variable-section",
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "512e79fb_b209a14a",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T15:40:16Z",
+      "side": 1,
+      "message": "NOTE: What about pointer derefs?",
+      "range": {
+        "startLine": 84,
+        "startChar": 31,
+        "endLine": 84,
+        "endChar": 63
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aae3255_a450467b",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T15:40:16Z",
+      "side": 1,
+      "message": "WGSL doesn\u0027t have l-values. Suggest:\n\nassignable \u0027reference\u0027 or \u0027pointer\u0027",
+      "range": {
+        "startLine": 103,
+        "startChar": 37,
+        "endLine": 103,
+        "endChar": 44
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52749e2f_475d9ee1",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T15:40:16Z",
+      "side": 1,
+      "message": "if the",
+      "range": {
+        "startLine": 103,
+        "startChar": 19,
+        "endLine": 103,
+        "endChar": 21
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4397b4a7_794af62c",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T15:40:16Z",
+      "side": 1,
+      "message": "As discussed, I think this is unnecessary.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebf31d9_48320aa1",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T15:40:16Z",
+      "side": 1,
+      "message": "You can\u0027t have a ref to a pointer.",
+      "range": {
+        "startLine": 113,
+        "startChar": 27,
+        "endLine": 113,
+        "endChar": 40
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b172b2_cb378413",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T15:40:16Z",
+      "side": 1,
+      "message": "Internal means something different in Tint. Suggest renaming.",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 17
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd7dbc2_b3e66a94",
+        "filename": "src/transform/localize_struct_array_assignment.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T15:40:16Z",
+      "side": 1,
+      "message": "try to stick to spec terminology:\n\n variables with \u0027private\u0027 or \u0027function\u0027 storage class",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a92149_8ebd3a16",
+        "filename": "src/transform/localize_struct_array_assignment.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-10T15:40:16Z",
+      "side": 1,
+      "message": "Ubernit: this is called \u0027State\u0027 everywhere else.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
