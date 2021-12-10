@@ -483,6 +483,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e59765_349ec414",
+        "filename": "src/transform/localize_struct_array_assignment.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T20:00:21Z",
+      "side": 1,
+      "message": "After our chat, I renamed Impl to State as I understand now that the goal is for the transform classes to be stateless - basically functions, so State is for the runtime state while excectuing the transform. I can get behind that 😊",
+      "parentUuid": "3d78af3b_d87db3e1",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "7eb35cbf7a26a8b804522822454e83e176b0c50a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cec791ec_d907d241",
