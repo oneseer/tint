@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb94adb_f467eb3e",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T19:16:51Z",
+      "side": 1,
+      "message": "Yes, in fact, I had another call to this function below that wasn\u0027t necessary. I\u0027ve removed this function and added an array check in ContainsStructArrayIndex.",
+      "parentUuid": "8f48bb60_a8e3b24c",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "66939f81f02a98029760ae3729f9592338a75294",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc988f2f_592ce802",
@@ -58,6 +82,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2319376_b018be93",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T19:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc988f2f_592ce802",
+      "revId": "66939f81f02a98029760ae3729f9592338a75294",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7516726a_f78dbc32",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-12-10T17:22:14Z",
       "side": 1,
       "message": "nit: its",
+      "range": {
+        "startLine": 210,
+        "startChar": 69,
+        "endLine": 210,
+        "endChar": 73
+      },
+      "revId": "66939f81f02a98029760ae3729f9592338a75294",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b477fafc_bd57c410",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T19:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7516726a_f78dbc32",
       "range": {
         "startLine": 210,
         "startChar": 69,
