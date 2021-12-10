@@ -104,7 +104,7 @@ call :status "Configuring build system"
 @echo on
 mkdir %BUILD_DIR%
 cd /d %BUILD_DIR%
-set COMMON_CMAKE_FLAGS=-DTINT_BUILD_DOCS=O
+set COMMON_CMAKE_FLAGS=-DTINT_BUILD_DOCS=O -DCMAKE_BUILD_TYPE=%BUILD_TYPE%
 @echo off
 
 call :status "Building tint"
@@ -113,8 +113,10 @@ rem Disable msbuild "Intermediate or Output directory cannot reside in Temporary
 set IgnoreWarnIntDirInTempDetected=true
 rem Add Python3 to path as this Kokoro image only has Python2 in it
 set PATH=C:\Python37;%PATH%
-cmake %SRC_DIR% %CMAKE_FLAGS% %COMMON_CMAKE_FLAGS% || goto :error
-cmake --build . --config %BUILD_TYPE% || goto :error
+rem To use ninja with CMake requires VC env vars
+call "C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars64.bat"
+cmake %SRC_DIR% -G "Ninja"  %CMAKE_FLAGS% %COMMON_CMAKE_FLAGS% || goto :error
+cmake --build . || goto :error
 @echo off
 
 call :status "Running tint_unittests"
