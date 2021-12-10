@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a700dc_a32a6cf5",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T03:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8e0cb95_c6b0f863",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "c15e3ca3c60008df8d581f2e622ac208a6ad086d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88efdf04_19d6325a",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-09T10:20:45Z",
       "side": 1,
       "message": "DecomposeMemoryAccess",
+      "range": {
+        "startLine": 51,
+        "startChar": 55,
+        "endLine": 51,
+        "endChar": 77
+      },
+      "revId": "c15e3ca3c60008df8d581f2e622ac208a6ad086d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d40384_79989d3b",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T03:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88efdf04_19d6325a",
       "range": {
         "startLine": 51,
         "startChar": 55,
@@ -87,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf22515_c8e0f3fe",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T03:55:45Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right, nice catch. I reworked this code quite a bit. This function is renamed to ContainsStructArrayIndex, and I\u0027ve added an IsLValueStruct(const sem::Variable*) that allows me to know that we\u0027re writing to a struct. I think the code is more readable now.",
+      "parentUuid": "738a98e1_d1cbf78d",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "c15e3ca3c60008df8d581f2e622ac208a6ad086d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbb58789_0ab3642f",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-12-09T10:20:45Z",
       "side": 1,
       "message": "assignment",
+      "range": {
+        "startLine": 88,
+        "startChar": 44,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "c15e3ca3c60008df8d581f2e622ac208a6ad086d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6411121c_36406114",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T03:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbb58789_0ab3642f",
       "range": {
         "startLine": 88,
         "startChar": 44,
@@ -133,6 +229,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d66d488_cb3441d7",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T03:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86c51b19_ebc322b4",
+      "range": {
+        "startLine": 90,
+        "startChar": 12,
+        "endLine": 90,
+        "endChar": 21
+      },
+      "revId": "c15e3ca3c60008df8d581f2e622ac208a6ad086d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1ce85ec_046aadac",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-12-09T10:20:45Z",
       "side": 1,
       "message": "Interesting. On first reading, I had assumed that TraverseExpressions() was left-to-right, *leaf-to-root*, but it\u0027s actually root-to-leaf.\nAfter some consideration, I don\u0027t think leaf vs root first makes any difference here.\nPlease can we add a comment stating that TraverseExpressions traverses left to right, and that for an assignment statement, WGSL currently requires a variable or dereferenced-let to be at the very LHS.",
+      "range": {
+        "startLine": 93,
+        "startChar": 9,
+        "endLine": 93,
+        "endChar": 28
+      },
+      "revId": "c15e3ca3c60008df8d581f2e622ac208a6ad086d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2bd065_76549b6f",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T03:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1ce85ec_046aadac",
       "range": {
         "startLine": 93,
         "startChar": 9,
@@ -179,6 +323,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d538488_1cb4bc40",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T03:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df75dd96_fc873251",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 15
+      },
+      "revId": "c15e3ca3c60008df8d581f2e622ac208a6ad086d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b54490a6_59ccc50f",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-12-09T10:20:45Z",
       "side": 1,
       "message": "Would it be simpler for this to be \"assignment to a variable in function or private storage class\"? The code complexity would certainly be reduced.",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 73
+      },
+      "revId": "c15e3ca3c60008df8d581f2e622ac208a6ad086d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad5d728b_d45454ba",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T03:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b54490a6_59ccc50f",
       "range": {
         "startLine": 104,
         "startChar": 6,
@@ -225,6 +417,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b5f5cb_88728b32",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T03:55:45Z",
+      "side": 1,
+      "message": "Yeah, the problem is that in the ReplaceAll for IndexAccessorExpression* below, At one point, I disable further processing:\n\n      // Disable further transforms when cloning\n      TINT_SCOPED_ASSIGNMENT(s.process_nested_nodes, false);\n\nBut below that point, I still need want to access the state in the current function call. If I use a pointer, I\u0027d have to copy the value of \u0027s\u0027 to a local, then use that below, which isn\u0027t that great.\n\nReally, what I would need is a way to disable transforms altogether when cloning, similar to CloneWithoutTransform, except for all nested nodes.",
+      "parentUuid": "db4fa72a_1e74fb5a",
+      "range": {
+        "startLine": 144,
+        "startChar": 8,
+        "endLine": 144,
+        "endChar": 61
+      },
+      "revId": "c15e3ca3c60008df8d581f2e622ac208a6ad086d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ada646c_f1b7fd03",
@@ -238,6 +454,30 @@
       "writtenOn": "2021-12-09T10:20:45Z",
       "side": 1,
       "message": "stmt?",
+      "range": {
+        "startLine": 199,
+        "startChar": 52,
+        "endLine": 199,
+        "endChar": 57
+      },
+      "revId": "c15e3ca3c60008df8d581f2e622ac208a6ad086d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba400ba1_236cfd4e",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T03:55:45Z",
+      "side": 1,
+      "message": "hah, that happen with a search and replace of \"state\" with \"s\" lol",
+      "parentUuid": "0ada646c_f1b7fd03",
       "range": {
         "startLine": 199,
         "startChar": 52,
@@ -271,6 +511,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c6f485_4c52c8f8",
+        "filename": "src/transform/localize_struct_array_assignment.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T03:55:45Z",
+      "side": 1,
+      "message": "Actually, I did this on purpose to help readability. This way shows the structure of the 3 operations:\n\n1. copy array to temp\n2. assign through temp\n3. copy temp back to array",
+      "parentUuid": "1e47f550_74deb187",
+      "range": {
+        "startLine": 201,
+        "startChar": 12,
+        "endLine": 201,
+        "endChar": 28
+      },
+      "revId": "c15e3ca3c60008df8d581f2e622ac208a6ad086d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29734321_a1ad1aa0",
@@ -294,6 +558,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a364275c_a2a75cf6",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T03:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29734321_a1ad1aa0",
+      "range": {
+        "startLine": 152,
+        "startChar": 10,
+        "endLine": 152,
+        "endChar": 19
+      },
+      "revId": "c15e3ca3c60008df8d581f2e622ac208a6ad086d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01a1927d_c9aa6d76",
@@ -307,6 +595,30 @@
       "writtenOn": "2021-12-09T10:20:45Z",
       "side": 1,
       "message": "So, I don\u0027t think you can rely on SimplifyPointers for your transform. Consider:\n\n  [[block]] struct Uniforms {\n    i : u32;\n  };\n\n  struct InnerS {\n    v : i32;\n  };\n\n  struct OuterS {\n    a1 : array\u003cInnerS, 8\u003e;\n  };\n\n  [[group(1), binding(4)]] var\u003cuniform\u003e uniforms : Uniforms;\n\n  fn f(p : ptr\u003cfunction, OuterS\u003e) {\n    var v : InnerS;\n    (*p).a1[uniforms.i] \u003d v;\n  }\n\n  [[stage(compute), workgroup_size(1)]]\n  fn main() {\n    var s1 : OuterS;\n    f(\u0026s1);\n  }\n  \nSimplify pointers does not remove the pointer for the \u0027p\u0027 parameter of \u0027f\u0027. The HLSL writer simply turns this into an \u0027inout\u0027. Your transform skips over this case, likely leading to another broken FXC case. Please add a test for this.",
+      "range": {
+        "startLine": 155,
+        "startChar": 14,
+        "endLine": 155,
+        "endChar": 41
+      },
+      "revId": "c15e3ca3c60008df8d581f2e622ac208a6ad086d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "152e7ce7_f0393f0d",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-10T03:55:45Z",
+      "side": 1,
+      "message": "Yep, you were right. Thankfully it was easy to fix - I just needed to modify the code that checks the originating variable to allow parameters. The way I wrote the transform, it doesn\u0027t matter whether it\u0027s a pointer or not that we\u0027re assigning through.\n\nThe case of taking a pointer to the indexed array and assigning through that is taken care of by SimplifyPointers:\n\n  let p \u003d \u0026(s1.a1[uniforms.i]);\n  *p \u003d v;\n\nFinally, I wondered if we could take such a pointer and pass it to a function that then writes to it, which SimplifyPointers would not correct, but this isn\u0027t allowed in WGSL (right now):\n\n  let p \u003d \u0026(s1.a1[uniforms.i]);\n  f(p, v);",
+      "parentUuid": "01a1927d_c9aa6d76",
       "range": {
         "startLine": 155,
         "startChar": 14,
