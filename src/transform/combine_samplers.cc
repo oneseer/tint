@@ -1,0 +1,138 @@
+// Copyright 2021 The Tint Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+#include "src/transform/combine_samplers.h"
+
+#include <string>
+#include <vector>
+
+#include "src/sem/function.h"
+#include "src/sem/statement.h"
+
+TINT_INSTANTIATE_TYPEINFO(tint::transform::CombineSamplers);
+
+namespace tint {
+namespace transform {
+
+CombineSamplers::CombineSamplers() = default;
+
+CombineSamplers::~CombineSamplers() = default;
+
+void CombineSamplers::Run(CloneContext& ctx, const DataMap&, DataMap&) {
+  auto& sem = ctx.src->Sem();
+
+  ctx.ReplaceAll([&](const ast::Function* src) -> const ast::Function* {
+    if (auto* f = sem.Get(src)) {
+      auto pairs = f->TextureSamplerPairs();
+      if (pairs.empty()) {
+        return nullptr;
+      }
+      ast::VariableList vars;
+      for (auto pair : f->TextureSamplerPairs()) {
+        int group = 0;    // FIXME
+        int binding = 0;  // FIXME
+        const sem::Variable* texture_var = pair.first;
+        const sem::Variable* sampler_var = pair.second;
+        std::string texture_name =
+            ctx.src->Symbols().NameFor(texture_var->Declaration()->symbol);
+        std::string sampler_name =
+            ctx.src->Symbols().NameFor(sampler_var->Declaration()->symbol);
+        const ast::Type* type = CreateASTTypeFor(ctx, texture_var->Type());
+        if (pair.first->Is<sem::GlobalVariable>() &&
+            pair.second->Is<sem::GlobalVariable>()) {
+          if (!global_combined_texture_samplers_[pair]) {
+            ast::DecorationList decorations{
+                ctx.dst->create<ast::GroupDecoration>(group),
+                ctx.dst->create<ast::BindingDecoration>(binding++)};
+            global_combined_texture_samplers_[pair] = ctx.dst->Global(
+                ctx.dst->Symbols().New(texture_name + sampler_name), type,
+                decorations);
+          }
+        } else {
+          const ast::Variable* var = ctx.dst->Param(
+              ctx.dst->Symbols().New(texture_name + sampler_name), type);
+          vars.push_back(var);
+          f->SetCombinedTextureSampler(pair, var);
+        }
+      }
+      for (auto* var : src->params) {
+        if (!var->type->Is<ast::Texture>() && !var->type->Is<ast::Sampler>()) {
+          vars.push_back(ctx.Clone(var));
+        }
+      }
+      return ctx.dst->create<ast::Function>(
+          ctx.Clone(src->symbol), ast::VariableList(vars),
+          ctx.Clone(src->return_type), ctx.Clone(src->body),
+          ctx.Clone(src->decorations), ctx.Clone(src->return_type_decorations));
+    }
+    return nullptr;
+  });
+
+  ctx.ReplaceAll([&](const ast::CallExpression* expr)
+                     -> const ast::Expression* {
+    if (auto* call = sem.Get(expr)) {
+      if (auto* intrinsic = call->Target()->As<sem::Intrinsic>()) {
+        const auto& signature = intrinsic->Signature();
+        int sampler_index = signature.IndexOf(sem::ParameterUsage::kSampler);
+        int texture_index = signature.IndexOf(sem::ParameterUsage::kTexture);
+        if (sampler_index != -1 && texture_index != -1) {
+          sampler_index = 0;  // STUB
+        }
+      } else if (auto* g = call->Target()->As<sem::Function>()) {
+        ast::ExpressionList args;
+        for (auto pair : g->TextureSamplerPairs()) {
+          const sem::Variable* texture_var = pair.first;
+          const sem::Variable* sampler_var = pair.second;
+          if (auto* param = texture_var->As<const sem::Parameter>()) {
+            const sem::Expression* texture = call->Arguments()[param->Index()];
+            texture_var = texture->As<sem::VariableUser>()->Variable();
+          }
+          if (auto* param = sampler_var->As<const sem::Parameter>()) {
+            const sem::Expression* sampler = call->Arguments()[param->Index()];
+            sampler_var = sampler->As<sem::VariableUser>()->Variable();
+          }
+          const ast::Variable* var;
+          sem::TextureSamplerPair new_pair(texture_var, sampler_var);
+          if (texture_var->Is<sem::GlobalVariable>() &&
+              sampler_var->Is<sem::GlobalVariable>()) {
+            var = global_combined_texture_samplers_[new_pair];
+          } else {
+            var = call->Stmt()->Function()->GetCombinedTextureSampler(new_pair);
+          }
+          auto* arg = ctx.dst->create<ast::IdentifierExpression>(var->symbol);
+          args.push_back(arg);
+        }
+        for (auto* arg : expr->args) {
+          if (!ctx.src->TypeOf(arg)->UnwrapRef()->Is<sem::Texture>() &&
+              !ctx.src->TypeOf(arg)->UnwrapRef()->Is<sem::Sampler>()) {
+            args.push_back(ctx.Clone(arg));
+          }
+        }
+        if (expr->target.name) {
+          return ctx.dst->create<ast::CallExpression>(
+              ctx.Clone(expr->target.name), args);
+        } else {
+          return ctx.dst->create<ast::CallExpression>(
+              ctx.Clone(expr->target.type), args);
+        }
+      }
+    }
+    return nullptr;
+  });
+
+  ctx.Clone();
+}
+
+}  // namespace transform
+}  // namespace tint
