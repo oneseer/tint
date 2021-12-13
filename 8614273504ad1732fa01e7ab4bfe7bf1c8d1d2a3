@@ -54,6 +54,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d86c84a_3d4d39ec",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-13T21:37:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c12a2f9b_9516b390",
+      "revId": "8614273504ad1732fa01e7ab4bfe7bf1c8d1d2a3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfb70a2f_7d8dc025",
@@ -67,6 +85,30 @@
       "writtenOn": "2021-12-13T21:34:30Z",
       "side": 1,
       "message": "isn\u0027t this non-reference and non-pointer? In which case, I suggest calling this GenerateExpressionAndMaybeLoad() or something.",
+      "range": {
+        "startLine": 463,
+        "startChar": 11,
+        "endLine": 463,
+        "endChar": 41
+      },
+      "revId": "8614273504ad1732fa01e7ab4bfe7bf1c8d1d2a3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53317765_08b322c9",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-13T21:37:57Z",
+      "side": 1,
+      "message": "I was thinking GenerateExpressionWithLoadIfNeeded()",
+      "parentUuid": "cfb70a2f_7d8dc025",
       "range": {
         "startLine": 463,
         "startChar": 11,
