@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0042292_23c83ac7",
+        "filename": "src/resolver/resolver_validation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-13T22:01:16Z",
+      "side": 1,
+      "message": "I went for the simplest solution - modified the capture from \u0026 to this and the two other lambdas it calls.",
+      "parentUuid": "ded5b1f5_305466dd",
+      "range": {
+        "startLine": 311,
+        "startChar": 53,
+        "endLine": 311,
+        "endChar": 55
+      },
+      "revId": "07922da49e5ebae639a27702f6a1e64c41ad5da9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65e50ca4_0ac195b2",
         "filename": "src/resolver/storage_class_layout_validation_test.cc",
         "patchSetId": 2
@@ -54,6 +78,24 @@
       "writtenOn": "2021-12-13T21:43:28Z",
       "side": 1,
       "message": "Appreciate the new test. Thanks!",
+      "revId": "07922da49e5ebae639a27702f6a1e64c41ad5da9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c664a0d1_e09115ef",
+        "filename": "src/resolver/storage_class_layout_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-13T22:01:16Z",
+      "side": 1,
+      "message": "😊",
+      "parentUuid": "65e50ca4_0ac195b2",
       "revId": "07922da49e5ebae639a27702f6a1e64c41ad5da9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
