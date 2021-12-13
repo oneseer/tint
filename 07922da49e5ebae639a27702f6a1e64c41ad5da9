@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d8750e_5eb7c481",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-13T21:43:28Z",
+      "side": 1,
+      "message": "+2 with a request to see if there\u0027s a way to lessen the chance of this happening again. ",
+      "revId": "07922da49e5ebae639a27702f6a1e64c41ad5da9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded5b1f5_305466dd",
+        "filename": "src/resolver/resolver_validation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-13T21:43:28Z",
+      "side": 1,
+      "message": "Yeah, two similar variables with short names seems like a really easy mistake to repeat. Could this function be split up, or variables renamed to make this less likely to happen again and improve readability?",
+      "range": {
+        "startLine": 311,
+        "startChar": 53,
+        "endLine": 311,
+        "endChar": 55
+      },
+      "revId": "07922da49e5ebae639a27702f6a1e64c41ad5da9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e50ca4_0ac195b2",
+        "filename": "src/resolver/storage_class_layout_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-13T21:43:28Z",
+      "side": 1,
+      "message": "Appreciate the new test. Thanks!",
+      "revId": "07922da49e5ebae639a27702f6a1e64c41ad5da9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
