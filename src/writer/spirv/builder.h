@@ -460,7 +460,7 @@ class Builder {
   /// Returns 0 if the expression could not be generated.
   /// @param expr the expression to be generate
   /// @returns the the ID of the expression, or loaded expression
-  uint32_t GenerateNonReferenceExpression(const ast::Expression* expr);
+  uint32_t GenerateExpressionWithLoadIfNeeded(const ast::Expression* expr);
   /// Generates an OpLoad on the given ID if it has reference type in WGSL,
   /// othewrise return the ID itself.
   /// @param type the type of the expression
