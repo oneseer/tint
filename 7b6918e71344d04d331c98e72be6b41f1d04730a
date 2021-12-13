@@ -33,6 +33,24 @@
       "message": "I\u0027m not sure I totally understand what is going on here, but it looks like this is downloading a specific release .zip (the version is pinned), whereas the below code is grabbing the whatever the latest artifact is. Are there going to be any version compatibility issues here?",
       "revId": "7b6918e71344d04d331c98e72be6b41f1d04730a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ae0e13_eab06d76",
+        "filename": "kokoro/windows/build.bat",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-13T18:22:05Z",
+      "side": 1,
+      "message": "It\u0027s possible, but sadly, this is the way to do it. We cannot specify a version of the latest artifact build as we can the release. Anyway, the only file we really need from the release is dxil.dll, which is used for signing, so it should be relatively safe. If this breaks in the future, most likely we\u0027ll need to update the release version to download.\n\nSee this issue I opened about this topic: https://github.com/microsoft/DirectXShaderCompiler/issues/4104",
+      "parentUuid": "dfab2c04_30d15e38",
+      "revId": "7b6918e71344d04d331c98e72be6b41f1d04730a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
