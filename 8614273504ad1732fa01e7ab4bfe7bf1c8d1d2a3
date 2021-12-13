@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccaf5f03_3bf2380a",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-13T20:52:23Z",
+      "side": 1,
+      "message": "Note: Many uses of GenerateLoadIfNeeded should probably be replaced by a call to this helper.  But I\u0027ll leave that to a followup.",
+      "revId": "8614273504ad1732fa01e7ab4bfe7bf1c8d1d2a3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
