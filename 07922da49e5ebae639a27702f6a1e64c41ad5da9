@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54ac8e34_d898dd6c",
+        "filename": "src/resolver/resolver_validation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-13T22:16:47Z",
+      "side": 1,
+      "message": "Nice. Now looks like this would benefit further by being a regular method.",
+      "parentUuid": "e0042292_23c83ac7",
+      "range": {
+        "startLine": 311,
+        "startChar": 53,
+        "endLine": 311,
+        "endChar": 55
+      },
+      "revId": "07922da49e5ebae639a27702f6a1e64c41ad5da9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65e50ca4_0ac195b2",
         "filename": "src/resolver/storage_class_layout_validation_test.cc",
         "patchSetId": 2
