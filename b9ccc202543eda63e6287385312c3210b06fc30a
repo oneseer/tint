@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d7ba9e_34858d46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-13T14:52:23Z",
+      "side": 1,
+      "message": "This adds about 5 minutes, which is offset by the 5 minutes savings from the ninja build parent change. I am planning to try and split out the test-all builds into their own Kokoro configs to try and improve the total time in a follow up change.",
+      "revId": "b9ccc202543eda63e6287385312c3210b06fc30a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
