@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a5ff25_613f1367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-12-13T17:23:45Z",
+      "side": 1,
+      "message": "LGTM if the version compatibility concern that I raised is a non-issue.",
+      "revId": "7b6918e71344d04d331c98e72be6b41f1d04730a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfab2c04_30d15e38",
+        "filename": "kokoro/windows/build.bat",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-12-13T17:23:45Z",
+      "side": 1,
+      "message": "I\u0027m not sure I totally understand what is going on here, but it looks like this is downloading a specific release .zip (the version is pinned), whereas the below code is grabbing the whatever the latest artifact is. Are there going to be any version compatibility issues here?",
+      "revId": "7b6918e71344d04d331c98e72be6b41f1d04730a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
