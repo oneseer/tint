@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65668fdb_d3edc085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-13T19:36:05Z",
+      "side": 1,
+      "message": "This is needed to build with Clang++ 11",
+      "revId": "6f87cd3b25ecf37eb5f596991b53503f10b15251",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
