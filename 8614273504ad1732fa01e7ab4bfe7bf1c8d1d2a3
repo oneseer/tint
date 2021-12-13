@@ -16,6 +16,47 @@
       "message": "Note: Many uses of GenerateLoadIfNeeded should probably be replaced by a call to this helper.  But I\u0027ll leave that to a followup.",
       "revId": "8614273504ad1732fa01e7ab4bfe7bf1c8d1d2a3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a28718b_f473aee7",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-13T21:15:10Z",
+      "side": 1,
+      "message": "Actually, I\u0027m wondering, wouldn\u0027t we want GenerateExpression to always perform the behaviour of this new GenerateNonReferenceExpression?",
+      "parentUuid": "ccaf5f03_3bf2380a",
+      "revId": "8614273504ad1732fa01e7ab4bfe7bf1c8d1d2a3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb0c62d_30886e55",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-13T21:15:10Z",
+      "side": 1,
+      "message": "\"it\"",
+      "range": {
+        "startLine": 464,
+        "startChar": 45,
+        "endLine": 464,
+        "endChar": 50
+      },
+      "revId": "8614273504ad1732fa01e7ab4bfe7bf1c8d1d2a3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
