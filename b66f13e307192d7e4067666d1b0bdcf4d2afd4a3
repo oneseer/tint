@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ca1b17_95dfa0e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-14T21:06:03Z",
+      "side": 1,
+      "message": "There are 8 calls left to GenerateLoadIfNeeded.\nA few seem essential:\n - in handling multi-letter swizzles\n - handling unary operator, so we can handled \u0026 and * without automatically loading\n - handling pointer actual parameters to calls/constructors\n \n\nSome can be replaced, but \n \n ",
+      "revId": "b66f13e307192d7e4067666d1b0bdcf4d2afd4a3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

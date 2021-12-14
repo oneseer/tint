@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab1f5ca_3267fb23",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-14T21:06:03Z",
+      "side": 1,
+      "message": "This rename was requested in https://dawn-review.googlesource.com/c/tint/+/72641",
+      "revId": "2d21aead7304af357cf13d70ee4838d58ce2aaa2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
