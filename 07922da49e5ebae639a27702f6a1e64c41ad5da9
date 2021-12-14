@@ -137,6 +137,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc22fe0_77530617",
+        "filename": "src/resolver/resolver_validation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-14T08:21:33Z",
+      "side": 1,
+      "message": "Better yet, you could move this to a method on sem::Struct, as I\u0027m sure there are other places we\u0027ll want to print this layout.",
+      "parentUuid": "9751cd2f_2f9ca7f6",
+      "range": {
+        "startLine": 311,
+        "startChar": 53,
+        "endLine": 311,
+        "endChar": 55
+      },
+      "revId": "07922da49e5ebae639a27702f6a1e64c41ad5da9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65e50ca4_0ac195b2",
