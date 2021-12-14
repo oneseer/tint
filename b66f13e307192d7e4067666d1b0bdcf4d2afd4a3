@@ -16,6 +16,24 @@
       "message": "There are 8 calls left to GenerateLoadIfNeeded.\nA few seem essential:\n - in handling multi-letter swizzles\n - handling unary operator, so we can handled \u0026 and * without automatically loading\n - handling pointer actual parameters to calls/constructors\n \n\nSome can be replaced, but \n \n ",
       "revId": "b66f13e307192d7e4067666d1b0bdcf4d2afd4a3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2941c6_c10b06ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-14T21:06:50Z",
+      "side": 1,
+      "message": "Sorry for the sentence fragment at the end.  I was in the middle of saying that some seemd still frivolous, and could be replaced. Then I saw how to do that (by adding the sem::Expression overload)",
+      "parentUuid": "95ca1b17_95dfa0e9",
+      "revId": "b66f13e307192d7e4067666d1b0bdcf4d2afd4a3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
