@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3165fd1b_d8b1d8e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-14T15:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3c4c4a9_040d753b",
+      "revId": "5dac6591cac1dfa8acbe948b2ba59855c3b359e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e97b0767_5b5ff3da",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a7fddb_d7d60931",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-14T15:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f81a5c63_0dc20c5b",
+      "revId": "5dac6591cac1dfa8acbe948b2ba59855c3b359e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b938f4e_38c16cb3",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-12-14T15:13:29Z",
       "side": 1,
       "message": "This lambda to handle TypeNameOf for sem types was manually inserted. In main, Resolver::TypeNameOf for AST nodes was replaced with ones for SEM nodes.",
+      "revId": "5dac6591cac1dfa8acbe948b2ba59855c3b359e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db6a7458_ab1fc78d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2423,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-14T15:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b938f4e_38c16cb3",
       "revId": "5dac6591cac1dfa8acbe948b2ba59855c3b359e5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
