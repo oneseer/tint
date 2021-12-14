@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3c4c4a9_040d753b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-14T15:14:00Z",
+      "side": 1,
+      "message": "Please remove this paragraph. It doesn\u0027t apply for this change",
+      "revId": "5dac6591cac1dfa8acbe948b2ba59855c3b359e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97b0767_5b5ff3da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-14T15:14:00Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "5dac6591cac1dfa8acbe948b2ba59855c3b359e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f81a5c63_0dc20c5b",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 1
