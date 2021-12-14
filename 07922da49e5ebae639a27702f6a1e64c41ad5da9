@@ -113,6 +113,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9751cd2f_2f9ca7f6",
+        "filename": "src/resolver/resolver_validation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-12-14T07:53:45Z",
+      "side": 1,
+      "message": "\u003e Maybe, but then I\u0027d have to hoist out those two helpers.\n\nYes.\n\n\u003e Will leave it like this for now.\n\nSorry, I should have been more explicit here. I\u0027m requesting a followup change for this.\n\n\u003e At least we can\u0027t accidentally use \u0027str\u0027 in the lambda anymore.\n\nTrue, but the fact you can just change this to explicitly capture 2 locals and \u0027this\u0027 has highlighted that there is little gain in having this a lambda, and the unnecessary lexical scoping has introduced a potentially major security vulnerability which we now need to cherry-pick to release branches. This is still a trip hazard (although now reduced). Please fix.",
+      "parentUuid": "d7aa1914_40981209",
+      "range": {
+        "startLine": 311,
+        "startChar": 53,
+        "endLine": 311,
+        "endChar": 55
+      },
+      "revId": "07922da49e5ebae639a27702f6a1e64c41ad5da9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65e50ca4_0ac195b2",
