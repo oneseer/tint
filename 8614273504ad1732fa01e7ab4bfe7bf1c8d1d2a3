@@ -191,6 +191,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a90db5f_1723caf1",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-14T15:17:37Z",
+      "side": 1,
+      "message": "Of course, no problem.",
+      "parentUuid": "d1f55a88_78812188",
+      "range": {
+        "startLine": 463,
+        "startChar": 11,
+        "endLine": 463,
+        "endChar": 41
+      },
+      "revId": "8614273504ad1732fa01e7ab4bfe7bf1c8d1d2a3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cb0c62d_30886e55",
