@@ -61,5 +61,19 @@ Constant::~Constant() = default;
 
 Constant& Constant::operator=(const Constant& rhs) = default;
 
+bool Constant::AnyZero() const {
+  for (size_t i = 0; i < Elements().size(); ++i) {
+    if (WithScalarAt(i, [&](auto&& s) {
+          if (s == static_cast<decltype(s)>(0)) {
+            return true;
+          }
+          return false;
+        })) {
+      return true;
+    }
+  }
+  return false;
+}
+
 }  // namespace sem
 }  // namespace tint
