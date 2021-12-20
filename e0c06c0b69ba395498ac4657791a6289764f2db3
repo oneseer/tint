@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48854487_a8727d20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-20T21:03:51Z",
+      "side": 1,
+      "message": "I\u0027m probably the only person who builds with clang-cl on Windows.",
+      "revId": "e0c06c0b69ba395498ac4657791a6289764f2db3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
