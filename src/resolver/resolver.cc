@@ -1412,9 +1412,23 @@ sem::Call* Resolver::IntrinsicCall(
 
   current_function_->AddDirectlyCalledIntrinsic(intrinsic);
 
-  if (IsTextureIntrinsic(intrinsic_type) &&
-      !ValidateTextureIntrinsicFunction(call)) {
-    return nullptr;
+  if (IsTextureIntrinsic(intrinsic_type)) {
+    if (!ValidateTextureIntrinsicFunction(call)) {
+      return nullptr;
+    }
+    const auto& signature = intrinsic->Signature();
+    int sampler_index = signature.IndexOf(sem::ParameterUsage::kSampler);
+    int texture_index = signature.IndexOf(sem::ParameterUsage::kTexture);
+    if (sampler_index != -1 && texture_index != -1) {
+      const sem::Expression* texture = args[texture_index];
+      const sem::Expression* sampler = args[sampler_index];
+      auto* texture_var_user = texture->As<sem::VariableUser>();
+      auto* sampler_var_user = sampler->As<sem::VariableUser>();
+      if (texture_var_user && sampler_var_user) {
+        current_function_->AddTextureSamplerPair(texture_var_user->Variable(),
+                                                 sampler_var_user->Variable());
+      }
+    }
   }
 
   if (!ValidateIntrinsicCall(call)) {
@@ -1450,6 +1464,22 @@ sem::Call* Resolver::FunctionCall(
     // We inherit any referenced variables from the callee.
     for (auto* var : target->TransitivelyReferencedGlobals()) {
       current_function_->AddTransitivelyReferencedGlobal(var);
+    }
+
+    std::vector<sem::TextureSamplerPair> texture_sample_pairs =
+        target->TextureSamplerPairs();
+    for (sem::TextureSamplerPair pair : texture_sample_pairs) {
+      const sem::Variable* texture_var = pair.first;
+      const sem::Variable* sampler_var = pair.second;
+      if (auto* param = texture_var->As<const sem::Parameter>()) {
+        const sem::Expression* texture = args[param->Index()];
+        texture_var = texture->As<sem::VariableUser>()->Variable();
+      }
+      if (auto* param = sampler_var->As<const sem::Parameter>()) {
+        const sem::Expression* sampler = args[param->Index()];
+        sampler_var = sampler->As<sem::VariableUser>()->Variable();
+      }
+      current_function_->AddTextureSamplerPair(texture_var, sampler_var);
     }
   }
 
