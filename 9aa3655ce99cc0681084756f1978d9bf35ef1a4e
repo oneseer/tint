@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d73d07_85c4fbae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-12-20T23:17:53Z",
+      "side": 1,
+      "message": "James: PTAL (or feel free to reassign). Thanks!\n",
+      "revId": "9aa3655ce99cc0681084756f1978d9bf35ef1a4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
