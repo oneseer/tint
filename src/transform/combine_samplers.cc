@@ -90,15 +90,50 @@ void CombineSamplers::Run(CloneContext& ctx, const DataMap&, DataMap&) {
   ctx.ReplaceAll([&](const ast::CallExpression* expr)
                      -> const ast::Expression* {
     if (auto* call = sem.Get(expr)) {
+      ast::ExpressionList args;
       if (auto* intrinsic = call->Target()->As<sem::Intrinsic>()) {
         const auto& signature = intrinsic->Signature();
         int sampler_index = signature.IndexOf(sem::ParameterUsage::kSampler);
         int texture_index = signature.IndexOf(sem::ParameterUsage::kTexture);
-        if (sampler_index != -1 && texture_index != -1) {
-          sampler_index = 0;  // STUB
+        TINT_ASSERT(AST, sampler_index != -1 && texture_index != -1);
+        const sem::Expression* texture = call->Arguments()[texture_index];
+        const sem::Expression* sampler = call->Arguments()[sampler_index];
+        auto* texture_var = texture->As<sem::VariableUser>()->Variable();
+        auto* sampler_var = sampler->As<sem::VariableUser>()->Variable();
+        if (!dummy_sampler_) {
+          ast::DecorationList decorations{
+              ctx.dst->create<ast::GroupDecoration>(-1),
+              ctx.dst->create<ast::BindingDecoration>(-1)};
+          const ast::Type* type = CreateASTTypeFor(ctx, sampler_var->Type());
+          dummy_sampler_ = ctx.dst->Global(
+              ctx.dst->Symbols().New("dummy_sampler"), type, decorations);
+        }
+        const ast::Variable* var;
+        sem::TextureSamplerPair new_pair(texture_var, sampler_var);
+        if (IsGlobal(new_pair)) {
+          var = global_combined_texture_samplers_[new_pair];
+        } else {
+          var = call->Stmt()->Function()->GetCombinedTextureSampler(new_pair);
+        }
+        auto* arg = ctx.dst->create<ast::IdentifierExpression>(var->symbol);
+        args.push_back(arg);
+        arg =
+            ctx.dst->create<ast::IdentifierExpression>(dummy_sampler_->symbol);
+        args.push_back(arg);
+        for (auto* arg : expr->args) {
+          if (!ctx.src->TypeOf(arg)->UnwrapRef()->Is<sem::Texture>() &&
+              !ctx.src->TypeOf(arg)->UnwrapRef()->Is<sem::Sampler>()) {
+            args.push_back(ctx.Clone(arg));
+          }
+        }
+        if (expr->target.name) {
+          return ctx.dst->create<ast::CallExpression>(
+              ctx.Clone(expr->target.name), args);
+        } else {
+          return ctx.dst->create<ast::CallExpression>(
+              ctx.Clone(expr->target.type), args);
         }
       } else if (auto* callee = call->Target()->As<sem::Function>()) {
-        ast::ExpressionList args;
         for (auto pair : callee->TextureSamplerPairs()) {
           const sem::Variable* texture_var = pair.first;
           const sem::Variable* sampler_var = pair.second;
