@@ -1178,7 +1178,9 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& out,
   switch (intrinsic->Type()) {
     case sem::IntrinsicType::kTextureSample:
     case sem::IntrinsicType::kTextureSampleBias:
-      out << "texture(";
+      out << (intrinsic->Signature().IndexOf(sem::ParameterUsage::kOffset) < 0
+                  ? "texture("
+                  : "textureOffset(");
       break;
     case sem::IntrinsicType::kTextureSampleLevel:
       out << "textureLod(";
