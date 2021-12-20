@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f136db_ab73183d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-20T22:07:20Z",
+      "side": 1,
+      "message": "ACK.",
+      "parentUuid": "e5e4e632_6839029f",
+      "revId": "5f3c0b0a2c17999bf17de5d2974bd140fe4d1f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c0b7c13_4c670054",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-12-20T21:55:14Z",
       "side": 1,
       "message": "nit: Hey, why not use std::any_of",
+      "revId": "5f3c0b0a2c17999bf17de5d2974bd140fe4d1f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4184545_f6ac11d4",
+        "filename": "src/sem/constant.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-20T22:07:20Z",
+      "side": 1,
+      "message": "I can\u0027t because WithScalarAt requires an index argument.\n\nI considered adding a ForEachScalar() function, but then I\u0027d need some kind of way to stop the loop early, which just seemed awkward. I also considered adding a IsAnyScalar() that takes a bool function, but I don\u0027t think we\u0027d get much mileage out of it. So in the end, I settled for this.",
+      "parentUuid": "4c0b7c13_4c670054",
       "revId": "5f3c0b0a2c17999bf17de5d2974bd140fe4d1f11",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "221bcae1_ade15b1f",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-20T22:07:20Z",
+      "side": 1,
+      "message": "ACK, and interesting catch.",
+      "parentUuid": "c44128be_c404d204",
+      "revId": "5f3c0b0a2c17999bf17de5d2974bd140fe4d1f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f75fa3be_98d5ec2d",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-12-20T21:55:14Z",
       "side": 1,
       "message": "nit: It\u0027s slightly amusing that trying to emit -1 will fail weirdly for unsigned output type.",
+      "revId": "5f3c0b0a2c17999bf17de5d2974bd140fe4d1f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dbec61b_04497321",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3134,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-20T22:07:20Z",
+      "side": 1,
+      "message": "That\u0027s true. We\u0027ll need to be careful with this utility function.",
+      "parentUuid": "f75fa3be_98d5ec2d",
       "revId": "5f3c0b0a2c17999bf17de5d2974bd140fe4d1f11",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
