@@ -398,6 +398,227 @@ TEST_F(ResolverAssignmentValidationTest, AssignToPhony_Pass) {
   EXPECT_TRUE(r()->Resolve()) << r()->error();
 }
 
+TEST_F(ResolverAssignmentValidationTest, Compound_CompatibleTypes) {
+  // var a : i32 = 2;
+  // a += 2
+  auto* var = Var("a", ty.i32(), ast::StorageClass::kNone, Expr(2));
+  WrapInFunction(var,
+                 CompoundAssign(Source{{12, 34}}, "a", 2, ast::BinaryOp::kAdd));
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(ResolverAssignmentValidationTest, Compound_CompatibleTypesThroughAlias) {
+  // alias myint = i32;
+  // var a : myint = 2;
+  // a += 2
+  auto* myint = Alias("myint", ty.i32());
+  auto* var = Var("a", ty.Of(myint), ast::StorageClass::kNone, Expr(2));
+  WrapInFunction(var,
+                 CompoundAssign(Source{{12, 34}}, "a", 2, ast::BinaryOp::kAdd));
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(ResolverAssignmentValidationTest,
+       Compound_CompatibleTypesAssignThroughPointer) {
+  // var a : i32;
+  // let b : ptr<function,i32> = &a;
+  // *b += 2;
+  const auto func = ast::StorageClass::kFunction;
+  auto* var_a = Var("a", ty.i32(), func, Expr(2));
+  auto* var_b = Const("b", ty.pointer<int>(func), AddressOf(Expr("a")));
+  WrapInFunction(
+      var_a, var_b,
+      CompoundAssign(Source{{12, 34}}, Deref("b"), 2, ast::BinaryOp::kAdd));
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(ResolverAssignmentValidationTest, Compound_IncompatibleTypes) {
+  // {
+  //   var a : i32 = 2;
+  //   a += 2.3;
+  // }
+
+  auto* var = Var("a", ty.i32(), ast::StorageClass::kNone, Expr(2));
+
+  auto* assign =
+      CompoundAssign(Source{{12, 34}}, "a", 2.3f, ast::BinaryOp::kAdd);
+  WrapInFunction(var, assign);
+
+  ASSERT_FALSE(r()->Resolve());
+
+  EXPECT_EQ(r()->error(),
+            "12:34 error: Compound assignment operand types are invalid for "
+            "this operation: i32 add f32");
+}
+
+TEST_F(ResolverAssignmentValidationTest, Compound_IncompatibleOp) {
+  // {
+  //   var a : f32 = 1.0;
+  //   a |= 2.0;
+  // }
+
+  auto* var = Var("a", ty.f32(), ast::StorageClass::kNone, Expr(1.f));
+
+  auto* assign =
+      CompoundAssign(Source{{12, 34}}, "a", 2.0f, ast::BinaryOp::kOr);
+  WrapInFunction(var, assign);
+
+  ASSERT_FALSE(r()->Resolve());
+
+  EXPECT_EQ(r()->error(),
+            "12:34 error: Compound assignment operand types are invalid for "
+            "this operation: f32 or f32");
+}
+
+TEST_F(ResolverAssignmentValidationTest, Compound_VectorScalar_Pass) {
+  // {
+  //   var a : vec4<f32>;
+  //   a += 1.0;
+  // }
+
+  auto* var = Var("a", ty.vec4<f32>(), ast::StorageClass::kNone);
+
+  auto* assign =
+      CompoundAssign(Source{{12, 34}}, "a", 1.f, ast::BinaryOp::kAdd);
+  WrapInFunction(var, assign);
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(ResolverAssignmentValidationTest, Compound_ScalarVector_Fail) {
+  // {
+  //   var a : f32;
+  //   a += vec4<f32>();
+  // }
+
+  auto* var = Var("a", ty.f32(), ast::StorageClass::kNone);
+
+  auto* assign =
+      CompoundAssign(Source{{12, 34}}, "a", vec4<f32>(), ast::BinaryOp::kAdd);
+  WrapInFunction(var, assign);
+
+  ASSERT_FALSE(r()->Resolve());
+
+  EXPECT_EQ(r()->error(), "12:34 error: cannot assign 'vec4<f32>' to 'f32'");
+}
+
+TEST_F(ResolverAssignmentValidationTest, Compound_MatrixScalar_Pass) {
+  // {
+  //   var a : mat4x4<f32>;
+  //   a *= 2.0;
+  // }
+
+  auto* var = Var("a", ty.mat4x4<f32>(), ast::StorageClass::kNone);
+
+  auto* assign =
+      CompoundAssign(Source{{12, 34}}, "a", 2.f, ast::BinaryOp::kMultiply);
+  WrapInFunction(var, assign);
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(ResolverAssignmentValidationTest, Compound_ScalarMatrix_Fail) {
+  // {
+  //   var a : f32;
+  //   a *= mat4x4();
+  // }
+
+  auto* var = Var("a", ty.f32(), ast::StorageClass::kNone);
+
+  auto* assign = CompoundAssign(Source{{12, 34}}, "a", mat4x4<f32>(),
+                                ast::BinaryOp::kMultiply);
+  WrapInFunction(var, assign);
+
+  ASSERT_FALSE(r()->Resolve());
+
+  EXPECT_EQ(r()->error(), "12:34 error: cannot assign 'mat4x4<f32>' to 'f32'");
+}
+
+TEST_F(ResolverAssignmentValidationTest, Compound_VectorMatrix_Pass) {
+  // {
+  //   var a : vec4<f32>;
+  //   a *= mat4x4();
+  // }
+
+  auto* var = Var("a", ty.vec4<f32>(), ast::StorageClass::kNone);
+
+  auto* assign = CompoundAssign(Source{{12, 34}}, "a", mat4x4<f32>(),
+                                ast::BinaryOp::kMultiply);
+  WrapInFunction(var, assign);
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(ResolverAssignmentValidationTest, Compound_VectorMatrix_ColumnMismatch) {
+  // {
+  //   var a : vec4<f32>;
+  //   a *= mat4x2();
+  // }
+
+  auto* var = Var("a", ty.vec4<f32>(), ast::StorageClass::kNone);
+
+  auto* assign = CompoundAssign(Source{{12, 34}}, "a", mat4x2<f32>(),
+                                ast::BinaryOp::kMultiply);
+  WrapInFunction(var, assign);
+
+  ASSERT_FALSE(r()->Resolve());
+
+  EXPECT_EQ(r()->error(),
+            "12:34 error: Compound assignment operand types are invalid for "
+            "this operation: vec4<f32> multiply mat4x2<f32>");
+}
+
+TEST_F(ResolverAssignmentValidationTest, Compound_VectorMatrix_ResultMismatch) {
+  // {
+  //   var a : vec4<f32>;
+  //   a *= mat2x4();
+  // }
+
+  auto* var = Var("a", ty.vec4<f32>(), ast::StorageClass::kNone);
+
+  auto* assign = CompoundAssign(Source{{12, 34}}, "a", mat2x4<f32>(),
+                                ast::BinaryOp::kMultiply);
+  WrapInFunction(var, assign);
+
+  ASSERT_FALSE(r()->Resolve());
+
+  EXPECT_EQ(r()->error(),
+            "12:34 error: cannot assign 'vec2<f32>' to 'vec4<f32>'");
+}
+
+TEST_F(ResolverAssignmentValidationTest, Compound_MatrixVector_Fail) {
+  // {
+  //   var a : mat4x4<f32>;
+  //   a *= vec4();
+  // }
+
+  auto* var = Var("a", ty.mat4x4<f32>(), ast::StorageClass::kNone);
+
+  auto* assign = CompoundAssign(Source{{12, 34}}, "a", vec4<f32>(),
+                                ast::BinaryOp::kMultiply);
+  WrapInFunction(var, assign);
+
+  ASSERT_FALSE(r()->Resolve());
+
+  EXPECT_EQ(r()->error(),
+            "12:34 error: cannot assign 'vec4<f32>' to 'mat4x4<f32>'");
+}
+
+TEST_F(ResolverAssignmentValidationTest, Compound_Phony) {
+  // {
+  //   _ += 1;
+  // }
+  WrapInFunction(
+      CompoundAssign(Source{{56, 78}}, Phony(), 1, ast::BinaryOp::kAdd));
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "56:78 error: Compound assignment operand types are invalid for "
+            "this operation: void add i32");
+}
+
 }  // namespace
 }  // namespace resolver
 }  // namespace tint

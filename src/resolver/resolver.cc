@@ -2540,7 +2540,23 @@ sem::Statement* Resolver::AssignmentStatement(
       behaviors.Add(lhs->Behaviors());
     }
 
-    return ValidateAssignment(stmt);
+    if (stmt->IsCompound()) {
+      auto* lhs_ty = lhs->Type()->UnwrapRef();
+      auto* rhs_ty = rhs->Type()->UnwrapRef();
+      auto* ty = BinaryOpType(lhs_ty, rhs_ty, stmt->op);
+      if (!ty) {
+        AddError(
+            "Compound assignment operand types are invalid for this "
+            "operation: " +
+                TypeNameOf(lhs_ty) + " " + FriendlyName(stmt->op) + " " +
+                TypeNameOf(rhs_ty),
+            stmt->source);
+        return false;
+      }
+      return ValidateAssignment(stmt, ty);
+    } else {
+      return ValidateAssignment(stmt, TypeOf(stmt->rhs));
+    }
   });
 }
 

@@ -2088,7 +2088,7 @@ class ProgramBuilder {
             std::forward<ELSE_STATEMENTS>(elseStatements)...});
   }
 
-  /// Creates a ast::AssignmentStatement with input lhs and rhs expressions
+  /// Creates an ast::AssignmentStatement with input lhs and rhs expressions.
   /// @param source the source information
   /// @param lhs the left hand side expression initializer
   /// @param rhs the right hand side expression initializer
@@ -2102,7 +2102,7 @@ class ProgramBuilder {
         Expr(std::forward<RhsExpressionInit>(rhs)));
   }
 
-  /// Creates a ast::AssignmentStatement with input lhs and rhs expressions
+  /// Creates an ast::AssignmentStatement with input lhs and rhs expressions.
   /// @param lhs the left hand side expression initializer
   /// @param rhs the right hand side expression initializer
   /// @returns the assignment statement pointer
@@ -2112,6 +2112,38 @@ class ProgramBuilder {
     return create<ast::AssignmentStatement>(
         Expr(std::forward<LhsExpressionInit>(lhs)),
         Expr(std::forward<RhsExpressionInit>(rhs)));
+  }
+
+  /// Creates an ast::AssignmentStatement with input lhs and rhs expressions,
+  /// and a binary operator.
+  /// @param source the source information
+  /// @param lhs the left hand side expression initializer
+  /// @param rhs the right hand side expression initializer
+  /// @param op the binary operator for compound assignment
+  /// @returns the assignment statement pointer
+  template <typename LhsExpressionInit, typename RhsExpressionInit>
+  const ast::AssignmentStatement* CompoundAssign(const Source& source,
+                                                 LhsExpressionInit&& lhs,
+                                                 RhsExpressionInit&& rhs,
+                                                 ast::BinaryOp op) {
+    return create<ast::AssignmentStatement>(
+        source, Expr(std::forward<LhsExpressionInit>(lhs)),
+        Expr(std::forward<RhsExpressionInit>(rhs)), op);
+  }
+
+  /// Creates an ast::AssignmentStatement with input lhs and rhs expressions,
+  /// and a binary operator.
+  /// @param lhs the left hand side expression initializer
+  /// @param rhs the right hand side expression initializer
+  /// @param op the binary operator for compound assignment
+  /// @returns the assignment statement pointer
+  template <typename LhsExpressionInit, typename RhsExpressionInit>
+  const ast::AssignmentStatement* CompoundAssign(LhsExpressionInit&& lhs,
+                                                 RhsExpressionInit&& rhs,
+                                                 ast::BinaryOp op) {
+    return create<ast::AssignmentStatement>(
+        Expr(std::forward<LhsExpressionInit>(lhs)),
+        Expr(std::forward<RhsExpressionInit>(rhs)), op);
   }
 
   /// Creates a ast::LoopStatement with input body and optional continuing
