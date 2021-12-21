@@ -1,10 +1,35 @@
-SKIP: FAILED
-
-../../src/writer/spirv/builder.cc:401 internal compiler error: unimplemented compound assignment
-
-********************************************************************
-*  The tint shader compiler has encountered an unexpected error.   *
-*                                                                  *
-*  Please help us fix this issue by submitting a bug report at     *
-*  crbug.com/tint with the source program that triggered the bug.  *
-********************************************************************
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 0
+; Bound: 18
+; Schema: 0
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %unused_entry_point "unused_entry_point"
+               OpExecutionMode %unused_entry_point LocalSize 1 1 1
+               OpName %unused_entry_point "unused_entry_point"
+               OpName %foo "foo"
+               OpName %x "x"
+       %void = OpTypeVoid
+          %1 = OpTypeFunction %void
+        %int = OpTypeInt 32 1
+      %v4int = OpTypeVector %int 4
+     %int_10 = OpConstant %int 10
+         %10 = OpConstantComposite %v4int %int_10 %int_10 %int_10 %int_10
+%_ptr_Function_v4int = OpTypePointer Function %v4int
+         %13 = OpConstantNull %v4int
+      %int_2 = OpConstant %int 2
+         %15 = OpConstantComposite %v4int %int_2 %int_2 %int_2 %int_2
+%unused_entry_point = OpFunction %void None %1
+          %4 = OpLabel
+               OpReturn
+               OpFunctionEnd
+        %foo = OpFunction %void None %1
+          %6 = OpLabel
+          %x = OpVariable %_ptr_Function_v4int Function %13
+               OpStore %x %10
+         %16 = OpLoad %v4int %x
+         %17 = OpBitwiseOr %v4int %16 %15
+               OpStore %x %17
+               OpReturn
+               OpFunctionEnd
