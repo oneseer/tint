@@ -396,11 +396,18 @@ bool Builder::GenerateAssignStatement(const ast::AssignmentStatement* assign) {
       return false;
     }
 
-    // TODO(crbug.com/tint/1325): Implement this.
     if (assign->op != ast::BinaryOp::kNone) {
-      TINT_ICE(Writer, builder_.Diagnostics())
-          << "unimplemented compound assignment";
-      return false;
+      // Load the value of the LHS.
+      auto tmp_id = GenerateLoadIfNeeded(TypeOf(assign->lhs), lhs_id);
+
+      // Perform the binary operator.
+      auto* lhs_type = TypeOf(assign->lhs)->UnwrapRef();
+      auto* rhs_type = TypeOf(assign->rhs)->UnwrapRef();
+      rhs_id = GenerateBinaryOp(assign->op, lhs_type, lhs_type, rhs_type,
+                                tmp_id, rhs_id);
+      if (rhs_id == 0) {
+        return false;
+      }
     }
 
     return GenerateStore(lhs_id, rhs_id);
@@ -1963,22 +1970,29 @@ uint32_t Builder::GenerateBinaryExpression(const ast::BinaryExpression* expr) {
     return 0;
   }
 
+  auto* lhs_type = TypeOf(expr->lhs)->UnwrapRef();
+  auto* rhs_type = TypeOf(expr->rhs)->UnwrapRef();
+  return GenerateBinaryOp(expr->op, TypeOf(expr), lhs_type, rhs_type, lhs_id,
+                          rhs_id);
+}
+
+uint32_t Builder::GenerateBinaryOp(const ast::BinaryOp binop,
+                                   const sem::Type* result_type,
+                                   const sem::Type* lhs_type,
+                                   const sem::Type* rhs_type,
+                                   uint32_t lhs_id,
+                                   uint32_t rhs_id) {
   auto result = result_op();
   auto result_id = result.to_i();
 
-  auto type_id = GenerateTypeIfNeeded(TypeOf(expr));
+  auto type_id = GenerateTypeIfNeeded(result_type);
   if (type_id == 0) {
     return 0;
   }
 
-  // Handle int and float and the vectors of those types. Other types
-  // should have been rejected by validation.
-  auto* lhs_type = TypeOf(expr->lhs)->UnwrapRef();
-  auto* rhs_type = TypeOf(expr->rhs)->UnwrapRef();
-
   // Handle matrix-matrix addition and subtraction
-  if ((expr->IsAdd() || expr->IsSubtract()) && lhs_type->is_float_matrix() &&
-      rhs_type->is_float_matrix()) {
+  if ((binop == ast::BinaryOp::kAdd || binop == ast::BinaryOp::kSubtract) &&
+      lhs_type->is_float_matrix() && rhs_type->is_float_matrix()) {
     auto* lhs_mat = lhs_type->As<sem::Matrix>();
     auto* rhs_mat = rhs_type->As<sem::Matrix>();
 
@@ -1991,17 +2005,17 @@ uint32_t Builder::GenerateBinaryExpression(const ast::BinaryExpression* expr) {
 
     return GenerateMatrixAddOrSub(
         lhs_id, rhs_id, lhs_mat,
-        expr->IsAdd() ? spv::Op::OpFAdd : spv::Op::OpFSub);
+        binop == ast::BinaryOp::kAdd ? spv::Op::OpFAdd : spv::Op::OpFSub);
   }
 
   // For vector-scalar arithmetic operations, splat scalar into a vector. We
   // skip this for multiply as we can use OpVectorTimesScalar.
   const bool is_float_scalar_vector_multiply =
-      expr->IsMultiply() &&
+      (binop == ast::BinaryOp::kMultiply) &&
       ((lhs_type->is_float_scalar() && rhs_type->is_float_vector()) ||
        (lhs_type->is_float_vector() && rhs_type->is_float_scalar()));
 
-  if (expr->IsArithmetic() && !is_float_scalar_vector_multiply) {
+  if (ast::IsArithmetic(binop) && !is_float_scalar_vector_multiply) {
     if (lhs_type->Is<sem::Vector>() && rhs_type->is_numeric_scalar()) {
       uint32_t splat_vector_id = GenerateSplat(rhs_id, lhs_type);
       if (splat_vector_id == 0) {
@@ -2026,150 +2040,170 @@ uint32_t Builder::GenerateBinaryExpression(const ast::BinaryExpression* expr) {
   bool lhs_is_unsigned = lhs_type->is_unsigned_scalar_or_vector();
 
   spv::Op op = spv::Op::OpNop;
-  if (expr->IsAnd()) {
-    if (lhs_is_integer_or_vec) {
-      op = spv::Op::OpBitwiseAnd;
-    } else if (lhs_is_bool_or_vec) {
-      op = spv::Op::OpLogicalAnd;
-    } else {
-      error_ = "invalid and expression";
+  switch (binop) {
+    case ast::BinaryOp::kAnd:
+      if (lhs_is_integer_or_vec) {
+        op = spv::Op::OpBitwiseAnd;
+      } else if (lhs_is_bool_or_vec) {
+        op = spv::Op::OpLogicalAnd;
+      } else {
+        error_ = "invalid and expression";
+        return 0;
+      }
+      break;
+    case ast::BinaryOp::kAdd:
+      op = lhs_is_float_or_vec ? spv::Op::OpFAdd : spv::Op::OpIAdd;
+      break;
+    case ast::BinaryOp::kDivide:
+      if (lhs_is_float_or_vec) {
+        op = spv::Op::OpFDiv;
+      } else if (lhs_is_unsigned) {
+        op = spv::Op::OpUDiv;
+      } else {
+        op = spv::Op::OpSDiv;
+      }
+      break;
+    case ast::BinaryOp::kEqual:
+      if (lhs_is_float_or_vec) {
+        op = spv::Op::OpFOrdEqual;
+      } else if (lhs_is_bool_or_vec) {
+        op = spv::Op::OpLogicalEqual;
+      } else if (lhs_is_integer_or_vec) {
+        op = spv::Op::OpIEqual;
+      } else {
+        error_ = "invalid equal expression";
+        return 0;
+      }
+      break;
+    case ast::BinaryOp::kGreaterThan:
+      if (lhs_is_float_or_vec) {
+        op = spv::Op::OpFOrdGreaterThan;
+      } else if (lhs_is_unsigned) {
+        op = spv::Op::OpUGreaterThan;
+      } else {
+        op = spv::Op::OpSGreaterThan;
+      }
+      break;
+    case ast::BinaryOp::kGreaterThanEqual:
+      if (lhs_is_float_or_vec) {
+        op = spv::Op::OpFOrdGreaterThanEqual;
+      } else if (lhs_is_unsigned) {
+        op = spv::Op::OpUGreaterThanEqual;
+      } else {
+        op = spv::Op::OpSGreaterThanEqual;
+      }
+      break;
+    case ast::BinaryOp::kLessThan:
+      if (lhs_is_float_or_vec) {
+        op = spv::Op::OpFOrdLessThan;
+      } else if (lhs_is_unsigned) {
+        op = spv::Op::OpULessThan;
+      } else {
+        op = spv::Op::OpSLessThan;
+      }
+      break;
+    case ast::BinaryOp::kLessThanEqual:
+      if (lhs_is_float_or_vec) {
+        op = spv::Op::OpFOrdLessThanEqual;
+      } else if (lhs_is_unsigned) {
+        op = spv::Op::OpULessThanEqual;
+      } else {
+        op = spv::Op::OpSLessThanEqual;
+      }
+      break;
+    case ast::BinaryOp::kModulo:
+      if (lhs_is_float_or_vec) {
+        op = spv::Op::OpFRem;
+      } else if (lhs_is_unsigned) {
+        op = spv::Op::OpUMod;
+      } else {
+        op = spv::Op::OpSMod;
+      }
+      break;
+    case ast::BinaryOp::kMultiply:
+      if (lhs_type->is_integer_scalar_or_vector()) {
+        // If the left hand side is an integer then this _has_ to be OpIMul as
+        // there there is no other integer multiplication.
+        op = spv::Op::OpIMul;
+      } else if (lhs_type->is_float_scalar() && rhs_type->is_float_scalar()) {
+        // Float scalars multiply with OpFMul
+        op = spv::Op::OpFMul;
+      } else if (lhs_type->is_float_vector() && rhs_type->is_float_vector()) {
+        // Float vectors must be validated to be the same size and then use
+        // OpFMul
+        op = spv::Op::OpFMul;
+      } else if (lhs_type->is_float_scalar() && rhs_type->is_float_vector()) {
+        // Scalar * Vector we need to flip lhs and rhs types
+        // because OpVectorTimesScalar expects <vector>, <scalar>
+        std::swap(lhs_id, rhs_id);
+        op = spv::Op::OpVectorTimesScalar;
+      } else if (lhs_type->is_float_vector() && rhs_type->is_float_scalar()) {
+        // float vector * scalar
+        op = spv::Op::OpVectorTimesScalar;
+      } else if (lhs_type->is_float_scalar() && rhs_type->is_float_matrix()) {
+        // Scalar * Matrix we need to flip lhs and rhs types because
+        // OpMatrixTimesScalar expects <matrix>, <scalar>
+        std::swap(lhs_id, rhs_id);
+        op = spv::Op::OpMatrixTimesScalar;
+      } else if (lhs_type->is_float_matrix() && rhs_type->is_float_scalar()) {
+        // float matrix * scalar
+        op = spv::Op::OpMatrixTimesScalar;
+      } else if (lhs_type->is_float_vector() && rhs_type->is_float_matrix()) {
+        // float vector * matrix
+        op = spv::Op::OpVectorTimesMatrix;
+      } else if (lhs_type->is_float_matrix() && rhs_type->is_float_vector()) {
+        // float matrix * vector
+        op = spv::Op::OpMatrixTimesVector;
+      } else if (lhs_type->is_float_matrix() && rhs_type->is_float_matrix()) {
+        // float matrix * matrix
+        op = spv::Op::OpMatrixTimesMatrix;
+      } else {
+        error_ = "invalid multiply expression";
+        return 0;
+      }
+      break;
+    case ast::BinaryOp::kNotEqual:
+      if (lhs_is_float_or_vec) {
+        op = spv::Op::OpFOrdNotEqual;
+      } else if (lhs_is_bool_or_vec) {
+        op = spv::Op::OpLogicalNotEqual;
+      } else if (lhs_is_integer_or_vec) {
+        op = spv::Op::OpINotEqual;
+      } else {
+        error_ = "invalid not-equal expression";
+        return 0;
+      }
+      break;
+    case ast::BinaryOp::kOr:
+      if (lhs_is_integer_or_vec) {
+        op = spv::Op::OpBitwiseOr;
+      } else if (lhs_is_bool_or_vec) {
+        op = spv::Op::OpLogicalOr;
+      } else {
+        error_ = "invalid and expression";
+        return 0;
+      }
+      break;
+    case ast::BinaryOp::kShiftLeft:
+      op = spv::Op::OpShiftLeftLogical;
+      break;
+    case ast::BinaryOp::kShiftRight:
+      if (lhs_type->is_signed_scalar_or_vector()) {
+        // A shift right with a signed LHS is an arithmetic shift.
+        op = spv::Op::OpShiftRightArithmetic;
+      } else {
+        op = spv::Op::OpShiftRightLogical;
+      }
+      break;
+    case ast::BinaryOp::kSubtract:
+      op = lhs_is_float_or_vec ? spv::Op::OpFSub : spv::Op::OpISub;
+      break;
+    case ast::BinaryOp::kXor:
+      op = spv::Op::OpBitwiseXor;
+      break;
+    default:
+      error_ = "unknown binary expression";
       return 0;
-    }
-  } else if (expr->IsAdd()) {
-    op = lhs_is_float_or_vec ? spv::Op::OpFAdd : spv::Op::OpIAdd;
-  } else if (expr->IsDivide()) {
-    if (lhs_is_float_or_vec) {
-      op = spv::Op::OpFDiv;
-    } else if (lhs_is_unsigned) {
-      op = spv::Op::OpUDiv;
-    } else {
-      op = spv::Op::OpSDiv;
-    }
-  } else if (expr->IsEqual()) {
-    if (lhs_is_float_or_vec) {
-      op = spv::Op::OpFOrdEqual;
-    } else if (lhs_is_bool_or_vec) {
-      op = spv::Op::OpLogicalEqual;
-    } else if (lhs_is_integer_or_vec) {
-      op = spv::Op::OpIEqual;
-    } else {
-      error_ = "invalid equal expression";
-      return 0;
-    }
-  } else if (expr->IsGreaterThan()) {
-    if (lhs_is_float_or_vec) {
-      op = spv::Op::OpFOrdGreaterThan;
-    } else if (lhs_is_unsigned) {
-      op = spv::Op::OpUGreaterThan;
-    } else {
-      op = spv::Op::OpSGreaterThan;
-    }
-  } else if (expr->IsGreaterThanEqual()) {
-    if (lhs_is_float_or_vec) {
-      op = spv::Op::OpFOrdGreaterThanEqual;
-    } else if (lhs_is_unsigned) {
-      op = spv::Op::OpUGreaterThanEqual;
-    } else {
-      op = spv::Op::OpSGreaterThanEqual;
-    }
-  } else if (expr->IsLessThan()) {
-    if (lhs_is_float_or_vec) {
-      op = spv::Op::OpFOrdLessThan;
-    } else if (lhs_is_unsigned) {
-      op = spv::Op::OpULessThan;
-    } else {
-      op = spv::Op::OpSLessThan;
-    }
-  } else if (expr->IsLessThanEqual()) {
-    if (lhs_is_float_or_vec) {
-      op = spv::Op::OpFOrdLessThanEqual;
-    } else if (lhs_is_unsigned) {
-      op = spv::Op::OpULessThanEqual;
-    } else {
-      op = spv::Op::OpSLessThanEqual;
-    }
-  } else if (expr->IsModulo()) {
-    if (lhs_is_float_or_vec) {
-      op = spv::Op::OpFRem;
-    } else if (lhs_is_unsigned) {
-      op = spv::Op::OpUMod;
-    } else {
-      op = spv::Op::OpSMod;
-    }
-  } else if (expr->IsMultiply()) {
-    if (lhs_type->is_integer_scalar_or_vector()) {
-      // If the left hand side is an integer then this _has_ to be OpIMul as
-      // there there is no other integer multiplication.
-      op = spv::Op::OpIMul;
-    } else if (lhs_type->is_float_scalar() && rhs_type->is_float_scalar()) {
-      // Float scalars multiply with OpFMul
-      op = spv::Op::OpFMul;
-    } else if (lhs_type->is_float_vector() && rhs_type->is_float_vector()) {
-      // Float vectors must be validated to be the same size and then use OpFMul
-      op = spv::Op::OpFMul;
-    } else if (lhs_type->is_float_scalar() && rhs_type->is_float_vector()) {
-      // Scalar * Vector we need to flip lhs and rhs types
-      // because OpVectorTimesScalar expects <vector>, <scalar>
-      std::swap(lhs_id, rhs_id);
-      op = spv::Op::OpVectorTimesScalar;
-    } else if (lhs_type->is_float_vector() && rhs_type->is_float_scalar()) {
-      // float vector * scalar
-      op = spv::Op::OpVectorTimesScalar;
-    } else if (lhs_type->is_float_scalar() && rhs_type->is_float_matrix()) {
-      // Scalar * Matrix we need to flip lhs and rhs types because
-      // OpMatrixTimesScalar expects <matrix>, <scalar>
-      std::swap(lhs_id, rhs_id);
-      op = spv::Op::OpMatrixTimesScalar;
-    } else if (lhs_type->is_float_matrix() && rhs_type->is_float_scalar()) {
-      // float matrix * scalar
-      op = spv::Op::OpMatrixTimesScalar;
-    } else if (lhs_type->is_float_vector() && rhs_type->is_float_matrix()) {
-      // float vector * matrix
-      op = spv::Op::OpVectorTimesMatrix;
-    } else if (lhs_type->is_float_matrix() && rhs_type->is_float_vector()) {
-      // float matrix * vector
-      op = spv::Op::OpMatrixTimesVector;
-    } else if (lhs_type->is_float_matrix() && rhs_type->is_float_matrix()) {
-      // float matrix * matrix
-      op = spv::Op::OpMatrixTimesMatrix;
-    } else {
-      error_ = "invalid multiply expression";
-      return 0;
-    }
-  } else if (expr->IsNotEqual()) {
-    if (lhs_is_float_or_vec) {
-      op = spv::Op::OpFOrdNotEqual;
-    } else if (lhs_is_bool_or_vec) {
-      op = spv::Op::OpLogicalNotEqual;
-    } else if (lhs_is_integer_or_vec) {
-      op = spv::Op::OpINotEqual;
-    } else {
-      error_ = "invalid not-equal expression";
-      return 0;
-    }
-  } else if (expr->IsOr()) {
-    if (lhs_is_integer_or_vec) {
-      op = spv::Op::OpBitwiseOr;
-    } else if (lhs_is_bool_or_vec) {
-      op = spv::Op::OpLogicalOr;
-    } else {
-      error_ = "invalid and expression";
-      return 0;
-    }
-  } else if (expr->IsShiftLeft()) {
-    op = spv::Op::OpShiftLeftLogical;
-  } else if (expr->IsShiftRight() && lhs_type->is_signed_scalar_or_vector()) {
-    // A shift right with a signed LHS is an arithmetic shift.
-    op = spv::Op::OpShiftRightArithmetic;
-  } else if (expr->IsShiftRight()) {
-    op = spv::Op::OpShiftRightLogical;
-  } else if (expr->IsSubtract()) {
-    op = lhs_is_float_or_vec ? spv::Op::OpFSub : spv::Op::OpISub;
-  } else if (expr->IsXor()) {
-    op = spv::Op::OpBitwiseXor;
-  } else {
-    error_ = "unknown binary expression";
-    return 0;
   }
 
   if (!push_function_inst(op, {Operand::Int(type_id), result,
