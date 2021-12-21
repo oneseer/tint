@@ -1,10 +1,45 @@
-SKIP: FAILED
-
-../../src/writer/spirv/builder.cc:401 internal compiler error: unimplemented compound assignment
-
-********************************************************************
-*  The tint shader compiler has encountered an unexpected error.   *
-*                                                                  *
-*  Please help us fix this issue by submitting a bug report at     *
-*  crbug.com/tint with the source program that triggered the bug.  *
-********************************************************************
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 0
+; Bound: 23
+; Schema: 0
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %unused_entry_point "unused_entry_point"
+               OpExecutionMode %unused_entry_point LocalSize 1 1 1
+               OpName %S "S"
+               OpMemberName %S 0 "a"
+               OpName %v "v"
+               OpName %unused_entry_point "unused_entry_point"
+               OpName %foo "foo"
+               OpDecorate %S Block
+               OpMemberDecorate %S 0 Offset 0
+               OpDecorate %v DescriptorSet 0
+               OpDecorate %v Binding 0
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+          %S = OpTypeStruct %v4float
+%_ptr_StorageBuffer_S = OpTypePointer StorageBuffer %S
+          %v = OpVariable %_ptr_StorageBuffer_S StorageBuffer
+       %void = OpTypeVoid
+          %6 = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+     %uint_0 = OpConstant %uint 0
+%_ptr_StorageBuffer_v4float = OpTypePointer StorageBuffer %v4float
+    %float_2 = OpConstant %float 2
+%_ptr_Function_v4float = OpTypePointer Function %v4float
+         %21 = OpConstantNull %v4float
+%unused_entry_point = OpFunction %void None %6
+          %9 = OpLabel
+               OpReturn
+               OpFunctionEnd
+        %foo = OpFunction %void None %6
+         %11 = OpLabel
+         %19 = OpVariable %_ptr_Function_v4float Function %21
+         %15 = OpAccessChain %_ptr_StorageBuffer_v4float %v %uint_0
+         %17 = OpLoad %v4float %15
+         %22 = OpCompositeConstruct %v4float %float_2 %float_2 %float_2 %float_2
+         %18 = OpFAdd %v4float %17 %22
+               OpStore %15 %18
+               OpReturn
+               OpFunctionEnd

@@ -1,10 +1,49 @@
-SKIP: FAILED
-
-../../src/writer/spirv/builder.cc:401 internal compiler error: unimplemented compound assignment
-
-********************************************************************
-*  The tint shader compiler has encountered an unexpected error.   *
-*                                                                  *
-*  Please help us fix this issue by submitting a bug report at     *
-*  crbug.com/tint with the source program that triggered the bug.  *
-********************************************************************
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 0
+; Bound: 29
+; Schema: 0
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %unused_entry_point "unused_entry_point"
+               OpExecutionMode %unused_entry_point LocalSize 1 1 1
+               OpName %a "a"
+               OpName %b "b"
+               OpName %c "c"
+               OpName %unused_entry_point "unused_entry_point"
+               OpName %foo "foo"
+        %int = OpTypeInt 32 1
+%_ptr_Workgroup_int = OpTypePointer Workgroup %int
+          %a = OpVariable %_ptr_Workgroup_int Workgroup
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+%_ptr_Workgroup_v4float = OpTypePointer Workgroup %v4float
+          %b = OpVariable %_ptr_Workgroup_v4float Workgroup
+    %v2float = OpTypeVector %float 2
+%mat2v2float = OpTypeMatrix %v2float 2
+%_ptr_Workgroup_mat2v2float = OpTypePointer Workgroup %mat2v2float
+          %c = OpVariable %_ptr_Workgroup_mat2v2float Workgroup
+       %void = OpTypeVoid
+         %12 = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+     %uint_2 = OpConstant %uint 2
+%mat4v4float = OpTypeMatrix %v4float 4
+         %23 = OpConstantNull %mat4v4float
+    %float_2 = OpConstant %float 2
+%unused_entry_point = OpFunction %void None %12
+         %15 = OpLabel
+               OpReturn
+               OpFunctionEnd
+        %foo = OpFunction %void None %12
+         %17 = OpLabel
+         %20 = OpLoad %int %a
+         %21 = OpShiftLeftLogical %int %20 %uint_2
+               OpStore %a %21
+         %24 = OpLoad %v4float %b
+         %25 = OpVectorTimesMatrix %v4float %24 %23
+               OpStore %b %25
+         %27 = OpLoad %mat2v2float %c
+         %28 = OpMatrixTimesScalar %mat2v2float %27 %float_2
+               OpStore %c %28
+               OpReturn
+               OpFunctionEnd
