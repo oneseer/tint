@@ -611,6 +611,14 @@ bool GeneratorImpl::EmitAssign(const ast::AssignmentStatement* stmt) {
   if (!EmitExpression(out, stmt->lhs)) {
     return false;
   }
+
+  // TODO(crbug.com/tint/1325): Implement this.
+  if (stmt->op != ast::BinaryOp::kNone) {
+    TINT_ICE(Writer, builder_.Diagnostics())
+        << "unimplemented compound assignment";
+    return false;
+  }
+
   out << " = ";
   if (!EmitExpression(out, stmt->rhs)) {
     return false;
