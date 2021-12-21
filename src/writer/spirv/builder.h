@@ -357,6 +357,20 @@ class Builder {
   /// @param expr the expression to generate
   /// @returns the expression ID on success or 0 otherwise
   uint32_t GenerateBinaryExpression(const ast::BinaryExpression* expr);
+  /// Generates a binary operator
+  /// @param op the operator to generate
+  /// @param result_type the type of the expression result
+  /// @param lhs_type the type of the lhs expression
+  /// @param rhs_type the type of the rhs expression
+  /// @param lhs_id the lhs operand
+  /// @param rhs_id the rhs operand
+  /// @returns the result ID on success or 0 otherwise
+  uint32_t GenerateBinaryOp(const ast::BinaryOp op,
+                            const sem::Type* result_type,
+                            const sem::Type* lhs_type,
+                            const sem::Type* rhs_type,
+                            uint32_t lhs_id,
+                            uint32_t rhs_id);
   /// Generates a bitcast expression
   /// @param expr the expression to generate
   /// @returns the expression ID on success or 0 otherwise
