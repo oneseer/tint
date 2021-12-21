@@ -2293,9 +2293,8 @@ bool Resolver::ValidateSwitch(const ast::SwitchStatement* s) {
   return true;
 }
 
-bool Resolver::ValidateAssignment(const ast::AssignmentStatement* a) {
-  auto const* rhs_ty = TypeOf(a->rhs);
-
+bool Resolver::ValidateAssignment(const ast::AssignmentStatement* a,
+                                  const sem::Type* rhs_ty) {
   if (a->lhs->Is<ast::PhonyExpression>()) {
     // https://www.w3.org/TR/WGSL/#phony-assignment-section
     auto* ty = rhs_ty->UnwrapRef();
