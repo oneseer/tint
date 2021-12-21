@@ -72,6 +72,11 @@ class GeneratorImpl : public TextGenerator {
   /// @param expr the binary expression
   /// @returns true if the expression was emitted, false otherwise
   bool EmitBinary(std::ostream& out, const ast::BinaryExpression* expr);
+  /// Handles generating a binary operator
+  /// @param out the output of the expression stream
+  /// @param op the binary operator
+  /// @returns true if the operator was emitted, false otherwise
+  bool EmitBinaryOp(std::ostream& out, const ast::BinaryOp op);
   /// Handles generating a bitcast expression
   /// @param out the output of the expression stream
   /// @param expr the bitcast expression

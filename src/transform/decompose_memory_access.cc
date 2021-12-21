@@ -35,8 +35,8 @@
 #include "src/sem/statement.h"
 #include "src/sem/struct.h"
 #include "src/sem/variable.h"
-#include "src/utils/map.h"
 #include "src/utils/hash.h"
+#include "src/utils/map.h"
 
 TINT_INSTANTIATE_TYPEINFO(tint::transform::DecomposeMemoryAccess);
 TINT_INSTANTIATE_TYPEINFO(tint::transform::DecomposeMemoryAccess::Intrinsic);
@@ -897,6 +897,12 @@ void DecomposeMemoryAccess::Run(CloneContext& ctx, const DataMap&, DataMap&) {
     }
 
     if (auto* assign = node->As<ast::AssignmentStatement>()) {
+      // TODO(crbug.com/tint/1325): Implement this.
+      if (assign->IsCompound()) {
+        TINT_ICE(Transform, ctx.dst->Diagnostics())
+            << "unimplemented compound assignment";
+        return;
+      }
       // X = Y
       // Move the LHS access to a store.
       if (auto lhs = state.TakeAccess(assign->lhs)) {
