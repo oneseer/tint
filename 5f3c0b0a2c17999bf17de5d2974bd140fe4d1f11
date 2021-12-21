@@ -94,6 +94,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b85836b_45b2d58d",
+        "filename": "src/sem/constant.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-21T02:24:17Z",
+      "side": 1,
+      "message": "That gives another warning about implicitly converting a floating point number to integer. Unfortunately, this is one of those annoying warnings that we have to contend with now. There are two choices:\n1. Disable the warning locally using pragmas to push, disable warning, pop.\n2. Use std::equal_to, which works because standard library headers always disable all warnings.\n\nI\u0027m not a fan of #1 because the macro machinery is gross and specific to each compiler we use. #2 isn\u0027t beautiful, but it\u0027s portable and still clear enough.",
+      "parentUuid": "8950ede1_ab5257a1",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "5f3c0b0a2c17999bf17de5d2974bd140fe4d1f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c44128be_c404d204",
@@ -142,6 +166,30 @@
       "writtenOn": "2021-12-20T22:49:14Z",
       "side": 1,
       "message": "Nit: Given that you\u0027ve mentioned FXC will do a good job of optimizing the runtime checks away, I\u0027d be inclined we keep the code a little simpler and just always do the function call, unless there\u0027s a good reason not too.",
+      "range": {
+        "startLine": 685,
+        "startChar": 0,
+        "endLine": 698,
+        "endChar": 3
+      },
+      "revId": "5f3c0b0a2c17999bf17de5d2974bd140fe4d1f11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8745b5ec_5f8a9be4",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-21T02:24:17Z",
+      "side": 1,
+      "message": "My first implementation was exactly that - just the function call for all cases, including for constants. It worked, of course, but I had a few reservations:\n\n1. I had to fix up a good number of unit and e2e tests, and the simplest divisions just looked ugly.\n\n2. I kept thinking that since we have this semantic information available to us, we should use it to generate more optimal code, rather than rely on compiler optimizations.\n\n3. If we implement more constant folding, many of the current identifier cases will become constant cases, which is nice, and we\u0027ll be able to see the diffs in our tests.\n\nThat\u0027s why I went ahead and added the case for constants (which was already there for i32 and u32), and for identifiers.",
+      "parentUuid": "5b46b90a_831b2206",
       "range": {
         "startLine": 685,
         "startChar": 0,
