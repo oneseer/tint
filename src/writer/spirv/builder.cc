@@ -395,6 +395,14 @@ bool Builder::GenerateAssignStatement(const ast::AssignmentStatement* assign) {
     if (rhs_id == 0) {
       return false;
     }
+
+    // TODO(crbug.com/tint/1325): Implement this.
+    if (assign->op != ast::BinaryOp::kNone) {
+      TINT_ICE(Writer, builder_.Diagnostics())
+          << "unimplemented compound assignment";
+      return false;
+    }
+
     return GenerateStore(lhs_id, rhs_id);
   }
 }

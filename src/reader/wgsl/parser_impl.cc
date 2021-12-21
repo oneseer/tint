@@ -2788,8 +2788,50 @@ Maybe<const ast::Expression*> ParserImpl::logical_or_expression() {
   return expect_logical_or_expr(lhs.value);
 }
 
+// compound_assignment_operator:
+// | plus_equal
+// | minus_equal
+// | times_equal
+// | division_equal
+// | modulo_equal
+// | and_equal
+// | or_equal
+// | xor_equal
+// | shift_right_equal
+// | shift_left_equal
+Maybe<ast::BinaryOp> ParserImpl::compound_assignment_operator() {
+  ast::BinaryOp compound_op = ast::BinaryOp::kNone;
+  if (peek_is(Token::Type::kPlusEqual)) {
+    compound_op = ast::BinaryOp::kAdd;
+  } else if (peek_is(Token::Type::kMinusEqual)) {
+    compound_op = ast::BinaryOp::kSubtract;
+  } else if (peek_is(Token::Type::kTimesEqual)) {
+    compound_op = ast::BinaryOp::kMultiply;
+  } else if (peek_is(Token::Type::kDivisionEqual)) {
+    compound_op = ast::BinaryOp::kDivide;
+  } else if (peek_is(Token::Type::kModuloEqual)) {
+    compound_op = ast::BinaryOp::kModulo;
+  } else if (peek_is(Token::Type::kAndEqual)) {
+    compound_op = ast::BinaryOp::kAnd;
+  } else if (peek_is(Token::Type::kOrEqual)) {
+    compound_op = ast::BinaryOp::kOr;
+  } else if (peek_is(Token::Type::kXorEqual)) {
+    compound_op = ast::BinaryOp::kXor;
+  } else if (peek_is(Token::Type::kShiftRightEqual)) {
+    compound_op = ast::BinaryOp::kShiftRight;
+  } else if (peek_is(Token::Type::kShiftLeftEqual)) {
+    compound_op = ast::BinaryOp::kShiftLeft;
+  }
+  if (compound_op != ast::BinaryOp::kNone) {
+    next();
+    return compound_op;
+  }
+  return Failure::kNoMatch;
+}
+
 // assignment_stmt
-//   : (unary_expression | underscore) EQUAL logical_or_expression
+// | lhs_expression ( equal | compound_assignment_operator ) expression
+// | underscore equal expression
 Maybe<const ast::AssignmentStatement*> ParserImpl::assignment_stmt() {
   auto t = peek();
   auto source = t.source();
@@ -2813,8 +2855,14 @@ Maybe<const ast::AssignmentStatement*> ParserImpl::assignment_stmt() {
     lhs = create<ast::PhonyExpression>(source);
   }
 
-  if (!expect("assignment", Token::Type::kEqual)) {
+  auto compound_op = compound_assignment_operator();
+  if (compound_op.errored) {
     return Failure::kErrored;
+  }
+  if (!compound_op.matched) {
+    if (!expect("assignment", Token::Type::kEqual)) {
+      return Failure::kErrored;
+    }
   }
 
   auto rhs = logical_or_expression();
@@ -2825,7 +2873,8 @@ Maybe<const ast::AssignmentStatement*> ParserImpl::assignment_stmt() {
     return add_error(peek(), "unable to parse right side of assignment");
   }
 
-  return create<ast::AssignmentStatement>(source, lhs.value, rhs.value);
+  return create<ast::AssignmentStatement>(source, lhs.value, rhs.value,
+                                          compound_op.value);
 }
 
 // const_literal
@@ -3220,9 +3269,9 @@ bool ParserImpl::expect(const std::string& use, Token::Type tok) {
     return true;
   }
 
-  // Special case to split `>>` and `>=` tokens if we are looking for a `>`.
+  // Special case to split `>>`, `>=`, and `>>=` if we are looking for a `>`.
   if (tok == Token::Type::kGreaterThan &&
-      (t.Is(Token::Type::kShiftRight) ||
+      (t.Is(Token::Type::kShiftRight) || t.Is(Token::Type::kShiftRightEqual) ||
        t.Is(Token::Type::kGreaterThanEqual))) {
     next();
 
@@ -3231,6 +3280,8 @@ bool ParserImpl::expect(const std::string& use, Token::Type tok) {
     source.range.begin.column++;
     if (t.Is(Token::Type::kShiftRight)) {
       token_queue_.push_front(Token(Token::Type::kGreaterThan, source));
+    } else if (t.Is(Token::Type::kShiftRightEqual)) {
+      token_queue_.push_front(Token(Token::Type::kGreaterThanEqual, source));
     } else if (t.Is(Token::Type::kGreaterThanEqual)) {
       token_queue_.push_front(Token(Token::Type::kEqual, source));
     }
