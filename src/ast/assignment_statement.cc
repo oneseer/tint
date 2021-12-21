@@ -24,8 +24,9 @@ namespace ast {
 AssignmentStatement::AssignmentStatement(ProgramID pid,
                                          const Source& src,
                                          const Expression* l,
-                                         const Expression* r)
-    : Base(pid, src), lhs(l), rhs(r) {
+                                         const Expression* r,
+                                         ast::BinaryOp o)
+    : Base(pid, src), lhs(l), rhs(r), op(o) {
   TINT_ASSERT(AST, lhs);
   TINT_ASSERT_PROGRAM_IDS_EQUAL_IF_VALID(AST, lhs, program_id);
   TINT_ASSERT(AST, rhs);
@@ -41,7 +42,7 @@ const AssignmentStatement* AssignmentStatement::Clone(CloneContext* ctx) const {
   auto src = ctx->Clone(source);
   auto* l = ctx->Clone(lhs);
   auto* r = ctx->Clone(rhs);
-  return ctx->dst->create<AssignmentStatement>(src, l, r);
+  return ctx->dst->create<AssignmentStatement>(src, l, r, op);
 }
 
 }  // namespace ast

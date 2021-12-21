@@ -15,6 +15,7 @@
 #ifndef SRC_AST_ASSIGNMENT_STATEMENT_H_
 #define SRC_AST_ASSIGNMENT_STATEMENT_H_
 
+#include "src/ast/binary_expression.h"
 #include "src/ast/expression.h"
 #include "src/ast/statement.h"
 
@@ -29,10 +30,12 @@ class AssignmentStatement : public Castable<AssignmentStatement, Statement> {
   /// @param source the assignment statement source
   /// @param lhs the left side of the expression
   /// @param rhs the right side of the expression
+  /// @param op the optional binary operator (for compound assignment)
   AssignmentStatement(ProgramID program_id,
                       const Source& source,
                       const Expression* lhs,
-                      const Expression* rhs);
+                      const Expression* rhs,
+                      ast::BinaryOp op = ast::BinaryOp::kNone);
   /// Move constructor
   AssignmentStatement(AssignmentStatement&&);
   ~AssignmentStatement() override;
@@ -43,11 +46,17 @@ class AssignmentStatement : public Castable<AssignmentStatement, Statement> {
   /// @return the newly cloned node
   const AssignmentStatement* Clone(CloneContext* ctx) const override;
 
+  /// @returns true if this is a compound assignment
+  bool IsCompound() const { return op != ast::BinaryOp::kNone; }
+
   /// left side expression
   const Expression* const lhs;
 
   /// right side expression
   const Expression* const rhs;
+
+  /// the binary operator (for compound assignment) or ast::BinaryOp::kNone
+  const ast::BinaryOp op;
 };
 
 }  // namespace ast

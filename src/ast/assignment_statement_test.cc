@@ -30,6 +30,19 @@ TEST_F(AssignmentStatementTest, Creation) {
   auto* stmt = create<AssignmentStatement>(lhs, rhs);
   EXPECT_EQ(stmt->lhs, lhs);
   EXPECT_EQ(stmt->rhs, rhs);
+  EXPECT_EQ(stmt->op, ast::BinaryOp::kNone);
+  EXPECT_FALSE(stmt->IsCompound());
+}
+
+TEST_F(AssignmentStatementTest, Creation_Compound) {
+  auto* lhs = Expr("lhs");
+  auto* rhs = Expr("rhs");
+
+  auto* stmt = create<AssignmentStatement>(lhs, rhs, ast::BinaryOp::kAdd);
+  EXPECT_EQ(stmt->lhs, lhs);
+  EXPECT_EQ(stmt->rhs, rhs);
+  EXPECT_EQ(stmt->op, ast::BinaryOp::kAdd);
+  EXPECT_TRUE(stmt->IsCompound());
 }
 
 TEST_F(AssignmentStatementTest, CreationWithSource) {
