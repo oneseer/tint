@@ -1,10 +1,8 @@
-SKIP: FAILED
+#include <metal_stdlib>
 
-../../src/writer/msl/generator_impl.cc:330 internal compiler error: unimplemented compound assignment
+using namespace metal;
+void foo() {
+  int4 x = int4(10);
+  x += int4(2);
+}
 
-********************************************************************
-*  The tint shader compiler has encountered an unexpected error.   *
-*                                                                  *
-*  Please help us fix this issue by submitting a bug report at     *
-*  crbug.com/tint with the source program that triggered the bug.  *
-********************************************************************

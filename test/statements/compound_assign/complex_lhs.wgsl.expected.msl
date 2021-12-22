@@ -1,10 +1,25 @@
-SKIP: FAILED
+#include <metal_stdlib>
 
-../../src/writer/msl/generator_impl.cc:330 internal compiler error: unimplemented compound assignment
+using namespace metal;
+struct tint_array_wrapper {
+  int4 arr[4];
+};
+struct S {
+  tint_array_wrapper a;
+};
 
-********************************************************************
-*  The tint shader compiler has encountered an unexpected error.   *
-*                                                                  *
-*  Please help us fix this issue by submitting a bug report at     *
-*  crbug.com/tint with the source program that triggered the bug.  *
-********************************************************************
+int foo(thread int* const tint_symbol_1) {
+  *(tint_symbol_1) += 1;
+  return *(tint_symbol_1);
+}
+
+int bar(thread int* const tint_symbol_2) {
+  *(tint_symbol_2) += 2;
+  return *(tint_symbol_2);
+}
+
+void tint_symbol(thread int* const tint_symbol_3) {
+  S x = {};
+  x.a.arr[foo(tint_symbol_3)][bar(tint_symbol_3)] += 5;
+}
+

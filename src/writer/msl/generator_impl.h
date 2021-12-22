@@ -125,6 +125,11 @@ class GeneratorImpl : public TextGenerator {
   /// @param expr the binary expression
   /// @returns true if the expression was emitted, false otherwise
   bool EmitBinary(std::ostream& out, const ast::BinaryExpression* expr);
+  /// Handles generating a binary operator
+  /// @param out the output of the expression stream
+  /// @param op the binary operator
+  /// @returns true if the operator was emitted, false otherwise
+  bool EmitBinaryOp(std::ostream& out, const ast::BinaryOp op);
   /// Handles generating a bitcast expression
   /// @param out the output of the expression stream
   /// @param expr the bitcast expression
@@ -416,6 +421,9 @@ class GeneratorImpl : public TextGenerator {
 
   /// True if matrix-packed_vector operator overloads have been generated.
   bool matrix_packed_vector_overloads_ = false;
+
+  /// Name of `matrix *= matrix` helper for the given pointer storage class.
+  StorageClassToString matrixMultiplyAccumulate_;
 
   /// A map from entry point name to a list of dynamic workgroup allocations.
   /// Each entry in the vector is the size of the workgroup allocation that
