@@ -607,22 +607,51 @@ bool GeneratorImpl::EmitAssign(const ast::AssignmentStatement* stmt) {
     }
   }
 
+  auto* lhs_type = builder_.Sem().Get(stmt->lhs)->Type()->UnwrapRef();
+  auto* rhs_type = builder_.Sem().Get(stmt->rhs)->Type()->UnwrapRef();
+  if (stmt->op == ast::BinaryOp::kMultiply &&
+      ((lhs_type->Is<sem::Vector>() && rhs_type->Is<sem::Matrix>()) ||
+       (lhs_type->Is<sem::Matrix>() && rhs_type->Is<sem::Vector>()))) {
+    // Multiplying a vector by a matrix requires the use of `mul` in order to
+    // get the type of multiply we desire.
+    // Matrices are transposed, so swap LHS and RHS.
+    auto out = line();
+    out << "mul(";
+    if (!EmitExpression(out, stmt->rhs)) {
+      return false;
+    }
+    out << ", ";
+    if (!EmitExpression(out, stmt->lhs)) {
+      return false;
+    }
+    out << ");";
+    return true;
+  }
+
   auto out = line();
   if (!EmitExpression(out, stmt->lhs)) {
     return false;
   }
 
-  // TODO(crbug.com/tint/1325): Implement this.
-  if (stmt->op != ast::BinaryOp::kNone) {
-    TINT_ICE(Writer, builder_.Diagnostics())
-        << "unimplemented compound assignment";
+  out << " ";
+  if (stmt->op != ast::BinaryOp::kNone && !EmitBinaryOp(out, stmt->op)) {
     return false;
+  }
+  out << "= ";
+
+  if (stmt->op == ast::BinaryOp::kDivide ||
+      stmt->op == ast::BinaryOp::kModulo) {
+    // BUG(crbug.com/tint/1083): Integer divide by zero is a FXC compile
+    // error, and undefined behavior in WGSL.
+    if (TypeOf(stmt->rhs)->UnwrapRef()->is_integer_scalar_or_vector()) {
+      return EmitExpressionOrOneIfZero(out, stmt->rhs);
+    }
+  } else {
+    if (!EmitExpression(out, stmt->rhs)) {
+      return false;
+    }
   }
 
-  out << " = ";
-  if (!EmitExpression(out, stmt->rhs)) {
-    return false;
-  }
   out << ";";
   return true;
 }
@@ -813,9 +842,31 @@ bool GeneratorImpl::EmitBinary(std::ostream& out,
   if (!EmitExpression(out, expr->lhs)) {
     return false;
   }
+
+  out << " ";
+  if (!EmitBinaryOp(out, expr->op)) {
+    return false;
+  }
   out << " ";
 
-  switch (expr->op) {
+  if (expr->op == ast::BinaryOp::kDivide ||
+      expr->op == ast::BinaryOp::kModulo) {
+    // BUG(crbug.com/tint/1083): Integer divide by zero is a FXC compile
+    // error, and undefined behavior in WGSL.
+    if (TypeOf(expr->rhs)->UnwrapRef()->is_integer_scalar_or_vector()) {
+      return EmitExpressionOrOneIfZero(out, expr->rhs);
+    }
+  }
+
+  if (!EmitExpression(out, expr->rhs)) {
+    return false;
+  }
+
+  return true;
+}
+
+bool GeneratorImpl::EmitBinaryOp(std::ostream& out, const ast::BinaryOp op) {
+  switch (op) {
     case ast::BinaryOp::kAnd:
       out << "&";
       break;
@@ -826,11 +877,11 @@ bool GeneratorImpl::EmitBinary(std::ostream& out,
       out << "^";
       break;
     case ast::BinaryOp::kLogicalAnd:
-    case ast::BinaryOp::kLogicalOr: {
-      // These are both handled above.
-      TINT_UNREACHABLE(Writer, diagnostics_);
-      return false;
-    }
+      out << "&&";
+      break;
+    case ast::BinaryOp::kLogicalOr:
+      out << "||";
+      break;
     case ast::BinaryOp::kEqual:
       out << "==";
       break;
@@ -853,13 +904,8 @@ bool GeneratorImpl::EmitBinary(std::ostream& out,
       out << "<<";
       break;
     case ast::BinaryOp::kShiftRight:
-      // TODO(dsinclair): MSL is based on C++14, and >> in C++14 has
-      // implementation-defined behaviour for negative LHS.  We may have to
-      // generate extra code to implement WGSL-specified behaviour for negative
-      // LHS.
-      out << R"(>>)";
+      out << ">>";
       break;
-
     case ast::BinaryOp::kAdd:
       out << "+";
       break;
@@ -871,33 +917,15 @@ bool GeneratorImpl::EmitBinary(std::ostream& out,
       break;
     case ast::BinaryOp::kDivide:
       out << "/";
-      // BUG(crbug.com/tint/1083): Integer divide/modulo by zero is a FXC
-      // compile error, and undefined behavior in WGSL.
-      if (TypeOf(expr->rhs)->UnwrapRef()->is_integer_scalar_or_vector()) {
-        out << " ";
-        return EmitExpressionOrOneIfZero(out, expr->rhs);
-      }
       break;
     case ast::BinaryOp::kModulo:
       out << "%";
-      // BUG(crbug.com/tint/1083): Integer divide/modulo by zero is a FXC
-      // compile error, and undefined behavior in WGSL.
-      if (TypeOf(expr->rhs)->UnwrapRef()->is_integer_scalar_or_vector()) {
-        out << " ";
-        return EmitExpressionOrOneIfZero(out, expr->rhs);
-      }
       break;
     case ast::BinaryOp::kNone:
       diagnostics_.add_error(diag::System::Writer,
                              "missing binary operation type");
       return false;
   }
-  out << " ";
-
-  if (!EmitExpression(out, expr->rhs)) {
-    return false;
-  }
-
   return true;
 }
 
