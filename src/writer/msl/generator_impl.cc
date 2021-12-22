@@ -321,18 +321,131 @@ bool GeneratorImpl::EmitBitcast(std::ostream& out,
 bool GeneratorImpl::EmitAssign(const ast::AssignmentStatement* stmt) {
   auto out = line();
 
+  auto* lhs_type = builder_.Sem().Get(stmt->lhs)->Type();
+  auto* rhs_type = builder_.Sem().Get(stmt->rhs)->Type();
+  if (stmt->op == ast::BinaryOp::kMultiply &&
+      lhs_type->UnwrapRef()->Is<sem::Matrix>() &&
+      rhs_type->UnwrapRef()->Is<sem::Matrix>()) {
+    // Metal does not have an overload for `matrix *= matrix`, so we generate a
+    // helper function to handle this case.
+    auto sc = lhs_type->As<sem::Reference>()->StorageClass();
+    auto func =
+        utils::GetOrCreate(matrixMultiplyAccumulate_, sc, [&]() -> std::string {
+          auto name = UniqueIdentifier("tintMatrixMultiplyAccumulate");
+          auto& buf = helpers_;
+          line(&buf) << "template<typename T, int K, int N, int M>";
+          {
+            auto f = line(&buf);
+            f << "void " << name << "(";
+            if (!EmitStorageClass(f, sc)) {
+              return "";
+            }
+            f << " matrix<T, K, N>& lhs, matrix<T, M, K> rhs) {";
+          }
+          line(&buf) << "  lhs = lhs * rhs;";
+          line(&buf) << "}";
+          line(&buf) << "";
+          return name;
+        });
+    out << func << "(";
+    if (!EmitExpression(out, stmt->lhs)) {
+      return false;
+    }
+    out << ", ";
+    if (!EmitExpression(out, stmt->rhs)) {
+      return false;
+    }
+    out << ");";
+    return true;
+  } else if (stmt->op == ast::BinaryOp::kModulo &&
+             lhs_type->UnwrapRef()->is_float_scalar_or_vector()) {
+    // Metal does not support float%float, so we generate a helper function that
+    // calls fmod for this case.
+    auto sc = lhs_type->As<sem::Reference>()->StorageClass();
+    auto func =
+        utils::GetOrCreate(floatModuloAccumulate_, sc, [&]() -> std::string {
+          auto name = UniqueIdentifier("tintFloatModuloAccumulate");
+          auto& buf = helpers_;
+          line(&buf) << "template<typename T>";
+          {
+            auto f = line(&buf);
+            f << "void " << name << "(";
+            if (!EmitStorageClass(f, sc)) {
+              return "";
+            }
+            f << " T& lhs, T rhs) {";
+          }
+          line(&buf) << "  lhs = fmod(lhs, rhs);";
+          line(&buf) << "}";
+
+          // Create another overload to handle compound assignment to a vector
+          // component. MSL does not allow us to bind a reference to a vector
+          // component, so we need to pass the entire vector along with the
+          // index of the target component.
+          line(&buf) << "template<typename T, int N>";
+          {
+            auto f = line(&buf);
+            f << "void " << name << "(";
+            if (!EmitStorageClass(f, sc)) {
+              return "";
+            }
+            f << " vec<T, N>& lhs, int idx, T rhs) {";
+          }
+          line(&buf) << "  lhs[idx] = fmod(lhs[idx], rhs);";
+          line(&buf) << "}";
+          line(&buf) << "";
+          return name;
+        });
+    out << func << "(";
+
+    // Check for vector component cases that need to use the special overload.
+    auto is_vector = [&](const ast::Expression* expr) {
+      return builder_.Sem().Get(expr)->Type()->UnwrapRef()->Is<sem::Vector>();
+    };
+    auto* index = stmt->lhs->As<ast::IndexAccessorExpression>();
+    auto* member = stmt->lhs->As<ast::MemberAccessorExpression>();
+    if (index && is_vector(index->object)) {
+      if (!EmitExpression(out, index->object)) {
+        return false;
+      }
+      out << ", ";
+      if (!EmitExpression(out, index->index)) {
+        return false;
+      }
+    } else if (member && is_vector(member->structure)) {
+      if (!EmitExpression(out, member->structure)) {
+        return false;
+      }
+      auto* swizzle = builder_.Sem().Get(member)->As<sem::Swizzle>();
+      if (!swizzle || swizzle->Indices().size() != 1) {
+        TINT_ICE(Writer, builder_.Diagnostics()) << "invalid vector accessor";
+        return false;
+      }
+      out << ", " << swizzle->Indices()[0];
+    } else {
+      // Not a vector component, so pass the expression directly.
+      if (!EmitExpression(out, stmt->lhs)) {
+        return false;
+      }
+    }
+
+    out << ", ";
+    if (!EmitExpression(out, stmt->rhs)) {
+      return false;
+    }
+    out << ");";
+    return true;
+  }
+
   if (!EmitExpression(out, stmt->lhs)) {
     return false;
   }
 
-  // TODO(crbug.com/tint/1325): Implement this.
-  if (stmt->op != ast::BinaryOp::kNone) {
-    TINT_ICE(Writer, builder_.Diagnostics())
-        << "unimplemented compound assignment";
+  out << " ";
+  if (stmt->op != ast::BinaryOp::kNone && !EmitBinaryOp(out, stmt->op)) {
     return false;
   }
-
-  out << " = ";
+  out << "= ";
 
   if (!EmitExpression(out, stmt->rhs)) {
     return false;
@@ -347,71 +460,8 @@ bool GeneratorImpl::EmitBinary(std::ostream& out,
                                const ast::BinaryExpression* expr) {
   auto emit_op = [&] {
     out << " ";
-
-    switch (expr->op) {
-      case ast::BinaryOp::kAnd:
-        out << "&";
-        break;
-      case ast::BinaryOp::kOr:
-        out << "|";
-        break;
-      case ast::BinaryOp::kXor:
-        out << "^";
-        break;
-      case ast::BinaryOp::kLogicalAnd:
-        out << "&&";
-        break;
-      case ast::BinaryOp::kLogicalOr:
-        out << "||";
-        break;
-      case ast::BinaryOp::kEqual:
-        out << "==";
-        break;
-      case ast::BinaryOp::kNotEqual:
-        out << "!=";
-        break;
-      case ast::BinaryOp::kLessThan:
-        out << "<";
-        break;
-      case ast::BinaryOp::kGreaterThan:
-        out << ">";
-        break;
-      case ast::BinaryOp::kLessThanEqual:
-        out << "<=";
-        break;
-      case ast::BinaryOp::kGreaterThanEqual:
-        out << ">=";
-        break;
-      case ast::BinaryOp::kShiftLeft:
-        out << "<<";
-        break;
-      case ast::BinaryOp::kShiftRight:
-        // TODO(dsinclair): MSL is based on C++14, and >> in C++14 has
-        // implementation-defined behaviour for negative LHS.  We may have to
-        // generate extra code to implement WGSL-specified behaviour for
-        // negative LHS.
-        out << R"(>>)";
-        break;
-
-      case ast::BinaryOp::kAdd:
-        out << "+";
-        break;
-      case ast::BinaryOp::kSubtract:
-        out << "-";
-        break;
-      case ast::BinaryOp::kMultiply:
-        out << "*";
-        break;
-      case ast::BinaryOp::kDivide:
-        out << "/";
-        break;
-      case ast::BinaryOp::kModulo:
-        out << "%";
-        break;
-      case ast::BinaryOp::kNone:
-        diagnostics_.add_error(diag::System::Writer,
-                               "missing binary operation type");
-        return false;
+    if (!EmitBinaryOp(out, expr->op)) {
+      return false;
     }
     out << " ";
     return true;
@@ -528,6 +578,77 @@ bool GeneratorImpl::EmitBinary(std::ostream& out,
     return false;
   }
 
+  return true;
+}
+
+bool GeneratorImpl::EmitBinaryOp(std::ostream& out, const ast::BinaryOp op) {
+  switch (op) {
+    case ast::BinaryOp::kAnd:
+      out << "&";
+      break;
+    case ast::BinaryOp::kOr:
+      out << "|";
+      break;
+    case ast::BinaryOp::kXor:
+      out << "^";
+      break;
+    case ast::BinaryOp::kLogicalAnd:
+      out << "&&";
+      break;
+    case ast::BinaryOp::kLogicalOr:
+      out << "||";
+      break;
+    case ast::BinaryOp::kEqual:
+      out << "==";
+      break;
+    case ast::BinaryOp::kNotEqual:
+      out << "!=";
+      break;
+    case ast::BinaryOp::kLessThan:
+      out << "<";
+      break;
+    case ast::BinaryOp::kGreaterThan:
+      out << ">";
+      break;
+    case ast::BinaryOp::kLessThanEqual:
+      out << "<=";
+      break;
+    case ast::BinaryOp::kGreaterThanEqual:
+      out << ">=";
+      break;
+    case ast::BinaryOp::kShiftLeft:
+      // TODO(jrprice): MSL is based on C++14, and << in C++14 has
+      // undefined behaviour for negative LHS. We may have to generate extra
+      // code to implement WGSL-specified behaviour for negative LHS.
+      out << "<<";
+      break;
+    case ast::BinaryOp::kShiftRight:
+      // TODO(jrprice): MSL is based on C++14, and >> in C++14 has
+      // implementation-defined behaviour for negative LHS.  We may have to
+      // generate extra code to implement WGSL-specified behaviour for
+      // negative LHS.
+      out << ">>";
+      break;
+    case ast::BinaryOp::kAdd:
+      out << "+";
+      break;
+    case ast::BinaryOp::kSubtract:
+      out << "-";
+      break;
+    case ast::BinaryOp::kMultiply:
+      out << "*";
+      break;
+    case ast::BinaryOp::kDivide:
+      out << "/";
+      break;
+    case ast::BinaryOp::kModulo:
+      out << "%";
+      break;
+    case ast::BinaryOp::kNone:
+      diagnostics_.add_error(diag::System::Writer,
+                             "missing binary operation type");
+      return false;
+  }
   return true;
 }
 

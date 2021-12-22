@@ -1,10 +1,38 @@
-SKIP: FAILED
+#include <metal_stdlib>
 
-../../src/writer/msl/generator_impl.cc:330 internal compiler error: unimplemented compound assignment
+using namespace metal;
 
-********************************************************************
-*  The tint shader compiler has encountered an unexpected error.   *
-*                                                                  *
-*  Please help us fix this issue by submitting a bug report at     *
-*  crbug.com/tint with the source program that triggered the bug.  *
-********************************************************************
+template<typename T, int K, int N, int M>
+void tintMatrixMultiplyAccumulate(device matrix<T, K, N>& lhs, matrix<T, M, K> rhs) {
+  lhs = lhs * rhs;
+}
+
+template<typename T>
+void tintFloatModuloAccumulate(device T& lhs, T rhs) {
+  lhs = fmod(lhs, rhs);
+}
+template<typename T, int N>
+void tintFloatModuloAccumulate(device vec<T, N>& lhs, int idx, T rhs) {
+  lhs[idx] = fmod(lhs[idx], rhs);
+}
+
+struct S {
+  /* 0x0000 */ int a;
+  /* 0x0004 */ int8_t tint_pad[12];
+  /* 0x0010 */ float4 b;
+  /* 0x0020 */ float2x2 c;
+};
+
+void foo(device S* const tint_symbol) {
+  for((*(tint_symbol)).a <<= 2u; ((*(tint_symbol)).a < 100); (*(tint_symbol)).a <<= 3u) {
+  }
+  for((*(tint_symbol)).b *= float4x4(); ((*(tint_symbol)).b[0] < 100.0f); (*(tint_symbol)).b *= float4x4()) {
+  }
+  for((*(tint_symbol)).c *= 2.0f; ((*(tint_symbol)).c[0][0] < 100.0f); (*(tint_symbol)).c *= 2.0f) {
+  }
+  for(tintMatrixMultiplyAccumulate((*(tint_symbol)).c, (*(tint_symbol)).c); ((*(tint_symbol)).c[0][0] < 100.0f); tintMatrixMultiplyAccumulate((*(tint_symbol)).c, (*(tint_symbol)).c)) {
+  }
+  for(tintFloatModuloAccumulate((*(tint_symbol)).b, 0, 2.0f); ((*(tint_symbol)).b[0] < 100.0f); tintFloatModuloAccumulate((*(tint_symbol)).b, 0, 3.0f)) {
+  }
+}
+
