@@ -17,6 +17,8 @@
 #include <cmath>
 #include <cstring>
 
+#include "gmock/gmock.h"
+
 namespace tint {
 namespace reader {
 namespace wgsl {
@@ -115,9 +117,19 @@ TEST_F(ParserImplTest, ConstLiteral_InvalidFloat_TooLargePositive) {
   ASSERT_EQ(c.value, nullptr);
 }
 
+// Returns true if the given non-Nan float numbers are equal.
+bool FloatEqual(float a, float b) {
+  // Avoid Clang complainging about equality test on float.
+  // -Wfloat-equal.
+  return (a <= b) && (a >= b);
+}
+
 struct FloatLiteralTestCase {
-  const char* input;
+  std::string input;
   float expected;
+  bool operator==(const FloatLiteralTestCase& other) const {
+    return (input == other.input) && FloatEqual(expected, other.expected);
+  }
 };
 
 inline std::ostream& operator<<(std::ostream& out, FloatLiteralTestCase data) {
@@ -326,6 +338,39 @@ FloatLiteralTestCase hexfloat_literal_test_cases[] = {
 INSTANTIATE_TEST_SUITE_P(ParserImplFloatLiteralTest_HexFloat,
                          ParserImplFloatLiteralTest,
                          testing::ValuesIn(hexfloat_literal_test_cases));
+
+// Now test all the same hex float cases, but with 0X instead of 0x
+template <typename ARR>
+std::vector<FloatLiteralTestCase> UpperCase0X(const ARR& cases) {
+  std::vector<FloatLiteralTestCase> result;
+  for (const auto& c : cases) {
+    result.emplace_back(c);
+    auto& input = result.back().input;
+    const auto where = input.find("0x");
+    if (where != std::string::npos) {
+      input[where+1] = 'X';
+    }
+  }
+  return result;
+}
+
+using UpperCase0XTest = ::testing::Test;
+TEST_F(UpperCase0XTest, Samples) {
+  FloatLiteralTestCase cases[] = {
+      {"absent", 0.0}, {"0x", 1.0},      {"0X", 2.0},      {"-0x", 3.0},
+      {"-0X", 4.0},    {"  0x1p1", 5.0}, {"  -0x1p", 6.0}, {" examine ", 7.0}};
+  FloatLiteralTestCase expected[] = {
+      {"absent", 0.0}, {"0X", 1.0},      {"0X", 2.0},      {"-0X", 3.0},
+      {"-0X", 4.0},    {"  0X1p1", 5.0}, {"  -0X1p", 6.0}, {" examine ", 7.0}};
+
+  auto result = UpperCase0X(cases);
+  EXPECT_THAT(result, ::testing::ElementsAreArray(expected));
+}
+
+INSTANTIATE_TEST_SUITE_P(
+    ParserImplFloatLiteralTest_HexFloat_UpperCase0X,
+    ParserImplFloatLiteralTest,
+    testing::ValuesIn(UpperCase0X(hexfloat_literal_test_cases)));
 
 struct InvalidLiteralTestCase {
   const char* input;
