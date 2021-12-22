@@ -5,7 +5,7 @@ intrinsics/gen/ignore/e0187b.wgsl:29:3 warning: use of deprecated intrinsic
 #version 310 es
 precision mediump float;
 
-uniform highp sampler2D arg_0;
+uniform highp sampler2DShadow arg_0;
 
 void ignore_e0187b() {
   arg_0;
@@ -37,7 +37,7 @@ void main() {
 #version 310 es
 precision mediump float;
 
-uniform highp sampler2D arg_0;
+uniform highp sampler2DShadow arg_0;
 
 void ignore_e0187b() {
   arg_0;
@@ -59,7 +59,7 @@ void main() {
 #version 310 es
 precision mediump float;
 
-uniform highp sampler2D arg_0;
+uniform highp sampler2DShadow arg_0;
 
 void ignore_e0187b() {
   arg_0;

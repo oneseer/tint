@@ -1,9 +1,11 @@
+SKIP: FAILED
+
 #version 310 es
 precision mediump float;
 
 
 const uint width = 128u;
-uniform highp sampler2D tex;
+uniform highp sampler2DShadow tex;
 layout (binding = 1) buffer Result_1 {
   float values[];
 } result;
@@ -26,5 +28,12 @@ void main() {
   inputs.GlobalInvocationId = gl_GlobalInvocationID;
   tint_symbol(inputs);
 }
+
+
+Error parsing GLSL shader:
+ERROR: 0:16: 'texelFetch' : no matching overloaded function found 
+ERROR: 0:16: '' : compilation terminated 
+ERROR: 2 compilation errors.  No code generated.
+
 
 

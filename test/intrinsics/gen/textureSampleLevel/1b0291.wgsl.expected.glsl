@@ -3,7 +3,7 @@ SKIP: FAILED
 #version 310 es
 precision mediump float;
 
-uniform highp samplerCube arg_0;
+uniform highp samplerCubeShadow arg_0;
 
 
 void textureSampleLevel_1b0291() {
@@ -43,7 +43,7 @@ ERROR: 2 compilation errors.  No code generated.
 #version 310 es
 precision mediump float;
 
-uniform highp samplerCube arg_0;
+uniform highp samplerCubeShadow arg_0;
 
 
 void textureSampleLevel_1b0291() {
@@ -73,7 +73,7 @@ ERROR: 2 compilation errors.  No code generated.
 #version 310 es
 precision mediump float;
 
-uniform highp samplerCube arg_0;
+uniform highp samplerCubeShadow arg_0;
 
 
 void textureSampleLevel_1b0291() {

@@ -1,7 +1,9 @@
+SKIP: FAILED
+
 #version 310 es
 precision mediump float;
 
-uniform highp sampler2DArray arg_0;
+uniform highp sampler2DArrayShadow arg_0;
 
 
 void textureSample_8522e7() {
@@ -15,5 +17,12 @@ void fragment_main() {
 void main() {
   fragment_main();
 }
+
+
+Error parsing GLSL shader:
+ERROR: 0:8: 'textureOffset' : no matching overloaded function found 
+ERROR: 0:8: '' : compilation terminated 
+ERROR: 2 compilation errors.  No code generated.
+
 
 

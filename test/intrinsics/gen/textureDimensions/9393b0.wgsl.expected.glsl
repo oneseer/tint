@@ -1,7 +1,7 @@
 #version 310 es
 precision mediump float;
 
-uniform highp samplerCube arg_0;
+uniform highp samplerCubeShadow arg_0;
 
 void textureDimensions_9393b0() {
   ivec2 res = textureSize(arg_0, 0);
@@ -33,7 +33,7 @@ void main() {
 #version 310 es
 precision mediump float;
 
-uniform highp samplerCube arg_0;
+uniform highp samplerCubeShadow arg_0;
 
 void textureDimensions_9393b0() {
   ivec2 res = textureSize(arg_0, 0);
@@ -55,7 +55,7 @@ void main() {
 #version 310 es
 precision mediump float;
 
-uniform highp samplerCube arg_0;
+uniform highp samplerCubeShadow arg_0;
 
 void textureDimensions_9393b0() {
   ivec2 res = textureSize(arg_0, 0);

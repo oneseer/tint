@@ -1,7 +1,9 @@
+SKIP: FAILED
+
 #version 310 es
 precision mediump float;
 
-uniform highp sampler2D arg_0;
+uniform highp sampler2DShadow arg_0;
 
 void textureLoad_19cf87() {
   float res = texelFetch(arg_0, ivec2(0, 0), 0).x;
@@ -30,10 +32,17 @@ void main() {
 }
 
 
+Error parsing GLSL shader:
+ERROR: 0:7: 'texelFetch' : no matching overloaded function found 
+ERROR: 0:7: '' : compilation terminated 
+ERROR: 2 compilation errors.  No code generated.
+
+
+
 #version 310 es
 precision mediump float;
 
-uniform highp sampler2D arg_0;
+uniform highp sampler2DShadow arg_0;
 
 void textureLoad_19cf87() {
   float res = texelFetch(arg_0, ivec2(0, 0), 0).x;
@@ -52,10 +61,17 @@ void main() {
 }
 
 
+Error parsing GLSL shader:
+ERROR: 0:7: 'texelFetch' : no matching overloaded function found 
+ERROR: 0:7: '' : compilation terminated 
+ERROR: 2 compilation errors.  No code generated.
+
+
+
 #version 310 es
 precision mediump float;
 
-uniform highp sampler2D arg_0;
+uniform highp sampler2DShadow arg_0;
 
 void textureLoad_19cf87() {
   float res = texelFetch(arg_0, ivec2(0, 0), 0).x;
@@ -73,5 +89,12 @@ void compute_main() {
 void main() {
   compute_main();
 }
+
+
+Error parsing GLSL shader:
+ERROR: 0:7: 'texelFetch' : no matching overloaded function found 
+ERROR: 0:7: '' : compilation terminated 
+ERROR: 2 compilation errors.  No code generated.
+
 
 

@@ -7,7 +7,7 @@ intrinsics/gen/ignore/ad88be.wgsl:29:3 warning: use of deprecated intrinsic
 #version 310 es
 precision mediump float;
 
-uniform highp samplerCubeArray arg_0;
+uniform highp samplerCubeArrayShadow arg_0;
 
 void ignore_ad88be() {
   arg_0;
@@ -37,7 +37,7 @@ void main() {
 
 
 Error parsing GLSL shader:
-ERROR: 0:4: 'samplerCubeArray' : Reserved word. 
+ERROR: 0:4: 'samplerCubeArrayShadow' : Reserved word. 
 ERROR: 0:4: '' : compilation terminated 
 ERROR: 2 compilation errors.  No code generated.
 
@@ -46,7 +46,7 @@ ERROR: 2 compilation errors.  No code generated.
 #version 310 es
 precision mediump float;
 
-uniform highp samplerCubeArray arg_0;
+uniform highp samplerCubeArrayShadow arg_0;
 
 void ignore_ad88be() {
   arg_0;
@@ -66,7 +66,7 @@ void main() {
 
 
 Error parsing GLSL shader:
-ERROR: 0:4: 'samplerCubeArray' : Reserved word. 
+ERROR: 0:4: 'samplerCubeArrayShadow' : Reserved word. 
 ERROR: 0:4: '' : compilation terminated 
 ERROR: 2 compilation errors.  No code generated.
 
@@ -75,7 +75,7 @@ ERROR: 2 compilation errors.  No code generated.
 #version 310 es
 precision mediump float;
 
-uniform highp samplerCubeArray arg_0;
+uniform highp samplerCubeArrayShadow arg_0;
 
 void ignore_ad88be() {
   arg_0;
@@ -96,7 +96,7 @@ void main() {
 
 
 Error parsing GLSL shader:
-ERROR: 0:4: 'samplerCubeArray' : Reserved word. 
+ERROR: 0:4: 'samplerCubeArrayShadow' : Reserved word. 
 ERROR: 0:4: '' : compilation terminated 
 ERROR: 2 compilation errors.  No code generated.
 

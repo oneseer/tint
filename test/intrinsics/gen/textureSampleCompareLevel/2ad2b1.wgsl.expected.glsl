@@ -1,13 +1,11 @@
-SKIP: FAILED
-
 #version 310 es
 precision mediump float;
 
-uniform highp sampler2D arg_0;
+uniform highp sampler2DShadow arg_0;
 
 
 void textureSampleCompareLevel_2ad2b1() {
-  float res = texture(arg_0, vec2(0.0f, 0.0f), 1.0f);
+  float res = texture(arg_0, vec3(0.0f, 0.0f, 1.0f));
 }
 
 struct tint_symbol {
@@ -33,21 +31,14 @@ void main() {
 }
 
 
-Error parsing GLSL shader:
-ERROR: 0:8: 'texture' : no matching overloaded function found 
-ERROR: 0:8: '' : compilation terminated 
-ERROR: 2 compilation errors.  No code generated.
-
-
-
 #version 310 es
 precision mediump float;
 
-uniform highp sampler2D arg_0;
+uniform highp sampler2DShadow arg_0;
 
 
 void textureSampleCompareLevel_2ad2b1() {
-  float res = texture(arg_0, vec2(0.0f, 0.0f), 1.0f);
+  float res = texture(arg_0, vec3(0.0f, 0.0f, 1.0f));
 }
 
 struct tint_symbol {
@@ -63,21 +54,14 @@ void main() {
 }
 
 
-Error parsing GLSL shader:
-ERROR: 0:8: '=' :  cannot convert from ' global highp 4-component vector of float' to ' temp mediump float'
-ERROR: 0:8: '' : compilation terminated 
-ERROR: 2 compilation errors.  No code generated.
-
-
-
 #version 310 es
 precision mediump float;
 
-uniform highp sampler2D arg_0;
+uniform highp sampler2DShadow arg_0;
 
 
 void textureSampleCompareLevel_2ad2b1() {
-  float res = texture(arg_0, vec2(0.0f, 0.0f), 1.0f);
+  float res = texture(arg_0, vec3(0.0f, 0.0f, 1.0f));
 }
 
 struct tint_symbol {
@@ -92,12 +76,5 @@ void compute_main() {
 void main() {
   compute_main();
 }
-
-
-Error parsing GLSL shader:
-ERROR: 0:8: '=' :  cannot convert from ' global highp 4-component vector of float' to ' temp mediump float'
-ERROR: 0:8: '' : compilation terminated 
-ERROR: 2 compilation errors.  No code generated.
-
 
 

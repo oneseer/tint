@@ -3,7 +3,7 @@ SKIP: FAILED
 #version 310 es
 precision mediump float;
 
-uniform highp sampler2DArray arg_0;
+uniform highp sampler2DArrayShadow arg_0;
 
 void textureNumLevels_f5828d() {
   int res = textureQueryLevels(arg_0);;
@@ -43,7 +43,7 @@ ERROR: 3 compilation errors.  No code generated.
 #version 310 es
 precision mediump float;
 
-uniform highp sampler2DArray arg_0;
+uniform highp sampler2DArrayShadow arg_0;
 
 void textureNumLevels_f5828d() {
   int res = textureQueryLevels(arg_0);;
@@ -73,7 +73,7 @@ ERROR: 3 compilation errors.  No code generated.
 #version 310 es
 precision mediump float;
 
-uniform highp sampler2DArray arg_0;
+uniform highp sampler2DArrayShadow arg_0;
 
 void textureNumLevels_f5828d() {
   int res = textureQueryLevels(arg_0);;

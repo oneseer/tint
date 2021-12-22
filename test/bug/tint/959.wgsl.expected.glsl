@@ -61,14 +61,14 @@ uniform highp sampler2D t4;
 uniform highp sampler2D t5;
 uniform highp sampler2D t6;
 uniform highp sampler2D t7;
-uniform highp sampler2D t8;
-uniform highp sampler2D t9;
-uniform highp sampler2D t10;
-uniform highp sampler2D t11;
-uniform highp sampler2D t12;
-uniform highp sampler2D t13;
-uniform highp sampler2D t14;
-uniform highp sampler2D t15;
+uniform highp sampler2DShadow t8;
+uniform highp sampler2DShadow t9;
+uniform highp sampler2DShadow t10;
+uniform highp sampler2DShadow t11;
+uniform highp sampler2DShadow t12;
+uniform highp sampler2DShadow t13;
+uniform highp sampler2DShadow t14;
+uniform highp sampler2DShadow t15;
 
 
 

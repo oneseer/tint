@@ -5,7 +5,7 @@ intrinsics/gen/ignore/509355.wgsl:29:3 warning: use of deprecated intrinsic
 #version 310 es
 precision mediump float;
 
-uniform highp samplerCube arg_0;
+uniform highp samplerCubeShadow arg_0;
 
 void ignore_509355() {
   arg_0;
@@ -37,7 +37,7 @@ void main() {
 #version 310 es
 precision mediump float;
 
-uniform highp samplerCube arg_0;
+uniform highp samplerCubeShadow arg_0;
 
 void ignore_509355() {
   arg_0;
@@ -59,7 +59,7 @@ void main() {
 #version 310 es
 precision mediump float;
 
-uniform highp samplerCube arg_0;
+uniform highp samplerCubeShadow arg_0;
 
 void ignore_509355() {
   arg_0;

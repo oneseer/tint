@@ -1,3 +1,5 @@
+SKIP: FAILED
+
 #version 310 es
 precision mediump float;
 
@@ -8,7 +10,7 @@ struct FragmentOutput {
   vec4 color;
 };
 
-uniform highp sampler2D depthMap;
+uniform highp sampler2DShadow depthMap;
 
 
 struct tint_symbol_3 {
@@ -42,5 +44,12 @@ void main() {
   outputs = tint_symbol(inputs);
   color = outputs.color;
 }
+
+
+Error parsing GLSL shader:
+ERROR: 0:22: 'texture' : no matching overloaded function found 
+ERROR: 0:22: '' : compilation terminated 
+ERROR: 2 compilation errors.  No code generated.
+
 
 
