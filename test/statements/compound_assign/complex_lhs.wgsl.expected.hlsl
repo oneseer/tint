@@ -1,10 +1,33 @@
-SKIP: FAILED
+void set_int4(inout int4 vec, int idx, int val) {
+  vec = (idx.xxxx == int4(0, 1, 2, 3)) ? val.xxxx : vec;
+}
 
-../../src/transform/decompose_memory_access.cc:902 internal compiler error: unimplemented compound assignment
+[numthreads(1, 1, 1)]
+void unused_entry_point() {
+  return;
+}
 
-********************************************************************
-*  The tint shader compiler has encountered an unexpected error.   *
-*                                                                  *
-*  Please help us fix this issue by submitting a bug report at     *
-*  crbug.com/tint with the source program that triggered the bug.  *
-********************************************************************
+struct S {
+  int4 a[4];
+};
+
+static int counter = 0;
+
+int foo() {
+  counter += 1;
+  return counter;
+}
+
+int bar() {
+  counter += 2;
+  return counter;
+}
+
+void main() {
+  S x = (S)0;
+  {
+    int4 tint_symbol_1[4] = x.a;
+    set_int4(tint_symbol_1[foo()], bar(), 5);
+    x.a = tint_symbol_1;
+  }
+}

@@ -1,10 +1,14 @@
-SKIP: FAILED
+[numthreads(1, 1, 1)]
+void unused_entry_point() {
+  return;
+}
 
-../../src/transform/decompose_memory_access.cc:902 internal compiler error: unimplemented compound assignment
+RWByteAddressBuffer v : register(u0, space0);
 
-********************************************************************
-*  The tint shader compiler has encountered an unexpected error.   *
-*                                                                  *
-*  Please help us fix this issue by submitting a bug report at     *
-*  crbug.com/tint with the source program that triggered the bug.  *
-********************************************************************
+void tint_symbol(RWByteAddressBuffer buffer, uint offset, int4 rhs) {
+  buffer.Store4(offset, asuint((asint(buffer.Load4(offset)) % (rhs == int4(0, 0, 0, 0) ? int4(1, 1, 1, 1) : rhs))));
+}
+
+void foo() {
+  tint_symbol(v, 0u, int4((2).xxxx));
+}

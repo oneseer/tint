@@ -1,10 +1,18 @@
-SKIP: FAILED
+[numthreads(1, 1, 1)]
+void unused_entry_point() {
+  return;
+}
 
-../../src/transform/decompose_memory_access.cc:902 internal compiler error: unimplemented compound assignment
+static int a = 0;
+static float b = 0.0f;
 
-********************************************************************
-*  The tint shader compiler has encountered an unexpected error.   *
-*                                                                  *
-*  Please help us fix this issue by submitting a bug report at     *
-*  crbug.com/tint with the source program that triggered the bug.  *
-********************************************************************
+void foo(int maybe_zero) {
+  a /= 1;
+  a %= 1;
+  a /= (maybe_zero == 0 ? 1 : maybe_zero);
+  a %= (maybe_zero == 0 ? 1 : maybe_zero);
+  b /= 0.0f;
+  b %= 0.0f;
+  b /= float(maybe_zero);
+  b %= float(maybe_zero);
+}

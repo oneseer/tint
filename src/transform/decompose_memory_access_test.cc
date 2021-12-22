@@ -1394,6 +1394,200 @@ fn main() {
   EXPECT_EQ(expect, str(got));
 }
 
+TEST_F(DecomposeMemoryAccessTest, SB_CompoundAssignment) {
+  auto* src = R"(
+struct SB {
+  a : i32;
+  b : vec3<u32>;
+  c : mat2x2<f32>;
+};
+
+[[group(0), binding(0)]] var<storage, read_write> sb : SB;
+
+[[stage(compute), workgroup_size(1)]]
+fn main() {
+  // Same op different types.
+  // Tests that we create different helper functions for each type.
+  sb.a += 2;
+  sb.b += vec3(2u);
+  sb.c += mat2x2(vec2(1.0), vec2(2.0));
+
+  // Same types as above, but with different ops.
+  // Tests that we create new helper functions for the new ops.
+  sb.a *= 2;
+  sb.b *= vec3(2u);
+  sb.c *= mat2x2(vec2(1.0), vec2(2.0));
+
+  // Repeat the above (same types and same ops).
+  // Tests that we reuse the existing helper functions/
+  sb.a *= 3;
+  sb.b *= vec3(3u);
+  sb.c *= mat2x2(vec2(3.0), vec2(4.0));
+}
+)";
+
+  auto* expect = R"(
+struct SB {
+  a : i32;
+  b : vec3<u32>;
+  c : mat2x2<f32>;
+};
+
+[[group(0), binding(0)]] var<storage, read_write> sb : SB;
+
+[[internal(intrinsic_load_storage_i32), internal(disable_validation__function_has_no_body)]]
+fn tint_symbol_1([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32) -> i32
+
+[[internal(intrinsic_store_storage_i32), internal(disable_validation__function_has_no_body)]]
+fn tint_symbol_2([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, value : i32)
+
+fn tint_symbol([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, rhs : i32) {
+  tint_symbol_2(buffer, offset, (tint_symbol_1(buffer, offset) + rhs));
+}
+
+[[internal(intrinsic_load_storage_vec3_u32), internal(disable_validation__function_has_no_body)]]
+fn tint_symbol_4([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32) -> vec3<u32>
+
+[[internal(intrinsic_store_storage_vec3_u32), internal(disable_validation__function_has_no_body)]]
+fn tint_symbol_5([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, value : vec3<u32>)
+
+fn tint_symbol_3([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, rhs : vec3<u32>) {
+  tint_symbol_5(buffer, offset, (tint_symbol_4(buffer, offset) + rhs));
+}
+
+[[internal(intrinsic_load_storage_vec2_f32), internal(disable_validation__function_has_no_body)]]
+fn tint_symbol_8([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32) -> vec2<f32>
+
+fn tint_symbol_7([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32) -> mat2x2<f32> {
+  return mat2x2<f32>(tint_symbol_8(buffer, (offset + 0u)), tint_symbol_8(buffer, (offset + 8u)));
+}
+
+[[internal(intrinsic_store_storage_vec2_f32), internal(disable_validation__function_has_no_body)]]
+fn tint_symbol_10([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, value : vec2<f32>)
+
+fn tint_symbol_9([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, value : mat2x2<f32>) {
+  tint_symbol_10(buffer, (offset + 0u), value[0u]);
+  tint_symbol_10(buffer, (offset + 8u), value[1u]);
+}
+
+fn tint_symbol_6([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, rhs : mat2x2<f32>) {
+  tint_symbol_9(buffer, offset, (tint_symbol_7(buffer, offset) + rhs));
+}
+
+fn tint_symbol_11([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, rhs : i32) {
+  tint_symbol_2(buffer, offset, (tint_symbol_1(buffer, offset) * rhs));
+}
+
+fn tint_symbol_12([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, rhs : vec3<u32>) {
+  tint_symbol_5(buffer, offset, (tint_symbol_4(buffer, offset) * rhs));
+}
+
+fn tint_symbol_13([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, rhs : mat2x2<f32>) {
+  tint_symbol_9(buffer, offset, (tint_symbol_7(buffer, offset) * rhs));
+}
+
+[[stage(compute), workgroup_size(1)]]
+fn main() {
+  tint_symbol(sb, 0u, 2);
+  tint_symbol_3(sb, 16u, vec3(2u));
+  tint_symbol_6(sb, 32u, mat2x2(vec2(1.0), vec2(2.0)));
+  tint_symbol_11(sb, 0u, 2);
+  tint_symbol_12(sb, 16u, vec3(2u));
+  tint_symbol_13(sb, 32u, mat2x2(vec2(1.0), vec2(2.0)));
+  tint_symbol_11(sb, 0u, 3);
+  tint_symbol_12(sb, 16u, vec3(3u));
+  tint_symbol_13(sb, 32u, mat2x2(vec2(3.0), vec2(4.0)));
+}
+)";
+
+  auto got = Run<DecomposeMemoryAccess>(src);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+// Test cases where a compound assignment has different types for the LHS and
+// the RHS. This doesn't happen for regular assignment, so make sure we test the
+// additional logic needed to handle this.
+TEST_F(DecomposeMemoryAccessTest,
+       SB_CompoundAssignment_LhsAndRhsDifferentTypes) {
+  auto* src = R"(
+struct SB {
+  a : i32;
+  b : vec4<f32>;
+  c : mat2x2<f32>;
+};
+
+[[group(0), binding(0)]] var<storage, read_write> sb : SB;
+
+[[stage(compute), workgroup_size(1)]]
+fn main() {
+  sb.a <<= 2u;
+  sb.b *= mat4x4(vec4(1.0), vec4(0.0), vec4(2.0), vec4(0.0));
+  sb.c *= 2.0;
+}
+)";
+
+  auto* expect = R"(
+struct SB {
+  a : i32;
+  b : vec4<f32>;
+  c : mat2x2<f32>;
+};
+
+[[group(0), binding(0)]] var<storage, read_write> sb : SB;
+
+[[internal(intrinsic_load_storage_i32), internal(disable_validation__function_has_no_body)]]
+fn tint_symbol_1([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32) -> i32
+
+[[internal(intrinsic_store_storage_i32), internal(disable_validation__function_has_no_body)]]
+fn tint_symbol_2([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, value : i32)
+
+fn tint_symbol([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, rhs : u32) {
+  tint_symbol_2(buffer, offset, (tint_symbol_1(buffer, offset) << rhs));
+}
+
+[[internal(intrinsic_load_storage_vec4_f32), internal(disable_validation__function_has_no_body)]]
+fn tint_symbol_4([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32) -> vec4<f32>
+
+[[internal(intrinsic_store_storage_vec4_f32), internal(disable_validation__function_has_no_body)]]
+fn tint_symbol_5([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, value : vec4<f32>)
+
+fn tint_symbol_3([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, rhs : mat4x4<f32>) {
+  tint_symbol_5(buffer, offset, (tint_symbol_4(buffer, offset) * rhs));
+}
+
+[[internal(intrinsic_load_storage_vec2_f32), internal(disable_validation__function_has_no_body)]]
+fn tint_symbol_8([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32) -> vec2<f32>
+
+fn tint_symbol_7([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32) -> mat2x2<f32> {
+  return mat2x2<f32>(tint_symbol_8(buffer, (offset + 0u)), tint_symbol_8(buffer, (offset + 8u)));
+}
+
+[[internal(intrinsic_store_storage_vec2_f32), internal(disable_validation__function_has_no_body)]]
+fn tint_symbol_10([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, value : vec2<f32>)
+
+fn tint_symbol_9([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, value : mat2x2<f32>) {
+  tint_symbol_10(buffer, (offset + 0u), value[0u]);
+  tint_symbol_10(buffer, (offset + 8u), value[1u]);
+}
+
+fn tint_symbol_6([[internal(disable_validation__ignore_constructible_function_parameter)]] buffer : SB, offset : u32, rhs : f32) {
+  tint_symbol_9(buffer, offset, (tint_symbol_7(buffer, offset) * rhs));
+}
+
+[[stage(compute), workgroup_size(1)]]
+fn main() {
+  tint_symbol(sb, 0u, 2u);
+  tint_symbol_3(sb, 16u, mat4x4(vec4(1.0), vec4(0.0), vec4(2.0), vec4(0.0)));
+  tint_symbol_6(sb, 32u, 2.0);
+}
+)";
+
+  auto got = Run<DecomposeMemoryAccess>(src);
+
+  EXPECT_EQ(expect, str(got));
+}
+
 }  // namespace
 }  // namespace transform
 }  // namespace tint
