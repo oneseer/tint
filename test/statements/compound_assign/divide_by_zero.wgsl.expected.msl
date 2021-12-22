@@ -1,10 +1,24 @@
-SKIP: FAILED
+#include <metal_stdlib>
 
-../../src/writer/msl/generator_impl.cc:330 internal compiler error: unimplemented compound assignment
+using namespace metal;
 
-********************************************************************
-*  The tint shader compiler has encountered an unexpected error.   *
-*                                                                  *
-*  Please help us fix this issue by submitting a bug report at     *
-*  crbug.com/tint with the source program that triggered the bug.  *
-********************************************************************
+template<typename T>
+void tintFloatModuloAccumulate(thread T& lhs, T rhs) {
+  lhs = fmod(lhs, rhs);
+}
+template<typename T, int N>
+void tintFloatModuloAccumulate(thread vec<T, N>& lhs, int idx, T rhs) {
+  lhs[idx] = fmod(lhs[idx], rhs);
+}
+
+void foo(int maybe_zero, thread int* const tint_symbol, thread float* const tint_symbol_1) {
+  *(tint_symbol) /= 0;
+  *(tint_symbol) %= 0;
+  *(tint_symbol) /= maybe_zero;
+  *(tint_symbol) %= maybe_zero;
+  *(tint_symbol_1) /= 0.0f;
+  tintFloatModuloAccumulate(*(tint_symbol_1), 0.0f);
+  *(tint_symbol_1) /= float(maybe_zero);
+  tintFloatModuloAccumulate(*(tint_symbol_1), float(maybe_zero));
+}
+
