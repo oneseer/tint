@@ -111,6 +111,24 @@ struct LoadStoreKey {
   };
 };
 
+/// CompoundKey is the unordered map key to a compound assignment intrinsic.
+struct CompoundKey {
+  ast::StorageClass const storage_class;    // buffer storage class
+  sem::Type const* buf_ty = nullptr;        // buffer type
+  sem::Type const* lhs_ty = nullptr;        // type of the lhs
+  sem::Type const* rhs_ty = nullptr;        // type of the rhs
+  ast::BinaryOp op = ast::BinaryOp::kNone;  // binary operator
+  bool operator==(const CompoundKey& rhs) const {
+    return storage_class == rhs.storage_class && buf_ty == rhs.buf_ty &&
+           lhs_ty == rhs.lhs_ty && rhs_ty == rhs.rhs_ty && op == rhs.op;
+  }
+  struct Hasher {
+    inline std::size_t operator()(const CompoundKey& u) const {
+      return utils::Hash(u.storage_class, u.buf_ty, u.lhs_ty, u.rhs_ty, u.op);
+    }
+  };
+};
+
 /// AtomicKey is the unordered map key to an atomic intrinsic.
 struct AtomicKey {
   sem::Type const* buf_ty = nullptr;  // buffer type
@@ -310,6 +328,8 @@ struct DecomposeMemoryAccess::State {
   std::unordered_map<LoadStoreKey, Symbol, LoadStoreKey::Hasher> load_funcs;
   /// [buffer-type, element-type] -> store function name
   std::unordered_map<LoadStoreKey, Symbol, LoadStoreKey::Hasher> store_funcs;
+  /// [buffer-type, lhs-type, rhs-type, op] -> compound function name
+  std::unordered_map<CompoundKey, Symbol, CompoundKey::Hasher> compound_funcs;
   /// [buffer-type, element-type, atomic-op] -> load function name
   std::unordered_map<AtomicKey, Symbol, AtomicKey::Hasher> atomic_funcs;
   /// List of storage or uniform buffer writes
@@ -630,6 +650,62 @@ struct DecomposeMemoryAccess::State {
         });
   }
 
+  /// CompoundFunc() returns a symbol to an intrinsic function that performs a
+  /// compound assignment for an element of type `lhs_ty` to a storage buffer of
+  /// type `buf_ty`. The function has the signature:
+  ///   `fn compound(buf : buf_ty, offset : u32, value : rhs_ty)`
+  /// @param buf_ty the storage buffer type
+  /// @param lhs_ty the type of the LHS
+  /// @param rhs_ty the type of the RHS
+  /// @param op the binary operator
+  /// @param var_user the variable user
+  /// @return the name of the function that performs the compound assignment
+  Symbol CompoundFunc(const sem::Type* buf_ty,
+                      const sem::Type* lhs_ty,
+                      const sem::Type* rhs_ty,
+                      ast::BinaryOp op,
+                      const sem::VariableUser* var_user) {
+    auto storage_class = var_user->Variable()->StorageClass();
+    return utils::GetOrCreate(
+        compound_funcs, CompoundKey{storage_class, buf_ty, lhs_ty, rhs_ty, op},
+        [&] {
+          auto* buf_ast_ty = CreateASTTypeFor(ctx, buf_ty);
+          auto* rhs_ast_ty = CreateASTTypeFor(ctx, rhs_ty);
+          auto* disable_validation = b.Disable(
+              ast::DisabledValidation::kIgnoreConstructibleFunctionParameter);
+          ast::VariableList params{
+              // Note: The buffer parameter requires the StorageClass in
+              // order for HLSL to emit this as a ByteAddressBuffer.
+
+              b.create<ast::Variable>(b.Sym("buffer"), storage_class,
+                                      var_user->Variable()->Access(),
+                                      buf_ast_ty, true, nullptr,
+                                      ast::DecorationList{disable_validation}),
+              b.Param("offset", b.ty.u32()),
+              b.Param("rhs", rhs_ast_ty),
+          };
+
+          auto name = b.Sym();
+          ast::StatementList body;
+
+          // Load the value of the LHS.
+          auto load = LoadFunc(buf_ty, lhs_ty, var_user);
+          auto* lhs = b.Call(load, "buffer", "offset");
+
+          // Perform the binary operation.
+          auto* result =
+              b.create<ast::BinaryExpression>(op, lhs, b.Expr("rhs"));
+
+          // Store the result back to the LHS.
+          auto store = StoreFunc(buf_ty, lhs_ty, var_user);
+          auto* store_call = b.Call(store, "buffer", "offset", result);
+          body.emplace_back(b.CallStmt(store_call));
+
+          b.Func(name, params, b.ty.void_(), body);
+          return name;
+        });
+  }
+
   /// AtomicFunc() returns a symbol to an intrinsic function that performs an
   /// atomic operation from a storage buffer of type `buf_ty`. The function has
   /// the signature:
@@ -897,12 +973,6 @@ void DecomposeMemoryAccess::Run(CloneContext& ctx, const DataMap&, DataMap&) {
     }
 
     if (auto* assign = node->As<ast::AssignmentStatement>()) {
-      // TODO(crbug.com/tint/1325): Implement this.
-      if (assign->IsCompound()) {
-        TINT_ICE(Transform, ctx.dst->Diagnostics())
-            << "unimplemented compound assignment";
-        return;
-      }
       // X = Y
       // Move the LHS access to a store.
       if (auto lhs = state.TakeAccess(assign->lhs)) {
@@ -985,8 +1055,15 @@ void DecomposeMemoryAccess::Run(CloneContext& ctx, const DataMap&, DataMap&) {
       auto* buf_ty = store.target.var->Type()->UnwrapRef();
       auto* el_ty = store.target.type->UnwrapRef();
       auto* value = store.assignment->rhs;
-      Symbol func = state.StoreFunc(buf_ty, el_ty,
-                                    store.target.var->As<sem::VariableUser>());
+      Symbol func;
+      if (store.assignment->IsCompound()) {
+        auto* rhs_ty = ctx.src->Sem().Get(store.assignment->rhs)->Type();
+        func = state.CompoundFunc(buf_ty, el_ty, rhs_ty, store.assignment->op,
+                                  store.target.var->As<sem::VariableUser>());
+      } else {
+        func = state.StoreFunc(buf_ty, el_ty,
+                               store.target.var->As<sem::VariableUser>());
+      }
       auto* call = ctx.dst->Call(func, ctx.CloneWithoutTransform(buf), offset,
                                  ctx.Clone(value));
       return ctx.dst->CallStmt(call);
