@@ -1,10 +1,11 @@
-SKIP: FAILED
+#include <metal_stdlib>
 
-../../src/writer/msl/generator_impl.cc:330 internal compiler error: unimplemented compound assignment
+using namespace metal;
+struct S {
+  /* 0x0000 */ float4 a;
+};
 
-********************************************************************
-*  The tint shader compiler has encountered an unexpected error.   *
-*                                                                  *
-*  Please help us fix this issue by submitting a bug report at     *
-*  crbug.com/tint with the source program that triggered the bug.  *
-********************************************************************
+void foo(device S* const tint_symbol) {
+  (*(tint_symbol)).a *= float4x4();
+}
+
