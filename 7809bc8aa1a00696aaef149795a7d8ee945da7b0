@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf578113_31f24540",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-23T18:45:08Z",
+      "side": 1,
+      "message": "Looks good, just a few minor nits.",
+      "revId": "7809bc8aa1a00696aaef149795a7d8ee945da7b0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b79f37b1_a0cd1670",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-23T18:45:08Z",
+      "side": 1,
+      "message": "spelling: complaining",
+      "range": {
+        "startLine": 122,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 30
+      },
+      "revId": "7809bc8aa1a00696aaef149795a7d8ee945da7b0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de13ca8_93fd544b",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-23T18:45:08Z",
+      "side": 1,
+      "message": "nit: No need for a function here, you can make this:\n\nFloatLiteralTestCaseList float_literal_test_cases \u003d {\n  // as before\n};\n\nWould just reduce a bit of the extra typing/indirection, not a perf thing.",
+      "range": {
+        "startLine": 157,
+        "startChar": 25,
+        "endLine": 157,
+        "endChar": 42
+      },
+      "revId": "7809bc8aa1a00696aaef149795a7d8ee945da7b0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bae09b6_d2f65c2a",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-23T18:45:08Z",
+      "side": 1,
+      "message": "nit: add `result.reserve(cases.size());` to avoid extra heap allocations during emplace_back.",
+      "range": {
+        "startLine": 353,
+        "startChar": 36,
+        "endLine": 353,
+        "endChar": 42
+      },
+      "revId": "7809bc8aa1a00696aaef149795a7d8ee945da7b0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
