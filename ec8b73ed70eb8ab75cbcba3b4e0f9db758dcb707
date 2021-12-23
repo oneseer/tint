@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140c9c34_de7e02fe",
+        "filename": "src/program_builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2099,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-23T18:36:00Z",
+      "side": 1,
+      "message": "Hmm, I find it difficult to know that these Assignment statements represent a compound assingment by virtue of there being a third parameter. I\u0027m fine with this contract being the case on the AssignmentStatement class, but for the ProgramBuilder DSL, I\u0027d recommend making new functions \"CompoundAssign\" that take the third param, and leaving the original ones without the default BinaryOp arg.",
+      "range": {
+        "startLine": 2099,
+        "startChar": 34,
+        "endLine": 2099,
+        "endChar": 40
+      },
+      "revId": "ec8b73ed70eb8ab75cbcba3b4e0f9db758dcb707",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5825af14_c5027a27",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2543,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-12-23T18:36:00Z",
+      "side": 1,
+      "message": "I wonder if we should add a AssignmentStatement::IsCompound() to make this even more clear?",
+      "range": {
+        "startLine": 2543,
+        "startChar": 8,
+        "endLine": 2543,
+        "endChar": 40
+      },
+      "revId": "ec8b73ed70eb8ab75cbcba3b4e0f9db758dcb707",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
