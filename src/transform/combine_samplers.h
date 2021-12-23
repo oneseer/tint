@@ -44,6 +44,9 @@ class CombineSamplers : public Castable<CombineSamplers, Transform> {
   std::unordered_map<sem::TextureSamplerPair, const ast::Variable*>
       global_combined_texture_samplers_;
   const ast::Variable* dummy_sampler_ = nullptr;
+  const ast::Type* CreateCombinedASTTypeFor(CloneContext& ctx,
+                                            const sem::Type* texture_type,
+                                            const sem::Type* sampler_type);
 };
 
 }  // namespace transform
