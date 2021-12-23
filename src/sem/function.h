@@ -16,6 +16,7 @@
 #define SRC_SEM_FUNCTION_H_
 
 #include <array>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -130,6 +131,25 @@ class Function : public Castable<Function, CallTarget> {
   /// @param intrinsic the intrinsic this function directly calls
   void AddDirectlyCalledIntrinsic(const Intrinsic* intrinsic) {
     directly_called_intrinsics_.add(intrinsic);
+  }
+
+  void AddTextureSamplerPair(const sem::Variable* texture,
+                             const sem::Variable* sampler) {
+    texture_sampler_pairs_.add(TextureSamplerPair(texture, sampler));
+  }
+
+  const ast::Variable* GetCombinedTextureSampler(
+      const TextureSamplerPair& pair) const {
+    return combined_texture_samplers_[pair];
+  }
+
+  void SetCombinedTextureSampler(const TextureSamplerPair& pair,
+                                 const ast::Variable* var) const {
+    combined_texture_samplers_[pair] = var;
+  }
+
+  std::vector<TextureSamplerPair> TextureSamplerPairs() const {
+    return texture_sampler_pairs_;
   }
 
   /// @returns the list of direct calls to functions / intrinsics made by this
@@ -259,6 +279,9 @@ class Function : public Castable<Function, CallTarget> {
   utils::UniqueVector<const GlobalVariable*> transitively_referenced_globals_;
   utils::UniqueVector<const Function*> transitively_called_functions_;
   utils::UniqueVector<const Intrinsic*> directly_called_intrinsics_;
+  utils::UniqueVector<TextureSamplerPair> texture_sampler_pairs_;
+  mutable std::unordered_map<TextureSamplerPair, const ast::Variable*>
+      combined_texture_samplers_;
   std::vector<const Call*> direct_calls_;
   std::vector<const Call*> callsites_;
   std::vector<const Function*> ancestor_entry_points_;

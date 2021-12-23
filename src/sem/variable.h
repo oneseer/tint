@@ -15,6 +15,7 @@
 #ifndef SRC_SEM_VARIABLE_H_
 #define SRC_SEM_VARIABLE_H_
 
+#include <utility>
 #include <vector>
 
 #include "src/ast/access.h"
@@ -37,6 +38,8 @@ namespace sem {
 class CallTarget;
 class Type;
 class VariableUser;
+
+typedef std::pair<const Variable*, const Variable*> TextureSamplerPair;
 
 /// Variable is the base class for local variables, global variables and
 /// parameters.
@@ -250,5 +253,21 @@ class VariableUser : public Castable<VariableUser, Expression> {
 
 }  // namespace sem
 }  // namespace tint
+
+namespace std {
+
+/// Custom std::hash specialization for TextureSamplerPair
+template <>
+class hash<tint::sem::TextureSamplerPair> {
+ public:
+  /// @param i the texture/sampler pair to create a hash for
+  /// @return the hash value
+  inline std::size_t operator()(const tint::sem::TextureSamplerPair& i) const {
+    return std::hash<const tint::sem::Variable*>()(i.first) ^
+           std::hash<const tint::sem::Variable*>()(i.second);
+  }
+};
+
+}  // namespace std
 
 #endif  // SRC_SEM_VARIABLE_H_
