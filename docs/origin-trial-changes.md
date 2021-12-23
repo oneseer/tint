@@ -9,6 +9,7 @@
 ### New Features
 
 * Vector and matrix element type can now be inferred from constructor argument types. [tint:1334](https://crbug.com/tint/1334)
+* Compound assignment statements are now supported. [tint:1325](https://crbug.com/tint/1325)
 
 ## Changes for M98
 
