@@ -51,8 +51,10 @@ fn main() -> vec4<f32> {
 
 [[group(0), binding(0)]] var ts : texture_2d<f32>;
 
+[[group(4294967295), binding(4294967295)]] var dummy_sampler : sampler;
+
 fn main() -> vec4<f32> {
-  return textureSample(t, s, vec2<f32>(1.0, 2.0));
+  return textureSample(ts, dummy_sampler, vec2<f32>(1.0, 2.0));
 }
 )";
 
@@ -80,8 +82,10 @@ fn main() -> vec4<f32> {
 
 [[group(0), binding(1)]] var s : sampler;
 
+[[group(4294967295), binding(4294967295)]] var dummy_sampler : sampler;
+
 fn sample(ts : texture_2d<f32>, coords : vec2<f32>) -> vec4<f32> {
-  return textureSample(t, s, coords);
+  return textureSample(ts, dummy_sampler, coords);
 }
 
 [[group(0), binding(0)]] var ts_1 : texture_2d<f32>;
@@ -119,8 +123,10 @@ fn main() -> vec4<f32> {
 
 [[group(0), binding(1)]] var s : sampler;
 
+[[group(4294967295), binding(4294967295)]] var dummy_sampler : sampler;
+
 fn g(ts : texture_2d<f32>, coords : vec2<f32>) -> vec4<f32> {
-  return textureSample(t, s, coords);
+  return textureSample(ts, dummy_sampler, coords);
 }
 
 fn f(ts_1 : texture_2d<f32>, coords : vec2<f32>) -> vec4<f32> {

@@ -23,6 +23,7 @@
 #if TINT_BUILD_GLSL_WRITER
 #include "StandAlone/ResourceLimits.h"
 #include "glslang/Public/ShaderLang.h"
+#include "src/transform/combine_samplers.h"
 #endif
 
 #if TINT_BUILD_SPV_READER
@@ -874,6 +875,15 @@ bool GenerateGlsl(const tint::Program* program, const Options& options) {
   }
   tint::writer::glsl::Options gen_options;
   tint::inspector::Inspector inspector(program);
+
+  // Run the combine samplers transform.
+  tint::transform::Output transform_output;
+  tint::transform::Manager manager;
+  tint::transform::DataMap inputs;
+  manager.Add<tint::transform::CombineSamplers>();
+  transform_output = manager.Run(program, inputs);
+  program = &transform_output.program;
+
   for (auto& entry_point : inspector.GetEntryPoints()) {
     auto result =
         tint::writer::glsl::Generate(program, gen_options, entry_point.name);
