@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa533a23_2868ec23",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-23T18:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b79f37b1_a0cd1670",
+      "range": {
+        "startLine": 122,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 30
+      },
+      "revId": "7809bc8aa1a00696aaef149795a7d8ee945da7b0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0de13ca8_93fd544b",
@@ -64,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f3dee76_12b70843",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-23T18:52:35Z",
+      "side": 1,
+      "message": "That would trigger Clang\u0027s exit-time-destructors warning, which is then turned into an error.\nIt\u0027s the same/similar to Google style guide prohibition of objects with non-trivial class type with static duration.",
+      "parentUuid": "0de13ca8_93fd544b",
+      "range": {
+        "startLine": 157,
+        "startChar": 25,
+        "endLine": 157,
+        "endChar": 42
+      },
+      "revId": "7809bc8aa1a00696aaef149795a7d8ee945da7b0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bae09b6_d2f65c2a",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-12-23T18:45:08Z",
       "side": 1,
       "message": "nit: add `result.reserve(cases.size());` to avoid extra heap allocations during emplace_back.",
+      "range": {
+        "startLine": 353,
+        "startChar": 36,
+        "endLine": 353,
+        "endChar": 42
+      },
+      "revId": "7809bc8aa1a00696aaef149795a7d8ee945da7b0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb7ad29_8e48262a",
+        "filename": "src/reader/wgsl/parser_impl_const_literal_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-12-23T18:52:35Z",
+      "side": 1,
+      "message": "Yeah.  Initially this code was invoked with a std::array argument.",
+      "parentUuid": "6bae09b6_d2f65c2a",
       "range": {
         "startLine": 353,
         "startChar": 36,
