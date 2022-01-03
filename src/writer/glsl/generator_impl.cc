@@ -2190,9 +2190,8 @@ bool GeneratorImpl::EmitForLoop(const ast::ForLoopStatement* stmt) {
       return false;
     }
 
-    if (!emit_continuing()) {
-      return false;
-    }
+    bool success = emit_continuing();
+    TINT_ASSERT(Writer, success);
   } else {
     // For-loop can be generated.
     {
