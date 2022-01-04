@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2cd7f91_d98d4e39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T09:51:14Z",
+      "side": 1,
+      "message": "+2, but we need to improve error handling.",
+      "revId": "39414e8dcd66a3b544e13060241964e8ddb38f77",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f6e3f0_320a4aaf",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5320,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T09:51:14Z",
+      "side": 1,
+      "message": "We\u0027re not checking for errors here, nor anywhere else in this function. We should be checking that params doesn\u0027t contain a nullptr before std::move()ing to the ast::CallExpression.",
+      "range": {
+        "startLine": 5320,
+        "startChar": 38,
+        "endLine": 5320,
+        "endChar": 78
+      },
+      "revId": "39414e8dcd66a3b544e13060241964e8ddb38f77",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
