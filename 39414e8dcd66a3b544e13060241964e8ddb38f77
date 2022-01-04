@@ -39,6 +39,30 @@
       },
       "revId": "39414e8dcd66a3b544e13060241964e8ddb38f77",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb1e45f_2249426a",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5320,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-01-04T15:31:13Z",
+      "side": 1,
+      "message": "Filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d1355",
+      "parentUuid": "72f6e3f0_320a4aaf",
+      "range": {
+        "startLine": 5320,
+        "startChar": 38,
+        "endLine": 5320,
+        "endChar": 78
+      },
+      "revId": "39414e8dcd66a3b544e13060241964e8ddb38f77",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
