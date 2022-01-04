@@ -16,6 +16,29 @@
       "message": "Ben or Antonio PTAL. This is necessary to upgrade to C++17.",
       "revId": "8f9c7e76e90291dc3f3917e3d18d9f9dc759df09",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e385cb1f_b468e811",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2194,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T08:51:11Z",
+      "side": 1,
+      "message": "Sorry to be nitty here, but we should avoid TINT_ASSERT unless we absolutely need to use it. Unlike TINT_ICE, TINT_UNREACHABLE, etc, it does not take a tint::diag::List to put the fatal diagnostic into, so these _may_ go unnoticed in apps that use tint as a library.\n\nIn these particular cases, there\u0027s no need for emit_continuing to return true, so let\u0027s just remove that statement, and simplify the code down.\n\nI don\u0027t expect you to have to do this though, so I\u0027ll make the change later today.",
+      "range": {
+        "startLine": 2193,
+        "startChar": 0,
+        "endLine": 2194,
+        "endChar": 33
+      },
+      "revId": "8f9c7e76e90291dc3f3917e3d18d9f9dc759df09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
