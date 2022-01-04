@@ -16,6 +16,770 @@
       "message": "Ben: PTAL. Thanks!",
       "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a7a73c_5be3acc1",
+        "filename": "samples/main.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Public transforms should be added to include/tint/tint.h. This line should then be removed.\n\nHowever - do we want this to be a public transform or a glsl sanitizer transform? If its the latter, then this should not be public, but instead be automatically run by the glsl writer.",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9830a47_3b3b4bad",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "pointer safety nit: assign to nullptr here and drop the \u0027else\u0027 on the if.",
+      "range": {
+        "startLine": 1425,
+        "startChar": 34,
+        "endLine": 1425,
+        "endChar": 35
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b54753_3ea67743",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Please can we have some resolver tests to check that the emitted semantic function has the expected texture / sampler pairs?",
+      "range": {
+        "startLine": 1432,
+        "startChar": 25,
+        "endLine": 1432,
+        "endChar": 46
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a34872e_718c06bd",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Very elegant. Nice.",
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710d8f9f_74c14b4b",
+        "filename": "src/sem/function.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Doxygen comments please.",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 28
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d146cb_b97b0de8",
+        "filename": "src/sem/variable.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Not sure about calling this TextureSamplerPair. It\u0027s a pair of Variable pointers. If you wanted another typedef of the same pair, it\u0027s going to collide for the hash specialization.\n\nI\u0027d either call this VariablePair as you\u0027re imposing a single specific use on this typedef, or I\u0027d redeclare this as a struct in src/sem/function.h with better field names.",
+      "range": {
+        "startLine": 42,
+        "startChar": 52,
+        "endLine": 42,
+        "endChar": 70
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19dbedfb_e7b063a2",
+        "filename": "src/sem/variable.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "doxygen please.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 7
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4817a39f_16270120",
+        "filename": "src/sem/variable.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "return utils::Hash(i.first, i.second);",
+      "range": {
+        "startLine": 266,
+        "startChar": 11,
+        "endLine": 267,
+        "endChar": 61
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70733aa6_7bafc580",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 44,
+        "startChar": 20,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2168e2cd_4130fe8d",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "nit: you can simplify with:\n\n  utils::GetOrCreate(global_combined_texture_samplers_, pair, [\u0026] {\n    ...\n    return ctx.dst-\u003eGlobal(ctx.dst-\u003eSymbols().New(combined_name), type, decorations);\n  });\n\nIs faster too, as you\u0027re not performing the map lookup twice.",
+      "range": {
+        "startLine": 64,
+        "startChar": 10,
+        "endLine": 64,
+        "endChar": 57
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a2461e_6cb9fee1",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "auto decorations \u003d ctx.dst-\u003eGroupAndBinding(group, binding++);",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 68
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7a7611_daf92667",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "You can use:\n\n  var-\u003etype-\u003eIsAnyOf\u003cast::Texture, ast::Sampler\u003e()\n\nHowever you should be testing the semantic type, not the AST type, as this will not work for ast::TypeName types, which can resolve to aliases.\nPlease add a unit test for parameters with aliased types.",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 81,
+        "endChar": 42
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3843c86d_38de28d4",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Func",
+      "range": {
+        "startLine": 85,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 43
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791938bc_6f8a66d6",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Separate out into multiple statements.\n\nC++ does not define argument evaluation order, and so these may execute in different orders for different compilers. This has been the source of non-deterministic output between MSVC vs GCC / Clang.",
+      "range": {
+        "startLine": 86,
+        "startChar": 10,
+        "endLine": 86,
+        "endChar": 19
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724c1e52_771772cd",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "You can use ProgramBuilder::GroupAndBinding() here.\n\nHowever, I\u0027m surprised that this validates. The group and binding index must be positive.\nIt appears that we validate this in the WGSL parser, and not the resolver.\nStill, we shouldn\u0027t be emitting invalid binding indices here as the output of this transform could be printed, but not parsed.",
+      "range": {
+        "startLine": 112,
+        "startChar": 14,
+        "endLine": 112,
+        "endChar": 51
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d6a97e_7b2fcdff",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "ctx.dst-\u003ety.sampler(ast::SamplerKind::kSampler)",
+      "range": {
+        "startLine": 115,
+        "startChar": 14,
+        "endLine": 115,
+        "endChar": 71
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e38e7b_f19e0208",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "nit: Please assign nullptr. I\u0027m always a little itchy when I see a raw pointer declared without an initializer, even if I see that it\u0027s initialized by all control flow paths below. Code changes over time, and this is an easy way to have a floating pointer.",
+      "range": {
+        "startLine": 119,
+        "startChar": 32,
+        "endLine": 119,
+        "endChar": 33
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a284e778_61c5f903",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Expr",
+      "range": {
+        "startLine": 127,
+        "startChar": 29,
+        "endLine": 127,
+        "endChar": 62
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e83de0f_7c4daea7",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Expr",
+      "range": {
+        "startLine": 130,
+        "startChar": 21,
+        "endLine": 130,
+        "endChar": 54
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1065cb_2b98b066",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "IsAnyOf",
+      "range": {
+        "startLine": 133,
+        "startChar": 50,
+        "endLine": 133,
+        "endChar": 52
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5733647d_7248113e",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Call",
+      "range": {
+        "startLine": 139,
+        "startChar": 26,
+        "endLine": 139,
+        "endChar": 53
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c668de73_136ad770",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Call",
+      "range": {
+        "startLine": 142,
+        "startChar": 26,
+        "endLine": 142,
+        "endChar": 53
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f495d2c1_cca0a100",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "nit: no need for const here.",
+      "range": {
+        "startLine": 152,
+        "startChar": 44,
+        "endLine": 152,
+        "endChar": 49
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f779db88_c9fa4411",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 160,
+        "startChar": 34,
+        "endLine": 160,
+        "endChar": 35
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf40df0_1aa2609d",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Expr",
+      "range": {
+        "startLine": 168,
+        "startChar": 31,
+        "endLine": 168,
+        "endChar": 64
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d721f3f_9126eb74",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "IsAnyOf\u003csem::Texture, sem::Sampler\u003e()",
+      "range": {
+        "startLine": 172,
+        "startChar": 50,
+        "endLine": 172,
+        "endChar": 52
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3153e0a9_b8922b4a",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Call",
+      "range": {
+        "startLine": 178,
+        "startChar": 26,
+        "endLine": 178,
+        "endChar": 53
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a59bdf_17a6d9b9",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "I don\u0027t think this is reachable.\nThe call target is a sem::Function, so it\u0027s user declared.\nIf it\u0027s user declared, it cannot be declared with the name of a type.",
+      "range": {
+        "startLine": 180,
+        "startChar": 10,
+        "endLine": 180,
+        "endChar": 14
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcceb27f_905933bf",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Call",
+      "range": {
+        "startLine": 181,
+        "startChar": 26,
+        "endLine": 181,
+        "endChar": 53
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98b8bba_3f5cb89e",
+        "filename": "src/transform/combine_samplers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Doesn\u0027t appear to need to be public. Could be moved into CombineSamplers (or an PIMPL of the .cc)",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb617694_a78a7f69",
+        "filename": "src/transform/combine_samplers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Please add doxygen to describe what this transform does.",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5ef6021_f6563779",
+        "filename": "src/transform/combine_samplers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "We don\u0027t want this state to persist between runs of the transform, so it doesn\u0027t belong on the transform itself (I think this would currently crash if you used this transform twice, discarding the first generated program between runs).\n\nTake a look at the transforms that declare a `struct State;` (e.g. SimplifyPointers::State), which is privately implemented in the .cc.\nThe fact the struct is scoped within the transform allows it access to the transform::Transform protected static members.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 48
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9bda16_6d0332ca",
+        "filename": "src/transform/combine_samplers_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "Would be good to see some more complex test cases being exercised. Examples:\n* Tests for textures / samplers reused by multiple functions don\u0027t end up with duplicate pairs.\n* Tests for multiple texture / sampler parameters paired in different ways either immediately or via callees.",
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6677251_ddfb5c88",
+        "filename": "src/transform/transform.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T21:47:39Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
