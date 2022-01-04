@@ -39,6 +39,30 @@
       },
       "revId": "8f9c7e76e90291dc3f3917e3d18d9f9dc759df09",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f464c0_10fb3ef3",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2194,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2022-01-04T09:10:58Z",
+      "side": 1,
+      "message": "I can do it, it\u0027s ok. The thing is that here we also store emit_continuing in emit_continuing_ so it needs to return a boolean and I didn\u0027t want to ignore it.\n\nMaybe the correct fix is to call emit_continuing_ instead of emit_continuing?",
+      "parentUuid": "e385cb1f_b468e811",
+      "range": {
+        "startLine": 2193,
+        "startChar": 0,
+        "endLine": 2194,
+        "endChar": 33
+      },
+      "revId": "8f9c7e76e90291dc3f3917e3d18d9f9dc759df09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
