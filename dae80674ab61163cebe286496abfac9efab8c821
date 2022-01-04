@@ -16,6 +16,24 @@
       "message": "s/1324/1289/",
       "revId": "dae80674ab61163cebe286496abfac9efab8c821",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9c9d0d_a26d6393",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-04T19:59:13Z",
+      "side": 1,
+      "message": "ta!",
+      "parentUuid": "26ffa1bc_c12eedac",
+      "revId": "dae80674ab61163cebe286496abfac9efab8c821",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
