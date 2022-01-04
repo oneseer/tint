@@ -1412,9 +1412,23 @@ sem::Call* Resolver::IntrinsicCall(
 
   current_function_->AddDirectlyCalledIntrinsic(intrinsic);
 
-  if (IsTextureIntrinsic(intrinsic_type) &&
-      !ValidateTextureIntrinsicFunction(call)) {
-    return nullptr;
+  if (IsTextureIntrinsic(intrinsic_type)) {
+    if (!ValidateTextureIntrinsicFunction(call)) {
+      return nullptr;
+    }
+    const auto& signature = intrinsic->Signature();
+    int texture_index = signature.IndexOf(sem::ParameterUsage::kTexture);
+    if (texture_index != -1) {
+      auto* texture = args[texture_index]->As<sem::VariableUser>()->Variable();
+      int sampler_index = signature.IndexOf(sem::ParameterUsage::kSampler);
+      const sem::Variable* sampler;
+      if (sampler_index != -1) {
+        sampler = args[sampler_index]->As<sem::VariableUser>()->Variable();
+      } else {
+        sampler = nullptr;
+      }
+      current_function_->AddTextureSamplerPair(texture, sampler);
+    }
   }
 
   if (!ValidateIntrinsicCall(call)) {
@@ -1450,6 +1464,22 @@ sem::Call* Resolver::FunctionCall(
     // We inherit any referenced variables from the callee.
     for (auto* var : target->TransitivelyReferencedGlobals()) {
       current_function_->AddTransitivelyReferencedGlobal(var);
+    }
+
+    std::vector<sem::TextureSamplerPair> texture_sample_pairs =
+        target->TextureSamplerPairs();
+    for (sem::TextureSamplerPair pair : texture_sample_pairs) {
+      const sem::Variable* texture = pair.first;
+      const sem::Variable* sampler = pair.second;
+      if (auto* param = texture->As<const sem::Parameter>()) {
+        texture = args[param->Index()]->As<sem::VariableUser>()->Variable();
+      }
+      if (sampler) {
+        if (auto* param = sampler->As<const sem::Parameter>()) {
+          sampler = args[param->Index()]->As<sem::VariableUser>()->Variable();
+        }
+      }
+      current_function_->AddTextureSamplerPair(texture, sampler);
     }
   }
 
