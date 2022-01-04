@@ -1238,19 +1238,20 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& out,
 
   if (auto* array_index = arg(Usage::kArrayIndex)) {
     // Array index needs to be appended to the coordinates.
-    auto* packed = AppendVector(&builder_, param_coords, array_index);
-    if (!EmitExpression(out, packed->Declaration())) {
-      return false;
-    }
-  } else {
-    if (!EmitExpression(out, param_coords)) {
-      return false;
-    }
+    param_coords =
+        AppendVector(&builder_, param_coords, array_index)->Declaration();
+  }
+  if (auto* depth_ref = arg(Usage::kDepthRef)) {
+    param_coords =
+        AppendVector(&builder_, param_coords, depth_ref)->Declaration();
+  }
+  if (!EmitExpression(out, param_coords)) {
+    return false;
   }
 
-  for (auto usage : {Usage::kDepthRef, Usage::kLevel, Usage::kDdx, Usage::kDdy,
-                     Usage::kSampleIndex, Usage::kOffset, Usage::kBias,
-                     Usage::kComponent, Usage::kValue}) {
+  for (auto usage :
+       {Usage::kLevel, Usage::kDdx, Usage::kDdy, Usage::kSampleIndex,
+        Usage::kOffset, Usage::kBias, Usage::kComponent, Usage::kValue}) {
     if (auto* e = arg(usage)) {
       out << ", ";
       if (!EmitExpression(out, e)) {
@@ -2456,6 +2457,9 @@ bool GeneratorImpl::EmitType(std::ostream& out,
         TINT_UNREACHABLE(Writer, diagnostics_)
             << "unexpected TextureDimension " << tex->dim();
         return false;
+    }
+    if (tex->Is<sem::DepthTexture>()) {
+      out << "Shadow";
     }
   } else if (type->Is<sem::U32>()) {
     out << "uint";

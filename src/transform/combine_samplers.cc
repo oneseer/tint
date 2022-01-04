@@ -38,6 +38,19 @@ CombineSamplers::CombineSamplers() = default;
 
 CombineSamplers::~CombineSamplers() = default;
 
+const ast::Type* CombineSamplers::CreateCombinedASTTypeFor(
+    CloneContext& ctx,
+    const sem::Type* texture_type,
+    const sem::Type* sampler_type) {
+  if (texture_type->Is<sem::DepthTexture>() &&
+      !sampler_type->As<sem::Sampler>()->IsComparison()) {
+    return ctx.dst->create<ast::SampledTexture>(ast::TextureDimension::k2d,
+                                                ctx.dst->create<ast::F32>());
+  } else {
+    return CreateASTTypeFor(ctx, texture_type);
+  }
+}
+
 void CombineSamplers::Run(CloneContext& ctx, const DataMap&, DataMap&) {
   auto& sem = ctx.src->Sem();
 
@@ -62,7 +75,8 @@ void CombineSamplers::Run(CloneContext& ctx, const DataMap&, DataMap&) {
         }
         if (IsGlobal(pair)) {
           if (!global_combined_texture_samplers_[pair]) {
-            const ast::Type* type = CreateASTTypeFor(ctx, texture_var->Type());
+            const ast::Type* type = CreateCombinedASTTypeFor(
+                ctx, texture_var->Type(), sampler_var->Type());
             ast::DecorationList decorations{
                 ctx.dst->create<ast::GroupDecoration>(group),
                 ctx.dst->create<ast::BindingDecoration>(binding++)};
@@ -70,7 +84,8 @@ void CombineSamplers::Run(CloneContext& ctx, const DataMap&, DataMap&) {
                 ctx.dst->Symbols().New(combined_name), type, decorations);
           }
         } else {
-          const ast::Type* type = CreateASTTypeFor(ctx, texture_var->Type());
+          const ast::Type* type = CreateCombinedASTTypeFor(
+              ctx, texture_var->Type(), sampler_var->Type());
           const ast::Variable* var =
               ctx.dst->Param(ctx.dst->Symbols().New(combined_name), type);
           vars.push_back(var);
