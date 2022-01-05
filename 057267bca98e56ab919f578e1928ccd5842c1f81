@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "707fbbde_df640eb2",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-05T20:08:02Z",
+      "side": 1,
+      "message": "I have a personal preference to use while() for complex initializers / (almost) unbounded loops. Makes me think harder about the loop enters / exits.",
+      "parentUuid": "03906170_e5f9da1d",
+      "revId": "057267bca98e56ab919f578e1928ccd5842c1f81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8f93db52_3a54eac8",
         "filename": "src/reader/spirv/namer.cc",
         "patchSetId": 1
