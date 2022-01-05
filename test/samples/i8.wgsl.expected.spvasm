@@ -1,0 +1,95 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 0
+; Bound: 61
+; Schema: 0
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %run "run" %gid_1
+               OpExecutionMode %run LocalSize 100 1 1
+               OpName %gid_1 "gid_1"
+               OpName %Array "Array"
+               OpMemberName %Array 0 "data"
+               OpName %in "in"
+               OpName %out "out"
+               OpName %load "load"
+               OpName %i "i"
+               OpName %store "store"
+               OpName %i_0 "i"
+               OpName %value "value"
+               OpName %run_inner "run_inner"
+               OpName %gid "gid"
+               OpName %run "run"
+               OpDecorate %gid_1 BuiltIn GlobalInvocationId
+               OpDecorate %Array Block
+               OpMemberDecorate %Array 0 Offset 0
+               OpDecorate %_runtimearr_uint ArrayStride 4
+               OpDecorate %in DescriptorSet 0
+               OpDecorate %in Binding 0
+               OpDecorate %out DescriptorSet 0
+               OpDecorate %out Binding 1
+       %uint = OpTypeInt 32 0
+     %v3uint = OpTypeVector %uint 3
+%_ptr_Input_v3uint = OpTypePointer Input %v3uint
+      %gid_1 = OpVariable %_ptr_Input_v3uint Input
+%_runtimearr_uint = OpTypeRuntimeArray %uint
+      %Array = OpTypeStruct %_runtimearr_uint
+%_ptr_StorageBuffer_Array = OpTypePointer StorageBuffer %Array
+         %in = OpVariable %_ptr_StorageBuffer_Array StorageBuffer
+        %out = OpVariable %_ptr_StorageBuffer_Array StorageBuffer
+         %10 = OpTypeFunction %uint %uint
+     %uint_1 = OpConstant %uint 1
+     %uint_0 = OpConstant %uint 0
+     %uint_4 = OpConstant %uint 4
+%_ptr_StorageBuffer_uint = OpTypePointer StorageBuffer %uint
+     %uint_8 = OpConstant %uint 8
+   %uint_255 = OpConstant %uint 255
+       %void = OpTypeVoid
+         %28 = OpTypeFunction %void %uint %uint
+         %48 = OpTypeFunction %void %v3uint
+         %56 = OpTypeFunction %void
+       %load = OpFunction %uint None %10
+          %i = OpFunctionParameter %uint
+         %13 = OpLabel
+         %19 = OpUDiv %uint %i %uint_4
+         %21 = OpAccessChain %_ptr_StorageBuffer_uint %in %uint_0 %19
+         %14 = OpAtomicLoad %uint %21 %uint_1 %uint_0
+         %22 = OpUMod %uint %i %uint_4
+         %24 = OpIMul %uint %22 %uint_8
+         %25 = OpShiftRightLogical %uint %14 %24
+         %27 = OpBitwiseAnd %uint %25 %uint_255
+               OpReturnValue %27
+               OpFunctionEnd
+      %store = OpFunction %void None %28
+        %i_0 = OpFunctionParameter %uint
+      %value = OpFunctionParameter %uint
+         %33 = OpLabel
+         %36 = OpUDiv %uint %i_0 %uint_4
+         %37 = OpAccessChain %_ptr_StorageBuffer_uint %out %uint_0 %36
+         %34 = OpLoad %uint %37
+         %38 = OpUMod %uint %i_0 %uint_4
+         %39 = OpIMul %uint %38 %uint_8
+         %40 = OpShiftLeftLogical %uint %value %39
+         %41 = OpBitwiseXor %uint %34 %40
+         %42 = OpShiftLeftLogical %uint %uint_255 %39
+         %43 = OpBitwiseAnd %uint %41 %42
+         %46 = OpUDiv %uint %i_0 %uint_4
+         %47 = OpAccessChain %_ptr_StorageBuffer_uint %out %uint_0 %46
+         %44 = OpAtomicXor %uint %47 %uint_1 %uint_0 %43
+               OpReturn
+               OpFunctionEnd
+  %run_inner = OpFunction %void None %48
+        %gid = OpFunctionParameter %v3uint
+         %51 = OpLabel
+         %52 = OpCompositeExtract %uint %gid 0
+         %54 = OpFunctionCall %uint %load %52
+         %55 = OpIAdd %uint %54 %uint_1
+         %53 = OpFunctionCall %void %store %52 %55
+               OpReturn
+               OpFunctionEnd
+        %run = OpFunction %void None %56
+         %58 = OpLabel
+         %60 = OpLoad %v3uint %gid_1
+         %59 = OpFunctionCall %void %run_inner %60
+               OpReturn
+               OpFunctionEnd

@@ -35,8 +35,8 @@
 #include "src/sem/statement.h"
 #include "src/sem/struct.h"
 #include "src/sem/variable.h"
-#include "src/utils/map.h"
 #include "src/utils/hash.h"
+#include "src/utils/map.h"
 
 TINT_INSTANTIATE_TYPEINFO(tint::transform::DecomposeMemoryAccess);
 TINT_INSTANTIATE_TYPEINFO(tint::transform::DecomposeMemoryAccess::Intrinsic);
@@ -228,6 +228,9 @@ DecomposeMemoryAccess::Intrinsic* IntrinsicAtomicFor(ProgramBuilder* builder,
                                                      const sem::Type* ty) {
   auto op = DecomposeMemoryAccess::Intrinsic::Op::kAtomicLoad;
   switch (ity) {
+    case sem::IntrinsicType::kNonAtomicLoad:
+      op = DecomposeMemoryAccess::Intrinsic::Op::kLoad;
+      break;
     case sem::IntrinsicType::kAtomicLoad:
       op = DecomposeMemoryAccess::Intrinsic::Op::kAtomicLoad;
       break;

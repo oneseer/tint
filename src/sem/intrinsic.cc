@@ -90,7 +90,8 @@ bool IsBarrierIntrinsic(IntrinsicType i) {
 }
 
 bool IsAtomicIntrinsic(IntrinsicType i) {
-  return i == sem::IntrinsicType::kAtomicLoad ||
+  return i == sem::IntrinsicType::kNonAtomicLoad ||  // heh
+         i == sem::IntrinsicType::kAtomicLoad ||
          i == sem::IntrinsicType::kAtomicStore ||
          i == sem::IntrinsicType::kAtomicAdd ||
          i == sem::IntrinsicType::kAtomicSub ||

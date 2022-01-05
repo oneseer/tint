@@ -765,6 +765,7 @@ bool GeneratorImpl::EmitAtomicCall(std::ostream& out,
   };
 
   switch (intrinsic->Type()) {
+    case sem::IntrinsicType::kNonAtomicLoad:
     case sem::IntrinsicType::kAtomicLoad:
       return call("atomic_load_explicit", true);
 

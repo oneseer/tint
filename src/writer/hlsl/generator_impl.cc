@@ -1682,6 +1682,12 @@ bool GeneratorImpl::EmitWorkgroupAtomicCall(std::ostream& out,
   };
 
   switch (intrinsic->Type()) {
+    case sem::IntrinsicType::kNonAtomicLoad: {
+      if (!EmitExpression(out, expr->args[0])) {
+        return false;
+      }
+      return true;
+    }
     case sem::IntrinsicType::kAtomicLoad: {
       // HLSL does not have an InterlockedLoad, so we emulate it with
       // InterlockedOr using 0 as the OR value

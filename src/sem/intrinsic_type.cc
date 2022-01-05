@@ -306,6 +306,9 @@ IntrinsicType ParseIntrinsicType(const std::string& name) {
   if (name == "textureLoad") {
     return IntrinsicType::kTextureLoad;
   }
+  if (name == "nonAtomicLoad") {
+    return IntrinsicType::kNonAtomicLoad;
+  }
   if (name == "atomicLoad") {
     return IntrinsicType::kAtomicLoad;
   }
@@ -530,6 +533,8 @@ const char* str(IntrinsicType i) {
       return "textureStore";
     case IntrinsicType::kTextureLoad:
       return "textureLoad";
+    case IntrinsicType::kNonAtomicLoad:
+      return "nonAtomicLoad";
     case IntrinsicType::kAtomicLoad:
       return "atomicLoad";
     case IntrinsicType::kAtomicStore:

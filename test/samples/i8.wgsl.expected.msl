@@ -1,0 +1,29 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct Array {
+  /* 0x0000 */ atomic_uint data[1];
+};
+
+uint load(uint i, device Array* const tint_symbol) {
+  uint const word = atomic_load_explicit(&((*(tint_symbol)).data[(i / 4u)]), memory_order_relaxed);
+  return ((word >> ((i % 4u) * 8u)) & 255u);
+}
+
+void store(uint i, uint value, device Array* const tint_symbol_1) {
+  uint const prev = atomic_load_explicit(&((*(tint_symbol_1)).data[(i / 4u)]), memory_order_relaxed);
+  uint const shift = ((i % 4u) * 8u);
+  uint const mask = ((prev ^ (value << shift)) & (255u << shift));
+  atomic_fetch_xor_explicit(&((*(tint_symbol_1)).data[(i / 4u)]), mask, memory_order_relaxed);
+}
+
+void run_inner(uint3 gid, device Array* const tint_symbol_2, device Array* const tint_symbol_3) {
+  uint const i = gid[0];
+  store(i, (load(i, tint_symbol_2) + 1u), tint_symbol_3);
+}
+
+kernel void run(device Array* tint_symbol_4 [[buffer(0)]], device Array* tint_symbol_5 [[buffer(1)]], uint3 gid [[thread_position_in_grid]]) {
+  run_inner(gid, tint_symbol_4, tint_symbol_5);
+  return;
+}
+

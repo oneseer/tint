@@ -3197,6 +3197,12 @@ bool Builder::GenerateAtomicIntrinsic(const sem::Call* call,
   Operand semantics = Operand::Int(semantics_id);
 
   switch (intrinsic->Type()) {
+    case sem::IntrinsicType::kNonAtomicLoad:
+      return push_function_inst(spv::Op::OpLoad, {
+                                                     result_type,
+                                                     result_id,
+                                                     pointer,
+                                                 });
     case sem::IntrinsicType::kAtomicLoad:
       return push_function_inst(spv::Op::OpAtomicLoad, {
                                                            result_type,

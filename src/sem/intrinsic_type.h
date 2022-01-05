@@ -126,6 +126,7 @@ enum class IntrinsicType {
   kTextureSampleLevel,
   kTextureStore,
   kTextureLoad,
+  kNonAtomicLoad,
   kAtomicLoad,
   kAtomicStore,
   kAtomicAdd,
