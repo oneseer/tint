@@ -49,6 +49,7 @@
 #include "src/transform/manager.h"
 #include "src/transform/simplify_pointers.h"
 #include "src/transform/unshadow.h"
+#include "src/transform/var_for_dynamic_index.h"
 #include "src/transform/vectorize_scalar_matrix_constructors.h"
 #include "src/transform/zero_init_workgroup_memory.h"
 #include "src/utils/defer.h"
@@ -264,6 +265,7 @@ SanitizedResult Sanitize(const Program* in,
   manager.Add<transform::CanonicalizeEntryPointIO>();
   manager.Add<transform::AddEmptyEntryPoint>();
   manager.Add<transform::AddSpirvBlockDecoration>();
+  manager.Add<transform::VarForDynamicIndex>();
 
   data.Add<transform::CanonicalizeEntryPointIO::Config>(
       transform::CanonicalizeEntryPointIO::Config(
@@ -1102,6 +1104,17 @@ uint32_t Builder::GenerateAccessorExpression(const ast::Expression* expr) {
     return 0;
   }
   info.source_type = TypeOf(source);
+
+  if (auto* access = accessors[0]->As<ast::IndexAccessorExpression>()) {
+    auto* array = TypeOf(access->object)->As<sem::Array>();
+    bool literal_index = array && access->index->Is<ast::LiteralExpression>();
+    if (array && !literal_index) {
+      TINT_ICE(Writer, builder_.Diagnostics())
+          << "Dynamic index on array value should have been promoted to "
+             "storage with the VarForDynamicIndex transform";
+      return 0;
+    }
+  }
 
   for (auto* accessor : accessors) {
     if (auto* array = accessor->As<ast::IndexAccessorExpression>()) {

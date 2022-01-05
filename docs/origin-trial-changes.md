@@ -12,6 +12,7 @@ The following features have been deprecated and will be removed in M102:
 ### New Features
 
 * Vector and matrix element type can now be inferred from constructor argument types. [tint:1334](https://crbug.com/tint/1334)
+* `let` arrays and matrices can now be dynamically indexed. [tint:1352](https://crbug.com/tint/1352)
 
 ## Changes for M98
 
