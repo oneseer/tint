@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6dd58e_7c0b88c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "Thanks for your thorough review!\n\nI\u0027m still making the changes, but I\u0027d appreciate some feedback, particularly on the\nFunc/create\u003cast::Function\u003e/Insert code.",
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67a7a73c_5be3acc1",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-01-04T21:47:39Z",
       "side": 1,
       "message": "Public transforms should be added to include/tint/tint.h. This line should then be removed.\n\nHowever - do we want this to be a public transform or a glsl sanitizer transform? If its the latter, then this should not be public, but instead be automatically run by the glsl writer.",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e017a41_b7a6dbce",
+        "filename": "samples/main.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "We\u0027re going to need some public API in order to communicate the mapping between separate and combined samplers from/to Dawn. I had imagined that would be the transform, although I suppose it could be something else.",
+      "parentUuid": "67a7a73c_5be3acc1",
       "range": {
         "startLine": 26,
         "startChar": 9,
@@ -66,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77bb3934_468d7d7b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "My OCD prevents me from writing what looks to be a redundant assignment (even if the compiler will optimize it out). How about a ternary? :)",
+      "parentUuid": "a9830a47_3b3b4bad",
+      "range": {
+        "startLine": 1425,
+        "startChar": 34,
+        "endLine": 1425,
+        "endChar": 35
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40b54753_3ea67743",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 12
@@ -77,6 +142,30 @@
       "writtenOn": "2022-01-04T21:47:39Z",
       "side": 1,
       "message": "Please can we have some resolver tests to check that the emitted semantic function has the expected texture / sampler pairs?",
+      "range": {
+        "startLine": 1432,
+        "startChar": 25,
+        "endLine": 1432,
+        "endChar": 46
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "991ca4fe_b3b2800e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40b54753_3ea67743",
       "range": {
         "startLine": 1432,
         "startChar": 25,
@@ -117,6 +206,30 @@
       "writtenOn": "2022-01-04T21:47:39Z",
       "side": 1,
       "message": "Doxygen comments please.",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 28
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c0220f_73ac6ac3",
+        "filename": "src/sem/function.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "710d8f9f_74c14b4b",
       "range": {
         "startLine": 135,
         "startChar": 7,
@@ -175,6 +288,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ab86561_25043992",
+        "filename": "src/sem/variable.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "Did the former. Happy to do the latter if you\u0027d prefer.",
+      "parentUuid": "d2d146cb_b97b0de8",
+      "range": {
+        "startLine": 42,
+        "startChar": 52,
+        "endLine": 42,
+        "endChar": 70
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4817a39f_16270120",
         "filename": "src/sem/variable.h",
         "patchSetId": 12
@@ -186,6 +323,30 @@
       "writtenOn": "2022-01-04T21:47:39Z",
       "side": 1,
       "message": "return utils::Hash(i.first, i.second);",
+      "range": {
+        "startLine": 266,
+        "startChar": 11,
+        "endLine": 267,
+        "endChar": 61
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff6d660_1d134722",
+        "filename": "src/sem/variable.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4817a39f_16270120",
       "range": {
         "startLine": 266,
         "startChar": 11,
@@ -219,6 +380,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0305c14f_744ab880",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "For now, I\u0027ve modified this to use fixed (and always positive) group and binding.\nWe may have to revisit this once I figure out the Dawn side of bindings.",
+      "parentUuid": "70733aa6_7bafc580",
+      "range": {
+        "startLine": 44,
+        "startChar": 20,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2168e2cd_4130fe8d",
@@ -232,6 +417,30 @@
       "writtenOn": "2022-01-04T21:47:39Z",
       "side": 1,
       "message": "nit: you can simplify with:\n\n  utils::GetOrCreate(global_combined_texture_samplers_, pair, [\u0026] {\n    ...\n    return ctx.dst-\u003eGlobal(ctx.dst-\u003eSymbols().New(combined_name), type, decorations);\n  });\n\nIs faster too, as you\u0027re not performing the map lookup twice.",
+      "range": {
+        "startLine": 64,
+        "startChar": 10,
+        "endLine": 64,
+        "endChar": 57
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "373e0200_e1525792",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "Cool. Done.",
+      "parentUuid": "2168e2cd_4130fe8d",
       "range": {
         "startLine": 64,
         "startChar": 10,
@@ -265,6 +474,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f584d46_a0a8b411",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "Done\n\nTangentially, I was moderately surprised by the liberal use of \"auto\" in Tint. I prefer to use \"auto\" only when the type is exactly explicit in the RHS (e.g., constructors, casts, etc). Otherwise, I fend it impedes hackability when exploring a new codebase. I suppose it\u0027s because I\u0027m a Luddite who doesn\u0027t always use an IDE.",
+      "parentUuid": "56a2461e_6cb9fee1",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 68
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b7a7611_daf92667",
@@ -278,6 +511,30 @@
       "writtenOn": "2022-01-04T21:47:39Z",
       "side": 1,
       "message": "You can use:\n\n  var-\u003etype-\u003eIsAnyOf\u003cast::Texture, ast::Sampler\u003e()\n\nHowever you should be testing the semantic type, not the AST type, as this will not work for ast::TypeName types, which can resolve to aliases.\nPlease add a unit test for parameters with aliased types.",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 81,
+        "endChar": 42
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ecf0c3_3bcb2418",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "Done and done",
+      "parentUuid": "6b7a7611_daf92667",
       "range": {
         "startLine": 81,
         "startChar": 13,
@@ -313,6 +570,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c49cad9_c23e1ef7",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "Hmm. I tried, but I\u0027m getting:\n\nFailed\n../../src/resolver/resolver.cc:2715 internal compiler error: AST node \u0027tint::ast::Function\u0027 was encountered twice in the same AST of a Program\n\nHere\u0027s what I tried:\n\n        auto name \u003d ctx.src-\u003eSymbols().NameFor(src-\u003esymbol);\n        auto* return_type \u003d ctx.Clone(src-\u003ereturn_type);\n        ast::StatementList stmts{ctx.Clone(src-\u003ebody)};\n        auto decorations \u003d ctx.Clone(src-\u003edecorations);\n        auto return_type_decorations \u003d ctx.Clone(src-\u003ereturn_type_decorations);\n        return ctx.dst-\u003eFunc(\n            name, vars, return_type,\n            stmts, decorations, return_type_decorations);\n \nI then tried a different approach, using InsertBack() and Remove() to adjust the parameter list (and returning nullptr from the ReplaceAll). However, it seems that doing this leaves the parameter index_ values incorrect. Perhaps they need to be renumbered after list removals/additions?",
+      "parentUuid": "3843c86d_38de28d4",
+      "range": {
+        "startLine": 85,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 43
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "791938bc_6f8a66d6",
         "filename": "src/transform/combine_samplers.cc",
         "patchSetId": 12
@@ -324,6 +605,30 @@
       "writtenOn": "2022-01-04T21:47:39Z",
       "side": 1,
       "message": "Separate out into multiple statements.\n\nC++ does not define argument evaluation order, and so these may execute in different orders for different compilers. This has been the source of non-deterministic output between MSVC vs GCC / Clang.",
+      "range": {
+        "startLine": 86,
+        "startChar": 10,
+        "endLine": 86,
+        "endChar": 19
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae233116_57893985",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "791938bc_6f8a66d6",
       "range": {
         "startLine": 86,
         "startChar": 10,
@@ -347,6 +652,30 @@
       "writtenOn": "2022-01-04T21:47:39Z",
       "side": 1,
       "message": "You can use ProgramBuilder::GroupAndBinding() here.\n\nHowever, I\u0027m surprised that this validates. The group and binding index must be positive.\nIt appears that we validate this in the WGSL parser, and not the resolver.\nStill, we shouldn\u0027t be emitting invalid binding indices here as the output of this transform could be printed, but not parsed.",
+      "range": {
+        "startLine": 112,
+        "startChar": 14,
+        "endLine": 112,
+        "endChar": 51
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "798091fd_86af4958",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "Changed to use GroupAndBinding(), and to use group 0 and binding 0 for the dummy. Combined samplers will start at binding 1 (for now).",
+      "parentUuid": "724c1e52_771772cd",
       "range": {
         "startLine": 112,
         "startChar": 14,
@@ -702,6 +1031,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "276de5b7_618a1429",
+        "filename": "src/transform/combine_samplers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c98b8bba_3f5cb89e",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb617694_a78a7f69",
@@ -725,6 +1078,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3129ad8a_4a26cbc8",
+        "filename": "src/transform/combine_samplers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "Done.\n\nThis is quite verbose; happy to move the bulk of it into the .cc if you\u0027d prefer.",
+      "parentUuid": "fb617694_a78a7f69",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5ef6021_f6563779",
@@ -738,6 +1115,30 @@
       "writtenOn": "2022-01-04T21:47:39Z",
       "side": 1,
       "message": "We don\u0027t want this state to persist between runs of the transform, so it doesn\u0027t belong on the transform itself (I think this would currently crash if you used this transform twice, discarding the first generated program between runs).\n\nTake a look at the transforms that declare a `struct State;` (e.g. SimplifyPointers::State), which is privately implemented in the .cc.\nThe fact the struct is scoped within the transform allows it access to the transform::Transform protected static members.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 48
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "115a0668_3f52731c",
+        "filename": "src/transform/combine_samplers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T23:37:20Z",
+      "side": 1,
+      "message": "I didn\u0027t realize transforms were used more than once. Oops. 😊\n\nCreated a PIMPL.",
+      "parentUuid": "b5ef6021_f6563779",
       "range": {
         "startLine": 47,
         "startChar": 0,
