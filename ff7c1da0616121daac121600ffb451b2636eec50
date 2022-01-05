@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c604aa5_e7199075",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-01-05T21:50:50Z",
+      "side": 1,
+      "message": "nit: this comment needs updating.",
+      "revId": "ff7c1da0616121daac121600ffb451b2636eec50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd8d424_c38ad67f",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-01-05T21:50:50Z",
+      "side": 1,
+      "message": "There are no bgra formats allowed.",
+      "revId": "ff7c1da0616121daac121600ffb451b2636eec50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d46926d_d45e935c",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-01-05T21:50:50Z",
+      "side": 1,
+      "message": "This is not allowed.\n\nThere are only 16 remaining.\nThey are:\n - 4-channel 8-bit formats (unorm, snorm, uint, sint)\n - 4-channel 16-bit formats (uint, sint, float)\n - 1-channel, 2-channel, 4-channel 32-bit formats (uint, sint, float)",
+      "revId": "ff7c1da0616121daac121600ffb451b2636eec50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
