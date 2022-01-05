@@ -16,6 +16,24 @@
       "message": "I guess this case never occurs from the SPIR-V generator.  Interesting.",
       "revId": "3e21b3d3c9ece01f8716034d3ed1fdc98bcafbeb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70743a09_8795a5ee",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-05T20:06:01Z",
+      "side": 0,
+      "message": "It never occurred because we unwrap aliases at L1990. 😊",
+      "parentUuid": "b5a2989c_8f01c693",
+      "revId": "3e21b3d3c9ece01f8716034d3ed1fdc98bcafbeb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
