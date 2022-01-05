@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "160af720_0f2d2da7",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-05T20:04:13Z",
+      "side": 1,
+      "message": "ack. Easy enough to change at a later date, once we have CTS in place to test accuracy.",
+      "parentUuid": "ae5697db_4737db6d",
+      "revId": "b17f57d004d39a70bb5ce74950848200562ee8a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0214657c_d39dc51d",
         "filename": "src/writer/glsl/generator_impl_intrinsic_test.cc",
         "patchSetId": 1
