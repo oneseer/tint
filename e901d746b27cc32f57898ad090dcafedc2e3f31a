@@ -1,6 +1,109 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b8e860_e728237f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-05T20:07:30Z",
+      "side": 1,
+      "message": "The new tests look good, but it might be nice to also have some test coverage for the other cases of non-ref arrays, e.g. function parameters, temporaries (e.g. foo()[i]).",
+      "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5feddb6f_b74de156",
+        "filename": "src/transform/var_for_dynamic_index.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-05T20:07:30Z",
+      "side": 1,
+      "message": "What about other constant expressions? Shouldn\u0027t this check be using the sem::Constant machinery instead?\n\ne.g. arr[u32(2)]\n\nLooking ahead, I guess that\u0027s additional work in the SPIR-V backend which currently assumes literal, so maybe just add a TODO?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 7
+      },
+      "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ab8932_f5ce9d0c",
+        "filename": "src/transform/var_for_dynamic_index.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-05T20:07:30Z",
+      "side": 1,
+      "message": "Maybe add a TODO for an optimization to group multiple accesses in the same object.\ne.g. arr[i] + arr[i+1] // Don\u0027t create two vars for this",
+      "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1dec0be_f3899e7d",
+        "filename": "src/transform/var_for_dynamic_index.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-05T20:07:30Z",
+      "side": 1,
+      "message": "It\u0027s only just occurred to me that we\u0027ll have to do a bunch of work in all transforms that do this sort of thing to fix the evaluation order (crbug.com/tint/1300) :-(",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6628b08d_3d9dd594",
+        "filename": "src/transform/var_for_dynamic_index.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-05T20:07:30Z",
+      "side": 1,
+      "message": "Nit: Unused includes?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87746006_a18427b3",
