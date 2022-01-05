@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87746006_a18427b3",
+        "filename": "src/transform/var_for_dynamic_index_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-01-05T20:00:36Z",
+      "side": 1,
+      "message": "Arrays are covered.\nPlease cover matrices.",
+      "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa852fcf_4840cd28",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-01-05T20:00:36Z",
+      "side": 1,
+      "message": "Matrix too.",
+      "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
