@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3036c590_fcbd5fbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-05T17:57:34Z",
+      "side": 1,
+      "message": "All passing GLSL expectations removed from test/unittest and /test/vk-gl-cts, as requested.\n\n(Note that passing expectations still remain outside of those directories.)",
+      "revId": "f4f67a5804a9d6fc36d9d4413ff003a1cc63d128",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
