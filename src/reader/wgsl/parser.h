@@ -27,7 +27,7 @@ namespace wgsl {
 /// `program.Diagnostics()` will describe the error.
 /// @param file the source file
 /// @returns the parsed program
-Program Parse(Source::File const* file);
+TINT_API Program Parse(Source::File const* file);
 
 }  // namespace wgsl
 }  // namespace reader
