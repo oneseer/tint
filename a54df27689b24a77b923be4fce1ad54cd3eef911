@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "435a157b_e21d29a2",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:07:42Z",
+      "side": 1,
+      "message": "By using a file list like this, we\u0027re attempting to link the same .cc files in both [libtint -\u003e tint] and [tint_utils_io -\u003e tint_val -\u003e tint].\nThe ODR _probably_ means this is fine, but is a bit weird. If there\u0027s any preprocessor flags that are different between the libraries, I think we\u0027re in Scary Territory.\nCould we not just put these in a new add_library()?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "a54df27689b24a77b923be4fce1ad54cd3eef911",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
