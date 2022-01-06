@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6db3dd_82e44ce4",
+        "filename": "src/reader/spirv/function_composite_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-01-06T12:02:40Z",
+      "side": 0,
+      "message": "This was an out-of-bounds index. Fixed this and the end-to-end test that was generated from this.\nRequired as we now statically index more aggressively, and a static OpCompositeExtract will fail validation if the index is OOBs. Note that this should be handled by the robustness transform, which the e2e tests do not enable.",
+      "range": {
+        "startLine": 904,
+        "startChar": 30,
+        "endLine": 904,
+        "endChar": 36
+      },
+      "revId": "c00cc43e53164424d931610609615f8f51e565b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

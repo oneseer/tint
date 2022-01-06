@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0898187_827347f4",
+        "filename": "src/transform/var_for_dynamic_index.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-01-06T12:02:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5feddb6f_b74de156",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 7
+      },
+      "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12ab8932_f5ce9d0c",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-01-05T20:07:30Z",
       "side": 1,
       "message": "Maybe add a TODO for an optimization to group multiple accesses in the same object.\ne.g. arr[i] + arr[i+1] // Don\u0027t create two vars for this",
+      "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcda31c4_779b2c3f",
+        "filename": "src/transform/var_for_dynamic_index.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-01-06T12:02:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12ab8932_f5ce9d0c",
       "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -104,6 +146,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b31753_cebec4a4",
+        "filename": "src/transform/var_for_dynamic_index.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-01-06T12:02:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6628b08d_3d9dd594",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87746006_a18427b3",
@@ -121,6 +187,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2080107_7e711cfc",
+        "filename": "src/transform/var_for_dynamic_index_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-01-06T12:02:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87746006_a18427b3",
+      "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa852fcf_4840cd28",
@@ -134,6 +218,24 @@
       "writtenOn": "2022-01-05T20:00:36Z",
       "side": 1,
       "message": "Matrix too.",
+      "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d958d38b_14c37fd5",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-01-06T12:02:40Z",
+      "side": 1,
+      "message": "I\u0027ve just replaced this with a comment. This is wasting cycles and binary size for something that shouldn\u0027t be.",
+      "parentUuid": "aa852fcf_4840cd28",
       "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
