@@ -123,6 +123,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abef2265_e88c1943",
+        "filename": "src/transform/var_for_dynamic_index.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-01-06T16:52:04Z",
+      "side": 1,
+      "message": "Right. Good catch!",
+      "parentUuid": "a1dec0be_f3899e7d",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "e901d746b27cc32f57898ad090dcafedc2e3f31a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6628b08d_3d9dd594",
