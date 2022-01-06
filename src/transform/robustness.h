@@ -34,7 +34,7 @@ namespace transform {
 /// the bounds of the array. Any access before the start of the array will clamp
 /// to zero and any access past the end of the array will clamp to
 /// (array length - 1).
-class Robustness : public Castable<Robustness, Transform> {
+class TINT_API Robustness : public Castable<Robustness, Transform> {
  public:
   /// Storage class to be skipped in the transform
   enum class StorageClass {

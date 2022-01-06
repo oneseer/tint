@@ -17,11 +17,13 @@
 
 #include <cstdint>
 
+#include "src/export.h"
+
 namespace tint {
 namespace inspector {
 
 /// Contains a literal scalar value
-class Scalar {
+class TINT_API Scalar {
  public:
   /// Null Constructor
   Scalar();

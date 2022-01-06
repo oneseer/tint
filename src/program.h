@@ -19,6 +19,7 @@
 #include <unordered_set>
 
 #include "src/ast/function.h"
+#include "src/export.h"
 #include "src/program_id.h"
 #include "src/sem/info.h"
 #include "src/sem/type_manager.h"
@@ -36,7 +37,7 @@ class Module;
 }  // namespace ast
 
 /// Program holds the AST, Type information and SymbolTable for a tint program.
-class Program {
+class TINT_API Program {
  public:
   /// ASTNodeAllocator is an alias to BlockAllocator<ast::Node>
   using ASTNodeAllocator = BlockAllocator<ast::Node>;

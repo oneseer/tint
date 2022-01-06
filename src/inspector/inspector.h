@@ -33,7 +33,7 @@ namespace tint {
 namespace inspector {
 
 /// Extracts information from a program
-class Inspector {
+class TINT_API Inspector {
  public:
   /// Constructor
   /// @param program Shader program to extract information from.

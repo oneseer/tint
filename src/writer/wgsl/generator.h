@@ -18,6 +18,7 @@
 #include <memory>
 #include <string>
 
+#include "src/export.h"
 #include "src/writer/text.h"
 
 namespace tint {
@@ -31,10 +32,10 @@ namespace wgsl {
 class GeneratorImpl;
 
 /// Configuration options used for generating WGSL.
-struct Options {};
+struct TINT_API Options {};
 
 /// The result produced when generating WGSL.
-struct Result {
+struct TINT_API Result {
   /// Constructor
   Result();
 
@@ -60,7 +61,7 @@ struct Result {
 /// @param program the program to translate to WGSL
 /// @param options the configuration options to use when generating WGSL
 /// @returns the resulting WGSL and supplementary information
-Result Generate(const Program* program, const Options& options);
+TINT_API Result Generate(const Program* program, const Options& options);
 
 }  // namespace wgsl
 }  // namespace writer
