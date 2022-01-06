@@ -33,6 +33,24 @@
       "message": "Thank you for the changes.",
       "revId": "f4f67a5804a9d6fc36d9d4413ff003a1cc63d128",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1be82b9_fa07525a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-06T13:24:51Z",
+      "side": 1,
+      "message": "Anything further needed here? Looks like you\u0027ve removed your approval.",
+      "parentUuid": "9e2ee16f_e19bc2f7",
+      "revId": "f4f67a5804a9d6fc36d9d4413ff003a1cc63d128",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
