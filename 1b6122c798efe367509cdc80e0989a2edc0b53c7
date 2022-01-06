@@ -153,6 +153,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2739cd_74835c5c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "77bb3934_468d7d7b",
+      "range": {
+        "startLine": 1425,
+        "startChar": 34,
+        "endLine": 1425,
+        "endChar": 35
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b54753_3ea67743",
@@ -353,6 +377,30 @@
         "startChar": 0,
         "endLine": 42,
         "endChar": 7
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02edff4a_4cddfc81",
+        "filename": "src/sem/variable.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "Looks good. Thanks.",
+      "parentUuid": "7ab86561_25043992",
+      "range": {
+        "startLine": 42,
+        "startChar": 52,
+        "endLine": 42,
+        "endChar": 70
       },
       "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
@@ -630,6 +678,30 @@
       "side": 1,
       "message": "Hmm. I tried, but I\u0027m getting:\n\nFailed\n../../src/resolver/resolver.cc:2715 internal compiler error: AST node \u0027tint::ast::Function\u0027 was encountered twice in the same AST of a Program\n\nHere\u0027s what I tried:\n\n        auto name \u003d ctx.src-\u003eSymbols().NameFor(src-\u003esymbol);\n        auto* return_type \u003d ctx.Clone(src-\u003ereturn_type);\n        ast::StatementList stmts{ctx.Clone(src-\u003ebody)};\n        auto decorations \u003d ctx.Clone(src-\u003edecorations);\n        auto return_type_decorations \u003d ctx.Clone(src-\u003ereturn_type_decorations);\n        return ctx.dst-\u003eFunc(\n            name, vars, return_type,\n            stmts, decorations, return_type_decorations);\n \nI then tried a different approach, using InsertBack() and Remove() to adjust the parameter list (and returning nullptr from the ReplaceAll). However, it seems that doing this leaves the parameter index_ values incorrect. Perhaps they need to be renumbered after list removals/additions?",
       "parentUuid": "3843c86d_38de28d4",
+      "range": {
+        "startLine": 85,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 43
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b06a14db_5d0e86ab",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "Ah, yes, sorry. Func() will add the function to the module scope. Ignore me.",
+      "parentUuid": "3c49cad9_c23e1ef7",
       "range": {
         "startLine": 85,
         "startChar": 22,

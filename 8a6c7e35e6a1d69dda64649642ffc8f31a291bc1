@@ -1,0 +1,279 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729d08f4_aa889452",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "*note partial review*\nLooking much better. Thank you for all the fixes so far!",
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d282cad7_57d894ce",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 1480,
+        "startChar": 36,
+        "endLine": 1480,
+        "endChar": 41
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba9885c9_e0365535",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2026,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "nit: We only provide sources if you\u0027re expecting a diagnostic (error). Just remove.",
+      "range": {
+        "startLine": 2026,
+        "startChar": 9,
+        "endLine": 2026,
+        "endChar": 26
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e212ee7_aab4bd0f",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2028,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "nit: this is the default, remove",
+      "range": {
+        "startLine": 2028,
+        "startChar": 9,
+        "endLine": 2028,
+        "endChar": 34
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94293d91_1841282f",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "nit: GroupAndBinding",
+      "range": {
+        "startLine": 2029,
+        "startChar": 9,
+        "endLine": 2029,
+        "endChar": 28
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac1f195c_b3b294b7",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2040,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "nit: CallStmt()",
+      "range": {
+        "startLine": 2040,
+        "startChar": 27,
+        "endLine": 2040,
+        "endChar": 52
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed877b1_531da096",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "nit: Stage()",
+      "range": {
+        "startLine": 2043,
+        "startChar": 12,
+        "endLine": 2043,
+        "endChar": 40
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af01d47a_deee626b",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "Looking much nicer, thank you!\nFeel free to use \u0027auto\u0027 more liberally, if you are so inclined. Looks like it could remove a whole lot of line wrapping in this file.",
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c085e9_6f33cee6",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "übernit: We prefer \u0027using\u0027 to typedef.",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 9
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6715e5_572a7c45",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "nit: you might want to std::move here as this is a vector (same for decorations).",
+      "range": {
+        "startLine": 104,
+        "startChar": 46,
+        "endLine": 104,
+        "endChar": 69
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3361f93_f2dcc5d0",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "nit: no need for else here, as the true-block ends in a return. We prefer this as the \u0027auto* intrinsic\u0027 declared in the if has a scope that (somewhat unexpectedly) also spans the else, which has been a source of bugs.",
+      "range": {
+        "startLine": 151,
+        "startChar": 10,
+        "endLine": 151,
+        "endChar": 14
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a30ccc2_e80a7374",
+        "filename": "src/transform/combine_samplers.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "///",
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04da8621_442b719c",
+        "filename": "src/transform/combine_samplers.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T21:30:16Z",
+      "side": 1,
+      "message": "nit: remove blank line. I think this may break the doxygen association.",
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
