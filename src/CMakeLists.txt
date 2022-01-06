@@ -36,7 +36,19 @@ function(tint_spvtools_compile_options TARGET)
   endif()
 endfunction()
 
+set(TINT_DEBUG_SRCS
+  debug.cc
+  debug.h
+  diagnostic/diagnostic.cc
+  diagnostic/diagnostic.h
+  diagnostic/formatter.cc
+  diagnostic/formatter.h
+  diagnostic/printer.cc
+  diagnostic/printer.h
+)
+
 set(TINT_LIB_SRCS
+  ${TINT_DEBUG_SRCS}
   ../include/tint/tint.h
   ast/access.cc
   ast/access.h
@@ -208,16 +220,8 @@ set(TINT_LIB_SRCS
   castable.h
   clone_context.cc
   clone_context.h
-  debug.cc
-  debug.h
   demangler.cc
   demangler.h
-  diagnostic/diagnostic.cc
-  diagnostic/diagnostic.h
-  diagnostic/formatter.cc
-  diagnostic/formatter.h
-  diagnostic/printer.cc
-  diagnostic/printer.h
   inspector/entry_point.cc
   inspector/entry_point.h
   inspector/inspector.cc
@@ -527,6 +531,7 @@ endif()
 
 ## Tint IO utilities. Used by tint_val.
 add_library(tint_utils_io
+  ${TINT_DEBUG_SRCS}
   utils/io/command_${TINT_OS_CC_SUFFIX}.cc
   utils/io/command.h
   utils/io/tmpfile_${TINT_OS_CC_SUFFIX}.cc
