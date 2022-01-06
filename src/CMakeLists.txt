@@ -14,7 +14,7 @@
 
 function(tint_spvtools_compile_options TARGET)
   # We'll use the optimizer for its nice SPIR-V in-memory representation
-  target_link_libraries(${TARGET} SPIRV-Tools-opt SPIRV-Tools)
+  target_link_libraries(${TARGET} PRIVATE SPIRV-Tools-opt SPIRV-Tools)
 
   # We'll be cheating: using internal interfaces to the SPIRV-Tools
   # optimizer.
@@ -35,6 +35,19 @@ function(tint_spvtools_compile_options TARGET)
     )
   endif()
 endfunction()
+
+## Tint diagnostic utilities. Used by libtint and tint_utils_io.
+add_library(tint_diagnostic_utils
+  debug.cc
+  debug.h
+  diagnostic/diagnostic.cc
+  diagnostic/diagnostic.h
+  diagnostic/formatter.cc
+  diagnostic/formatter.h
+  diagnostic/printer.cc
+  diagnostic/printer.h
+)
+tint_default_compile_options(tint_diagnostic_utils)
 
 set(TINT_LIB_SRCS
   ../include/tint/tint.h
@@ -208,16 +221,8 @@ set(TINT_LIB_SRCS
   castable.h
   clone_context.cc
   clone_context.h
-  debug.cc
-  debug.h
   demangler.cc
   demangler.h
-  diagnostic/diagnostic.cc
-  diagnostic/diagnostic.h
-  diagnostic/formatter.cc
-  diagnostic/formatter.h
-  diagnostic/printer.cc
-  diagnostic/printer.h
   inspector/entry_point.cc
   inspector/entry_point.h
   inspector/inspector.cc
@@ -533,6 +538,7 @@ add_library(tint_utils_io
   utils/io/tmpfile.h
 )
 tint_default_compile_options(tint_utils_io)
+target_link_libraries(tint_utils_io PUBLIC tint_diagnostic_utils)
 
 ## Tint validation utilities. Used by tests and the tint executable.
 add_library(tint_val
@@ -555,11 +561,12 @@ if(APPLE)
 endif()
 
 tint_default_compile_options(tint_val)
-target_link_libraries(tint_val tint_utils_io)
+target_link_libraries(tint_val PUBLIC tint_utils_io)
 
 ## Tint library
 add_library(libtint ${TINT_LIB_SRCS})
 tint_default_compile_options(libtint)
+target_link_libraries(libtint PUBLIC tint_diagnostic_utils)
 if (${COMPILER_IS_LIKE_GNU})
   target_compile_options(libtint PRIVATE -fvisibility=hidden)
 endif()
@@ -1122,7 +1129,7 @@ if(${TINT_BUILD_TESTS})
   ## Test executable
   target_include_directories(
       tint_unittests PRIVATE ${gmock_SOURCE_DIR}/include)
-  target_link_libraries(tint_unittests libtint gmock tint_utils_io)
+  target_link_libraries(tint_unittests PRIVATE libtint gmock tint_utils_io)
   tint_default_compile_options(tint_unittests)
 
   if(${TINT_BUILD_SPV_READER} OR ${TINT_BUILD_SPV_WRITER})
