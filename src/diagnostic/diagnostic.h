@@ -52,7 +52,7 @@ enum class System {
 
 /// Diagnostic holds all the information for a single compiler diagnostic
 /// message.
-class Diagnostic {
+class TINT_API Diagnostic {
  public:
   /// severity is the severity of the diagnostic message.
   Severity severity = Severity::Error;
@@ -68,7 +68,7 @@ class Diagnostic {
 };
 
 /// List is a container of Diagnostic messages.
-class List {
+class TINT_API List {
  public:
   /// iterator is the type used for range based iteration.
   using iterator = std::vector<Diagnostic>::const_iterator;

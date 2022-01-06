@@ -17,6 +17,7 @@
 
 #include <utility>
 
+#include "src/export.h"
 #include "src/traits.h"
 
 #if defined(__clang__)
@@ -60,7 +61,7 @@ class CastableBase;
   TINT_CASTABLE_POP_DISABLE_WARNINGS()
 
 /// TypeInfo holds type information for a Castable type.
-struct TypeInfo {
+struct TINT_API TypeInfo {
   /// The base class of this type.
   const TypeInfo* base;
   /// The type name
@@ -85,7 +86,7 @@ namespace detail {
 /// TINT_INSTANTIATE_TYPEINFO() must be defined in a .cpp file for each type
 /// `T`.
 template <typename T>
-struct TypeInfoOf {
+struct TINT_API TypeInfoOf {
   /// The unique TypeInfo for the type T.
   static const TypeInfo info;
 };

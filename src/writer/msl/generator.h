@@ -21,6 +21,7 @@
 #include <unordered_set>
 #include <vector>
 
+#include "src/export.h"
 #include "src/writer/array_length_from_uniform_options.h"
 #include "src/writer/text.h"
 
@@ -35,7 +36,7 @@ namespace msl {
 class GeneratorImpl;
 
 /// Configuration options used for generating MSL.
-struct Options {
+struct TINT_API Options {
   /// Constructor
   Options();
   /// Destructor
@@ -70,7 +71,7 @@ struct Options {
 };
 
 /// The result produced when generating MSL.
-struct Result {
+struct TINT_API Result {
   /// Constructor
   Result();
 
@@ -111,7 +112,7 @@ struct Result {
 /// @param program the program to translate to MSL
 /// @param options the configuration options to use when generating MSL
 /// @returns the resulting MSL and supplementary information
-Result Generate(const Program* program, const Options& options);
+TINT_API Result Generate(const Program* program, const Options& options);
 
 }  // namespace msl
 }  // namespace writer

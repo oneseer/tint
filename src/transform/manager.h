@@ -28,7 +28,7 @@ namespace transform {
 /// The inner transforms will execute in the appended order.
 /// If any inner transform fails the manager will return immediately and
 /// the error can be retrieved with the Output's diagnostics.
-class Manager : public Castable<Manager, Transform> {
+class TINT_API Manager : public Castable<Manager, Transform> {
  public:
   /// Constructor
   Manager();
