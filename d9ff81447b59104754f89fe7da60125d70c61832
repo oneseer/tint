@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0328e848_aeee4aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-06T20:44:18Z",
+      "side": 1,
+      "message": "FYI this fixes enough things to build the Tint executable and Dawn, but a full build still fails because of the unit tests which need non-public symbols. I don\u0027t have a good solution for this right now.",
+      "revId": "d9ff81447b59104754f89fe7da60125d70c61832",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
