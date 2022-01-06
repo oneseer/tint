@@ -1133,6 +1133,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9564dec9_147d1a46",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-06T17:21:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f779db88_c9fa4411",
+      "range": {
+        "startLine": 160,
+        "startChar": 34,
+        "endLine": 160,
+        "endChar": 35
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adf40df0_1aa2609d",
@@ -1156,6 +1180,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b4df4d_02a779be",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-06T17:21:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adf40df0_1aa2609d",
+      "range": {
+        "startLine": 168,
+        "startChar": 31,
+        "endLine": 168,
+        "endChar": 64
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d721f3f_9126eb74",
@@ -1169,6 +1217,30 @@
       "writtenOn": "2022-01-04T21:47:39Z",
       "side": 1,
       "message": "IsAnyOf\u003csem::Texture, sem::Sampler\u003e()",
+      "range": {
+        "startLine": 172,
+        "startChar": 50,
+        "endLine": 172,
+        "endChar": 52
+      },
+      "revId": "1b6122c798efe367509cdc80e0989a2edc0b53c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64fd6334_d939cc07",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-06T17:21:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d721f3f_9126eb74",
       "range": {
         "startLine": 172,
         "startChar": 50,
