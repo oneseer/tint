@@ -21,6 +21,7 @@
 #include <vector>
 
 #include "src/ast/pipeline_stage.h"
+#include "src/export.h"
 #include "src/writer/text.h"
 
 namespace tint {
@@ -35,10 +36,10 @@ namespace glsl {
 class GeneratorImpl;
 
 /// Configuration options used for generating GLSL.
-struct Options {};
+struct TINT_API Options {};
 
 /// The result produced when generating GLSL.
-struct Result {
+struct TINT_API Result {
   /// Constructor
   Result();
 
@@ -67,9 +68,9 @@ struct Result {
 /// @param program the program to translate to GLSL
 /// @param options the configuration options to use when generating GLSL
 /// @returns the resulting GLSL and supplementary information
-Result Generate(const Program* program,
-                const Options& options,
-                const std::string& entry_point);
+Result TINT_API Generate(const Program* program,
+                         const Options& options,
+                         const std::string& entry_point);
 
 }  // namespace glsl
 }  // namespace writer

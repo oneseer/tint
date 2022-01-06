@@ -19,6 +19,8 @@
 #include <sstream>
 #include <string>
 
+#include "src/export.h"
+
 namespace tint {
 namespace diag {
 
@@ -46,7 +48,7 @@ struct Style {
 };
 
 /// Printers are used to print formatted diagnostic messages to a terminal.
-class Printer {
+class TINT_API Printer {
  public:
   /// @returns a diagnostic Printer
   /// @param out the file to print to.

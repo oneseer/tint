@@ -29,7 +29,8 @@ using InternalCompilerErrorReporter = void(const diag::List&);
 /// Sets the global error reporter to be called in case of internal compiler
 /// errors.
 /// @param reporter the error reporter
-void SetInternalCompilerErrorReporter(InternalCompilerErrorReporter* reporter);
+TINT_API void SetInternalCompilerErrorReporter(
+    InternalCompilerErrorReporter* reporter);
 
 /// InternalCompilerError is a helper for reporting internal compiler errors.
 /// Construct the InternalCompilerError with the source location of the ICE

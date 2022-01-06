@@ -76,7 +76,7 @@ struct VertexAttributeDescriptor {
 };
 
 /// Describes a buffer containing multiple vertex attributes
-struct VertexBufferLayoutDescriptor {
+struct TINT_API VertexBufferLayoutDescriptor {
   /// Constructor
   VertexBufferLayoutDescriptor();
   /// Constructor
@@ -131,7 +131,7 @@ using VertexStateDescriptor = std::vector<VertexBufferLayoutDescriptor>;
 /// code, but these are types that the data may arrive as. We need to convert
 /// these smaller types into the base types such as `f32` and `u32` for the
 /// shader to use.
-class VertexPulling : public Castable<VertexPulling, Transform> {
+class TINT_API VertexPulling : public Castable<VertexPulling, Transform> {
  public:
   /// Configuration options for the transform
   struct Config : public Castable<Config, Data> {

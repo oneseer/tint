@@ -22,6 +22,7 @@
 #include <vector>
 
 #include "src/ast/pipeline_stage.h"
+#include "src/export.h"
 #include "src/sem/binding_point.h"
 #include "src/writer/array_length_from_uniform_options.h"
 #include "src/writer/text.h"
@@ -38,7 +39,7 @@ namespace hlsl {
 class GeneratorImpl;
 
 /// Configuration options used for generating HLSL.
-struct Options {
+struct TINT_API Options {
   /// Constructor
   Options();
   /// Destructor
@@ -62,7 +63,7 @@ struct Options {
 };
 
 /// The result produced when generating HLSL.
-struct Result {
+struct TINT_API Result {
   /// Constructor
   Result();
 
@@ -95,7 +96,7 @@ struct Result {
 /// @param program the program to translate to HLSL
 /// @param options the configuration options to use when generating HLSL
 /// @returns the resulting HLSL and supplementary information
-Result Generate(const Program* program, const Options& options);
+Result TINT_API Generate(const Program* program, const Options& options);
 
 }  // namespace hlsl
 }  // namespace writer
