@@ -29,7 +29,7 @@ namespace spirv {
 /// `program.Diagnostics()` will describe the error.
 /// @param input the source data
 /// @returns the parsed program
-Program Parse(const std::vector<uint32_t>& input);
+TINT_API Program Parse(const std::vector<uint32_t>& input);
 
 }  // namespace spirv
 }  // namespace reader

@@ -19,6 +19,7 @@
 #include <string>
 #include <vector>
 
+#include "src/export.h"
 #include "src/writer/writer.h"
 
 namespace tint {
@@ -34,7 +35,7 @@ class Builder;
 class BinaryWriter;
 
 /// Configuration options used for generating SPIR-V.
-struct Options {
+struct TINT_API Options {
   /// Set to `true` to generate a PointSize builtin and have it set to 1.0
   /// from all vertex shaders in the module.
   bool emit_vertex_point_size = true;
@@ -44,7 +45,7 @@ struct Options {
 };
 
 /// The result produced when generating SPIR-V.
-struct Result {
+struct TINT_API Result {
   /// Constructor
   Result();
 
@@ -70,7 +71,7 @@ struct Result {
 /// @param program the program to translate to SPIR-V
 /// @param options the configuration options to use when generating SPIR-V
 /// @returns the resulting SPIR-V and supplementary information
-Result Generate(const Program* program, const Options& options);
+TINT_API Result Generate(const Program* program, const Options& options);
 
 }  // namespace spirv
 }  // namespace writer

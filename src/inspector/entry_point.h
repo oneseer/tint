@@ -21,6 +21,7 @@
 
 #include "src/ast/interpolate_decoration.h"
 #include "src/ast/pipeline_stage.h"
+#include "src/export.h"
 
 namespace tint {
 namespace inspector {
@@ -116,7 +117,7 @@ struct OverridableConstant {
 };
 
 /// Reflection data for an entry point in the shader.
-struct EntryPoint {
+struct TINT_API EntryPoint {
   /// Constructors
   EntryPoint();
   /// Copy Constructor
