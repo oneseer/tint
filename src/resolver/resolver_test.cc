@@ -2021,6 +2021,200 @@ TEST_F(ResolverTest, UnaryOp_Negation) {
   EXPECT_FALSE(r()->Resolve());
   EXPECT_EQ(r()->error(), "12:34 error: cannot negate expression of type 'u32");
 }
+
+TEST_F(ResolverTest, TextureSampler_TextureSample) {
+  Global(Source{{12, 34}}, "t",
+         ty.sampled_texture(ast::TextureDimension::k2d, ty.f32()),
+         ast::StorageClass::kNone,
+         ast::DecorationList{
+             create<ast::BindingDecoration>(1),
+             create<ast::GroupDecoration>(2),
+         });
+
+  Global(Source{{56, 78}}, "s", ty.sampler(ast::SamplerKind::kSampler),
+         ast::DecorationList{
+             create<ast::BindingDecoration>(2),
+             create<ast::GroupDecoration>(2),
+         });
+  auto* call = Call("textureSample", "t", "s", vec2<f32>(1.0f, 2.0f));
+  ast::StatementList stmts{WrapInStatement(std::move(call))};
+  const ast::Function* f =
+      Func("test_function", {}, ty.void_(), stmts,
+           {create<ast::StageDecoration>(ast::PipelineStage::kFragment)});
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+
+  const sem::Function* sf = Sem().Get(f);
+  auto pairs = sf->TextureSamplerPairs();
+  EXPECT_TRUE(pairs.size() == 1);
+  EXPECT_TRUE(pairs[0].first != nullptr);
+  EXPECT_TRUE(pairs[0].second != nullptr);
+}
+
+TEST_F(ResolverTest, TextureSampler_TextureSampleInFunction) {
+  Global(Source{{12, 34}}, "t",
+         ty.sampled_texture(ast::TextureDimension::k2d, ty.f32()),
+         ast::StorageClass::kNone,
+         ast::DecorationList{
+             create<ast::BindingDecoration>(1),
+             create<ast::GroupDecoration>(2),
+         });
+
+  Global(Source{{56, 78}}, "s", ty.sampler(ast::SamplerKind::kSampler),
+         ast::DecorationList{
+             create<ast::BindingDecoration>(2),
+             create<ast::GroupDecoration>(2),
+         });
+  auto* inner_call = Call("textureSample", "t", "s", vec2<f32>(1.0f, 2.0f));
+  ast::StatementList inner_stmts{WrapInStatement(std::move(inner_call))};
+  const ast::Function* inner_func =
+      Func("inner_func", {}, ty.void_(), inner_stmts);
+  auto* outer_call = create<ast::CallStatement>(Call("inner_func"));
+  ast::StatementList outer_stmts{WrapInStatement(std::move(outer_call))};
+  const ast::Function* outer_func =
+      Func("outer_func", {}, ty.void_(), outer_stmts,
+           {create<ast::StageDecoration>(ast::PipelineStage::kFragment)});
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+
+  auto inner_pairs = Sem().Get(inner_func)->TextureSamplerPairs();
+  EXPECT_TRUE(inner_pairs.size() == 1);
+  EXPECT_TRUE(inner_pairs[0].first != nullptr);
+  EXPECT_TRUE(inner_pairs[0].second != nullptr);
+
+  auto outer_pairs = Sem().Get(outer_func)->TextureSamplerPairs();
+  EXPECT_TRUE(outer_pairs.size() == 1);
+  EXPECT_TRUE(outer_pairs[0].first != nullptr);
+  EXPECT_TRUE(outer_pairs[0].second != nullptr);
+}
+
+TEST_F(ResolverTest, TextureSampler_TextureSampleFunctionDiamondSameVariables) {
+  Global(Source{{12, 34}}, "t",
+         ty.sampled_texture(ast::TextureDimension::k2d, ty.f32()),
+         ast::StorageClass::kNone,
+         ast::DecorationList{
+             create<ast::BindingDecoration>(1),
+             create<ast::GroupDecoration>(2),
+         });
+
+  Global(Source{{56, 78}}, "s", ty.sampler(ast::SamplerKind::kSampler),
+         ast::DecorationList{
+             create<ast::BindingDecoration>(2),
+             create<ast::GroupDecoration>(2),
+         });
+  auto* inner_call_1 = Call("textureSample", "t", "s", vec2<f32>(1.0f, 2.0f));
+  ast::StatementList inner_stmts_1{WrapInStatement(std::move(inner_call_1))};
+  const ast::Function* inner_func_1 =
+      Func("inner_func_1", {}, ty.void_(), inner_stmts_1);
+  auto* inner_call_2 = Call("textureSample", "t", "s", vec2<f32>(3.0f, 4.0f));
+  ast::StatementList inner_stmts_2{WrapInStatement(std::move(inner_call_2))};
+  const ast::Function* inner_func_2 =
+      Func("inner_func_2", {}, ty.void_(), inner_stmts_2);
+  auto* outer_call_1 = create<ast::CallStatement>(Call("inner_func_1"));
+  auto* outer_call_2 = create<ast::CallStatement>(Call("inner_func_2"));
+  ast::StatementList outer_stmts{WrapInStatement(std::move(outer_call_1)),
+                                 WrapInStatement(std::move(outer_call_2))};
+  const ast::Function* outer_func =
+      Func("outer_func", {}, ty.void_(), outer_stmts,
+           {create<ast::StageDecoration>(ast::PipelineStage::kFragment)});
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+
+  auto inner_pairs_1 = Sem().Get(inner_func_1)->TextureSamplerPairs();
+  EXPECT_TRUE(inner_pairs_1.size() == 1);
+  EXPECT_TRUE(inner_pairs_1[0].first != nullptr);
+  EXPECT_TRUE(inner_pairs_1[0].second != nullptr);
+
+  auto inner_pairs_2 = Sem().Get(inner_func_2)->TextureSamplerPairs();
+  EXPECT_TRUE(inner_pairs_2.size() == 1);
+  EXPECT_TRUE(inner_pairs_2[0].first != nullptr);
+  EXPECT_TRUE(inner_pairs_2[0].second != nullptr);
+
+  auto outer_pairs = Sem().Get(outer_func)->TextureSamplerPairs();
+  EXPECT_TRUE(outer_pairs.size() == 1);
+  EXPECT_TRUE(outer_pairs[0].first != nullptr);
+  EXPECT_TRUE(outer_pairs[0].second != nullptr);
+}
+
+TEST_F(ResolverTest,
+       TextureSampler_TextureSampleFunctionDiamondDifferentVariables) {
+  Global(Source{{12, 34}}, "t1",
+         ty.sampled_texture(ast::TextureDimension::k2d, ty.f32()),
+         ast::StorageClass::kNone,
+         ast::DecorationList{
+             create<ast::BindingDecoration>(1),
+             create<ast::GroupDecoration>(2),
+         });
+
+  Global(Source{{56, 78}}, "t2",
+         ty.sampled_texture(ast::TextureDimension::k2d, ty.f32()),
+         ast::StorageClass::kNone,
+         ast::DecorationList{
+             create<ast::BindingDecoration>(2),
+             create<ast::GroupDecoration>(2),
+         });
+
+  Global(Source{{90, 12}}, "s", ty.sampler(ast::SamplerKind::kSampler),
+         ast::DecorationList{
+             create<ast::BindingDecoration>(3),
+             create<ast::GroupDecoration>(2),
+         });
+  auto* inner_call_1 = Call("textureSample", "t1", "s", vec2<f32>(1.0f, 2.0f));
+  ast::StatementList inner_stmts_1{WrapInStatement(std::move(inner_call_1))};
+  const ast::Function* inner_func_1 =
+      Func("inner_func_1", {}, ty.void_(), inner_stmts_1);
+  auto* inner_call_2 = Call("textureSample", "t2", "s", vec2<f32>(3.0f, 4.0f));
+  ast::StatementList inner_stmts_2{WrapInStatement(std::move(inner_call_2))};
+  const ast::Function* inner_func_2 =
+      Func("inner_func_2", {}, ty.void_(), inner_stmts_2);
+  auto* outer_call_1 = create<ast::CallStatement>(Call("inner_func_1"));
+  auto* outer_call_2 = create<ast::CallStatement>(Call("inner_func_2"));
+  ast::StatementList outer_stmts{WrapInStatement(std::move(outer_call_1)),
+                                 WrapInStatement(std::move(outer_call_2))};
+  const ast::Function* outer_func =
+      Func("outer_func", {}, ty.void_(), outer_stmts,
+           {create<ast::StageDecoration>(ast::PipelineStage::kFragment)});
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+
+  auto inner_pairs_1 = Sem().Get(inner_func_1)->TextureSamplerPairs();
+  EXPECT_TRUE(inner_pairs_1.size() == 1);
+  EXPECT_TRUE(inner_pairs_1[0].first != nullptr);
+  EXPECT_TRUE(inner_pairs_1[0].second != nullptr);
+
+  auto inner_pairs_2 = Sem().Get(inner_func_2)->TextureSamplerPairs();
+  EXPECT_TRUE(inner_pairs_2.size() == 1);
+  EXPECT_TRUE(inner_pairs_2[0].first != nullptr);
+  EXPECT_TRUE(inner_pairs_2[0].second != nullptr);
+
+  auto outer_pairs = Sem().Get(outer_func)->TextureSamplerPairs();
+  EXPECT_TRUE(outer_pairs.size() == 2);
+  EXPECT_TRUE(outer_pairs[0].first == inner_pairs_1[0].first);
+  EXPECT_TRUE(outer_pairs[0].second == inner_pairs_1[0].second);
+  EXPECT_TRUE(outer_pairs[1].first == inner_pairs_2[0].first);
+  EXPECT_TRUE(outer_pairs[1].second == inner_pairs_2[0].second);
+}
+
+TEST_F(ResolverTest, TextureSampler_TextureDimensions) {
+  Global(Source{{12, 34}}, "t",
+         ty.sampled_texture(ast::TextureDimension::k2d, ty.f32()),
+         ast::StorageClass::kNone,
+         ast::DecorationList{
+             create<ast::BindingDecoration>(1),
+             create<ast::GroupDecoration>(2),
+         });
+
+  auto* call = Call("textureDimensions", "t");
+  const ast::Function* f = WrapInFunction(call);
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+
+  const sem::Function* sf = Sem().Get(f);
+  auto pairs = sf->TextureSamplerPairs();
+  EXPECT_TRUE(pairs.size() == 1);
+  EXPECT_TRUE(pairs[0].first != nullptr);
+  EXPECT_TRUE(pairs[0].second == nullptr);
+}
 }  // namespace
 }  // namespace resolver
 }  // namespace tint
