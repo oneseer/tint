@@ -81,8 +81,8 @@ struct tint_symbol_3 {
   vec4 position;
 };
 
+uniform highp sampler2D myTexture_mySampler;
 
-uniform highp sampler2D myTexture;
 
 struct tint_symbol_5 {
   vec2 texcoord;
@@ -96,7 +96,7 @@ vec4 fs_main_inner(vec2 texcoord) {
   if (!(all(equal(clampedTexcoord, texcoord)))) {
     discard;
   }
-  vec4 srcColor = texture(myTexture, texcoord);
+  vec4 srcColor = texture(myTexture_mySampler, texcoord);
   return srcColor;
 }
 
