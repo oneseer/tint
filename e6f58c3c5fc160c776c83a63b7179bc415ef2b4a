@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "998b325e_8a130e85",
+        "filename": "src/transform/promote_initializers_to_const_var.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-06T20:32:10Z",
+      "side": 1,
+      "message": "Doesn\u0027t our AST allow a BlockStatement in the for-loop continuing statement, which could be used here instead of decomposing?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 21
+      },
+      "revId": "e6f58c3c5fc160c776c83a63b7179bc415ef2b4a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "301f3c58_c9768c91",
+        "filename": "src/transform/promote_initializers_to_const_var.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-06T20:32:10Z",
+      "side": 1,
+      "message": "The C++17 fun begins! I didn\u0027t know this was a thing, but I\u0027ve definitely had uses for it.",
+      "revId": "e6f58c3c5fc160c776c83a63b7179bc415ef2b4a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
