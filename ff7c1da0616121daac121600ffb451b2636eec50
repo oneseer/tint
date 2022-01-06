@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83248c0_86f84719",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-01-06T11:58:41Z",
+      "side": 1,
+      "message": "Will fix with the next change to reduce the formats.",
+      "parentUuid": "7c604aa5_e7199075",
+      "revId": "ff7c1da0616121daac121600ffb451b2636eec50",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bd8d424_c38ad67f",
