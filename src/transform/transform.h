@@ -44,7 +44,7 @@ class Data : public Castable<Data> {
 };
 
 /// DataMap is a map of Data unique pointers keyed by the Data's ClassID.
-class DataMap {
+class TINT_API DataMap {
  public:
   /// Constructor
   DataMap();
@@ -121,7 +121,7 @@ class DataMap {
 };
 
 /// The return type of Run()
-class Output {
+class TINT_API Output {
  public:
   /// Constructor
   Output();

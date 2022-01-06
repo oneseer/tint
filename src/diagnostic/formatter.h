@@ -17,6 +17,8 @@
 
 #include <string>
 
+#include "src/export.h"
+
 namespace tint {
 namespace diag {
 
@@ -25,7 +27,7 @@ class List;
 class Printer;
 
 /// Formatter are used to print a list of diagnostics messages.
-class Formatter {
+class TINT_API Formatter {
  public:
   /// Style controls the formatter's output style.
   struct Style {

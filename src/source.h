@@ -21,10 +21,12 @@
 #include <tuple>
 #include <vector>
 
+#include "src/export.h"
+
 namespace tint {
 
 /// Source describes a range of characters within a source file.
-class Source {
+class TINT_API Source {
  public:
   /// FileContent describes the content of a source file.
   class FileContent {
