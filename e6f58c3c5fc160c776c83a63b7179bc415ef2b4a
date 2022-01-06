@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a5ca5647_751b0abb",
+        "filename": "src/transform/promote_initializers_to_const_var.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T20:38:43Z",
+      "side": 1,
+      "message": "It does, but given that I have to decompose the for-loop for the condition anyway, it seems better to produce an AST that can be printed and parsed than relying on that bodge.",
+      "parentUuid": "998b325e_8a130e85",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 21
+      },
+      "revId": "e6f58c3c5fc160c776c83a63b7179bc415ef2b4a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "301f3c58_c9768c91",
         "filename": "src/transform/promote_initializers_to_const_var.cc",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2022-01-06T20:32:10Z",
       "side": 1,
       "message": "The C++17 fun begins! I didn\u0027t know this was a thing, but I\u0027ve definitely had uses for it.",
+      "revId": "e6f58c3c5fc160c776c83a63b7179bc415ef2b4a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6056b174_798a3a0a",
+        "filename": "src/transform/promote_initializers_to_const_var.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-06T20:38:43Z",
+      "side": 1,
+      "message": "yup. 😊",
+      "parentUuid": "301f3c58_c9768c91",
       "revId": "e6f58c3c5fc160c776c83a63b7179bc415ef2b4a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
