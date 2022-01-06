@@ -22,6 +22,30 @@
       },
       "revId": "a54df27689b24a77b923be4fce1ad54cd3eef911",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b63df8_fc9a83a1",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-06T21:56:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "435a157b_e21d29a2",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "a54df27689b24a77b923be4fce1ad54cd3eef911",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
