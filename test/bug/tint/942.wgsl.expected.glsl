@@ -6,7 +6,6 @@ struct Params {
   uint blockDim;
 };
 
-
 layout (binding = 1) uniform Params_1 {
   uint filterDim;
   uint blockDim;
@@ -22,6 +21,8 @@ layout (binding = 3) uniform Flip_1 {
   uint value;
 } flip;
 shared vec3 tile[4][256];
+uniform highp sampler2D inputTex_samp;
+
 
 struct tint_symbol_2 {
   uvec3 LocalInvocationID;
@@ -49,7 +50,7 @@ void tint_symbol_inner(uvec3 WorkGroupID, uvec3 LocalInvocationID, uint local_in
           if ((flip.value != 0u)) {
             loadIndex = loadIndex.yx;
           }
-          tile[r][((4u * LocalInvocationID.x) + c)] = textureLod(inputTex, ((vec2(loadIndex) + vec2(0.25f, 0.25f)) / vec2(dims)), 0.0f).rgb;
+          tile[r][((4u * LocalInvocationID.x) + c)] = textureLod(inputTex_samp, ((vec2(loadIndex) + vec2(0.25f, 0.25f)) / vec2(dims)), 0.0f).rgb;
         }
       }
     }
