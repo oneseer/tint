@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb38050_ae093a0b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-07T20:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d282cad7_57d894ce",
+      "range": {
+        "startLine": 1480,
+        "startChar": 36,
+        "endLine": 1480,
+        "endChar": 41
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba9885c9_e0365535",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-06T21:30:16Z",
       "side": 1,
       "message": "nit: We only provide sources if you\u0027re expecting a diagnostic (error). Just remove.",
+      "range": {
+        "startLine": 2026,
+        "startChar": 9,
+        "endLine": 2026,
+        "endChar": 26
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efee23fd_451e60f9",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2026,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-07T20:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba9885c9_e0365535",
       "range": {
         "startLine": 2026,
         "startChar": 9,
@@ -87,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3a6e0e_8abf4378",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2028,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-07T20:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e212ee7_aab4bd0f",
+      "range": {
+        "startLine": 2028,
+        "startChar": 9,
+        "endLine": 2028,
+        "endChar": 34
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94293d91_1841282f",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-01-06T21:30:16Z",
       "side": 1,
       "message": "nit: GroupAndBinding",
+      "range": {
+        "startLine": 2029,
+        "startChar": 9,
+        "endLine": 2029,
+        "endChar": 28
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e22e865_0cea41e4",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-07T20:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94293d91_1841282f",
       "range": {
         "startLine": 2029,
         "startChar": 9,
@@ -133,6 +229,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "518e86e5_9f933dff",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2040,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-07T20:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac1f195c_b3b294b7",
+      "range": {
+        "startLine": 2040,
+        "startChar": 27,
+        "endLine": 2040,
+        "endChar": 52
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bed877b1_531da096",
@@ -156,6 +276,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f495e1d0_7ad8d3ae",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-07T20:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bed877b1_531da096",
+      "range": {
+        "startLine": 2043,
+        "startChar": 12,
+        "endLine": 2043,
+        "endChar": 40
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af01d47a_deee626b",
@@ -169,6 +313,24 @@
       "writtenOn": "2022-01-06T21:30:16Z",
       "side": 1,
       "message": "Looking much nicer, thank you!\nFeel free to use \u0027auto\u0027 more liberally, if you are so inclined. Looks like it could remove a whole lot of line wrapping in this file.",
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c48bfa4_d96a36d8",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-07T20:45:44Z",
+      "side": 1,
+      "message": "Acknowledged. As I said above, I prefer to use \"auto\" only when the type is exactly explicit in the RHS (e.g., constructors, casts, etc). Otherwise, I find it impedes readability and hackability when exploring a new codebase. I suppose it\u0027s because I\u0027m a Luddite who doesn\u0027t always use an IDE.\n\nIf it\u0027s a style rule for the project I\u0027ll go along with it, though.",
+      "parentUuid": "af01d47a_deee626b",
       "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -219,6 +381,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9120852_2ec0dab1",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-07T20:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e6715e5_572a7c45",
+      "range": {
+        "startLine": 104,
+        "startChar": 46,
+        "endLine": 104,
+        "endChar": 69
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3361f93_f2dcc5d0",
@@ -232,6 +418,30 @@
       "writtenOn": "2022-01-06T21:30:16Z",
       "side": 1,
       "message": "nit: no need for else here, as the true-block ends in a return. We prefer this as the \u0027auto* intrinsic\u0027 declared in the if has a scope that (somewhat unexpectedly) also spans the else, which has been a source of bugs.",
+      "range": {
+        "startLine": 151,
+        "startChar": 10,
+        "endLine": 151,
+        "endChar": 14
+      },
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7879104_78b7736f",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-07T20:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3361f93_f2dcc5d0",
       "range": {
         "startLine": 151,
         "startChar": 10,
@@ -259,6 +469,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b777556_59269bec",
+        "filename": "src/transform/combine_samplers.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-07T20:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a30ccc2_e80a7374",
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04da8621_442b719c",
@@ -272,6 +500,24 @@
       "writtenOn": "2022-01-06T21:30:16Z",
       "side": 1,
       "message": "nit: remove blank line. I think this may break the doxygen association.",
+      "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd4ac97_b5f0893d",
+        "filename": "src/transform/combine_samplers.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-07T20:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04da8621_442b719c",
       "revId": "8a6c7e35e6a1d69dda64649642ffc8f31a291bc1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
