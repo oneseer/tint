@@ -1,0 +1,48 @@
+#version 310 es
+precision mediump float;
+
+struct S {
+  float field0;
+  float field1;
+};
+
+float x_1[2] = float[2](0.0f, 0.0f);
+S x_2 = S(0.0f, 0.0f);
+
+void main_1() {
+  return;
+}
+
+struct tint_symbol_2 {
+  float x_1_param;
+  float x_1_param_1;
+  float x_2_param;
+  float x_2_param_1;
+};
+
+void tint_symbol_inner(float x_1_param, float x_1_param_1, float x_2_param, float x_2_param_1) {
+  x_1[0] = x_1_param;
+  x_1[1] = x_1_param_1;
+  x_2.field0 = x_2_param;
+  x_2.field1 = x_2_param_1;
+  main_1();
+}
+
+void tint_symbol(tint_symbol_2 tint_symbol_1) {
+  tint_symbol_inner(tint_symbol_1.x_1_param, tint_symbol_1.x_1_param_1, tint_symbol_1.x_2_param, tint_symbol_1.x_2_param_1);
+  return;
+}
+in float x_1_param;
+in float x_1_param_1;
+in float x_2_param;
+in float x_2_param_1;
+void main() {
+  tint_symbol_2 inputs;
+  inputs.x_1_param = x_1_param;
+  inputs.x_1_param_1 = x_1_param_1;
+  inputs.x_2_param = x_2_param;
+  inputs.x_2_param_1 = x_2_param_1;
+  tint_symbol(inputs);
+}
+
+
