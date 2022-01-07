@@ -1,0 +1,322 @@
+#version 310 es
+precision mediump float;
+
+struct buf0 {
+  vec2 resolution;
+};
+
+vec4 tint_symbol = vec4(0.0f, 0.0f, 0.0f, 0.0f);
+layout (binding = 0) uniform buf0_1 {
+  vec2 resolution;
+} x_7;
+int map[256] = int[256](0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+vec4 x_GLF_color = vec4(0.0f, 0.0f, 0.0f, 0.0f);
+
+void main_1() {
+  vec2 pos = vec2(0.0f, 0.0f);
+  ivec2 ipos = ivec2(0, 0);
+  int i = 0;
+  ivec2 p = ivec2(0, 0);
+  bool canwalk = false;
+  int v = 0;
+  int directions = 0;
+  int j = 0;
+  int d = 0;
+  vec4 x_59 = tint_symbol;
+  vec2 x_62 = x_7.resolution;
+  pos = (vec2(x_59.x, x_59.y) / x_62);
+  float x_65 = pos.x;
+  float x_69 = pos.y;
+  ipos = ivec2(int((x_65 * 16.0f)), int((x_69 * 16.0f)));
+  i = 0;
+  {
+    for(; (i < 256); i = (i + 1)) {
+      map[i] = 0;
+    }
+  }
+  p = ivec2(0, 0);
+  canwalk = true;
+  v = 0;
+  while (true) {
+    bool x_104 = false;
+    bool x_124 = false;
+    bool x_144 = false;
+    bool x_164 = false;
+    bool x_105_phi = false;
+    bool x_125_phi = false;
+    bool x_145_phi = false;
+    bool x_165_phi = false;
+    v = (v + 1);
+    directions = 0;
+    int x_91 = p.x;
+    bool x_92 = (x_91 > 0);
+    x_105_phi = x_92;
+    if (x_92) {
+      int x_96 = p.x;
+      int x_99 = p.y;
+      int x_103 = map[((x_96 - 2) + (x_99 * 16))];
+      x_104 = (x_103 == 0);
+      x_105_phi = x_104;
+    }
+    if (x_105_phi) {
+      directions = (directions + 1);
+    }
+    int x_111 = p.y;
+    bool x_112 = (x_111 > 0);
+    x_125_phi = x_112;
+    if (x_112) {
+      int x_116 = p.x;
+      int x_118 = p.y;
+      int x_123 = map[(x_116 + ((x_118 - 2) * 16))];
+      x_124 = (x_123 == 0);
+      x_125_phi = x_124;
+    }
+    if (x_125_phi) {
+      directions = (directions + 1);
+    }
+    int x_131 = p.x;
+    bool x_132 = (x_131 < 14);
+    x_145_phi = x_132;
+    if (x_132) {
+      int x_136 = p.x;
+      int x_139 = p.y;
+      int x_143 = map[((x_136 + 2) + (x_139 * 16))];
+      x_144 = (x_143 == 0);
+      x_145_phi = x_144;
+    }
+    if (x_145_phi) {
+      directions = (directions + 1);
+    }
+    int x_151 = p.y;
+    bool x_152 = (x_151 < 14);
+    x_165_phi = x_152;
+    if (x_152) {
+      int x_156 = p.x;
+      int x_158 = p.y;
+      int x_163 = map[(x_156 + ((x_158 + 2) * 16))];
+      x_164 = (x_163 == 0);
+      x_165_phi = x_164;
+    }
+    if (x_165_phi) {
+      directions = (directions + 1);
+    }
+    bool x_229 = false;
+    bool x_242 = false;
+    bool x_281 = false;
+    bool x_295 = false;
+    bool x_335 = false;
+    bool x_348 = false;
+    bool x_387 = false;
+    bool x_400 = false;
+    bool x_230_phi = false;
+    bool x_243_phi = false;
+    bool x_282_phi = false;
+    bool x_296_phi = false;
+    bool x_336_phi = false;
+    bool x_349_phi = false;
+    bool x_388_phi = false;
+    bool x_401_phi = false;
+    if ((directions == 0)) {
+      canwalk = false;
+      i = 0;
+      {
+        for(; (i < 8); i = (i + 1)) {
+          j = 0;
+          {
+            for(; (j < 8); j = (j + 1)) {
+              int x_196 = map[((j * 2) + ((i * 2) * 16))];
+              if ((x_196 == 0)) {
+                p.x = (j * 2);
+                p.y = (i * 2);
+                canwalk = true;
+              }
+            }
+          }
+        }
+      }
+      int x_211 = p.x;
+      int x_213 = p.y;
+      map[(x_211 + (x_213 * 16))] = 1;
+    } else {
+      d = (v % directions);
+      v = (v + directions);
+      bool x_224 = (d >= 0);
+      x_230_phi = x_224;
+      if (x_224) {
+        int x_228 = p.x;
+        x_229 = (x_228 > 0);
+        x_230_phi = x_229;
+      }
+      bool x_230 = x_230_phi;
+      x_243_phi = x_230;
+      if (x_230) {
+        int x_234 = p.x;
+        int x_237 = p.y;
+        int x_241 = map[((x_234 - 2) + (x_237 * 16))];
+        x_242 = (x_241 == 0);
+        x_243_phi = x_242;
+      }
+      if (x_243_phi) {
+        d = (d - 1);
+        int x_249 = p.x;
+        int x_251 = p.y;
+        map[(x_249 + (x_251 * 16))] = 1;
+        int x_256 = p.x;
+        int x_259 = p.y;
+        map[((x_256 - 1) + (x_259 * 16))] = 1;
+        int x_264 = p.x;
+        int x_267 = p.y;
+        map[((x_264 - 2) + (x_267 * 16))] = 1;
+        int x_272 = p.x;
+        p.x = (x_272 - 2);
+      }
+      bool x_276 = (d >= 0);
+      x_282_phi = x_276;
+      if (x_276) {
+        int x_280 = p.y;
+        x_281 = (x_280 > 0);
+        x_282_phi = x_281;
+      }
+      bool x_282 = x_282_phi;
+      x_296_phi = x_282;
+      if (x_282) {
+        int x_286 = p.x;
+        int x_288 = p.y;
+        int x_291[256] = map;
+        int tint_symbol_6[256] = int[256](0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        map = tint_symbol_6;
+        map = x_291;
+        int x_294 = map[(x_286 + ((x_288 - 2) * 16))];
+        x_295 = (x_294 == 0);
+        x_296_phi = x_295;
+      }
+      if (x_296_phi) {
+        d = (d - 1);
+        int x_302 = p.x;
+        int x_304 = p.y;
+        map[(x_302 + (x_304 * 16))] = 1;
+        int x_309 = p.x;
+        int x_311 = p.y;
+        map[(x_309 + ((x_311 - 1) * 16))] = 1;
+        int x_317 = p.x;
+        int x_319 = p.y;
+        int x_321[256] = map;
+        int tint_symbol_7[256] = int[256](0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        map = tint_symbol_7;
+        map = x_321;
+        map[(x_317 + ((x_319 - 2) * 16))] = 1;
+        int x_326 = p.y;
+        p.y = (x_326 - 2);
+      }
+      bool x_330 = (d >= 0);
+      x_336_phi = x_330;
+      if (x_330) {
+        int x_334 = p.x;
+        x_335 = (x_334 < 14);
+        x_336_phi = x_335;
+      }
+      bool x_336 = x_336_phi;
+      x_349_phi = x_336;
+      if (x_336) {
+        int x_340 = p.x;
+        int x_343 = p.y;
+        int x_347 = map[((x_340 + 2) + (x_343 * 16))];
+        x_348 = (x_347 == 0);
+        x_349_phi = x_348;
+      }
+      if (x_349_phi) {
+        d = (d - 1);
+        int x_355 = p.x;
+        int x_357 = p.y;
+        map[(x_355 + (x_357 * 16))] = 1;
+        int x_362 = p.x;
+        int x_365 = p.y;
+        map[((x_362 + 1) + (x_365 * 16))] = 1;
+        int x_370 = p.x;
+        int x_373 = p.y;
+        map[((x_370 + 2) + (x_373 * 16))] = 1;
+        int x_378 = p.x;
+        p.x = (x_378 + 2);
+      }
+      bool x_382 = (d >= 0);
+      x_388_phi = x_382;
+      if (x_382) {
+        int x_386 = p.y;
+        x_387 = (x_386 < 14);
+        x_388_phi = x_387;
+      }
+      bool x_388 = x_388_phi;
+      x_401_phi = x_388;
+      if (x_388) {
+        int x_392 = p.x;
+        int x_394 = p.y;
+        int x_399 = map[(x_392 + ((x_394 + 2) * 16))];
+        x_400 = (x_399 == 0);
+        x_401_phi = x_400;
+      }
+      if (x_401_phi) {
+        d = (d - 1);
+        int x_407 = p.x;
+        int x_409 = p.y;
+        map[(x_407 + (x_409 * 16))] = 1;
+        int x_414 = p.x;
+        int x_416 = p.y;
+        map[(x_414 + ((x_416 + 1) * 16))] = 1;
+        int x_422 = p.x;
+        int x_424 = p.y;
+        map[(x_422 + ((x_424 + 2) * 16))] = 1;
+        int x_430 = p.y;
+        p.y = (x_430 + 2);
+      }
+    }
+    int x_434 = ipos.y;
+    int x_437 = ipos.x;
+    int x_440 = map[((x_434 * 16) + x_437)];
+    if ((x_440 == 1)) {
+      x_GLF_color = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+      return;
+    }
+    {
+      if (canwalk) {
+      } else {
+        break;
+      }
+    }
+  }
+  x_GLF_color = vec4(0.0f, 0.0f, 0.0f, 1.0f);
+  return;
+}
+
+struct main_out {
+  vec4 x_GLF_color_1;
+};
+struct tint_symbol_4 {
+  vec4 tint_symbol_2;
+};
+struct tint_symbol_5 {
+  vec4 x_GLF_color_1;
+};
+
+main_out tint_symbol_1_inner(vec4 tint_symbol_2) {
+  tint_symbol = tint_symbol_2;
+  main_1();
+  main_out tint_symbol_8 = main_out(x_GLF_color);
+  return tint_symbol_8;
+}
+
+tint_symbol_5 tint_symbol_1(tint_symbol_4 tint_symbol_3) {
+  main_out inner_result = tint_symbol_1_inner(tint_symbol_3.tint_symbol_2);
+  tint_symbol_5 wrapper_result = tint_symbol_5(vec4(0.0f, 0.0f, 0.0f, 0.0f));
+  wrapper_result.x_GLF_color_1 = inner_result.x_GLF_color_1;
+  return wrapper_result;
+}
+out vec4 x_GLF_color_1;
+void main() {
+  tint_symbol_4 inputs;
+  inputs.tint_symbol_2 = gl_FragCoord;
+  tint_symbol_5 outputs;
+  outputs = tint_symbol_1(inputs);
+  x_GLF_color_1 = outputs.x_GLF_color_1;
+}
+
+
