@@ -1,28 +1,30 @@
 SKIP: FAILED
 
-#version 310 es
-precision mediump float;
 
-uniform highp sampler2D arg_0;
+[[group(1), binding(0)]] var arg_0 : texture_depth_2d;
 
+[[group(1), binding(1)]] var arg_1 : sampler_comparison;
 
-void textureSampleCompare_25fcd1() {
-  float res = textureOffset(arg_0, vec2(0.0f, 0.0f), 1.0f, ivec2(0, 0));
+[[group(1), binding(0)]] var arg_0_arg_1 : texture_depth_2d;
+
+[[group(0), binding(0)]] var placeholder_sampler : sampler;
+
+fn textureSampleCompare_25fcd1() {
+  var res : f32 = textureSampleCompare(arg_0_arg_1, placeholder_sampler, vec2<f32>(), 1.0, vec2<i32>());
 }
 
-void fragment_main() {
+[[stage(fragment)]]
+fn fragment_main() {
   textureSampleCompare_25fcd1();
-  return;
-}
-void main() {
-  fragment_main();
 }
 
+error: no matching call to textureSampleCompare(texture_depth_2d, sampler, vec2<f32>, f32, vec2<i32>)
 
-Error parsing GLSL shader:
-ERROR: 0:8: 'textureOffset' : no matching overloaded function found 
-ERROR: 0:8: '' : compilation terminated 
-ERROR: 2 compilation errors.  No code generated.
-
-
+6 candidate functions:
+  textureSampleCompare(texture: texture_depth_2d, sampler: sampler_comparison, coords: vec2<f32>, depth_ref: f32, offset: vec2<i32>) -> f32
+  textureSampleCompare(texture: texture_depth_2d, sampler: sampler_comparison, coords: vec2<f32>, depth_ref: f32) -> f32
+  textureSampleCompare(texture: texture_depth_2d_array, sampler: sampler_comparison, coords: vec2<f32>, array_index: i32, depth_ref: f32) -> f32
+  textureSampleCompare(texture: texture_depth_2d_array, sampler: sampler_comparison, coords: vec2<f32>, array_index: i32, depth_ref: f32, offset: vec2<i32>) -> f32
+  textureSampleCompare(texture: texture_depth_cube, sampler: sampler_comparison, coords: vec3<f32>, depth_ref: f32) -> f32
+  textureSampleCompare(texture: texture_depth_cube_array, sampler: sampler_comparison, coords: vec3<f32>, array_index: i32, depth_ref: f32) -> f32
 
