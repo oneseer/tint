@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a65eaa5_913dac48",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2038,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-10T17:52:59Z",
+      "side": 1,
+      "message": "Done (in the upstream CL)",
+      "parentUuid": "247b85d7_5676681b",
+      "range": {
+        "startLine": 2038,
+        "startChar": 2,
+        "endLine": 2038,
+        "endChar": 8
+      },
+      "revId": "c1a8e7bbd25fd9a073e917ee8e2b4641ed4e6cb0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e73df3c_60732358",
@@ -106,6 +130,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b701c7d5_3cf03aa0",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-10T17:52:59Z",
+      "side": 1,
+      "message": "Yes, this is a bit of a mess. These were meant to be temporary binding locations, until we have API for Dawn to tell Tint the correct ones, and these temporary ones would be overwritten.\n\nThe problem is, when running this transform on the Tint .wgsl tests, we don\u0027t have Dawn around to tell us what to do. So this choice of bindings (I wouldn\u0027t elevate it to the status of \"design\") happens not to collide on any existing tests. This is obviously fragile, and doesn\u0027t prevent future collisions.\n\nWe could:\n\n1) Avoid running this transform on the Tint .wgsl tests at all (remove the samples/main.cc change), and rely solely on unit tests Tint-side. On the Dawn side, we\u0027d use unit tests and (eventually), CTS tests.\n2) Implement collision detection to get the .wgsl tests to pass robustly.\n3) Continue with the fragile status quo.\n\n#1 is my preference, but I don\u0027t think it fits with your plan for a non-public transform. I\u0027m open to better suggestions.\n\nAs for the placeholder_sampler, that\u0027s currently required by the WGSL texture intrinsics, where we need a sampler to satisfy the post-transform Resolver pass. I think you mentioned we should create backend-specific intrinsics which don\u0027t require a sampler. I must admit I was avoiding that, since I think it\u0027ll make this change larger than it needs to be. However, if we go down this road, I feel like we should also create a backend-specific combined-sampler type to better reflect what the GLSL intrinsics require, and to avoid coding errors arising from the conflation of separate textures and combined samplers. Happy to discuss alternatives.\n\nFrom the \"grumpy newbie\" department, the other thing I felt when writing this is that transforms are currently quite strict: it seems like some transforms (such as this one) could happily operate only on the semantic nodes, and not require a followup resolver pass, since we know they\u0027re backend-specific and the writer will know what to do with the output. Then we could play a bit looser with the intrinsic arguments, etc. That said, I\u0027m sure that a semantic-only transform would be quite a departure from what\u0027s currently done, and not something I really want to pioneer unless there\u0027s a consensus.",
+      "parentUuid": "8f107817_1df5d7b0",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "c1a8e7bbd25fd9a073e917ee8e2b4641ed4e6cb0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c814f250_27544f83",
         "filename": "src/transform/combine_samplers.h",
         "patchSetId": 27
@@ -117,6 +165,30 @@
       "writtenOn": "2022-01-10T10:15:22Z",
       "side": 1,
       "message": "Remove.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "c1a8e7bbd25fd9a073e917ee8e2b4641ed4e6cb0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3e5546_d59529c0",
+        "filename": "src/transform/combine_samplers.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-10T17:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c814f250_27544f83",
       "range": {
         "startLine": 18,
         "startChar": 0,
