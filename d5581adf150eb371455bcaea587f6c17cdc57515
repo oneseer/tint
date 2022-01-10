@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ab22e0_db172bfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-10T17:24:31Z",
+      "side": 1,
+      "message": "Ben: PTAL. Thanks!\n\n(This is just the Resolver changes from the combined-texture-and-samplers CL.)",
+      "revId": "d5581adf150eb371455bcaea587f6c17cdc57515",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
