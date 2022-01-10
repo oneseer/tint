@@ -154,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d28bd762_6388fba4",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-10T19:32:07Z",
+      "side": 1,
+      "message": "We have the same problem with MSL binding point remapping.\nThe solution we use is to have the tint executable provide a basic (monotonic) set of bindings if the user does not provide a set on the command line.\nSee: https://dawn.googlesource.com/tint/+/refs/heads/main/samples/main.cc#691",
+      "parentUuid": "b701c7d5_3cf03aa0",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "c1a8e7bbd25fd9a073e917ee8e2b4641ed4e6cb0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c814f250_27544f83",
         "filename": "src/transform/combine_samplers.h",
         "patchSetId": 27
