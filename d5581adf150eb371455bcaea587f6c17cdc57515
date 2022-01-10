@@ -16,6 +16,29 @@
       "message": "Ben: PTAL. Thanks!\n\n(This is just the Resolver changes from the combined-texture-and-samplers CL.)",
       "revId": "d5581adf150eb371455bcaea587f6c17cdc57515",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4056181d_5da17ba3",
+        "filename": "src/transform/transform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-10T19:33:24Z",
+      "side": 1,
+      "message": "/src/tint/src/transform/transform.cc:145:13: error: unused variable \u0027t\u0027 [-Werror\u003dunused-variable]\n  145 |   if (auto* t \u003d ty-\u003eAs\u003csem::ExternalTexture\u003e()) {",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 49
+      },
+      "revId": "d5581adf150eb371455bcaea587f6c17cdc57515",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
