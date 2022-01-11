@@ -298,6 +298,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0ce3d73_8416d30b",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-11T22:04:21Z",
+      "side": 1,
+      "message": "While it\u0027s true that GLSL has only one namespace, the test harness still needs to give something non-colliding at the WGSL level as well. I\u0027m not sure how to do that if the WGSL test case has arbitrary bindings.\n\nFor example, the test case could have\n\n[[group(0), binding(1)]] var\u003cuniform\u003e b: S;\n\nthis won\u0027t be modified by the combine samplers transform (since it\u0027s not a texture or sampler). If the test harness is passing monotonically-increasing bindings, they will collide for some value.\n\nFor now, I\u0027ve just disabled collision detection for all variables with a binding point. I could be more clever and only disable it for bindings known to collide, but there doesn\u0027t seem to be much point. I will add unit tests that exercise collisions both with and without detection enabled. I\u0027m not actually sure why GLSL isn\u0027t giving errors on such collisions -- will investigate further.\n\nI think real collision detection would be the only way to avoid it at the GLSL level.",
+      "parentUuid": "3e7458ef_5d27cad4",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "c1a8e7bbd25fd9a073e917ee8e2b4641ed4e6cb0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c814f250_27544f83",
         "filename": "src/transform/combine_samplers.h",
         "patchSetId": 27
@@ -380,6 +404,30 @@
       "side": 1,
       "message": "See above re: collisions. \n\nI didn\u0027t bother to remove them because there\u0027s a pass which removes unreferenced variables somewhere in the GLSL chain. I\u0027ll give it a shot, though. I tried this (in CombineSamplers::State::Run())\n\n    for (auto* node : ctx.src-\u003eASTNodes().Objects()) {\n      if (auto* stmt \u003d node-\u003eAs\u003cast::VariableDeclStatement\u003e()) {\n        auto* type \u003d sem.Get(stmt-\u003evariable-\u003etype);\n        if (type-\u003eIsAnyOf\u003csem::Texture, sem::Sampler\u003e()) {\n          RemoveStatement(ctx, stmt);\n        }\n      }\n\nbut I didn\u0027t seem to find anything. What dumb thing am I doing?",
       "parentUuid": "f1f7d2b6_d9820712",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "c1a8e7bbd25fd9a073e917ee8e2b4641ed4e6cb0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae565277_e4b52ca5",
+        "filename": "src/transform/combine_samplers_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-11T22:04:21Z",
+      "side": 1,
+      "message": "Never mind; found a better way.\n\nDone.",
+      "parentUuid": "3647bcbe_54fa547d",
       "range": {
         "startLine": 48,
         "startChar": 0,
