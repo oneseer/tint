@@ -274,6 +274,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e7458ef_5d27cad4",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-11T20:50:38Z",
+      "side": 1,
+      "message": "Spoke to James. The mayCollide stuff exists because MSL is a bit special, in that different resource classes have separate binding namespaces. So a [[group(0), binding(0)]] for a texture can co-exist with a buffer.\nI do not believe this is true for GLSL, so I don\u0027t think this is applicable.",
+      "parentUuid": "b4168500_6ea45cf5",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "c1a8e7bbd25fd9a073e917ee8e2b4641ed4e6cb0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c814f250_27544f83",
         "filename": "src/transform/combine_samplers.h",
         "patchSetId": 27
