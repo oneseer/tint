@@ -46,6 +46,8 @@ struct BindingPoint {
   }
 };
 
+using BindingPointPair = std::pair<BindingPoint, BindingPoint>;
+
 }  // namespace sem
 }  // namespace tint
 
@@ -62,6 +64,19 @@ class hash<tint::sem::BindingPoint> {
   inline std::size_t operator()(
       const tint::sem::BindingPoint& binding_point) const {
     return tint::utils::Hash(binding_point.group, binding_point.binding);
+  }
+};
+
+/// Custom std::hash specialization for tint::sem::BindingPointPair so
+/// BindingPointPairs can be used as keys for std::unordered_map and
+/// std::unordered_set.
+template <>
+class hash<tint::sem::BindingPointPair> {
+ public:
+  /// @param binding_point the binding point to create a hash for
+  /// @return the hash value
+  inline std::size_t operator()(const tint::sem::BindingPointPair& pair) const {
+    return tint::utils::Hash(pair.first, pair.second);
   }
 };
 
