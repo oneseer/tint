@@ -1,28 +1,30 @@
 SKIP: FAILED
 
-#version 310 es
-precision mediump float;
 
-uniform highp sampler2DArray arg_0;
+[[internal(disable_validation__binding_point_collision), group(1), binding(0)]] var arg_0 : texture_depth_2d_array;
 
+[[internal(disable_validation__binding_point_collision), group(1), binding(1)]] var arg_1 : sampler_comparison;
 
-void textureSampleCompare_dd431d() {
-  float res = texture(arg_0, vec3(0.0f, 0.0f, float(1)), 1.0f);
+[[group(0), binding(1), internal(disable_validation__binding_point_collision)]] var arg_0_arg_1 : texture_depth_2d_array;
+
+[[group(0), binding(0)]] var placeholder_sampler : sampler;
+
+fn textureSampleCompare_dd431d() {
+  var res : f32 = textureSampleCompare(arg_0_arg_1, placeholder_sampler, vec2<f32>(), 1, 1.0);
 }
 
-void fragment_main() {
+[[stage(fragment)]]
+fn fragment_main() {
   textureSampleCompare_dd431d();
-  return;
-}
-void main() {
-  fragment_main();
 }
 
+error: no matching call to textureSampleCompare(texture_depth_2d_array, sampler, vec2<f32>, i32, f32)
 
-Error parsing GLSL shader:
-ERROR: 0:8: '=' :  cannot convert from ' global highp 4-component vector of float' to ' temp mediump float'
-ERROR: 0:8: '' : compilation terminated 
-ERROR: 2 compilation errors.  No code generated.
-
-
+6 candidate functions:
+  textureSampleCompare(texture: texture_depth_2d_array, sampler: sampler_comparison, coords: vec2<f32>, array_index: i32, depth_ref: f32) -> f32
+  textureSampleCompare(texture: texture_depth_2d_array, sampler: sampler_comparison, coords: vec2<f32>, array_index: i32, depth_ref: f32, offset: vec2<i32>) -> f32
+  textureSampleCompare(texture: texture_depth_cube_array, sampler: sampler_comparison, coords: vec3<f32>, array_index: i32, depth_ref: f32) -> f32
+  textureSampleCompare(texture: texture_depth_2d, sampler: sampler_comparison, coords: vec2<f32>, depth_ref: f32, offset: vec2<i32>) -> f32
+  textureSampleCompare(texture: texture_depth_2d, sampler: sampler_comparison, coords: vec2<f32>, depth_ref: f32) -> f32
+  textureSampleCompare(texture: texture_depth_cube, sampler: sampler_comparison, coords: vec3<f32>, depth_ref: f32) -> f32
 
