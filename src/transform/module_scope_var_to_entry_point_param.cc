@@ -181,6 +181,10 @@ struct ModuleScopeVarToEntryPointParam::State {
         // Track whether the new variable is a pointer or not.
         bool is_pointer = false;
 
+        // Track whether the new variable was wrapped in a struct or not.
+        bool is_wrapped = false;
+        const char* kWrappedMemberName = "arr";
+
         if (is_entry_point) {
           if (var->Type()->UnwrapRef()->is_handle()) {
             // For a texture or sampler variable, redeclare it as an entry point
@@ -200,8 +204,22 @@ struct ModuleScopeVarToEntryPointParam::State {
                 ast::DisabledValidation::kEntryPointParameter));
             attributes.push_back(
                 ctx.dst->Disable(ast::DisabledValidation::kIgnoreStorageClass));
-            auto* param_type = ctx.dst->ty.pointer(
-                store_type(), sc, var->Declaration()->declared_access);
+
+            auto* param_type = store_type();
+            if (auto* arr = param_type->As<ast::Array>();
+                arr && arr->IsRuntimeArray()) {
+              // Wrap runtime-sized arrays in structures, so that we can declare
+              // pointers to them. Ideally we'd just emit the array itself as a
+              // pointer, but this is not representable in Tint's AST.
+              auto* wrapper = ctx.dst->Structure(
+                  ctx.dst->Sym(),
+                  {ctx.dst->Member(kWrappedMemberName, param_type)});
+              param_type = ctx.dst->ty.Of(wrapper);
+              is_wrapped = true;
+            }
+
+            param_type = ctx.dst->ty.pointer(
+                param_type, sc, var->Declaration()->declared_access);
             auto* param =
                 ctx.dst->Param(new_var_symbol, param_type, attributes);
             ctx.InsertFront(func_ast->params, param);
@@ -282,6 +300,10 @@ struct ModuleScopeVarToEntryPointParam::State {
               }
 
               expr = ctx.dst->Deref(expr);
+            }
+            if (is_wrapped) {
+              // Get the member from the wrapper structure.
+              expr = ctx.dst->MemberAccessor(expr, kWrappedMemberName);
             }
             ctx.Replace(user->Declaration(), expr);
           }
