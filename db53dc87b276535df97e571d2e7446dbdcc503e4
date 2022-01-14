@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c3e3ab_67c7598c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2022-01-14T23:05:49Z",
+      "side": 1,
+      "message": "Inspired by Ben\u0027s \"Tint Performance Profile\" doc, which piqued my curiosity as to how much impact simply changing out std::string for std::string_view in some of the easiest cases could have. Turns out that for the test case Ben describes in that doc, the answer is about 4% faster.\n\nSpecifically, using his modified main() and the same shader (standard_fragment.wgsl) to get some simple profiling numbers, I average 162ms without these changes and 156ms with them. Not earth shaking, but incrementally faster is still faster!",
+      "revId": "db53dc87b276535df97e571d2e7446dbdcc503e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
