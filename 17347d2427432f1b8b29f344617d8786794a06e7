@@ -39,6 +39,30 @@
       },
       "revId": "17347d2427432f1b8b29f344617d8786794a06e7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e36e54_ebc69bd5",
+        "filename": "samples/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-14T20:02:02Z",
+      "side": 1,
+      "message": "It has to be done before the loop below, otherwise we don\u0027t find any entry points and never call into the generator at all. I can\u0027t really move that loop into the generator, since we need to call glslang once for each entry point.\n\nAlternatively, I could move the body of the loop below into a function, and call it here and early-out. I\u0027m open to other suggestions too.",
+      "parentUuid": "ae5efe94_ed1851aa",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 3
+      },
+      "revId": "17347d2427432f1b8b29f344617d8786794a06e7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
