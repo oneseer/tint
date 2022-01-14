@@ -16,6 +16,29 @@
       "message": "Ben: PTAL. Thanks!",
       "revId": "17347d2427432f1b8b29f344617d8786794a06e7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae5efe94_ed1851aa",
+        "filename": "samples/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-14T19:26:42Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused why this is here. The HLSL and SPIR-V writers both add this as a sanitizer transform. It would nice to be consistent on where these transforms are used.",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 3
+      },
+      "revId": "17347d2427432f1b8b29f344617d8786794a06e7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
