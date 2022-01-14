@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f16f1d_e039df7f",
+        "filename": "src/transform/module_scope_var_to_entry_point_param.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-14T17:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00a2617b_39243600",
+      "range": {
+        "startLine": 186,
+        "startChar": 20,
+        "endLine": 186,
+        "endChar": 38
+      },
+      "revId": "574ee7f124c35d323bbfadff762b5c4f2fa7afb3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "529aad67_280ee4ff",
@@ -64,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e2ee766_e07bbcbe",
+        "filename": "src/transform/module_scope_var_to_entry_point_param.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-14T17:41:44Z",
+      "side": 1,
+      "message": "The AST type being used here was a freshly created one that would never be an alias, but I\u0027ve changed the condition to use the semantic type anyway just to be safe. Added a test.",
+      "parentUuid": "529aad67_280ee4ff",
+      "range": {
+        "startLine": 209,
+        "startChar": 28,
+        "endLine": 209,
+        "endChar": 56
+      },
+      "revId": "574ee7f124c35d323bbfadff762b5c4f2fa7afb3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "459107cd_3f1d53cf",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-01-14T09:43:58Z",
       "side": 1,
       "message": "Declaration order is still important right now. If you have an array of user declared types, you\u0027re likely to have declaration order issues. Tests please.",
+      "range": {
+        "startLine": 214,
+        "startChar": 30,
+        "endLine": 214,
+        "endChar": 48
+      },
+      "revId": "574ee7f124c35d323bbfadff762b5c4f2fa7afb3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8d6721_1aa4825e",
+        "filename": "src/transform/module_scope_var_to_entry_point_param.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-14T17:41:44Z",
+      "side": 1,
+      "message": "Good catch, fixed and added tests.",
+      "parentUuid": "459107cd_3f1d53cf",
       "range": {
         "startLine": 214,
         "startChar": 30,
