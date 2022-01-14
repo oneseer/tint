@@ -16,6 +16,7 @@
 #define SRC_WRITER_HLSL_GENERATOR_IMPL_H_
 
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
@@ -399,7 +400,7 @@ class GeneratorImpl : public TextGenerator {
                 const sem::Type* type,
                 ast::StorageClass storage_class,
                 ast::Access access,
-                const std::string& name,
+                std::string_view name,
                 bool* name_printed = nullptr);
   /// Handles generating type and name
   /// @param out the output stream
@@ -412,7 +413,7 @@ class GeneratorImpl : public TextGenerator {
                        const sem::Type* type,
                        ast::StorageClass storage_class,
                        ast::Access access,
-                       const std::string& name);
+                       std::string_view name);
   /// Handles generating a structure declaration
   /// @param buffer the text buffer that the type declaration will be written to
   /// @param ty the struct to generate

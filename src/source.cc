@@ -16,23 +16,31 @@
 
 #include <algorithm>
 #include <sstream>
+#include <string_view>
 #include <utility>
 
 namespace tint {
 namespace {
-std::vector<std::string> split_lines(const std::string& str) {
-  std::stringstream stream(str);
-  std::string line;
-  std::vector<std::string> lines;
-  while (std::getline(stream, line, '\n')) {
-    lines.emplace_back(std::move(line));
+std::vector<std::string_view> split_lines(std::string_view str) {
+  std::vector<std::string_view> lines;
+
+  size_t lineStart = 0;
+  for (size_t i = 0; i < str.size(); ++i) {
+    if (str[i] == '\n') {
+      lines.push_back(str.substr(lineStart, i - lineStart));
+      lineStart = i + 1;
+    }
   }
+  if (lineStart < str.size()) {
+    lines.push_back(str.substr(lineStart));
+  }
+
   return lines;
 }
 }  // namespace
 
 Source::FileContent::FileContent(const std::string& body)
-    : data(body), lines(split_lines(body)) {}
+    : data(body), data_view(data), lines(split_lines(data_view)) {}
 
 Source::FileContent::~FileContent() = default;
 

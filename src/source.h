@@ -18,6 +18,7 @@
 
 #include <iostream>
 #include <string>
+#include <string_view>
 #include <tuple>
 #include <vector>
 
@@ -38,8 +39,9 @@ class Source {
 
     /// un-split file content
     const std::string data;
+    const std::string_view data_view;
     /// #data split by lines
-    const std::vector<std::string> lines;
+    const std::vector<std::string_view> lines;
   };
 
   /// File describes a source file, including path and content.
