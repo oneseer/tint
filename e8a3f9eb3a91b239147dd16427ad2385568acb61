@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aceb5b8_7809eca8",
+        "filename": "src/writer/glsl/generator_impl_loop_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-01-14T16:59:40Z",
+      "side": 0,
+      "message": "Interestingly, removing this makes it closer to the test intent from the psuedo-code in comments above.",
+      "revId": "e8a3f9eb3a91b239147dd16427ad2385568acb61",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
