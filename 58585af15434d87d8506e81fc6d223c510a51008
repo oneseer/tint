@@ -34,6 +34,24 @@
       "parentUuid": "f602e4b8_3103453a",
       "revId": "58585af15434d87d8506e81fc6d223c510a51008",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066b989c_ffd3b836",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-14T18:23:43Z",
+      "side": 1,
+      "message": "I do prefer moving this type of thing out to a transform, as it can be cleanly tested, and the result is validated. That said, we are having some performance concerns with the sheer number of transforms we\u0027re running. \nAs you\u0027ve already done this in a transform, I\u0027d suggest keeping it this way and we can worry about performance later.",
+      "parentUuid": "68c5d5b6_e0385160",
+      "revId": "58585af15434d87d8506e81fc6d223c510a51008",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
