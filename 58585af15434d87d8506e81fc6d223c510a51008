@@ -16,6 +16,24 @@
       "message": "This seems ok, but I think it might be simpler to handle this case in glsl::GeneratorImpl::EmitStorageVariable(): if it\u0027s not a struct, simply call EmitTypeAndName() instead EmitStructMembers(). WDYT?",
       "revId": "58585af15434d87d8506e81fc6d223c510a51008",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c5d5b6_e0385160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-14T18:07:00Z",
+      "side": 1,
+      "message": "You\u0027d also have to track these uniform/storage variables and emit a member acecssor in EmitIdentifier when they are referenced. That\u0027s not particularly hard, but was just enough to push me over into transform land, given that we already have a transform that does this work.\n\nI don\u0027t mind doing this in the backend if that\u0027s preferable though. WDYT Ben, since you\u0027re usually the most pro-transform/anti-backend person?",
+      "parentUuid": "f602e4b8_3103453a",
+      "revId": "58585af15434d87d8506e81fc6d223c510a51008",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
