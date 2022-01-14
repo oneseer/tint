@@ -112,6 +112,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76944cc_daef2079",
+        "filename": "src/transform/module_scope_var_to_entry_point_param.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-14T17:46:54Z",
+      "side": 1,
+      "message": "Aha. I see an ast:: type and alarm bells ring. 😊\nThanks for the change as well.",
+      "parentUuid": "1e2ee766_e07bbcbe",
+      "range": {
+        "startLine": 209,
+        "startChar": 28,
+        "endLine": 209,
+        "endChar": 56
+      },
+      "revId": "574ee7f124c35d323bbfadff762b5c4f2fa7afb3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "459107cd_3f1d53cf",
