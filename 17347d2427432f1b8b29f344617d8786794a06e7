@@ -63,6 +63,30 @@
       },
       "revId": "17347d2427432f1b8b29f344617d8786794a06e7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae9cb42e_b651226c",
+        "filename": "samples/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-14T21:37:03Z",
+      "side": 1,
+      "message": "\u003e Alternatively, I could move the body of the loop below into a function, and call it here and early-out. \n\nSGTM. A lambda would suffice.",
+      "parentUuid": "47e36e54_ebc69bd5",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 3
+      },
+      "revId": "17347d2427432f1b8b29f344617d8786794a06e7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
