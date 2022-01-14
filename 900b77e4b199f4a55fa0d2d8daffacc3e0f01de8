@@ -22,6 +22,53 @@
       },
       "revId": "900b77e4b199f4a55fa0d2d8daffacc3e0f01de8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ba9ba0_c484cb22",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-14T09:53:57Z",
+      "side": 1,
+      "message": "Ack. Maybe file a bug and link to it so this doesn\u0027t get forgotten?",
+      "parentUuid": "3c3609ae_d17aab62",
+      "range": {
+        "startLine": 1548,
+        "startChar": 0,
+        "endLine": 1549,
+        "endChar": 44
+      },
+      "revId": "900b77e4b199f4a55fa0d2d8daffacc3e0f01de8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b48ab9_81181d6c",
+        "filename": "test/buffer/storage/types/array.wgsl.expected.msl",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-14T09:53:57Z",
+      "side": 1,
+      "message": "Why did this change?",
+      "range": {
+        "startLine": 8,
+        "startChar": 67,
+        "endLine": 8,
+        "endChar": 76
+      },
+      "revId": "900b77e4b199f4a55fa0d2d8daffacc3e0f01de8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
