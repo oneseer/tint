@@ -23,6 +23,7 @@
 #if TINT_BUILD_GLSL_WRITER
 #include "StandAlone/ResourceLimits.h"
 #include "glslang/Public/ShaderLang.h"
+#include "src/transform/add_empty_entry_point.h"
 #endif
 
 #if TINT_BUILD_SPV_READER
@@ -873,10 +874,18 @@ bool GenerateGlsl(const tint::Program* program, const Options& options) {
     glslang::InitializeProcess();
   }
   tint::writer::glsl::Options gen_options;
+  tint::transform::Output empty_entry_point_output;
+  if (tint::inspector::Inspector(program).GetEntryPoints().size() == 0) {
+    tint::transform::Manager transform_manager;
+    transform_manager.Add<tint::transform::AddEmptyEntryPoint>();
+    empty_entry_point_output = transform_manager.Run(program);
+    program = &empty_entry_point_output.program;
+  }
   tint::inspector::Inspector inspector(program);
   for (auto& entry_point : inspector.GetEntryPoints()) {
-    auto result =
-        tint::writer::glsl::Generate(program, gen_options, entry_point.name);
+    auto result = tint::writer::glsl::Generate(
+        program, gen_options,
+        program == &empty_entry_point_output.program ? "" : entry_point.name);
     if (!result.success) {
       PrintWGSL(std::cerr, *program);
       std::cerr << "Failed to generate: " << result.error << std::endl;
