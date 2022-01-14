@@ -3500,7 +3500,7 @@ bool GeneratorImpl::EmitType(std::ostream& out,
                              const sem::Type* type,
                              ast::StorageClass storage_class,
                              ast::Access access,
-                             const std::string& name,
+                             std::string_view name,
                              bool* name_printed /* = nullptr */) {
   if (name_printed) {
     *name_printed = false;
@@ -3686,7 +3686,7 @@ bool GeneratorImpl::EmitTypeAndName(std::ostream& out,
                                     const sem::Type* type,
                                     ast::StorageClass storage_class,
                                     ast::Access access,
-                                    const std::string& name) {
+                                    std::string_view name) {
   bool name_printed = false;
   if (!EmitType(out, type, storage_class, access, name, &name_printed)) {
     return false;

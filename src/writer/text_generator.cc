@@ -40,8 +40,8 @@ std::string TextGenerator::StructName(const sem::Struct* s) {
   return name;
 }
 
-std::string TextGenerator::TrimSuffix(std::string str,
-                                      const std::string& suffix) {
+std::string_view TextGenerator::TrimSuffix(std::string_view str,
+                                           std::string_view suffix) {
   if (str.size() >= suffix.size()) {
     if (str.substr(str.size() - suffix.size(), suffix.size()) == suffix) {
       return str.substr(0, str.size() - suffix.size());
