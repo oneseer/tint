@@ -17,10 +17,13 @@
 
 #include <memory>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
 #include "src/ast/pipeline_stage.h"
+#include "src/sem/binding_point.h"
+#include "src/sem/sampler_texture_pair.h"
 #include "src/writer/text.h"
 
 namespace tint {
@@ -34,8 +37,22 @@ namespace glsl {
 // Forward declarations
 class GeneratorImpl;
 
+using BindingMap =
+    std::unordered_map<sem::SamplerTexturePair, sem::BindingPoint>;
+
 /// Configuration options used for generating GLSL.
-struct Options {};
+struct Options {
+  /// Constructor
+  Options();
+
+  /// Destructor
+  ~Options();
+
+  /// Copy constructor
+  Options(const Options&);
+
+  BindingMap binding_map;
+};
 
 /// The result produced when generating GLSL.
 struct Result {
