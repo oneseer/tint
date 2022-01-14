@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01894ea_871becc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-14T17:03:08Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "5e14353f42143267cb9b1fd75b46891208c769c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9871cdac_ec4192db",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-01-14T16:59:40Z",
       "side": 1,
       "message": "nit: Is this repeatable?",
+      "revId": "5e14353f42143267cb9b1fd75b46891208c769c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02fd767f_e43f36dc",
+        "filename": "test/unittest/reader/spirv/SpvParserCFGTest_FindIfSelectionInternalHeaders_TrueBranch_LoopBreak_Ok.spvasm.expected.hlsl",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-14T17:03:08Z",
+      "side": 1,
+      "message": "It doesn\u0027t matter. It\u0027s a SKIP, so the file content isn\u0027t compared.",
+      "parentUuid": "9871cdac_ec4192db",
       "revId": "5e14353f42143267cb9b1fd75b46891208c769c6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
