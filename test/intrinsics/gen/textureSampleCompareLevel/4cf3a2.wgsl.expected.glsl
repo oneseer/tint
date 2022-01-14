@@ -1,103 +1,37 @@
 SKIP: FAILED
 
-#version 310 es
-precision mediump float;
 
-uniform highp samplerCubeArray arg_0;
+[[group(1), binding(0)]] var arg_0 : texture_depth_cube_array;
 
+[[group(1), binding(1)]] var arg_1 : sampler_comparison;
 
-void textureSampleCompareLevel_4cf3a2() {
-  float res = texture(arg_0, vec4(0.0f, 0.0f, 0.0f, float(1)), 1.0f);
+fn textureSampleCompareLevel_4cf3a2() {
+  var res : f32 = textureSampleCompareLevel(arg_0, arg_1, vec3<f32>(), 1, 1.0);
 }
 
-struct tint_symbol {
-  vec4 value;
-};
-
-vec4 vertex_main_inner() {
+[[stage(vertex)]]
+fn vertex_main() -> [[builtin(position)]] vec4<f32> {
   textureSampleCompareLevel_4cf3a2();
-  return vec4(0.0f, 0.0f, 0.0f, 0.0f);
+  return vec4<f32>();
 }
 
-tint_symbol vertex_main() {
-  vec4 inner_result = vertex_main_inner();
-  tint_symbol wrapper_result = tint_symbol(vec4(0.0f, 0.0f, 0.0f, 0.0f));
-  wrapper_result.value = inner_result;
-  return wrapper_result;
-}
-void main() {
-  tint_symbol outputs;
-  outputs = vertex_main();
-  gl_Position = outputs.value;
-  gl_Position.y = -gl_Position.y;
-}
-
-
-Error parsing GLSL shader:
-ERROR: 0:4: 'samplerCubeArray' : Reserved word. 
-ERROR: 0:4: '' : compilation terminated 
-ERROR: 2 compilation errors.  No code generated.
-
-
-
-#version 310 es
-precision mediump float;
-
-uniform highp samplerCubeArray arg_0;
-
-
-void textureSampleCompareLevel_4cf3a2() {
-  float res = texture(arg_0, vec4(0.0f, 0.0f, 0.0f, float(1)), 1.0f);
-}
-
-struct tint_symbol {
-  vec4 value;
-};
-
-void fragment_main() {
+[[stage(fragment)]]
+fn fragment_main() {
   textureSampleCompareLevel_4cf3a2();
-  return;
-}
-void main() {
-  fragment_main();
 }
 
-
-Error parsing GLSL shader:
-ERROR: 0:4: 'samplerCubeArray' : Reserved word. 
-ERROR: 0:4: '' : compilation terminated 
-ERROR: 2 compilation errors.  No code generated.
-
-
-
-#version 310 es
-precision mediump float;
-
-uniform highp samplerCubeArray arg_0;
-
-
-void textureSampleCompareLevel_4cf3a2() {
-  float res = texture(arg_0, vec4(0.0f, 0.0f, 0.0f, float(1)), 1.0f);
-}
-
-struct tint_symbol {
-  vec4 value;
-};
-
-layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
-void compute_main() {
+[[stage(compute), workgroup_size(1)]]
+fn compute_main() {
   textureSampleCompareLevel_4cf3a2();
-  return;
-}
-void main() {
-  compute_main();
 }
 
+Failed to generate: error: no matching call to textureSampleCompareLevel(texture_depth_cube_array, sampler, vec3<f32>, i32, f32)
 
-Error parsing GLSL shader:
-ERROR: 0:4: 'samplerCubeArray' : Reserved word. 
-ERROR: 0:4: '' : compilation terminated 
-ERROR: 2 compilation errors.  No code generated.
-
-
+6 candidate functions:
+  textureSampleCompareLevel(texture: texture_depth_cube_array, sampler: sampler_comparison, coords: vec3<f32>, array_index: i32, depth_ref: f32) -> f32
+  textureSampleCompareLevel(texture: texture_depth_2d_array, sampler: sampler_comparison, coords: vec2<f32>, array_index: i32, depth_ref: f32) -> f32
+  textureSampleCompareLevel(texture: texture_depth_2d_array, sampler: sampler_comparison, coords: vec2<f32>, array_index: i32, depth_ref: f32, offset: vec2<i32>) -> f32
+  textureSampleCompareLevel(texture: texture_depth_cube, sampler: sampler_comparison, coords: vec3<f32>, depth_ref: f32) -> f32
+  textureSampleCompareLevel(texture: texture_depth_2d, sampler: sampler_comparison, coords: vec2<f32>, depth_ref: f32, offset: vec2<i32>) -> f32
+  textureSampleCompareLevel(texture: texture_depth_2d, sampler: sampler_comparison, coords: vec2<f32>, depth_ref: f32) -> f32
 

@@ -1,11 +1,19 @@
 SKIP: FAILED
 
-void main_1() {
-  uint x_25 = 0u;
-  const uint x_2 = (1u + 1u);
+
+struct S {
+  field0 : u32;
+  field1 : f32;
+  field2 : array<u32, 2u>;
+};
+
+fn main_1() {
+  var x_25 : u32;
+  let x_2 : u32 = (1u + 1u);
   x_25 = 1u;
-  while (true) {
-    {
+  loop {
+
+    continuing {
       x_25 = x_2;
     }
   }
@@ -13,15 +21,9 @@ void main_1() {
   return;
 }
 
-void main() {
+[[stage(fragment)]]
+fn main() {
   main_1();
-  return;
 }
-warning: DXIL.dll not found.  Resulting DXIL will not be signed for use in release environments.
 
-error: validation errors
-tint_yj82Xu:14: error: Loop must have break.
-Validation failed.
-
-
-
+error: loop does not exit
