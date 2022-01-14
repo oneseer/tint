@@ -16,6 +16,7 @@
 #define SRC_WRITER_MSL_GENERATOR_IMPL_H_
 
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -318,7 +319,7 @@ class GeneratorImpl : public TextGenerator {
   /// @returns true if the type is emitted
   bool EmitType(std::ostream& out,
                 const sem::Type* type,
-                const std::string& name,
+                std::string_view name,
                 bool* name_printed = nullptr);
   /// Handles generating type and name
   /// @param out the output stream
@@ -327,7 +328,7 @@ class GeneratorImpl : public TextGenerator {
   /// @returns true if the type is emitted
   bool EmitTypeAndName(std::ostream& out,
                        const sem::Type* type,
-                       const std::string& name);
+                       std::string_view name);
   /// Handles generating a storage class
   /// @param out the output of the type stream
   /// @param sc the storage class to generate
@@ -342,7 +343,7 @@ class GeneratorImpl : public TextGenerator {
   /// @returns true if the type is emitted
   bool EmitPackedType(std::ostream& out,
                       const sem::Type* type,
-                      const std::string& name);
+                      std::string_view name);
   /// Handles generating a struct declaration
   /// @param buffer the text buffer that the type declaration will be written to
   /// @param str the struct to generate

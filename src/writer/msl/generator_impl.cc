@@ -744,7 +744,7 @@ bool GeneratorImpl::EmitTypeConstructor(std::ostream& out,
 bool GeneratorImpl::EmitAtomicCall(std::ostream& out,
                                    const ast::CallExpression* expr,
                                    const sem::Intrinsic* intrinsic) {
-  auto call = [&](const std::string& name, bool append_memory_order_relaxed) {
+  auto call = [&](std::string_view name, bool append_memory_order_relaxed) {
     out << name;
     {
       ScopedParen sp(out);
@@ -2202,7 +2202,7 @@ bool GeneratorImpl::EmitSwitch(const ast::SwitchStatement* stmt) {
 
 bool GeneratorImpl::EmitType(std::ostream& out,
                              const sem::Type* type,
-                             const std::string& name,
+                             std::string_view name,
                              bool* name_printed /* = nullptr */) {
   if (name_printed) {
     *name_printed = false;
@@ -2279,7 +2279,7 @@ bool GeneratorImpl::EmitType(std::ostream& out,
     }
     out << " ";
     if (ptr->StoreType()->Is<sem::Array>()) {
-      std::string inner = "(*" + name + ")";
+      std::string inner = "(*" + std::string(name) + ")";
       if (!EmitType(out, ptr->StoreType(), inner)) {
         return false;
       }
@@ -2408,7 +2408,7 @@ bool GeneratorImpl::EmitType(std::ostream& out,
 
 bool GeneratorImpl::EmitTypeAndName(std::ostream& out,
                                     const sem::Type* type,
-                                    const std::string& name) {
+                                    std::string_view name) {
   bool name_printed = false;
   if (!EmitType(out, type, name, &name_printed)) {
     return false;
@@ -2444,7 +2444,7 @@ bool GeneratorImpl::EmitStorageClass(std::ostream& out, ast::StorageClass sc) {
 
 bool GeneratorImpl::EmitPackedType(std::ostream& out,
                                    const sem::Type* type,
-                                   const std::string& name) {
+                                   std::string_view name) {
   auto* vec = type->As<sem::Vector>();
   if (vec && vec->Width() == 3) {
     out << "packed_";

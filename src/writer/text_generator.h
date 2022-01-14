@@ -122,7 +122,7 @@ class TextGenerator {
   /// @param suffix the suffix to remove
   /// @return returns str without the provided trailing suffix string. If str
   /// doesn't end with suffix, str is returned unchanged.
-  std::string TrimSuffix(std::string str, const std::string& suffix);
+  std::string_view TrimSuffix(std::string_view str, std::string_view suffix);
 
  protected:
   /// LineWriter is a helper that acts as a string buffer, who's content is
