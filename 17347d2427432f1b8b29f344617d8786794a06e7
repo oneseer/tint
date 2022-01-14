@@ -87,6 +87,30 @@
       },
       "revId": "17347d2427432f1b8b29f344617d8786794a06e7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57083a7c_a75d0343",
+        "filename": "samples/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-14T23:44:30Z",
+      "side": 1,
+      "message": "Done.\n\nI\u0027m no lambda guru, so LMK if a capture is ok, or if you\u0027d prefer a param.",
+      "parentUuid": "ae9cb42e_b651226c",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 3
+      },
+      "revId": "17347d2427432f1b8b29f344617d8786794a06e7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
