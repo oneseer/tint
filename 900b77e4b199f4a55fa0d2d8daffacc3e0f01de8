@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3609ae_d17aab62",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-14T01:11:13Z",
+      "side": 1,
+      "message": "This may be wrong, depending on how the last remaining discussion on the spec PR get resolved.",
+      "range": {
+        "startLine": 1548,
+        "startChar": 0,
+        "endLine": 1549,
+        "endChar": 44
+      },
+      "revId": "900b77e4b199f4a55fa0d2d8daffacc3e0f01de8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
