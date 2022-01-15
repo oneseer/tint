@@ -33,6 +33,24 @@
       "message": "Thank you for this Brandon!\nI was hoping to get a set of benchmarks implemented and a document / sheet created before landing optimizations, so that we had a paper trail of the wins we were getting (and to ensure we don\u0027t regres!).\nI can try getting this set up early next week if you\u0027re happy to wait a bit. Otherwise, we can land this (once kokoro is happy) and start our baseline from this.\n\nYour call!",
       "revId": "db53dc87b276535df97e571d2e7446dbdcc503e4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ca4da4_4c35e8e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2022-01-15T00:41:36Z",
+      "side": 1,
+      "message": "I\u0027m in no rush! This was done out of curiosity (and wanting to familiarize myself with Tint) more than anything else, so I\u0027m happy to let it wait till we\u0027ve got some better benchmark tooling in place.",
+      "parentUuid": "dbc487f0_811d06a3",
+      "revId": "db53dc87b276535df97e571d2e7446dbdcc503e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
