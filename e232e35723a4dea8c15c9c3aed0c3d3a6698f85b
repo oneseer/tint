@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead4632b_770098f7",
+        "filename": "fuzzers/tint_black_box_fuzz_target.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-01-18T18:56:30Z",
+      "side": 0,
+      "message": "I fixed a bug with this in the benchmark logic (which I copied), and replicated to the two other places (I\u0027d like to get this refactored into a shared helper):\n\nWe shouldn\u0027t say the input file size is incorrect if the file is empty.\nChecking `if (tell_file_size \u003c 0)` is an impossible test, as `tell_file_size` is unsigned. So I\u0027ve just removed this.",
+      "parentUuid": "b6609b80_c646aaab",
+      "revId": "e232e35723a4dea8c15c9c3aed0c3d3a6698f85b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d20f8328_6ad9d9d3",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-18T16:05:44Z",
       "side": 0,
       "message": "This seems unrelated to the patch description",
+      "revId": "e232e35723a4dea8c15c9c3aed0c3d3a6698f85b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d14e7765_c5209fc5",
+        "filename": "samples/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-01-18T18:56:30Z",
+      "side": 0,
+      "message": "Ditto.",
+      "parentUuid": "d20f8328_6ad9d9d3",
       "revId": "e232e35723a4dea8c15c9c3aed0c3d3a6698f85b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
