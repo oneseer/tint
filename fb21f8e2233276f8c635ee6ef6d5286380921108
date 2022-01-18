@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2450e910_a976ea18",
+        "filename": "src/castable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-01-18T22:48:58Z",
+      "side": 1,
+      "message": "nit: Do you mean \"base\" types?",
+      "range": {
+        "startLine": 103,
+        "startChar": 16,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "fb21f8e2233276f8c635ee6ef6d5286380921108",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b458aba_19148f1d",
+        "filename": "src/castable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-01-18T22:48:58Z",
+      "side": 1,
+      "message": "Very interesting.",
+      "revId": "fb21f8e2233276f8c635ee6ef6d5286380921108",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1481da2d_791151ea",
+        "filename": "src/utils/crc32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-01-18T22:48:58Z",
+      "side": 1,
+      "message": "Source for this algorithm?\n\nis it https://www.w3.org/TR/PNG/#D-CRCAppendix ?",
+      "revId": "fb21f8e2233276f8c635ee6ef6d5286380921108",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
