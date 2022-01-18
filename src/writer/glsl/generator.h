@@ -37,8 +37,7 @@ namespace glsl {
 // Forward declarations
 class GeneratorImpl;
 
-using BindingMap =
-    std::unordered_map<sem::SamplerTexturePair, sem::BindingPoint>;
+using BindingMap = std::unordered_map<sem::SamplerTexturePair, std::string>;
 
 /// Configuration options used for generating GLSL.
 struct Options {

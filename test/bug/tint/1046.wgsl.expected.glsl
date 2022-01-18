@@ -13,20 +13,6 @@ struct Uniforms {
   uint color_source;
   vec4 color;
 };
-
-layout (binding = 0) uniform Uniforms_1 {
-  mat4 worldView;
-  mat4 proj;
-  uint numPointLights;
-  uint color_source;
-  vec4 color;
-} uniforms;
-layout (binding = 1) buffer PointLights_1 {
-  PointLight values[];
-} pointLights;
-
-uniform highp sampler2D myTexture;
-
 struct FragmentInput {
   vec4 position;
   vec4 view_position;
@@ -80,7 +66,7 @@ void main() {
 
 
 Error parsing GLSL shader:
-ERROR: 0:66: 'color' : redefinition 
+ERROR: 0:52: 'color' : redefinition 
 ERROR: 1 compilation errors.  No code generated.
 
 

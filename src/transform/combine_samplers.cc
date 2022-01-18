@@ -89,8 +89,17 @@ struct CombineSamplers::State {
   void Run() {
     auto& sem = ctx.src->Sem();
 
-    int group = 0;
-    int binding = 1;
+    for (auto* var : ctx.src->AST().GlobalVariables()) {
+      auto* type = sem.Get(var->type);
+      if (type->IsAnyOf<sem::Texture, sem::Sampler>()) {
+        ctx.Remove(ctx.src->AST().GlobalDeclarations(), var);
+      } else if (var->BindingPoint()) {
+        auto* decoration =
+            ctx.dst->Disable(ast::DisabledValidation::kBindingPointCollision);
+        ctx.InsertBefore(var->decorations, *var->decorations.begin(),
+                         decoration);
+      }
+    }
 
     ctx.ReplaceAll([&](const ast::Function* src) -> const ast::Function* {
       if (auto* func = sem.Get(src)) {
@@ -112,33 +121,23 @@ struct CombineSamplers::State {
             utils::GetOrCreate(global_combined_texture_samplers_, pair, [&] {
               const ast::Type* type =
                   CreateASTTypeFor(ctx, texture_var->Type());
-              if (binding_info) {
-                BindingPoint texture_bp =
-                    texture_var->As<sem::GlobalVariable>()->BindingPoint();
-                BindingPoint sampler_bp =
-                    sampler_var->As<sem::GlobalVariable>()->BindingPoint();
-                SamplerTexturePair bp_pair;
-                bp_pair.sampler_binding_point = sampler_bp;
-                bp_pair.texture_binding_point = texture_bp;
-                auto it = binding_info->binding_map.find(bp_pair);
-                if (it != binding_info->binding_map.end()) {
-                  group = it->second.group;
-                  binding = it->second.binding;
-                }
+              BindingPoint texture_bp =
+                  texture_var->As<sem::GlobalVariable>()->BindingPoint();
+              BindingPoint sampler_bp =
+                  sampler_var
+                      ? sampler_var->As<sem::GlobalVariable>()->BindingPoint()
+                      : BindingPoint();
+              SamplerTexturePair bp_pair;
+              bp_pair.sampler_binding_point = sampler_bp;
+              bp_pair.texture_binding_point = texture_bp;
+              auto it = binding_info->binding_map.find(bp_pair);
+              if (it != binding_info->binding_map.end()) {
+                combined_name = it->second;
               }
-              auto decorations = ctx.dst->GroupAndBinding(group, binding++);
-              if (!binding_info) {
-                auto* decoration = ctx.dst->Disable(
-                    ast::DisabledValidation::kBindingPointCollision);
-                decorations.push_back(decoration);
-                binding++;
-              }
-              ctx.Remove(ctx.src->AST().GlobalDeclarations(),
-                         texture_var->Declaration());
-              if (sampler_var) {
-                ctx.Remove(ctx.src->AST().GlobalDeclarations(),
-                           sampler_var->Declaration());
-              }
+              auto decorations = ctx.dst->GroupAndBinding(0, 0);
+              auto* decoration = ctx.dst->Disable(
+                  ast::DisabledValidation::kBindingPointCollision);
+              decorations.push_back(decoration);
               return ctx.dst->Global(ctx.dst->Symbols().New(combined_name),
                                      type, decorations);
             });
@@ -262,17 +261,6 @@ struct CombineSamplers::State {
       return nullptr;
     });
 
-    if (!binding_info) {
-      for (auto* var : ctx.src->AST().GlobalVariables()) {
-        if (auto binding_point = var->BindingPoint()) {
-          auto* decoration =
-              ctx.dst->Disable(ast::DisabledValidation::kBindingPointCollision);
-          ctx.InsertBefore(var->decorations, *var->decorations.begin(),
-                           decoration);
-        }
-      }
-    }
-
     ctx.Clone();
   }
 };
@@ -283,6 +271,13 @@ CombineSamplers::~CombineSamplers() = default;
 
 void CombineSamplers::Run(CloneContext& ctx, const DataMap& inputs, DataMap&) {
   auto* binding_info = inputs.Get<BindingInfo>();
+  if (!binding_info) {
+    ctx.dst->Diagnostics().add_error(
+        diag::System::Transform,
+        "missing transform data for " + std::string(TypeInfo().name));
+    return;
+  }
+
   State(ctx, binding_info).Run();
 }
 

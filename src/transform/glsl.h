@@ -16,7 +16,9 @@
 #define SRC_TRANSFORM_GLSL_H_
 
 #include <string>
+#include <unordered_map>
 
+#include "src/sem/sampler_texture_pair.h"
 #include "src/transform/transform.h"
 
 namespace tint {
@@ -51,6 +53,9 @@ class Glsl : public Castable<Glsl, Transform> {
 
     /// Set to `true` to disable workgroup memory zero initialization
     bool disable_workgroup_init = false;
+
+    /// Binding map for CombineSamplers transform
+    std::unordered_map<sem::SamplerTexturePair, std::string> binding_map;
   };
 
   /// Constructor

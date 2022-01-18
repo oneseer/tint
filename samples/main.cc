@@ -23,6 +23,7 @@
 #if TINT_BUILD_GLSL_WRITER
 #include "StandAlone/ResourceLimits.h"
 #include "glslang/Public/ShaderLang.h"
+#include "src/transform/combine_samplers.h"
 #endif
 
 #if TINT_BUILD_SPV_READER
@@ -837,6 +838,18 @@ bool GenerateGlsl(const tint::Program* program, const Options& options) {
   tint::writer::glsl::Options gen_options;
   tint::inspector::Inspector inspector(program);
   for (auto& entry_point : inspector.GetEntryPoints()) {
+    auto sampler_texture_uses =
+        inspector.GetSamplerTextureUses(entry_point.name);
+    for (auto it : inspector.GetSamplerTextureUses(entry_point.name)) {
+      std::string name;
+      std::stringstream out(name);
+      out << "s" << it.sampler_binding_point.group << "_"
+          << it.sampler_binding_point.binding;
+      out << "t" << it.texture_binding_point.group << "_"
+          << it.texture_binding_point.binding;
+      gen_options.binding_map[it] = name;
+    }
+
     auto result =
         tint::writer::glsl::Generate(program, gen_options, entry_point.name);
     if (!result.success) {
