@@ -32,6 +32,8 @@
 namespace tint {
 namespace inspector {
 
+using SamplerTexturePair = sem::SamplerTexturePair;
+
 /// Extracts information from a program
 class Inspector {
  public:
@@ -129,7 +131,7 @@ class Inspector {
   /// @param entry_point name of the entry point to get information about.
   /// @returns vector of all of the sampler/texture sampling pairs that are used
   /// by that entry point.
-  std::vector<sem::SamplerTexturePair> GetSamplerTextureUses(
+  std::vector<SamplerTexturePair> GetSamplerTextureUses(
       const std::string& entry_point);
 
   /// @param entry_point name of the entry point to get information about.
@@ -141,8 +143,7 @@ class Inspector {
   const Program* program_;
   diag::List diagnostics_;
   std::unique_ptr<
-      std::unordered_map<std::string,
-                         utils::UniqueVector<sem::SamplerTexturePair>>>
+      std::unordered_map<std::string, utils::UniqueVector<SamplerTexturePair>>>
       sampler_targets_;
 
   /// @param name name of the entry point to find
