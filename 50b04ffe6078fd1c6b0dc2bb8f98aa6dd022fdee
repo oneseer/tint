@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417aac1a_7c4ed51e",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2897,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-01-19T22:30:01Z",
+      "side": 1,
+      "message": "nit: this is parsing the old-style.\nOk to keep this for now because it will be deleted very soon",
+      "range": {
+        "startLine": 2897,
+        "startChar": 16,
+        "endLine": 2897,
+        "endChar": 36
+      },
+      "revId": "50b04ffe6078fd1c6b0dc2bb8f98aa6dd022fdee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
