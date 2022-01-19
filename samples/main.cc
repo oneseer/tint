@@ -23,6 +23,7 @@
 #if TINT_BUILD_GLSL_WRITER
 #include "StandAlone/ResourceLimits.h"
 #include "glslang/Public/ShaderLang.h"
+#include "src/transform/combine_samplers.h"
 #endif
 
 #if TINT_BUILD_SPV_READER
@@ -837,6 +838,9 @@ bool GenerateGlsl(const tint::Program* program, const Options& options) {
   tint::writer::glsl::Options gen_options;
   tint::inspector::Inspector inspector(program);
   for (auto& entry_point : inspector.GetEntryPoints()) {
+    auto sampler_texture_uses =
+        inspector.GetSamplerTextureUses(entry_point.name);
+
     auto result =
         tint::writer::glsl::Generate(program, gen_options, entry_point.name);
     if (!result.success) {
@@ -1069,6 +1073,7 @@ int main(int argc, const char** argv) {
     }
 #if TINT_BUILD_GLSL_WRITER
     case Format::kGlsl: {
+      transform_manager.Add<tint::transform::CombineSamplers>();
       transform_inputs.Add<tint::transform::Renamer::Config>(
           tint::transform::Renamer::Target::kGlslKeywords);
       transform_manager.Add<tint::transform::Renamer>();

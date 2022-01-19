@@ -14,7 +14,6 @@
 
 #include "src/writer/glsl/generator.h"
 
-#include "src/transform/combine_samplers.h"
 #include "src/transform/glsl.h"
 #include "src/writer/glsl/generator_impl.h"
 
@@ -22,22 +21,17 @@ namespace tint {
 namespace writer {
 namespace glsl {
 
-Options::Options() = default;
-Options::~Options() = default;
-Options::Options(const Options&) = default;
-
 Result::Result() = default;
 Result::~Result() = default;
 Result::Result(const Result&) = default;
 
 Result Generate(const Program* program,
-                const Options& options,
+                const Options&,
                 const std::string& entry_point) {
   Result result;
 
   // Run the GLSL sanitizer.
   transform::DataMap data;
-  data.Add<transform::CombineSamplers::BindingInfo>(options.binding_map);
   data.Add<transform::Glsl::Config>(entry_point);
   transform::Glsl sanitizer;
   auto output = sanitizer.Run(program, data);

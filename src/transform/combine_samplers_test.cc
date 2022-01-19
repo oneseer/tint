@@ -29,7 +29,9 @@ TEST_F(CombineSamplersTest, EmptyModule) {
   auto* src = "";
   auto* expect = "";
 
-  auto got = Run<CombineSamplers>(src);
+  DataMap data;
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
 }
@@ -45,11 +47,7 @@ fn main() -> vec4<f32> {
 }
 )";
   auto* expect = R"(
-[[internal(disable_validation__binding_point_collision), group(0), binding(0)]] var t : texture_2d<f32>;
-
-[[internal(disable_validation__binding_point_collision), group(0), binding(1)]] var s : sampler;
-
-[[group(0), binding(1), internal(disable_validation__binding_point_collision)]] var t_s : texture_2d<f32>;
+[[group(0), binding(0), internal(disable_validation__binding_point_collision)]] var t_s : texture_2d<f32>;
 
 [[group(0), binding(0)]] var placeholder_sampler : sampler;
 
@@ -58,7 +56,9 @@ fn main() -> vec4<f32> {
 }
 )";
 
-  auto got = Run<CombineSamplers>(src);
+  DataMap data;
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
 }
@@ -78,24 +78,22 @@ fn main() -> vec4<f32> {
 }
 )";
   auto* expect = R"(
-[[internal(disable_validation__binding_point_collision), group(0), binding(0)]] var t : texture_2d<f32>;
-
-[[internal(disable_validation__binding_point_collision), group(0), binding(1)]] var s : sampler;
-
 [[group(0), binding(0)]] var placeholder_sampler : sampler;
 
 fn sample(t_s : texture_2d<f32>, coords : vec2<f32>) -> vec4<f32> {
   return textureSample(t_s, placeholder_sampler, coords);
 }
 
-[[group(0), binding(1), internal(disable_validation__binding_point_collision)]] var t_s_1 : texture_2d<f32>;
+[[group(0), binding(0), internal(disable_validation__binding_point_collision)]] var t_s_1 : texture_2d<f32>;
 
 fn main() -> vec4<f32> {
   return sample(t_s_1, vec2<f32>(1.0, 2.0));
 }
 )";
 
-  auto got = Run<CombineSamplers>(src);
+  DataMap data;
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
 }
@@ -120,24 +118,22 @@ fn main() -> vec4<f32> {
   auto* expect = R"(
 type Tex2d = texture_2d<f32>;
 
-[[internal(disable_validation__binding_point_collision), group(0), binding(0)]] var t : Tex2d;
-
-[[internal(disable_validation__binding_point_collision), group(0), binding(1)]] var s : sampler;
-
 [[group(0), binding(0)]] var placeholder_sampler : sampler;
 
 fn sample(t_s : texture_2d<f32>, coords : vec2<f32>) -> vec4<f32> {
   return textureSample(t_s, placeholder_sampler, coords);
 }
 
-[[group(0), binding(1), internal(disable_validation__binding_point_collision)]] var t_s_1 : texture_2d<f32>;
+[[group(0), binding(0), internal(disable_validation__binding_point_collision)]] var t_s_1 : texture_2d<f32>;
 
 fn main() -> vec4<f32> {
   return sample(t_s_1, vec2<f32>(1.0, 2.0));
 }
 )";
 
-  auto got = Run<CombineSamplers>(src);
+  DataMap data;
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
 }
@@ -161,10 +157,6 @@ fn main() -> vec4<f32> {
 }
 )";
   auto* expect = R"(
-[[internal(disable_validation__binding_point_collision), group(0), binding(0)]] var t : texture_2d<f32>;
-
-[[internal(disable_validation__binding_point_collision), group(0), binding(1)]] var s : sampler;
-
 [[group(0), binding(0)]] var placeholder_sampler : sampler;
 
 fn g(t_s : texture_2d<f32>, coords : vec2<f32>) -> vec4<f32> {
@@ -175,14 +167,16 @@ fn f(t_s_1 : texture_2d<f32>, coords : vec2<f32>) -> vec4<f32> {
   return g(t_s_1, coords);
 }
 
-[[group(0), binding(1), internal(disable_validation__binding_point_collision)]] var t_s_2 : texture_2d<f32>;
+[[group(0), binding(0), internal(disable_validation__binding_point_collision)]] var t_s_2 : texture_2d<f32>;
 
 fn main() -> vec4<f32> {
   return f(t_s_2, vec2<f32>(1.0, 2.0));
 }
 )";
 
-  auto got = Run<CombineSamplers>(src);
+  DataMap data;
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
 }

@@ -19,7 +19,6 @@
 #include "src/program_builder.h"
 #include "src/transform/calculate_array_length.h"
 #include "src/transform/canonicalize_entry_point_io.h"
-#include "src/transform/combine_samplers.h"
 #include "src/transform/decompose_memory_access.h"
 #include "src/transform/external_texture_transform.h"
 #include "src/transform/fold_trivial_single_use_lets.h"
@@ -63,7 +62,6 @@ Output Glsl::Run(const Program* in, const DataMap& inputs) {
   manager.Add<CanonicalizeEntryPointIO>();
   manager.Add<SimplifyPointers>();
 
-  manager.Add<CombineSamplers>();
   // Running SingleEntryPoint before RemovePhonies prevents variables
   // referenced only by phonies from being optimized out. Strictly
   // speaking, that optimization isn't incorrect, but it prevents some
