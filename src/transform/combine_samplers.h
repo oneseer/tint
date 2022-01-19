@@ -15,6 +15,7 @@
 #ifndef SRC_TRANSFORM_COMBINE_SAMPLERS_H_
 #define SRC_TRANSFORM_COMBINE_SAMPLERS_H_
 
+#include <string>
 #include <unordered_map>
 
 #include "src/sem/sampler_texture_pair.h"
@@ -54,14 +55,11 @@ namespace transform {
 /// (Tint) Textures as (GLSL) Samplers.
 class CombineSamplers : public Castable<CombineSamplers, Transform> {
  public:
-  /// A binding point.
-  using BindingPoint = sem::BindingPoint;
-
   /// A pair of binding points.
   using SamplerTexturePair = sem::SamplerTexturePair;
 
-  /// A map from a sampler/texture pair to a single binding point.
-  using BindingMap = std::unordered_map<SamplerTexturePair, BindingPoint>;
+  /// A map from a sampler/texture pair to a named global.
+  using BindingMap = std::unordered_map<SamplerTexturePair, std::string>;
 
   /// The client-provided mapping from separate texture and sampler binding
   /// points to combined sampler binding point.
