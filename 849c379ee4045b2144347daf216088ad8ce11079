@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2832c811_f8c5f1c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-01-19T14:47:35Z",
+      "side": 1,
+      "message": "For transforms that _do_ run, but don\u0027t schedule anything to be cloned, I wonder if we can skip the ctx.Clone() call altogether?",
+      "revId": "849c379ee4045b2144347daf216088ad8ce11079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
