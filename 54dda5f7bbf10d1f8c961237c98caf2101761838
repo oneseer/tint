@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60bb0e78_e4b5b606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-19T22:13:26Z",
+      "side": 1,
+      "message": "Ben: PTAL. Thanks!\n\nThis is a variant of https://dawn-review.googlesource.com/c/tint/+/72080 that maps binding points to strings, and moves the CombineSamplers and BindingRemapper transforms into the GLSL sanitizer.",
+      "revId": "54dda5f7bbf10d1f8c961237c98caf2101761838",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
