@@ -23,6 +23,7 @@
 #if TINT_BUILD_GLSL_WRITER
 #include "StandAlone/ResourceLimits.h"
 #include "glslang/Public/ShaderLang.h"
+#include "src/transform/combine_samplers.h"
 #endif
 
 #if TINT_BUILD_SPV_READER
@@ -1063,6 +1064,9 @@ int main(int argc, const char** argv) {
     }
 #if TINT_BUILD_GLSL_WRITER
     case Format::kGlsl: {
+      tint::transform::BindingRemapper::BindingPoints bp;
+      tint::transform::BindingRemapper::AccessControls ac;
+      transform_inputs.Add<tint::transform::BindingRemapper::Remappings>(bp, ac, /* mayCollide */ true);
       transform_inputs.Add<tint::transform::Renamer::Config>(
           tint::transform::Renamer::Target::kGlslKeywords);
       transform_manager.Add<tint::transform::Renamer>();

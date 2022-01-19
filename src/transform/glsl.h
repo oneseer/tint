@@ -16,13 +16,16 @@
 #define SRC_TRANSFORM_GLSL_H_
 
 #include <string>
+#include <unordered_map>
 
+#include "src/sem/sampler_texture_pair.h"
 #include "src/transform/transform.h"
 
 namespace tint {
 
 // Forward declarations
 class CloneContext;
+
 
 namespace transform {
 
