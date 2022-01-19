@@ -16,6 +16,75 @@
       "message": "Ben: friendly ping. :)",
       "revId": "8c1c441882d95d4b0db40d31dc8ce75511d32d63",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f38366_6afbcd6c",
+        "filename": "samples/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-19T21:31:24Z",
+      "side": 1,
+      "message": "nit: The surrounding stack frame outlives the lambda, so it\u0027s fine to capture all with \u0026.",
+      "range": {
+        "startLine": 876,
+        "startChar": 19,
+        "endLine": 876,
+        "endChar": 26
+      },
+      "revId": "8c1c441882d95d4b0db40d31dc8ce75511d32d63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c979e361_0f1da908",
+        "filename": "samples/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-19T21:31:24Z",
+      "side": 1,
+      "message": "nit: just return false here, then true below?",
+      "range": {
+        "startLine": 908,
+        "startChar": 10,
+        "endLine": 908,
+        "endChar": 26
+      },
+      "revId": "8c1c441882d95d4b0db40d31dc8ce75511d32d63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4ac474_ec364547",
+        "filename": "samples/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-19T21:31:24Z",
+      "side": 1,
+      "message": "Still not part of the glsl backend transforms, which is where this exists for the hlsl and msl backends.\nIf you just add tint::transform::AddEmptyEntryPoint to the list of the transforms the glsl backend will run, then it\u0027ll only emit an entry point if there are no others in the program. https://dawn-review.googlesource.com/c/tint/+/77121 will make this very cheap to do unconditionally.",
+      "range": {
+        "startLine": 918,
+        "startChar": 0,
+        "endLine": 920,
+        "endChar": 65
+      },
+      "revId": "8c1c441882d95d4b0db40d31dc8ce75511d32d63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
