@@ -90,7 +90,6 @@ Output Glsl::Run(const Program* in, const DataMap& inputs) const {
   CloneContext ctx(&builder, &out.program);
   AddEmptyEntryPoint(ctx);
   ctx.Clone();
-  builder.SetTransformApplied(this);
   return Output{Program(std::move(builder))};
 }
 
