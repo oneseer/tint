@@ -16,6 +16,24 @@
       "message": "After a quick skim, I don\u0027t see any tests that we still support having a semicolon after the struct. Did I miss it? If not, please can we add one?",
       "revId": "ccaa931b0c479c6a6acaa2da34f6b15e4ccee379",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1727f140_ae7e8a65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-19T16:42:42Z",
+      "side": 1,
+      "message": "I\u0027ve added a general \"extra semicolons everywhere\" test, since we need to do a full parse for this (the global_decl() function used in the struct parsing tests will stop short of trying to parse anything after the closing brace).",
+      "parentUuid": "f568b977_efc8f222",
+      "revId": "ccaa931b0c479c6a6acaa2da34f6b15e4ccee379",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
