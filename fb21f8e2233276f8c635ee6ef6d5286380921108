@@ -56,6 +56,24 @@
       "message": "Source for this algorithm?\n\nis it https://www.w3.org/TR/PNG/#D-CRCAppendix ?",
       "revId": "fb21f8e2233276f8c635ee6ef6d5286380921108",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a87eece_06830b10",
+        "filename": "src/utils/crc32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-19T00:00:09Z",
+      "side": 1,
+      "message": "https://en.wikipedia.org/wiki/Cyclic_redundancy_check#CRC-32_algorithm.\n\nThere\u0027s many pages on the web about generating the polynomial tables.\nThe tests also verify the output against a number of CRC32 tools I found.",
+      "parentUuid": "1481da2d_791151ea",
+      "revId": "fb21f8e2233276f8c635ee6ef6d5286380921108",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
