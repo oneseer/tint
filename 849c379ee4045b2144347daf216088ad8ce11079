@@ -16,6 +16,24 @@
       "message": "For transforms that _do_ run, but don\u0027t schedule anything to be cloned, I wonder if we can skip the ctx.Clone() call altogether?",
       "revId": "849c379ee4045b2144347daf216088ad8ce11079",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78224a9_fb53c105",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-19T14:49:17Z",
+      "side": 1,
+      "message": "Not with the current API contract. Calling a transform gives you a new Program back.",
+      "parentUuid": "2832c811_f8c5f1c6",
+      "revId": "849c379ee4045b2144347daf216088ad8ce11079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
