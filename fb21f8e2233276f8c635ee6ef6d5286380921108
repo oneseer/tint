@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de662dd_3e5bb5c0",
+        "filename": "src/castable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-19T00:01:06Z",
+      "side": 1,
+      "message": "Yes, I do. Fixed.",
+      "parentUuid": "2450e910_a976ea18",
+      "range": {
+        "startLine": 103,
+        "startChar": 16,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "fb21f8e2233276f8c635ee6ef6d5286380921108",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4b458aba_19148f1d",
