@@ -34,9 +34,6 @@ void VarForDynamicIndex::Run(CloneContext& ctx,
                              const DataMap&,
                              DataMap&) const {
   ProgramBuilder out;
-  if (!Requires<ForLoopToLoop>(ctx)) {
-    return;
-  }
 
   auto& sem = ctx.src->Sem();
 
