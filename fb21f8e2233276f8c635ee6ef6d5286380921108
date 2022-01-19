@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d4490bed_3ea54611",
+        "filename": "src/castable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-01-19T21:07:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2de662dd_3e5bb5c0",
+      "range": {
+        "startLine": 103,
+        "startChar": 16,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "fb21f8e2233276f8c635ee6ef6d5286380921108",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4b458aba_19148f1d",
         "filename": "src/castable.h",
         "patchSetId": 4
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "https://en.wikipedia.org/wiki/Cyclic_redundancy_check#CRC-32_algorithm.\n\nThere\u0027s many pages on the web about generating the polynomial tables.\nThe tests also verify the output against a number of CRC32 tools I found.",
       "parentUuid": "1481da2d_791151ea",
+      "revId": "fb21f8e2233276f8c635ee6ef6d5286380921108",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36fd5467_0e7ac14d",
+        "filename": "src/utils/crc32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-01-19T21:07:10Z",
+      "side": 1,
+      "message": "nit: That was an invitation to put in the reference.  :-)",
+      "parentUuid": "4a87eece_06830b10",
       "revId": "fb21f8e2233276f8c635ee6ef6d5286380921108",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
