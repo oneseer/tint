@@ -48,7 +48,7 @@ PromoteInitializersToConstVar::~PromoteInitializersToConstVar() = default;
 
 void PromoteInitializersToConstVar::Run(CloneContext& ctx,
                                         const DataMap&,
-                                        DataMap&) {
+                                        DataMap&) const {
   auto& sem = ctx.src->Sem();
   // Scan the AST nodes for array and structure initializers which
   // need to be promoted to their own constant declaration.
