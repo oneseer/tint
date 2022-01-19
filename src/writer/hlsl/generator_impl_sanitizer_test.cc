@@ -189,7 +189,8 @@ void a_func() {
   uint tint_symbol_4 = 0u;
   b.GetDimensions(tint_symbol_4);
   const uint tint_symbol_5 = ((tint_symbol_4 - 0u) / 4u);
-  uint len = (tint_symbol_5 + ((tint_symbol_1[1].w - 0u) / 4u));
+  const uint tint_symbol_6 = tint_symbol_1[1].w;
+  uint len = (tint_symbol_5 + ((tint_symbol_6 - 0u) / 4u));
   return;
 }
 )";

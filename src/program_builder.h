@@ -1540,6 +1540,23 @@ class ProgramBuilder {
                                           Expr(std::forward<EXPR>(expr)));
   }
 
+  /// @param expr the expression to perform a unary not on
+  /// @return an ast::UnaryOpExpression that is the unary not of the input
+  /// expression
+  template <typename EXPR>
+  const ast::UnaryOpExpression* Not(EXPR&& expr) {
+    return create<ast::UnaryOpExpression>(ast::UnaryOp::kNot,
+                                          Expr(std::forward<EXPR>(expr)));
+  }
+
+  /// @param op the unary op type
+  /// @param expr the expression to perform the unary op on
+  /// @return an ast::UnaryOpExpression
+  template <typename EXPR>
+  const ast::UnaryOpExpression* Unary(ast::UnaryOp op, EXPR&& expr) {
+    return create<ast::UnaryOpExpression>(op, Expr(std::forward<EXPR>(expr)));
+  }
+
   /// @param source the source information
   /// @param func the function name
   /// @param args the function call arguments
@@ -1592,6 +1609,16 @@ class ProgramBuilder {
   template <typename EXPR>
   const ast::AssignmentStatement* Ignore(EXPR&& expr) {
     return create<ast::AssignmentStatement>(Phony(), Expr(expr));
+  }
+
+  /// @param op the binary operation to apply
+  /// @param lhs the left hand argument to the binary operation
+  /// @param rhs the right hand argument to the binary operation
+  /// @returns a `ast::BinaryExpression`
+  template <typename LHS, typename RHS>
+  const ast::BinaryExpression* Binary(ast::BinaryOp op, LHS&& lhs, RHS&& rhs) {
+    return create<ast::BinaryExpression>(op, Expr(std::forward<LHS>(lhs)),
+                                         Expr(std::forward<RHS>(rhs)));
   }
 
   /// @param lhs the left hand argument to the addition operation
@@ -2052,6 +2079,13 @@ class ProgramBuilder {
   const ast::BlockStatement* Block(STATEMENTS&&... statements) {
     return create<ast::BlockStatement>(
         ast::StatementList{std::forward<STATEMENTS>(statements)...});
+  }
+
+  /// Creates a ast::BlockStatement with input statements
+  /// @param statements statements of block
+  /// @returns the block statement pointer
+  const ast::BlockStatement* Block(ast::StatementList statements) {
+    return create<ast::BlockStatement>(std::move(statements));
   }
 
   /// Creates a ast::ElseStatement with input condition and body

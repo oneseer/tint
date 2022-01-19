@@ -37,7 +37,7 @@ class Call : public Castable<Call, Expression> {
        const CallTarget* target,
        std::vector<const sem::Expression*> arguments,
        const Statement* statement,
-       Constant constant);
+       Constant constant, bool has_side_effects);
 
   /// Destructor
   ~Call() override;
