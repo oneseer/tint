@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d842405_2d38b6b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-20T15:45:55Z",
+      "side": 1,
+      "message": "Ben: PTAL. Thanks!\n\n(We\u0027ll see what Kokoro thinks too..)",
+      "revId": "6e552afe562126eb167a9c5af05979e63bd4494c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
