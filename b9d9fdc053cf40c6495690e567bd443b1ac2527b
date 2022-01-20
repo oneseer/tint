@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b7208d_843fb8d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-01-20T19:12:24Z",
+      "side": 1,
+      "message": "Very nice change! I wonder if we should force ALL transforms to have to implement ShouldRun(), even if it means returning \"true\" explicitly in many of them for now. This way, we can make a concerted effort to try and implement them for all transforms.",
+      "revId": "b9d9fdc053cf40c6495690e567bd443b1ac2527b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
