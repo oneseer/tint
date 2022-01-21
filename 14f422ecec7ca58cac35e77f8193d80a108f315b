@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d37e305_639835f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-21T18:56:11Z",
+      "side": 1,
+      "message": "Looking great, Stephen. Mostly nits.\nI think we\u0027re pretty much there, so I\u0027ll +2.\nWould be great to add a sprinkling of comments so someone can quickly understand what\u0027s going on.",
+      "revId": "14f422ecec7ca58cac35e77f8193d80a108f315b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e480bed6_1ee8b2ed",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-21T18:56:11Z",
+      "side": 1,
+      "message": "Add combine_samplers_test.cc here.",
+      "revId": "14f422ecec7ca58cac35e77f8193d80a108f315b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7913e44_ba50e219",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-21T18:56:11Z",
+      "side": 1,
+      "message": "2",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "14f422ecec7ca58cac35e77f8193d80a108f315b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2dc4dca_ace2a73f",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-21T18:56:11Z",
+      "side": 1,
+      "message": "one nullptr for two array elements? I\u0027d just use {}",
+      "range": {
+        "startLine": 76,
+        "startChar": 51,
+        "endLine": 76,
+        "endChar": 58
+      },
+      "revId": "14f422ecec7ca58cac35e77f8193d80a108f315b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e43be2b_7db50a27",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-21T18:56:11Z",
+      "side": 1,
+      "message": "only needed if there\u0027s a single parameter. remove",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 10
+      },
+      "revId": "14f422ecec7ca58cac35e77f8193d80a108f315b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd9dd06f_b3ac1085",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-21T18:56:11Z",
+      "side": 1,
+      "message": "nit: The code below looks great, but is dense.\nI\u0027d recommend adding a sprinkling of comments, as if you were explaining to someone unfamiliar, what each few lines did. \"Rubber-duck-commenting\" or something.",
+      "revId": "14f422ecec7ca58cac35e77f8193d80a108f315b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdba55a5_3a9d02eb",
+        "filename": "src/transform/combine_samplers.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-21T18:56:11Z",
+      "side": 1,
+      "message": "2",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "14f422ecec7ca58cac35e77f8193d80a108f315b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe10607_75ea6b00",
+        "filename": "src/transform/combine_samplers_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-21T18:56:11Z",
+      "side": 1,
+      "message": "übernit: Inconsistent whitespace.",
+      "range": {
+        "startLine": 302,
+        "startChar": 31,
+        "endLine": 302,
+        "endChar": 32
+      },
+      "revId": "14f422ecec7ca58cac35e77f8193d80a108f315b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
