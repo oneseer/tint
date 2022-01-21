@@ -16,6 +16,23 @@
       "message": "LGTMing the inclusion of my shaders. Glad they\u0027re helpful!",
       "revId": "829abde811e854eff72d903eb9aa494d95abc2db",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a444018_fd2e55b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-21T21:40:17Z",
+      "side": 1,
+      "message": "[non-blocking] I feel like we should add /benchmark to the E2E expected output exclusion list. We care that we produce validate output for these shaders, but we aren\u0027t checking that the output is semantically correct.",
+      "revId": "829abde811e854eff72d903eb9aa494d95abc2db",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
