@@ -157,6 +157,30 @@
       },
       "revId": "8c1c441882d95d4b0db40d31dc8ce75511d32d63",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1024ee01_7aed6d95",
+        "filename": "samples/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-21T08:11:13Z",
+      "side": 1,
+      "message": "Never mind, I fixed it here. Glsl::AddEmptyEntryPoint() replaced with the \ntransform.",
+      "parentUuid": "f1f0e50a_ab88be77",
+      "range": {
+        "startLine": 918,
+        "startChar": 0,
+        "endLine": 920,
+        "endChar": 65
+      },
+      "revId": "8c1c441882d95d4b0db40d31dc8ce75511d32d63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
