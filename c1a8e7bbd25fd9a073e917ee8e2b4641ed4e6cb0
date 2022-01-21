@@ -344,6 +344,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3137f15b_bb9114da",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-21T17:20:34Z",
+      "side": 1,
+      "message": "As discussed, I\u0027ve used the string mapping approach to match the Dawn side, set all\ngenerated bindings to (0, 0) and disabled collision detection.",
+      "parentUuid": "7be7dd96_3bf64bcc",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "c1a8e7bbd25fd9a073e917ee8e2b4641ed4e6cb0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c814f250_27544f83",
