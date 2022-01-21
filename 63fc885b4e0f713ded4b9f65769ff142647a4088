@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46fbd889_c33d6dbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-21T13:44:04Z",
+      "side": 1,
+      "message": "I think the logic is sound, but the comments are now stale \u0026 confusing and need updating",
+      "revId": "63fc885b4e0f713ded4b9f65769ff142647a4088",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d56833_7f118f58",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-21T13:44:04Z",
+      "side": 1,
+      "message": "I don\u0027t think this makes much sense anymore now that you\u0027ve reworked this logic into a generic \"insert-before\" function.\n\nThis made sense in PromoteInitializersToConstVar as the only place you could have a the direct hierarchy of: [ForLoop -\u003e Expression] is for a for-loop condition. The initializer, continuing and body are all [ForLoop -\u003e Statement -\u003e Expression].\n\nYou now have a function called InsertBefore() that takes a statement and a declaration. Looking at the new function, I don\u0027t see why I couldn\u0027t use this to insert a variable declaration entirely before the for loop, except if I did, it\u0027s weirdly placed in the continuing.\n\nProbably fixable by doing a bunch of explanation doxygen on the function.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 5
+      },
+      "revId": "63fc885b4e0f713ded4b9f65769ff142647a4088",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26174e54_ba880ecc",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-21T13:44:04Z",
+      "side": 1,
+      "message": "What expression? Comments no longer make sense. Here and below.",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "63fc885b4e0f713ded4b9f65769ff142647a4088",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
