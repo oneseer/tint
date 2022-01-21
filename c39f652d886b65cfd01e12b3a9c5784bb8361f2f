@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1263c100_496b2e14",
+        "filename": "test/unittest/reader/spirv/Samples_SpvParserTest_GlslStd450_Floating_FloatingFloating_Scalar_6.spvasm.expected.glsl",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-21T17:13:44Z",
+      "side": 1,
+      "message": "This isn\u0027t a SKIP, and so shouldn\u0027t be here.\nI\u0027d recommend rebasing on\n\n  https://dawn-review.googlesource.com/c/tint/+/77442\n  \nand running the test runner with:\n\n --generate-skip --generate-expected --format glsl\n \nIt should just do the Right Thing™ for all these directories now.",
+      "revId": "c39f652d886b65cfd01e12b3a9c5784bb8361f2f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
