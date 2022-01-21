@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0afcfde5_1f9b4fc4",
+        "filename": "samples/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-21T08:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44f38366_6afbcd6c",
+      "range": {
+        "startLine": 876,
+        "startChar": 19,
+        "endLine": 876,
+        "endChar": 26
+      },
+      "revId": "8c1c441882d95d4b0db40d31dc8ce75511d32d63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c979e361_0f1da908",
@@ -64,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5abfba2_43f472c4",
+        "filename": "samples/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-21T08:02:51Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c979e361_0f1da908",
+      "range": {
+        "startLine": 908,
+        "startChar": 10,
+        "endLine": 908,
+        "endChar": 26
+      },
+      "revId": "8c1c441882d95d4b0db40d31dc8ce75511d32d63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa4ac474_ec364547",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-01-19T21:31:24Z",
       "side": 1,
       "message": "Still not part of the glsl backend transforms, which is where this exists for the hlsl and msl backends.\nIf you just add tint::transform::AddEmptyEntryPoint to the list of the transforms the glsl backend will run, then it\u0027ll only emit an entry point if there are no others in the program. https://dawn-review.googlesource.com/c/tint/+/77121 will make this very cheap to do unconditionally.",
+      "range": {
+        "startLine": 918,
+        "startChar": 0,
+        "endLine": 920,
+        "endChar": 65
+      },
+      "revId": "8c1c441882d95d4b0db40d31dc8ce75511d32d63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1f0e50a_ab88be77",
+        "filename": "samples/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-21T08:02:51Z",
+      "side": 1,
+      "message": "Removed.\n\nIt looks like the GLSL transform is actually already doing it, but in a bespoke\nfashion, ie., not using the transform. Will fix that in a followup patch. (The GLSL \ntransform really needs to be taken out behind the woodshed.)",
+      "parentUuid": "fa4ac474_ec364547",
       "range": {
         "startLine": 918,
         "startChar": 0,
