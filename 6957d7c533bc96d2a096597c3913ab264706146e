@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7672e27d_223fe910",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-21T17:21:37Z",
+      "side": 1,
+      "message": "(Note: I replied to the comments here, but the fixes are actually over in the pair -\u003e string mapping CL, https://dawn-review.googlesource.com/c/tint/+/77080)",
+      "revId": "6957d7c533bc96d2a096597c3913ab264706146e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
