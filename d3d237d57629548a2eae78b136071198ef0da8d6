@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49120de9_8dadc667",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-21T17:55:22Z",
+      "side": 1,
+      "message": "So if the test was previously skipped but now passes, and we passed `--generate-skip`, it looks a bit like this will recreate the the skip file that was deleted above?\n\nMaybe I\u0027ve got the logic wrong though. But AFAICT, in this scenario: `skipped\u003dtrue`, `ok\u003dtrue`, but `matched\u003dfalse`, so we\u0027d go into this second case block.",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 0
+      },
+      "revId": "d3d237d57629548a2eae78b136071198ef0da8d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
