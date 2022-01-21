@@ -1,5 +1,3 @@
-SKIP: FAILED
-
 #version 310 es
 precision mediump float;
 
@@ -11,7 +9,7 @@ struct S {
 
 void main_1() {
   uvec2 x_1 = uvec2(3u, 4u);
-  uint x_10 = x_1[3u];
+  uint x_10 = x_1[1u];
   return;
 }
 
@@ -23,12 +21,5 @@ void tint_symbol() {
 void main() {
   tint_symbol();
 }
-
-
-Error parsing GLSL shader:
-ERROR: 0:12: '[' :  vector index out of range '3'
-ERROR: 0:12: '' : compilation terminated 
-ERROR: 2 compilation errors.  No code generated.
-
 
 
