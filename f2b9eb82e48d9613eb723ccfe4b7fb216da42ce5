@@ -110,6 +110,30 @@
       },
       "revId": "f2b9eb82e48d9613eb723ccfe4b7fb216da42ce5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f8c230_7640edf9",
+        "filename": "src/block_allocator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-01-21T14:37:12Z",
+      "side": 1,
+      "message": "Right!",
+      "parentUuid": "6c4016ad_c81bf318",
+      "range": {
+        "startLine": 242,
+        "startChar": 17,
+        "endLine": 242,
+        "endChar": 67
+      },
+      "revId": "f2b9eb82e48d9613eb723ccfe4b7fb216da42ce5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
