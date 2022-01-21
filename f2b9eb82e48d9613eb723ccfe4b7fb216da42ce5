@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d3d4c5_6ccce980",
+        "filename": "src/block_allocator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-01-21T14:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63208cfa_646b0947",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 25
+      },
+      "revId": "f2b9eb82e48d9613eb723ccfe4b7fb216da42ce5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29eef858_6b924ec9",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-20T19:53:29Z",
       "side": 1,
       "message": "nit: I think this can be static_cast\u003cuint8_t*\u003e(\u0026block_.current-\u003edata[0])",
+      "range": {
+        "startLine": 242,
+        "startChar": 17,
+        "endLine": 242,
+        "endChar": 67
+      },
+      "revId": "f2b9eb82e48d9613eb723ccfe4b7fb216da42ce5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c4016ad_c81bf318",
+        "filename": "src/block_allocator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-01-21T14:33:46Z",
+      "side": 1,
+      "message": "Changed. No cast actually needed, as it\u0027s already an array of uint8_t.",
+      "parentUuid": "29eef858_6b924ec9",
       "range": {
         "startLine": 242,
         "startChar": 17,
