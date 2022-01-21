@@ -46,6 +46,30 @@
       },
       "revId": "d3d237d57629548a2eae78b136071198ef0da8d6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3bc5b9b_168af9f4",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-21T18:03:48Z",
+      "side": 1,
+      "message": "Oops, I completely missed L586, ignore me then.",
+      "parentUuid": "f8a26b72_5da7c13c",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 0
+      },
+      "revId": "d3d237d57629548a2eae78b136071198ef0da8d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
