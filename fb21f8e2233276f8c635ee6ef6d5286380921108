@@ -140,6 +140,24 @@
       "parentUuid": "4a87eece_06830b10",
       "revId": "fb21f8e2233276f8c635ee6ef6d5286380921108",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0c79f3_45b70fe9",
+        "filename": "src/utils/crc32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-22T23:47:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36fd5467_0e7ac14d",
+      "revId": "fb21f8e2233276f8c635ee6ef6d5286380921108",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
