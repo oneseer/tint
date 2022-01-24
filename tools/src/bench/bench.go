@@ -25,126 +25,165 @@ import (
 	"time"
 )
 
-// Test holds the results of a single benchmark test.
-type Test struct {
-	Name       string
-	NumTasks   uint
-	NumThreads uint
-	Duration   time.Duration
-	Iterations uint
+type Run struct {
+	Benchmarks []Benchmark
+	Context    *Context
 }
 
-var testVarRE = regexp.MustCompile(`([\w])+:([0-9]+)`)
-
-func (t *Test) parseName() {
-	for _, match := range testVarRE.FindAllStringSubmatch(t.Name, -1) {
-		if len(match) != 3 {
-			continue
-		}
-		n, err := strconv.Atoi(match[2])
-		if err != nil {
-			continue
-		}
-		switch match[1] {
-		case "threads":
-			t.NumThreads = uint(n)
-		case "tasks":
-			t.NumTasks = uint(n)
-		}
-	}
+type Context struct {
+	Date              time.Time
+	HostName          string
+	Executable        string
+	NumCPUs           int
+	MhzPerCPU         int
+	CPUScalingEnabled bool
+	Caches            []ContextCache
+	LoadAvg           []float32
+	LibraryBuildType  string
 }
 
-// Benchmark holds a set of benchmark test results.
+type ContextCache struct {
+	Type       string
+	Level      int
+	Size       int
+	NumSharing int
+}
+
+// Benchmark holds the results of a single benchmark test.
 type Benchmark struct {
-	Tests []Test
+	Name          string
+	Duration      time.Duration
+	AggregateType AggregateType
 }
+
+// AggregateType is an enumerator of benchmark aggregate types.
+type AggregateType string
+
+// Enumerator values of AggregateType
+const (
+	NonAggregate AggregateType = "NonAggregate"
+	Mean         AggregateType = "mean"
+	Median       AggregateType = "median"
+	Stddev       AggregateType = "stddev"
+)
 
 // Parse parses the benchmark results from the string s.
 // Parse will handle the json and 'console' formats.
-func Parse(s string) (Benchmark, error) {
-	type Parser = func(s string) (Benchmark, error)
+func Parse(s string) (Run, error) {
+	type Parser = func(s string) (Run, error)
 	for _, parser := range []Parser{parseConsole, parseJSON} {
-		b, err := parser(s)
+		r, err := parser(s)
 		switch err {
 		case nil:
-			return b, nil
+			return r, nil
 		case errWrongFormat:
 		default:
-			return Benchmark{}, err
+			return Run{}, err
 		}
 	}
 
-	return Benchmark{}, errors.New("Unrecognised file format")
+	return Run{}, errors.New("Unrecognised file format")
 }
 
 var errWrongFormat = errors.New("Wrong format")
 var consoleLineRE = regexp.MustCompile(`([\w/:]+)\s+([0-9]+(?:.[0-9]+)?) ns\s+[0-9]+(?:.[0-9]+) ns\s+([0-9]+)`)
 
-func parseConsole(s string) (Benchmark, error) {
+func parseConsole(s string) (Run, error) {
 	blocks := strings.Split(s, "------------------------------------------------------------------------------------------")
 	if len(blocks) != 3 {
-		return Benchmark{}, errWrongFormat
+		return Run{}, errWrongFormat
 	}
 
 	lines := strings.Split(blocks[2], "\n")
-	b := Benchmark{
-		Tests: make([]Test, 0, len(lines)),
-	}
+	b := make([]Benchmark, 0, len(lines))
+
 	for _, line := range lines {
 		if len(line) == 0 {
 			continue
 		}
 		matches := consoleLineRE.FindStringSubmatch(line)
 		if len(matches) != 4 {
-			return Benchmark{}, fmt.Errorf("Unable to parse the line:\n" + line)
+			return Run{}, fmt.Errorf("Unable to parse the line:\n" + line)
 		}
 		ns, err := strconv.ParseFloat(matches[2], 64)
 		if err != nil {
-			return Benchmark{}, fmt.Errorf("Unable to parse the duration: " + matches[2])
-		}
-		iterations, err := strconv.Atoi(matches[3])
-		if err != nil {
-			return Benchmark{}, fmt.Errorf("Unable to parse the number of iterations: " + matches[3])
+			return Run{}, fmt.Errorf("Unable to parse the duration: " + matches[2])
 		}
 
-		t := Test{
-			Name:       matches[1],
-			Duration:   time.Nanosecond * time.Duration(ns),
-			Iterations: uint(iterations),
-		}
-		t.parseName()
-		b.Tests = append(b.Tests, t)
+		b = append(b, Benchmark{
+			Name:     trimAggregateSuffix(matches[1]),
+			Duration: time.Nanosecond * time.Duration(ns),
+		})
 	}
-	return b, nil
+	return Run{Benchmarks: b}, nil
 }
 
-func parseJSON(s string) (Benchmark, error) {
-	type T struct {
-		Name       string  `json:"name"`
-		Iterations uint    `json:"iterations"`
-		Time       float64 `json:"real_time"`
+func parseJSON(s string) (Run, error) {
+	type Data struct {
+		Context struct {
+			Date              time.Time `json:"date"`
+			HostName          string    `json:"host_name"`
+			Executable        string    `json:"executable"`
+			NumCPUs           int       `json:"num_cpus"`
+			MhzPerCPU         int       `json:"mhz_per_cpu"`
+			CPUScalingEnabled bool      `json:"cpu_scaling_enabled"`
+			LoadAvg           []float32 `json:"load_avg"`
+			LibraryBuildType  string    `json:"library_build_type"`
+			Caches            []struct {
+				Type       string `json:"type"`
+				Level      int    `json:"level"`
+				Size       int    `json:"size"`
+				NumSharing int    `json:"num_sharing"`
+			} `json:"caches"`
+		} `json:"context"`
+		Benchmarks []struct {
+			Name          string        `json:"name"`
+			Time          float64       `json:"real_time"`
+			AggregateType AggregateType `json:"aggregate_name"`
+		} `json:"benchmarks"`
 	}
-	type B struct {
-		Tests []T `json:"benchmarks"`
-	}
-	b := B{}
+	data := Data{}
 	d := json.NewDecoder(strings.NewReader(s))
-	if err := d.Decode(&b); err != nil {
-		return Benchmark{}, err
+	if err := d.Decode(&data); err != nil {
+		return Run{}, err
 	}
 
-	out := Benchmark{
-		Tests: make([]Test, len(b.Tests)),
+	out := Run{
+		Benchmarks: make([]Benchmark, len(data.Benchmarks)),
+		Context: &Context{
+			Date:              data.Context.Date,
+			HostName:          data.Context.HostName,
+			Executable:        data.Context.Executable,
+			NumCPUs:           data.Context.NumCPUs,
+			MhzPerCPU:         data.Context.MhzPerCPU,
+			CPUScalingEnabled: data.Context.CPUScalingEnabled,
+			LoadAvg:           data.Context.LoadAvg,
+			LibraryBuildType:  data.Context.LibraryBuildType,
+			Caches:            make([]ContextCache, len(data.Context.Caches)),
+		},
 	}
-	for i, test := range b.Tests {
-		t := Test{
-			Name:       test.Name,
-			Duration:   time.Nanosecond * time.Duration(int64(test.Time)),
-			Iterations: test.Iterations,
+	for i, c := range data.Context.Caches {
+		out.Context.Caches[i] = ContextCache{
+			Type:       c.Type,
+			Level:      c.Level,
+			Size:       c.Size,
+			NumSharing: c.NumSharing,
 		}
-		t.parseName()
-		out.Tests[i] = t
+	}
+	for i, b := range data.Benchmarks {
+		out.Benchmarks[i] = Benchmark{
+			Name:          trimAggregateSuffix(b.Name),
+			Duration:      time.Nanosecond * time.Duration(int64(b.Time)),
+			AggregateType: b.AggregateType,
+		}
 	}
 
 	return out, nil
+}
+
+func trimAggregateSuffix(name string) string {
+	name = strings.TrimSuffix(name, "_stddev")
+	name = strings.TrimSuffix(name, "_mean")
+	name = strings.TrimSuffix(name, "_median")
+	return name
 }
