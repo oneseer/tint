@@ -39,6 +39,30 @@
       },
       "revId": "e2c34e506ea048025420715d3c912a27ae490696",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8db7f2_547c214e",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-24T21:02:15Z",
+      "side": 1,
+      "message": "Done.\n\nI assumed since it had a binding point, it had a decoration, but maybe that\u0027s not always true. Anyway it\u0027s cleaner this way.",
+      "parentUuid": "cdb9dd08_094bc92f",
+      "range": {
+        "startLine": 145,
+        "startChar": 14,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "e2c34e506ea048025420715d3c912a27ae490696",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
