@@ -72,8 +72,8 @@ void frag_main(tint_symbol_2 tint_symbol_1) {
   frag_main_inner(tint_symbol_3);
   return;
 }
-in float col1;
-in float col2;
+layout (location = 1) in float col1;
+layout (location = 2) in float col2;
 void main() {
   tint_symbol_2 inputs;
   inputs.col1 = col1;
