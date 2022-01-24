@@ -77,7 +77,7 @@ func run(pathA, pathB string) error {
 		return err
 	}
 
-	compare(benchA, benchB, fileName(pathA), fileName(pathB))
+	compare(benchA.Benchmarks, benchB.Benchmarks, fileName(pathA), fileName(pathB))
 
 	return nil
 }
@@ -87,16 +87,16 @@ func fileName(path string) string {
 	return name
 }
 
-func compare(benchA, benchB bench.Benchmark, nameA, nameB string) {
+func compare(benchmarksA, benchmarksB []bench.Benchmark, nameA, nameB string) {
 	type times struct {
 		a time.Duration
 		b time.Duration
 	}
 	byName := map[string]times{}
-	for _, test := range benchA.Tests {
+	for _, test := range benchmarksA {
 		byName[test.Name] = times{a: test.Duration}
 	}
-	for _, test := range benchB.Tests {
+	for _, test := range benchmarksB {
 		t := byName[test.Name]
 		t.b = test.Duration
 		byName[test.Name] = t
