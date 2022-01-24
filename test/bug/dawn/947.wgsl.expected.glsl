@@ -105,7 +105,7 @@ tint_symbol_6 fs_main(tint_symbol_5 tint_symbol_4) {
   wrapper_result_1.value = inner_result_1;
   return wrapper_result_1;
 }
-in vec2 texcoord;
+layout (location = 0) in vec2 texcoord;
 out vec4 value;
 void main() {
   tint_symbol_5 inputs;

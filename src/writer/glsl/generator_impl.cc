@@ -1957,9 +1957,15 @@ bool GeneratorImpl::EmitEntryPointFunction(const ast::Function* func) {
     auto* sem = builder_.Sem().Get(var);
     auto* str = sem->Type()->As<sem::Struct>();
     for (auto* member : str->Members()) {
-      if (ast::HasDecoration<ast::BuiltinDecoration>(
-              member->Declaration()->decorations)) {
+      auto decorations = member->Declaration()->decorations;
+      if (ast::HasDecoration<ast::BuiltinDecoration>(decorations)) {
         continue;
+      }
+      for (auto* deco : decorations) {
+        if (auto* location = deco->As<ast::LocationDecoration>()) {
+          out << "layout (location = " << std::to_string(location->value)
+              << ") ";
+        }
       }
       if (!EmitTypeAndName(
               out, member->Type(), ast::StorageClass::kInput,
@@ -1975,9 +1981,15 @@ bool GeneratorImpl::EmitEntryPointFunction(const ast::Function* func) {
   auto* return_type = func_sem->ReturnType()->As<sem::Struct>();
   if (return_type) {
     for (auto* member : return_type->Members()) {
-      if (ast::HasDecoration<ast::BuiltinDecoration>(
-              member->Declaration()->decorations)) {
+      auto decorations = member->Declaration()->decorations;
+      if (ast::HasDecoration<ast::BuiltinDecoration>(decorations)) {
         continue;
+      }
+      for (auto* deco : decorations) {
+        if (auto* location = deco->As<ast::LocationDecoration>()) {
+          out << "layout (location = " << std::to_string(location->value)
+              << ") ";
+        }
       }
       if (!EmitTypeAndName(
               out, member->Type(), ast::StorageClass::kOutput,

@@ -99,10 +99,10 @@ tint_symbol_3 frag_main(tint_symbol_2 tint_symbol_1) {
   wrapper_result_1.value = inner_result_1;
   return wrapper_result_1;
 }
-in int i;
-in uint u;
-in ivec4 vi;
-in uvec4 vu;
+layout (location = 0) in int i;
+layout (location = 1) in uint u;
+layout (location = 2) in ivec4 vi;
+layout (location = 3) in uvec4 vu;
 out int value;
 void main() {
   tint_symbol_2 inputs;

@@ -124,17 +124,17 @@ tint_symbol_4 vertexMain(tint_symbol_3 tint_symbol_2) {
   wrapper_result.bitangent = inner_result.bitangent;
   return wrapper_result;
 }
-in vec4 position;
-in vec3 normal;
-in vec4 tangent;
-in vec2 texcoord;
-in uvec4 joints;
-in vec4 weights;
-in vec4 instance0;
-in vec4 instance1;
-in vec4 instance2;
-in vec4 instance3;
-in vec4 instanceColor;
+layout (location = 0) in vec4 position;
+layout (location = 1) in vec3 normal;
+layout (location = 2) in vec4 tangent;
+layout (location = 3) in vec2 texcoord;
+layout (location = 6) in uvec4 joints;
+layout (location = 7) in vec4 weights;
+layout (location = 8) in vec4 instance0;
+layout (location = 9) in vec4 instance1;
+layout (location = 10) in vec4 instance2;
+layout (location = 11) in vec4 instance3;
+layout (location = 12) in vec4 instanceColor;
 out vec3 worldPos;
 out vec3 view;
 out vec2 texcoord;
