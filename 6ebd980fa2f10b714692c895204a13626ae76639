@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48cba36a_4fd0badd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-24T17:18:07Z",
+      "side": 1,
+      "message": "Adding David as there was a little bit of spirv-reader work to add this attribute automatically in places where it wasn\u0027t before.",
+      "revId": "6ebd980fa2f10b714692c895204a13626ae76639",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
