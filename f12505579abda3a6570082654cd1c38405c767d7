@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5023d302_d7be2a5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-25T14:42:22Z",
+      "side": 1,
+      "message": "Feel free to modify the CL description in gerrit so that you get the Uploader credit.",
+      "revId": "f12505579abda3a6570082654cd1c38405c767d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
