@@ -16,6 +16,24 @@
       "message": "Calm down permon!",
       "revId": "f2acb704c46d0d89d315ad82cdbf1000a96db4b1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2948c7dd_ea0a8b7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-25T19:46:49Z",
+      "side": 1,
+      "message": ":D",
+      "parentUuid": "01494490_90626ff3",
+      "revId": "f2acb704c46d0d89d315ad82cdbf1000a96db4b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
