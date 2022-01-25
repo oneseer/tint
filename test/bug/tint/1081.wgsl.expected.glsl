@@ -13,6 +13,7 @@ int f(int x) {
 struct tint_symbol_2 {
   ivec3 x;
 };
+
 struct tint_symbol_3 {
   int value;
 };
@@ -36,6 +37,7 @@ tint_symbol_3 tint_symbol(tint_symbol_2 tint_symbol_1) {
 }
 layout(location = 1) in ivec3 x;
 layout(location = 2) out int value;
+
 void main() {
   tint_symbol_2 inputs;
   inputs.x = x;
@@ -44,10 +46,9 @@ void main() {
   value = outputs.value;
 }
 
-
 Error parsing GLSL shader:
-ERROR: 0:35: 'int' : must be qualified as flat in
-ERROR: 0:35: '' : compilation terminated 
+ERROR: 0:36: 'int' : must be qualified as flat in
+ERROR: 0:36: '' : compilation terminated 
 ERROR: 2 compilation errors.  No code generated.
 
 

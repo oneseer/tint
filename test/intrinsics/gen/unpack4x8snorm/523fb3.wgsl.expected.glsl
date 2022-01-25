@@ -29,13 +29,14 @@ tint_symbol vertex_main() {
   wrapper_result.value = inner_result;
   return wrapper_result;
 }
+
+
 void main() {
   tint_symbol outputs;
   outputs = vertex_main();
   gl_Position = outputs.value;
   gl_Position.y = -gl_Position.y;
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:6: 'int4' : undeclared identifier 
@@ -66,10 +67,10 @@ void fragment_main() {
   unpack4x8snorm_523fb3();
   return;
 }
+
 void main() {
   fragment_main();
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:6: 'int4' : undeclared identifier 
@@ -101,10 +102,10 @@ void compute_main() {
   unpack4x8snorm_523fb3();
   return;
 }
+
 void main() {
   compute_main();
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:6: 'int4' : undeclared identifier 

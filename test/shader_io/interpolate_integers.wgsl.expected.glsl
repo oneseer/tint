@@ -10,6 +10,7 @@ struct Interface {
   uvec4 vu;
   vec4 pos;
 };
+
 struct tint_symbol {
   int i;
   uint u;
@@ -30,6 +31,7 @@ struct tint_symbol_2 {
   uvec4 vu;
   vec4 pos;
 };
+
 struct tint_symbol_3 {
   int value;
 };
@@ -48,6 +50,8 @@ layout(location = 0) out int i;
 layout(location = 1) out uint u;
 layout(location = 2) out ivec4 vi;
 layout(location = 3) out uvec4 vu;
+
+
 void main() {
   tint_symbol outputs;
   outputs = vert_main();
@@ -59,7 +63,6 @@ void main() {
   gl_Position.y = -gl_Position.y;
 }
 
-
 #version 310 es
 precision mediump float;
 
@@ -70,6 +73,7 @@ struct Interface {
   uvec4 vu;
   vec4 pos;
 };
+
 struct tint_symbol {
   int i;
   uint u;
@@ -77,6 +81,7 @@ struct tint_symbol {
   uvec4 vu;
   vec4 pos;
 };
+
 struct tint_symbol_2 {
   int i;
   uint u;
@@ -84,6 +89,7 @@ struct tint_symbol_2 {
   uvec4 vu;
   vec4 pos;
 };
+
 struct tint_symbol_3 {
   int value;
 };
@@ -103,7 +109,9 @@ layout(location = 0) in int i;
 layout(location = 1) in uint u;
 layout(location = 2) in ivec4 vi;
 layout(location = 3) in uvec4 vu;
+
 layout(location = 0) out int value;
+
 void main() {
   tint_symbol_2 inputs;
   inputs.i = i;
@@ -116,10 +124,9 @@ void main() {
   value = outputs.value;
 }
 
-
 Error parsing GLSL shader:
-ERROR: 0:40: 'int' : must be qualified as flat in
-ERROR: 0:40: '' : compilation terminated 
+ERROR: 0:43: 'int' : must be qualified as flat in
+ERROR: 0:43: '' : compilation terminated 
 ERROR: 2 compilation errors.  No code generated.
 
 

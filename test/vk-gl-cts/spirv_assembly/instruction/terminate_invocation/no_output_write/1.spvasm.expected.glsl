@@ -6,7 +6,6 @@ precision mediump float;
 vec4 x_2 = vec4(0.0f, 0.0f, 0.0f, 0.0f);
 int x_3 = 0;
 int x_4 = 0;
-
 void main_1() {
   vec4 x_16 = x_2;
   if (((((int(x_16.x) & 1) + (int(x_16.y) & 1)) + x_3) == int(x_16.z))) {
@@ -18,10 +17,12 @@ void main_1() {
 struct main_out {
   int x_4_1;
 };
+
 struct tint_symbol_2 {
   int x_3_param;
   vec4 x_2_param;
 };
+
 struct tint_symbol_3 {
   int x_4_1;
 };
@@ -41,7 +42,9 @@ tint_symbol_3 tint_symbol(tint_symbol_2 tint_symbol_1) {
   return wrapper_result;
 }
 layout(location = 0) in int x_3_param;
+
 layout(location = 0) out int x_4_1;
+
 void main() {
   tint_symbol_2 inputs;
   inputs.x_3_param = x_3_param;
@@ -51,10 +54,9 @@ void main() {
   x_4_1 = outputs.x_4_1;
 }
 
-
 Error parsing GLSL shader:
-ERROR: 0:41: 'int' : must be qualified as flat in
-ERROR: 0:41: '' : compilation terminated 
+ERROR: 0:42: 'int' : must be qualified as flat in
+ERROR: 0:42: '' : compilation terminated 
 ERROR: 2 compilation errors.  No code generated.
 
 

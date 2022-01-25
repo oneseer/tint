@@ -2,7 +2,6 @@
 precision mediump float;
 
 layout(rgba16f) uniform highp writeonly image3D arg_0_1;
-
 void textureStore_c5af1e() {
   imageStore(arg_0_1, ivec3(0, 0, 0), vec4(0.0f, 0.0f, 0.0f, 0.0f));
 }
@@ -22,6 +21,8 @@ tint_symbol vertex_main() {
   wrapper_result.value = inner_result;
   return wrapper_result;
 }
+
+
 void main() {
   tint_symbol outputs;
   outputs = vertex_main();
@@ -29,12 +30,10 @@ void main() {
   gl_Position.y = -gl_Position.y;
 }
 
-
 #version 310 es
 precision mediump float;
 
 layout(rgba16f) uniform highp writeonly image3D arg_0_1;
-
 void textureStore_c5af1e() {
   imageStore(arg_0_1, ivec3(0, 0, 0), vec4(0.0f, 0.0f, 0.0f, 0.0f));
 }
@@ -47,16 +46,15 @@ void fragment_main() {
   textureStore_c5af1e();
   return;
 }
+
 void main() {
   fragment_main();
 }
-
 
 #version 310 es
 precision mediump float;
 
 layout(rgba16f) uniform highp writeonly image3D arg_0_1;
-
 void textureStore_c5af1e() {
   imageStore(arg_0_1, ivec3(0, 0, 0), vec4(0.0f, 0.0f, 0.0f, 0.0f));
 }
@@ -70,8 +68,8 @@ void compute_main() {
   textureStore_c5af1e();
   return;
 }
+
 void main() {
   compute_main();
 }
-
 

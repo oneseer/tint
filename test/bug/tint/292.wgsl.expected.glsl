@@ -17,11 +17,12 @@ tint_symbol_1 tint_symbol() {
   wrapper_result.value = inner_result;
   return wrapper_result;
 }
+
+
 void main() {
   tint_symbol_1 outputs;
   outputs = tint_symbol();
   gl_Position = outputs.value;
   gl_Position.y = -gl_Position.y;
 }
-
 

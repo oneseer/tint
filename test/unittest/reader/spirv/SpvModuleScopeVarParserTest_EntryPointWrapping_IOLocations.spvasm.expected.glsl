@@ -7,7 +7,6 @@ uint x_1 = 0u;
 uint x_2 = 0u;
 uint x_3 = 0u;
 uint x_4 = 0u;
-
 void main_1() {
   return;
 }
@@ -16,10 +15,12 @@ struct main_out {
   uint x_2_1;
   uint x_4_1;
 };
+
 struct tint_symbol_2 {
   uint x_1_param;
   uint x_3_param;
 };
+
 struct tint_symbol_3 {
   uint x_2_1;
   uint x_4_1;
@@ -44,6 +45,7 @@ layout(location = 0) in uint x_1_param;
 layout(location = 30) in uint x_3_param;
 layout(location = 0) out uint x_2_1;
 layout(location = 6) out uint x_4_1;
+
 void main() {
   tint_symbol_2 inputs;
   inputs.x_1_param = x_1_param;
@@ -54,10 +56,9 @@ void main() {
   x_4_1 = outputs.x_4_1;
 }
 
-
 Error parsing GLSL shader:
-ERROR: 0:41: 'uint' : must be qualified as flat in
-ERROR: 0:41: '' : compilation terminated 
+ERROR: 0:42: 'uint' : must be qualified as flat in
+ERROR: 0:42: '' : compilation terminated 
 ERROR: 2 compilation errors.  No code generated.
 
 

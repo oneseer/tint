@@ -2,7 +2,6 @@
 precision mediump float;
 
 layout(rgba16f) uniform highp writeonly image3D arg_0_1;
-
 void textureDimensions_0c4772() {
   ivec3 res = imageSize(arg_0_1);
 }
@@ -22,6 +21,8 @@ tint_symbol vertex_main() {
   wrapper_result.value = inner_result;
   return wrapper_result;
 }
+
+
 void main() {
   tint_symbol outputs;
   outputs = vertex_main();
@@ -29,12 +30,10 @@ void main() {
   gl_Position.y = -gl_Position.y;
 }
 
-
 #version 310 es
 precision mediump float;
 
 layout(rgba16f) uniform highp writeonly image3D arg_0_1;
-
 void textureDimensions_0c4772() {
   ivec3 res = imageSize(arg_0_1);
 }
@@ -47,16 +46,15 @@ void fragment_main() {
   textureDimensions_0c4772();
   return;
 }
+
 void main() {
   fragment_main();
 }
-
 
 #version 310 es
 precision mediump float;
 
 layout(rgba16f) uniform highp writeonly image3D arg_0_1;
-
 void textureDimensions_0c4772() {
   ivec3 res = imageSize(arg_0_1);
 }
@@ -70,8 +68,8 @@ void compute_main() {
   textureDimensions_0c4772();
   return;
 }
+
 void main() {
   compute_main();
 }
-
 

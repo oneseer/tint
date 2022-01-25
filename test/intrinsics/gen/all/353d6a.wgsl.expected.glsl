@@ -22,13 +22,14 @@ tint_symbol vertex_main() {
   wrapper_result.value = inner_result;
   return wrapper_result;
 }
+
+
 void main() {
   tint_symbol outputs;
   outputs = vertex_main();
   gl_Position = outputs.value;
   gl_Position.y = -gl_Position.y;
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:5: 'all' : no matching overloaded function found 
@@ -53,10 +54,10 @@ void fragment_main() {
   all_353d6a();
   return;
 }
+
 void main() {
   fragment_main();
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:5: 'all' : no matching overloaded function found 
@@ -82,10 +83,10 @@ void compute_main() {
   all_353d6a();
   return;
 }
+
 void main() {
   compute_main();
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:5: 'all' : no matching overloaded function found 

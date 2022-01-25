@@ -5,7 +5,6 @@ precision mediump float;
 
 uniform highp sampler2D arg_0_arg_1;
 
-
 void textureSampleCompareLevel_2ad2b1() {
   float res = texture(arg_0_arg_1, vec2(0.0f, 0.0f), 1.0f);
 }
@@ -25,6 +24,8 @@ tint_symbol vertex_main() {
   wrapper_result.value = inner_result;
   return wrapper_result;
 }
+
+
 void main() {
   tint_symbol outputs;
   outputs = vertex_main();
@@ -32,10 +33,9 @@ void main() {
   gl_Position.y = -gl_Position.y;
 }
 
-
 Error parsing GLSL shader:
-ERROR: 0:8: 'texture' : no matching overloaded function found 
-ERROR: 0:8: '' : compilation terminated 
+ERROR: 0:7: 'texture' : no matching overloaded function found 
+ERROR: 0:7: '' : compilation terminated 
 ERROR: 2 compilation errors.  No code generated.
 
 
@@ -44,7 +44,6 @@ ERROR: 2 compilation errors.  No code generated.
 precision mediump float;
 
 uniform highp sampler2D arg_0_arg_1;
-
 
 void textureSampleCompareLevel_2ad2b1() {
   float res = texture(arg_0_arg_1, vec2(0.0f, 0.0f), 1.0f);
@@ -58,14 +57,14 @@ void fragment_main() {
   textureSampleCompareLevel_2ad2b1();
   return;
 }
+
 void main() {
   fragment_main();
 }
 
-
 Error parsing GLSL shader:
-ERROR: 0:8: '=' :  cannot convert from ' global highp 4-component vector of float' to ' temp mediump float'
-ERROR: 0:8: '' : compilation terminated 
+ERROR: 0:7: '=' :  cannot convert from ' global highp 4-component vector of float' to ' temp mediump float'
+ERROR: 0:7: '' : compilation terminated 
 ERROR: 2 compilation errors.  No code generated.
 
 
@@ -74,7 +73,6 @@ ERROR: 2 compilation errors.  No code generated.
 precision mediump float;
 
 uniform highp sampler2D arg_0_arg_1;
-
 
 void textureSampleCompareLevel_2ad2b1() {
   float res = texture(arg_0_arg_1, vec2(0.0f, 0.0f), 1.0f);
@@ -89,14 +87,14 @@ void compute_main() {
   textureSampleCompareLevel_2ad2b1();
   return;
 }
+
 void main() {
   compute_main();
 }
 
-
 Error parsing GLSL shader:
-ERROR: 0:8: '=' :  cannot convert from ' global highp 4-component vector of float' to ' temp mediump float'
-ERROR: 0:8: '' : compilation terminated 
+ERROR: 0:7: '=' :  cannot convert from ' global highp 4-component vector of float' to ' temp mediump float'
+ERROR: 0:7: '' : compilation terminated 
 ERROR: 2 compilation errors.  No code generated.
 
 

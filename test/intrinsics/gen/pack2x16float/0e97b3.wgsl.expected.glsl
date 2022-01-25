@@ -28,13 +28,14 @@ tint_symbol vertex_main() {
   wrapper_result.value = inner_result;
   return wrapper_result;
 }
+
+
 void main() {
   tint_symbol outputs;
   outputs = vertex_main();
   gl_Position = outputs.value;
   gl_Position.y = -gl_Position.y;
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:5: 'uint2' : undeclared identifier 
@@ -64,10 +65,10 @@ void fragment_main() {
   pack2x16float_0e97b3();
   return;
 }
+
 void main() {
   fragment_main();
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:5: 'uint2' : undeclared identifier 
@@ -98,10 +99,10 @@ void compute_main() {
   pack2x16float_0e97b3();
   return;
 }
+
 void main() {
   compute_main();
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:5: 'uint2' : undeclared identifier 

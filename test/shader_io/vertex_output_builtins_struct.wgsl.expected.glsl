@@ -4,6 +4,7 @@ precision mediump float;
 struct VertexOutputs {
   vec4 position;
 };
+
 struct tint_symbol_1 {
   vec4 position;
 };
@@ -19,11 +20,12 @@ tint_symbol_1 tint_symbol() {
   wrapper_result.position = inner_result.position;
   return wrapper_result;
 }
+
+
 void main() {
   tint_symbol_1 outputs;
   outputs = tint_symbol();
   gl_Position = outputs.position;
   gl_Position.y = -gl_Position.y;
 }
-
 

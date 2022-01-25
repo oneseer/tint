@@ -2,7 +2,6 @@
 precision mediump float;
 
 vec4 tint_symbol = vec4(0.0f, 0.0f, 0.0f, 0.0f);
-
 void main_1() {
   tint_symbol = vec4(0.0f, 0.0f, 0.0f, 0.0f);
   return;
@@ -11,6 +10,7 @@ void main_1() {
 struct main_out {
   vec4 tint_symbol;
 };
+
 struct tint_symbol_2 {
   vec4 tint_symbol;
 };
@@ -27,11 +27,12 @@ tint_symbol_2 tint_symbol_1() {
   wrapper_result.tint_symbol = inner_result.tint_symbol;
   return wrapper_result;
 }
+
+
 void main() {
   tint_symbol_2 outputs;
   outputs = tint_symbol_1();
   gl_Position = outputs.tint_symbol;
   gl_Position.y = -gl_Position.y;
 }
-
 

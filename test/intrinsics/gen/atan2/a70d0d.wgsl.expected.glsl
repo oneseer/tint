@@ -20,13 +20,14 @@ tint_symbol vertex_main() {
   wrapper_result.value = inner_result;
   return wrapper_result;
 }
+
+
 void main() {
   tint_symbol outputs;
   outputs = vertex_main();
   gl_Position = outputs.value;
   gl_Position.y = -gl_Position.y;
 }
-
 
 #version 310 es
 precision mediump float;
@@ -43,10 +44,10 @@ void fragment_main() {
   atan2_a70d0d();
   return;
 }
+
 void main() {
   fragment_main();
 }
-
 
 #version 310 es
 precision mediump float;
@@ -64,8 +65,8 @@ void compute_main() {
   atan2_a70d0d();
   return;
 }
+
 void main() {
   compute_main();
 }
-
 

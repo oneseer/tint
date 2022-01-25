@@ -4,7 +4,6 @@ SKIP: FAILED
 precision mediump float;
 
 layout(rgba16f) uniform highp writeonly image1D arg_0_1;
-
 void textureDimensions_1e9e39() {
   int res = imageSize(arg_0_1);
 }
@@ -24,13 +23,14 @@ tint_symbol vertex_main() {
   wrapper_result.value = inner_result;
   return wrapper_result;
 }
+
+
 void main() {
   tint_symbol outputs;
   outputs = vertex_main();
   gl_Position = outputs.value;
   gl_Position.y = -gl_Position.y;
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:4: 'image1D' : Reserved word. 
@@ -44,7 +44,6 @@ ERROR: 2 compilation errors.  No code generated.
 precision mediump float;
 
 layout(rgba16f) uniform highp writeonly image1D arg_0_1;
-
 void textureDimensions_1e9e39() {
   int res = imageSize(arg_0_1);
 }
@@ -57,10 +56,10 @@ void fragment_main() {
   textureDimensions_1e9e39();
   return;
 }
+
 void main() {
   fragment_main();
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:4: 'image1D' : Reserved word. 
@@ -74,7 +73,6 @@ ERROR: 2 compilation errors.  No code generated.
 precision mediump float;
 
 layout(rgba16f) uniform highp writeonly image1D arg_0_1;
-
 void textureDimensions_1e9e39() {
   int res = imageSize(arg_0_1);
 }
@@ -88,10 +86,10 @@ void compute_main() {
   textureDimensions_1e9e39();
   return;
 }
+
 void main() {
   compute_main();
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:4: 'image1D' : Reserved word. 

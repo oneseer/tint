@@ -7,7 +7,6 @@ vec4 x_2 = vec4(0.0f, 0.0f, 0.0f, 0.0f);
 int x_3 = 0;
 int x_4 = 0;
 layout(r32i) uniform highp writeonly iimage2D x_5_1;
-
 void main_1() {
   x_4 = 1;
   vec4 x_23 = x_2;
@@ -22,10 +21,12 @@ void main_1() {
 struct main_out {
   int x_4_1;
 };
+
 struct tint_symbol_2 {
   int x_3_param;
   vec4 x_2_param;
 };
+
 struct tint_symbol_3 {
   int x_4_1;
 };
@@ -45,7 +46,9 @@ tint_symbol_3 tint_symbol(tint_symbol_2 tint_symbol_1) {
   return wrapper_result;
 }
 layout(location = 0) in int x_3_param;
+
 layout(location = 0) out int x_4_1;
+
 void main() {
   tint_symbol_2 inputs;
   inputs.x_3_param = x_3_param;
@@ -55,10 +58,9 @@ void main() {
   x_4_1 = outputs.x_4_1;
 }
 
-
 Error parsing GLSL shader:
-ERROR: 0:45: 'int' : must be qualified as flat in
-ERROR: 0:45: '' : compilation terminated 
+ERROR: 0:46: 'int' : must be qualified as flat in
+ERROR: 0:46: '' : compilation terminated 
 ERROR: 2 compilation errors.  No code generated.
 
 

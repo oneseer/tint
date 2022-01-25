@@ -4,7 +4,6 @@ SKIP: FAILED
 precision mediump float;
 
 layout(rg32f) uniform highp writeonly image3D arg_0_1;
-
 void textureStore_ee6acc() {
   imageStore(arg_0_1, ivec3(0, 0, 0), vec4(0.0f, 0.0f, 0.0f, 0.0f));
 }
@@ -24,13 +23,14 @@ tint_symbol vertex_main() {
   wrapper_result.value = inner_result;
   return wrapper_result;
 }
+
+
 void main() {
   tint_symbol outputs;
   outputs = vertex_main();
   gl_Position = outputs.value;
   gl_Position.y = -gl_Position.y;
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:4: 'image load-store format' : not supported with this profile: es
@@ -43,7 +43,6 @@ ERROR: 2 compilation errors.  No code generated.
 precision mediump float;
 
 layout(rg32f) uniform highp writeonly image3D arg_0_1;
-
 void textureStore_ee6acc() {
   imageStore(arg_0_1, ivec3(0, 0, 0), vec4(0.0f, 0.0f, 0.0f, 0.0f));
 }
@@ -56,10 +55,10 @@ void fragment_main() {
   textureStore_ee6acc();
   return;
 }
+
 void main() {
   fragment_main();
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:4: 'image load-store format' : not supported with this profile: es
@@ -72,7 +71,6 @@ ERROR: 2 compilation errors.  No code generated.
 precision mediump float;
 
 layout(rg32f) uniform highp writeonly image3D arg_0_1;
-
 void textureStore_ee6acc() {
   imageStore(arg_0_1, ivec3(0, 0, 0), vec4(0.0f, 0.0f, 0.0f, 0.0f));
 }
@@ -86,10 +84,10 @@ void compute_main() {
   textureStore_ee6acc();
   return;
 }
+
 void main() {
   compute_main();
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:4: 'image load-store format' : not supported with this profile: es

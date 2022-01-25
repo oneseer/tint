@@ -25,6 +25,7 @@ layout(location = 0) in int loc0;
 layout(location = 1) in uint loc1;
 layout(location = 2) in float loc2;
 layout(location = 3) in vec4 loc3;
+
 void main() {
   tint_symbol_2 inputs;
   inputs.loc0 = loc0;
@@ -33,7 +34,6 @@ void main() {
   inputs.loc3 = loc3;
   tint_symbol(inputs);
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:22: 'int' : must be qualified as flat in

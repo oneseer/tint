@@ -5,7 +5,6 @@ precision mediump float;
 
 uniform highp samplerCubeArray arg_0_arg_1;
 
-
 void textureSampleCompareLevel_4cf3a2() {
   float res = texture(arg_0_arg_1, vec4(0.0f, 0.0f, 0.0f, float(1)), 1.0f);
 }
@@ -25,13 +24,14 @@ tint_symbol vertex_main() {
   wrapper_result.value = inner_result;
   return wrapper_result;
 }
+
+
 void main() {
   tint_symbol outputs;
   outputs = vertex_main();
   gl_Position = outputs.value;
   gl_Position.y = -gl_Position.y;
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:4: 'samplerCubeArray' : Reserved word. 
@@ -44,7 +44,6 @@ ERROR: 2 compilation errors.  No code generated.
 precision mediump float;
 
 uniform highp samplerCubeArray arg_0_arg_1;
-
 
 void textureSampleCompareLevel_4cf3a2() {
   float res = texture(arg_0_arg_1, vec4(0.0f, 0.0f, 0.0f, float(1)), 1.0f);
@@ -58,10 +57,10 @@ void fragment_main() {
   textureSampleCompareLevel_4cf3a2();
   return;
 }
+
 void main() {
   fragment_main();
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:4: 'samplerCubeArray' : Reserved word. 
@@ -74,7 +73,6 @@ ERROR: 2 compilation errors.  No code generated.
 precision mediump float;
 
 uniform highp samplerCubeArray arg_0_arg_1;
-
 
 void textureSampleCompareLevel_4cf3a2() {
   float res = texture(arg_0_arg_1, vec4(0.0f, 0.0f, 0.0f, float(1)), 1.0f);
@@ -89,10 +87,10 @@ void compute_main() {
   textureSampleCompareLevel_4cf3a2();
   return;
 }
+
 void main() {
   compute_main();
 }
-
 
 Error parsing GLSL shader:
 ERROR: 0:4: 'samplerCubeArray' : Reserved word. 

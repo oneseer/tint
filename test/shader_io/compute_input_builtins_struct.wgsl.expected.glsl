@@ -10,6 +10,7 @@ struct ComputeInputs {
   uvec3 workgroup_id;
   uvec3 num_workgroups;
 };
+
 struct tint_symbol_2 {
   uvec3 local_invocation_id;
   uint local_invocation_index;
@@ -28,6 +29,12 @@ void tint_symbol(tint_symbol_2 tint_symbol_1) {
   tint_symbol_inner(tint_symbol_3);
   return;
 }
+
+
+
+
+
+
 void main() {
   tint_symbol_2 inputs;
   inputs.local_invocation_id = gl_LocalInvocationID;
@@ -38,11 +45,10 @@ void main() {
   tint_symbol(inputs);
 }
 
-
 Error parsing GLSL shader:
-ERROR: 0:35: 'constructor' : not enough data provided for construction 
-ERROR: 0:35: 'assign' :  cannot convert from ' const float' to ' global highp 3-component vector of uint'
-ERROR: 0:35: '' : compilation terminated 
+ERROR: 0:42: 'constructor' : not enough data provided for construction 
+ERROR: 0:42: 'assign' :  cannot convert from ' const float' to ' global highp 3-component vector of uint'
+ERROR: 0:42: '' : compilation terminated 
 ERROR: 3 compilation errors.  No code generated.
 
 
