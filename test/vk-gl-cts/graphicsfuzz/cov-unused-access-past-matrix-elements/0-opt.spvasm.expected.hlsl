@@ -128,5 +128,3 @@ tint_symbol main() {
   wrapper_result.x_GLF_color_1 = inner_result.x_GLF_color_1;
   return wrapper_result;
 }
-C:\src\tint\test\Shader@0x00000111C3C21900(84,24-29): error X3504: array index out of bounds
-

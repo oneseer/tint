@@ -1,6 +1,6 @@
 SKIP: FAILED
 
-vk-gl-cts/graphicsfuzz/call-if-while-switch/0-opt.wgsl:52:5 warning: code is unreachable
+vk-gl-cts/graphicsfuzz/call-if-while-switch/0-opt.wgsl:51:5 warning: code is unreachable
     x_41_phi = 0;
     ^^^^^^^^
 
@@ -121,5 +121,3 @@ tint_symbol main() {
   wrapper_result.x_GLF_color_1 = inner_result.x_GLF_color_1;
   return wrapper_result;
 }
-C:\src\tint\test\Shader@0x0000025D82F36130(45,11-19): error X3708: continue cannot be used in a switch
-

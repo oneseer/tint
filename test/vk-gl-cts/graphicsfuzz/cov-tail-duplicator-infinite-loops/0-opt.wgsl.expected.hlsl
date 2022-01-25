@@ -1,5 +1,13 @@
 SKIP: FAILED
 
+vk-gl-cts/graphicsfuzz/cov-tail-duplicator-infinite-loops/0-opt.wgsl:1:13 warning: use of deprecated language feature: the @stride attribute is deprecated; use a larger type if necessary
+type Arr = @stride(16) array<f32, 2>;
+            ^^^^^^
+
+vk-gl-cts/graphicsfuzz/cov-tail-duplicator-infinite-loops/0-opt.wgsl:11:15 warning: use of deprecated language feature: the @stride attribute is deprecated; use a larger type if necessary
+type Arr_1 = @stride(16) array<i32, 2>;
+              ^^^^^^
+
 static float4 x_GLF_color = float4(0.0f, 0.0f, 0.0f, 0.0f);
 cbuffer cbuffer_x_5 : register(b1, space0) {
   uint4 x_5[2];
@@ -93,9 +101,3 @@ tint_symbol main() {
   wrapper_result.x_GLF_color_1 = inner_result.x_GLF_color_1;
   return wrapper_result;
 }
-error: validation errors
-C:\src\temp\usgc.0:88: error: Loop must have break.
-Validation failed.
-
-
-

@@ -98,9 +98,3 @@ tint_symbol main() {
   wrapper_result.x_GLF_color_1 = inner_result.x_GLF_color_1;
   return wrapper_result;
 }
-error: validation errors
-C:\src\temp\umdw.0:93: error: Loop must have break.
-Validation failed.
-
-
-

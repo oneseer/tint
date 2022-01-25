@@ -9,8 +9,3 @@ static const int o = WGSL_SPEC_CONSTANT_0;
 void main() {
   return;
 }
-/tmp/tint_kYjxDo:2:2: error: spec constant required for constant id 0
-#error spec constant required for constant id 0
- ^
-
-
