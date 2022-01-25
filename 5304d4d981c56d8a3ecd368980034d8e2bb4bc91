@@ -22,6 +22,30 @@
       },
       "revId": "5304d4d981c56d8a3ecd368980034d8e2bb4bc91",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe178eb2_d02341a7",
+        "filename": "src/writer/glsl/generator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-25T18:34:44Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "f348e7d0_ac45714f",
+      "range": {
+        "startLine": 422,
+        "startChar": 14,
+        "endLine": 422,
+        "endChar": 40
+      },
+      "revId": "5304d4d981c56d8a3ecd368980034d8e2bb4bc91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
