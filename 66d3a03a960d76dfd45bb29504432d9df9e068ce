@@ -33,6 +33,24 @@
       "message": "Kokoro is unhappy with a bunch of e2e tests",
       "revId": "66d3a03a960d76dfd45bb29504432d9df9e068ce",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1defd07_16a56a96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-25T16:44:53Z",
+      "side": 1,
+      "message": "Should be fixed now.",
+      "parentUuid": "54587e7d_1be44b30",
+      "revId": "66d3a03a960d76dfd45bb29504432d9df9e068ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
