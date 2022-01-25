@@ -16,6 +16,46 @@
       "message": "Ben: PTAL. Thanks!",
       "revId": "10b918b8479edcafa6adb7293370fd063e8c1cc2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5000b9_58bca329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-25T20:50:44Z",
+      "side": 1,
+      "message": "+2, but this code isn\u0027t very idiomatic.",
+      "revId": "10b918b8479edcafa6adb7293370fd063e8c1cc2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5249d36b_9b69a46b",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-25T20:50:44Z",
+      "side": 1,
+      "message": "We shouldn\u0027t be using std::endl here, but instead be using:\n\n  line() \u003c\u003c \"blah\";\n  \nor:\n\n  {\n     auto out \u003d line();\n     out \u003c\u003c \"multi \";\n     out \u003c\u003c \"statements \";\n     out \u003c\u003c \"but same line\";\n  } // line is completed when \u0027out\u0027 is destructed\n\nScopedIndent (or increment_indent() / decrement_indent()) take care of indenting, so you don\u0027t have to prefix all the lines with \"  \".",
+      "range": {
+        "startLine": 2097,
+        "startChar": 11,
+        "endLine": 2097,
+        "endChar": 21
+      },
+      "revId": "10b918b8479edcafa6adb7293370fd063e8c1cc2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
