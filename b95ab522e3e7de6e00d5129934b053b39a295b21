@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd4f048_13e6f9cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-01-26T18:07:48Z",
+      "side": 1,
+      "message": "This looks reasonable to me, but I am not familiar enough with Go and the rest of this to be comfortable giving it a +2. I would like Anontio to take a look also.",
+      "revId": "b95ab522e3e7de6e00d5129934b053b39a295b21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
