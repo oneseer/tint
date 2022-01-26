@@ -17,7 +17,13 @@
 namespace tint {
 namespace {
 
+struct InternalCompilerErrorFileChain {
+  Source::File file;
+  InternalCompilerErrorFileChain* next = nullptr;
+};
+
 InternalCompilerErrorReporter* ice_reporter = nullptr;
+InternalCompilerErrorFileChain* ice_files = nullptr;
 
 }  // namespace
 
@@ -32,7 +38,8 @@ InternalCompilerError::InternalCompilerError(const char* file,
     : file_(file), line_(line), system_(system), diagnostics_(diagnostics) {}
 
 InternalCompilerError::~InternalCompilerError() {
-  Source source{Source::Range{Source::Location{line_}}, file_};
+  ice_files = new InternalCompilerErrorFileChain{{file_, ""}, ice_files};
+  Source source{Source::Range{{line_}}, &ice_files->file};
   diagnostics_.add_ice(system_, msg_.str(), source);
 
   if (ice_reporter) {
