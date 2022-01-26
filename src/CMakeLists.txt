@@ -686,6 +686,7 @@ if(TINT_BUILD_TESTS)
     clone_context_test.cc
     debug_test.cc
     demangler_test.cc
+    diagnostic/diagnostic_test.cc
     diagnostic/formatter_test.cc
     diagnostic/printer_test.cc
     intrinsic_table_test.cc
