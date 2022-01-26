@@ -771,7 +771,7 @@ Token Lexer::try_ident() {
     return t;
   }
 
-  return {Token::Type::kIdentifier, source, std::string(str)};
+  return {Token::Type::kIdentifier, source, str};
 }
 
 Token Lexer::try_punctuation() {
