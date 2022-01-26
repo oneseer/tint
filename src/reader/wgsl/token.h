@@ -274,7 +274,7 @@ class Token {
   /// @param type the Token::Type of the token
   /// @param source the source of the token
   /// @param val the source string for the token
-  Token(Type type, const Source& source, const std::string& val);
+  Token(Type type, const Source& source, const std::string_view& val);
   /// Create a unsigned integer Token
   /// @param source the source of the token
   /// @param val the source unsigned for the token
@@ -379,7 +379,7 @@ class Token {
   /// The source where the token appeared
   Source source_;
   /// The string represented by the token
-  std::string val_str_;
+  std::string_view val_str_;
   /// The signed integer represented by the token
   int32_t val_int_ = 0;
   /// The unsigned integer represented by the token

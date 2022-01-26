@@ -254,7 +254,7 @@ std::string_view Token::TypeToName(Type type) {
 
 Token::Token() : type_(Type::kUninitialized) {}
 
-Token::Token(Type type, const Source& source, const std::string& val)
+Token::Token(Type type, const Source& source, const std::string_view& val)
     : type_(type), source_(source), val_str_(val) {}
 
 Token::Token(const Source& source, uint32_t val)
@@ -266,7 +266,7 @@ Token::Token(const Source& source, int32_t val)
 Token::Token(const Source& source, float val)
     : type_(Type::kFloatLiteral), source_(source), val_float_(val) {}
 
-Token::Token(Type type, const Source& source) : Token(type, source, "") {}
+Token::Token(Type type, const Source& source) : Token(type, source, {}) {}
 
 Token::Token(Token&&) = default;
 
@@ -286,7 +286,7 @@ std::string Token::to_str() const {
   if (type_ == Type::kUintLiteral) {
     return std::to_string(val_uint_);
   }
-  return val_str_;
+  return std::string(val_str_);
 }
 
 float Token::to_f32() const {
