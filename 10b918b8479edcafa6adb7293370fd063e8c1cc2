@@ -80,6 +80,30 @@
       },
       "revId": "10b918b8479edcafa6adb7293370fd063e8c1cc2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f6728e_0665e917",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-26T14:39:58Z",
+      "side": 1,
+      "message": "Actually the cleanup patch is getting pretty large. I think I\u0027ll land this first, then the cleanup.",
+      "parentUuid": "bf1603db_ee75cbd6",
+      "range": {
+        "startLine": 2097,
+        "startChar": 11,
+        "endLine": 2097,
+        "endChar": 21
+      },
+      "revId": "10b918b8479edcafa6adb7293370fd063e8c1cc2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
