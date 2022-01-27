@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b2070b_3be51109",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-01-27T14:56:00Z",
+      "side": 1,
+      "message": "nit: we should consider renaming this module",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "1da504457ff856b805734802dd64af7466a6fe0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81bd129a_fb1e7d25",
+        "filename": "src/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-01-27T14:56:00Z",
+      "side": 1,
+      "message": "Are we? Doesn\u0027t the own_file() call just below make sure it will be deleted?",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "1da504457ff856b805734802dd64af7466a6fe0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c345aef_e9358014",
+        "filename": "src/diagnostic/diagnostic.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-01-27T14:56:00Z",
+      "side": 1,
+      "message": "If you make this `std::unique_ptr\u003cconst Source::File\u003e`, You should be able to keep the default dtor, move assignment and move copy ctor. You\u0027ll have to implement copy ctor and copy assignment similar to as you\u0027ve done below.\n\nHaving said that, this change makes a lot of sense overall, but the few places where you have to mess with ownership and implementing custom copy is making me think that the right solution is to store `std::shared_ptr\u003cconst Source::File\u003e`. This is what we want - shared ownership of File. No custom copying necessary.",
+      "range": {
+        "startLine": 232,
+        "startChar": 14,
+        "endLine": 232,
+        "endChar": 33
+      },
+      "revId": "1da504457ff856b805734802dd64af7466a6fe0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
