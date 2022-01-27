@@ -140,6 +140,30 @@
       },
       "revId": "1da504457ff856b805734802dd64af7466a6fe0d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a167071_a3f22dfd",
+        "filename": "src/diagnostic/diagnostic.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-27T16:37:56Z",
+      "side": 1,
+      "message": "Switched to `unique_ptr` after our long decision.\n\nTo document my side of the discussion:\n* `Source::File` ownership is a bit of a mess, but for better or worse, we\u0027ve settled on raw pointers for files. They\u0027re as cheap as you\u0027re going to get for this _very_ hot code.\n* The need for the `own_file()` smell is purely around ICEs, where we\u0027re generating a synthetic `Source::File` that points to a .cpp file. As chromium rules forbid static non-trivial constructors / destructors, we can\u0027t cache these files anywhere, so something has to delete them, unless we leak memory (which is an option for an ICE).\n* Ideally, we\u0027d have a `Tint` object that the client API constructs, which exposes all the public API of the library. With that, we\u0027d have somewhere to put these allocations, along with some one-time initialization costs (for example, we could init `IntrinsicTable` once). This is on my ever-growing TODO list.",
+      "parentUuid": "b1bfa0ba_a026c470",
+      "range": {
+        "startLine": 232,
+        "startChar": 14,
+        "endLine": 232,
+        "endChar": 33
+      },
+      "revId": "1da504457ff856b805734802dd64af7466a6fe0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
