@@ -20,8 +20,3 @@ void tint_symbol() {
   s1.m1[uniforms.i][uniforms.i] = 1.0f;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

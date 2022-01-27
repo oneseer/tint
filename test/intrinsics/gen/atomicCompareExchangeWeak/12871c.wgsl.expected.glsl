@@ -24,11 +24,6 @@ void fragment_main() {
   atomicCompareExchangeWeak_12871c();
   return;
 }
-
-void main() {
-  fragment_main();
-}
-
 #version 310 es
 precision mediump float;
 
@@ -56,8 +51,3 @@ void compute_main() {
   atomicCompareExchangeWeak_12871c();
   return;
 }
-
-void main() {
-  compute_main();
-}
-

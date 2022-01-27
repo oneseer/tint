@@ -23,11 +23,6 @@ void tint_symbol() {
   float whole = res.whole;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-
 Error parsing GLSL shader:
 ERROR: 0:12: '{ } style initializers' : not supported with this profile: es
 ERROR: 0:12: '' : compilation terminated 

@@ -12,11 +12,6 @@ void main1() {
   uses_a();
   return;
 }
-
-void main() {
-  main1();
-}
-
 #version 310 es
 precision mediump float;
 
@@ -31,11 +26,6 @@ void main2() {
   uses_b();
   return;
 }
-
-void main() {
-  main2();
-}
-
 #version 310 es
 precision mediump float;
 
@@ -70,11 +60,6 @@ void main3() {
   no_uses();
   return;
 }
-
-void main() {
-  main3();
-}
-
 #version 310 es
 precision mediump float;
 
@@ -86,8 +71,3 @@ void main4() {
   no_uses();
   return;
 }
-
-void main() {
-  main4();
-}
-

@@ -14,11 +14,6 @@ void tint_symbol() {
   uint l1 = tint_symbol_3;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-
 Error parsing GLSL shader:
 ERROR: 0:10: 'GetDimensions' : no such field in structure 
 ERROR: 0:10: '' : compilation terminated 

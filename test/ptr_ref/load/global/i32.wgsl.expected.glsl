@@ -7,8 +7,3 @@ void tint_symbol() {
   int use = (I + 1);
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

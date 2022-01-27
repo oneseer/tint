@@ -16,11 +16,6 @@ void fragment_main() {
   atomicStore_cdc29e();
   return;
 }
-
-void main() {
-  fragment_main();
-}
-
 #version 310 es
 precision mediump float;
 
@@ -40,8 +35,3 @@ void compute_main() {
   atomicStore_cdc29e();
   return;
 }
-
-void main() {
-  compute_main();
-}
-

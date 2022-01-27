@@ -31,11 +31,6 @@ void tint_symbol() {
   main_1();
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-
 Error parsing GLSL shader:
 ERROR: 0:24: '=' :  cannot convert from ' global highp 4-component vector of float' to ' temp mediump float'
 ERROR: 0:24: '' : compilation terminated 

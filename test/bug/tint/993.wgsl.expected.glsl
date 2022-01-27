@@ -32,8 +32,3 @@ void tint_symbol() {
   result.value = uint(runTest());
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

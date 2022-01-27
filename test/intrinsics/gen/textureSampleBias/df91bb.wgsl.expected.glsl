@@ -11,8 +11,3 @@ void fragment_main() {
   textureSampleBias_df91bb();
   return;
 }
-
-void main() {
-  fragment_main();
-}
-

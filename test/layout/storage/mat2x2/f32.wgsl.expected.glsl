@@ -14,8 +14,3 @@ void f() {
   ssbo.m = v;
   return;
 }
-
-void main() {
-  f();
-}
-

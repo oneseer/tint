@@ -25,8 +25,3 @@ void tint_symbol() {
   particle.position[sim.i] = particle.position[sim.i];
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

@@ -62,8 +62,3 @@ void tint_symbol() {
   T aosoa_nonempty_with_expr[2] = T[2](tint_symbol_19, aosoa_nonempty[1]);
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

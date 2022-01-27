@@ -22,8 +22,3 @@ void tint_symbol() {
   s.i;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

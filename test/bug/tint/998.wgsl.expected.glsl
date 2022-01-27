@@ -23,8 +23,3 @@ void tint_symbol() {
   s.data[constants.zero] = 0u;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

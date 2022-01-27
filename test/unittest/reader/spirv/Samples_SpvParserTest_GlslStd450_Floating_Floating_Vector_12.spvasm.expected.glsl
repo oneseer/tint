@@ -35,11 +35,6 @@ void tint_symbol() {
   main_1();
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-
 Error parsing GLSL shader:
 ERROR: 0:27: 'rsqrt' : no matching overloaded function found 
 ERROR: 0:27: '=' :  cannot convert from ' const float' to ' temp mediump 2-component vector of float'

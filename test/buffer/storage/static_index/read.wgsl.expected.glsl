@@ -44,8 +44,3 @@ void tint_symbol() {
   Inner j[4] = s.j;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

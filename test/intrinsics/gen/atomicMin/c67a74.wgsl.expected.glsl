@@ -16,11 +16,6 @@ void fragment_main() {
   atomicMin_c67a74();
   return;
 }
-
-void main() {
-  fragment_main();
-}
-
 #version 310 es
 precision mediump float;
 
@@ -40,8 +35,3 @@ void compute_main() {
   atomicMin_c67a74();
   return;
 }
-
-void main() {
-  compute_main();
-}
-

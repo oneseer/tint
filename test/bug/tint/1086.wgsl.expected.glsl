@@ -14,8 +14,3 @@ void f() {
   g();
   return;
 }
-
-void main() {
-  f();
-}
-

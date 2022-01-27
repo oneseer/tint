@@ -31,8 +31,3 @@ void tint_symbol() {
   struct_var = tint_symbol_2;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

@@ -12,8 +12,3 @@ void tint_symbol() {
   signed_constant = unsigned_literal;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

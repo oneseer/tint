@@ -32,8 +32,3 @@ void f() {
   f_1();
   return;
 }
-
-void main() {
-  f();
-}
-

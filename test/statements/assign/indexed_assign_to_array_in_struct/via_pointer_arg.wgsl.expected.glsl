@@ -28,8 +28,3 @@ void tint_symbol() {
   f(s1);
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

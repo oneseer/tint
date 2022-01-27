@@ -13,11 +13,6 @@ void fragment_main() {
   textureSample_6e64fb();
   return;
 }
-
-void main() {
-  fragment_main();
-}
-
 Error parsing GLSL shader:
 ERROR: 0:4: 'sampler1D' : Reserved word. 
 ERROR: 0:4: '' : compilation terminated 

@@ -11,8 +11,3 @@ void fragment_main() {
   textureSample_6717ca();
   return;
 }
-
-void main() {
-  fragment_main();
-}
-
