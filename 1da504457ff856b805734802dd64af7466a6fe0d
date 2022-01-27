@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "693b5009_592c7203",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-27T15:43:57Z",
+      "side": 1,
+      "message": "ack. I think we\u0027ll end up shuffling all the code that\u0027s directly in \u003ctint\u003e/src to somewhere else. Until then, this can smell.",
+      "parentUuid": "44b2070b_3be51109",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "1da504457ff856b805734802dd64af7466a6fe0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81bd129a_fb1e7d25",
@@ -47,6 +71,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfabc032_0f4c034d",
+        "filename": "src/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-27T15:43:57Z",
+      "side": 1,
+      "message": "Stale comment. Removed.",
+      "parentUuid": "81bd129a_fb1e7d25",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "1da504457ff856b805734802dd64af7466a6fe0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c345aef_e9358014",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-27T14:56:00Z",
       "side": 1,
       "message": "If you make this `std::unique_ptr\u003cconst Source::File\u003e`, You should be able to keep the default dtor, move assignment and move copy ctor. You\u0027ll have to implement copy ctor and copy assignment similar to as you\u0027ve done below.\n\nHaving said that, this change makes a lot of sense overall, but the few places where you have to mess with ownership and implementing custom copy is making me think that the right solution is to store `std::shared_ptr\u003cconst Source::File\u003e`. This is what we want - shared ownership of File. No custom copying necessary.",
+      "range": {
+        "startLine": 232,
+        "startChar": 14,
+        "endLine": 232,
+        "endChar": 33
+      },
+      "revId": "1da504457ff856b805734802dd64af7466a6fe0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1bfa0ba_a026c470",
+        "filename": "src/diagnostic/diagnostic.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-27T15:43:57Z",
+      "side": 1,
+      "message": "`std::unique_ptr\u003cconst Source::File\u003e` - thought about that. I decided against it as the rest of the Source interface uses raw pointers. I guess we could.\n\n`std::shared_ptr\u003cconst Source::File\u003e` - shared_ptr is banned by the Google style guide, which Chromium inherits. We break a few rules, but mostly try to stick to it. I\u0027ve also had hell trying to work around chromium\u0027s checks on this stuff.",
+      "parentUuid": "4c345aef_e9358014",
       "range": {
         "startLine": 232,
         "startChar": 14,
