@@ -16,6 +16,23 @@
       "message": "This looks reasonable to me, but I am not familiar enough with Go and the rest of this to be comfortable giving it a +2. I would like Anontio to take a look also.",
       "revId": "b95ab522e3e7de6e00d5129934b053b39a295b21",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4708f7_63469c84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-01-27T14:27:34Z",
+      "side": 1,
+      "message": "Nicely done, and a compelling case for using Go.",
+      "revId": "b95ab522e3e7de6e00d5129934b053b39a295b21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
