@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a67db18_9ae3cb0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-01-27T14:42:43Z",
+      "side": 1,
+      "message": "It looks good. I made some suggestions and comments, but nothing that can\u0027t land.",
+      "revId": "00b479d4cbe02b228c815dea886d5f8d3aef6d01",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b64dc9fe_6ad81ea7",
+        "filename": "src/reader/wgsl/token.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-01-27T14:42:43Z",
+      "side": 1,
+      "message": "One thing we can try that might be a bit faster is to store the std::string as a separate data member, and have the string_view point at it for this case. Then we don\u0027t need to check if the variant is the string_view or string case for comparisons. The only downside is we\u0027d have to implement copy ctor and copy assignment to do this too. Since you have benchmarks, might be worth trying.",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 50
+      },
+      "revId": "00b479d4cbe02b228c815dea886d5f8d3aef6d01",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24fdf0da_f0eab5de",
+        "filename": "src/reader/wgsl/token.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-01-27T14:42:43Z",
+      "side": 1,
+      "message": "My understanding is that std::string_view should be passed by value as it\u0027s a pointer and a size, and compilers tend to optimize better.",
+      "range": {
+        "startLine": 278,
+        "startChar": 41,
+        "endLine": 278,
+        "endChar": 69
+      },
+      "revId": "00b479d4cbe02b228c815dea886d5f8d3aef6d01",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5146506_b10a403e",
+        "filename": "src/reader/wgsl/token.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-01-27T14:42:43Z",
+      "side": 1,
+      "message": "It\u0027s a bit unusual to have overloads to std::string and const char* when you have std::string_view which covers both, but I understand that Token supports both owning and non-owning strings as sources, so I guess it\u0027s okay. We just have to be careful that the right one gets called.",
+      "range": {
+        "startLine": 283,
+        "startChar": 2,
+        "endLine": 283,
+        "endChar": 65
+      },
+      "revId": "00b479d4cbe02b228c815dea886d5f8d3aef6d01",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
