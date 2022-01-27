@@ -46,8 +46,3 @@ void tint_symbol() {
   s.j = tint_symbol_2;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

@@ -8,8 +8,3 @@ void tint_symbol() {
   I = ((100 + 20) + 3);
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

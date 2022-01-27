@@ -26,8 +26,3 @@ void f() {
   result.tint_symbol = s.data[ubo.dynamic_idx];
   return;
 }
-
-void main() {
-  f();
-}
-

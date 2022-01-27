@@ -30,8 +30,3 @@ void tint_symbol() {
   s.a1[uniforms.i].a2[uniforms.j] = v;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

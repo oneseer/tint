@@ -13,8 +13,3 @@ void tint_symbol() {
   buf.a = 12;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

@@ -25,8 +25,3 @@ void tint_symbol() {
   s1.a1[p_save] = v;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

@@ -61,11 +61,6 @@ void a_func() {
   uint len = tint_symbol_2;
   return;
 }
-
-void main() {
-  a_func();
-}
-
 )";
   EXPECT_EQ(expect, got);
 }
@@ -111,11 +106,6 @@ void a_func() {
   uint len = tint_symbol_2;
   return;
 }
-
-void main() {
-  a_func();
-}
-
 )";
 
   EXPECT_EQ(expect, got);
@@ -162,11 +152,6 @@ void a_func() {
   uint len = tint_symbol_2;
   return;
 }
-
-void main() {
-  a_func();
-}
-
 )";
 
   EXPECT_EQ(expect, got);
@@ -198,11 +183,6 @@ void tint_symbol() {
   int pos = tint_symbol_1[3];
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-
 )";
   EXPECT_EQ(expect, got);
 }
@@ -245,11 +225,6 @@ void tint_symbol() {
   vec3 pos = tint_symbol_1.b;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-
 )";
   EXPECT_EQ(expect, got);
 }
@@ -286,11 +261,6 @@ void tint_symbol() {
   int x = v;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-
 )";
   EXPECT_EQ(expect, got);
 }
@@ -339,11 +309,6 @@ void tint_symbol() {
   vec4 v = a[3][2];
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-
 )";
   EXPECT_EQ(expect, got);
 }

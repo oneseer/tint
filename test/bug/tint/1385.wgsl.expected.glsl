@@ -13,8 +13,3 @@ void tint_symbol() {
   foo();
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

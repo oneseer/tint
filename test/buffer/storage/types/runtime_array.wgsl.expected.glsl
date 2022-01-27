@@ -16,8 +16,3 @@ void tint_symbol_2() {
   tint_symbol_1.inner[0] = tint_symbol.inner[0];
   return;
 }
-
-void main() {
-  tint_symbol_2();
-}
-

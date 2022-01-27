@@ -16,11 +16,6 @@ void fragment_main() {
   atomicStore_d1e9a6();
   return;
 }
-
-void main() {
-  fragment_main();
-}
-
 #version 310 es
 precision mediump float;
 
@@ -40,8 +35,3 @@ void compute_main() {
   atomicStore_d1e9a6();
   return;
 }
-
-void main() {
-  compute_main();
-}
-

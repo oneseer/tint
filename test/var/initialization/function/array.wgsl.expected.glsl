@@ -6,8 +6,3 @@ void tint_symbol() {
   int v[3] = int[3](0, 0, 0);
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

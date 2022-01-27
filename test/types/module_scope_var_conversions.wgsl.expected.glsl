@@ -45,8 +45,3 @@ void tint_symbol() {
   v3u32_var3 = uvec3(0u, 0u, 0u);
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

@@ -36,8 +36,3 @@ void tint_symbol() {
   s.a1[getNextIndex()].a2[uniforms.j] = v;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

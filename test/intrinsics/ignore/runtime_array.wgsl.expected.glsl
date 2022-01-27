@@ -13,8 +13,3 @@ void tint_symbol() {
   s.arr;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

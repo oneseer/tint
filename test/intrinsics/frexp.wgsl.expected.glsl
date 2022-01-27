@@ -23,11 +23,6 @@ void tint_symbol() {
   float sig = res.sig;
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-
 Error parsing GLSL shader:
 ERROR: 0:11: 'frexp' : no matching overloaded function found 
 ERROR: 0:11: '' : compilation terminated 

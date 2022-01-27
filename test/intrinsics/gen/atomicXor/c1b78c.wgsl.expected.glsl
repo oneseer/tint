@@ -16,11 +16,6 @@ void fragment_main() {
   atomicXor_c1b78c();
   return;
 }
-
-void main() {
-  fragment_main();
-}
-
 #version 310 es
 precision mediump float;
 
@@ -40,8 +35,3 @@ void compute_main() {
   atomicXor_c1b78c();
   return;
 }
-
-void main() {
-  compute_main();
-}
-

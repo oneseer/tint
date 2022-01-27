@@ -11,8 +11,3 @@ void fragment_main() {
   textureSample_100dc0();
   return;
 }
-
-void main() {
-  fragment_main();
-}
-

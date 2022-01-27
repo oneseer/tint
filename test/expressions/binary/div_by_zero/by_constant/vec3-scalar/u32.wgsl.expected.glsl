@@ -7,8 +7,3 @@ void f() {
   uvec3 r = (a / 0u);
   return;
 }
-
-void main() {
-  f();
-}
-

@@ -22,11 +22,6 @@ void tint_symbol_2() {
   tint_symbol_1 = tint_symbol;
   return;
 }
-
-void main() {
-  tint_symbol_2();
-}
-
 Error parsing GLSL shader:
 ERROR: 0:20: 'assign' :  cannot convert from 'layout( binding=0 column_major shared) buffer block{layout( column_major shared) buffer structure{ global mediump float f} inner}' to 'layout( binding=1 column_major shared) buffer block{layout( column_major shared) buffer structure{ global mediump float f} inner}'
 ERROR: 0:20: '' : compilation terminated 

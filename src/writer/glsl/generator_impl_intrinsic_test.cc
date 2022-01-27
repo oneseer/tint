@@ -405,11 +405,6 @@ void test_function() {
   float tint_symbol = tint_degrees(val);
   return;
 }
-
-void main() {
-  test_function();
-}
-
 )");
 }
 
@@ -435,11 +430,6 @@ void test_function() {
   vec3 tint_symbol = tint_degrees(val);
   return;
 }
-
-void main() {
-  test_function();
-}
-
 )");
 }
 
@@ -465,11 +455,6 @@ void test_function() {
   float tint_symbol = tint_radians(val);
   return;
 }
-
-void main() {
-  test_function();
-}
-
 )");
 }
 
@@ -495,11 +480,6 @@ void test_function() {
   vec3 tint_symbol = tint_radians(val);
   return;
 }
-
-void main() {
-  test_function();
-}
-
 )");
 }
 
@@ -741,11 +721,6 @@ void test_function() {
   tint_int_dot(v, v);
   return;
 }
-
-void main() {
-  test_function();
-}
-
 )");
 }
 
@@ -769,11 +744,6 @@ void test_function() {
   tint_int_dot(v, v);
   return;
 }
-
-void main() {
-  test_function();
-}
-
 )");
 }
 

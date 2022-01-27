@@ -27,8 +27,3 @@ void f() {
   result.tint_symbol = s.data[3];
   return;
 }
-
-void main() {
-  f();
-}
-

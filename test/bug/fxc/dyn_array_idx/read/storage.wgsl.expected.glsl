@@ -28,8 +28,3 @@ void f() {
   result.tint_symbol = ssbo.data[ubo.dynamic_idx];
   return;
 }
-
-void main() {
-  f();
-}
-

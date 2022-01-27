@@ -13,8 +13,3 @@ void tint_symbol() {
   imageStore(Dst_1, ivec2(0, 0), srcValue.xxxx);
   return;
 }
-
-void main() {
-  tint_symbol();
-}
-

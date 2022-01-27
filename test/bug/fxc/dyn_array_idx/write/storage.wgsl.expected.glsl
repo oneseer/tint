@@ -29,8 +29,3 @@ void f() {
   result.tint_symbol = ssbo.data[3];
   return;
 }
-
-void main() {
-  f();
-}
-
