@@ -1,0 +1,46 @@
+SKIP: FAILED
+
+#version 310 es
+precision mediump float;
+
+layout(location = 0) flat in int x_3_param_1;
+layout(location = 0) flat out int x_4_1_1;
+vec4 x_2 = vec4(0.0f, 0.0f, 0.0f, 0.0f);
+int x_3 = 0;
+int x_4 = 0;
+layout(r32i) uniform highp writeonly iimage2D x_5_1;
+void main_1() {
+  x_4 = 1;
+  vec4 x_23 = x_2;
+  int x_27 = int(x_23.x);
+  int x_28 = int(x_23.y);
+  if (((((x_27 & 1) + (x_28 & 1)) + x_3) == int(x_23.z))) {
+  }
+  imageStore(x_5_1, ivec2(x_27, x_28), ivec4(x_27, 0, 0, 0));
+  return;
+}
+
+struct main_out {
+  int x_4_1;
+};
+
+main_out tint_symbol(vec4 x_2_param, int x_3_param) {
+  x_2 = x_2_param;
+  x_3 = x_3_param;
+  main_1();
+  main_out tint_symbol_1 = main_out(x_4);
+  return tint_symbol_1;
+}
+
+void main() {
+  main_out inner_result = tint_symbol(vec4(gl_FragCoord), x_3_param_1);
+  x_4_1_1 = inner_result.x_4_1;
+  return;
+}
+Error parsing GLSL shader:
+ERROR: 0:5: 'flat/smooth/noperspective' : can't use interpolation qualifier on a fragment output 
+ERROR: 0:5: '' : compilation terminated 
+ERROR: 2 compilation errors.  No code generated.
+
+
+
