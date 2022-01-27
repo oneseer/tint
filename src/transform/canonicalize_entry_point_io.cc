@@ -74,6 +74,45 @@ bool HasSampleMask(const ast::DecorationList& decos) {
   return builtin && builtin->builtin == ast::Builtin::kSampleMask;
 }
 
+const char* BuiltinToString(ast::Builtin builtin, ast::PipelineStage stage) {
+  switch (builtin) {
+    case ast::Builtin::kPosition:
+      switch (stage) {
+        case ast::PipelineStage::kVertex:
+          return "gl_Position";
+        case ast::PipelineStage::kFragment:
+          return "gl_FragCoord";
+        default:
+          return "";
+      }
+    case ast::Builtin::kVertexIndex:
+      return "gl_VertexID";
+    case ast::Builtin::kInstanceIndex:
+      return "gl_InstanceID";
+    case ast::Builtin::kFrontFacing:
+      return "gl_FrontFacing";
+    case ast::Builtin::kFragDepth:
+      return "gl_FragDepth";
+    case ast::Builtin::kLocalInvocationId:
+      return "gl_LocalInvocationID";
+    case ast::Builtin::kLocalInvocationIndex:
+      return "gl_LocalInvocationIndex";
+    case ast::Builtin::kGlobalInvocationId:
+      return "gl_GlobalInvocationID";
+    case ast::Builtin::kNumWorkgroups:
+      return "gl_NumWorkGroups";
+    case ast::Builtin::kWorkgroupId:
+      return "gl_WorkGroupID";
+    case ast::Builtin::kSampleIndex:
+      return "gl_SampleID";
+    case ast::Builtin::kSampleMask:
+      // FIXME: is this always available?
+      return "gl_SampleMask";
+    default:
+      return "";
+  }
+}
+
 }  // namespace
 
 /// State holds the current transform state for a single entry point.
@@ -159,7 +198,8 @@ struct CanonicalizeEntryPointIO::State {
                                   const sem::Type* type,
                                   ast::DecorationList attributes) {
     auto* ast_type = CreateASTTypeFor(ctx, type);
-    if (cfg.shader_style == ShaderStyle::kSpirv) {
+    if (cfg.shader_style == ShaderStyle::kSpirv ||
+        cfg.shader_style == ShaderStyle::kGlsl) {
       // Vulkan requires that integer user-defined fragment inputs are
       // always decorated with `Flat`.
       // TODO(crbug.com/tint/1224): Remove this once a flat interpolation
@@ -176,8 +216,15 @@ struct CanonicalizeEntryPointIO::State {
       attributes.push_back(
           ctx.dst->Disable(ast::DisabledValidation::kIgnoreStorageClass));
 
+      auto* builtin = ast::GetDecoration<ast::BuiltinDecoration>(attributes);
+      Symbol symbol;
       // Create the global variable and use its value for the shader input.
-      auto symbol = ctx.dst->Symbols().New(name);
+      if (cfg.shader_style == ShaderStyle::kGlsl && builtin) {
+        name = BuiltinToString(builtin->builtin, func_ast->PipelineStage());
+        symbol = ctx.dst->Symbols().Register(name);
+      } else {
+        symbol = ctx.dst->Symbols().New(name);
+      }
       const ast::Expression* value = ctx.dst->Expr(symbol);
       if (HasSampleMask(attributes)) {
         // Vulkan requires the type of a SampleMask builtin to be an array.
@@ -187,6 +234,10 @@ struct CanonicalizeEntryPointIO::State {
       }
       ctx.dst->Global(symbol, ast_type, ast::StorageClass::kInput,
                       std::move(attributes));
+      if (cfg.shader_style == ShaderStyle::kGlsl && builtin &&
+          type != BuiltinType(builtin->builtin)) {
+        value = ctx.dst->Bitcast(CreateASTTypeFor(ctx, type), value);
+      }
       return value;
     } else if (cfg.shader_style == ShaderStyle::kMsl &&
                ast::HasDecoration<ast::BuiltinDecoration>(attributes)) {
@@ -229,6 +280,11 @@ struct CanonicalizeEntryPointIO::State {
         func_ast->PipelineStage() == ast::PipelineStage::kVertex) {
       attributes.push_back(ctx.dst->Interpolate(
           ast::InterpolationType::kFlat, ast::InterpolationSampling::kNone));
+    }
+
+    auto* builtin = ast::GetDecoration<ast::BuiltinDecoration>(attributes);
+    if (cfg.shader_style == ShaderStyle::kGlsl && builtin) {
+      name = BuiltinToString(builtin->builtin, func_ast->PipelineStage());
     }
 
     OutputValue output;
@@ -348,6 +404,12 @@ struct CanonicalizeEntryPointIO::State {
               {ctx.dst->Builtin(ast::Builtin::kPointSize)}, ctx.dst->Expr(1.f));
   }
 
+  const ast::Expression* GlPosition(const char* component) {
+    Symbol pos = ctx.dst->Symbols().Register("gl_Position");
+    Symbol c = ctx.dst->Symbols().Register(component);
+    return ctx.dst->MemberAccessor(ctx.dst->Expr(pos), ctx.dst->Expr(c));
+  }
+
   /// Create the wrapper function's struct parameter and type objects.
   void CreateInputStruct() {
     // Sort the struct members to satisfy HLSL interfacing matching rules.
@@ -412,7 +474,7 @@ struct CanonicalizeEntryPointIO::State {
   }
 
   /// Create and assign the wrapper function's output variables.
-  void CreateSpirvOutputVariables() {
+  void CreateGlobalOutputVariables() {
     for (auto& outval : wrapper_output_values) {
       // Disable validation for use of the `output` storage class.
       ast::DecorationList attributes = std::move(outval.attributes);
@@ -440,8 +502,13 @@ struct CanonicalizeEntryPointIO::State {
   const ast::CallExpression* CallInnerFunction() {
     // Add a suffix to the function name, as the wrapper function will take the
     // original entry point name.
-    auto ep_name = ctx.src->Symbols().NameFor(func_ast->symbol);
-    auto inner_name = ctx.dst->Symbols().New(ep_name + "_inner");
+    Symbol inner_name;
+    if (cfg.shader_style == ShaderStyle::kGlsl) {
+      inner_name = ctx.Clone(func_ast->symbol);
+    } else {
+      auto ep_name = ctx.src->Symbols().NameFor(func_ast->symbol);
+      inner_name = ctx.dst->Symbols().New(ep_name + "_inner");
+    }
 
     // Clone everything, dropping the function and return type attributes.
     // The parameter attributes will have already been stripped during
@@ -472,7 +539,7 @@ struct CanonicalizeEntryPointIO::State {
     // Exit early if there is no shader IO to handle.
     if (func_sem->Parameters().size() == 0 &&
         func_sem->ReturnType()->Is<sem::Void>() && !needs_fixed_sample_mask &&
-        !needs_vertex_point_size) {
+        !needs_vertex_point_size && cfg.shader_style != ShaderStyle::kGlsl) {
       return;
     }
 
@@ -526,8 +593,9 @@ struct CanonicalizeEntryPointIO::State {
 
     // Produce the entry point outputs, if necessary.
     if (!wrapper_output_values.empty()) {
-      if (cfg.shader_style == ShaderStyle::kSpirv) {
-        CreateSpirvOutputVariables();
+      if (cfg.shader_style == ShaderStyle::kSpirv ||
+          cfg.shader_style == ShaderStyle::kGlsl) {
+        CreateGlobalOutputVariables();
       } else {
         auto* output_struct = CreateOutputStruct();
         wrapper_ret_type = [&, output_struct] {
@@ -536,15 +604,67 @@ struct CanonicalizeEntryPointIO::State {
       }
     }
 
+    if (cfg.shader_style == ShaderStyle::kGlsl &&
+        func_ast->PipelineStage() == ast::PipelineStage::kVertex &&
+        ctx.dst->Symbols().Get("gl_Position").IsValid()) {
+      auto* pos_y = GlPosition("y");
+      auto* negate_pos_y = ctx.dst->create<ast::UnaryOpExpression>(
+          ast::UnaryOp::kNegation, GlPosition("y"));
+      wrapper_body.push_back(ctx.dst->Assign(pos_y, negate_pos_y));
+
+      auto* two_z = ctx.dst->Mul(ctx.dst->Expr(2.0f), GlPosition("z"));
+      auto* fixed_z = ctx.dst->Sub(two_z, GlPosition("w"));
+      wrapper_body.push_back(ctx.dst->Assign(GlPosition("z"), fixed_z));
+    }
+
     // Create the wrapper entry point function.
-    // Take the name of the original entry point function.
-    auto name = ctx.Clone(func_ast->symbol);
+    // For GLSL, use "main", otherwise take the name of the original
+    // entry point function.
+    Symbol name;
+    if (cfg.shader_style == ShaderStyle::kGlsl) {
+      name = ctx.dst->Symbols().New("main");
+    } else {
+      name = ctx.Clone(func_ast->symbol);
+    }
+
     auto* wrapper_func = ctx.dst->create<ast::Function>(
         name, wrapper_ep_parameters, wrapper_ret_type(),
         ctx.dst->Block(wrapper_body), ctx.Clone(func_ast->decorations),
         ast::DecorationList{});
     ctx.InsertAfter(ctx.src->AST().GlobalDeclarations(), func_ast,
                     wrapper_func);
+  }
+
+  sem::Type* BuiltinType(ast::Builtin builtin) {
+    switch (builtin) {
+      case ast::Builtin::kPosition: {
+        auto* f32 = ctx.dst->create<sem::F32>();
+        return ctx.dst->create<sem::Vector>(f32, 4);
+      }
+      case ast::Builtin::kVertexIndex:
+      case ast::Builtin::kInstanceIndex: {
+        return ctx.dst->create<sem::I32>();
+      }
+      case ast::Builtin::kFrontFacing: {
+        return ctx.dst->create<sem::Bool>();
+      }
+      case ast::Builtin::kFragDepth: {
+        return ctx.dst->create<sem::F32>();
+      }
+      case ast::Builtin::kLocalInvocationId:
+      case ast::Builtin::kGlobalInvocationId:
+      case ast::Builtin::kNumWorkgroups:
+      case ast::Builtin::kWorkgroupId: {
+        auto* u32 = ctx.dst->create<sem::U32>();
+        return ctx.dst->create<sem::Vector>(u32, 3);
+      }
+      case ast::Builtin::kSampleIndex: {
+        return ctx.dst->create<sem::I32>();
+      }
+      case ast::Builtin::kSampleMask:
+      default:
+        return nullptr;
+    }
   }
 };
 
