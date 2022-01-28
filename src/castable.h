@@ -61,7 +61,6 @@ struct TypeInfoOf;
       &tint::detail::TypeInfoOf<CLASS::TrueBase>::info,       \
       #CLASS,                                                 \
       tint::TypeInfo::HashCodeOf<CLASS>(),                    \
-      tint::TypeInfo::CombinedHashCodeOf<CLASS>(),            \
   };                                                          \
   TINT_CASTABLE_POP_DISABLE_WARNINGS()
 
@@ -84,19 +83,17 @@ struct TypeInfo {
   const TypeInfo* base;
   /// The type name
   const char* name;
-  /// The type hash code
+  /// The type hash code. This includes the bits of the parent's hashcode.
   const HashCode hashcode;
-  /// The type hash code or'd with the base class' combined hash code
-  const HashCode combined_hashcode;
 
   /// @param type the test type info
   /// @returns true if the class with this TypeInfo is of, or derives from the
   /// class with the given TypeInfo.
   inline bool Is(const tint::TypeInfo* type) const {
     // Optimization: Check whether the all the bits of the type's hashcode can
-    // be found in the combined_hashcode. If a single bit is missing, then we
+    // be found in the hashcode. If a single bit is missing, then we
     // can quickly tell that that this TypeInfo does not derive from `type`.
-    if ((combined_hashcode & type->hashcode) != type->hashcode) {
+    if ((hashcode & type->hashcode) != type->hashcode) {
       return false;
     }
 
@@ -139,10 +136,9 @@ struct TypeInfo {
     return detail::TypeInfoOf<NO_CV>::info;
   }
 
-  /// @returns a compile-time hashcode for the type `T`.
-  /// @note the returned hashcode will have at most 2 bits set, as the hashes
-  /// are expected to be used in bloom-filters which will quickly saturate when
-  /// multiple hashcodes are bitwise-or'd together.
+  /// @returns a compile-time hashcode for the type `T`. This returned hashcode
+  /// includes (bitwise-or'd) the ancestor's hashcodes, as hashcodes are
+  /// intended to be used in bloom-filter type early-rejections.
   template <typename T>
   static constexpr HashCode HashCodeOf() {
     /// Use the compiler's "pretty" function name, which includes the template
@@ -154,18 +150,25 @@ struct TypeInfo {
 #endif
     constexpr uint32_t bit_a = (crc & 63);
     constexpr uint32_t bit_b = ((crc >> 6) & 63);
-    return (static_cast<HashCode>(1) << bit_a) |
-           (static_cast<HashCode>(1) << bit_b);
+    constexpr HashCode this_hash = (static_cast<HashCode>(1) << bit_a) |
+                                   (static_cast<HashCode>(1) << bit_b);
+
+    if constexpr (std::is_same_v<T, CastableBase>) {
+      return this_hash;
+    } else {
+      return this_hash | HashCodeOf<typename T::TrueBase>();
+    }
   }
 
-  /// @returns the hashcode of the given type, bitwise-or'd with the hashcodes
-  /// of all base classes.
-  template <typename T>
+  /// @returns the hashcode of all the template parameter types combined
+  /// (bitwise-or'd).
+  /// @see HashCodeOf
+  template <typename FIRST, typename... REST>
   static constexpr HashCode CombinedHashCodeOf() {
-    if constexpr (std::is_same_v<T, CastableBase>) {
-      return HashCodeOf<CastableBase>();
+    if constexpr (sizeof...(REST) > 0) {
+      return HashCodeOf<FIRST>() | CombinedHashCodeOf<REST...>();
     } else {
-      return HashCodeOf<T>() | CombinedHashCodeOf<typename T::TrueBase>();
+      return HashCodeOf<FIRST>();
     }
   }
 };
@@ -226,13 +229,12 @@ inline bool IsAnyOf(FROM* obj) {
   if (!obj) {
     return false;
   }
-  // Optimization: Compare the object's combined_hashcode to the bitwise-or of
-  // all the tested type's hashcodes. If there's no intersection of bits in the
-  // two masks, then we can guarantee that the type is not in `TO`.
+  // Optimization: Compare the object's hashcode to the bitwise-or of all the
+  // tested type's hashcodes. If there's no intersection of bits in the two
+  // masks, then we can guarantee that the type is not in `TO`.
   using Helper = detail::IsAnyOf<TO...>;
   auto* type = &obj->TypeInfo();
-  auto hashcode = type->combined_hashcode;
-  if ((Helper::kHashCodes & hashcode) == 0) {
+  if ((TypeInfo::CombinedHashCodeOf<TO...>() & type->hashcode) == 0) {
     return false;
   }
   // Possibly one of the types in `TO`. Continue to testing against each type.
@@ -403,13 +405,10 @@ class Castable : public BASE {
 };
 
 namespace detail {
+
 /// Helper for Castable::IsAnyOf
 template <typename TO_FIRST, typename... TO_REST>
 struct IsAnyOf {
-  /// The bitwise-or of all typeinfo hashcodes
-  static constexpr auto kHashCodes =
-      TypeInfo::HashCodeOf<TO_FIRST>() | IsAnyOf<TO_REST...>::kHashCodes;
-
   /// @param type castable object type to test
   /// @returns true if `obj` is of, or derives from any of `[TO_FIRST,
   /// ...TO_REST]`
@@ -422,9 +421,6 @@ struct IsAnyOf {
 /// Terminal specialization
 template <typename TO>
 struct IsAnyOf<TO> {
-  /// The bitwise-or of all typeinfo hashcodes
-  static constexpr auto kHashCodes = TypeInfo::HashCodeOf<TO>();
-
   /// @param type castable object type to test
   /// @returns true if `obj` is of, or derives from TO
   template <typename FROM>
@@ -445,6 +441,98 @@ struct IsAnyOf<TO> {
 ///     [&](Default) { /* If not TypeA or TypeB */ });
 /// ```
 struct Default {};
+
+namespace detail {
+
+/// Evaluates to true if the function `FN` has the signature of a Default case
+/// in a Switch().
+/// @see Switch().
+template <typename FN>
+inline constexpr bool IsDefaultCase =
+    std::is_same_v<traits::ParameterType<FN, 0>, Default>;
+
+/// Evaluates to the Switch case type being matched by the switch case function
+/// `FN`. If `FN` is a Default case, then this evaluates to CastableBase.
+/// @see Switch().
+template <typename FN>
+using SwitchCaseType =
+    std::conditional_t<IsDefaultCase<FN>,
+                       CastableBase,  // Default case matches any Castable
+                       std::remove_pointer_t<traits::ParameterType<FN, 0>>>;
+
+/// The implementation of Switch().
+/// Switch splits the cases into two a low and high block of cases, and quickly
+/// rules out blocks that cannot match by comparing the TypeInfo::HashCode of
+/// the object and the cases in the block. If a block of cases may match the
+/// given object's type, then that block is split into two, and the process
+/// recurses. When SwitchImpl() is called with a single case, then As<> will be
+/// used to dynamically cast to the case type and if the cast succeeds, then the
+/// case handler is called.
+/// @returns true if a case handler was found, otherwise false.
+template <typename T, typename RETURN_TYPE, typename... CASES>
+bool SwitchImpl(T* object,
+                const TypeInfo* type,
+                RETURN_TYPE* result,
+                std::tuple<CASES...>&& cases) {
+  using Cases = std::tuple<CASES...>;
+
+  static constexpr bool kHasReturnType = !std::is_same_v<RETURN_TYPE, void>;
+  static constexpr size_t kNumCases = sizeof...(CASES);
+
+  if constexpr (kNumCases == 0) {
+    // No cases. Nothing to do.
+    return false;
+  } else if constexpr (kNumCases == 1) {
+    // Single case.
+    using CaseFunc = std::tuple_element_t<0, Cases>;
+    // Look to see if this case is a Default case.
+    if constexpr (IsDefaultCase<CaseFunc>) {
+      // This is the Default case.
+      // Just call the case handler and return true.
+      if constexpr (kHasReturnType) {
+        *result = std::get<0>(cases)({});
+      } else {
+        std::get<0>(cases)({});
+      }
+      return true;
+    } else {
+      // This is a non-default case.
+      // Attempt to dynamically cast the object to the handler type. If that
+      // succeeds, call the case handler with the cast object.
+      using CaseType = SwitchCaseType<CaseFunc>;
+      if (auto* ptr = As<CaseType>(object)) {
+        if constexpr (kHasReturnType) {
+          *result = std::get<0>(cases)(ptr);
+        } else {
+          std::get<0>(cases)(ptr);
+        }
+        return true;
+      }
+    }
+  } else {
+    // Multiple cases.
+    // Check the hashcode bits to see if there's any possibility of a case
+    // matching.
+    if (type->hashcode &
+        TypeInfo::CombinedHashCodeOf<SwitchCaseType<CASES>...>()) {
+      // There's a possibility. We need to scan further.
+      // Split the cases into two, and recurse.
+      constexpr size_t kMid = kNumCases / 2;
+      auto low = traits::Slice<0, kMid>(cases);
+      if (SwitchImpl(object, type, result, std::move(low))) {
+        return true;
+      }
+      auto high = traits::Slice<kMid, kNumCases - kMid>(cases);
+      if (SwitchImpl(object, type, result, std::move(high))) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+}  // namespace detail
 
 /// Switch is used to dispatch one of the provided callback case handler
 /// functions based on the type of `object` and the parameter type of the case
@@ -482,42 +570,22 @@ template <typename T, typename FIRST_CASE, typename... OTHER_CASES>
 traits::ReturnType<FIRST_CASE>  //
 Switch(T* object, FIRST_CASE&& first_case, OTHER_CASES&&... other_cases) {
   using ReturnType = traits::ReturnType<FIRST_CASE>;
-  using CaseType = std::remove_pointer_t<traits::ParameterType<FIRST_CASE, 0>>;
-  static_assert(traits::SignatureOfT<FIRST_CASE>::parameter_count == 1,
-                "Switch case must have a single parameter");
-  if constexpr (std::is_same_v<CaseType, Default>) {
-    static_assert(sizeof...(other_cases) == 0,
-                  "Switch Default case must come last");
-    if constexpr (std::is_same_v<ReturnType, void>) {
-      first_case({});
-      return;
-    } else {
-      return first_case({});
-    }
+
+  static constexpr bool kHasReturnType = !std::is_same_v<ReturnType, void>;
+
+  auto& type = object->TypeInfo();
+  if constexpr (kHasReturnType) {
+    ReturnType res = {};
+    detail::SwitchImpl<T>(
+        object, &type, &res,
+        std::make_tuple(std::forward<FIRST_CASE>(first_case),
+                        std::forward<OTHER_CASES>(other_cases)...));
+    return res;
   } else {
-    static_assert(traits::IsTypeOrDerived<CaseType, CastableBase>::value,
-                  "Switch case parameter is not a Castable pointer");
-    if (auto* ptr = As<CaseType>(object)) {
-      if constexpr (std::is_same_v<ReturnType, void>) {
-        first_case(ptr);
-        return;
-      } else {
-        return first_case(ptr);
-      }
-    }
-  }
-  if constexpr (sizeof...(other_cases) > 0) {
-    if constexpr (std::is_same_v<ReturnType, void>) {
-      Switch(object, std::forward<OTHER_CASES>(other_cases)...);
-    } else {
-      auto res = Switch(object, std::forward<OTHER_CASES>(other_cases)...);
-      static_assert(std::is_same_v<decltype(res), ReturnType>,
-                    "Switch case types do not have consistent return type");
-      return res;
-    }
-  }
-  if constexpr (!std::is_same_v<ReturnType, void>) {
-    return {};
+    detail::SwitchImpl<T, void>(
+        object, &type, nullptr,
+        std::make_tuple(std::forward<FIRST_CASE>(first_case),
+                        std::forward<OTHER_CASES>(other_cases)...));
   }
 }
 

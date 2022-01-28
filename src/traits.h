@@ -109,6 +109,18 @@ using EnableIfIsType = EnableIf<IsTypeOrDerived<T, BASE>::value, T>;
 template <typename T, typename BASE>
 using EnableIfIsNotType = EnableIf<!IsTypeOrDerived<T, BASE>::value, T>;
 
+template <class TUPLE, std::size_t OFFSET, std::size_t... INDICES>
+constexpr auto SliceWithIndexSequence(TUPLE&& t,
+                                      std::index_sequence<INDICES...>) {
+  return std::make_tuple(std::get<OFFSET + INDICES>(std::forward<TUPLE>(t))...);
+}
+
+template <std::size_t OFFSET, std::size_t COUNT, typename TUPLE>
+constexpr auto Slice(TUPLE&& t) {
+  return SliceWithIndexSequence<TUPLE, OFFSET>(
+      std::forward<TUPLE>(t), std::make_index_sequence<COUNT>{});
+}
+
 }  // namespace traits
 }  // namespace tint
 
