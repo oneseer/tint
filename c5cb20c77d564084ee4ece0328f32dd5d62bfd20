@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a7f56e_7609eaef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-28T22:06:48Z",
+      "side": 1,
+      "message": "Negligible perf gains, but moves to a common pattern for the next changes",
+      "revId": "c5cb20c77d564084ee4ece0328f32dd5d62bfd20",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
