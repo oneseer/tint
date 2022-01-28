@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19cc8132_1ab34f7d",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-28T20:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8cad76e_5c5796f9",
+      "range": {
+        "startLine": 189,
+        "startChar": 15,
+        "endLine": 189,
+        "endChar": 30
+      },
+      "revId": "f08dcf1473216cfaa69e569f2de92b4cc69ef69e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9699679_6ffe8507",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-28T17:53:22Z",
       "side": 1,
       "message": "Nit: I\u0027d recommend putting Glsl in the function name somewhere to make it clear what this does.\n\nWe could avoid the sem::Type allocations by changing it to a `CastGlslBuiltinIfNeeded` function. It looks like most cases don\u0027t actually require a cast.",
+      "range": {
+        "startLine": 205,
+        "startChar": 29,
+        "endLine": 205,
+        "endChar": 40
+      },
+      "revId": "f08dcf1473216cfaa69e569f2de92b4cc69ef69e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fcbc655_741ce91d",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-28T20:28:39Z",
+      "side": 1,
+      "message": "\u003e Nit: I\u0027d recommend putting Glsl in the function name somewhere to make it clear what this does.\n\nDone.\n\n\u003e We could avoid the sem::Type allocations by changing it to a `CastGlslBuiltinIfNeeded` function. It looks like most cases don\u0027t actually require a cast.\n\nGood point. Actually it turns out this code wasn\u0027t working at all (I keep forgetting that type instances are unique in Tint.) Rewritten to return a bool.",
+      "parentUuid": "e9699679_6ffe8507",
       "range": {
         "startLine": 205,
         "startChar": 29,
@@ -100,6 +148,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "61777941_a68c535a",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-28T20:28:39Z",
+      "side": 1,
+      "message": "Removed, thanks.",
+      "parentUuid": "e830e586_05602dca",
+      "revId": "f08dcf1473216cfaa69e569f2de92b4cc69ef69e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ea5d8dcb_eeedad90",
         "filename": "src/transform/canonicalize_entry_point_io.cc",
         "patchSetId": 8
@@ -111,6 +177,30 @@
       "writtenOn": "2022-01-28T17:53:22Z",
       "side": 1,
       "message": "Arguably this part *may* have been better left in the backend? I guess this is why you had to move this to after the SingleEntryPoint transform.",
+      "range": {
+        "startLine": 620,
+        "startChar": 0,
+        "endLine": 621,
+        "endChar": 44
+      },
+      "revId": "f08dcf1473216cfaa69e569f2de92b4cc69ef69e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1b0281_5ed6c2c7",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-28T20:28:39Z",
+      "side": 1,
+      "message": "If I did that, I\u0027d have to leave in the other rename as well (entry_point -\u003e entry_point_inner) to avoid a collision until it got to the backend, and I kind of like the fact that it retains its original name.",
+      "parentUuid": "ea5d8dcb_eeedad90",
       "range": {
         "startLine": 620,
         "startChar": 0,
