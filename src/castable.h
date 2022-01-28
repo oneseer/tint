@@ -465,6 +465,97 @@ class Castable : public BASE {
 /// ```
 struct Default {};
 
+namespace detail {
+
+/// Evaluates to true if the function `FN` has the signature of a Default case
+/// in a Switch().
+/// @see Switch().
+template <typename FN>
+inline constexpr bool IsDefaultCase =
+    std::is_same_v<traits::ParameterType<FN, 0>, Default>;
+
+/// Evaluates to the Switch case type being matched by the switch case function
+/// `FN`. If `FN` is a Default case, then this evaluates to CastableBase.
+/// @see Switch().
+template <typename FN>
+using SwitchCaseType = std::conditional_t<
+    IsDefaultCase<FN>,
+    CastableBase,  // Default case matches any Castable
+    std::remove_const_t<std::remove_pointer_t<traits::ParameterType<FN, 0>>>>;
+
+/// The implementation of Switch().
+/// Switch splits the cases into two a low and high block of cases, and quickly
+/// rules out blocks that cannot match by comparing the TypeInfo::HashCode of
+/// the object and the cases in the block. If a block of cases may match the
+/// given object's type, then that block is split into two, and the process
+/// recurses. When SwitchImpl() is called with a single case, then As<> will be
+/// used to dynamically cast to the case type and if the cast succeeds, then the
+/// case handler is called.
+/// @returns true if a case handler was found, otherwise false.
+template <typename T, typename RETURN_TYPE, typename... CASES>
+bool SwitchImpl(T* object,
+                const TypeInfo* type,
+                RETURN_TYPE* result,
+                std::tuple<CASES...>&& cases) {
+  using Cases = std::tuple<CASES...>;
+
+  static constexpr bool kHasReturnType = !std::is_same_v<RETURN_TYPE, void>;
+  static constexpr size_t kNumCases = sizeof...(CASES);
+
+  if constexpr (kNumCases == 0) {
+    // No cases. Nothing to do.
+    return false;
+  } else if constexpr (kNumCases == 1) {
+    // Single case.
+    using CaseFunc = std::tuple_element_t<0, Cases>;
+    // Look to see if this case is a Default case.
+    if constexpr (IsDefaultCase<CaseFunc>) {
+      // This is the Default case.
+      // Just call the case handler and return true.
+      if constexpr (kHasReturnType) {
+        *result = std::get<0>(cases)({});
+      } else {
+        std::get<0>(cases)({});
+      }
+      return true;
+    } else {
+      // This is a non-default case.
+      // Attempt to dynamically cast the object to the handler type. If that
+      // succeeds, call the case handler with the cast object.
+      using CaseType = SwitchCaseType<CaseFunc>;
+      if (auto* ptr = As<CaseType>(object)) {
+        if constexpr (kHasReturnType) {
+          *result = std::get<0>(cases)(ptr);
+        } else {
+          std::get<0>(cases)(ptr);
+        }
+        return true;
+      }
+    }
+    return false;
+  } else {
+    // Multiple cases.
+    // Check the hashcode bits to see if there's any possibility of a case
+    // matching.
+    if (type->full_hashcode &
+        TypeInfo::CombinedHashCodeOf<SwitchCaseType<CASES>...>()) {
+      // There's a possibility. We need to scan further.
+      // Split the cases into two, and recurse.
+      constexpr size_t kMid = kNumCases / 2;
+      if (SwitchImpl(object, type, result, traits::Slice<0, kMid>(cases))) {
+        return true;
+      }
+      if (SwitchImpl(object, type, result,
+                     traits::Slice<kMid, kNumCases - kMid>(cases))) {
+        return true;
+      }
+    }
+    return false;
+  }
+}
+
+}  // namespace detail
+
 /// Switch is used to dispatch one of the provided callback case handler
 /// functions based on the type of `object` and the parameter type of the case
 /// handlers. Switch will sequentially check the type of `object` against each
@@ -501,54 +592,25 @@ template <typename T, typename FIRST_CASE, typename... OTHER_CASES>
 traits::ReturnType<FIRST_CASE>  //
 Switch(T* object, FIRST_CASE&& first_case, OTHER_CASES&&... other_cases) {
   using ReturnType = traits::ReturnType<FIRST_CASE>;
-  using CaseType = std::remove_pointer_t<traits::ParameterType<FIRST_CASE, 0>>;
+  using Cases = std::tuple<FIRST_CASE, OTHER_CASES...>;
+  static constexpr int kIndexOfDefault = traits::IndexOfType<Cases, Default>;
+  static_assert(kIndexOfDefault == -1 || std::tuple_size_v<Cases> - 1,
+                "Default case must be last in Switch()");
   static constexpr bool kHasReturnType = !std::is_same_v<ReturnType, void>;
-  static_assert(traits::SignatureOfT<FIRST_CASE>::parameter_count == 1,
-                "Switch case must have a single parameter");
-  if constexpr (std::is_same_v<CaseType, Default>) {
-    // Default case. Must be last.
-    (void)object;  // 'object' is not used by the Default case.
-    static_assert(sizeof...(other_cases) == 0,
-                  "Switch Default case must come last");
-    if constexpr (kHasReturnType) {
-      return first_case({});
-    } else {
-      first_case({});
-      return;
-    }
+
+  auto& type = object->TypeInfo();
+  if constexpr (kHasReturnType) {
+    ReturnType res = {};
+    detail::SwitchImpl<T>(
+        object, &type, &res,
+        std::make_tuple(std::forward<FIRST_CASE>(first_case),
+                        std::forward<OTHER_CASES>(other_cases)...));
+    return res;
   } else {
-    // Regular case.
-    static_assert(traits::IsTypeOrDerived<CaseType, CastableBase>::value,
-                  "Switch case parameter is not a Castable pointer");
-    // Does the case match?
-    if (auto* ptr = As<CaseType>(object)) {
-      if constexpr (kHasReturnType) {
-        return first_case(ptr);
-      } else {
-        first_case(ptr);
-        return;
-      }
-    }
-    // Case did not match. Got any more cases to try?
-    if constexpr (sizeof...(other_cases) > 0) {
-      // Try the next cases...
-      if constexpr (kHasReturnType) {
-        auto res = Switch(object, std::forward<OTHER_CASES>(other_cases)...);
-        static_assert(std::is_same_v<decltype(res), ReturnType>,
-                      "Switch case types do not have consistent return type");
-        return res;
-      } else {
-        Switch(object, std::forward<OTHER_CASES>(other_cases)...);
-        return;
-      }
-    } else {
-      // That was the last case. No cases matched.
-      if constexpr (kHasReturnType) {
-        return {};
-      } else {
-        return;
-      }
-    }
+    detail::SwitchImpl<T, void>(
+        object, &type, nullptr,
+        std::make_tuple(std::forward<FIRST_CASE>(first_case),
+                        std::forward<OTHER_CASES>(other_cases)...));
   }
 }
 
