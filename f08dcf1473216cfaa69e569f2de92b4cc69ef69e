@@ -16,6 +16,109 @@
       "message": "James: PTAL. Thanks!",
       "revId": "f08dcf1473216cfaa69e569f2de92b4cc69ef69e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7e49ad_4a94fed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-28T17:53:22Z",
+      "side": 1,
+      "message": "LGTM, just some minor comments, nothing blocking.",
+      "revId": "f08dcf1473216cfaa69e569f2de92b4cc69ef69e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8cad76e_5c5796f9",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-28T17:53:22Z",
+      "side": 1,
+      "message": "Nit: I\u0027d recommend putting Glsl in the function name somewhere to make it bit clearer that this is GLSL-specific.",
+      "range": {
+        "startLine": 189,
+        "startChar": 15,
+        "endLine": 189,
+        "endChar": 30
+      },
+      "revId": "f08dcf1473216cfaa69e569f2de92b4cc69ef69e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9699679_6ffe8507",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-28T17:53:22Z",
+      "side": 1,
+      "message": "Nit: I\u0027d recommend putting Glsl in the function name somewhere to make it clear what this does.\n\nWe could avoid the sem::Type allocations by changing it to a `CastGlslBuiltinIfNeeded` function. It looks like most cases don\u0027t actually require a cast.",
+      "range": {
+        "startLine": 205,
+        "startChar": 29,
+        "endLine": 205,
+        "endChar": 40
+      },
+      "revId": "f08dcf1473216cfaa69e569f2de92b4cc69ef69e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e830e586_05602dca",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-28T17:53:22Z",
+      "side": 1,
+      "message": "WGSL requires that all vertex shaders return position, so I don\u0027t think you need this `writes_to_position` bool.",
+      "revId": "f08dcf1473216cfaa69e569f2de92b4cc69ef69e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5d8dcb_eeedad90",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-01-28T17:53:22Z",
+      "side": 1,
+      "message": "Arguably this part *may* have been better left in the backend? I guess this is why you had to move this to after the SingleEntryPoint transform.",
+      "range": {
+        "startLine": 620,
+        "startChar": 0,
+        "endLine": 621,
+        "endChar": 44
+      },
+      "revId": "f08dcf1473216cfaa69e569f2de92b4cc69ef69e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
