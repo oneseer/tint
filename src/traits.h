@@ -124,7 +124,7 @@ constexpr auto Range() {
 namespace detail {
 
 /// @returns the tuple `t` swizzled by `INDICES`
-template <class TUPLE, std::size_t... INDICES>
+template <typename TUPLE, std::size_t... INDICES>
 constexpr auto Swizzle(TUPLE&& t, std::index_sequence<INDICES...>) {
   return std::make_tuple(std::get<INDICES>(std::forward<TUPLE>(t))...);
 }
@@ -133,10 +133,21 @@ constexpr auto Swizzle(TUPLE&& t, std::index_sequence<INDICES...>) {
 /// @note: This function is intended to be used in a `decltype()` expression,
 /// and returns a pointer-to-tuple as the tuple may hold non-constructable
 /// types.
-template <class TUPLE, std::size_t... INDICES>
+template <typename TUPLE, std::size_t... INDICES>
 constexpr auto* SwizzlePtrTy(std::index_sequence<INDICES...>) {
   using Swizzled = std::tuple<std::tuple_element_t<INDICES, TUPLE>...>;
   return static_cast<Swizzled*>(nullptr);
+}
+
+template <typename TUPLE, typename T, std::size_t START_IDX>
+constexpr int IndexOfType() {
+  if constexpr (START_IDX < std::tuple_size_v<TUPLE>) {
+    return std::is_same_v<std::tuple_element_t<START_IDX, TUPLE>, T>
+               ? START_IDX
+               : IndexOfType<TUPLE, T, START_IDX + 1>();
+  } else {
+    return -1;
+  }
 }
 
 }  // namespace detail
@@ -153,6 +164,13 @@ constexpr auto Slice(TUPLE&& t) {
 template <std::size_t OFFSET, std::size_t COUNT, typename TUPLE>
 using SliceTuple = std::remove_pointer_t<decltype(
     detail::SwizzlePtrTy<TUPLE>(Range<OFFSET, COUNT>()))>;
+
+/// Searches the tuple from left-to-right for the first occurrance of the type
+/// `T`, returning the index of the first found type. If `T` is not found in the
+/// tuple, then -1 is returned. `START_IDX` can be specified to skip the left
+/// most `START_IDX` elements.
+template <typename TUPLE, typename T, std::size_t START_IDX = 0>
+static constexpr int IndexOfType = detail::IndexOfType<TUPLE, T, START_IDX>();
 
 }  // namespace tint::traits
 
