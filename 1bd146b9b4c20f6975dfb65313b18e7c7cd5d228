@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "1bd146b9b4c20f6975dfb65313b18e7c7cd5d228",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1701a74_79bfe018",
+        "filename": "src/reader/spirv/function_cfg_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2252,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-01-31T11:44:14Z",
+      "side": 1,
+      "message": "nit: We usually use `TODO(crbug.com/tint/1406)` for these sorts of TODOs.",
+      "range": {
+        "startLine": 2252,
+        "startChar": 8,
+        "endLine": 2252,
+        "endChar": 17
+      },
+      "revId": "1bd146b9b4c20f6975dfb65313b18e7c7cd5d228",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
