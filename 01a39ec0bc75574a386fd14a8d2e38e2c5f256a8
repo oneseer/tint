@@ -16,6 +16,24 @@
       "message": "It appears that Dawn is using the old tint::Source::file_content field to infer line information. There\u0027s no trivial way for us to migrate to this new API without breaking dawn, so I\u0027ve instead made a CL that rolls Tint along with a Dawn fix:\n\nhttps://dawn-review.googlesource.com/c/dawn/+/78720",
       "revId": "01a39ec0bc75574a386fd14a8d2e38e2c5f256a8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e11c24_37d02dba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-01-31T04:38:33Z",
+      "side": 1,
+      "message": "Thanks!\n\n(I was going to TBR this, let Tint roll then revert the revert. But apparently I don\u0027t know how to TBR anymore. :) )",
+      "parentUuid": "def8343f_35439acc",
+      "revId": "01a39ec0bc75574a386fd14a8d2e38e2c5f256a8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
