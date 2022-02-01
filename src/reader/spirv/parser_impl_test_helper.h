@@ -196,7 +196,7 @@ class ParserImplWrapperForTest {
   /// @param member_ty the type of the member
   /// @param decoration an encoded SPIR-V Decoration
   /// @returns the AST decorations
-  ast::DecorationList ConvertMemberDecoration(uint32_t struct_type_id,
+  ast::AttributeList ConvertMemberDecoration(uint32_t struct_type_id,
                                               uint32_t member_index,
                                               const Type* member_ty,
                                               const Decoration& decoration) {
