@@ -16,6 +16,46 @@
       "message": "A compromise between your request to have a shared_ptr\u003cSource::File\u003e on the Source, and the performance of a raw pointer.\nWe can get away with a shared_ptr on the Diagnostic instead.",
       "revId": "10c47ffe631d3e96d9abad34fbc5ca9a14ba85d1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e646c984_8645e9f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-01T16:01:35Z",
+      "side": 1,
+      "message": "Minor nit, but looks good.",
+      "revId": "10c47ffe631d3e96d9abad34fbc5ca9a14ba85d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdabe113_331283b0",
+        "filename": "src/diagnostic/formatter_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-01T16:01:35Z",
+      "side": 1,
+      "message": "nit: `std::move(message)` OR make the parameter of type `const char*` instead `std::string`",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "10c47ffe631d3e96d9abad34fbc5ca9a14ba85d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
