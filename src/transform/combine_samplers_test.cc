@@ -30,7 +30,8 @@ TEST_F(CombineSamplersTest, EmptyModule) {
   auto* expect = "";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -57,7 +58,8 @@ fn main() -> vec4<f32> {
 )";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -92,7 +94,8 @@ fn main() -> vec4<f32> {
 )";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -126,7 +129,8 @@ fn main() -> vec4<f32> {
   pair.sampler_binding_point.group = 2;
   pair.sampler_binding_point.binding = 3;
   map[pair] = "fuzzy";
-  data.Add<CombineSamplers::BindingInfo>(map);
+  sem::BindingPoint placeholder{1024, 0};
+  data.Add<CombineSamplers::BindingInfo>(map, placeholder);
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -160,7 +164,8 @@ fn main() -> vec4<f32> {
   pair.sampler_binding_point.group = 1;
   pair.sampler_binding_point.binding = 0;
   map[pair] = "fuzzy";
-  data.Add<CombineSamplers::BindingInfo>(map);
+  sem::BindingPoint placeholder{1024, 0};
+  data.Add<CombineSamplers::BindingInfo>(map, placeholder);
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -200,7 +205,8 @@ fn main() -> vec4<f32> {
 )";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -243,7 +249,8 @@ fn main() -> vec4<f32> {
 )";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -286,7 +293,8 @@ fn main() -> vec4<f32> {
 )";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -349,7 +357,8 @@ fn main() -> vec4<f32> {
 )";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -396,7 +405,8 @@ fn main() -> vec4<f32> {
 )";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -443,7 +453,8 @@ fn main() -> vec4<f32> {
 )";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -482,7 +493,8 @@ fn main() -> vec4<f32> {
 )";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -521,7 +533,8 @@ fn main() -> vec4<f32> {
 )";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -552,7 +565,8 @@ fn main() -> vec4<f32> {
 )";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -579,7 +593,8 @@ fn main() -> vec4<f32> {
 )";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -614,7 +629,8 @@ fn main() -> vec4<f32> {
 )";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -645,7 +661,8 @@ fn main() -> vec4<f32> {
 )";
 
   DataMap data;
-  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap());
+  data.Add<CombineSamplers::BindingInfo>(CombineSamplers::BindingMap(),
+                                         sem::BindingPoint());
   auto got = Run<CombineSamplers>(src, data);
 
   EXPECT_EQ(expect, str(got));
