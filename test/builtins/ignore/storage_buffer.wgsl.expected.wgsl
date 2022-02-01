@@ -1,0 +1,19 @@
+builtins/ignore/storage_buffer.wgsl:9:5 warning: use of deprecated builtin
+    ignore(s);
+    ^^^^^^
+
+builtins/ignore/storage_buffer.wgsl:10:5 warning: use of deprecated builtin
+    ignore(s.i);
+    ^^^^^^
+
+struct S {
+  i : i32;
+}
+
+@binding(0) @group(0) var<storage, read_write> s : S;
+
+@stage(compute) @workgroup_size(1)
+fn main() {
+  ignore(s);
+  ignore(s.i);
+}
