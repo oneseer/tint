@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e93023a_34035a10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-01T10:28:08Z",
+      "side": 1,
+      "message": "A compromise between your request to have a shared_ptr\u003cSource::File\u003e on the Source, and the performance of a raw pointer.\nWe can get away with a shared_ptr on the Diagnostic instead.",
+      "revId": "10c47ffe631d3e96d9abad34fbc5ca9a14ba85d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
