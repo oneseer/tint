@@ -56,6 +56,30 @@
       },
       "revId": "10c47ffe631d3e96d9abad34fbc5ca9a14ba85d1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf0e344_8d24a0e9",
+        "filename": "src/diagnostic/formatter_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-01T16:21:35Z",
+      "side": 1,
+      "message": "Meh, test code, but done",
+      "parentUuid": "cdabe113_331283b0",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "10c47ffe631d3e96d9abad34fbc5ca9a14ba85d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
