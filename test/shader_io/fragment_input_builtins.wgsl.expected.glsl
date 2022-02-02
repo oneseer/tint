@@ -10,6 +10,6 @@ void tint_symbol(vec4 position, bool front_facing, uint sample_index, uint sampl
 }
 
 void main() {
-  tint_symbol(gl_FragCoord, gl_FrontFacing, uint(gl_SampleID), uint(gl_SampleMask[0]));
+  tint_symbol(gl_FragCoord, gl_FrontFacing, uint(gl_SampleID), uint(gl_SampleMaskIn[0]));
   return;
 }
