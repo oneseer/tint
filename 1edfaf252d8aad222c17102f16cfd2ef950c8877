@@ -115,6 +115,30 @@
       },
       "revId": "1edfaf252d8aad222c17102f16cfd2ef950c8877",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "869c838b_9f42d10f",
+        "filename": "src/traits.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-02T12:45:30Z",
+      "side": 1,
+      "message": "Aha! Thanks, I missed that.",
+      "parentUuid": "842616bc_3b325698",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 1
+      },
+      "revId": "1edfaf252d8aad222c17102f16cfd2ef950c8877",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
