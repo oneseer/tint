@@ -80,6 +80,30 @@
       },
       "revId": "10c47ffe631d3e96d9abad34fbc5ca9a14ba85d1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3abda096_8974d8c0",
+        "filename": "src/diagnostic/formatter_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-02T12:42:49Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s also why it\u0027s a nit :)",
+      "parentUuid": "8bf0e344_8d24a0e9",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "10c47ffe631d3e96d9abad34fbc5ca9a14ba85d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
