@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc5dc81a_7174eb44",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-02T23:19:04Z",
+      "side": 1,
+      "message": "I\u0027m confused why this has made its way to the public API. Is this the dummy sampler the CombineSamplers transform creates? If so, I thought CombineSamplers was a backend transform, in which case you\u0027d never see the Program with this sampler.\n\nMuch confusion.\n\nCan we chat about this tomorrow?",
+      "range": {
+        "startLine": 139,
+        "startChar": 13,
+        "endLine": 139,
+        "endChar": 24
+      },
+      "revId": "c2f955e29e0a8c8a4f510f60fb9ae06219e762aa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
