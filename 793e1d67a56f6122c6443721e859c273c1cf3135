@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bd44fc_553eef0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-02T19:42:14Z",
+      "side": 1,
+      "message": "Sorry for being annoying. It\u0027s all the same comment that can be addressed with a single additional find-replace, and I now realize I should\u0027ve just said it once :-/",
+      "revId": "793e1d67a56f6122c6443721e859c273c1cf3135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760a928e_1a056436",
+        "filename": "docs/arch.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-02T19:42:14Z",
+      "side": 1,
+      "message": "Nit: s/an/a/",
+      "revId": "793e1d67a56f6122c6443721e859c273c1cf3135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c2187a_6a5ce961",
+        "filename": "src/builtin_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-02T19:42:14Z",
+      "side": 1,
+      "message": "Nit: s/an/a/",
+      "revId": "793e1d67a56f6122c6443721e859c273c1cf3135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38d144e_e03bf16e",
+        "filename": "src/resolver/dependency_graph.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-02T19:42:14Z",
+      "side": 1,
+      "message": "Nit: s/an/a/",
+      "revId": "793e1d67a56f6122c6443721e859c273c1cf3135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d54cd1_75d0a97a",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-02T19:42:14Z",
+      "side": 1,
+      "message": "Nit: s/an/a/",
+      "revId": "793e1d67a56f6122c6443721e859c273c1cf3135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "649244a4_0c007b16",
+        "filename": "src/sem/builtin.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-02T19:42:14Z",
+      "side": 1,
+      "message": "Nit: s/an/a/",
+      "revId": "793e1d67a56f6122c6443721e859c273c1cf3135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99449bd1_32f86ba4",
+        "filename": "src/writer/glsl/generator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-02T19:42:14Z",
+      "side": 1,
+      "message": "Nit: s/an/a/",
+      "revId": "793e1d67a56f6122c6443721e859c273c1cf3135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5013c10a_ff77467b",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-02T19:42:14Z",
+      "side": 1,
+      "message": "Nit: s/an/a/",
+      "revId": "793e1d67a56f6122c6443721e859c273c1cf3135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d4843c2_8b85f880",
+        "filename": "src/writer/msl/generator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-02T19:42:14Z",
+      "side": 1,
+      "message": "Nit: s/an/a/",
+      "revId": "793e1d67a56f6122c6443721e859c273c1cf3135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a1596eb_3c07f4e1",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-02T19:42:14Z",
+      "side": 1,
+      "message": "Nit: s/an/a/",
+      "revId": "793e1d67a56f6122c6443721e859c273c1cf3135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3498948e_cca335a8",
+        "filename": "tools/src/cmd/builtin-gen/sem/sem.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-02T19:42:14Z",
+      "side": 1,
+      "message": "Nit: s/an/a/",
+      "revId": "793e1d67a56f6122c6443721e859c273c1cf3135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
