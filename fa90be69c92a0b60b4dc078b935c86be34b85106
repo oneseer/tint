@@ -16,6 +16,40 @@
       "message": "Thanks!",
       "revId": "fa90be69c92a0b60b4dc078b935c86be34b85106",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ef0edd_1d2f71ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-02T15:33:37Z",
+      "side": 1,
+      "message": "Dan sent feedback on the message.  I have an alternate suggestion that *might* be more readable.",
+      "revId": "fa90be69c92a0b60b4dc078b935c86be34b85106",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715e64f0_c10101d3",
+        "filename": "src/resolver/resolver_validation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-02T15:33:37Z",
+      "side": 1,
+      "message": "From dsinclair@\n\n---\nThe fail text you have in there is a bit hard to follow. If I just read the fail text it sounds like I could do if (a) {b +\u003d1; } else {break;} or with the break as a single statement in the true block. I think you have an or when you want an and? as break can be the only statement in both blocks, right?\n---\n\n\nHow about:\n\nbreak statement in a continuing block must be the only action of an \u0027if\u0027 statement, where that \u0027if\u0027 statement must appear last in the continuing block.\n\n\n?",
+      "revId": "fa90be69c92a0b60b4dc078b935c86be34b85106",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
