@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6a9eb9_017237d8",
+        "filename": "src/castable.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-02T12:41:40Z",
+      "side": 1,
+      "message": "\"two\"",
+      "range": {
+        "startLine": 221,
+        "startChar": 31,
+        "endLine": 221,
+        "endChar": 33
+      },
+      "revId": "1edfaf252d8aad222c17102f16cfd2ef950c8877",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6487e734_95381158",
+        "filename": "src/castable.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-02T12:41:40Z",
+      "side": 1,
+      "message": "Very cool optimization!",
+      "range": {
+        "startLine": 223,
+        "startChar": 8,
+        "endLine": 224,
+        "endChar": 78
+      },
+      "revId": "1edfaf252d8aad222c17102f16cfd2ef950c8877",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08a06cf_efcba6c8",
+        "filename": "src/traits.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-02T12:41:40Z",
+      "side": 1,
+      "message": "Makes me so happy 😊",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "1edfaf252d8aad222c17102f16cfd2ef950c8877",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02420595_db2fd140",
+        "filename": "src/traits.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-02T12:41:40Z",
+      "side": 1,
+      "message": "Is there a reason for these traits changes and tests as part of this CL?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 1
+      },
+      "revId": "1edfaf252d8aad222c17102f16cfd2ef950c8877",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
