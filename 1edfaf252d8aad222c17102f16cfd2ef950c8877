@@ -91,6 +91,30 @@
       },
       "revId": "1edfaf252d8aad222c17102f16cfd2ef950c8877",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842616bc_3b325698",
+        "filename": "src/traits.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-02T12:43:36Z",
+      "side": 1,
+      "message": "They\u0027re used by Slice and SliceTuple, which are used in Castable?",
+      "parentUuid": "02420595_db2fd140",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 1
+      },
+      "revId": "1edfaf252d8aad222c17102f16cfd2ef950c8877",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
