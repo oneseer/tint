@@ -22,6 +22,30 @@
       },
       "revId": "c2f955e29e0a8c8a4f510f60fb9ae06219e762aa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ebbb3b_4376f1a0",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-02T23:53:17Z",
+      "side": 1,
+      "message": "Sure. I\u0027ll try to explain it here while it\u0027s still somewhat fresh in my mind.\n\nWhen Tint combines a valid Texture with the placeholder sampler, it needs a way\nto inform Dawn that it has done so, so that Dawn can tell it the uniform name\nto use in the mapping. Without it, the CombineSamplers transform won\u0027t rename\nthe generated uniform, and Dawn won\u0027t find it. So Dawn passes a group/binding \nfor the placeholder (invalid, so it won\u0027t actually collide with anything), and \nwhen it sees that binding come back from Tint it uses the placeholder name.\n\nIt might help to look at the corresponding change on \nthe Dawn side (not yet landed):\n\nhttps://dawn-review.googlesource.com/c/dawn/+/67540/7..8/src/dawn_native/opengl/ShaderModuleGL.cpp\n\nand what Dawn does with it here:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn_native/opengl/ShaderModuleGL.cpp;l\u003d57\n\nThe SPIRV-Cross path actually exposes an API to insert a placeholder sampler into\nthe AST, called here:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn_native/opengl/ShaderModuleGL.cpp;l\u003d327\n\nIt then checks for the generated ID here:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn_native/opengl/ShaderModuleGL.cpp;l\u003d338\n\nWe can do that, if you like, but we\u0027d need to change GetSamplerTextureUses()\nfrom returning BindingPoints to returning Variables (or some Inspector-sanitized\nversion of same) so we\u0027d know when we\u0027ve found the placeholder. We\u0027d also need\na way of generating a binding point for the generated variable, since (unlike\nSPIRV-Cross) we need valid binding points.",
+      "parentUuid": "fc5dc81a_7174eb44",
+      "range": {
+        "startLine": 139,
+        "startChar": 13,
+        "endLine": 139,
+        "endChar": 24
+      },
+      "revId": "c2f955e29e0a8c8a4f510f60fb9ae06219e762aa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
