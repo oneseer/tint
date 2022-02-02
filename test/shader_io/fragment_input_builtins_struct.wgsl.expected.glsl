@@ -1,6 +1,5 @@
-SKIP: FAILED
-
 #version 310 es
+#extension GL_OES_sample_variables : require
 precision mediump float;
 
 struct FragmentInputs {
@@ -22,10 +21,3 @@ void main() {
   tint_symbol(tint_symbol_1);
   return;
 }
-Error parsing GLSL shader:
-ERROR: 0:19: 'gl_SampleID' : required extension not requested: GL_OES_sample_variables
-ERROR: 0:19: '' : compilation terminated 
-ERROR: 2 compilation errors.  No code generated.
-
-
-
