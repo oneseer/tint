@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "562f5c6d_47ec6500",
+        "filename": "src/transform/promote_side_effects_to_decl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-02T14:30:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d976fb40_d82edd46",
+      "range": {
+        "startLine": 739,
+        "startChar": 7,
+        "endLine": 739,
+        "endChar": 64
+      },
+      "revId": "8156baeb5a1045dedeffffcc59cedb9a04f9775c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f71d3a7_0d7020bc",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-02T04:04:15Z",
       "side": 1,
       "message": "We end up with empty blocks, which is ugly, but not incorrect. We could modify a few of our backends to check for empty blocks, but probably we should add a sanitizer transform to remove empty blocks. In fact, this same transform could go as far as merging its block with a parent block if there are no decls in it, which would also fix the extra nested blocks this change introduces.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 5
+      },
+      "revId": "8156baeb5a1045dedeffffcc59cedb9a04f9775c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc73f89_59d884bd",
+        "filename": "test/statements/for/condition/array_ctor.wgsl.expected.glsl",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-02T14:30:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f71d3a7_0d7020bc",
       "range": {
         "startLine": 15,
         "startChar": 0,
