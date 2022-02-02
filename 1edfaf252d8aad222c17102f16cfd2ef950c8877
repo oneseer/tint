@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e426057a_7dcb019e",
+        "filename": "src/castable.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-02T14:24:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e6a9eb9_017237d8",
+      "range": {
+        "startLine": 221,
+        "startChar": 31,
+        "endLine": 221,
+        "endChar": 33
+      },
+      "revId": "1edfaf252d8aad222c17102f16cfd2ef950c8877",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6487e734_95381158",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-02T12:41:40Z",
       "side": 1,
       "message": "Very cool optimization!",
+      "range": {
+        "startLine": 223,
+        "startChar": 8,
+        "endLine": 224,
+        "endChar": 78
+      },
+      "revId": "1edfaf252d8aad222c17102f16cfd2ef950c8877",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b5aa71_16fd1fc8",
+        "filename": "src/castable.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-02T14:24:05Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "6487e734_95381158",
       "range": {
         "startLine": 223,
         "startChar": 8,
