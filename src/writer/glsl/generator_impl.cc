@@ -170,10 +170,17 @@ bool GeneratorImpl::Generate() {
     }
   }
 
+  TextBuffer extensions;
+
+  if (requires_oes_sample_variables) {
+    extensions.Append("#extension GL_OES_sample_variables : require");
+  }
+
   auto indent = current_buffer_->current_indent;
-  if (!extensions_.lines.empty()) {
-    current_buffer_->Insert(extensions_, helpers_insertion_point, indent);
-    helpers_insertion_point += extensions_.lines.size();
+
+  if (!extensions.lines.empty()) {
+    current_buffer_->Insert(extensions, helpers_insertion_point, indent);
+    helpers_insertion_point += extensions.lines.size();
   }
 
   current_buffer_->Insert("precision mediump float;", helpers_insertion_point++,
@@ -206,8 +213,8 @@ bool GeneratorImpl::EmitIndexAccessor(
 
 bool GeneratorImpl::EmitBitcast(std::ostream& out,
                                 const ast::BitcastExpression* expr) {
-  auto* src_type = TypeOf(expr->expr);
-  auto* dst_type = TypeOf(expr);
+  auto* src_type = TypeOf(expr->expr)->UnwrapRef();
+  auto* dst_type = TypeOf(expr)->UnwrapRef();
 
   if (!dst_type->is_integer_scalar_or_vector() &&
       !dst_type->is_float_scalar_or_vector()) {
@@ -1813,14 +1820,24 @@ bool GeneratorImpl::EmitWorkgroupVariable(const sem::Variable* var) {
   return true;
 }
 
+bool RequiresOESSampleVariables(ast::Builtin builtin) {
+  switch (builtin) {
+    case ast::Builtin::kSampleIndex:
+    case ast::Builtin::kSampleMask:
+      return true;
+    default:
+      return false;
+  }
+}
+
 bool GeneratorImpl::EmitIOVariable(const sem::Variable* var) {
   auto* decl = var->Declaration();
 
   auto* builtin = ast::GetAttribute<ast::BuiltinAttribute>(decl->attributes);
   if (builtin) {
     // Use of gl_SampleID requires the GL_OES_sample_variables extension
-    if (builtin->builtin == ast::Builtin::kSampleIndex) {
-      extensions_.Append("#extension GL_OES_sample_variables : require");
+    if (RequiresOESSampleVariables(builtin->builtin)) {
+      requires_oes_sample_variables = true;
     }
     // Do not emit builtin (gl_) variables.
     return true;
