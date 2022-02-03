@@ -14,44 +14,77 @@
 
 #include "src/transform/promote_side_effects_to_decl.h"
 
+#include <memory>
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <utility>
+#include <vector>
 
 #include "src/program_builder.h"
 #include "src/sem/block_statement.h"
 #include "src/sem/call.h"
 #include "src/sem/expression.h"
 #include "src/sem/for_loop_statement.h"
+#include "src/sem/function.h"
 #include "src/sem/if_statement.h"
 #include "src/sem/statement.h"
 #include "src/sem/type_constructor.h"
+#include "src/transform/manager.h"
 #include "src/utils/reverse.h"
+#include "src/utils/scoped_assignment.h"
 
 TINT_INSTANTIATE_TYPEINFO(tint::transform::PromoteSideEffectsToDecl);
 TINT_INSTANTIATE_TYPEINFO(tint::transform::PromoteSideEffectsToDecl::Config);
 
-namespace tint {
-namespace transform {
+namespace tint::transform {
+namespace {
+using Config = PromoteSideEffectsToDecl::Config;
 
-/// Private implementation of PromoteSideEffectsToDecl transform
-class PromoteSideEffectsToDecl::State {
- private:
+/// Base state class for common members
+class StateBase {
+ protected:
   CloneContext& ctx;
   const Config& cfg;
   ProgramBuilder& b;
 
+  /// Expressions marked as no longer having side-effects
+  std::unordered_set<const ast::Expression*> no_side_effects;
+
+  // Returns true if at least one arg of `binary_expr` can be affected by
+  // side-effects.
+  bool CanReceiveSideEffects(const ast::BinaryExpression* binary_expr) const {
+    auto& sem = ctx.src->Sem();
+    auto* lhs = sem.Get(binary_expr->lhs);
+    auto* rhs = sem.Get(binary_expr->rhs);
+    auto can_receive_side_effects = [](const sem::Expression* e) {
+      // For now, only constant values cannot receive side effects
+      return !e->ConstantValue().IsValid();
+    };
+    return can_receive_side_effects(lhs) && can_receive_side_effects(rhs);
+  }
+
+  StateBase(CloneContext& ctx_in, const Config& cfg_in)
+      : ctx(ctx_in), cfg(cfg_in), b(*ctx_in.dst) {}
+};
+
+struct ExpressionsToDecls : Castable<PromoteSideEffectsToDecl, Transform> {
+  class State;
+  void Run(CloneContext& ctx, const DataMap& inputs, DataMap&) const override;
+};
+
+class ExpressionsToDecls::State : public StateBase {
   /// Holds information about a for-loop that needs to be decomposed into a
-  /// loop, so that declaration statements can be inserted before the condition
-  /// expression or continuing statement.
+  /// loop, so that declaration statements can be inserted before the
+  /// condition expression or continuing statement.
   struct LoopInfo {
     ast::StatementList cond_decls;
     ast::StatementList cont_decls;
   };
 
   /// Holds information about 'if's with 'else-if' statements that need to be
-  /// decomposed into 'if {else}' so that declaration statements can be inserted
-  /// before the condition expression.
+  /// decomposed into 'if {else}' so that declaration statements can be
+  /// inserted before the condition expression.
   struct IfInfo {
     /// Info for each else-if that needs decomposing
     struct ElseIfInfo {
@@ -63,14 +96,23 @@ class PromoteSideEffectsToDecl::State {
     std::unordered_map<const sem::ElseStatement*, ElseIfInfo> else_ifs;
   };
 
-  // For-loops that need to be decomposed to loops.
+  /// For-loops that need to be decomposed to loops.
   std::unordered_map<const sem::ForLoopStatement*, LoopInfo> loops;
 
-  /// If statements with 'else if's that need to be decomposed to 'else { if }'
+  /// If statements with 'else if's that need to be decomposed to 'else { if
+  /// }'
   std::unordered_map<const sem::IfStatement*, IfInfo> ifs;
 
+  ///// Expressions marked as no longer having side-effects
+  // std::unordered_set<const ast::Expression*> no_side_effects;
+
+  /// Expressions to hoist to a let, keyed off the owning statement so that the
+  /// root-most expression of the statement is hoisted.
+  std::vector<std::pair<const sem::Statement*, const ast::Expression*>>
+      hoist_to_lets;
+
   // Inserts `decl` before `sem_expr`, possibly marking a for-loop to be
-  // converted to a loop, or an else-if to an else { if }..
+  // converted to a loop, or an else-if to an else { if }.
   bool InsertBefore(const sem::Expression* sem_expr,
                     const ast::VariableDeclStatement* decl) {
     auto* sem_stmt = sem_expr->Stmt();
@@ -127,6 +169,27 @@ class PromoteSideEffectsToDecl::State {
     return false;
   }
 
+  // Hoists `expr` to a `let` or `var` with optional `decl_name`, inserting it
+  // before `before_expr`.
+  bool HoistToDeclBefore(const sem::Expression* before_expr,
+                         const ast::Expression* expr,
+                         bool as_const,
+                         const char* decl_name = "") {
+    // Construct the let/var that holds the hoisted expr
+    auto name = b.Symbols().New(decl_name);
+    auto* v = as_const ? b.Const(name, nullptr, ctx.Clone(expr))
+                       : b.Var(name, nullptr, ctx.Clone(expr));
+    auto* decl = b.Decl(v);
+
+    if (!InsertBefore(before_expr, decl)) {
+      return false;
+    }
+
+    // Replace the initializer expression with a reference to the let
+    ctx.Replace(expr, b.Expr(name));
+    return true;
+  }
+
   // Hoists array and structure initializers to a constant variable, declared
   // just before the statement of usage.
   bool TypeConstructorToLet(const ast::CallExpression* expr) {
@@ -160,18 +223,7 @@ class PromoteSideEffectsToDecl::State {
       return true;
     }
 
-    // Construct the let that holds the hoisted initializer
-    auto name = b.Sym();
-    auto* let = b.Const(name, nullptr, ctx.Clone(expr));
-    auto* let_decl = b.Decl(let);
-
-    if (!InsertBefore(ctor, let_decl)) {
-      return false;
-    }
-
-    // Replace the initializer expression with a reference to the let
-    ctx.Replace(expr, b.Expr(name));
-    return true;
+    return HoistToDeclBefore(ctor, expr, true);
   }
 
   // Extracts array and matrix values that are dynamically indexed to a
@@ -193,18 +245,84 @@ class PromoteSideEffectsToDecl::State {
       return true;
     }
 
-    // Construct a `var` declaration to hold the value in memory.
     // TODO(bclayton): group multiple accesses in the same object.
     // e.g. arr[i] + arr[i+1] // Don't create two vars for this
-    auto var_name = b.Symbols().New("var_for_index");
-    auto* var_decl = b.Decl(b.Var(var_name, nullptr, ctx.Clone(object_expr)));
+    return HoistToDeclBefore(indexed, object_expr, false, "var_for_index");
+  }
 
-    if (!InsertBefore(indexed, var_decl)) {
-      return false;
+  // To ensure evaluation order, hoists the lhs of side-effecting non-logical
+  // binary expressions to a let. Logical binary expressions are scheduled for
+  // later decomposition to ensure short-circuiting behaviour.
+  bool BinaryToLet(const ast::BinaryExpression* binary_expr) {
+    auto& sem = ctx.src->Sem();
+    auto* lhs = sem.Get(binary_expr->lhs);
+    auto* rhs = sem.Get(binary_expr->rhs);
+
+    // Determine if lhs has side-effects. If lhs is a binary expression, we may
+    // have hoisted it to a let, so check no_side_effects as well.
+    const bool lhs_has_se =
+        lhs->HasSideEffects() && !no_side_effects.count(binary_expr->lhs);
+
+    const bool rhs_has_se = rhs->HasSideEffects();
+
+    if (!CanReceiveSideEffects(binary_expr)) {
+      if (!lhs_has_se && !rhs_has_se) {
+        no_side_effects.insert(binary_expr);
+      }
+      return true;
     }
 
-    // Replace the original index expression with the new `var`.
-    ctx.Replace(object_expr, b.Expr(var_name));
+    if (!binary_expr->IsLogical()) {
+      // Regular binary operation, no short-circuiting required
+
+      if (lhs_has_se || rhs_has_se) {
+        // If lhs or rhs have side-effects, it's enough to hoist only the lhs
+        // to a let.
+        auto* sem_expr = sem.Get(binary_expr);
+        if (!HoistToDeclBefore(sem_expr, binary_expr->lhs, true)) {
+          return false;
+        }
+      }
+
+      // We may have hoisted lhs to a let, but rhs may still have side-effects.
+      if (!rhs_has_se) {
+        no_side_effects.insert(binary_expr);
+      }
+
+    } else {
+      // During this pass, hoist root-most logical binary expressions that
+      // are not in a variable decl to a let. We then decompose them in
+      // ExpressionsToDecls.
+      // TODO(amaiorano): Support more than just VariableDecl: Call, If, Return,
+      // and Switch.
+      if (lhs_has_se || rhs_has_se) {
+        auto* sem_stmt = sem.Get(binary_expr)->Stmt();
+        auto* stmt = sem_stmt->Declaration();
+        if (!(stmt->Is<ast::VariableDeclStatement>() &&
+              sem_stmt->Parent()->Is<sem::BlockStatement>())) {
+          // We process children before parentsorder, so only check the back of
+          // the vector.
+          if (!hoist_to_lets.empty() &&
+              hoist_to_lets.back().first == sem_stmt) {
+            hoist_to_lets.back().second = binary_expr;
+          } else {
+            hoist_to_lets.emplace_back(sem_stmt, binary_expr);
+          }
+        }
+      }
+    }
+
+    return true;
+  }
+
+  // Hoists expressions in `hoist_to_lets` to lets.
+  bool HoistToLets() {
+    for (auto const& [_, expr] : hoist_to_lets) {
+      auto* before_expr = ctx.src->Sem().Get(expr);
+      if (!HoistToDeclBefore(before_expr, expr, true)) {
+        return false;
+      }
+    }
     return true;
   }
 
@@ -341,31 +459,12 @@ class PromoteSideEffectsToDecl::State {
   }
 
  public:
-  /// Constructor
-  /// @param ctx_in the CloneContext primed with the input program and
-  /// @param cfg_in the transform config
-  /// ProgramBuilder
-  explicit State(CloneContext& ctx_in, const Config& cfg_in)
-      : ctx(ctx_in), cfg(cfg_in), b(*ctx_in.dst) {}
+  State(CloneContext& ctx_in, const Config& cfg_in)
+      //: ctx(ctx_in), cfg(cfg_in), b(*ctx_in.dst) {}
+      : StateBase(ctx_in, cfg_in) {}
 
   /// Runs the transform
   void Run() {
-    // Scan the AST nodes for expressions that need to be promoted to their own
-    // constant or variable declaration.
-
-    // Note: Correct handling of nested expressions is guaranteed due to the
-    // depth-first traversal of the ast::Node::Clone() methods:
-    //
-    // The inner-most expressions are traversed first, and they are hoisted
-    // to variables declared just above the statement of use. The outer
-    // expression will then be hoisted, inserting themselves between the
-    // inner declaration and the statement of use. This pattern applies
-    // correctly to any nested depth.
-    //
-    // Depth-first traversal of the AST is guaranteed because AST nodes are
-    // fully immutable and require their children to be constructed first so
-    // their pointer can be passed to the parent's constructor.
-
     for (auto* node : ctx.src->ASTNodes().Objects()) {
       if (cfg.type_ctor_to_let) {
         if (auto* call_expr = node->As<ast::CallExpression>()) {
@@ -382,8 +481,17 @@ class PromoteSideEffectsToDecl::State {
           }
         }
       }
+
+      if (cfg.ensure_order_of_eval) {
+        if (auto* binary_expr = node->As<ast::BinaryExpression>()) {
+          if (!BinaryToLet(binary_expr)) {
+            return;
+          }
+        }
+      }
     }
 
+    HoistToLets();
     ForLoopsToLoops();
     ElseIfsToElseWithNestedIfs();
 
@@ -391,12 +499,9 @@ class PromoteSideEffectsToDecl::State {
   }
 };
 
-PromoteSideEffectsToDecl::PromoteSideEffectsToDecl() = default;
-PromoteSideEffectsToDecl::~PromoteSideEffectsToDecl() = default;
-
-void PromoteSideEffectsToDecl::Run(CloneContext& ctx,
-                                   const DataMap& inputs,
-                                   DataMap&) const {
+void ExpressionsToDecls::Run(CloneContext& ctx,
+                             const DataMap& inputs,
+                             DataMap&) const {
   auto* cfg = inputs.Get<Config>();
   if (cfg == nullptr) {
     ctx.dst->Diagnostics().add_error(
@@ -409,12 +514,271 @@ void PromoteSideEffectsToDecl::Run(CloneContext& ctx,
   state.Run();
 }
 
+struct DecomposeForShortCircuitEval
+    : Castable<PromoteSideEffectsToDecl, Transform> {
+  class State;
+  void Run(CloneContext& ctx, const DataMap& inputs, DataMap&) const override;
+};
+
+class DecomposeForShortCircuitEval::State : public StateBase {
+  /// Holds information about binary expressions that need to be decomposed to
+  /// ensure short-circuit evaluation order.
+  struct ShortCircuitInfo {
+    std::unordered_set<const ast::BinaryExpression*> binary_expressions;
+  };
+  /// Statements that need to be replaced by one with its expression tree
+  /// decomposed to ensure short-circuit evaluation order.
+  std::unordered_map<const sem::Statement*, ShortCircuitInfo> short_circuits;
+
+  // Gathers logical binary expressions to decompose for short-circuit
+  // evaluation into `short_circuits`, handled later by
+  // DecomposeShortCircuitBinaryExpressions().
+  bool GatherShortCircuitBinary(const ast::BinaryExpression* binary_expr) {
+    if (!binary_expr->IsLogical()) {
+      return true;
+    }
+
+    auto& sem = ctx.src->Sem();
+    auto* lhs = sem.Get(binary_expr->lhs);
+    auto* rhs = sem.Get(binary_expr->rhs);
+
+    // Determine if lhs has side-effects. For short-circuit decomposition, we
+    // process nodes recursively in the order: lhs, curr, rhs; so we only care
+    // of the lhs was marked as having no more side effects.
+    const bool lhs_has_se =
+        lhs->HasSideEffects() && !no_side_effects.count(binary_expr->lhs);
+
+    const bool rhs_has_se = rhs->HasSideEffects();
+
+    if (!CanReceiveSideEffects(binary_expr)) {
+      if (!lhs_has_se && !rhs_has_se) {
+        no_side_effects.insert(binary_expr);
+      }
+      return true;
+    }
+
+    if (lhs_has_se || rhs_has_se) {
+      auto* owner_stmt = sem.Get(binary_expr)->Stmt();
+      short_circuits[owner_stmt].binary_expressions.insert(binary_expr);
+    }
+
+    no_side_effects.insert(binary_expr);
+
+    return true;
+  }
+
+  // Recursive function used to decompose an expression for short-circuit eval.
+  const ast::Expression* Decompose(
+      std::unique_ptr<ast::StatementList>& root_stmts,
+      const ast::Expression* expr,
+      const ShortCircuitInfo& info,
+      ast::StatementList* curr_stmts = nullptr) {
+    // Helper to avoid passing in same args
+    auto decompose = [&](auto& e) {
+      return Decompose(root_stmts, e, info, curr_stmts);
+    };
+
+    if (auto* bin_expr = expr->As<ast::BinaryExpression>()) {
+      if (!info.binary_expressions.count(bin_expr)) {
+        // No short-circuit, emit usual binary expr
+        ctx.Replace(bin_expr->lhs, decompose(bin_expr->lhs));
+        ctx.Replace(bin_expr->rhs, decompose(bin_expr->rhs));
+        return ctx.Clone(bin_expr);
+      }
+
+      // Decompose into ifs to implement short-circuiting
+
+      if (!root_stmts) {
+        root_stmts.reset(new ast::StatementList());
+        curr_stmts = root_stmts.get();
+      }
+
+      auto name = b.Sym();
+      curr_stmts->push_back(
+          b.Decl(b.Var(name, nullptr, decompose(bin_expr->lhs))));
+
+      const ast::Expression* if_cond = nullptr;
+      if (bin_expr->IsLogicalOr()) {
+        if_cond = b.Not(name);
+      } else {
+        if_cond = b.Expr(name);
+      }
+
+      const ast::BlockStatement* if_body = nullptr;
+      {
+        ast::StatementList stmts;
+        TINT_SCOPED_ASSIGNMENT(curr_stmts, &stmts);
+        auto* new_rhs = decompose(bin_expr->rhs);
+        curr_stmts->push_back(b.Assign(name, new_rhs));
+        if_body = b.Block(std::move(*curr_stmts));
+      }
+
+      curr_stmts->push_back(b.If(if_cond, if_body));
+
+      return b.Expr(name);
+
+    } else if (auto* idx = expr->As<ast::IndexAccessorExpression>()) {
+      ctx.Replace(idx->object, decompose(idx->object));
+      ctx.Replace(idx->index, decompose(idx->index));
+      return ctx.Clone(idx);
+
+    } else if (auto* bitcast = expr->As<ast::BitcastExpression>()) {
+      ctx.Replace(bitcast->expr, decompose(bitcast->expr));
+      return ctx.Clone(bitcast);
+
+    } else if (auto* call = expr->As<ast::CallExpression>()) {
+      if (call->target.name) {
+        ctx.Replace(call->target.name, decompose(call->target.name));
+      }
+      for (auto* a : call->args) {
+        ctx.Replace(a, decompose(a));
+      }
+      return ctx.Clone(call);
+
+    } else if (auto* member = expr->As<ast::MemberAccessorExpression>()) {
+      ctx.Replace(member->structure, decompose(member->structure));
+      ctx.Replace(member->member, decompose(member->member));
+      return ctx.Clone(member);
+
+    } else if (auto* unary = expr->As<ast::UnaryOpExpression>()) {
+      ctx.Replace(unary->expr, decompose(unary->expr));
+      return ctx.Clone(unary);
+
+    } else if (expr->IsAnyOf<ast::LiteralExpression, ast::IdentifierExpression,
+                             ast::PhonyExpression>()) {
+      // Leaf expression, just clone as is
+      return ctx.Clone(expr);
+    }
+
+    TINT_ICE(AST, b.Diagnostics())
+        << "unhandled expression type: " << expr->TypeInfo().name;
+    return nullptr;
+  }
+
+  // Replaces statements in `short_circuits` by ones with its expression tree
+  // decomposed to ensure short-circuit evaluation order.
+  void DecomposeShortCircuitBinaryExpressions() {
+    ctx.ReplaceAll([&](const ast::Statement* stmt) -> const ast::Statement* {
+      // Process statements that are scheduled for short-circuit decomposition.
+      // These must be variable declarations in blocks by now.
+
+      auto& sem = ctx.src->Sem();
+      auto* sem_stmt = sem.Get(stmt);
+      auto it = short_circuits.find(sem_stmt);
+      if (it == short_circuits.end()) {
+        return nullptr;
+      }
+      auto& info = it->second;
+
+      if (auto* var_decl = stmt->As<ast::VariableDeclStatement>()) {
+        auto* block = sem_stmt->Parent()->As<sem::BlockStatement>();
+        if (!block) {
+          TINT_ICE(Transform, b.Diagnostics())
+              << "VariableDeclStatement should have been hoisted to a "
+                 "let/var in a previous pass";
+          return nullptr;
+        }
+
+        auto* var = var_decl->variable;
+
+        // Decompose the constructor expression
+        std::unique_ptr<ast::StatementList> root_stmts;
+        ctx.Replace(var->constructor,
+                    Decompose(root_stmts, var->constructor, info));
+        const ast::Statement* new_var_decl = b.Decl(ctx.Clone(var));
+
+        if (root_stmts) {
+          // What we want is to replace the input variable decl with the new
+          // one we just made, inserting statements in root_stmts above it.
+          // But we cannot insert above the node we're currently processing,
+          // so instead, we will return the first statement in root_stmts, and
+          // insert the rest + the new variable decl after it.
+          auto* result = root_stmts->front();
+          root_stmts->erase(root_stmts->begin());
+
+          for (auto* s : *root_stmts) {
+            ctx.InsertAfter(block->Declaration()->statements, stmt, s);
+          }
+          ctx.InsertAfter(block->Declaration()->statements, stmt, new_var_decl);
+
+          return result;
+
+        } else {
+          // For non-root statements, we can simply return the new decl, as
+          // we've already inserted any statements into the body of the parent
+          // `if` statement.
+          return new_var_decl;
+        }
+      }
+
+      // Not handled yet -- maybe we never want to handle these (always
+      // hoist binary expressions into a let)
+      TINT_ICE(Transform, b.Diagnostics())
+          << "Short-circuit binary expressions should have been hoisted to a "
+             "let/var in a previous pass";
+      return nullptr;
+    });
+  }
+
+ public:
+  State(CloneContext& ctx_in, const Config& cfg_in)
+      //: ctx(ctx_in), cfg(cfg_in), b(*ctx_in.dst) {}
+      : StateBase(ctx_in, cfg_in) {}
+
+  /// Runs the transform
+  void Run() {
+    if (cfg.ensure_order_of_eval) {
+      for (auto* node : ctx.src->ASTNodes().Objects()) {
+        if (auto* binary_expr = node->As<ast::BinaryExpression>()) {
+          if (!GatherShortCircuitBinary(binary_expr)) {
+            return;
+          }
+        }
+      }
+
+      DecomposeShortCircuitBinaryExpressions();
+    }
+
+    ctx.Clone();
+  }
+};
+
+void DecomposeForShortCircuitEval::Run(CloneContext& ctx,
+                                       const DataMap& inputs,
+                                       DataMap&) const {
+  auto* cfg = inputs.Get<Config>();
+  if (cfg == nullptr) {
+    ctx.dst->Diagnostics().add_error(
+        diag::System::Transform,
+        "missing transform data for " + std::string(TypeInfo().name));
+    return;
+  }
+
+  State state(ctx, *cfg);
+  state.Run();
+}
+
+}  // namespace
+
+PromoteSideEffectsToDecl::PromoteSideEffectsToDecl() = default;
+PromoteSideEffectsToDecl::~PromoteSideEffectsToDecl() = default;
+
+Output PromoteSideEffectsToDecl::Run(const Program* program,
+                                     const DataMap& data) const {
+  transform::Manager manager;
+  manager.append(std::make_unique<ExpressionsToDecls>());
+  manager.append(std::make_unique<DecomposeForShortCircuitEval>());
+  auto output = manager.Run(program, data);
+  return output;
+}
+
 PromoteSideEffectsToDecl::Config::Config(bool type_ctor_to_let_in,
-                                         bool dynamic_index_to_var_in)
+                                         bool dynamic_index_to_var_in,
+                                         bool ensure_order_of_eval_in)
     : type_ctor_to_let(type_ctor_to_let_in),
-      dynamic_index_to_var(dynamic_index_to_var_in) {}
+      dynamic_index_to_var(dynamic_index_to_var_in),
+      ensure_order_of_eval(ensure_order_of_eval_in) {}
 
 PromoteSideEffectsToDecl::Config::~Config() = default;
 
-}  // namespace transform
-}  // namespace tint
+}  // namespace tint::transform

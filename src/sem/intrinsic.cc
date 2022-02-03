@@ -159,5 +159,15 @@ bool Intrinsic::IsAtomic() const {
   return IsAtomicIntrinsic(type_);
 }
 
+bool Intrinsic::HasSideEffects() const {
+  if (IsAtomic() && type_ != sem::IntrinsicType::kAtomicLoad) {
+    return true;
+  }
+  if (type_ == sem::IntrinsicType::kTextureStore) {
+    return true;
+  }
+  return false;
+}
+
 }  // namespace sem
 }  // namespace tint

@@ -28,7 +28,8 @@ TEST_F(PromoteSideEffectsToDeclTest, EmptyModule) {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ false);
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -58,7 +59,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ true,
-                                             /* dynamic_index_to_var */ false);
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -92,7 +94,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ true,
-                                             /* dynamic_index_to_var */ false);
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -120,7 +123,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ true,
-                                             /* dynamic_index_to_var */ false);
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -160,7 +164,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ true,
-                                             /* dynamic_index_to_var */ false);
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -197,7 +202,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ true,
-                                             /* dynamic_index_to_var */ false);
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -234,7 +240,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ true,
-                                             /* dynamic_index_to_var */ false);
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -276,7 +283,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ true,
-                                             /* dynamic_index_to_var */ false);
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -310,7 +318,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ true,
-                                             /* dynamic_index_to_var */ false);
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -363,7 +372,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ true,
-                                             /* dynamic_index_to_var */ false);
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -387,7 +397,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ true,
-                                             /* dynamic_index_to_var */ false);
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -439,7 +450,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ true,
-                                             /* dynamic_index_to_var */ false);
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -481,7 +493,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ true,
-                                             /* dynamic_index_to_var */ false);
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -509,7 +522,8 @@ let module_str : S = S(1, 2.0, 3);
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ true,
-                                             /* dynamic_index_to_var */ false);
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -535,7 +549,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -561,7 +576,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -595,7 +611,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -626,7 +643,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -657,7 +675,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -693,7 +712,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -729,7 +749,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -772,7 +793,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -808,7 +830,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -864,7 +887,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -900,7 +924,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -956,7 +981,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -974,7 +1000,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -992,7 +1019,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -1011,7 +1039,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -1030,7 +1059,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -1050,7 +1080,8 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
@@ -1069,7 +1100,1829 @@ fn f() {
 
   DataMap data;
   data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
-                                             /* dynamic_index_to_var */ true);
+                                             /* dynamic_index_to_var */ true,
+                                             /* ensure_order_of_eval */ false);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Arith_Unary_SE) {
+  auto* src = R"(
+fn a() -> i32 {
+  return 1;
+}
+
+fn b() -> i32 {
+  return 1;
+}
+
+fn f() {
+  let r = -(a());
+}
+)";
+
+  // Should do nothing
+  auto* expect = src;
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Arith_Binary_BothSE) {
+  auto* src = R"(
+fn a() -> i32 {
+  return 1;
+}
+
+fn b() -> i32 {
+  return 1;
+}
+
+fn f() {
+  let r = a() + b();
+}
+)";
+
+  auto* expect = R"(
+fn a() -> i32 {
+  return 1;
+}
+
+fn b() -> i32 {
+  return 1;
+}
+
+fn f() {
+  let tint_symbol = a();
+  let r = (tint_symbol + b());
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Arith_Binary_LeftSE) {
+  auto* src = R"(
+fn a() -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  let r = a() + b;
+}
+)";
+
+  auto* expect = R"(
+fn a() -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  let tint_symbol = a();
+  let r = (tint_symbol + b);
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Arith_Binary_RightSE) {
+  auto* src = R"(
+fn a() -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  let r = b + a();
+}
+)";
+
+  auto* expect = R"(
+fn a() -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  let tint_symbol = b;
+  let r = (tint_symbol + a());
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Arith_Compound_LeftmostSE) {
+  auto* src = R"(
+fn a() -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  var c = 1;
+  var d = 1;
+  let r = a() + b + c + d;
+}
+)";
+
+  auto* expect = R"(
+fn a() -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  var c = 1;
+  var d = 1;
+  let tint_symbol = a();
+  let r = (((tint_symbol + b) + c) + d);
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Arith_Compound_RightmostSE) {
+  auto* src = R"(
+fn a() -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  var c = 1;
+  var d = 1;
+  let r = b + c + d + a();
+}
+)";
+
+  auto* expect = R"(
+fn a() -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  var c = 1;
+  var d = 1;
+  let tint_symbol = ((b + c) + d);
+  let r = (tint_symbol + a());
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Arith_Compound_MiddleSE) {
+  auto* src = R"(
+fn a() -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  var c = 1;
+  var d = 1;
+  var e = 1;
+  let r = b + c + a() + d + e;
+}
+)";
+
+  auto* expect = R"(
+fn a() -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  var c = 1;
+  var d = 1;
+  var e = 1;
+  let tint_symbol = (b + c);
+  let tint_symbol_1 = (tint_symbol + a());
+  let r = ((tint_symbol_1 + d) + e);
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Arith_Constants_NoRecvSE) {
+  auto* src = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn f() {
+  let r = ((((1 + a(0)) - 2) + 3) - 4);
+}
+)";
+
+  auto* expect = src;
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Arith_Constants_RecvSE) {
+  auto* src = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  let r = a(0) + 1 + b + a(1) + 2;
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  let tint_symbol = (a(0) + 1);
+  let tint_symbol_1 = (tint_symbol + b);
+  let r = ((tint_symbol_1 + a(1)) + 2);
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest,
+       EvalOrder_Arith_Constants_ConstAndSEAndVar) {
+  auto* src = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn main() {
+  var b = 1;
+  var c = 1;
+  let r = 1 + a(0) + b;
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn main() {
+  var b = 1;
+  var c = 1;
+  let tint_symbol = (1 + a(0));
+  let r = (tint_symbol + b);
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest,
+       EvalOrder_Arith_Constants_VarAndSEAndConst) {
+  auto* src = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn main() {
+  var b = 1;
+  let r = b + a(0) + 1;
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn main() {
+  var b = 1;
+  let tint_symbol = b;
+  let r = ((tint_symbol + a(0)) + 1);
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest,
+       EvalOrder_Arith_Constants_SEAndVarAndConstAndVar) {
+  auto* src = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn main() {
+  var b = 1;
+  var c = 1;
+  let r = a(0) + b + 1 + c;
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn main() {
+  var b = 1;
+  var c = 1;
+  let tint_symbol = a(0);
+  let r = (((tint_symbol + b) + 1) + c);
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_Binary_LeftSE) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  let r = a(0) && b;
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var tint_symbol = a(0);
+  if (tint_symbol) {
+    tint_symbol = b;
+  }
+  let r = tint_symbol;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_Binary_RightSE) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  let r = b && a(0);
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var tint_symbol = b;
+  if (tint_symbol) {
+    tint_symbol = a(0);
+  }
+  let r = tint_symbol;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_Binary_BothSE) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  let r = a(0) && a(1);
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var tint_symbol = a(0);
+  if (tint_symbol) {
+    tint_symbol = a(1);
+  }
+  let r = tint_symbol;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_Compound_LeftmostSE) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var c = true;
+  var d = true;
+  let r = a(0) && b && c && d;
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var c = true;
+  var d = true;
+  var tint_symbol = a(0);
+  if (tint_symbol) {
+    tint_symbol = b;
+  }
+  let r = ((tint_symbol && c) && d);
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_Compound_RightmostSE) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var c = true;
+  var d = true;
+  let r = b && c && d && a(0);
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var c = true;
+  var d = true;
+  var tint_symbol = ((b && c) && d);
+  if (tint_symbol) {
+    tint_symbol = a(0);
+  }
+  let r = tint_symbol;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_Compound_MiddleSE) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var c = true;
+  var d = true;
+  let r = b && c && a(0) && c && d;
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var c = true;
+  var d = true;
+  var tint_symbol = (b && c);
+  if (tint_symbol) {
+    tint_symbol = a(0);
+  }
+  let r = ((tint_symbol && c) && d);
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_Builtins_WithSE) {
+  auto* src = R"(
+struct SB {
+  a : atomic<i32>;
+}
+
+@group(0) @binding(0) var<storage, read_write> sb : SB;
+
+fn f() {
+  var b = 0;
+  let r = atomicAdd(&sb.a, 123) + b;
+}
+)";
+
+  auto* expect = R"(
+struct SB {
+  a : atomic<i32>;
+}
+
+@group(0) @binding(0) var<storage, read_write> sb : SB;
+
+fn f() {
+  var b = 0;
+  let tint_symbol = atomicAdd(&(sb.a), 123);
+  let r = (tint_symbol + b);
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_Builtins_NoSE) {
+  auto* src = R"(
+struct SB {
+  a : atomic<i32>;
+}
+
+@group(0) @binding(0) var<storage, read_write> sb : SB;
+
+fn f() {
+  var b = 0;
+  let r = (atomicLoad(&(sb.a)) + b);
+}
+)";
+
+  auto* expect = src;
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_Constants_NoRecvSE) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  let r = (((true && a(0)) && false) && true);
+}
+)";
+
+  auto* expect = src;
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_Constants_RecvSE) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  let r = b && true && a(0) && false && a(1);
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var tint_symbol_1 = (b && true);
+  if (tint_symbol_1) {
+    tint_symbol_1 = a(0);
+  }
+  var tint_symbol = (tint_symbol_1 && false);
+  if (tint_symbol) {
+    tint_symbol = a(1);
+  }
+  let r = tint_symbol;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest,
+       EvalOrder_Logical_Constants_ConstAndSEAndVar) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn main() {
+  var b = true;
+  var c = true;
+  let r = true && a(0) && b;
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn main() {
+  var b = true;
+  var c = true;
+  var tint_symbol = (true && a(0));
+  if (tint_symbol) {
+    tint_symbol = b;
+  }
+  let r = tint_symbol;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest,
+       EvalOrder_Logical_Constants_VarAndSEAndConst) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn main() {
+  var b = true;
+  let r = b && a(0) && true;
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn main() {
+  var b = true;
+  var tint_symbol = b;
+  if (tint_symbol) {
+    tint_symbol = a(0);
+  }
+  let r = (tint_symbol && true);
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest,
+       EvalOrder_Logical_Constants_SEAndVarAndConstAndVar) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn main() {
+  var b = true;
+  var c = true;
+  let r = a(0) && b && true && c;
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn main() {
+  var b = true;
+  var c = true;
+  var tint_symbol = a(0);
+  if (tint_symbol) {
+    tint_symbol = b;
+  }
+  let r = ((tint_symbol && true) && c);
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_Compound_MixedSE) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var c = true;
+  var d = true;
+  let r = b && a(0) || c && a(1) && c && d || a(2);
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var c = true;
+  var d = true;
+  var tint_symbol_2 = b;
+  if (tint_symbol_2) {
+    tint_symbol_2 = a(0);
+  }
+  var tint_symbol_1 = tint_symbol_2;
+  if (!(tint_symbol_1)) {
+    var tint_symbol_3 = c;
+    if (tint_symbol_3) {
+      tint_symbol_3 = a(1);
+    }
+    tint_symbol_1 = ((tint_symbol_3 && c) && d);
+  }
+  var tint_symbol = tint_symbol_1;
+  if (!(tint_symbol)) {
+    tint_symbol = a(2);
+  }
+  let r = tint_symbol;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_Compound_NestedAnds) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  let r = a(0) && (a(1) && (a(2) && (a(3) && (a(4) && a(5)))));
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var tint_symbol = a(0);
+  if (tint_symbol) {
+    var tint_symbol_1 = a(1);
+    if (tint_symbol_1) {
+      var tint_symbol_2 = a(2);
+      if (tint_symbol_2) {
+        var tint_symbol_3 = a(3);
+        if (tint_symbol_3) {
+          var tint_symbol_4 = a(4);
+          if (tint_symbol_4) {
+            tint_symbol_4 = a(5);
+          }
+          tint_symbol_3 = tint_symbol_4;
+        }
+        tint_symbol_2 = tint_symbol_3;
+      }
+      tint_symbol_1 = tint_symbol_2;
+    }
+    tint_symbol = tint_symbol_1;
+  }
+  let r = tint_symbol;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_Compound_NestedOrs) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  let r = a(0) || (a(1) || (a(2) || (a(3) || (a(4) || a(5)))));
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var tint_symbol = a(0);
+  if (!(tint_symbol)) {
+    var tint_symbol_1 = a(1);
+    if (!(tint_symbol_1)) {
+      var tint_symbol_2 = a(2);
+      if (!(tint_symbol_2)) {
+        var tint_symbol_3 = a(3);
+        if (!(tint_symbol_3)) {
+          var tint_symbol_4 = a(4);
+          if (!(tint_symbol_4)) {
+            tint_symbol_4 = a(5);
+          }
+          tint_symbol_3 = tint_symbol_4;
+        }
+        tint_symbol_2 = tint_symbol_3;
+      }
+      tint_symbol_1 = tint_symbol_2;
+    }
+    tint_symbol = tint_symbol_1;
+  }
+  let r = tint_symbol;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_MultipleStatements) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  let r1 = b && a(0);
+  let r2 = a(1) || b;
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var tint_symbol = b;
+  if (tint_symbol) {
+    tint_symbol = a(0);
+  }
+  let r1 = tint_symbol;
+  var tint_symbol_1 = a(1);
+  if (!(tint_symbol_1)) {
+    tint_symbol_1 = b;
+  }
+  let r2 = tint_symbol_1;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_InCall) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn g(v : bool) -> bool {
+  return v;
+}
+
+fn f() {
+  var b = true;
+  let r = g(a(0)) && g(b && a(1));
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn g(v : bool) -> bool {
+  return v;
+}
+
+fn f() {
+  var b = true;
+  var tint_symbol = g(a(0));
+  if (tint_symbol) {
+    var tint_symbol_1 = b;
+    if (tint_symbol_1) {
+      tint_symbol_1 = a(1);
+    }
+    tint_symbol = g(tint_symbol_1);
+  }
+  let r = tint_symbol;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_InTypeCtor) {
+  auto* src = R"(
+
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  let r = bool(a(0)) && bool(a(1) && b) || bool(a(2) && a(3));
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var tint_symbol_1 = bool(a(0));
+  if (tint_symbol_1) {
+    var tint_symbol_2 = a(1);
+    if (tint_symbol_2) {
+      tint_symbol_2 = b;
+    }
+    tint_symbol_1 = bool(tint_symbol_2);
+  }
+  var tint_symbol = tint_symbol_1;
+  if (!(tint_symbol)) {
+    var tint_symbol_3 = a(2);
+    if (tint_symbol_3) {
+      tint_symbol_3 = a(3);
+    }
+    tint_symbol = bool(tint_symbol_3);
+  }
+  let r = tint_symbol;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_InTypeConversion) {
+  auto* src = R"(
+
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = true;
+  let r = bool(a(0)) && bool(a(1)) || b;
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = true;
+  var tint_symbol = bool(a(0));
+  if (tint_symbol) {
+    tint_symbol = bool(a(1));
+  }
+  let r = (tint_symbol || b);
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+// Make sure we process logical binary expressions of non-logical binary
+// expressions.
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_OfNonLogical) {
+  auto* src = R"(
+
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  let r = bool(a(0) == b) && bool(a(1) == b);
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  let tint_symbol = a(0);
+  let tint_symbol_1 = a(1);
+  let r = (bool((tint_symbol == b)) && bool((tint_symbol_1 == b)));
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_InIntrinsic) {
+  auto* src = R"(
+
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  let r = all(a(0)) && all(a(1) && b) || all(a(2) && a(3));
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var tint_symbol_1 = all(a(0));
+  if (tint_symbol_1) {
+    var tint_symbol_2 = a(1);
+    if (tint_symbol_2) {
+      tint_symbol_2 = b;
+    }
+    tint_symbol_1 = all(tint_symbol_2);
+  }
+  var tint_symbol = tint_symbol_1;
+  if (!(tint_symbol)) {
+    var tint_symbol_3 = a(2);
+    if (tint_symbol_3) {
+      tint_symbol_3 = a(3);
+    }
+    tint_symbol = all(tint_symbol_3);
+  }
+  let r = tint_symbol;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_InMemberAccessor) {
+  auto* src = R"(
+
+struct S {
+  v : bool;
+}
+
+fn a(i : i32) -> S {
+  return S();
+}
+
+fn f() {
+  var b = true;
+  let r = a(0).v && b && a(1).v;
+}
+)";
+
+  auto* expect = R"(
+struct S {
+  v : bool;
+}
+
+fn a(i : i32) -> S {
+  return S();
+}
+
+fn f() {
+  var b = true;
+  var tint_symbol_1 = a(0).v;
+  if (tint_symbol_1) {
+    tint_symbol_1 = b;
+  }
+  var tint_symbol = tint_symbol_1;
+  if (tint_symbol) {
+    tint_symbol = a(1).v;
+  }
+  let r = tint_symbol;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_InUnary) {
+  auto* src = R"(
+
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  let r = !a(0) && !(b || a(1));
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var tint_symbol = !(a(0));
+  if (tint_symbol) {
+    var tint_symbol_1 = b;
+    if (!(tint_symbol_1)) {
+      tint_symbol_1 = a(1);
+    }
+    tint_symbol = !(tint_symbol_1);
+  }
+  let r = tint_symbol;
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_InBitcast) {
+  auto* src = R"(
+
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  let r = bitcast<u32>(i32(a(0) && a(1)));
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var tint_symbol = a(0);
+  if (tint_symbol) {
+    tint_symbol = a(1);
+  }
+  let r = bitcast<u32>(i32(tint_symbol));
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_InForLoopInit) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  for(var r = a(0) && b; ; ) {
+    var marker = 0;
+    break;
+  }
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var tint_symbol_1 = a(0);
+  if (tint_symbol_1) {
+    tint_symbol_1 = b;
+  }
+  let tint_symbol = tint_symbol_1;
+  for(var r = tint_symbol; ; ) {
+    var marker = 0;
+    break;
+  }
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_InForLoopCond) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  for(; a(0) && b;) {
+    var marker = 0;
+  }
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  loop {
+    var tint_symbol_1 = a(0);
+    if (tint_symbol_1) {
+      tint_symbol_1 = b;
+    }
+    let tint_symbol = tint_symbol_1;
+    if (!(tint_symbol)) {
+      break;
+    }
+    {
+      var marker = 0;
+    }
+  }
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_InForLoopCont) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var r = true;
+  for(; ; r = a(0) && b) {
+    var marker = 0;
+    break;
+  }
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var r = true;
+  loop {
+    {
+      var marker = 0;
+      break;
+    }
+
+    continuing {
+      var tint_symbol_1 = a(0);
+      if (tint_symbol_1) {
+        tint_symbol_1 = b;
+      }
+      let tint_symbol = tint_symbol_1;
+      r = tint_symbol;
+    }
+  }
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_InForLoopInitCondCont) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var c = true;
+  var d = true;
+  var r = true;
+  for(var r = a(0) && b; a(1) && c; r = a(2) && d) {
+    var marker = 0;
+  }
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  var c = true;
+  var d = true;
+  var r = true;
+  var tint_symbol_3 = a(0);
+  if (tint_symbol_3) {
+    tint_symbol_3 = b;
+  }
+  let tint_symbol = tint_symbol_3;
+  {
+    var r = tint_symbol;
+    loop {
+      var tint_symbol_4 = a(1);
+      if (tint_symbol_4) {
+        tint_symbol_4 = c;
+      }
+      let tint_symbol_1 = tint_symbol_4;
+      if (!(tint_symbol_1)) {
+        break;
+      }
+      {
+        var marker = 0;
+      }
+
+      continuing {
+        var tint_symbol_5 = a(2);
+        if (tint_symbol_5) {
+          tint_symbol_5 = d;
+        }
+        let tint_symbol_2 = tint_symbol_5;
+        r = tint_symbol_2;
+      }
+    }
+  }
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_InElseIf) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  if (true) {
+    var marker = 0;
+  } else if (a(0) && b) {
+    var marker = 1;
+  }
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  if (true) {
+    var marker = 0;
+  } else {
+    var tint_symbol_1 = a(0);
+    if (tint_symbol_1) {
+      tint_symbol_1 = b;
+    }
+    let tint_symbol = tint_symbol_1;
+    if (tint_symbol) {
+      var marker = 1;
+    }
+  }
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_Logical_InElseIfChain) {
+  auto* src = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  if (true) {
+    var marker = 0;
+  } else if (true) {
+    var marker = 1;
+  } else if (a(0) && b) {
+    var marker = 2;
+  } else if (a(1) && a(2)) {
+    var marker = 3;
+  } else if (true) {
+    var marker = 4;
+  } else {
+    var marker = 5;
+  }
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> bool {
+  return true;
+}
+
+fn f() {
+  var b = true;
+  if (true) {
+    var marker = 0;
+  } else if (true) {
+    var marker = 1;
+  } else {
+    var tint_symbol_2 = a(0);
+    if (tint_symbol_2) {
+      tint_symbol_2 = b;
+    }
+    let tint_symbol = tint_symbol_2;
+    if (tint_symbol) {
+      var marker = 2;
+    } else {
+      var tint_symbol_3 = a(1);
+      if (tint_symbol_3) {
+        tint_symbol_3 = a(2);
+      }
+      let tint_symbol_1 = tint_symbol_3;
+      if (tint_symbol_1) {
+        var marker = 3;
+      } else if (true) {
+        var marker = 4;
+      } else {
+        var marker = 5;
+      }
+    }
+  }
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_CallArgs_OneSE) {
+  auto* src = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn g(a : i32, b : i32, c : i32) -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  g(a(0), b, 3);
+}
+)";
+
+  auto* expect = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn g(a : i32, b : i32, c : i32) -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  g(a(0), b, 3);
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
+  auto got = Run<PromoteSideEffectsToDecl>(src, data);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(PromoteSideEffectsToDeclTest, EvalOrder_CallArgs_AllSE) {
+  auto* src = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn g(a : i32, b : i32, c : i32) -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  g(a(0), a(1), a(2));
+}
+)";
+
+  // TODO(amaiorano): Implement call args eval order decomposition
+  auto* expect = R"(
+fn a(i : i32) -> i32 {
+  return 1;
+}
+
+fn g(a : i32, b : i32, c : i32) -> i32 {
+  return 1;
+}
+
+fn f() {
+  var b = 1;
+  g(a(0), a(1), a(2));
+}
+)";
+
+  DataMap data;
+  data.Add<PromoteSideEffectsToDecl::Config>(/* type_ctor_to_let */ false,
+                                             /* dynamic_index_to_var */ false,
+                                             /* ensure_order_of_eval */ true);
   auto got = Run<PromoteSideEffectsToDecl>(src, data);
 
   EXPECT_EQ(expect, str(got));
