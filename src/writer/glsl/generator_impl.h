@@ -463,7 +463,6 @@ class GeneratorImpl : public TextGenerator {
                          const sem::Builtin* builtin,
                          F&& build);
 
-  TextBuffer extensions_;  // Required GLSL extensions at the top of the output
   TextBuffer helpers_;     // Helper functions emitted at the top of the output
   std::function<bool()> emit_continuing_;
   std::unordered_map<DMAIntrinsic, std::string, DMAIntrinsic::Hasher>
@@ -472,6 +471,7 @@ class GeneratorImpl : public TextGenerator {
   std::unordered_map<const sem::Struct*, std::string> structure_builders_;
   std::unordered_map<const sem::Vector*, std::string> dynamic_vector_write_;
   std::unordered_map<const sem::Vector*, std::string> int_dot_funcs_;
+  bool requires_oes_sample_variables = false;
 };
 
 }  // namespace glsl
