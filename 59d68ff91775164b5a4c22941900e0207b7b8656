@@ -16,6 +16,23 @@
       "message": "PTAL, I don\u0027t know if there is anyone else that should be a reviewer on this.",
       "revId": "59d68ff91775164b5a4c22941900e0207b7b8656",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49187fad_ce1a006b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-02-03T19:29:48Z",
+      "side": 1,
+      "message": "Adding Antonio, since he is learning golang too",
+      "revId": "59d68ff91775164b5a4c22941900e0207b7b8656",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
