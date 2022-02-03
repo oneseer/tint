@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040ac35f_b2d26ba3",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-03T20:08:03Z",
+      "side": 1,
+      "message": "This `no_side_effects` set is used to help minimize decomposition of parent binary expr\nessions. Like for `((a() + b) + c)`, the semantic info for `a() + b` will say that it has side effects. But after hoisting `a()` to a let, when we process the `(a + b) + c` binary expression, we don\u0027t need to hoist again as the lhs was already hoisted, but the semantic info doesn\u0027t reflect this. So I use this set to override the value from sem::Expression.\n\nHaving said that, the code around `no_side_effects` is fairly confusing, and took me a while to get right. So I made another CL without it, where if you compare the unit tests in `src/transform/promote_side_effects_to_decl_test.cc`, you\u0027ll see how the output is more verbose (but still correct). Here\u0027s that other CL:\nhttps://dawn-review.googlesource.com/c/tint/+/79143\n\nLet me know how you feel about this: whether we should drop `no_side_effects` or not.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 61
+      },
+      "revId": "0c3da8128e39b726770a5bb9202c4b42f9fbb35d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
