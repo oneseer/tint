@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eefa234_90833b84",
+        "filename": "src/castable.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-03T16:44:52Z",
+      "side": 1,
+      "message": "This is pretty wild. (I mean the if constexpr feature.)",
+      "revId": "738b73a059e6bc2b556dd6c912b1779010daf6ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
