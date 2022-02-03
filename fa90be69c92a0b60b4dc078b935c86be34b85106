@@ -50,6 +50,24 @@
       "message": "From dsinclair@\n\n---\nThe fail text you have in there is a bit hard to follow. If I just read the fail text it sounds like I could do if (a) {b +\u003d1; } else {break;} or with the break as a single statement in the true block. I think you have an or when you want an and? as break can be the only statement in both blocks, right?\n---\n\n\nHow about:\n\nbreak statement in a continuing block must be the only action of an \u0027if\u0027 statement, where that \u0027if\u0027 statement must appear last in the continuing block.\n\n\n?",
       "revId": "fa90be69c92a0b60b4dc078b935c86be34b85106",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44718eab_9572684b",
+        "filename": "src/resolver/resolver_validation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-03T00:11:21Z",
+      "side": 1,
+      "message": "Ack. Much iteration in the chat room, but nothing we seem to have settled on yet.\nLanding the change as this bug is considered high priority. We can iterate on the wording as a followup.",
+      "parentUuid": "715e64f0_c10101d3",
+      "revId": "fa90be69c92a0b60b4dc078b935c86be34b85106",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
