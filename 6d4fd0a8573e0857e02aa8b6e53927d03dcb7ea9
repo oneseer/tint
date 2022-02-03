@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7951418e_bf34123e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-03T15:39:03Z",
+      "side": 1,
+      "message": "This is great!",
+      "revId": "6d4fd0a8573e0857e02aa8b6e53927d03dcb7ea9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff2d7a6_3d59b8fa",
+        "filename": "src/transform/decompose_strided_array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-03T15:39:03Z",
+      "side": 1,
+      "message": "nit:   should have comment.\n// Maps an array type in the source AST to the name of the struct wrapper type\n// in the destination AST.",
+      "revId": "6d4fd0a8573e0857e02aa8b6e53927d03dcb7ea9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f6f2b4_76cf2e35",
+        "filename": "src/transform/decompose_strided_array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-03T15:39:03Z",
+      "side": 1,
+      "message": "nit: could use a comment for each section\n\n// Generate new array types as needed.",
+      "revId": "6d4fd0a8573e0857e02aa8b6e53927d03dcb7ea9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e84393_75e4fa69",
+        "filename": "src/transform/decompose_strided_array_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-03T15:39:03Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "6d4fd0a8573e0857e02aa8b6e53927d03dcb7ea9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
