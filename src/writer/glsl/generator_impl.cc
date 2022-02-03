@@ -125,7 +125,6 @@ GeneratorImpl::~GeneratorImpl() = default;
 
 bool GeneratorImpl::Generate() {
   line() << "#version 310 es";
-  line() << "precision mediump float;";
 
   auto helpers_insertion_point = current_buffer_->lines.size();
 
@@ -171,9 +170,19 @@ bool GeneratorImpl::Generate() {
     }
   }
 
+  auto indent = current_buffer_->current_indent;
+  if (!extensions_.lines.empty()) {
+    current_buffer_->Insert(extensions_, helpers_insertion_point, indent);
+    helpers_insertion_point += extensions_.lines.size();
+  }
+
+  current_buffer_->Insert("precision mediump float;", helpers_insertion_point++,
+                          indent);
+
   if (!helpers_.lines.empty()) {
-    current_buffer_->Insert("", helpers_insertion_point++, 0);
-    current_buffer_->Insert(helpers_, helpers_insertion_point++, 0);
+    current_buffer_->Insert("", helpers_insertion_point++, indent);
+    current_buffer_->Insert(helpers_, helpers_insertion_point, indent);
+    helpers_insertion_point += helpers_.lines.size();
   }
 
   return true;
@@ -1807,8 +1816,13 @@ bool GeneratorImpl::EmitWorkgroupVariable(const sem::Variable* var) {
 bool GeneratorImpl::EmitIOVariable(const sem::Variable* var) {
   auto* decl = var->Declaration();
 
-  // Do not emit builtin (gl_) variables.
-  if (ast::HasAttribute<ast::BuiltinAttribute>(decl->attributes)) {
+  auto* builtin = ast::GetAttribute<ast::BuiltinAttribute>(decl->attributes);
+  if (builtin) {
+    // Use of gl_SampleID requires the GL_OES_sample_variables extension
+    if (builtin->builtin == ast::Builtin::kSampleIndex) {
+      extensions_.Append("#extension GL_OES_sample_variables : require");
+    }
+    // Do not emit builtin (gl_) variables.
     return true;
   }
 
