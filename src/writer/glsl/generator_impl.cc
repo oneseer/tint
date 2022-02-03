@@ -213,8 +213,8 @@ bool GeneratorImpl::EmitIndexAccessor(
 
 bool GeneratorImpl::EmitBitcast(std::ostream& out,
                                 const ast::BitcastExpression* expr) {
-  auto* src_type = TypeOf(expr->expr);
-  auto* dst_type = TypeOf(expr);
+  auto* src_type = TypeOf(expr->expr)->UnwrapRef();
+  auto* dst_type = TypeOf(expr)->UnwrapRef();
 
   if (!dst_type->is_integer_scalar_or_vector() &&
       !dst_type->is_float_scalar_or_vector()) {
