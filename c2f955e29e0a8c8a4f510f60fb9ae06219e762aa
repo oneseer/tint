@@ -46,6 +46,30 @@
       },
       "revId": "c2f955e29e0a8c8a4f510f60fb9ae06219e762aa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94322147_9d23f4ad",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-03T21:45:01Z",
+      "side": 1,
+      "message": "We came to the conclusion in chat this is ok as-written, as long as it gets more\ntests. (Feel free to reopen if I\u0027ve missed something.)",
+      "parentUuid": "47ebbb3b_4376f1a0",
+      "range": {
+        "startLine": 139,
+        "startChar": 13,
+        "endLine": 139,
+        "endChar": 24
+      },
+      "revId": "c2f955e29e0a8c8a4f510f60fb9ae06219e762aa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
