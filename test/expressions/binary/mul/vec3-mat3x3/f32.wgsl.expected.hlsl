@@ -10,6 +10,7 @@ float3x3 tint_symbol_3(uint4 buffer[4], uint offset) {
 }
 
 void main() {
-  const float3 x = mul(tint_symbol_3(data, 0u), asfloat(data[3].xyz));
+  const float3 tint_symbol_4 = asfloat(data[3].xyz);
+  const float3 x = mul(tint_symbol_3(data, 0u), tint_symbol_4);
   return;
 }

@@ -273,7 +273,8 @@ SanitizedResult Sanitize(const Program* in,
   manager.Add<transform::AddSpirvBlockAttribute>();
 
   data.Add<transform::PromoteSideEffectsToDecl::Config>(
-      /* type_ctor_to_let */ false, /* dynamic_index_to_var */ true);
+      /* type_ctor_to_let */ false, /* dynamic_index_to_var */ true,
+      /* ensure_order_of_eval */ true);
   manager.Add<transform::PromoteSideEffectsToDecl>();
 
   data.Add<transform::CanonicalizeEntryPointIO::Config>(

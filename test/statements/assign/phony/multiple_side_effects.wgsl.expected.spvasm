@@ -16,12 +16,12 @@
           %1 = OpTypeFunction %int %int %int %int
        %void = OpTypeVoid
          %10 = OpTypeFunction %void
-      %int_1 = OpConstant %int 1
-      %int_2 = OpConstant %int 2
-      %int_3 = OpConstant %int 3
       %int_4 = OpConstant %int 4
       %int_5 = OpConstant %int 5
       %int_6 = OpConstant %int 6
+      %int_1 = OpConstant %int 1
+      %int_2 = OpConstant %int 2
+      %int_3 = OpConstant %int 3
       %int_7 = OpConstant %int 7
       %int_8 = OpConstant %int 8
       %int_9 = OpConstant %int 9
@@ -38,11 +38,11 @@
                OpFunctionEnd
        %main = OpFunction %void None %10
          %13 = OpLabel
-         %14 = OpFunctionCall %int %f %int_1 %int_2 %int_3
-         %18 = OpFunctionCall %int %f %int_4 %int_5 %int_6
+         %14 = OpFunctionCall %int %f %int_4 %int_5 %int_6
+         %18 = OpFunctionCall %int %f %int_1 %int_2 %int_3
          %24 = OpFunctionCall %int %f %int_8 %int_9 %int_10
          %22 = OpFunctionCall %int %f %int_7 %24 %int_11
-         %29 = OpIMul %int %18 %22
-         %30 = OpIAdd %int %14 %29
+         %29 = OpIMul %int %14 %22
+         %30 = OpIAdd %int %18 %29
                OpReturn
                OpFunctionEnd

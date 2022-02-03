@@ -193,7 +193,8 @@ SanitizedResult Sanitize(
   manager.Add<transform::ExternalTextureTransform>();
 
   data.Add<transform::PromoteSideEffectsToDecl::Config>(
-      /* type_ctor_to_let */ true, /* dynamic_index_to_var */ false);
+      /* type_ctor_to_let */ true, /* dynamic_index_to_var */ false,
+      /* ensure_order_of_eval */ true);
   manager.Add<transform::PromoteSideEffectsToDecl>();
 
   manager.Add<transform::PadArrayElements>();
@@ -2400,8 +2401,8 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& out,
     auto* i32 = builder_.create<sem::I32>();
     auto* zero = builder_.Expr(0);
     auto* stmt = builder_.Sem().Get(vector)->Stmt();
-    builder_.Sem().Add(zero, builder_.create<sem::Expression>(zero, i32, stmt,
-                                                              sem::Constant{}));
+    builder_.Sem().Add(zero, builder_.create<sem::Expression>(
+                                 zero, i32, stmt, sem::Constant{}, false));
     auto* packed = AppendVector(&builder_, vector, zero);
     return EmitExpression(out, packed->Declaration());
   };

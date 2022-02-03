@@ -29,14 +29,15 @@ float4x4 tint_symbol_6(uint4 buffer[4], uint offset) {
 
 VertexOutput vtx_main_inner(VertexInput input) {
   VertexOutput output = (VertexOutput)0;
-  output.Position = mul(input.cur_position, tint_symbol_6(uniforms, 0u));
+  const float4x4 tint_symbol_8 = tint_symbol_6(uniforms, 0u);
+  output.Position = mul(input.cur_position, tint_symbol_8);
   output.vtxFragColor = input.color;
   return output;
 }
 
 tint_symbol_2 vtx_main(tint_symbol_1 tint_symbol) {
-  const VertexInput tint_symbol_8 = {tint_symbol.cur_position, tint_symbol.color};
-  const VertexOutput inner_result = vtx_main_inner(tint_symbol_8);
+  const VertexInput tint_symbol_9 = {tint_symbol.cur_position, tint_symbol.color};
+  const VertexOutput inner_result = vtx_main_inner(tint_symbol_9);
   tint_symbol_2 wrapper_result = (tint_symbol_2)0;
   wrapper_result.vtxFragColor = inner_result.vtxFragColor;
   wrapper_result.Position = inner_result.Position;
