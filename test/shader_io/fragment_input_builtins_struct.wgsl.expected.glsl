@@ -17,7 +17,7 @@ void tint_symbol(FragmentInputs inputs) {
 }
 
 void main() {
-  FragmentInputs tint_symbol_1 = FragmentInputs(gl_FragCoord, gl_FrontFacing, uint(gl_SampleID), uint(gl_SampleMask[0]));
+  FragmentInputs tint_symbol_1 = FragmentInputs(gl_FragCoord, gl_FrontFacing, uint(gl_SampleID), uint(gl_SampleMaskIn[0]));
   tint_symbol(tint_symbol_1);
   return;
 }
