@@ -89,7 +89,8 @@ Output Glsl::Run(const Program* in, const DataMap& inputs) const {
   manager.Add<ExternalTextureTransform>();
 
   data.Add<PromoteSideEffectsToDecl::Config>(
-      /* type_ctor_to_let */ true, /* dynamic_index_to_var */ false);
+      /* type_ctor_to_let */ true, /* dynamic_index_to_var */ false,
+      /* ensure_order_of_eval */ true);
   manager.Add<PromoteSideEffectsToDecl>();
 
   manager.Add<PadArrayElements>();

@@ -41,7 +41,8 @@ void main_inner(uint3 GlobalInvocationID) {
   float viewNear = (-(M[3][2]) / (-1.0f + M[2][2]));
   float viewFar = (-(M[3][2]) / (1.0f + M[2][2]));
   float4 lightPos = asfloat(lightsBuffer.Load4((32u * index)));
-  lightPos = mul(lightPos, tint_symbol_6(uniforms, 32u));
+  const float4x4 tint_symbol_11 = tint_symbol_6(uniforms, 32u);
+  lightPos = mul(lightPos, tint_symbol_11);
   lightPos = (lightPos / lightPos.w);
   float lightRadius = asfloat(lightsBuffer.Load(((32u * index) + 28u)));
   float4 boxMin = (lightPos - float4(float3((lightRadius).xxx), 0.0f));

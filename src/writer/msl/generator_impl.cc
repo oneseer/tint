@@ -164,7 +164,8 @@ SanitizedResult Sanitize(
   manager.Add<transform::ExternalTextureTransform>();
 
   data.Add<transform::PromoteSideEffectsToDecl::Config>(
-      /* type_ctor_to_let */ true, /* dynamic_index_to_var */ false);
+      /* type_ctor_to_let */ true, /* dynamic_index_to_var */ false,
+      /* ensure_order_of_eval */ true);
   manager.Add<transform::PromoteSideEffectsToDecl>();
 
   manager.Add<transform::VectorizeScalarMatrixConstructors>();
