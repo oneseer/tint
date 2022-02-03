@@ -463,7 +463,8 @@ class GeneratorImpl : public TextGenerator {
                          const sem::Builtin* builtin,
                          F&& build);
 
-  TextBuffer helpers_;  // Helper functions emitted at the top of the output
+  TextBuffer extensions_;  // Required GLSL extensions at the top of the output
+  TextBuffer helpers_;     // Helper functions emitted at the top of the output
   std::function<bool()> emit_continuing_;
   std::unordered_map<DMAIntrinsic, std::string, DMAIntrinsic::Hasher>
       dma_intrinsics_;
