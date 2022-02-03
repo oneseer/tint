@@ -184,7 +184,8 @@ struct CanonicalizeEntryPointIO::State {
       // corresponding gl_ builtin name
       auto* builtin = ast::GetAttribute<ast::BuiltinAttribute>(attributes);
       if (cfg.shader_style == ShaderStyle::kGlsl && builtin) {
-        name = GLSLBuiltinToString(builtin->builtin, func_ast->PipelineStage());
+        name = GLSLBuiltinToString(builtin->builtin, func_ast->PipelineStage(),
+                                   ast::StorageClass::kInput);
       }
       auto symbol = ctx.dst->Symbols().New(name);
 
@@ -251,9 +252,14 @@ struct CanonicalizeEntryPointIO::State {
 
     // In GLSL, if it's a builtin, override the name with the
     // corresponding gl_ builtin name
-    auto* builtin = ast::GetAttribute<ast::BuiltinAttribute>(attributes);
-    if (cfg.shader_style == ShaderStyle::kGlsl && builtin) {
-      name = GLSLBuiltinToString(builtin->builtin, func_ast->PipelineStage());
+    if (cfg.shader_style == ShaderStyle::kGlsl) {
+      if (auto* b = ast::GetAttribute<ast::BuiltinAttribute>(attributes)) {
+        name = GLSLBuiltinToString(b->builtin, func_ast->PipelineStage(),
+                                   ast::StorageClass::kOutput);
+        if (GLSLBuiltinNeedsBitcast(b->builtin)) {
+          type = ctx.dst->create<sem::I32>();
+        }
+      }
     }
 
     OutputValue output;
@@ -471,6 +477,7 @@ struct CanonicalizeEntryPointIO::State {
       // Create the global variable and assign it the output value.
       auto name = ctx.dst->Symbols().New(outval.name);
       auto* type = outval.type;
+      auto* rhs = outval.value;
       const ast::Expression* lhs = ctx.dst->Expr(name);
       if (HasSampleMask(attributes)) {
         // Vulkan requires the type of a SampleMask builtin to be an array.
@@ -478,9 +485,16 @@ struct CanonicalizeEntryPointIO::State {
         type = ctx.dst->ty.array(type, 1);
         lhs = ctx.dst->IndexAccessor(lhs, 0);
       }
+      if (cfg.shader_style == ShaderStyle::kGlsl) {
+        if (auto* b = ast::GetAttribute<ast::BuiltinAttribute>(attributes)) {
+          if (GLSLBuiltinNeedsBitcast(b->builtin)) {
+            rhs = ctx.dst->Bitcast(ctx.dst->ty.i32(), rhs);
+          }
+        }
+      }
       ctx.dst->Global(name, type, ast::StorageClass::kOutput,
                       std::move(attributes));
-      wrapper_body.push_back(ctx.dst->Assign(lhs, outval.value));
+      wrapper_body.push_back(ctx.dst->Assign(lhs, rhs));
     }
   }
 
@@ -626,9 +640,11 @@ struct CanonicalizeEntryPointIO::State {
   /// Retrieve the gl_ string corresponding to a builtin.
   /// @param builtin the builtin
   /// @param stage the current pipeline stage
+  /// @param storage_class the storage class (input or output)
   /// @returns the gl_ string corresponding to that builtin
   const char* GLSLBuiltinToString(ast::Builtin builtin,
-                                  ast::PipelineStage stage) {
+                                  ast::PipelineStage stage,
+                                  ast::StorageClass storage_class) {
     switch (builtin) {
       case ast::Builtin::kPosition:
         switch (stage) {
@@ -660,7 +676,11 @@ struct CanonicalizeEntryPointIO::State {
       case ast::Builtin::kSampleIndex:
         return "gl_SampleID";
       case ast::Builtin::kSampleMask:
-        return "gl_SampleMask";
+        if (storage_class == ast::StorageClass::kInput) {
+          return "gl_SampleMaskIn";
+        } else {
+          return "gl_SampleMask";
+        }
       default:
         return "";
     }
