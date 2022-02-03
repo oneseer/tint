@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407ec45c_36dd3aaf",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-03T20:59:17Z",
+      "side": 1,
+      "message": "nit: My tired eyes struggle with the docs on this. Maybe clarify a bit?",
+      "revId": "658a1d81e4b5b2fca6bc3d4ecaac02cc751e8f4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84819d81_745d4b4d",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-03T20:59:17Z",
+      "side": 1,
+      "message": "nit: a comment here would be good.",
+      "range": {
+        "startLine": 244,
+        "startChar": 12,
+        "endLine": 244,
+        "endChar": 27
+      },
+      "revId": "658a1d81e4b5b2fca6bc3d4ecaac02cc751e8f4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d7eab3_d2ef7112",
+        "filename": "src/transform/combine_samplers.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-03T20:59:17Z",
+      "side": 1,
+      "message": "I think you can just put \"x\" here.",
+      "range": {
+        "startLine": 279,
+        "startChar": 51,
+        "endLine": 279,
+        "endChar": 52
+      },
+      "revId": "658a1d81e4b5b2fca6bc3d4ecaac02cc751e8f4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca1f386d_0010186e",
+        "filename": "src/transform/combine_samplers_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-03T20:59:17Z",
+      "side": 1,
+      "message": "1024?",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "658a1d81e4b5b2fca6bc3d4ecaac02cc751e8f4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
