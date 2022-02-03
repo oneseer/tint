@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d6fc37_b01d6962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-02-03T20:40:19Z",
+      "side": 1,
+      "message": "Kokoro +1\u0027d, but the bit was dropped do to need to rebase CL.",
+      "revId": "0b37d16e69cea07be792eac885c38ee8494297e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
