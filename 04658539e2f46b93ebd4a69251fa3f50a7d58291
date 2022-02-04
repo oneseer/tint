@@ -65,6 +65,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd253dd8_af54fa19",
+        "filename": "test/builtins/gen/isFinite/426f9f.wgsl.expected.glsl",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-04T21:48:53Z",
+      "side": 1,
+      "message": "... unless you meant the whitespace. Funny story: glslang puts whitespace at end-of-line on its error messages.\n\nBen recently did a mass-rebaseline, and his IDE removed all the trailing whitespace. I just blindly reran glslang here, which put it back. Long-term fix: make glslang not do that.",
+      "parentUuid": "4bdca16e_23afa96f",
+      "range": {
+        "startLine": 27,
+        "startChar": 62,
+        "endLine": 27,
+        "endChar": 63
+      },
+      "revId": "04658539e2f46b93ebd4a69251fa3f50a7d58291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ad2c7aca_80fec507",
