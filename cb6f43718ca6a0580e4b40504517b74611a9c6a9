@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ccfbfa_a312ae9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-04T15:08:54Z",
+      "side": 1,
+      "message": "Have been dragging a similar local change for a couple weeks now. Right now it only works on Windows, but we could add support for Linux and Mac as well. Catch2 has code for this we can inspire ourselves from:\n\nhttps://github.com/catchorg/Catch2/blob/0221148ac36ef88dce2fcc49a4fce78fed14ddb4/src/catch2/internal/catch_debugger.cpp\n\nhttps://github.com/catchorg/Catch2/blob/2c269eb6332bc1dd29047851ae1efc3cd4c260d2/src/catch2/internal/catch_debugger.hpp\n",
+      "revId": "cb6f43718ca6a0580e4b40504517b74611a9c6a9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
