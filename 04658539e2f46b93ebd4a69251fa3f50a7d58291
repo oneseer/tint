@@ -16,6 +16,52 @@
       "message": "Ben: PTAL. Thanks!",
       "revId": "04658539e2f46b93ebd4a69251fa3f50a7d58291",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ae9a44_136bf969",
+        "filename": "test/builtins/gen/isFinite/426f9f.wgsl.expected.glsl",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-04T21:17:45Z",
+      "side": 1,
+      "message": "nit: This is slightly weird... ?",
+      "range": {
+        "startLine": 27,
+        "startChar": 62,
+        "endLine": 27,
+        "endChar": 63
+      },
+      "revId": "04658539e2f46b93ebd4a69251fa3f50a7d58291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2c7aca_80fec507",
+        "filename": "test/vk-gl-cts/graphicsfuzz/cov-apfloat-module-small-number/0-opt.spvasm.expected.glsl",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-04T21:17:45Z",
+      "side": 1,
+      "message": "I guess this is due to a rebase?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 20
+      },
+      "revId": "04658539e2f46b93ebd4a69251fa3f50a7d58291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
