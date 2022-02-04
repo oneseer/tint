@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3b0068_35e25b2f",
+        "filename": "src/transform/decompose_strided_array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-04T14:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ff2d7a6_3d59b8fa",
+      "revId": "6d4fd0a8573e0857e02aa8b6e53927d03dcb7ea9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93f6f2b4_76cf2e35",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-02-03T15:39:03Z",
       "side": 1,
       "message": "nit: could use a comment for each section\n\n// Generate new array types as needed.",
+      "revId": "6d4fd0a8573e0857e02aa8b6e53927d03dcb7ea9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d84cd9_3e079bfb",
+        "filename": "src/transform/decompose_strided_array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-04T14:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93f6f2b4_76cf2e35",
       "revId": "6d4fd0a8573e0857e02aa8b6e53927d03dcb7ea9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
