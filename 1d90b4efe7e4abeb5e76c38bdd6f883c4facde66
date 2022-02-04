@@ -22,6 +22,30 @@
       },
       "revId": "1d90b4efe7e4abeb5e76c38bdd6f883c4facde66",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d5f2e68_92b9ad66",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-04T20:55:49Z",
+      "side": 1,
+      "message": "I guess so. I don\u0027t even understand these targets any more. 😞",
+      "parentUuid": "2ea73770_9b41e533",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 84
+      },
+      "revId": "1d90b4efe7e4abeb5e76c38bdd6f883c4facde66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
