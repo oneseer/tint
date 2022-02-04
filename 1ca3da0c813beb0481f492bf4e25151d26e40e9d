@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400d343f_0d50337c",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-04T19:01:53Z",
+      "side": 1,
+      "message": "nit: remove_cv_t? Just for consistency (even though who uses volatile?)",
+      "range": {
+        "startLine": 185,
+        "startChar": 29,
+        "endLine": 185,
+        "endChar": 43
+      },
+      "revId": "1ca3da0c813beb0481f492bf4e25151d26e40e9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
