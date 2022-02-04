@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bdca16e_23afa96f",
+        "filename": "test/builtins/gen/isFinite/426f9f.wgsl.expected.glsl",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-04T21:43:27Z",
+      "side": 1,
+      "message": "An HLSLism I haven\u0027t fixed yet (the GLSL writer started life as a fork of the HLSL writer). Focusing on dawn_end2end for now, then will circle back and fix up stuff like this.",
+      "parentUuid": "62ae9a44_136bf969",
+      "range": {
+        "startLine": 27,
+        "startChar": 62,
+        "endLine": 27,
+        "endChar": 63
+      },
+      "revId": "04658539e2f46b93ebd4a69251fa3f50a7d58291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ad2c7aca_80fec507",
