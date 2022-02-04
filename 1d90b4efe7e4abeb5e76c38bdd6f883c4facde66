@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea73770_9b41e533",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-04T19:21:32Z",
+      "side": 1,
+      "message": "Should I keep these files in \"utils/\" even though they\u0027re in this lib? If you\u0027re okay with this, I\u0027ll create the issue and reference it in the TODO here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 84
+      },
+      "revId": "1d90b4efe7e4abeb5e76c38bdd6f883c4facde66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
