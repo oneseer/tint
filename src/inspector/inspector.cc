@@ -549,7 +549,7 @@ std::vector<sem::SamplerTexturePair> Inspector::GetSamplerTextureUses(
     auto* texture = pair.first->As<sem::GlobalVariable>();
     auto* sampler =
         pair.second ? pair.second->As<sem::GlobalVariable>() : nullptr;
-    SamplerTexturePair new_pair;
+    sem::SamplerTexturePair new_pair;
     new_pair.sampler_binding_point =
         sampler ? sampler->BindingPoint() : placeholder;
     new_pair.texture_binding_point = texture->BindingPoint();
