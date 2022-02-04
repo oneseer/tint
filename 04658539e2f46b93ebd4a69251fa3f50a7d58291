@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e6f03b_5a794635",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-04T21:20:21Z",
+      "side": 0,
+      "message": "Yeah, this won\u0027t make one thread/invocation wait for another.  That is, it\u0027s not a control barrier.",
+      "range": {
+        "startLine": 1168,
+        "startChar": 12,
+        "endLine": 1168,
+        "endChar": 32
+      },
+      "revId": "04658539e2f46b93ebd4a69251fa3f50a7d58291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
