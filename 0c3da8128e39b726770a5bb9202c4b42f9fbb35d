@@ -1,6 +1,132 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8886998b_f622b26a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-04T12:46:19Z",
+      "side": 1,
+      "message": "Please can we start by moving the resolver and sem changes out to another change?\nWould be good to get some resolver unit tests added for the side effects logic.",
+      "revId": "0c3da8128e39b726770a5bb9202c4b42f9fbb35d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8adab492_c7462157",
+        "filename": "src/clone_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-04T12:46:19Z",
+      "side": 1,
+      "message": "Please move into its own CL. That way we can measure the perf hit.",
+      "revId": "0c3da8128e39b726770a5bb9202c4b42f9fbb35d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277ff535_9af402bb",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-04T12:46:19Z",
+      "side": 1,
+      "message": "`/* has_side_effects */ false`",
+      "range": {
+        "startLine": 1143,
+        "startChar": 27,
+        "endLine": 1143,
+        "endChar": 32
+      },
+      "revId": "0c3da8128e39b726770a5bb9202c4b42f9fbb35d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8c224c_cd72c7d8",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-04T12:46:19Z",
+      "side": 1,
+      "message": "Please file a tracking bug for this.",
+      "range": {
+        "startLine": 1434,
+        "startChar": 0,
+        "endLine": 1439,
+        "endChar": 0
+      },
+      "revId": "0c3da8128e39b726770a5bb9202c4b42f9fbb35d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d6eab1_a8e6660a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1619,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-04T12:46:19Z",
+      "side": 1,
+      "message": "`/* has_side_effects */ false`",
+      "range": {
+        "startLine": 1619,
+        "startChar": 43,
+        "endLine": 1619,
+        "endChar": 48
+      },
+      "revId": "0c3da8128e39b726770a5bb9202c4b42f9fbb35d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec91634_6fbc1df4",
+        "filename": "src/sem/variable.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-04T12:46:19Z",
+      "side": 1,
+      "message": "`/* has_side_effects */ false`",
+      "range": {
+        "startLine": 85,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "0c3da8128e39b726770a5bb9202c4b42f9fbb35d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "040ac35f_b2d26ba3",
