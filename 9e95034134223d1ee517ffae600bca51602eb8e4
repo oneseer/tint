@@ -33,6 +33,24 @@
       "message": "Needs the test expectations updated. I can do this for you.",
       "revId": "9e95034134223d1ee517ffae600bca51602eb8e4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f04b44_29b04802",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-04T14:18:52Z",
+      "side": 1,
+      "message": "Done. Feel free to touch the commit message in gerrit so you get \u0027Uploader\u0027 credit.",
+      "parentUuid": "12e16e99_c826faff",
+      "revId": "9e95034134223d1ee517ffae600bca51602eb8e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
