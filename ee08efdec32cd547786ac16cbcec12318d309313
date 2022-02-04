@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c595e7_351a6d78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-04T21:00:05Z",
+      "side": 1,
+      "message": "CQ windows bots look like they\u0027ve gone AWOL.\nThere\u0027s no platform dependent code changed here, CQ only builds with clang which is green for other OSes, and Kokoro is happy with this on MSVC, GCC and Clang. Landing.",
+      "revId": "ee08efdec32cd547786ac16cbcec12318d309313",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
