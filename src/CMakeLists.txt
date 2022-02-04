@@ -412,6 +412,8 @@ set(TINT_LIB_SRCS
   sem/void_type.cc
   sem/void_type.h
   utils/crc32.h
+  utils/debugger.cc
+  utils/debugger.h
   utils/enum_set.h
   utils/hash.h
   utils/map.h
