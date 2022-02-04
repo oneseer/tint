@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3c2a35_9ee945ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-04T12:17:26Z",
+      "side": 1,
+      "message": "+2, but would be good to have some additional unit tests for the transform",
+      "revId": "4f08f84ff1f1e51a8e4f02a6fe0f59271fb13626",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f238960_69b58808",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-04T12:17:26Z",
+      "side": 1,
+      "message": "Changes look good, but please can we have some unit tests for this?",
+      "revId": "4f08f84ff1f1e51a8e4f02a6fe0f59271fb13626",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df29e32b_2ba9661d",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-04T12:17:26Z",
+      "side": 1,
+      "message": "übernit: Keep the scope of variables short when possible:\n\n if (auto* builtin \u003d ast::GetAttribute\u003cast::BuiltinAttribute\u003e(decl-\u003eattributes)) {",
+      "range": {
+        "startLine": 1836,
+        "startChar": 2,
+        "endLine": 1837,
+        "endChar": 16
+      },
+      "revId": "4f08f84ff1f1e51a8e4f02a6fe0f59271fb13626",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
