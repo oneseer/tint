@@ -53,7 +53,7 @@ class TestHelperBase : public BODY, public ProgramBuilder {
       ASSERT_TRUE(program->IsValid())
           << diag::Formatter().format(program->Diagnostics());
     }();
-    gen_ = std::make_unique<GeneratorImpl>(program.get());
+    gen_ = std::make_unique<GeneratorImpl>(program.get(), false);
     return *gen_;
   }
 
@@ -89,7 +89,7 @@ class TestHelperBase : public BODY, public ProgramBuilder {
           << formatter.format(result.program.Diagnostics());
     }();
     *program = std::move(result.program);
-    gen_ = std::make_unique<GeneratorImpl>(program.get());
+    gen_ = std::make_unique<GeneratorImpl>(program.get(), false);
     return *gen_;
   }
 

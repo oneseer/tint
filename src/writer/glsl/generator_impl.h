@@ -55,7 +55,7 @@ class GeneratorImpl : public TextGenerator {
  public:
   /// Constructor
   /// @param program the program to generate
-  explicit GeneratorImpl(const Program* program);
+  explicit GeneratorImpl(const Program* program, bool desktopGL);
   ~GeneratorImpl();
 
   /// @returns true on successful generation; false otherwise
@@ -389,7 +389,9 @@ class GeneratorImpl : public TextGenerator {
   /// @param buffer the text buffer that the struct members will be written to
   /// @param ty the struct to generate
   /// @returns true if the struct members are emitted
-  bool EmitStructMembers(TextBuffer* buffer, const sem::Struct* ty);
+  bool EmitStructMembers(TextBuffer* buffer,
+                         const sem::Struct* ty,
+                         bool emitOffsets);
   /// Handles a unary op expression
   /// @param out the output of the expression stream
   /// @param expr the expression to emit
@@ -475,6 +477,7 @@ class GeneratorImpl : public TextGenerator {
   std::unordered_map<const sem::Vector*, std::string> int_dot_funcs_;
   bool requires_oes_sample_variables_ = false;
   bool requires_default_precision_qualifier_ = false;
+  bool desktopGL_ = false;
 };
 
 }  // namespace glsl

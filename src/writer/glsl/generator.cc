@@ -53,7 +53,8 @@ Result Generate(const Program* program,
   }
 
   // Generate the GLSL code.
-  auto impl = std::make_unique<GeneratorImpl>(&output.program);
+  auto impl = std::make_unique<GeneratorImpl>(
+      &output.program, options.platform == Options::Platform::kDesktopGL);
   result.success = impl->Generate();
   result.error = impl->error();
   result.glsl = impl->result();
