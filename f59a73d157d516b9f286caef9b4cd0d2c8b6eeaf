@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef77769b_6521dd17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-07T22:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c308748_23d840a8",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "f59a73d157d516b9f286caef9b4cd0d2c8b6eeaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db6421b5_e5a2d231",
@@ -47,6 +71,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "996cb334_00834fe2",
+        "filename": "samples/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-07T22:50:21Z",
+      "side": 1,
+      "message": "Yes, probably still stands.",
+      "parentUuid": "db6421b5_e5a2d231",
+      "range": {
+        "startLine": 1075,
+        "startChar": 4,
+        "endLine": 1077,
+        "endChar": 37
+      },
+      "revId": "f59a73d157d516b9f286caef9b4cd0d2c8b6eeaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6e3ca8f_8300223e",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-07T21:45:18Z",
       "side": 1,
       "message": "spelling: Available",
+      "range": {
+        "startLine": 1089,
+        "startChar": 20,
+        "endLine": 1089,
+        "endChar": 30
+      },
+      "revId": "f59a73d157d516b9f286caef9b4cd0d2c8b6eeaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "693c35a8_4e411820",
+        "filename": "samples/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-07T22:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e3ca8f_8300223e",
       "range": {
         "startLine": 1089,
         "startChar": 20,
