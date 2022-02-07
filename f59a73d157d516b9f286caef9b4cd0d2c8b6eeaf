@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c308748_23d840a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-07T21:45:18Z",
+      "side": 1,
+      "message": "spelling: Simplifies",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "f59a73d157d516b9f286caef9b4cd0d2c8b6eeaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db6421b5_e5a2d231",
+        "filename": "samples/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-07T21:45:18Z",
+      "side": 1,
+      "message": "While we\u0027re at it, is this comment still valid?",
+      "range": {
+        "startLine": 1075,
+        "startChar": 4,
+        "endLine": 1077,
+        "endChar": 37
+      },
+      "revId": "f59a73d157d516b9f286caef9b4cd0d2c8b6eeaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e3ca8f_8300223e",
+        "filename": "samples/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-07T21:45:18Z",
+      "side": 1,
+      "message": "spelling: Available",
+      "range": {
+        "startLine": 1089,
+        "startChar": 20,
+        "endLine": 1089,
+        "endChar": 30
+      },
+      "revId": "f59a73d157d516b9f286caef9b4cd0d2c8b6eeaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
