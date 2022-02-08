@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b7fba5e_5b4aed8d",
+        "filename": "fuzzers/cli.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-02-08T21:34:13Z",
+      "side": 1,
+      "message": "I agree, have re-written this file to use std::string instead of char*, since it isn\u0027t hot code.",
+      "parentUuid": "68ce7823_91b185e3",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 62
+      },
+      "revId": "d23fedc2864abdc2fe88f44acfb1dd4a65242625",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29a9f778_2ed1a157",
@@ -58,6 +82,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b098bfbc_0d403e6e",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-02-08T21:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a9f778_2ed1a157",
+      "revId": "d23fedc2864abdc2fe88f44acfb1dd4a65242625",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac0c07d3_878ad5d8",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-02-08T20:07:23Z",
       "side": 1,
       "message": "Ditto",
+      "revId": "d23fedc2864abdc2fe88f44acfb1dd4a65242625",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b096bc81_3fed67e1",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-02-08T21:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac0c07d3_878ad5d8",
       "revId": "d23fedc2864abdc2fe88f44acfb1dd4a65242625",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
