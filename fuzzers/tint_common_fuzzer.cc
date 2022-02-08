@@ -57,12 +57,15 @@ namespace {
   FATAL_ERROR(diagnostics, "");
 }
 
-// Wrapping this in a macro so it can be a one-liner in the code, but not
+// Wrapping this in a macro, so it can be a one-liner in the code, but not
 // introducing another level in the stack trace. This will help with de-duping
 // ClusterFuzz issues.
-#define CHECK_INSPECTOR(inspector)                           \
+#define CHECK_INSPECTOR(program, inspector)                  \
   do {                                                       \
     if (inspector.has_error()) {                             \
+      if (!enforce_validity) {                               \
+        return;                                              \
+      }                                                      \
       FATAL_ERROR(program->Diagnostics(),                    \
                   "Inspector failed: " + inspector.error()); \
     }                                                        \
@@ -192,6 +195,7 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
 #endif  // TINT_BUILD_SPV_READER
 
   RunInspector(&program);
+  diagnostics_ = program.Diagnostics();
 
   if (transform_manager_) {
     auto out = transform_manager_->Run(&program, *transform_inputs_);
@@ -201,6 +205,9 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       for (const auto& diag : out.program.Diagnostics()) {
         if (diag.severity > diag::Severity::Error ||
             diag.system != diag::System::Transform) {
+          if (!enforce_validity) {
+            return 0;
+          }
           FATAL_ERROR(out.program.Diagnostics(),
                       "Fuzzing detected valid input program being transformed "
                       "into an invalid output program");
@@ -218,6 +225,10 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       auto result = writer::wgsl::Generate(&program, options_wgsl_);
       generated_wgsl_ = std::move(result.wgsl);
       if (!result.success) {
+        if (!enforce_validity) {
+          return 0;
+        }
+
         FATAL_ERROR(program.Diagnostics(),
                     "WGSL writer errored on validated input:\n" + result.error);
       }
@@ -229,11 +240,19 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       auto result = writer::spirv::Generate(&program, options_spirv_);
       generated_spirv_ = std::move(result.spirv);
       if (!result.success) {
+        if (!enforce_validity) {
+          return 0;
+        }
+
         FATAL_ERROR(
             program.Diagnostics(),
             "SPIR-V writer errored on validated input:\n" + result.error);
       }
       if (!SPIRVToolsValidationCheck(program, generated_spirv_)) {
+        if (!enforce_validity) {
+          return 0;
+        }
+
         FATAL_ERROR(program.Diagnostics(),
                     "Fuzzing detected invalid spirv being emitted by Tint");
       }
@@ -246,6 +265,10 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       auto result = writer::hlsl::Generate(&program, options_hlsl_);
       generated_hlsl_ = std::move(result.hlsl);
       if (!result.success) {
+        if (!enforce_validity) {
+          return 0;
+        }
+
         FATAL_ERROR(program.Diagnostics(),
                     "HLSL writer errored on validated input:\n" + result.error);
       }
@@ -257,6 +280,10 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       auto result = writer::msl::Generate(&program, options_msl_);
       generated_msl_ = std::move(result.msl);
       if (!result.success) {
+        if (!enforce_validity) {
+          return 0;
+        }
+
         FATAL_ERROR(program.Diagnostics(),
                     "MSL writer errored on validated input:\n" + result.error);
       }
@@ -270,64 +297,65 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
 
 void CommonFuzzer::RunInspector(Program* program) {
   inspector::Inspector inspector(program);
+  diagnostics_ = program->Diagnostics();
 
   auto entry_points = inspector.GetEntryPoints();
-  CHECK_INSPECTOR(inspector);
+  CHECK_INSPECTOR(program, inspector);
 
   auto constant_ids = inspector.GetConstantIDs();
-  CHECK_INSPECTOR(inspector);
+  CHECK_INSPECTOR(program, inspector);
 
   auto constant_name_to_id = inspector.GetConstantNameToIdMap();
-  CHECK_INSPECTOR(inspector);
+  CHECK_INSPECTOR(program, inspector);
 
   for (auto& ep : entry_points) {
     inspector.GetRemappedNameForEntryPoint(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetStorageSize(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetResourceBindings(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetUniformBufferResourceBindings(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetStorageBufferResourceBindings(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetReadOnlyStorageBufferResourceBindings(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetSamplerResourceBindings(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetComparisonSamplerResourceBindings(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetSampledTextureResourceBindings(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetMultisampledTextureResourceBindings(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetWriteOnlyStorageTextureResourceBindings(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetDepthTextureResourceBindings(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetDepthMultisampledTextureResourceBindings(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetExternalTextureResourceBindings(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetSamplerTextureUses(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
 
     inspector.GetWorkgroupStorageSize(ep.name);
-    CHECK_INSPECTOR(inspector);
+    CHECK_INSPECTOR(program, inspector);
   }
 }
 
