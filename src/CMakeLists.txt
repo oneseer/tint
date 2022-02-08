@@ -525,6 +525,7 @@ if(${TINT_BUILD_GLSL_WRITER})
     writer/glsl/generator.h
     writer/glsl/generator_impl.cc
     writer/glsl/generator_impl.h
+    writer/glsl/version.h
   )
 endif()
 
