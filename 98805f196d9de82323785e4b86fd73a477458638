@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "918e964e_abfb2ea0",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-08T22:19:15Z",
+      "side": 1,
+      "message": "This reshuffling was prompted by \"git cl presubmit\" telling me to \"git cl format\" this file.",
+      "range": {
+        "startLine": 238,
+        "startChar": 7,
+        "endLine": 245,
+        "endChar": 35
+      },
+      "revId": "98805f196d9de82323785e4b86fd73a477458638",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
