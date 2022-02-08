@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3367752_206e9c6c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-08T22:28:17Z",
+      "side": 1,
+      "message": "We can\u0027t assume this - we have a use case coming up where we\u0027ll want to stub user generated code.\nPlease add an internal decoration for this and emit these from the transforms.",
+      "range": {
+        "startLine": 1440,
+        "startChar": 7,
+        "endLine": 1442,
+        "endChar": 78
+      },
+      "revId": "98805f196d9de82323785e4b86fd73a477458638",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "918e964e_abfb2ea0",
         "filename": "test/BUILD.gn",
         "patchSetId": 1
@@ -14,6 +37,30 @@
       "writtenOn": "2022-02-08T22:19:15Z",
       "side": 1,
       "message": "This reshuffling was prompted by \"git cl presubmit\" telling me to \"git cl format\" this file.",
+      "range": {
+        "startLine": 238,
+        "startChar": 7,
+        "endLine": 245,
+        "endChar": 35
+      },
+      "revId": "98805f196d9de82323785e4b86fd73a477458638",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4772c3d6_904c9704",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-08T22:28:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "918e964e_abfb2ea0",
       "range": {
         "startLine": 238,
         "startChar": 7,
