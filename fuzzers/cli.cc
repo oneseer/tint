@@ -79,6 +79,11 @@ CliParams ParseCliParams(int* argc, char** argv) {
       }
     } else if (!strcmp(param, "-tint_help")) {
       help = true;
+    } else if (HasPrefix(param, "-tint_enforce_validity=")) {
+      if (!ParseBool(param + sizeof("-tint_enforce_validity=") - 1,
+                     &cli_params.enforce_validity)) {
+        InvalidParam(param);
+      }
     } else {
       recognized_parameter = false;
     }
