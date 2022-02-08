@@ -16,6 +16,138 @@
       "message": "Ben: PTAL. Thanks!\n\n(Unit tests are WIP, but this is probably worth a look anyway.)",
       "revId": "dd16ee5d11be916be6000867a221973f60fcc306",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8435e2ee_66e97c84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-08T19:08:32Z",
+      "side": 1,
+      "message": "Looking good. Some nits.",
+      "revId": "dd16ee5d11be916be6000867a221973f60fcc306",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c36fbb2f_c0513874",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-08T19:08:32Z",
+      "side": 1,
+      "message": "Please add an inline comment on boolean arguments: `/* emit_offsets */ true`",
+      "range": {
+        "startLine": 1747,
+        "startChar": 41,
+        "endLine": 1747,
+        "endChar": 42
+      },
+      "revId": "dd16ee5d11be916be6000867a221973f60fcc306",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e29b941_09b55e6b",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-08T19:08:32Z",
+      "side": 1,
+      "message": "Please add an inline comment on boolean arguments: `/* emit_offsets */ true`",
+      "range": {
+        "startLine": 1767,
+        "startChar": 41,
+        "endLine": 1767,
+        "endChar": 42
+      },
+      "revId": "dd16ee5d11be916be6000867a221973f60fcc306",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95052a38_81c60601",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2534,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-08T19:08:32Z",
+      "side": 1,
+      "message": "nit: `emit_offsets`",
+      "range": {
+        "startLine": 2534,
+        "startChar": 43,
+        "endLine": 2534,
+        "endChar": 54
+      },
+      "revId": "dd16ee5d11be916be6000867a221973f60fcc306",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9527084_65254440",
+        "filename": "src/writer/glsl/version.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-08T19:08:32Z",
+      "side": 1,
+      "message": "nit: For better or worse, we prefix enum names with `k`.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "dd16ee5d11be916be6000867a221973f60fcc306",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52b2580_80e2d7d8",
+        "filename": "src/writer/glsl/version.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-08T19:08:32Z",
+      "side": 1,
+      "message": "Please provide an initializer for POD types, even if there\u0027s a single constructor.\nAlternatively, make these `const` and then they have to be initialized.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "dd16ee5d11be916be6000867a221973f60fcc306",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
