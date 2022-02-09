@@ -95,8 +95,7 @@ bool Resolver::Resolve() {
   }
 
   if (!DependencyGraph::Build(builder_->AST(), builder_->Symbols(),
-                              builder_->Diagnostics(), dependencies_,
-                              /* allow_out_of_order_decls*/ false)) {
+                              builder_->Diagnostics(), dependencies_)) {
     return false;
   }
 
