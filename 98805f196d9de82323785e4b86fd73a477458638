@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8acc7d6e_c850f3f9",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-09T00:25:38Z",
+      "side": 1,
+      "message": "I\u0027ve decided to remove this part from this CL. I had this in my WIP CL for order of execution because it was generating lots of diffs for HLSL because transforms like DecomposeMemoryAccess inserts these internal intrinsic stubs to be replaced in the HLSL writer. Looking at it again, this would need more work, as these intrinsic functions may actually have side effects (e.g. `[RW]ByteAddressBuffer.Store[N]()`). When it comes time, I\u0027ll revisit this and do it properly.",
+      "parentUuid": "a3367752_206e9c6c",
+      "range": {
+        "startLine": 1440,
+        "startChar": 7,
+        "endLine": 1442,
+        "endChar": 78
+      },
+      "revId": "98805f196d9de82323785e4b86fd73a477458638",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "918e964e_abfb2ea0",
         "filename": "test/BUILD.gn",
         "patchSetId": 1
