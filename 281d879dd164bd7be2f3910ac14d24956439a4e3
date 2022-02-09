@@ -16,6 +16,24 @@
       "message": "nit: Would be nice to add a comment at the top of each test which describes the WGSL of the test.",
       "revId": "281d879dd164bd7be2f3910ac14d24956439a4e3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d63c79_f26710c0",
+        "filename": "src/resolver/side_effects_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-09T18:28:27Z",
+      "side": 1,
+      "message": "I\u0027ll land this as is, but will try to revisit this later.",
+      "parentUuid": "005948c8_d12cefb6",
+      "revId": "281d879dd164bd7be2f3910ac14d24956439a4e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
