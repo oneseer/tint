@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f572e47_3736ef1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-02-09T18:45:17Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "4477513488bf6ecb3de66db2a03e7368c42eb080",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e130d68_05826794",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-02-09T15:40:23Z",
       "side": 1,
       "message": "nit: odd indentation",
+      "revId": "4477513488bf6ecb3de66db2a03e7368c42eb080",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e43753ca_0b81de6c",
+        "filename": "fuzzers/cli.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-02-09T18:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e130d68_05826794",
       "revId": "4477513488bf6ecb3de66db2a03e7368c42eb080",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -95,6 +130,30 @@
       "writtenOn": "2022-02-09T15:40:23Z",
       "side": 1,
       "message": "Nit: bit more noisy than it needs to be.\n\n```\nif (!result.success \u0026\u0026 enforce_validity) {\n  FATAL_ERROR(program.Diagnostics(),\n              \"WGSL writer errored on validated input:\\n\" + result.error);\n}\n```\n\nHere and below?",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 32
+      },
+      "revId": "4477513488bf6ecb3de66db2a03e7368c42eb080",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6507f2c6_a7e2777c",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-02-09T18:45:17Z",
+      "side": 1,
+      "message": "Rewrote this to use a VALIDITY_ERROR macro to improve readability.",
+      "parentUuid": "7dc669b2_01ebf606",
       "range": {
         "startLine": 227,
         "startChar": 0,
