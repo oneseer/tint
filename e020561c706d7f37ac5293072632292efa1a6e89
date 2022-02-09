@@ -16,6 +16,24 @@
       "message": "LGTM. Not entirely clear to me why sem::Info and sem::Module need to be two different classes though.",
       "revId": "e020561c706d7f37ac5293072632292efa1a6e89",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46803897_d217b82f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-09T22:11:19Z",
+      "side": 1,
+      "message": "A fair point. Maybe Info should be folded into Module. I\u0027ll consider as a follow-up.",
+      "parentUuid": "6333d859_d13ece9c",
+      "revId": "e020561c706d7f37ac5293072632292efa1a6e89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
