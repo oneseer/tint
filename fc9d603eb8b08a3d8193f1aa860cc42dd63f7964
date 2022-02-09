@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b25f6cf_328377a2",
+        "filename": "src/resolver/call_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-09T20:40:31Z",
+      "side": 1,
+      "message": "Nit: The error message reads a little weird, should it be \"cannot call variable\"?",
+      "revId": "fc9d603eb8b08a3d8193f1aa860cc42dd63f7964",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
