@@ -16,6 +16,24 @@
       "message": "Nit: The error message reads a little weird, should it be \"cannot call variable\"?",
       "revId": "fc9d603eb8b08a3d8193f1aa860cc42dd63f7964",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db69ea81_c61b9b6c",
+        "filename": "src/resolver/call_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-09T20:41:27Z",
+      "side": 1,
+      "message": "erm, yes. Going blind.",
+      "parentUuid": "8b25f6cf_328377a2",
+      "revId": "fc9d603eb8b08a3d8193f1aa860cc42dd63f7964",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
