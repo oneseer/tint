@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd8b75c_ec53eec7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-09T16:33:43Z",
+      "side": 1,
+      "message": "Thanks for your review!",
+      "revId": "c4bd57d8646590ca514da293a235ec8eaaf592c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29f09ec5_ff6791b2",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-02-09T15:19:19Z",
       "side": 1,
       "message": "These don\u0027t look very aligned. Maybe add a TODO?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "c4bd57d8646590ca514da293a235ec8eaaf592c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de904205_d760360a",
+        "filename": "src/writer/glsl/generator_impl_storage_buffer_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-09T16:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29f09ec5_ff6791b2",
       "range": {
         "startLine": 57,
         "startChar": 0,
