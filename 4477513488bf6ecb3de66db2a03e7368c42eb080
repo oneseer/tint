@@ -162,6 +162,30 @@
       },
       "revId": "4477513488bf6ecb3de66db2a03e7368c42eb080",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f574ebd_284ba6f9",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-02-09T19:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6507f2c6_a7e2777c",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 32
+      },
+      "revId": "4477513488bf6ecb3de66db2a03e7368c42eb080",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
