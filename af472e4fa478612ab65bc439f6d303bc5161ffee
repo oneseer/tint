@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26977c8_f37a7a69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-09T21:22:55Z",
+      "side": 1,
+      "message": "Some nice readability cleanups in a few spots especially.\nNice!",
+      "revId": "af472e4fa478612ab65bc439f6d303bc5161ffee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
