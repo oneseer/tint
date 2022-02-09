@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6333d859_d13ece9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-09T21:58:03Z",
+      "side": 1,
+      "message": "LGTM. Not entirely clear to me why sem::Info and sem::Module need to be two different classes though.",
+      "revId": "e020561c706d7f37ac5293072632292efa1a6e89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
