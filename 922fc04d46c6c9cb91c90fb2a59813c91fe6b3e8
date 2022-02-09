@@ -16,6 +16,24 @@
       "message": "I can\u0027t see the problem, but the bots are failing with what looks like a bug",
       "revId": "922fc04d46c6c9cb91c90fb2a59813c91fe6b3e8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d240228_68331553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-09T22:43:45Z",
+      "side": 1,
+      "message": "Fixed. The all important change to resolve the _ordered_ list of declarations had slipped into a later change.",
+      "parentUuid": "c477d6bd_3eae63b2",
+      "revId": "922fc04d46c6c9cb91c90fb2a59813c91fe6b3e8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
