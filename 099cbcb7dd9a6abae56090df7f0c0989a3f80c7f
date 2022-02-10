@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f210e1ac_1582405d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-10T19:57:07Z",
+      "side": 1,
+      "message": "There a few cases like this in this CL where the body is a single line with the braces. This makes it difficult to set a breakpoint inside the lambda. I think it would be worth forcing these to have at least one separate line for the lambda body.",
+      "range": {
+        "startLine": 215,
+        "startChar": 45,
+        "endLine": 215,
+        "endChar": 65
+      },
+      "revId": "099cbcb7dd9a6abae56090df7f0c0989a3f80c7f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bdd6453_59eff16e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2197,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-10T19:57:07Z",
+      "side": 1,
+      "message": "I wonder if it would be worth having Switch take a template arg for the return type (perhaps as an overload) so that we could do: `Switch\u003csem::Type*\u003e(...)` and not have to specify the return type on each lambda.",
+      "range": {
+        "startLine": 2197,
+        "startChar": 48,
+        "endLine": 2197,
+        "endChar": 58
+      },
+      "revId": "099cbcb7dd9a6abae56090df7f0c0989a3f80c7f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "356df01f_ff4c3bf2",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2816,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-10T19:57:07Z",
+      "side": 1,
+      "message": "More examples of single line lambdas that I think may be worth injecting new lines for.",
+      "range": {
+        "startLine": 2816,
+        "startChar": 30,
+        "endLine": 2816,
+        "endChar": 46
+      },
+      "revId": "099cbcb7dd9a6abae56090df7f0c0989a3f80c7f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
