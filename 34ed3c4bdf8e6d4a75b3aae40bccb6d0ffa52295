@@ -16,6 +16,23 @@
       "message": "Adding Ryan who is the most familiar with these configs.",
       "revId": "34ed3c4bdf8e6d4a75b3aae40bccb6d0ffa52295",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd460e10_576d74c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-02-10T18:19:39Z",
+      "side": 1,
+      "message": "There is a bug in the OWNERS file, I am going to send up a PR to fix that",
+      "revId": "34ed3c4bdf8e6d4a75b3aae40bccb6d0ffa52295",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
