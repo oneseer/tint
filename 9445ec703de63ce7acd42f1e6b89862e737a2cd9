@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b640df_325c1e48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-10T16:22:30Z",
+      "side": 1,
+      "message": "Looks great. Just a few nits. Feel free to ignore the copyright year comment if the original file had that year (probably did).",
+      "revId": "9445ec703de63ce7acd42f1e6b89862e737a2cd9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
