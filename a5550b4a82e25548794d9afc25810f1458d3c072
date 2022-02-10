@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "326b7346_e8a54a3f",
+        "filename": "src/transform/promote_initializers_to_const_var.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-10T16:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc58d627_08895a46",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 37
+      },
+      "revId": "a5550b4a82e25548794d9afc25810f1458d3c072",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be80d9c7_91028adf",
@@ -64,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e200ba21_2de5ef1e",
+        "filename": "src/transform/promote_initializers_to_const_var.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-10T16:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be80d9c7_91028adf",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "a5550b4a82e25548794d9afc25810f1458d3c072",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bf92534_72471053",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-02-10T16:22:30Z",
       "side": 1,
       "message": "separate clones out into multiple statements... a bit like what this CL does!",
+      "range": {
+        "startLine": 246,
+        "startChar": 26,
+        "endLine": 246,
+        "endChar": 50
+      },
+      "revId": "a5550b4a82e25548794d9afc25810f1458d3c072",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af1c7c9c_44097f94",
+        "filename": "src/transform/utils/hoist_to_decl_before.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-10T16:58:15Z",
+      "side": 1,
+      "message": "Haha, so true 😊",
+      "parentUuid": "4bf92534_72471053",
       "range": {
         "startLine": 246,
         "startChar": 26,
