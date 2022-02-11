@@ -164,24 +164,14 @@ bool Resolver::ResolveInternal() {
 
 sem::Type* Resolver::Type(const ast::Type* ty) {
   Mark(ty);
-  auto* s = Switch(
-      ty,
-      [&](const ast::Void*) -> sem::Type* {
-        return builder_->create<sem::Void>();
-      },
-      [&](const ast::Bool*) -> sem::Type* {
-        return builder_->create<sem::Bool>();
-      },
-      [&](const ast::I32*) -> sem::Type* {
-        return builder_->create<sem::I32>();
-      },
-      [&](const ast::U32*) -> sem::Type* {
-        return builder_->create<sem::U32>();
-      },
-      [&](const ast::F32*) -> sem::Type* {
-        return builder_->create<sem::F32>();
-      },
-      [&](const ast::Vector* t) -> sem::Type* {
+  auto* s = Switch<sem::Type*>(
+      ty,  //
+      [&](const ast::Void*) { return builder_->create<sem::Void>(); },
+      [&](const ast::Bool*) { return builder_->create<sem::Bool>(); },
+      [&](const ast::I32*) { return builder_->create<sem::I32>(); },
+      [&](const ast::U32*) { return builder_->create<sem::U32>(); },
+      [&](const ast::F32*) { return builder_->create<sem::F32>(); },
+      [&](const ast::Vector* t) -> sem::Vector* {
         if (!t->type) {
           AddError("missing vector element type", t->source.End());
           return nullptr;
@@ -195,7 +185,7 @@ sem::Type* Resolver::Type(const ast::Type* ty) {
         }
         return nullptr;
       },
-      [&](const ast::Matrix* t) -> sem::Type* {
+      [&](const ast::Matrix* t) -> sem::Matrix* {
         if (!t->type) {
           AddError("missing matrix element type", t->source.End());
           return nullptr;
@@ -212,8 +202,8 @@ sem::Type* Resolver::Type(const ast::Type* ty) {
         }
         return nullptr;
       },
-      [&](const ast::Array* t) -> sem::Type* { return Array(t); },
-      [&](const ast::Atomic* t) -> sem::Type* {
+      [&](const ast::Array* t) { return Array(t); },
+      [&](const ast::Atomic* t) -> sem::Atomic* {
         if (auto* el = Type(t->type)) {
           auto* a = builder_->create<sem::Atomic>(el);
           if (!ValidateAtomic(t, a)) {
@@ -223,7 +213,7 @@ sem::Type* Resolver::Type(const ast::Type* ty) {
         }
         return nullptr;
       },
-      [&](const ast::Pointer* t) -> sem::Type* {
+      [&](const ast::Pointer* t) -> sem::Pointer* {
         if (auto* el = Type(t->type)) {
           auto access = t->access;
           if (access == ast::kUndefined) {
@@ -233,28 +223,28 @@ sem::Type* Resolver::Type(const ast::Type* ty) {
         }
         return nullptr;
       },
-      [&](const ast::Sampler* t) -> sem::Type* {
+      [&](const ast::Sampler* t) {
         return builder_->create<sem::Sampler>(t->kind);
       },
-      [&](const ast::SampledTexture* t) -> sem::Type* {
+      [&](const ast::SampledTexture* t) -> sem::SampledTexture* {
         if (auto* el = Type(t->type)) {
           return builder_->create<sem::SampledTexture>(t->dim, el);
         }
         return nullptr;
       },
-      [&](const ast::MultisampledTexture* t) -> sem::Type* {
+      [&](const ast::MultisampledTexture* t) -> sem::MultisampledTexture* {
         if (auto* el = Type(t->type)) {
           return builder_->create<sem::MultisampledTexture>(t->dim, el);
         }
         return nullptr;
       },
-      [&](const ast::DepthTexture* t) -> sem::Type* {
+      [&](const ast::DepthTexture* t) {
         return builder_->create<sem::DepthTexture>(t->dim);
       },
-      [&](const ast::DepthMultisampledTexture* t) -> sem::Type* {
+      [&](const ast::DepthMultisampledTexture* t) {
         return builder_->create<sem::DepthMultisampledTexture>(t->dim);
       },
-      [&](const ast::StorageTexture* t) -> sem::Type* {
+      [&](const ast::StorageTexture* t) -> sem::StorageTexture* {
         if (auto* el = Type(t->type)) {
           if (!ValidateStorageTexture(t)) {
             return nullptr;
@@ -264,10 +254,10 @@ sem::Type* Resolver::Type(const ast::Type* ty) {
         }
         return nullptr;
       },
-      [&](const ast::ExternalTexture*) -> sem::Type* {
+      [&](const ast::ExternalTexture*) {
         return builder_->create<sem::ExternalTexture>();
       },
-      [&](Default) -> sem::Type* {
+      [&](Default) {
         return Switch(
             ResolvedSymbol(ty),  //
             [&](sem::Type* type) { return type; },
@@ -1202,16 +1192,12 @@ sem::Expression* Resolver::IndexAccessor(
   auto* obj_ty = obj_raw_ty->UnwrapRef();
   auto* ty = Switch(
       obj_ty,  //
-      [&](const sem::Array* arr) -> const sem::Type* {
-        return arr->ElemType();
-      },
-      [&](const sem::Vector* vec) -> const sem::Type* {  //
-        return vec->type();
-      },
-      [&](const sem::Matrix* mat) -> const sem::Type* {
+      [&](const sem::Array* arr) { return arr->ElemType(); },
+      [&](const sem::Vector* vec) { return vec->type(); },
+      [&](const sem::Matrix* mat) {
         return builder_->create<sem::Vector>(mat->type(), mat->rows());
       },
-      [&](Default) -> const sem::Type* {
+      [&](Default) {
         AddError("cannot index type '" + TypeNameOf(obj_ty) + "'",
                  expr->source);
         return nullptr;
@@ -2194,19 +2180,19 @@ std::string Resolver::RawTypeNameOf(const sem::Type* ty) {
 sem::Type* Resolver::TypeOf(const ast::LiteralExpression* lit) {
   return Switch(
       lit,
-      [&](const ast::SintLiteralExpression*) -> sem::Type* {
+      [&](const ast::SintLiteralExpression*) {
         return builder_->create<sem::I32>();
       },
-      [&](const ast::UintLiteralExpression*) -> sem::Type* {
+      [&](const ast::UintLiteralExpression*) {
         return builder_->create<sem::U32>();
       },
-      [&](const ast::FloatLiteralExpression*) -> sem::Type* {
+      [&](const ast::FloatLiteralExpression*) {
         return builder_->create<sem::F32>();
       },
-      [&](const ast::BoolLiteralExpression*) -> sem::Type* {
+      [&](const ast::BoolLiteralExpression*) {
         return builder_->create<sem::Bool>();
       },
-      [&](Default) -> sem::Type* {
+      [&](Default) {
         TINT_UNREACHABLE(Resolver, diagnostics_)
             << "Unhandled literal type: " << lit->TypeInfo().name;
         return nullptr;

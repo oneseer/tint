@@ -968,7 +968,7 @@ bool FunctionEmitter::EmitPipelineInput(std::string var_name,
   // Recursively flatten matrices, arrays, and structures.
   return Switch(
       tip_type,
-      [&](const Matrix* matrix_type) -> bool {
+      [&](const Matrix* matrix_type) {
         index_prefix.push_back(0);
         const auto num_columns = static_cast<int>(matrix_type->columns);
         const Type* vec_ty = ty_.Vector(matrix_type->type, matrix_type->rows);
@@ -982,7 +982,7 @@ bool FunctionEmitter::EmitPipelineInput(std::string var_name,
         }
         return success();
       },
-      [&](const Array* array_type) -> bool {
+      [&](const Array* array_type) {
         if (array_type->size == 0) {
           return Fail() << "runtime-size array not allowed on pipeline IO";
         }
@@ -998,7 +998,7 @@ bool FunctionEmitter::EmitPipelineInput(std::string var_name,
         }
         return success();
       },
-      [&](const Struct* struct_type) -> bool {
+      [&](const Struct* struct_type) {
         const auto& members = struct_type->members;
         index_prefix.push_back(0);
         for (int i = 0; i < static_cast<int>(members.size()); ++i) {
@@ -1120,7 +1120,7 @@ bool FunctionEmitter::EmitPipelineOutput(std::string var_name,
   // Recursively flatten matrices, arrays, and structures.
   return Switch(
       tip_type,
-      [&](const Matrix* matrix_type) -> bool {
+      [&](const Matrix* matrix_type) {
         index_prefix.push_back(0);
         const auto num_columns = static_cast<int>(matrix_type->columns);
         const Type* vec_ty = ty_.Vector(matrix_type->type, matrix_type->rows);
@@ -1134,7 +1134,7 @@ bool FunctionEmitter::EmitPipelineOutput(std::string var_name,
         }
         return success();
       },
-      [&](const Array* array_type) -> bool {
+      [&](const Array* array_type) {
         if (array_type->size == 0) {
           return Fail() << "runtime-size array not allowed on pipeline IO";
         }
@@ -1150,7 +1150,7 @@ bool FunctionEmitter::EmitPipelineOutput(std::string var_name,
         }
         return success();
       },
-      [&](const Struct* struct_type) -> bool {
+      [&](const Struct* struct_type) {
         const auto& members = struct_type->members;
         index_prefix.push_back(0);
         for (int i = 0; i < static_cast<int>(members.size()); ++i) {
