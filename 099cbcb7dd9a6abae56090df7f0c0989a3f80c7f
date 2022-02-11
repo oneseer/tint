@@ -72,6 +72,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a352af20_bc2dbc87",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-11T14:07:10Z",
+      "side": 1,
+      "message": "Yup, I thought that was the behaviour you were talking about. In that situation you have two scopes of execution for the same line. As you pointed out, this isn\u0027t the case here, and I\u0027d be surprised if MSVC couldn\u0027t cope with this. Happy to try and fix things if you have issues.",
+      "parentUuid": "a9497755_4e2a167b",
+      "range": {
+        "startLine": 215,
+        "startChar": 45,
+        "endLine": 215,
+        "endChar": 65
+      },
+      "revId": "099cbcb7dd9a6abae56090df7f0c0989a3f80c7f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bdd6453_59eff16e",
