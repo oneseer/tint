@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cffec94f_e3be30f7",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-11T10:42:56Z",
+      "side": 1,
+      "message": "GDB / LLDB breaks on this just fine?",
+      "parentUuid": "f210e1ac_1582405d",
+      "range": {
+        "startLine": 215,
+        "startChar": 45,
+        "endLine": 215,
+        "endChar": 65
+      },
+      "revId": "099cbcb7dd9a6abae56090df7f0c0989a3f80c7f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bdd6453_59eff16e",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-10T19:57:07Z",
       "side": 1,
       "message": "I wonder if it would be worth having Switch take a template arg for the return type (perhaps as an overload) so that we could do: `Switch\u003csem::Type*\u003e(...)` and not have to specify the return type on each lambda.",
+      "range": {
+        "startLine": 2197,
+        "startChar": 48,
+        "endLine": 2197,
+        "endChar": 58
+      },
+      "revId": "099cbcb7dd9a6abae56090df7f0c0989a3f80c7f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b849fc0_2986482e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2197,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-11T10:42:56Z",
+      "side": 1,
+      "message": "Agree, and is something I took a quick look at doing, but decided to defer to later. FWIW, you only have to specify the return type on the first case, but I found that a bit asymmetrical and icky. I\u0027ll look at doing it as a followup.",
+      "parentUuid": "8bdd6453_59eff16e",
       "range": {
         "startLine": 2197,
         "startChar": 48,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-10T19:57:07Z",
       "side": 1,
       "message": "More examples of single line lambdas that I think may be worth injecting new lines for.",
+      "range": {
+        "startLine": 2816,
+        "startChar": 30,
+        "endLine": 2816,
+        "endChar": 46
+      },
+      "revId": "099cbcb7dd9a6abae56090df7f0c0989a3f80c7f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7e7634b_efd40fa2",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2816,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-11T10:42:56Z",
+      "side": 1,
+      "message": "Doesn\u0027t appear to be an issue for me.",
+      "parentUuid": "356df01f_ff4c3bf2",
       "range": {
         "startLine": 2816,
         "startChar": 30,
