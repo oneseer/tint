@@ -23,7 +23,6 @@
 #include "src/transform/canonicalize_entry_point_io.h"
 #include "src/transform/combine_samplers.h"
 #include "src/transform/decompose_memory_access.h"
-#include "src/transform/external_texture_transform.h"
 #include "src/transform/fold_trivial_single_use_lets.h"
 #include "src/transform/loop_to_for_loop.h"
 #include "src/transform/manager.h"
@@ -88,7 +87,6 @@ Output Glsl::Run(const Program* in, const DataMap& inputs) const {
     BindingRemapper::AccessControls ac;
     data.Add<BindingRemapper::Remappings>(bp, ac, /* mayCollide */ true);
   }
-  manager.Add<ExternalTextureTransform>();
   manager.Add<PromoteInitializersToConstVar>();
 
   manager.Add<PadArrayElements>();
