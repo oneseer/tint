@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9497755_4e2a167b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-11T14:04:27Z",
+      "side": 1,
+      "message": "Sorry, don\u0027t want to hold up this change for this point. Let\u0027s land this. I know that in msvc, setting a breakpoint on single line lambdas assigned to a variable makes it so that the breakpoint is set on the variable assignment. But perhaps when assigned as a func arg, it doesn\u0027t do this.",
+      "parentUuid": "cffec94f_e3be30f7",
+      "range": {
+        "startLine": 215,
+        "startChar": 45,
+        "endLine": 215,
+        "endChar": 65
+      },
+      "revId": "099cbcb7dd9a6abae56090df7f0c0989a3f80c7f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bdd6453_59eff16e",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Doesn\u0027t appear to be an issue for me.",
       "parentUuid": "356df01f_ff4c3bf2",
+      "range": {
+        "startLine": 2816,
+        "startChar": 30,
+        "endLine": 2816,
+        "endChar": 46
+      },
+      "revId": "099cbcb7dd9a6abae56090df7f0c0989a3f80c7f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "551a6b04_0e38f39d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2816,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-11T14:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7e7634b_efd40fa2",
       "range": {
         "startLine": 2816,
         "startChar": 30,
