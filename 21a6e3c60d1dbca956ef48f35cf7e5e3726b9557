@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c8f3a1_8e8a9190",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-11T10:04:16Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 1005,
+        "startChar": 6,
+        "endLine": 1005,
+        "endChar": 50
+      },
+      "revId": "21a6e3c60d1dbca956ef48f35cf7e5e3726b9557",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
