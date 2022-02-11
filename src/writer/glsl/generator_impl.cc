@@ -363,6 +363,40 @@ bool GeneratorImpl::EmitBinary(std::ostream& out,
     out << "(" << name << ")";
     return true;
   }
+  auto* lhs_type = TypeOf(expr->lhs)->UnwrapRef();
+  if ((expr->op == ast::BinaryOp::kAnd || expr->op == ast::BinaryOp::kOr) &&
+      lhs_type->is_bool_scalar_or_vector()) {
+    if (!EmitType(out, lhs_type, ast::StorageClass::kNone,
+                  ast::Access::kReadWrite, "")) {
+      return false;
+    }
+    out << "(";
+    auto* uint_type = BoolTypeToUint(lhs_type);
+    if (!EmitType(out, uint_type, ast::StorageClass::kNone,
+                  ast::Access::kReadWrite, "")) {
+      return false;
+    }
+    out << "(";
+    if (!EmitExpression(out, expr->lhs)) {
+      return false;
+    }
+    out << ")";
+    if (expr->op == ast::BinaryOp::kLogicalAnd) {
+      out << " & ";
+    } else {
+      out << " | ";
+    }
+    if (!EmitType(out, uint_type, ast::StorageClass::kNone,
+                  ast::Access::kReadWrite, "")) {
+      return false;
+    }
+    out << "(";
+    if (!EmitExpression(out, expr->rhs)) {
+      return false;
+    }
+    out << "))";
+    return true;
+  }
 
   out << "(";
   if (!EmitExpression(out, expr->lhs)) {
@@ -2735,6 +2769,17 @@ bool GeneratorImpl::CallBuiltinHelper(std::ostream& out,
     }
   }
   return true;
+}
+
+sem::Type* GeneratorImpl::BoolTypeToUint(const sem::Type* type) {
+  auto* u32 = builder_.create<sem::U32>();
+  if (type->Is<sem::Bool>()) {
+    return u32;
+  } else if (auto* vec = type->As<sem::Vector>()) {
+    return builder_.create<sem::Vector>(u32, vec->Width());
+  } else {
+    return nullptr;
+  }
 }
 
 }  // namespace glsl
