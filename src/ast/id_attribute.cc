@@ -12,39 +12,30 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "src/ast/override_attribute.h"
+#include "src/ast/id_attribute.h"
 
 #include <string>
 
 #include "src/program_builder.h"
 
-TINT_INSTANTIATE_TYPEINFO(tint::ast::OverrideAttribute);
+TINT_INSTANTIATE_TYPEINFO(tint::ast::IdAttribute);
 
 namespace tint {
 namespace ast {
 
-OverrideAttribute::OverrideAttribute(ProgramID pid, const Source& src)
-    : Base(pid, src), has_value(false), value(0) {}
+IdAttribute::IdAttribute(ProgramID pid, const Source& src, uint32_t val)
+    : Base(pid, src), value(val) {}
 
-OverrideAttribute::OverrideAttribute(ProgramID pid,
-                                     const Source& src,
-                                     uint32_t val)
-    : Base(pid, src), has_value(true), value(val) {}
+IdAttribute::~IdAttribute() = default;
 
-OverrideAttribute::~OverrideAttribute() = default;
-
-std::string OverrideAttribute::Name() const {
-  return "override";
+std::string IdAttribute::Name() const {
+  return "id";
 }
 
-const OverrideAttribute* OverrideAttribute::Clone(CloneContext* ctx) const {
+const IdAttribute* IdAttribute::Clone(CloneContext* ctx) const {
   // Clone arguments outside of create() call to have deterministic ordering
   auto src = ctx->Clone(source);
-  if (has_value) {
-    return ctx->dst->create<OverrideAttribute>(src, value);
-  } else {
-    return ctx->dst->create<OverrideAttribute>(src);
-  }
+  return ctx->dst->create<IdAttribute>(src, value);
 }
 
 }  // namespace ast

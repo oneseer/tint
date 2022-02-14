@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "src/ast/override_attribute.h"
+#include "src/ast/id_attribute.h"
 
 #include "src/ast/test_helper.h"
 
@@ -20,17 +20,11 @@ namespace tint {
 namespace ast {
 namespace {
 
-using OverrideAttributeTest = TestHelper;
+using IdAttributeTest = TestHelper;
 
-TEST_F(OverrideAttributeTest, Creation_WithValue) {
-  auto* d = create<OverrideAttribute>(12);
-  EXPECT_TRUE(d->has_value);
+TEST_F(IdAttributeTest, Creation) {
+  auto* d = create<IdAttribute>(12);
   EXPECT_EQ(12u, d->value);
-}
-
-TEST_F(OverrideAttributeTest, Creation_WithoutValue) {
-  auto* d = create<OverrideAttribute>();
-  EXPECT_FALSE(d->has_value);
 }
 
 }  // namespace

@@ -8,6 +8,10 @@
 * The `ignore()` intrinsic has been removed. Use phoney-assignment instead: `ignore(expr);` -> `_ = expr;`.
 * `break` statements in `continuing` blocks are now correctly validated.
 
+### New Features
+
+* The `override` keyword and `@id()` attribute for pipeline-overridable constants are now supported, replacing the `@override` attribute. [tint:1403](crbug.com/tint/1403)
+
 ## Changes for M99
 
 ### Breaking changes
