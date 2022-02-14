@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc244339_a3e08b5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-14T10:22:58Z",
+      "side": 1,
+      "message": "Incorporated your suggestions of using fold expressions. Much nicer, thanks!",
+      "revId": "10b274e1388c6d27cf7660c1d6552090db0de14c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
