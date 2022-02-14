@@ -16,9 +16,9 @@
 group("default") {
   testonly = true
   deps = [
-    "fuzzers",
-    "samples:tint",
-    "src:libtint",
-    "test:tint_unittests",
+    "src/tint/fuzzers",
+    "src/tint/cmd:tint",
+    "src/tint:libtint",
+    "test/tint:tint_unittests",
   ]
 }
