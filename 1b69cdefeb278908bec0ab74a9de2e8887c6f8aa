@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8696ed0_c36fbee1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-14T19:57:42Z",
+      "side": 1,
+      "message": "Bit of a monolithic change, sorry.\n\nAlso, this will require a manual roll into Dawn. I have that staged here:\nhttps://dawn-review.googlesource.com/c/dawn/+/80500\nWill get that up for review immediately after this change is submitted.",
+      "revId": "1b69cdefeb278908bec0ab74a9de2e8887c6f8aa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
