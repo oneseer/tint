@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f7fb34_cd6c006a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-14T22:39:20Z",
+      "side": 1,
+      "message": "Kokoro failure was a disk space flake on one bot.",
+      "revId": "2b5ac1fbeba720a128284b36582f9cc6f8286121",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
