@@ -16,6 +16,23 @@
       "message": "PTAL\n\nhttps://dawn-review.googlesource.com/c/dawn/+/80481 is the corresponding Dawn change.\nhttps://chromium-review.googlesource.com/c/chromium/src/+/3462178 is the corresponding Chromium change",
       "revId": "2f774df21cfa26b2c4a31ef039c158c60d910eb9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "721da77a_d73f91a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-02-14T21:45:32Z",
+      "side": 1,
+      "message": "Marking this as DNS, since it will break the roll, so I would like to have everything ready to go before landing.",
+      "revId": "2f774df21cfa26b2c4a31ef039c158c60d910eb9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
