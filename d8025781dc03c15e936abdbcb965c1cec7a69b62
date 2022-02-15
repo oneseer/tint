@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fbff3f9_84b0c947",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-15T16:25:55Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6fce1bc6_19f8d7a7",
+      "revId": "d8025781dc03c15e936abdbcb965c1cec7a69b62",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ee01218_71320b06",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-02-15T13:55:36Z",
       "side": 1,
       "message": "Report an error?",
+      "range": {
+        "startLine": 355,
+        "startChar": 4,
+        "endLine": 355,
+        "endChar": 17
+      },
+      "revId": "d8025781dc03c15e936abdbcb965c1cec7a69b62",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87577869_808c4a9e",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-02-15T16:25:55Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7ee01218_71320b06",
       "range": {
         "startLine": 355,
         "startChar": 4,
