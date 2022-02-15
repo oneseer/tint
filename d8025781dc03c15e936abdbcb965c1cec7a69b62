@@ -16,6 +16,63 @@
       "message": "Ben: PTAL. Thanks!",
       "revId": "d8025781dc03c15e936abdbcb965c1cec7a69b62",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea502d2_b07d225a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T13:55:36Z",
+      "side": 1,
+      "message": "+2, but would be good to get an error reported in the switch default case.",
+      "revId": "d8025781dc03c15e936abdbcb965c1cec7a69b62",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fce1bc6_19f8d7a7",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T13:55:36Z",
+      "side": 1,
+      "message": "nit: Sort of code that might benefit with the use of `ScopedParen`",
+      "revId": "d8025781dc03c15e936abdbcb965c1cec7a69b62",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ee01218_71320b06",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T13:55:36Z",
+      "side": 1,
+      "message": "Report an error?",
+      "range": {
+        "startLine": 355,
+        "startChar": 4,
+        "endLine": 355,
+        "endChar": 17
+      },
+      "revId": "d8025781dc03c15e936abdbcb965c1cec7a69b62",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
