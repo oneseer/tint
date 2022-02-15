@@ -29,6 +29,7 @@
 #include "src/transform/manager.h"
 #include "src/transform/pad_array_elements.h"
 #include "src/transform/promote_initializers_to_const_var.h"
+#include "src/transform/promote_side_effects_to_decl.h"
 #include "src/transform/remove_phonies.h"
 #include "src/transform/renamer.h"
 #include "src/transform/simplify_pointers.h"
@@ -70,6 +71,7 @@ Output Glsl::Run(const Program* in, const DataMap& inputs) const {
     manager.Add<ZeroInitWorkgroupMemory>();
   }
   manager.Add<CanonicalizeEntryPointIO>();
+  manager.Add<PromoteSideEffectsToDecl>();
   manager.Add<SimplifyPointers>();
 
   manager.Add<RemovePhonies>();
