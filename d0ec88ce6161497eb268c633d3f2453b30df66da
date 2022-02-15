@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa32380_9f2e32ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-02-15T17:53:36Z",
+      "side": 1,
+      "message": "Dawn unittests are failing with this change, does it make a breaking syntax change?\n\nhttps://dawn-review.googlesource.com/c/dawn/+/80640/",
+      "revId": "d0ec88ce6161497eb268c633d3f2453b30df66da",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
