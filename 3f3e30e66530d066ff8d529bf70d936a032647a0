@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31db5cd0_4514b467",
+        "filename": "docs/proposals/ir.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-15T19:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98532087_b2c51d92",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 121,
+        "endChar": 4
+      },
+      "revId": "3f3e30e66530d066ff8d529bf70d936a032647a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af37f8c0_129ff164",
