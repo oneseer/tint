@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0f7b42_91242f49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-15T02:53:08Z",
+      "side": 1,
+      "message": "This is a fully reworked version (maybe I should have created a new changelist-id for this one). This isn\u0027t enabled in any backends yet. That\u0027s the next stacked change.",
+      "revId": "1057429acd74e2a268873ad9925e1a069789bc67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

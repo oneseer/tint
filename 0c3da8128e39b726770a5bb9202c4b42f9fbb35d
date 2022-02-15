@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2482476b_365ed6e6",
+        "filename": "src/clone_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-15T02:53:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8adab492_c7462157",
+      "revId": "0c3da8128e39b726770a5bb9202c4b42f9fbb35d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "277ff535_9af402bb",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-02-04T12:46:19Z",
       "side": 1,
       "message": "`/* has_side_effects */ false`",
+      "range": {
+        "startLine": 1143,
+        "startChar": 27,
+        "endLine": 1143,
+        "endChar": 32
+      },
+      "revId": "0c3da8128e39b726770a5bb9202c4b42f9fbb35d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffdb970d_fd1c392c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-15T02:53:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "277ff535_9af402bb",
       "range": {
         "startLine": 1143,
         "startChar": 27,
@@ -81,6 +123,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39bc837d_7bdd16cd",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-15T02:53:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f8c224c_cd72c7d8",
+      "range": {
+        "startLine": 1434,
+        "startChar": 0,
+        "endLine": 1439,
+        "endChar": 0
+      },
+      "revId": "0c3da8128e39b726770a5bb9202c4b42f9fbb35d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81d6eab1_a8e6660a",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-02-04T12:46:19Z",
       "side": 1,
       "message": "`/* has_side_effects */ false`",
+      "range": {
+        "startLine": 1619,
+        "startChar": 43,
+        "endLine": 1619,
+        "endChar": 48
+      },
+      "revId": "0c3da8128e39b726770a5bb9202c4b42f9fbb35d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48719ad2_2e8754b8",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1619,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-15T02:53:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81d6eab1_a8e6660a",
       "range": {
         "startLine": 1619,
         "startChar": 43,
@@ -127,6 +217,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8ac3f9_dcd82a65",
+        "filename": "src/sem/variable.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-15T02:53:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ec91634_6fbc1df4",
+      "range": {
+        "startLine": 85,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "0c3da8128e39b726770a5bb9202c4b42f9fbb35d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "040ac35f_b2d26ba3",
@@ -140,6 +254,30 @@
       "writtenOn": "2022-02-03T20:08:03Z",
       "side": 1,
       "message": "This `no_side_effects` set is used to help minimize decomposition of parent binary expr\nessions. Like for `((a() + b) + c)`, the semantic info for `a() + b` will say that it has side effects. But after hoisting `a()` to a let, when we process the `(a + b) + c` binary expression, we don\u0027t need to hoist again as the lhs was already hoisted, but the semantic info doesn\u0027t reflect this. So I use this set to override the value from sem::Expression.\n\nHaving said that, the code around `no_side_effects` is fairly confusing, and took me a while to get right. So I made another CL without it, where if you compare the unit tests in `src/transform/promote_side_effects_to_decl_test.cc`, you\u0027ll see how the output is more verbose (but still correct). Here\u0027s that other CL:\nhttps://dawn-review.googlesource.com/c/tint/+/79143\n\nLet me know how you feel about this: whether we should drop `no_side_effects` or not.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 61
+      },
+      "revId": "0c3da8128e39b726770a5bb9202c4b42f9fbb35d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "726bc3dc_480bd09b",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-15T02:53:08Z",
+      "side": 1,
+      "message": "Reworked. This is gone. Will add something like it, but better, in a future CL.",
+      "parentUuid": "040ac35f_b2d26ba3",
       "range": {
         "startLine": 52,
         "startChar": 2,
