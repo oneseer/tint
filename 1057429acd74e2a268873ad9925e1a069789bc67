@@ -16,6 +16,259 @@
       "message": "This is a fully reworked version (maybe I should have created a new changelist-id for this one). This isn\u0027t enabled in any backends yet. That\u0027s the next stacked change.",
       "revId": "1057429acd74e2a268873ad9925e1a069789bc67",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b7e7de_24df56bd",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T16:43:59Z",
+      "side": 1,
+      "message": "`2`",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "1057429acd74e2a268873ad9925e1a069789bc67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c3b182_e23733da",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T16:43:59Z",
+      "side": 1,
+      "message": "`the RHS of` ?",
+      "range": {
+        "startLine": 44,
+        "startChar": 60,
+        "endLine": 44,
+        "endChar": 62
+      },
+      "revId": "1057429acd74e2a268873ad9925e1a069789bc67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e2a25b_b6c05f96",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T16:43:59Z",
+      "side": 1,
+      "message": "Took me too long to figure out _why_ - then I realised the importance of the `logical` bit of the comment. A touch more documentation would be handy for first time readers.",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 12
+      },
+      "revId": "1057429acd74e2a268873ad9925e1a069789bc67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d278ef_ebb10b94",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T16:43:59Z",
+      "side": 1,
+      "message": "Odd choice of word. It appears to only modify `hoist_to_lets`.",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "1057429acd74e2a268873ad9925e1a069789bc67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c9eeeb2_06c15042",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T16:43:59Z",
+      "side": 1,
+      "message": "`void` ?",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 6
+      },
+      "revId": "1057429acd74e2a268873ad9925e1a069789bc67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ff03df_4de676df",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T16:43:59Z",
+      "side": 1,
+      "message": "You\u0027re calling this twice, and so hitting the map twice.",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 28
+      },
+      "revId": "1057429acd74e2a268873ad9925e1a069789bc67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d56150f_d1e1e171",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T16:43:59Z",
+      "side": 1,
+      "message": "`if (auto* sem_stmt \u003d sem.Get(binary_expr)-\u003eStmt()) {`\n\nSome expressions do not have statements, like expressions as attribute parameters, module scope var / lets, etc. Probably covered by `HasSideEffects()`, but a bit risky to assume.",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 52
+      },
+      "revId": "1057429acd74e2a268873ad9925e1a069789bc67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbf930e_842d87b3",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T16:43:59Z",
+      "side": 1,
+      "message": "`void` ?",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 6
+      },
+      "revId": "1057429acd74e2a268873ad9925e1a069789bc67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc674ebe_4725beec",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T16:43:59Z",
+      "side": 1,
+      "message": "nit: meta-optimization\n\nCould save a bit of performance with:\n\n```\nif (sem.Get(binary_expr-\u003elhs)-\u003eHasSideEffects() ||\n    sem.Get(binary_expr-\u003erhs)-\u003eHasSideEffects()) {\n```\n\nThe short circuiting would avoid the second `sem.Get()` map lookup if the LHS had side effects.",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 35
+      },
+      "revId": "1057429acd74e2a268873ad9925e1a069789bc67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7517e73_910eda9c",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T16:43:59Z",
+      "side": 1,
+      "message": "nit: could use the new `Switch` here.",
+      "range": {
+        "startLine": 200,
+        "startChar": 25,
+        "endLine": 200,
+        "endChar": 34
+      },
+      "revId": "1057429acd74e2a268873ad9925e1a069789bc67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "823fdae7_0a07225a",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T16:43:59Z",
+      "side": 1,
+      "message": "`Add\u003cLogicalBinaryToLet\u003e()`",
+      "range": {
+        "startLine": 438,
+        "startChar": 10,
+        "endLine": 438,
+        "endChar": 33
+      },
+      "revId": "1057429acd74e2a268873ad9925e1a069789bc67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
