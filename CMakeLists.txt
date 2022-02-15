@@ -244,7 +244,7 @@ if(${TINT_BUILD_DOCS})
     add_custom_target(tint-docs ALL
         COMMAND ${CMAKE_COMMAND}
           -E env
-          "DOXYGEN_OUTPUT_DIRECTORY=${CMAKE_BINARY_DIR}/docs"
+          "DOXYGEN_OUTPUT_DIRECTORY=${CMAKE_BINARY_DIR}/docs/tint"
           "DOXYGEN_WARN_AS_ERROR=${DOXYGEN_WARN_AS_ERROR}"
           "DOXYGEN_WARN_FORMAT=${DOXYGEN_WARN_FORMAT}"
           ${DOXYGEN_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile
@@ -387,13 +387,13 @@ function(tint_default_compile_options TARGET)
 endfunction()
 
 add_subdirectory(third_party)
-add_subdirectory(src)
+add_subdirectory(src/tint)
 if (TINT_BUILD_SAMPLES)
-  add_subdirectory(samples)
+  add_subdirectory(src/tint/cmd)
 endif()
 
 if (TINT_BUILD_FUZZERS)
-  add_subdirectory(fuzzers)
+  add_subdirectory(src/tint/fuzzers)
 endif()
 
 add_custom_target(tint-lint
