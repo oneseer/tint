@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d255a921_87bbcfa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-15T11:48:06Z",
+      "side": 1,
+      "message": "Dumping some thoughts about a Tint future with a new intermediate representation.\n\nClearly heavily \"inspired\" by James\u0027 want for an SSA representation.",
+      "revId": "9434593207e6535fbe59229d1848e76fa5bc8e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
