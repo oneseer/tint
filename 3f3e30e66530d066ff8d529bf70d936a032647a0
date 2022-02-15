@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7bf4a4c_dda9b318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-15T15:28:32Z",
+      "side": 1,
+      "message": "I don\u0027t think you\u0027ve made the case that Tint should move to an IR.\n\nI think you can do what you *need* by defining a simplified form of WGSL.  In my comments I\u0027ve called in \"normal-WGSL\".  You could call it \"core-WGSL\" or \"minimal-WGSL\". It has these properties:\n\n- The only loop is \u0027loop\u0027\n- There is no \"else if\"\n- Each expression maps to its own value declaration (let, or const, or override)\n   - exceptions are: named-values, unary \u0026, unary *\n\n   ",
+      "revId": "3f3e30e66530d066ff8d529bf70d936a032647a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98532087_b2c51d92",
+        "filename": "docs/proposals/ir.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-15T15:28:32Z",
+      "side": 1,
+      "message": "tmp",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 121,
+        "endChar": 4
+      },
+      "revId": "3f3e30e66530d066ff8d529bf70d936a032647a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af37f8c0_129ff164",
+        "filename": "docs/proposals/ir.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-15T15:28:32Z",
+      "side": 1,
+      "message": "You don\u0027t have to go that far.\nYou can define a normalized-form of the AST/WGSL, all it normal-WGSL. There are no compound expressions in normal-WGSL.\n\nThen the WGSL parser generates WSGL AST, then use a transform to lower WGSL to normal-WGSL.",
+      "revId": "3f3e30e66530d066ff8d529bf70d936a032647a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eadf834f_34bcb744",
+        "filename": "docs/proposals/ir.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-15T15:28:32Z",
+      "side": 1,
+      "message": "A name table solves this.  You can ask it for a fresh name.  The SPIR-V reader has one of these.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 53
+      },
+      "revId": "3f3e30e66530d066ff8d529bf70d936a032647a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2230817_72e3ff02",
+        "filename": "docs/proposals/ir.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-15T15:28:32Z",
+      "side": 1,
+      "message": "normal-WGSL has no else if",
+      "range": {
+        "startLine": 166,
+        "startChar": 38,
+        "endLine": 166,
+        "endChar": 53
+      },
+      "revId": "3f3e30e66530d066ff8d529bf70d936a032647a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a59c327_272210a2",
+        "filename": "docs/proposals/ir.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-15T15:28:32Z",
+      "side": 1,
+      "message": "Decomposition is exactly the lowering from WGSL to normal-WGSL.",
+      "range": {
+        "startLine": 167,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 77
+      },
+      "revId": "3f3e30e66530d066ff8d529bf70d936a032647a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5377f6f5_3654cf46",
+        "filename": "docs/proposals/ir.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-15T15:28:32Z",
+      "side": 1,
+      "message": "What counts as slow?\nWhy do we start caring now?",
+      "range": {
+        "startLine": 169,
+        "startChar": 56,
+        "endLine": 169,
+        "endChar": 65
+      },
+      "revId": "3f3e30e66530d066ff8d529bf70d936a032647a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c861a6_879a590f",
+        "filename": "docs/proposals/ir.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-15T15:28:32Z",
+      "side": 1,
+      "message": "There\u0027s some cognitive dissonance here.\nA year ago, and up above, you made the case that immutability got rid of a bunch of bugs. Now you want to introduce mutability again, because the balance of tradeoffs has shifted?\n\nWith an IR you have:\n- basic representation of the program, and\n- analyses that summarize inferences over that basic representation.\n\nFor speed, analyses should be cached.  But for correctness, the system needs to understand which analyses are invalidated by which transforms, and analyses need to be re-buildable on demand.\n\nThis proposal does not consider the intermediate step of restructuring the Resolver to be more like the bunch-of-analyses normally found in a compiler.  *Maybe*",
+      "revId": "3f3e30e66530d066ff8d529bf70d936a032647a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e085fdd7_0932482d",
+        "filename": "docs/proposals/ir.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-15T15:28:32Z",
+      "side": 1,
+      "message": "normal-WGSL has no for loops.\nnormal-WGSL has no else-if",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 35
+      },
+      "revId": "3f3e30e66530d066ff8d529bf70d936a032647a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
