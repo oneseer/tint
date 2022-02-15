@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7b3da5d_e5992ac6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T13:51:04Z",
+      "side": 1,
+      "message": "Unfortunately Kokoro is failing as the end-to-end test expectations are no longer matching - the HLSL and GLSL `external_texture` builtin tests have changed output with the removal of this transform.\n\nAntonio - would you mind checking the outputs are still good, and if so, regenerating the expectations for Brandon here? I\u0027d normally just give the instructions on how to regenerate the outputs, but it\u0027s possible that there might be complications between FXC / DXC.",
+      "revId": "5f7870ced0ce7c1ec19370126f9772efacfdaeb9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
