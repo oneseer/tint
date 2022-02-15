@@ -16,6 +16,23 @@
       "message": "Unfortunately Kokoro is failing as the end-to-end test expectations are no longer matching - the HLSL and GLSL `external_texture` builtin tests have changed output with the removal of this transform.\n\nAntonio - would you mind checking the outputs are still good, and if so, regenerating the expectations for Brandon here? I\u0027d normally just give the instructions on how to regenerate the outputs, but it\u0027s possible that there might be complications between FXC / DXC.",
       "revId": "5f7870ced0ce7c1ec19370126f9772efacfdaeb9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a6b51fa_e4847aec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-15T17:00:28Z",
+      "side": 1,
+      "message": "I tried to regenerate all tests with this change, but the problem is that any tests that have external textures in them will fail because we don\u0027t run `transform::MultiplanarExternalTexture` in standalone Tint.\n\nDiscussed with Ben, and we think the right fix here is to modify the 4 backend writers (hlsl, msl, spirv, and glsl) so that when they process the textures, they should emit an error if the texture type is ExternalTexture that says that `MultiplanarExternalTexture` wasn\u0027t run.\n\nTo validate this, you can try running tint against `test/builtins/gen/textureSampleLevel/979816.wgsl`, like:\n\n```\n./build/tint -format hlsl test/builtins/gen/textureSampleLevel/979816.wgsl\n```\n\nIt should emit your error. Once this is done, I can regenerate the tests and skips for the ones that are presently failing and add that to this CL.\n",
+      "revId": "5f7870ced0ce7c1ec19370126f9772efacfdaeb9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
