@@ -16,6 +16,29 @@
       "message": "Ben: PTAL (if you\u0027re looking for some perfcrastination.)",
       "revId": "494b80f6758b2d70a47535ab49e34117642f6b51",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0168de43_5777e710",
+        "filename": "src/writer/glsl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-15T16:35:02Z",
+      "side": 1,
+      "message": "`IsAnyOf` is faster than a sequential list of `Is`",
+      "range": {
+        "startLine": 1291,
+        "startChar": 25,
+        "endLine": 1291,
+        "endChar": 27
+      },
+      "revId": "494b80f6758b2d70a47535ab49e34117642f6b51",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
