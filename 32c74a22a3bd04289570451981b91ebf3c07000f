@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231dd527_15124d56",
+        "filename": "test/bug/tint/913.wgsl.expected.spvasm",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-15T02:56:05Z",
+      "side": 1,
+      "message": "I think adding this transform to the spir-v backend doesn\u0027t do much than introduced more redundant loads a stores because we\u0027re hoisting more calls to lets. I haven\u0027t seen any real order of eval changes - at least in our unit tests here. Maybe we shouldn\u0027t bother adding this transform to the spir-v backend.",
+      "range": {
+        "startLine": 235,
+        "startChar": 15,
+        "endLine": 237,
+        "endChar": 42
+      },
+      "revId": "32c74a22a3bd04289570451981b91ebf3c07000f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
