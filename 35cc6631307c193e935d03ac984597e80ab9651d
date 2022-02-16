@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c5d1d8_61594262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-02-16T23:06:46Z",
+      "side": 1,
+      "message": "[gardener]\nThis commit failed roll in cl/428940718 due to\n\n./third_party/tint/src/writer/glsl/version.h:32:31: error: unknown type name \u0027uint32_t\u0027\n  Version(Standard standard_, uint32_t major_, uint32_t minor_)",
+      "revId": "35cc6631307c193e935d03ac984597e80ab9651d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
