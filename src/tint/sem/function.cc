@@ -21,17 +21,17 @@
 #include "src/tint/sem/sampled_texture_type.h"
 #include "src/tint/sem/storage_texture_type.h"
 #include "src/tint/sem/variable.h"
-#include "src/tint/utils/to_const_ptr_vec.h"
+#include "src/tint/utils/vector.h"
 
 TINT_INSTANTIATE_TYPEINFO(tint::sem::Function);
+TINT_INSTANTIATE_TYPEINFO(tint::sem::FunctionParameter);
 
-namespace tint {
-namespace sem {
+namespace tint::sem {
 
 Function::Function(const ast::Function* declaration,
                    Type* return_type,
-                   std::vector<Parameter*> parameters)
-    : Base(return_type, utils::ToConstPtrVec(parameters)),
+                   std::vector<FunctionParameter*> parameters)
+    : Base(return_type, utils::CastVec<const Parameter*>(parameters)),
       declaration_(declaration),
       workgroup_size_{WorkgroupDimension{1}, WorkgroupDimension{1},
                       WorkgroupDimension{1}} {
@@ -193,5 +193,15 @@ Function::TransitivelyReferencedSampledTextureVariablesImpl(
   return ret;
 }
 
-}  // namespace sem
-}  // namespace tint
+FunctionParameter::FunctionParameter(
+    const ast::Variable* declaration,
+    uint32_t index,
+    const sem::Type* type,
+    ast::StorageClass storage_class,
+    ast::Access access,
+    const ParameterUsage usage /* = ParameterUsage::kNone */)
+    : Base(declaration, index, type, storage_class, access, usage) {}
+
+FunctionParameter::~FunctionParameter() = default;
+
+}  // namespace tint::sem

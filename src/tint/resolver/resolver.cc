@@ -441,8 +441,8 @@ sem::Variable* Resolver::Variable(const ast::Variable* var,
       return local;
     }
     case VariableKind::kParameter: {
-      auto* param = builder_->create<sem::Parameter>(var, index, var_ty,
-                                                     storage_class, access);
+      auto* param = builder_->create<sem::FunctionParameter>(
+          var, index, var_ty, storage_class, access);
       builder_->Sem().Add(var, param);
       return param;
     }
@@ -508,7 +508,9 @@ void Resolver::SetShadows() {
     Switch(
         Sem(it.first),  //
         [&](sem::LocalVariable* local) { local->SetShadows(Sem(it.second)); },
-        [&](sem::Parameter* param) { param->SetShadows(Sem(it.second)); });
+        [&](sem::FunctionParameter* param) {
+          param->SetShadows(Sem(it.second));
+        });
   }
 }  // namespace resolver
 
@@ -557,7 +559,7 @@ sem::GlobalVariable* Resolver::GlobalVariable(const ast::Variable* var) {
 sem::Function* Resolver::Function(const ast::Function* decl) {
   uint32_t parameter_index = 0;
   std::unordered_map<Symbol, Source> parameter_names;
-  std::vector<sem::Parameter*> parameters;
+  std::vector<sem::FunctionParameter*> parameters;
 
   // Resolve all the parameters
   for (auto* param : decl->params) {
@@ -573,7 +575,7 @@ sem::Function* Resolver::Function(const ast::Function* decl) {
       }
     }
 
-    auto* var = As<sem::Parameter>(
+    auto* var = As<sem::FunctionParameter>(
         Variable(param, VariableKind::kParameter, parameter_index++));
     if (!var) {
       return nullptr;
