@@ -16,27 +16,30 @@
 #define SRC_TINT_SEM_FUNCTION_H_
 
 #include <array>
+#include <bitset>
 #include <utility>
 #include <vector>
 
 #include "src/tint/ast/variable.h"
 #include "src/tint/sem/call.h"
+#include "src/tint/sem/uniformity.h"
+#include "src/tint/sem/variable.h"
 #include "src/tint/utils/unique_vector.h"
 
-namespace tint {
-
 // Forward declarations
-namespace ast {
+namespace tint::ast {
 class BuiltinAttribute;
 class Function;
 class LocationAttribute;
 class ReturnStatement;
-}  // namespace ast
-
-namespace sem {
-
+}  // namespace tint::ast
+namespace tint::sem {
 class Builtin;
 class Variable;
+class FunctionParameter;
+}  // namespace tint::sem
+
+namespace tint::sem {
 
 /// WorkgroupDimension describes the size of a single dimension of an entry
 /// point's workgroup size.
@@ -51,6 +54,18 @@ struct WorkgroupDimension {
 /// WorkgroupSize is a three-dimensional array of WorkgroupDimensions.
 using WorkgroupSize = std::array<WorkgroupDimension, 3>;
 
+/// Holds information about the uniformity information of a function.
+struct FunctionUniformity {
+  /// The minimum control-flow uniformity requirement for invoking the function.
+  uniformity::Level call_requirement = uniformity::Level::kConstant;
+
+  /// The uniformity information of the function's return value.
+  const uniformity::Info* return_value = nullptr;
+
+  /// The uniformity information of the function's returned control flow.
+  const uniformity::Info* return_control_flow = nullptr;
+};
+
 /// Function holds the semantic information for function nodes.
 class Function final : public Castable<Function, CallTarget> {
  public:
@@ -64,7 +79,7 @@ class Function final : public Castable<Function, CallTarget> {
   /// @param parameters the parameters to the function
   Function(const ast::Function* declaration,
            Type* return_type,
-           std::vector<Parameter*> parameters);
+           std::vector<FunctionParameter*> parameters);
 
   /// Destructor
   ~Function() override;
@@ -262,6 +277,12 @@ class Function final : public Castable<Function, CallTarget> {
   /// @return the behaviors of this function
   sem::Behaviors& Behaviors() { return behaviors_; }
 
+  /// @return the uniformity information of this function
+  const FunctionUniformity& Uniformity() const { return uniformity_; }
+
+  /// @return the uniformity information of this function
+  FunctionUniformity& Uniformity() { return uniformity_; }
+
  private:
   VariableBindings TransitivelyReferencedSamplerVariablesImpl(
       ast::SamplerKind kind) const;
@@ -281,9 +302,40 @@ class Function final : public Castable<Function, CallTarget> {
   std::vector<const Function*> ancestor_entry_points_;
   bool has_discard_ = false;
   sem::Behaviors behaviors_{sem::Behavior::kNext};
+  FunctionUniformity uniformity_;
 };
 
-}  // namespace sem
-}  // namespace tint
+/// FunctionParameter is a function parameter
+class FunctionParameter final : public Castable<FunctionParameter, Parameter> {
+ public:
+  /// Constructor for function parameter
+  /// @param declaration the AST declaration node
+  /// @param index the index of the parmeter in the function
+  /// @param type the variable type
+  /// @param storage_class the variable storage class
+  /// @param access the variable access control type
+  /// @param usage the semantic usage for the parameter
+  FunctionParameter(const ast::Variable* declaration,
+                    uint32_t index,
+                    const sem::Type* type,
+                    ast::StorageClass storage_class,
+                    ast::Access access,
+                    const ParameterUsage usage = ParameterUsage::kNone);
+
+  /// Destructor
+  ~FunctionParameter() override;
+
+  /// @returns the Type, Function or Variable that this local variable shadows
+  const sem::Node* Shadows() const { return shadows_; }
+
+  /// Sets the Type, Function or Variable that this local variable shadows
+  /// @param shadows the Type, Function or Variable that this variable shadows
+  void SetShadows(const sem::Node* shadows) { shadows_ = shadows; }
+
+ private:
+  const sem::Node* shadows_ = nullptr;
+};
+
+}  // namespace tint::sem
 
 #endif  // SRC_TINT_SEM_FUNCTION_H_
