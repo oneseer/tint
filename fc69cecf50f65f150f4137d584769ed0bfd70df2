@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9bc3a4f_d98a6d56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-16T16:05:26Z",
+      "side": 1,
+      "message": "Revising my review after offline discussion.\n\nI\u0027d like to see motivations better articulated, including the following points raised in off-review discussion:\n\n- a benefit to keeping target source looking somewhat like original source. This can aide shader authors and Tint developers.\n- the need for speed.  \"Fast is better than slow\", yes, but how far is far enough. Can we do a speed comparison with, for example Glslang\u0027s GLSL-\u003e SPIR-V translator. How about Glslang\u0027s HLSL-\u003eSPIR-V or DXC HLSL -\u003e SPIR-V.  The SPIR-V optimizers in SPIRV-Tools is in the critical path for HLSL translation (both in DXC and Glslang), and Valve is finding it to be a bottleneck; they are sponsoring work to speed up spirv-opt. Tint should not \n- the fact that transforms are the preferred way of preparing a program for a backend.  However, the program in that prepared form may require semantics not supported by WGSL, and so there are a proliferation of side-channel exceptions to the rules via various @internal tags.  This is confusing in the various middle bits of the compiler, adding complexity.  (These points were well articulated by Ben, Antonio, and James)\n\n\nIn very broad terms, I also recommend Jason Ekstrand\u0027s very thoughtful essay \"In defense of NIR\". https://www.jlekstrand.net/jason/blog/2022/01/in-defense-of-nir/\nThese are hard decisions with complex tradeoffs and imperfect information.",
+      "revId": "fc69cecf50f65f150f4137d584769ed0bfd70df2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
