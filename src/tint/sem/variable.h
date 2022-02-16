@@ -181,10 +181,10 @@ class GlobalVariable final : public Castable<GlobalVariable, Variable> {
   uint16_t constant_id_ = 0;
 };
 
-/// Parameter is a function parameter
-class Parameter final : public Castable<Parameter, Variable> {
+/// Parameter is a function or builtin parameter
+class Parameter : public Castable<Parameter, Variable> {
  public:
-  /// Constructor for function parameters
+  /// Constructor for function or builtin parameters
   /// @param declaration the AST declaration node
   /// @param index the index of the parmeter in the function
   /// @param type the variable type
@@ -213,18 +213,10 @@ class Parameter final : public Castable<Parameter, Variable> {
   /// @param owner the CallTarget owner of this parameter
   void SetOwner(CallTarget const* owner) { owner_ = owner; }
 
-  /// @returns the Type, Function or Variable that this local variable shadows
-  const sem::Node* Shadows() const { return shadows_; }
-
-  /// Sets the Type, Function or Variable that this local variable shadows
-  /// @param shadows the Type, Function or Variable that this variable shadows
-  void SetShadows(const sem::Node* shadows) { shadows_ = shadows; }
-
  private:
   const uint32_t index_;
   const ParameterUsage usage_;
   CallTarget const* owner_ = nullptr;
-  const sem::Node* shadows_ = nullptr;
 };
 
 /// ParameterList is a list of Parameter
