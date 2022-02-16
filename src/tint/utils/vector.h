@@ -13,27 +13,34 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#ifndef SRC_TINT_UTILS_TO_CONST_PTR_VEC_H_
-#define SRC_TINT_UTILS_TO_CONST_PTR_VEC_H_
+#ifndef SRC_TINT_UTILS_VECTOR_H_
+#define SRC_TINT_UTILS_VECTOR_H_
 
 #include <vector>
 
 namespace tint {
 namespace utils {
 
+/// @param in a vector of `IN`
+/// @returns a vector of `OUT` with the elements of `in` `static_cast` to `OUT`.
+template <typename OUT, typename IN>
+std::vector<OUT> CastVec(const std::vector<IN*>& in) {
+  std::vector<OUT> out;
+  out.reserve(in.size());
+  for (auto el : in) {
+    out.emplace_back(static_cast<OUT>(el));
+  }
+  return out;
+}
+
 /// @param in a vector of `T*`
 /// @returns a vector of `const T*` with the content of `in`.
 template <typename T>
 std::vector<const T*> ToConstPtrVec(const std::vector<T*>& in) {
-  std::vector<const T*> out;
-  out.reserve(in.size());
-  for (auto* ptr : in) {
-    out.emplace_back(ptr);
-  }
-  return out;
+  return CastVec<const T*>(in);
 }
 
 }  // namespace utils
 }  // namespace tint
 
-#endif  // SRC_TINT_UTILS_TO_CONST_PTR_VEC_H_
+#endif  // SRC_TINT_UTILS_VECTOR_H_

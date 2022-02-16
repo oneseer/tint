@@ -66,7 +66,7 @@ struct Unshadow::State {
           return rename(local);
         }
       }
-      if (auto* param = sem.Get<sem::Parameter>(var)) {
+      if (auto* param = sem.Get<sem::FunctionParameter>(var)) {
         if (param->Shadows()) {
           return rename(param);
         }
