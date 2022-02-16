@@ -33,6 +33,23 @@
       "message": "Thank you for doing this!",
       "revId": "1f0c7190ebcde822ae99126f53d7636a2c69f9e6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "049c038d_a17413ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-02-16T20:30:45Z",
+      "side": 1,
+      "message": "One of the kokoro bots (MSVC Debug) had network flake during the test run, so timed out. All of the other bots have returned SUCCESS, so I am going to set the Kokoro bit and land.",
+      "revId": "1f0c7190ebcde822ae99126f53d7636a2c69f9e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
