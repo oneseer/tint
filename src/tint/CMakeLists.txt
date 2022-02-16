@@ -423,6 +423,8 @@ set(TINT_LIB_SRCS
   sem/type_manager.h
   sem/u32_type.cc
   sem/u32_type.h
+  sem/uniformity.h
+  sem/variable.h
   sem/vector_type.cc
   sem/vector_type.h
   sem/void_type.cc
