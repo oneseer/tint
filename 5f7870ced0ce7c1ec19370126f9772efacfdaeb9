@@ -33,6 +33,24 @@
       "message": "I tried to regenerate all tests with this change, but the problem is that any tests that have external textures in them will fail because we don\u0027t run `transform::MultiplanarExternalTexture` in standalone Tint.\n\nDiscussed with Ben, and we think the right fix here is to modify the 4 backend writers (hlsl, msl, spirv, and glsl) so that when they process the textures, they should emit an error if the texture type is ExternalTexture that says that `MultiplanarExternalTexture` wasn\u0027t run.\n\nTo validate this, you can try running tint against `test/builtins/gen/textureSampleLevel/979816.wgsl`, like:\n\n```\n./build/tint -format hlsl test/builtins/gen/textureSampleLevel/979816.wgsl\n```\n\nIt should emit your error. Once this is done, I can regenerate the tests and skips for the ones that are presently failing and add that to this CL.\n",
       "revId": "5f7870ced0ce7c1ec19370126f9772efacfdaeb9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc5de03_627bf962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2022-02-16T22:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a6b51fa_e4847aec",
+      "revId": "5f7870ced0ce7c1ec19370126f9772efacfdaeb9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
