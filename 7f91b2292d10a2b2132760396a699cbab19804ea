@@ -577,6 +577,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5e2133_0fdc8346",
+        "filename": "src/text/unicode_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T20:05:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3eddc0c_b079ef67",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 61
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45f85e1d_f86a0b5c",
@@ -614,6 +638,30 @@
       "side": 1,
       "message": "https://en.wikipedia.org/wiki/UTF-8#cite_note-16\n\n\u003e The earlier RFC2279 allowed UTF-8 encoding through code point U+7FFFFFF. But the current RFC3629 §3 limits UTF-8 encoding through code point U+10FFFF, to match the limits of UTF-16.\n\n\nhttps://datatracker.ietf.org/doc/html/rfc3629#section-3\n\u003e In UTF-8, characters from the U+0000..U+10FFFF range...\n\nAdded a link to this in the implementation.\n\n\u003e Does that introduce a time-dependence and do we care?\n\nI guess any of this could change in the future. The XID maps and unicode as a whole is certainly evolving over time. So, we\u0027ll probably want periodically update this lot, but I suspect this is not a high-frequency thing. I\u0027m sure if people complain if things are behind.",
       "parentUuid": "45f85e1d_f86a0b5c",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 61
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd48465f_decd5a9f",
+        "filename": "src/text/unicode_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T20:05:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5146ee83_0f5fd035",
       "range": {
         "startLine": 475,
         "startChar": 0,

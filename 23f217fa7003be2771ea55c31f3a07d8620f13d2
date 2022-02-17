@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4fb7111_bea6b2ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T20:05:52Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "23f217fa7003be2771ea55c31f3a07d8620f13d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ad67c4_4d1d81a6",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T20:05:52Z",
+      "side": 1,
+      "message": "Thank you. This is much better. :-)",
+      "revId": "23f217fa7003be2771ea55c31f3a07d8620f13d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
