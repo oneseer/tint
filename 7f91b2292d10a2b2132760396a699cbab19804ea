@@ -265,6 +265,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a5228c_67bcc0a7",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-17T19:24:43Z",
+      "side": 1,
+      "message": "I did. 😊",
+      "parentUuid": "3a31fd29_d325af17",
+      "range": {
+        "startLine": 451,
+        "startChar": 17,
+        "endLine": 451,
+        "endChar": 22
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5628ba4_61c28480",
@@ -360,6 +384,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e84004a1_e6fd6ce9",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-17T19:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "310f2bf3_aa16a6d0",
+      "range": {
+        "startLine": 454,
+        "startChar": 32,
+        "endLine": 454,
+        "endChar": 39
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f0721a7_c6f08359",
@@ -373,6 +421,30 @@
       "writtenOn": "2022-02-17T17:32:16Z",
       "side": 1,
       "message": "nit:  similar here.",
+      "range": {
+        "startLine": 459,
+        "startChar": 11,
+        "endLine": 459,
+        "endChar": 14
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea3ff01_82673673",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-17T19:24:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f0721a7_c6f08359",
       "range": {
         "startLine": 459,
         "startChar": 11,
@@ -518,6 +590,30 @@
       "writtenOn": "2022-02-17T17:32:16Z",
       "side": 1,
       "message": "So, are these valid by the encoding but not in Unicode?\nDoes that introduce a time-dependence and do we care?",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 61
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5146ee83_0f5fd035",
+        "filename": "src/text/unicode_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-17T19:24:43Z",
+      "side": 1,
+      "message": "https://en.wikipedia.org/wiki/UTF-8#cite_note-16\n\n\u003e The earlier RFC2279 allowed UTF-8 encoding through code point U+7FFFFFF. But the current RFC3629 §3 limits UTF-8 encoding through code point U+10FFFF, to match the limits of UTF-16.\n\n\nhttps://datatracker.ietf.org/doc/html/rfc3629#section-3\n\u003e In UTF-8, characters from the U+0000..U+10FFFF range...\n\nAdded a link to this in the implementation.\n\n\u003e Does that introduce a time-dependence and do we care?\n\nI guess any of this could change in the future. The XID maps and unicode as a whole is certainly evolving over time. So, we\u0027ll probably want periodically update this lot, but I suspect this is not a high-frequency thing. I\u0027m sure if people complain if things are behind.",
+      "parentUuid": "45f85e1d_f86a0b5c",
       "range": {
         "startLine": 475,
         "startChar": 0,
