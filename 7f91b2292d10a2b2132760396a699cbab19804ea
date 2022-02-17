@@ -1,0 +1,273 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0dbe8e_3773fc38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:32:16Z",
+      "side": 1,
+      "message": "Some nits, but also a disagreement about codepoints leading with C0,C1, and F4 through F7 code units.",
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75fa2d78_1035b991",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:32:16Z",
+      "side": 1,
+      "message": "nit:  Recommend member-initializing these to 0.\n\nI had to trace through about 4 levels of cppreference to see that (I think) the effect is the same.  But it reads better to me to see it explicitly.",
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "724fa67d_fc01a0b8",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:32:16Z",
+      "side": 1,
+      "message": "It never occurred to me that the search value could be a different type than the elements of the sequence being searched.\n\nNice.",
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d6555a_4f8186a9",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:32:16Z",
+      "side": 1,
+      "message": "nit: might want to reference https://en.cppreference.com/w/cpp/language/escape  for the list \\a through \\v",
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05acf3cb_8d0ad304",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:32:16Z",
+      "side": 1,
+      "message": "I had to read through a few layers of cppreference to confirm that the size field is zero-initialized here.  \nSuggest doing return {{},0}  here if it\u0027s not too ugly to you.",
+      "range": {
+        "startLine": 431,
+        "startChar": 11,
+        "endLine": 431,
+        "endChar": 13
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f78e3b_c07da740",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:32:16Z",
+      "side": 1,
+      "message": "Should these be 2?\nThey are bytes C0, C1, which match 110xxxxx",
+      "range": {
+        "startLine": 451,
+        "startChar": 17,
+        "endLine": 451,
+        "endChar": 22
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5628ba4_61c28480",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:32:16Z",
+      "side": 1,
+      "message": "These should be 4.\nThey are bytes   F5, F6, F7 which match 11110xxx",
+      "range": {
+        "startLine": 454,
+        "startChar": 32,
+        "endLine": 454,
+        "endChar": 39
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0721a7_c6f08359",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:32:16Z",
+      "side": 1,
+      "message": "nit:  similar here.",
+      "range": {
+        "startLine": 459,
+        "startChar": 11,
+        "endLine": 459,
+        "endChar": 14
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc218f5_064ffe10",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:32:16Z",
+      "side": 1,
+      "message": "nit:  There\u0027s a hidden n\u003d0 case which \"just works\", but it\u0027s slightly clever to keep it hidden.\n\nFor readability, I suggest handling it explicitly, either as `case 0` or at line 458.\n\nnit: Maybe add default: ICE  ?",
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0f7342_b9a3b365",
+        "filename": "src/text/unicode_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:32:16Z",
+      "side": 1,
+      "message": "I spot checked this one.",
+      "range": {
+        "startLine": 182,
+        "startChar": 65,
+        "endLine": 182,
+        "endChar": 73
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9beadb37_31a37ed0",
+        "filename": "src/text/unicode_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:32:16Z",
+      "side": 1,
+      "message": "Spot checked this one too.",
+      "range": {
+        "startLine": 191,
+        "startChar": 67,
+        "endLine": 191,
+        "endChar": 73
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3eddc0c_b079ef67",
+        "filename": "src/text/unicode_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:32:16Z",
+      "side": 1,
+      "message": "Disputing these cases too.",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 61
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f85e1d_f86a0b5c",
+        "filename": "src/text/unicode_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:32:16Z",
+      "side": 1,
+      "message": "So, are these valid by the encoding but not in Unicode?\nDoes that introduce a time-dependence and do we care?",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 61
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
