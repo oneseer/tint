@@ -87,6 +87,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "369b0c3b_915cd3fe",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-17T17:55:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86d6555a_4f8186a9",
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05acf3cb_8d0ad304",
@@ -100,6 +118,30 @@
       "writtenOn": "2022-02-17T17:32:16Z",
       "side": 1,
       "message": "I had to read through a few layers of cppreference to confirm that the size field is zero-initialized here.  \nSuggest doing return {{},0}  here if it\u0027s not too ugly to you.",
+      "range": {
+        "startLine": 431,
+        "startChar": 11,
+        "endLine": 431,
+        "endChar": 13
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8280be46_0d4ab735",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-17T17:55:12Z",
+      "side": 1,
+      "message": "This is pretty standard C++, and we use the zero-initialzer `{}` in many places throughout the codebase. My personal preference is to not, if that\u0027s okay.",
+      "parentUuid": "05acf3cb_8d0ad304",
       "range": {
         "startLine": 431,
         "startChar": 11,
@@ -135,6 +177,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e36b4f0_21fbbc06",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-17T17:55:12Z",
+      "side": 1,
+      "message": "These are invalid as they can be represented with a single byte.",
+      "parentUuid": "40f78e3b_c07da740",
+      "range": {
+        "startLine": 451,
+        "startChar": 17,
+        "endLine": 451,
+        "endChar": 22
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5628ba4_61c28480",
         "filename": "src/text/unicode.cc",
         "patchSetId": 1
@@ -146,6 +212,30 @@
       "writtenOn": "2022-02-17T17:32:16Z",
       "side": 1,
       "message": "These should be 4.\nThey are bytes   F5, F6, F7 which match 11110xxx",
+      "range": {
+        "startLine": 454,
+        "startChar": 32,
+        "endLine": 454,
+        "endChar": 39
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e815126e_122a6189",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-17T17:55:12Z",
+      "side": 1,
+      "message": "Again, can be represented with 3 bytes, so invalid.",
+      "parentUuid": "e5628ba4_61c28480",
       "range": {
         "startLine": 454,
         "startChar": 32,
@@ -192,6 +282,24 @@
       "writtenOn": "2022-02-17T17:32:16Z",
       "side": 1,
       "message": "nit:  There\u0027s a hidden n\u003d0 case which \"just works\", but it\u0027s slightly clever to keep it hidden.\n\nFor readability, I suggest handling it explicitly, either as `case 0` or at line 458.\n\nnit: Maybe add default: ICE  ?",
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb2cb93_5161c96f",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-17T17:55:12Z",
+      "side": 1,
+      "message": "This is performance critical code, and I don\u0027t trust the compiler to be smart enough about folding this away. Added a comment instead.",
+      "parentUuid": "0cc218f5_064ffe10",
       "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
