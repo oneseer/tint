@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93aaf6c7_48266ef4",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-17T19:28:19Z",
+      "side": 1,
+      "message": "nit: we usually go with `TODO(crbug.com/tint/1356)`. A consistent style is easier to search for, but not major.",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "bc96b6f5d37c1d0ba3e9f19df63ef4ac9646e4d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6485cc_b4a25061",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-17T19:28:19Z",
+      "side": 1,
+      "message": "I\u0027m slightly surprised that doxygen is moaning about the lack of method comment, but not also requiring `@param` documentation?",
+      "revId": "bc96b6f5d37c1d0ba3e9f19df63ef4ac9646e4d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60957e62_55bca7ed",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-17T19:28:19Z",
+      "side": 1,
+      "message": "nit: not needed, you have two parameters.",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "bc96b6f5d37c1d0ba3e9f19df63ef4ac9646e4d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
