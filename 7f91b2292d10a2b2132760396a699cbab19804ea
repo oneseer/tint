@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54e3346_8315970d",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-17T17:51:22Z",
+      "side": 1,
+      "message": "Has the potential to add overhead (compile time) and in debug builds (run time).\nThe structure is only used in this file, as part of an anonymous namespace for a *whole lot* of compile time data packing.\nFor these reasons, I\u0027d like to keep this as simple as possible.",
+      "parentUuid": "75fa2d78_1035b991",
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "724fa67d_fc01a0b8",
