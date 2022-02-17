@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c09715_3e1d89c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T18:22:13Z",
+      "side": 1,
+      "message": "Ok, gotcha. It\u0027s correct. But needs some better comments.",
+      "revId": "1a8b33b3d526abe28bdbf1c5605d8e009c1ce215",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

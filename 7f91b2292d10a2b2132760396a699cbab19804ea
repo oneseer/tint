@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9ef51461_62959dca",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T18:22:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e54e3346_8315970d",
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "724fa67d_fc01a0b8",
         "filename": "src/text/unicode.cc",
         "patchSetId": 1
@@ -152,6 +170,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14d949c_bdb41a02",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T18:22:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8280be46_0d4ab735",
+      "range": {
+        "startLine": 431,
+        "startChar": 11,
+        "endLine": 431,
+        "endChar": 13
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40f78e3b_c07da740",
@@ -189,6 +231,30 @@
       "side": 1,
       "message": "These are invalid as they can be represented with a single byte.",
       "parentUuid": "40f78e3b_c07da740",
+      "range": {
+        "startLine": 451,
+        "startChar": 17,
+        "endLine": 451,
+        "endChar": 22
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a31fd29_d325af17",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T18:22:13Z",
+      "side": 1,
+      "message": "Please put that comment into the code itself.  It\u0027s interesting!",
+      "parentUuid": "8e36b4f0_21fbbc06",
       "range": {
         "startLine": 451,
         "startChar": 17,
@@ -272,6 +338,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "310f2bf3_aa16a6d0",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T18:22:13Z",
+      "side": 1,
+      "message": "I see the maximum valid unicode code point is 0x10FFFF  That\u0027s 21 bits.\nThe bottom 18bits go into subsequent code units.\nSo the only cases we need to encode have bits  000 through 100\nThat\u0027s the 5 case you have here.\n\nThis needs a comment in the code. Especially about the fact the max valid codepoint. That\u0027s an external depednency on a spec.",
+      "parentUuid": "2d0626a2_2d006713",
+      "range": {
+        "startLine": 454,
+        "startChar": 32,
+        "endLine": 454,
+        "endChar": 39
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f0721a7_c6f08359",
         "filename": "src/text/unicode.cc",
         "patchSetId": 1
@@ -324,6 +414,24 @@
       "side": 1,
       "message": "This is performance critical code, and I don\u0027t trust the compiler to be smart enough about folding this away. Added a comment instead.",
       "parentUuid": "0cc218f5_064ffe10",
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b44616_c52c7ffe",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T18:22:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bdb2cb93_5161c96f",
       "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
