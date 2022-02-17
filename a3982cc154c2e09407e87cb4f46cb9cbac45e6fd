@@ -69,6 +69,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab562eb_c1849ac5",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-02-17T18:26:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90797efd_cd4ce02f",
+      "revId": "a3982cc154c2e09407e87cb4f46cb9cbac45e6fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "726bd68a_bd87a83f",
@@ -82,6 +100,24 @@
       "writtenOn": "2022-02-17T17:40:22Z",
       "side": 1,
       "message": "nit: Strictly speaking the second sentence probably doesn\u0027t belong here.  (If I apply the style guidance strictly.).  I\u0027m not overly bothered by this though.",
+      "revId": "a3982cc154c2e09407e87cb4f46cb9cbac45e6fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "484ba15d_dae91af4",
+        "filename": "fuzzers/tint_reader_writer_fuzzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-02-17T18:26:06Z",
+      "side": 1,
+      "message": "Removed, since this information appears in the comment for the function below.",
+      "parentUuid": "726bd68a_bd87a83f",
       "revId": "a3982cc154c2e09407e87cb4f46cb9cbac45e6fd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
