@@ -775,6 +775,7 @@ if(TINT_BUILD_TESTS)
     symbol_table_test.cc
     symbol_test.cc
     test_main.cc
+    text/utf8_test.cc
     traits_test.cc
     transform/transform_test.cc
     utils/crc32_test.cc

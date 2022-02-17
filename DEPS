@@ -19,6 +19,7 @@ vars = {
   'glslang_revision': '4b7b86d568b40f4b076259dc2fc4cdd006340f34',
   'googletest_revision': '6b74da4757a549563d7c37c8fae3e704662a043b',
   'gpuweb_cts_revision': 'b0291fd966b55a5efc496772555b94842bde1085',
+  'icu_revision': 'e94822cd43d01722869c19053303a18e893ecd00',
   'libcxx_revision': '79a2e924d96e2fc1e4b937c42efd08898fa472d7',
   'libcxxabi_revision': '2715a6c0de8dac4c7674934a6b3d30ba0c685271',
   'protobuf_revision': 'fde7cf7358ec7cd69e8db9be4f1fa6a5c431386a',
@@ -43,6 +44,9 @@ deps = {
 
   'third_party/glslang': Var('chromium_git') + Var('github') +
       '/KhronosGroup/glslang.git@' + Var('glslang_revision'),
+
+  'third_party/icu': Var('chromium_git') + '/chromium/deps/icu@' +
+      Var('icu_revision'),
 
   # Dependencies required to use GN/Clang in standalone
   'build': Var('chromium_git') + '/chromium/src/build@' +

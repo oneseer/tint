@@ -153,6 +153,7 @@ template("libtint_source_set") {
       "${tint_spirv_tools_dir}:spvtools_language_header_cldebuginfo100",
       "${tint_spirv_tools_dir}:spvtools_language_header_debuginfo",
       "${tint_spirv_tools_dir}:spvtools_language_header_vkdebuginfo100",
+      "${tint_icu_dir}",
     ]
 
     if (defined(invoker.configs)) {
@@ -427,6 +428,8 @@ libtint_source_set("libtint_core_all_src") {
     "symbol.h",
     "symbol_table.cc",
     "symbol_table.h",
+    "text/utf8.cc",
+    "text/utf8.h",
     "traits.h",
     "transform/add_empty_entry_point.cc",
     "transform/add_empty_entry_point.h",

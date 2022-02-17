@@ -37,6 +37,11 @@ declare_args() {
     tint_spirv_headers_dir = "//third_party/spirv-headers"
   }
 
+  # Path to icu checkout
+  if (!defined(tint_icu_dir)) {
+    tint_icu_dir = "//third_party/icu"
+  }
+
   # Build the SPIR-V input reader
   if (!defined(tint_build_spv_reader)) {
     tint_build_spv_reader = true
