@@ -248,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d0626a2_2d006713",
+        "filename": "src/text/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-17T18:01:28Z",
+      "side": 1,
+      "message": "Actually, no, they exceed the range for unicode code-points, so invalid.",
+      "parentUuid": "e815126e_122a6189",
+      "range": {
+        "startLine": 454,
+        "startChar": 32,
+        "endLine": 454,
+        "endChar": 39
+      },
+      "revId": "7f91b2292d10a2b2132760396a699cbab19804ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f0721a7_c6f08359",
         "filename": "src/text/unicode.cc",
         "patchSetId": 1
