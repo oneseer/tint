@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4142022_69275d31",
+        "filename": "src/diagnostic/formatter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T23:18:37Z",
+      "side": 1,
+      "message": "Heh. Clever.\n(Just for posterity:  ASCII is 7bits, so the high bit will never be 1.  And any multi-byte encoding in UTF-8 always starts with a byte with the high bit set.)",
+      "revId": "23638c71745025d4fc1ebd235a2544389cd0d215",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
