@@ -33,6 +33,57 @@
       "message": "PTAL",
       "revId": "a3982cc154c2e09407e87cb4f46cb9cbac45e6fd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad77d2da_fa8d6864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:40:22Z",
+      "side": 1,
+      "message": "LGTM with very very minor nits.",
+      "revId": "a3982cc154c2e09407e87cb4f46cb9cbac45e6fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90797efd_cd4ce02f",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:40:22Z",
+      "side": 1,
+      "message": "nit. From the style guide https://google.github.io/styleguide/cppguide.html#Function_Comments\n\n\u003e  Function comments should be written with an implied subject of This function and should start with the verb phrase; for example, \"Opens the file\", rather than \"Open the file\". \n\nSo this would be \"Runs a series of ...\"",
+      "revId": "a3982cc154c2e09407e87cb4f46cb9cbac45e6fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726bd68a_bd87a83f",
+        "filename": "fuzzers/tint_reader_writer_fuzzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-17T17:40:22Z",
+      "side": 1,
+      "message": "nit: Strictly speaking the second sentence probably doesn\u0027t belong here.  (If I apply the style guidance strictly.).  I\u0027m not overly bothered by this though.",
+      "revId": "a3982cc154c2e09407e87cb4f46cb9cbac45e6fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
