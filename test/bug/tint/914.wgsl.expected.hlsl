@@ -89,7 +89,9 @@ void main_inner(uint3 local_id, uint3 global_id, uint local_invocation_index) {
             [loop] for(uint innerCol = 0u; (innerCol < ColPerThreadA); innerCol = (innerCol + 1u)) {
               const uint inputRow = (tileRow + innerRow);
               const uint inputCol = (tileColA + innerCol);
-              mm_Asub[inputRow][inputCol] = mm_readA((globalRow + innerRow), ((t * TileInner) + inputCol));
+              const uint tint_symbol_2 = inputRow;
+              const uint tint_symbol_3 = inputCol;
+              mm_Asub[tint_symbol_2][tint_symbol_3] = mm_readA((globalRow + innerRow), ((t * TileInner) + inputCol));
             }
           }
         }
@@ -100,7 +102,9 @@ void main_inner(uint3 local_id, uint3 global_id, uint local_invocation_index) {
             [loop] for(uint innerCol = 0u; (innerCol < ColPerThread); innerCol = (innerCol + 1u)) {
               const uint inputRow = (tileRowB + innerRow);
               const uint inputCol = (tileCol + innerCol);
-              mm_Bsub[innerCol][inputCol] = mm_readB(((t * TileInner) + inputRow), (globalCol + innerCol));
+              const uint tint_symbol_4 = innerCol;
+              const uint tint_symbol_5 = inputCol;
+              mm_Bsub[tint_symbol_4][tint_symbol_5] = mm_readB(((t * TileInner) + inputRow), (globalCol + innerCol));
             }
           }
         }
