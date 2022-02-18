@@ -11,7 +11,7 @@ default.profraw
 lcov.info
 
 /buildtools
-/cmake-build-*/
+/*-build-*/
 /out
 /testing
 /third_party/clang-format
