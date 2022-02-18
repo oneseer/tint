@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d3d7ae_f9400ac0",
+        "filename": "src/utils/debugger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-18T17:03:22Z",
+      "side": 1,
+      "message": "Remove the \u00271\u0027? Below you only check if it\u0027s defined.",
+      "range": {
+        "startLine": 28,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "0ec955c8903cf9ab89500ac4f2cab375419d5b7d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
