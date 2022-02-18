@@ -22,6 +22,30 @@
       },
       "revId": "0ec955c8903cf9ab89500ac4f2cab375419d5b7d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13578d2_8e1ec80e",
+        "filename": "src/utils/debugger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-18T17:07:53Z",
+      "side": 1,
+      "message": "meh. I like to give my defines a truthy value in case people use `#if`",
+      "parentUuid": "31d3d7ae_f9400ac0",
+      "range": {
+        "startLine": 28,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "0ec955c8903cf9ab89500ac4f2cab375419d5b7d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
