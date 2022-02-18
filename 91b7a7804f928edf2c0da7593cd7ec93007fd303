@@ -16,6 +16,69 @@
       "message": "Take 3?",
       "revId": "91b7a7804f928edf2c0da7593cd7ec93007fd303",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9081651_e9401afa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-18T14:19:37Z",
+      "side": 1,
+      "message": "Getting there, still not quite right.",
+      "revId": "91b7a7804f928edf2c0da7593cd7ec93007fd303",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48264359_fc2e81d4",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-18T14:19:37Z",
+      "side": 1,
+      "message": "Not sure you need this full pre-pass any more. You\u0027re visiting all the statements in `DecomposeShortCircuits()`, and currently ICE\u0027ing if it isn\u0027t a `VariableDeclStatement`.\n\nInstead you could:\n* Drop the `short_circuits` map entirely\n* In `DecomposeShortCircuits()`, skip over anything that isn\u0027t a `VariableDeclStatement`\n* Do your is-this-a-short-circut-expr logic in the `Switch(... [\u0026](const BinaryExpression*) {` handler.",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 5
+      },
+      "revId": "91b7a7804f928edf2c0da7593cd7ec93007fd303",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00095ff_b253d7e5",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-18T14:19:37Z",
+      "side": 1,
+      "message": "This is not quite right. This is correct in that we don\u0027t want to hoist an identifier if it\u0027s used as an index-accessor or the member-accessor, but if the identifier may be a side-effect receiver, we still need to hoist the outer expression.\n\nConsider:\n\n```\nfn modify_vec(p : ptr\u003cfunction, vec4\u003ci32\u003e\u003e) -\u003e i32 {\n  (*p).x \u003d 42;\n  return 0;\n}\n\nfn f() {\n  var v \u003d vec4\u003ci32\u003e();\n  let l \u003d v.x + modify_vec(\u0026v);\n  // l should be 0, not 42\n}\n```\n\nYou may be able to solve this by descending down the expression tree, detecting when hoisting is needed, and either immediately hoisting or bubbling this information back up to the parent expression. The parent, in turn, can then decide whether to perform the hoist or delegate again to the parent. This would also fix the need to hoist `f()` in `let v \u003d -f();`\n\nPlease fix, and include as a test.",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 490,
+        "endChar": 10
+      },
+      "revId": "91b7a7804f928edf2c0da7593cd7ec93007fd303",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
