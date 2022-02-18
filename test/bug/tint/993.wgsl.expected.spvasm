@@ -65,9 +65,9 @@
                OpFunctionEnd
        %main = OpFunction %void None %28
          %31 = OpLabel
-         %33 = OpAccessChain %_ptr_StorageBuffer_uint %result %uint_0
-         %35 = OpFunctionCall %int %runTest
-         %34 = OpBitcast %uint %35
-               OpStore %33 %34
+         %32 = OpFunctionCall %int %runTest
+         %34 = OpAccessChain %_ptr_StorageBuffer_uint %result %uint_0
+         %35 = OpBitcast %uint %32
+               OpStore %34 %35
                OpReturn
                OpFunctionEnd
