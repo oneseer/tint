@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "085ca3f2_9738eb4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-18T19:23:06Z",
+      "side": 1,
+      "message": "Nice. Programmers around the world will thank you.\nGood inclusion!",
+      "revId": "e92e5708364e3c2b0cbf94103932ab3c0da9d6a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a762f8c6_496c085b",
+        "filename": "test/unicode/indentifiers.wgsl.expected.spvasm",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-18T19:23:06Z",
+      "side": 1,
+      "message": "I\u0027ll congratulate myself for my foresight 7 years ago.",
+      "range": {
+        "startLine": 8,
+        "startChar": 38,
+        "endLine": 8,
+        "endChar": 79
+      },
+      "revId": "e92e5708364e3c2b0cbf94103932ab3c0da9d6a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
