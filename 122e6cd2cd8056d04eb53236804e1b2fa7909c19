@@ -16,6 +16,23 @@
       "message": "I do like the word \"indentifier\" though.",
       "revId": "122e6cd2cd8056d04eb53236804e1b2fa7909c19",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "075c1da2_be521d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-18T21:34:52Z",
+      "side": 1,
+      "message": "Perfect, thank you!",
+      "revId": "122e6cd2cd8056d04eb53236804e1b2fa7909c19",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
