@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df90018_bb3b7042",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-18T15:45:29Z",
+      "side": 1,
+      "message": "Cleaned this up. It\u0027s a lot better. Thanks!",
+      "parentUuid": "48264359_fc2e81d4",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 5
+      },
+      "revId": "91b7a7804f928edf2c0da7593cd7ec93007fd303",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d00095ff_b253d7e5",
