@@ -496,6 +496,33 @@ bool IsSampledImageAccess(SpvOp opcode) {
 }
 
 // @param opcode a SPIR-V opcode
+// @returns true if the given instruction is an atomic operation.
+bool IsAtomicOp(SpvOp opcode) {
+  switch (opcode) {
+    case SpvOpAtomicLoad:
+    case SpvOpAtomicStore:
+    case SpvOpAtomicExchange:
+    case SpvOpAtomicCompareExchange:
+    case SpvOpAtomicCompareExchangeWeak:
+    case SpvOpAtomicIIncrement:
+    case SpvOpAtomicIDecrement:
+    case SpvOpAtomicIAdd:
+    case SpvOpAtomicISub:
+    case SpvOpAtomicSMin:
+    case SpvOpAtomicUMin:
+    case SpvOpAtomicSMax:
+    case SpvOpAtomicUMax:
+    case SpvOpAtomicAnd:
+    case SpvOpAtomicOr:
+    case SpvOpAtomicXor:
+      return true;
+    default:
+      break;
+  }
+  return false;
+}
+
+// @param opcode a SPIR-V opcode
 // @returns true if the given instruction is an image sampling, gather,
 // or gather-compare operation.
 bool IsImageSamplingOrGatherOrDrefGather(SpvOp opcode) {
@@ -3614,6 +3641,10 @@ bool FunctionEmitter::EmitStatement(const spvtools::opt::Instruction& inst) {
     return EmitImageAccess(inst);
   }
 
+  if (IsAtomicOp(inst.opcode())) {
+    return EmitAtomicOp(inst);
+  }
+
   switch (inst.opcode()) {
     case SpvOpNop:
       return true;
@@ -5630,6 +5661,44 @@ bool FunctionEmitter::EmitImageQuery(const spvtools::opt::Instruction& inst) {
       break;
   }
   return Fail() << "unhandled image query: " << inst.PrettyPrint();
+}
+
+bool FunctionEmitter::EmitAtomicOp(const spvtools::opt::Instruction& inst) {
+  auto emit_write = [&](const char* name) {
+    auto atomic_var = MakeOperand(inst, 0);
+    auto value = MakeOperand(inst, 3);
+    if (!atomic_var || !value) {
+      return false;
+    }
+    // auto scope = inst.GetOperand(2).AsLiteralUint64();
+
+    auto* atomic_ptr = create<ast::UnaryOpExpression>(
+        Source{}, ast::UnaryOp::kAddressOf, atomic_var.expr);
+
+    ast::ExpressionList args = {atomic_ptr, value.expr};
+    auto* atomic_ident = create<ast::IdentifierExpression>(
+        Source{}, builder_.Symbols().Register(name));
+    auto* call = create<ast::CallExpression>(Source{}, atomic_ident, args);
+
+    if (inst.type_id() != 0) {
+      auto* result_type = parser_impl_.ConvertType(inst.type_id());
+      TypedExpression expr{result_type, call};
+      return EmitConstDefOrWriteToHoistedVar(inst, expr);
+    }
+
+    AddStatement(create<ast::CallStatement>(call));
+    return true;
+  };
+
+  switch (inst.opcode()) {
+    case SpvOpAtomicXor:
+      return emit_write("atomicXor");
+    case SpvOpAtomicStore:
+      return emit_write("atomicStore");
+    default:
+      break;
+  }
+  return Fail() << "unhandled atomic op: " << inst.PrettyPrint();
 }
 
 ast::ExpressionList FunctionEmitter::MakeCoordinateOperandsForImageAccess(
