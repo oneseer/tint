@@ -96,7 +96,9 @@ void tint_symbol(uvec3 local_id, uvec3 global_id, uint local_invocation_index) {
             for(uint innerCol = 0u; (innerCol < ColPerThreadA); innerCol = (innerCol + 1u)) {
               uint inputRow = (tileRow + innerRow);
               uint inputCol = (tileColA + innerCol);
-              mm_Asub[inputRow][inputCol] = mm_readA((globalRow + innerRow), ((t * TileInner) + inputCol));
+              uint tint_symbol_1 = inputRow;
+              uint tint_symbol_2 = inputCol;
+              mm_Asub[tint_symbol_1][tint_symbol_2] = mm_readA((globalRow + innerRow), ((t * TileInner) + inputCol));
             }
           }
         }
@@ -107,7 +109,9 @@ void tint_symbol(uvec3 local_id, uvec3 global_id, uint local_invocation_index) {
             for(uint innerCol = 0u; (innerCol < ColPerThread); innerCol = (innerCol + 1u)) {
               uint inputRow = (tileRowB + innerRow);
               uint inputCol = (tileCol + innerCol);
-              mm_Bsub[innerCol][inputCol] = mm_readB(((t * TileInner) + inputRow), (globalCol + innerCol));
+              uint tint_symbol_3 = innerCol;
+              uint tint_symbol_4 = inputCol;
+              mm_Bsub[tint_symbol_3][tint_symbol_4] = mm_readB(((t * TileInner) + inputRow), (globalCol + innerCol));
             }
           }
         }
