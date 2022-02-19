@@ -277,7 +277,8 @@ func (e env) doSomeWork() (bool, error) {
 				log.Printf("benchmarking %v/%v....", i+1, len(changesToBenchmark))
 				benchRes, err := e.benchmarkTintChange(c)
 				if err != nil {
-					return true, err
+					log.Printf("benchmarking failed: %v", err)
+					benchRes = &bench.Run{}
 				}
 				commitRes, err := e.benchmarksToCommitResults(c, *benchRes)
 				if err != nil {
@@ -362,13 +363,15 @@ func (e env) benchmarkTintChange(hash git.Hash) (*bench.Run, error) {
 // to a CommitResults.
 func (e env) benchmarksToCommitResults(hash git.Hash, results bench.Run) (*CommitResults, error) {
 	commits, err := e.tintRepo.Log(&git.LogOptions{
-		From:  hash.String(),
-		Count: 1,
+		From: hash.String(),
 	})
-	if err != nil || len(commits) != 1 {
+	if err != nil || len(commits) == 0 {
 		return nil, fmt.Errorf("failed to get commit object '%v' of tint repo:\n  %w", hash, err)
 	}
-	commit := commits[0]
+	commit := commits[len(commits)-1]
+	if commit.Hash != hash {
+		panic(fmt.Errorf("git.Repository.Log({From: %v}) returned:\n%+v", hash, commits))
+	}
 
 	m := map[string]Benchmark{}
 	for _, b := range results.Benchmarks {
@@ -551,6 +554,8 @@ func (e env) buildTint() error {
 		"-GNinja",
 		"-DCMAKE_CXX_COMPILER_LAUNCHER=ccache",
 		"-DCMAKE_BUILD_TYPE=Release",
+		"-DCMAKE_BUILD_TESTS=0",
+		"-DCMAKE_BUILD_SAMPLES=0",
 		"-DTINT_BUILD_SPV_READER=1",
 		"-DTINT_BUILD_WGSL_READER=1",
 		"-DTINT_BUILD_GLSL_WRITER=1",
