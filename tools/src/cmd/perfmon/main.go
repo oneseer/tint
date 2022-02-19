@@ -362,13 +362,15 @@ func (e env) benchmarkTintChange(hash git.Hash) (*bench.Run, error) {
 // to a CommitResults.
 func (e env) benchmarksToCommitResults(hash git.Hash, results bench.Run) (*CommitResults, error) {
 	commits, err := e.tintRepo.Log(&git.LogOptions{
-		From:  hash.String(),
-		Count: 1,
+		From: hash.String(),
 	})
-	if err != nil || len(commits) != 1 {
+	if err != nil || len(commits) == 0 {
 		return nil, fmt.Errorf("failed to get commit object '%v' of tint repo:\n  %w", hash, err)
 	}
-	commit := commits[0]
+	commit := commits[len(commits)-1]
+	if commit.Hash != hash {
+		panic(fmt.Errorf("git.Repository.Log({From: %v}) returned:\n%+v", hash, commits))
+	}
 
 	m := map[string]Benchmark{}
 	for _, b := range results.Benchmarks {

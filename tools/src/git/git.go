@@ -266,8 +266,6 @@ type LogOptions struct {
 	From string
 	// The git reference to the newest commit in the range to query.
 	To string
-	// The maximum number of entries to return.
-	Count int
 	// Timeout for the operation
 	Timeout time.Duration
 }
@@ -296,9 +294,6 @@ func (r Repository) Log(opt *LogOptions) ([]CommitInfo, error) {
 		rng = opt.From + "^.." + rng
 	}
 	args = append(args, rng, "--pretty=format:ǁ%Hǀ%cIǀ%an <%ae>ǀ%sǀ%b")
-	if opt.Count != 0 {
-		args = append(args, fmt.Sprintf("-%d", opt.Count))
-	}
 	out, err := r.run(opt.Timeout, args...)
 	if err != nil {
 		return nil, err
