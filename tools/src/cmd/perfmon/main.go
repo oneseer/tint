@@ -24,10 +24,12 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"math"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"reflect"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
@@ -35,8 +37,6 @@ import (
 	"dawn.googlesource.com/tint/tools/src/bench"
 	"dawn.googlesource.com/tint/tools/src/git"
 	"github.com/andygrunwald/go-gerrit"
-	"github.com/go-git/go-git/v5/plumbing/transport"
-	"github.com/go-git/go-git/v5/plumbing/transport/http"
 	"github.com/shirou/gopsutil/cpu"
 )
 
@@ -111,10 +111,11 @@ func run(cfgPath string) error {
 		benchmarkCache: map[git.Hash]*bench.Run{},
 	}
 
-	for true {
+	for {
 		didSomething, err := e.doSomeWork()
 		if err != nil {
 			log.Printf("ERROR: %v", err)
+			log.Printf("Pausing...")
 			time.Sleep(time.Minute * 10)
 			continue
 		}
@@ -123,8 +124,6 @@ func run(cfgPath string) error {
 			time.Sleep(time.Minute * 5)
 		}
 	}
-
-	return nil
 }
 
 // Config holds the root configuration options for the perfmon tool
@@ -137,6 +136,8 @@ type Config struct {
 	Timeouts             TimeoutsConfig
 	ExternalAccounts     []string
 	BenchmarkRepetitions int
+	BenchmarkMaxTemp     float32 // celsius
+	CPUTempSensorName    string  // Name of the sensor to use for CPU temp
 }
 
 // GitConfig holds the configuration options for accessing a git repo
@@ -178,10 +179,15 @@ type CommitResults struct {
 
 // Benchmark holds the benchmark results for a single test
 type Benchmark struct {
-	Name   string
-	Mean   float64
-	Median float64
-	Stddev float64
+	Name    string
+	Time    float64
+	Repeats int `json:",omitempty"`
+}
+
+// AuthConfig holds the authentication options for accessing a git repo
+type AuthConfig struct {
+	Username string
+	Password string
 }
 
 // setDefaults assigns default values to unassigned fields of cfg
@@ -192,8 +198,11 @@ func (cfg *Config) setDefaults() {
 	cfg.Tint.setDefaults()
 	cfg.Results.setDefaults()
 	cfg.Timeouts.setDefaults()
-	if cfg.BenchmarkRepetitions < 2 {
-		cfg.BenchmarkRepetitions = 2
+	if cfg.BenchmarkRepetitions < 1 {
+		cfg.BenchmarkRepetitions = 1
+	}
+	if cfg.BenchmarkMaxTemp == 0 {
+		cfg.BenchmarkMaxTemp = 50
 	}
 }
 
@@ -217,18 +226,46 @@ func (cfg *TimeoutsConfig) setDefaults() {
 	}
 }
 
-// AuthConfig holds the authentication options for accessing a git repo
-type AuthConfig struct {
-	Username string
-	Password string
-}
-
-// authMethod returns a http.BasicAuth constructed from the AuthConfig
-func (cfg AuthConfig) authMethod() transport.AuthMethod {
-	if cfg.Username != "" || cfg.Password != "" {
-		return &http.BasicAuth{Username: cfg.Username, Password: cfg.Password}
+// findCommitResults looks for a CommitResult with the given commit id,
+// returning a pointer to the CommitResult if found, otherwise nil
+func (h *HistoricResults) findCommitResults(commit string) *CommitResults {
+	for i, c := range h.Commits {
+		if c.Commit == commit {
+			return &h.Commits[i]
+		}
 	}
 	return nil
+}
+
+// sorts all the benchmarks by commit date
+func (h *HistoricResults) sort() {
+	sort.Slice(h.Commits, func(i, j int) bool {
+		if h.Commits[i].CommitTime.Before(h.Commits[j].CommitTime) {
+			return true
+		}
+		if h.Commits[j].CommitTime.Before(h.Commits[i].CommitTime) {
+			return false
+		}
+		return h.Commits[i].CommitDescription < h.Commits[j].CommitDescription
+	})
+}
+
+// findBenchmark looks for a Benchmark with the given commit id,
+// returning a pointer to the Benchmark if found, otherwise nil
+func (r *CommitResults) findBenchmark(name string) *Benchmark {
+	for i, b := range r.Benchmarks {
+		if b.Name == name {
+			return &r.Benchmarks[i]
+		}
+	}
+	return nil
+}
+
+// sorts all the benchmarks by name
+func (r *CommitResults) sort() {
+	sort.Slice(r.Benchmarks, func(i, j int) bool {
+		return r.Benchmarks[i].Name < r.Benchmarks[j].Name
+	})
 }
 
 // env holds the perfmon main environment state
@@ -265,7 +302,7 @@ func (e env) doSomeWork() (bool, error) {
 	}
 
 	{
-		log.Println("scanning for submitted changes to benchmark...")
+		log.Println("scanning for newly submitted changes to benchmark...")
 		changesToBenchmark, err := e.changesToBenchmark()
 		if err != nil {
 			return true, err
@@ -277,7 +314,8 @@ func (e env) doSomeWork() (bool, error) {
 				log.Printf("benchmarking %v/%v....", i+1, len(changesToBenchmark))
 				benchRes, err := e.benchmarkTintChange(c)
 				if err != nil {
-					return true, err
+					log.Printf("benchmarking failed: %v", err)
+					benchRes = &bench.Run{}
 				}
 				commitRes, err := e.benchmarksToCommitResults(c, *benchRes)
 				if err != nil {
@@ -287,6 +325,32 @@ func (e env) doSomeWork() (bool, error) {
 				if err := e.pushUpdatedResults(*commitRes); err != nil {
 					return true, err
 				}
+			}
+			return true, nil
+		}
+	}
+
+	{
+		log.Println("scanning for benchmarks to refine...")
+		changeToBenchmark, err := e.changeToRefineBenchmarks()
+		if err != nil {
+			return true, err
+		}
+
+		if changeToBenchmark != nil {
+			log.Printf("re-benchmarking change '%v'", *changeToBenchmark)
+			benchRes, err := e.benchmarkTintChange(*changeToBenchmark)
+			if err != nil {
+				log.Printf("benchmarking failed: %v", err)
+				benchRes = &bench.Run{}
+			}
+			commitRes, err := e.benchmarksToCommitResults(*changeToBenchmark, *benchRes)
+			if err != nil {
+				return true, err
+			}
+			log.Printf("pushing results...")
+			if err := e.pushUpdatedResults(*commitRes); err != nil {
+				return true, err
 			}
 			return true, nil
 		}
@@ -328,14 +392,86 @@ func (e env) changesToBenchmark() ([]git.Hash, error) {
 	return changesToBenchmark, nil
 }
 
-// benchmarkTintChange checks out the given commit, fetches the tint third party
-// dependencies, builds tint, then runs the benchmarks, returning the results.
-func (e env) benchmarkTintChange(hash git.Hash) (*bench.Run, error) {
+// changeToRefineBenchmarks scans for the most suitable historic commit to
+// re-benchmark and refine the results. Returns nil if there are no suitable
+// changes.
+func (e env) changeToRefineBenchmarks() (*git.Hash, error) {
+	log.Println("syncing results repo...")
+	if err := fetchAndCheckoutLatest(e.resultsRepo, e.cfg.Results); err != nil {
+		return nil, err
+	}
+
+	_, absPath, err := e.resultsFilePaths()
+	if err != nil {
+		return nil, err
+	}
+
+	results, err := e.loadHistoricResults(absPath)
+	if err != nil {
+		log.Println(fmt.Errorf("WARNING: failed to open result file '%v':\n  %w", absPath, err))
+		return nil, nil
+	}
+
+	if len(results.Commits) == 0 {
+		return nil, nil
+	}
+
+	type hashDelta struct {
+		hash  git.Hash
+		delta float64
+	}
+	hashDeltas := make([]hashDelta, 0, len(results.Commits))
+	for i, c := range results.Commits {
+		hash, err := git.ParseHash(c.Commit)
+		if err != nil {
+			return nil, err
+		}
+
+		prev := results.Commits[max(0, i-1)]
+		next := results.Commits[min(len(results.Commits)-1, i+1)]
+		delta, count := 0.0, 0
+		for _, b := range c.Benchmarks {
+			if b.Time == 0 {
+				continue
+			}
+			p, n := b.Time, b.Time
+			if pb := prev.findBenchmark(b.Name); pb != nil {
+				p = pb.Time
+			}
+			if nb := next.findBenchmark(b.Name); nb != nil {
+				n = nb.Time
+			}
+			avr := (p + n) / 2
+			confidence := math.Pow(2, float64(b.Repeats))
+			delta += math.Abs(avr-b.Time) / (b.Time * confidence)
+			count++
+		}
+		if count > 0 {
+			delta = delta / float64(count)
+			hashDeltas = append(hashDeltas, hashDelta{hash, delta})
+		}
+	}
+
+	sort.Slice(hashDeltas, func(i, j int) bool { return hashDeltas[i].delta > hashDeltas[j].delta })
+
+	return &hashDeltas[0].hash, nil
+}
+
+// benchmarkTintChangeIfNotCached first checks the results cache for existing
+// benchmark values for the given change, returning those cached values if hit.
+// If the cache does not contain results for the change, then
+// e.benchmarkTintChange() is called.
+func (e env) benchmarkTintChangeIfNotCached(hash git.Hash) (*bench.Run, error) {
 	if cached, ok := e.benchmarkCache[hash]; ok {
 		log.Printf("reusing cached benchmark results of '%v'...", hash)
 		return cached, nil
 	}
+	return e.benchmarkTintChange(hash)
+}
 
+// benchmarkTintChange checks out the given commit, fetches the tint third party
+// dependencies, builds tint, then runs the benchmarks, returning the results.
+func (e env) benchmarkTintChange(hash git.Hash) (*bench.Run, error) {
 	log.Printf("checking out tint at '%v'...", hash)
 	if err := checkout(hash, e.tintRepo); err != nil {
 		return nil, err
@@ -348,8 +484,11 @@ func (e env) benchmarkTintChange(hash git.Hash) (*bench.Run, error) {
 	if err := e.buildTint(); err != nil {
 		return nil, err
 	}
+	if err := e.waitForTempsToSettle(); err != nil {
+		return nil, err
+	}
 	log.Println("benchmarking tint...")
-	run, err := e.benchmarkTint()
+	run, err := e.repeatedlyBenchmarkTint()
 	if err != nil {
 		return nil, err
 	}
@@ -362,41 +501,36 @@ func (e env) benchmarkTintChange(hash git.Hash) (*bench.Run, error) {
 // to a CommitResults.
 func (e env) benchmarksToCommitResults(hash git.Hash, results bench.Run) (*CommitResults, error) {
 	commits, err := e.tintRepo.Log(&git.LogOptions{
-		From:  hash.String(),
-		Count: 1,
+		From: hash.String(),
 	})
-	if err != nil || len(commits) != 1 {
+	if err != nil || len(commits) == 0 {
 		return nil, fmt.Errorf("failed to get commit object '%v' of tint repo:\n  %w", hash, err)
 	}
-	commit := commits[0]
+	commit := commits[len(commits)-1]
+	if commit.Hash != hash {
+		panic(fmt.Errorf("git.Repository.Log({From: %v}) returned:\n%+v", hash, commits))
+	}
 
 	m := map[string]Benchmark{}
 	for _, b := range results.Benchmarks {
-		benchmark := m[b.Name]
-		benchmark.Name = b.Name
-		switch b.AggregateType {
-		case bench.Mean:
-			benchmark.Mean = float64(b.Duration) / float64(time.Second)
-		case bench.Median:
-			benchmark.Median = float64(b.Duration) / float64(time.Second)
-		case bench.Stddev:
-			benchmark.Stddev = float64(b.Duration) / float64(time.Second)
+		m[b.Name] = Benchmark{
+			Name: b.Name,
+			Time: float64(b.Duration) / float64(time.Second),
 		}
-		m[b.Name] = benchmark
 	}
 
-	sorted := make([]Benchmark, 0, len(m))
-	for _, b := range m {
-		sorted = append(sorted, b)
-	}
-	sort.Slice(sorted, func(i, j int) bool { return sorted[i].Name < sorted[i].Name })
-
-	return &CommitResults{
+	out := &CommitResults{
 		Commit:            commit.Hash.String(),
 		CommitDescription: commit.Subject,
 		CommitTime:        commit.Date,
-		Benchmarks:        sorted,
-	}, nil
+		Benchmarks:        make([]Benchmark, 0, len(m)),
+	}
+	for _, b := range m {
+		out.Benchmarks = append(out.Benchmarks, b)
+	}
+	out.sort()
+
+	return out, nil
 }
 
 // changesWithBenchmarks returns a set of tint changes that we already have
@@ -429,6 +563,9 @@ func (e env) changesWithBenchmarks() (map[git.Hash]struct{}, error) {
 	return m, nil
 }
 
+// pushUpdatedResults fetches and loads the latest benchmark results, adds or
+// merges the new results 'res' to the file, and then pushes the new results to
+// the server.
 func (e env) pushUpdatedResults(res CommitResults) error {
 	log.Println("syncing results repo...")
 	if err := fetchAndCheckoutLatest(e.resultsRepo, e.cfg.Results); err != nil {
@@ -446,10 +583,27 @@ func (e env) pushUpdatedResults(res CommitResults) error {
 		h = &HistoricResults{System: e.system}
 	}
 
-	h.Commits = append(h.Commits, res)
+	// Are there existing benchmark results for this commit?
+	if existing := h.findCommitResults(res.Commit); existing != nil {
+		// Yes: merge in the new results
+		for _, b := range res.Benchmarks {
+			if e := existing.findBenchmark(b.Name); e != nil {
+				// Benchmark found to merge. Add a weighted contribution to the benchmark value.
+				e.Time = (e.Time*float64(e.Repeats+1) + b.Time) / float64(e.Repeats+2)
+				e.Repeats++
+			} else {
+				// New benchmark? Just append.
+				existing.Benchmarks = append(existing.Benchmarks, b)
+			}
+		}
+		existing.sort()
+	} else {
+		// New benchmark results for this commit. Just append.
+		h.Commits = append(h.Commits, res)
+	}
 
 	// Sort the commits by timestamp
-	sort.Slice(h.Commits, func(i, j int) bool { return h.Commits[i].CommitTime.Before(h.Commits[j].CommitTime) })
+	h.sort()
 
 	// Write the new results to the file
 	f, err := os.Create(absPath)
@@ -551,6 +705,8 @@ func (e env) buildTint() error {
 		"-GNinja",
 		"-DCMAKE_CXX_COMPILER_LAUNCHER=ccache",
 		"-DCMAKE_BUILD_TYPE=Release",
+		"-DCMAKE_BUILD_TESTS=0",
+		"-DCMAKE_BUILD_SAMPLES=0",
 		"-DTINT_BUILD_SPV_READER=1",
 		"-DTINT_BUILD_WGSL_READER=1",
 		"-DTINT_BUILD_GLSL_WRITER=1",
@@ -578,20 +734,72 @@ func (e errFailedToBuild) Error() string {
 	return fmt.Sprintf("failed to build: %v", e.reason)
 }
 
-// benchmarkTint runs the tint benchmarks, returning the results.
+// errFailedToBenchmark is the error returned by benchmarkTint() if the benchmark failed
+type errFailedToBenchmark struct {
+	// The reason
+	reason error
+}
+
+func (e errFailedToBenchmark) Error() string {
+	return fmt.Sprintf("failed to benchmark: %v", e.reason)
+}
+
+// benchmarkTint runs the tint benchmarks e.cfg.BenchmarkRepetitions times,
+// returning the averaged results.
+func (e env) repeatedlyBenchmarkTint() (*bench.Run, error) {
+	type durationAndCount struct {
+		duration time.Duration
+		count    int
+	}
+
+	var ctx *bench.Context
+	acc := map[string]durationAndCount{}
+	for i := 0; i < e.cfg.BenchmarkRepetitions; i++ {
+		if err := e.waitForTempsToSettle(); err != nil {
+			return nil, err
+		}
+		log.Printf("benchmark pass %v/%v...", (i + 1), e.cfg.BenchmarkRepetitions)
+		run, err := e.benchmarkTint()
+		if err != nil {
+			return nil, err
+		}
+		for _, b := range run.Benchmarks {
+			v := acc[b.Name]
+			v.duration += b.Duration
+			v.count++
+			acc[b.Name] = v
+		}
+		if ctx == nil {
+			ctx = run.Context
+		}
+
+	}
+
+	out := bench.Run{Context: ctx}
+	for name, dc := range acc {
+		out.Benchmarks = append(out.Benchmarks, bench.Benchmark{
+			Name:     name,
+			Duration: dc.duration / time.Duration(dc.count),
+		})
+	}
+
+	return &out, nil
+}
+
+// benchmarkTint runs the tint benchmarks once, returning the results.
 func (e env) benchmarkTint() (*bench.Run, error) {
 	exe := filepath.Join(e.buildDir, "tint-benchmark")
 	out, err := call(exe, e.buildDir, e.cfg.Timeouts.Benchmark,
 		"--benchmark_format=json",
-		fmt.Sprintf("--benchmark_repetitions=%v", e.cfg.BenchmarkRepetitions),
+		"--benchmark_enable_random_interleaving=true",
 	)
 	if err != nil {
-		return nil, fmt.Errorf("failed to benchmark tint:\n  %w", err)
+		return nil, errFailedToBenchmark{err}
 	}
 
 	results, err := bench.Parse(out)
 	if err != nil {
-		return nil, fmt.Errorf("failed to parse benchmark results:\n  %w", err)
+		return nil, errFailedToBenchmark{err}
 	}
 	return &results, nil
 }
@@ -639,7 +847,7 @@ func (e env) findGerritChangeToBenchmark() (*gerrit.ChangeInfo, error) {
 				strings.HasSuffix(change.Labels["Presubmit-Ready"].Approved.Email, "@google.com")) {
 				permitted := false
 				for _, email := range e.cfg.ExternalAccounts {
-					if strings.ToLower(current.Commit.Committer.Email) == strings.ToLower(email) {
+					if strings.EqualFold(current.Commit.Committer.Email, email) {
 						permitted = true
 						break
 					}
@@ -724,37 +932,28 @@ func (e env) benchmarkGerritChange(change gerrit.ChangeInfo) error {
 
 	newRun, err := e.benchmarkTintChange(currentHash)
 	if err != nil {
-		var ftb errFailedToBuild
-		if errors.As(err, &ftb) {
+		log.Printf("ERROR: %v", err)
+		buildErr := errFailedToBuild{}
+		if errors.As(err, &buildErr) {
 			return postMsg("OWNER", fmt.Sprintf("patchset %v failed to build", current.Number))
+		}
+		benchErr := errFailedToBenchmark{}
+		if errors.As(err, &benchErr) {
+			return postMsg("OWNER", fmt.Sprintf("patchset %v failed to benchmark", current.Number))
 		}
 		return err
 	}
 	if _, err := e.tintRepo.Fetch(parent, &git.FetchOptions{Auth: e.cfg.Tint.Auth}); err != nil {
 		return err
 	}
-	parentRun, err := e.benchmarkTintChange(parentHash)
+	parentRun, err := e.benchmarkTintChangeIfNotCached(parentHash)
 	if err != nil {
 		return err
 	}
 
-	// filters the benchmark results to only the mean aggregate values
-	meanBenchmarkResults := func(in []bench.Benchmark) []bench.Benchmark {
-		out := make([]bench.Benchmark, 0, len(in))
-		for _, b := range in {
-			if b.AggregateType == bench.Mean {
-				out = append(out, b)
-			}
-		}
-		return out
-	}
-
-	newResults := meanBenchmarkResults(newRun.Benchmarks)
-	parentResults := meanBenchmarkResults(parentRun.Benchmarks)
-
 	const minDiff = time.Microsecond * 50 // Ignore time diffs less than this duration
 	const minRelDiff = 0.01               // Ignore absolute relative diffs between [1, 1+x]
-	diff := bench.Compare(parentResults, newResults, minDiff, minRelDiff)
+	diff := bench.Compare(parentRun.Benchmarks, newRun.Benchmarks, minDiff, minRelDiff)
 	diffFmt := bench.DiffFormat{
 		TestName:        true,
 		Delta:           true,
@@ -777,6 +976,29 @@ func (e env) benchmarkGerritChange(change gerrit.ChangeInfo) error {
 		notify = "OWNER_REVIEWERS"
 	}
 	return postMsg(notify, msg.String())
+}
+
+// waitForTempsToSettle waits for the maximum temperature of all sensors to drop
+// below the threshold value specified by the config.
+func (e env) waitForTempsToSettle() error {
+	const timeout = 5 * time.Minute
+	start := time.Now()
+	for {
+		temp, err := maxTemp(e.cfg.CPUTempSensorName)
+		if err != nil {
+			return fmt.Errorf("failed to obtain system temeratures: %v", err)
+		}
+		if temp < e.cfg.BenchmarkMaxTemp {
+			log.Printf("temperatures settled. current: %v°C", temp)
+			return nil
+		}
+		if time.Since(start) > timeout {
+			log.Printf("timeout waiting for temperatures to settle. current: %v°C", temp)
+			return nil
+		}
+		log.Printf("waiting for temperatures to settle. current: %v°C, max: %v°C", temp, e.cfg.BenchmarkMaxTemp)
+		time.Sleep(time.Second * 10)
+	}
 }
 
 // createOrOpenGitRepo creates a new local repo by cloning cfg.URL into
@@ -872,6 +1094,7 @@ var tools struct {
 	gclient string
 	git     string
 	ninja   string
+	sensors string
 }
 
 // findTools looks for the file paths for executables used by this tool,
@@ -886,6 +1109,7 @@ func findTools() error {
 		{"gclient", &tools.gclient},
 		{"git", &tools.git},
 		{"ninja", &tools.ninja},
+		{"sensors", &tools.sensors},
 	} {
 		path, err := exec.LookPath(tool.name)
 		if err != nil {
@@ -912,6 +1136,27 @@ func copyFile(dstPath, srcPath string) error {
 	return err
 }
 
+// The regular expression to parse a temperature from 'sensors'
+var reTemp = regexp.MustCompile("([0-9]+.[0-9])°C")
+
+// maxTemp returns the maximum sensor temperature in celsius returned by 'sensors'
+func maxTemp(sensorName string) (float32, error) {
+	output, err := call(tools.sensors, "", time.Second*2, sensorName)
+	if err != nil {
+		return 0, err
+	}
+	var maxTemp float32
+	for _, match := range reTemp.FindAllStringSubmatch(output, -1) {
+		var temp float32
+		if _, err := fmt.Sscanf(match[1], "%f", &temp); err == nil {
+			if temp > maxTemp {
+				maxTemp = temp
+			}
+		}
+	}
+	return maxTemp, nil
+}
+
 // call invokes the executable exe in the current working directory wd, with
 // the provided arguments.
 // If the executable does not complete within the timeout duration, then an
@@ -934,4 +1179,18 @@ func hash(o interface{}) string {
 	hash := sha256.New()
 	hash.Write([]byte(str))
 	return hex.EncodeToString(hash.Sum(nil))[:8]
+}
+
+func min(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
+}
+
+func max(a, b int) int {
+	if a > b {
+		return a
+	}
+	return b
 }
