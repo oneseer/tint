@@ -28,6 +28,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"reflect"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
@@ -35,8 +36,6 @@ import (
 	"dawn.googlesource.com/tint/tools/src/bench"
 	"dawn.googlesource.com/tint/tools/src/git"
 	"github.com/andygrunwald/go-gerrit"
-	"github.com/go-git/go-git/v5/plumbing/transport"
-	"github.com/go-git/go-git/v5/plumbing/transport/http"
 	"github.com/shirou/gopsutil/cpu"
 )
 
@@ -111,10 +110,11 @@ func run(cfgPath string) error {
 		benchmarkCache: map[git.Hash]*bench.Run{},
 	}
 
-	for true {
+	for {
 		didSomething, err := e.doSomeWork()
 		if err != nil {
 			log.Printf("ERROR: %v", err)
+			log.Printf("Pausing...")
 			time.Sleep(time.Minute * 10)
 			continue
 		}
@@ -123,8 +123,6 @@ func run(cfgPath string) error {
 			time.Sleep(time.Minute * 5)
 		}
 	}
-
-	return nil
 }
 
 // Config holds the root configuration options for the perfmon tool
@@ -137,6 +135,8 @@ type Config struct {
 	Timeouts             TimeoutsConfig
 	ExternalAccounts     []string
 	BenchmarkRepetitions int
+	BenchmarkMaxTemp     float32 // celsius
+	CPUTempSensorName    string  // Name of the sensor to use for CPU temp
 }
 
 // GitConfig holds the configuration options for accessing a git repo
@@ -195,6 +195,9 @@ func (cfg *Config) setDefaults() {
 	if cfg.BenchmarkRepetitions < 2 {
 		cfg.BenchmarkRepetitions = 2
 	}
+	if cfg.BenchmarkMaxTemp == 0 {
+		cfg.BenchmarkMaxTemp = 50
+	}
 }
 
 // setDefaults assigns default values to unassigned fields of cfg
@@ -221,14 +224,6 @@ func (cfg *TimeoutsConfig) setDefaults() {
 type AuthConfig struct {
 	Username string
 	Password string
-}
-
-// authMethod returns a http.BasicAuth constructed from the AuthConfig
-func (cfg AuthConfig) authMethod() transport.AuthMethod {
-	if cfg.Username != "" || cfg.Password != "" {
-		return &http.BasicAuth{Username: cfg.Username, Password: cfg.Password}
-	}
-	return nil
 }
 
 // env holds the perfmon main environment state
@@ -277,7 +272,8 @@ func (e env) doSomeWork() (bool, error) {
 				log.Printf("benchmarking %v/%v....", i+1, len(changesToBenchmark))
 				benchRes, err := e.benchmarkTintChange(c)
 				if err != nil {
-					return true, err
+					log.Printf("benchmarking failed: %v", err)
+					benchRes = &bench.Run{}
 				}
 				commitRes, err := e.benchmarksToCommitResults(c, *benchRes)
 				if err != nil {
@@ -348,6 +344,9 @@ func (e env) benchmarkTintChange(hash git.Hash) (*bench.Run, error) {
 	if err := e.buildTint(); err != nil {
 		return nil, err
 	}
+	if err := e.waitForTempsToSettle(); err != nil {
+		return nil, err
+	}
 	log.Println("benchmarking tint...")
 	run, err := e.benchmarkTint()
 	if err != nil {
@@ -362,13 +361,15 @@ func (e env) benchmarkTintChange(hash git.Hash) (*bench.Run, error) {
 // to a CommitResults.
 func (e env) benchmarksToCommitResults(hash git.Hash, results bench.Run) (*CommitResults, error) {
 	commits, err := e.tintRepo.Log(&git.LogOptions{
-		From:  hash.String(),
-		Count: 1,
+		From: hash.String(),
 	})
-	if err != nil || len(commits) != 1 {
+	if err != nil || len(commits) == 0 {
 		return nil, fmt.Errorf("failed to get commit object '%v' of tint repo:\n  %w", hash, err)
 	}
-	commit := commits[0]
+	commit := commits[len(commits)-1]
+	if commit.Hash != hash {
+		panic(fmt.Errorf("git.Repository.Log({From: %v}) returned:\n%+v", hash, commits))
+	}
 
 	m := map[string]Benchmark{}
 	for _, b := range results.Benchmarks {
@@ -389,7 +390,7 @@ func (e env) benchmarksToCommitResults(hash git.Hash, results bench.Run) (*Commi
 	for _, b := range m {
 		sorted = append(sorted, b)
 	}
-	sort.Slice(sorted, func(i, j int) bool { return sorted[i].Name < sorted[i].Name })
+	sort.Slice(sorted, func(i, j int) bool { return sorted[i].Name < sorted[j].Name })
 
 	return &CommitResults{
 		Commit:            commit.Hash.String(),
@@ -551,6 +552,8 @@ func (e env) buildTint() error {
 		"-GNinja",
 		"-DCMAKE_CXX_COMPILER_LAUNCHER=ccache",
 		"-DCMAKE_BUILD_TYPE=Release",
+		"-DCMAKE_BUILD_TESTS=0",
+		"-DCMAKE_BUILD_SAMPLES=0",
 		"-DTINT_BUILD_SPV_READER=1",
 		"-DTINT_BUILD_WGSL_READER=1",
 		"-DTINT_BUILD_GLSL_WRITER=1",
@@ -578,6 +581,16 @@ func (e errFailedToBuild) Error() string {
 	return fmt.Sprintf("failed to build: %v", e.reason)
 }
 
+// errFailedToBenchmark is the error returned by benchmarkTint() if the benchmark failed
+type errFailedToBenchmark struct {
+        // The reason
+        reason error
+}
+
+func (e errFailedToBenchmark) Error() string {
+        return fmt.Sprintf("failed to benchmark: %v", e.reason)
+}
+
 // benchmarkTint runs the tint benchmarks, returning the results.
 func (e env) benchmarkTint() (*bench.Run, error) {
 	exe := filepath.Join(e.buildDir, "tint-benchmark")
@@ -586,12 +599,12 @@ func (e env) benchmarkTint() (*bench.Run, error) {
 		fmt.Sprintf("--benchmark_repetitions=%v", e.cfg.BenchmarkRepetitions),
 	)
 	if err != nil {
-		return nil, fmt.Errorf("failed to benchmark tint:\n  %w", err)
+		return nil, errFailedToBenchmark{err}
 	}
 
 	results, err := bench.Parse(out)
 	if err != nil {
-		return nil, fmt.Errorf("failed to parse benchmark results:\n  %w", err)
+		return nil, errFailedToBenchmark{err}
 	}
 	return &results, nil
 }
@@ -639,7 +652,7 @@ func (e env) findGerritChangeToBenchmark() (*gerrit.ChangeInfo, error) {
 				strings.HasSuffix(change.Labels["Presubmit-Ready"].Approved.Email, "@google.com")) {
 				permitted := false
 				for _, email := range e.cfg.ExternalAccounts {
-					if strings.ToLower(current.Commit.Committer.Email) == strings.ToLower(email) {
+					if strings.EqualFold(current.Commit.Committer.Email, email) {
 						permitted = true
 						break
 					}
@@ -724,10 +737,15 @@ func (e env) benchmarkGerritChange(change gerrit.ChangeInfo) error {
 
 	newRun, err := e.benchmarkTintChange(currentHash)
 	if err != nil {
-		var ftb errFailedToBuild
-		if errors.As(err, &ftb) {
+		log.Printf("ERROR: %v", err)
+		buildErr := errFailedToBuild{}
+		if errors.As(err, &buildErr) {
 			return postMsg("OWNER", fmt.Sprintf("patchset %v failed to build", current.Number))
 		}
+                benchErr := errFailedToBenchmark{}
+		if errors.As(err, &benchErr) {
+                        return postMsg("OWNER", fmt.Sprintf("patchset %v failed to benchmark", current.Number))
+                }
 		return err
 	}
 	if _, err := e.tintRepo.Fetch(parent, &git.FetchOptions{Auth: e.cfg.Tint.Auth}); err != nil {
@@ -777,6 +795,29 @@ func (e env) benchmarkGerritChange(change gerrit.ChangeInfo) error {
 		notify = "OWNER_REVIEWERS"
 	}
 	return postMsg(notify, msg.String())
+}
+
+// waitForTempsToSettle waits for the maximum temperature of all sensors to drop
+// below the threshold value specified by the config.
+func (e env) waitForTempsToSettle() error {
+	const timeout = 5 * time.Minute
+	start := time.Now()
+	for {
+		temp, err := maxTemp(e.cfg.CPUTempSensorName)
+		if err != nil {
+			return fmt.Errorf("failed to obtain system temeratures: %v", err)
+		}
+		if temp < e.cfg.BenchmarkMaxTemp {
+			log.Printf("temperatures settled. current: %v°C", temp)
+			return nil
+		}
+		if time.Since(start) > timeout {
+			log.Printf("timeout waiting for temperatures to settle. current: %v°C", temp)
+			return nil
+		}
+		log.Printf("waiting for temperatures to settle. current: %v°C, max: %v°C", temp, e.cfg.BenchmarkMaxTemp)
+		time.Sleep(time.Second * 10)
+	}
 }
 
 // createOrOpenGitRepo creates a new local repo by cloning cfg.URL into
@@ -872,6 +913,7 @@ var tools struct {
 	gclient string
 	git     string
 	ninja   string
+	sensors string
 }
 
 // findTools looks for the file paths for executables used by this tool,
@@ -886,6 +928,7 @@ func findTools() error {
 		{"gclient", &tools.gclient},
 		{"git", &tools.git},
 		{"ninja", &tools.ninja},
+		{"sensors", &tools.sensors},
 	} {
 		path, err := exec.LookPath(tool.name)
 		if err != nil {
@@ -910,6 +953,27 @@ func copyFile(dstPath, srcPath string) error {
 	defer dst.Close()
 	_, err = io.Copy(dst, src)
 	return err
+}
+
+// The regular expression to parse a temperature from 'sensors'
+var reTemp = regexp.MustCompile("([0-9]+.[0-9])°C")
+
+// maxTemp returns the maximum sensor temperature in celsius returned by 'sensors'
+func maxTemp(sensorName string) (float32, error) {
+	output, err := call(tools.sensors, "", time.Second*2, sensorName)
+	if err != nil {
+		return 0, err
+	}
+	var maxTemp float32
+	for _, match := range reTemp.FindAllStringSubmatch(output, -1) {
+		var temp float32
+		if _, err := fmt.Sscanf(match[1], "%f", &temp); err == nil {
+			if temp > maxTemp {
+				maxTemp = temp
+			}
+		}
+	}
+	return maxTemp, nil
 }
 
 // call invokes the executable exe in the current working directory wd, with
