@@ -739,8 +739,7 @@ TEST_F(GlslGeneratorImplTest_Builtin, Unpack2x16Float) {
 #endif
 
 TEST_F(GlslGeneratorImplTest_Builtin, StorageBarrier) {
-  Func("main", {}, ty.void_(),
-       {CallStmt(Call("storageBarrier"))},
+  Func("main", {}, ty.void_(), {CallStmt(Call("storageBarrier"))},
        {
            Stage(ast::PipelineStage::kCompute),
            WorkgroupSize(1),
@@ -760,8 +759,7 @@ void main() {
 }
 
 TEST_F(GlslGeneratorImplTest_Builtin, WorkgroupBarrier) {
-  Func("main", {}, ty.void_(),
-       {CallStmt(Call("workgroupBarrier"))},
+  Func("main", {}, ty.void_(), {CallStmt(Call("workgroupBarrier"))},
        {
            Stage(ast::PipelineStage::kCompute),
            WorkgroupSize(1),
