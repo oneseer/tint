@@ -16,6 +16,24 @@
       "message": "Sorry about that",
       "revId": "09ea3af55851a17b863e0c1ec48965efc18455e6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf10829_ad11c669",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-21T15:43:20Z",
+      "side": 1,
+      "message": "No need to apologise!\nFantastic job on shuffling everything!",
+      "parentUuid": "8052d54e_07990765",
+      "revId": "09ea3af55851a17b863e0c1ec48965efc18455e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
