@@ -1,0 +1,41 @@
+#include <metal_stdlib>
+
+using namespace metal;
+int2 tint_extract_bits(int2 v, uint offset, uint count) {
+  uint const s = min(offset, 32u);
+  uint const e = min(32u, (s + count));
+  uint const shl = (32u - e);
+  uint const shr = (shl + s);
+  return (as_type<int2>((as_type<uint2>(v) << uint2(shl))) >> uint2(shr));
+}
+
+void extractBits_a99a8d() {
+  int2 res = tint_extract_bits(int2(), 1u, 1u);
+}
+
+struct tint_symbol {
+  float4 value [[position]];
+};
+
+float4 vertex_main_inner() {
+  extractBits_a99a8d();
+  return float4();
+}
+
+vertex tint_symbol vertex_main() {
+  float4 const inner_result = vertex_main_inner();
+  tint_symbol wrapper_result = {};
+  wrapper_result.value = inner_result;
+  return wrapper_result;
+}
+
+fragment void fragment_main() {
+  extractBits_a99a8d();
+  return;
+}
+
+kernel void compute_main() {
+  extractBits_a99a8d();
+  return;
+}
+
