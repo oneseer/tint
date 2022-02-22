@@ -2554,6 +2554,188 @@ OpReturn
   Validate(b);
 }
 
+TEST_F(BuiltinBuilderTest, Call_ExtractBits_i32) {
+  auto* v = Var("v", ty.i32());
+  auto* offset = Var("offset", ty.u32());
+  auto* count = Var("count", ty.u32());
+  auto* call = Call("extractBits", v, offset, count);
+  auto* func = WrapInFunction(v, offset, count, call);
+
+  spirv::Builder& b = Build();
+
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+
+  EXPECT_EQ(DumpBuilder(b), R"(%15 = OpExtInstImport "GLSL.std.450"
+OpEntryPoint GLCompute %3 "test_function"
+OpExecutionMode %3 LocalSize 1 1 1
+OpName %3 "test_function"
+OpName %5 "v"
+OpName %9 "offset"
+OpName %13 "count"
+%2 = OpTypeVoid
+%1 = OpTypeFunction %2
+%7 = OpTypeInt 32 1
+%6 = OpTypePointer Function %7
+%8 = OpConstantNull %7
+%11 = OpTypeInt 32 0
+%10 = OpTypePointer Function %11
+%12 = OpConstantNull %11
+%19 = OpConstant %11 31
+%20 = OpConstant %11 32
+%3 = OpFunction %2 None %1
+%4 = OpLabel
+%5 = OpVariable %6 Function %8
+%9 = OpVariable %10 Function %12
+%13 = OpVariable %10 Function %12
+%16 = OpLoad %7 %5
+%17 = OpLoad %11 %9
+%18 = OpLoad %11 %13
+%21 = OpExtInst %11 %15 UMin %17 %19
+%22 = OpIAdd %11 %17 %18
+%23 = OpExtInst %11 %15 UMin %22 %20
+%24 = OpISub %11 %23 %21
+%14 = OpBitFieldSExtract %7 %16 %21 %24
+OpReturn
+OpFunctionEnd
+)");
+}
+
+TEST_F(BuiltinBuilderTest, Call_ExtractBits_u32) {
+  auto* v = Var("v", ty.u32());
+  auto* offset = Var("offset", ty.u32());
+  auto* count = Var("count", ty.u32());
+  auto* call = Call("extractBits", v, offset, count);
+  auto* func = WrapInFunction(v, offset, count, call);
+
+  spirv::Builder& b = Build();
+
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+
+  EXPECT_EQ(DumpBuilder(b), R"(%12 = OpExtInstImport "GLSL.std.450"
+OpEntryPoint GLCompute %3 "test_function"
+OpExecutionMode %3 LocalSize 1 1 1
+OpName %3 "test_function"
+OpName %5 "v"
+OpName %9 "offset"
+OpName %10 "count"
+%2 = OpTypeVoid
+%1 = OpTypeFunction %2
+%7 = OpTypeInt 32 0
+%6 = OpTypePointer Function %7
+%8 = OpConstantNull %7
+%16 = OpConstant %7 31
+%17 = OpConstant %7 32
+%3 = OpFunction %2 None %1
+%4 = OpLabel
+%5 = OpVariable %6 Function %8
+%9 = OpVariable %6 Function %8
+%10 = OpVariable %6 Function %8
+%13 = OpLoad %7 %5
+%14 = OpLoad %7 %9
+%15 = OpLoad %7 %10
+%18 = OpExtInst %7 %12 UMin %14 %16
+%19 = OpIAdd %7 %14 %15
+%20 = OpExtInst %7 %12 UMin %19 %17
+%21 = OpISub %7 %20 %18
+%11 = OpBitFieldUExtract %7 %13 %18 %21
+OpReturn
+OpFunctionEnd
+)");
+}
+
+TEST_F(BuiltinBuilderTest, Call_ExtractBits_vec3_i32) {
+  auto* v = Var("v", ty.vec3<i32>());
+  auto* offset = Var("offset", ty.u32());
+  auto* count = Var("count", ty.u32());
+  auto* call = Call("extractBits", v, offset, count);
+  auto* func = WrapInFunction(v, offset, count, call);
+
+  spirv::Builder& b = Build();
+
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+
+  EXPECT_EQ(DumpBuilder(b), R"(%16 = OpExtInstImport "GLSL.std.450"
+OpEntryPoint GLCompute %3 "test_function"
+OpExecutionMode %3 LocalSize 1 1 1
+OpName %3 "test_function"
+OpName %5 "v"
+OpName %10 "offset"
+OpName %14 "count"
+%2 = OpTypeVoid
+%1 = OpTypeFunction %2
+%8 = OpTypeInt 32 1
+%7 = OpTypeVector %8 3
+%6 = OpTypePointer Function %7
+%9 = OpConstantNull %7
+%12 = OpTypeInt 32 0
+%11 = OpTypePointer Function %12
+%13 = OpConstantNull %12
+%20 = OpConstant %12 31
+%21 = OpConstant %12 32
+%3 = OpFunction %2 None %1
+%4 = OpLabel
+%5 = OpVariable %6 Function %9
+%10 = OpVariable %11 Function %13
+%14 = OpVariable %11 Function %13
+%17 = OpLoad %7 %5
+%18 = OpLoad %12 %10
+%19 = OpLoad %12 %14
+%22 = OpExtInst %12 %16 UMin %18 %20
+%23 = OpIAdd %12 %18 %19
+%24 = OpExtInst %12 %16 UMin %23 %21
+%25 = OpISub %12 %24 %22
+%15 = OpBitFieldSExtract %7 %17 %22 %25
+OpReturn
+OpFunctionEnd
+)");
+}
+
+TEST_F(BuiltinBuilderTest, Call_ExtractBits_vec3_u32) {
+  auto* v = Var("v", ty.vec3<u32>());
+  auto* offset = Var("offset", ty.u32());
+  auto* count = Var("count", ty.u32());
+  auto* call = Call("extractBits", v, offset, count);
+  auto* func = WrapInFunction(v, offset, count, call);
+
+  spirv::Builder& b = Build();
+
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+
+  EXPECT_EQ(DumpBuilder(b), R"(%15 = OpExtInstImport "GLSL.std.450"
+OpEntryPoint GLCompute %3 "test_function"
+OpExecutionMode %3 LocalSize 1 1 1
+OpName %3 "test_function"
+OpName %5 "v"
+OpName %10 "offset"
+OpName %13 "count"
+%2 = OpTypeVoid
+%1 = OpTypeFunction %2
+%8 = OpTypeInt 32 0
+%7 = OpTypeVector %8 3
+%6 = OpTypePointer Function %7
+%9 = OpConstantNull %7
+%11 = OpTypePointer Function %8
+%12 = OpConstantNull %8
+%19 = OpConstant %8 31
+%20 = OpConstant %8 32
+%3 = OpFunction %2 None %1
+%4 = OpLabel
+%5 = OpVariable %6 Function %9
+%10 = OpVariable %11 Function %12
+%13 = OpVariable %11 Function %12
+%16 = OpLoad %7 %5
+%17 = OpLoad %8 %10
+%18 = OpLoad %8 %13
+%21 = OpExtInst %8 %15 UMin %17 %19
+%22 = OpIAdd %8 %17 %18
+%23 = OpExtInst %8 %15 UMin %22 %20
+%24 = OpISub %8 %23 %21
+%14 = OpBitFieldUExtract %7 %16 %21 %24
+OpReturn
+OpFunctionEnd
+)");
+}
+
 }  // namespace
 }  // namespace spirv
 }  // namespace writer
