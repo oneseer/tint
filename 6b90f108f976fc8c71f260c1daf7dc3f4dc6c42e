@@ -33,6 +33,24 @@
       "message": "I filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d1450 for an opportunity to do better for HLSL, SPIR-V, GLSL backends.",
       "revId": "6b90f108f976fc8c71f260c1daf7dc3f4dc6c42e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c142f401_034d9c52",
+        "filename": "test/tint/builtins/gen/countTrailingZeros/1ad138.wgsl.expected.spvasm",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-22T23:15:20Z",
+      "side": 1,
+      "message": "Thanks for filing this. Was on my TODO list.",
+      "parentUuid": "747e41d4_0edc5ff5",
+      "revId": "6b90f108f976fc8c71f260c1daf7dc3f4dc6c42e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
