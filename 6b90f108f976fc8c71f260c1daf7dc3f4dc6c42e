@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94d73f24_177e6146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-22T22:39:20Z",
+      "side": 1,
+      "message": "This is functional, and LGTM.\nI think we can do better, so I filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d1450",
+      "revId": "6b90f108f976fc8c71f260c1daf7dc3f4dc6c42e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "747e41d4_0edc5ff5",
+        "filename": "test/tint/builtins/gen/countTrailingZeros/1ad138.wgsl.expected.spvasm",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-22T22:39:20Z",
+      "side": 1,
+      "message": "I filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d1450 for an opportunity to do better for HLSL, SPIR-V, GLSL backends.",
+      "revId": "6b90f108f976fc8c71f260c1daf7dc3f4dc6c42e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
