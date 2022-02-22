@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1efafc43_8f7f0771",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-22T22:38:00Z",
+      "side": 1,
+      "message": "I filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d1450 for the opportunity to generate better polyfills",
+      "revId": "592e8343b084bcb31d638b317ca09454e8c6b45f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4ab343ad_73aff427",
         "filename": "src/tint/transform/builtin_polyfill.cc",
         "patchSetId": 7
