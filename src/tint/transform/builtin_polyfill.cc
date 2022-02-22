@@ -104,6 +104,74 @@ struct BuiltinPolyfill::State {
     return name;
   }
 
+  /// Builds the polyfill function for the `countTrailingZeros` builtin
+  /// @param ty the parameter and return type for the function
+  /// @return the polyfill function name
+  Symbol countTrailingZeros(const sem::Type* ty) {
+    auto name = b.Symbols().New("tint_count_trailing_zeros");
+    uint32_t width = 1;
+    if (auto* v = ty->As<sem::Vector>()) {
+      width = v->Width();
+    }
+
+    // Returns either u32 or vecN<u32>
+    auto U = [&]() -> const ast::Type* {
+      if (width == 1) {
+        return b.ty.u32();
+      }
+      return b.ty.vec<ProgramBuilder::u32>(width);
+    };
+    auto V = [&](uint32_t value) -> const ast::Expression* {
+      if (width == 1) {
+        return b.Expr(value);
+      }
+      return b.Construct(b.ty.vec<ProgramBuilder::u32>(width), value);
+    };
+    b.Func(
+        name, {b.Param("v", T(ty))}, T(ty),
+        {
+            // var x = U(v);
+            b.Decl(b.Var("x", nullptr, b.Construct(U(), b.Expr("v")))),
+            // let b16 = select(0, 16, x > 0x0000ffff);
+            b.Decl(b.Const("b16", nullptr,
+                           b.Call("select", V(0), V(16),
+                                  b.GreaterThan("x", V(0x0000ffff))))),
+            // x = x << b16;
+            b.Assign("x", b.Shl("x", "b16")),
+            // let b8  = select(0, 8,  x > 0x00ffffff);
+            b.Decl(b.Const("b8", nullptr,
+                           b.Call("select", V(0), V(8),
+                                  b.GreaterThan("x", V(0x00ffffff))))),
+            // x = x << b8;
+            b.Assign("x", b.Shl("x", "b8")),
+            // let b4  = select(0, 4,  x > 0x0fffffff);
+            b.Decl(b.Const("b4", nullptr,
+                           b.Call("select", V(0), V(4),
+                                  b.GreaterThan("x", V(0x0fffffff))))),
+            // x = x << b4;
+            b.Assign("x", b.Shl("x", "b4")),
+            // let b2  = select(0, 2,  x > 0x3fffffff);
+            b.Decl(b.Const("b2", nullptr,
+                           b.Call("select", V(0), V(2),
+                                  b.GreaterThan("x", V(0x3fffffff))))),
+            // x = x << b2;
+            b.Assign("x", b.Shl("x", "b2")),
+            // let b1  = select(0, 1,  x > 0x7fffffff);
+            b.Decl(b.Const("b1", nullptr,
+                           b.Call("select", V(0), V(1),
+                                  b.GreaterThan("x", V(0x7fffffff))))),
+            // let is_zero  = select(0, 1, x == 0);
+            b.Decl(b.Const("is_zero", nullptr,
+                           b.Call("select", V(0), V(1), b.Equal("x", V(0))))),
+            // return R((b16 | b8 | b4 | b2 | b1) + zero);
+            b.Return(b.Construct(
+                T(ty),
+                b.Add(b.Or(b.Or(b.Or(b.Or("b16", "b8"), "b4"), "b2"), "b1"),
+                      "is_zero"))),
+        });
+    return name;
+  }
+
  private:
   const ast::Type* T(const sem::Type* ty) { return CreateASTTypeFor(ctx, ty); }
 };
@@ -123,6 +191,11 @@ bool BuiltinPolyfill::ShouldRun(const Program* program,
           switch (builtin->Type()) {
             case sem::BuiltinType::kCountLeadingZeros:
               if (builtins.count_leading_zeros) {
+                return true;
+              }
+              break;
+            case sem::BuiltinType::kCountTrailingZeros:
+              if (builtins.count_trailing_zeros) {
                 return true;
               }
               break;
@@ -159,6 +232,13 @@ void BuiltinPolyfill::Run(CloneContext& ctx,
                 if (builtins.count_leading_zeros) {
                   polyfill = utils::GetOrCreate(polyfills, builtin, [&] {
                     return s.countLeadingZeros(builtin->ReturnType());
+                  });
+                }
+                break;
+              case sem::BuiltinType::kCountTrailingZeros:
+                if (builtins.count_trailing_zeros) {
+                  polyfill = utils::GetOrCreate(polyfills, builtin, [&] {
+                    return s.countTrailingZeros(builtin->ReturnType());
                   });
                 }
                 break;
