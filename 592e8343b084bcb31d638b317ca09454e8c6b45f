@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a3890d05_9ad927fc",
+        "filename": "src/tint/transform/builtin_polyfill.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-22T23:14:24Z",
+      "side": 1,
+      "message": "Works 100% more accurately than some of the examples on the wikipedia page.\nShifting from MSB is a nice cheap way to deal with sign extension, and you get a single implementation for both signed and unsigned. Wins all round.",
+      "parentUuid": "4ab343ad_73aff427",
+      "revId": "592e8343b084bcb31d638b317ca09454e8c6b45f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "94bf5788_c962801b",
         "filename": "src/tint/transform/builtin_polyfill.cc",
         "patchSetId": 7
@@ -92,6 +110,5 @@
       "revId": "592e8343b084bcb31d638b317ca09454e8c6b45f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
-  ],
-  "submitRequirementResults": []
+  ]
 }
