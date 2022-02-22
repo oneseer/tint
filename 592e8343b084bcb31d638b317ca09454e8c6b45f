@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab343ad_73aff427",
+        "filename": "src/tint/transform/builtin_polyfill.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-22T22:26:29Z",
+      "side": 1,
+      "message": "I\u0027ve never seen it done this way. \nI think this works.",
+      "revId": "592e8343b084bcb31d638b317ca09454e8c6b45f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94bf5788_c962801b",
+        "filename": "src/tint/transform/builtin_polyfill.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-22T22:26:29Z",
+      "side": 1,
+      "message": "This looks weird, but I think it works.\nI used a whiteboard to verify this.",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 0
+      },
+      "revId": "592e8343b084bcb31d638b317ca09454e8c6b45f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de56cc60_1756d5ef",
+        "filename": "src/tint/transform/builtin_polyfill.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-22T22:26:29Z",
+      "side": 1,
+      "message": "nit: Is there profit in checking to see if *any* builtins need to be polyfilled, before scanning the entire program?",
+      "revId": "592e8343b084bcb31d638b317ca09454e8c6b45f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
