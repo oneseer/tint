@@ -73,6 +73,24 @@
       "message": "nit: Is there profit in checking to see if *any* builtins need to be polyfilled, before scanning the entire program?",
       "revId": "592e8343b084bcb31d638b317ca09454e8c6b45f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc57de83_4e868e5e",
+        "filename": "src/tint/transform/builtin_polyfill.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-22T23:12:12Z",
+      "side": 1,
+      "message": "Given that the config is static, and this is a santizer transform (non-public), then it would be very odd for a backend to include this transform without setting at least one bool. So no, I don\u0027t think so.",
+      "parentUuid": "de56cc60_1756d5ef",
+      "revId": "592e8343b084bcb31d638b317ca09454e8c6b45f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
