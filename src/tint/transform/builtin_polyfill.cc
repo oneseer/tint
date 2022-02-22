@@ -45,10 +45,7 @@ struct BuiltinPolyfill::State {
   /// @return the polyfill function name
   Symbol countLeadingZeros(const sem::Type* ty) {
     auto name = b.Symbols().New("tint_count_leading_zeros");
-    uint32_t width = 1;
-    if (auto* v = ty->As<sem::Vector>()) {
-      width = v->Width();
-    }
+    uint32_t width = WidthOf(ty);
 
     // Returns either u32 or vecN<u32>
     auto U = [&]() -> const ast::Type* {
@@ -113,10 +110,7 @@ struct BuiltinPolyfill::State {
   /// @return the polyfill function name
   Symbol countTrailingZeros(const sem::Type* ty) {
     auto name = b.Symbols().New("tint_count_trailing_zeros");
-    uint32_t width = 1;
-    if (auto* v = ty->As<sem::Vector>()) {
-      width = v->Width();
-    }
+    uint32_t width = WidthOf(ty);
 
     // Returns either u32 or vecN<u32>
     auto U = [&]() -> const ast::Type* {
@@ -182,8 +176,83 @@ struct BuiltinPolyfill::State {
     return name;
   }
 
+  /// Builds the polyfill function for the `firstTrailingBit` builtin
+  /// @param ty the parameter and return type for the function
+  /// @return the polyfill function name
+  Symbol firstTrailingBit(const sem::Type* ty) {
+    auto name = b.Symbols().New("tint_first_trailing_bit");
+    uint32_t width = WidthOf(ty);
+
+    // Returns either u32 or vecN<u32>
+    auto U = [&]() -> const ast::Type* {
+      if (width == 1) {
+        return b.ty.u32();
+      }
+      return b.ty.vec<ProgramBuilder::u32>(width);
+    };
+    auto V = [&](uint32_t value) -> const ast::Expression* {
+      if (width == 1) {
+        return b.Expr(value);
+      }
+      return b.Construct(b.ty.vec<ProgramBuilder::u32>(width), value);
+    };
+    auto B = [&](const ast::Expression* value) -> const ast::Expression* {
+      if (width == 1) {
+        return b.Construct<bool>(value);
+      }
+      return b.Construct(b.ty.vec<bool>(width), value);
+    };
+    b.Func(name, {b.Param("v", T(ty))}, T(ty),
+           {
+               // var x = U(v);
+               b.Decl(b.Var("x", nullptr, b.Construct(U(), b.Expr("v")))),
+               // let b16 = select(0, 16, bool(x & 0x0000ffff));
+               b.Decl(b.Const("b16", nullptr,
+                              b.Call("select", V(0), V(16),
+                                     B(b.And("x", V(0x0000ffff)))))),
+               // x = x >> b16;
+               b.Assign("x", b.Shr("x", "b16")),
+               // let b8  = select(0, 8,  bool(x & 0x000000ff));
+               b.Decl(b.Const(
+                   "b8", nullptr,
+                   b.Call("select", V(0), V(8), B(b.And("x", V(0x000000ff)))))),
+               // x = x >> b8;
+               b.Assign("x", b.Shr("x", "b8")),
+               // let b4  = select(0, 4,  bool(x & 0x0000000f));
+               b.Decl(b.Const(
+                   "b4", nullptr,
+                   b.Call("select", V(0), V(4), B(b.And("x", V(0x0000000f)))))),
+               // x = x >> b4;
+               b.Assign("x", b.Shr("x", "b4")),
+               // let b2  = select(0, 2,  bool(x & 0x00000003));
+               b.Decl(b.Const(
+                   "b2", nullptr,
+                   b.Call("select", V(0), V(2), B(b.And("x", V(0x00000003)))))),
+               // x = x >> b2;
+               b.Assign("x", b.Shr("x", "b2")),
+               // let b1  = select(0, 1,  bool(x & 0x00000001));
+               b.Decl(b.Const(
+                   "b1", nullptr,
+                   b.Call("select", V(0), V(1), B(b.And("x", V(0x00000001)))))),
+               // return R((b16 | b8 | b4 | b2 | b1) - 1u);
+               b.Return(b.Construct(
+                   T(ty),
+                   b.Sub(b.Or(b.Or(b.Or(b.Or("b16", "b8"), "b4"), "b2"), "b1"),
+                         1u))),
+           });
+    return name;
+  }
+
  private:
-  const ast::Type* T(const sem::Type* ty) { return CreateASTTypeFor(ctx, ty); }
+  const ast::Type* T(const sem::Type* ty) const {
+    return CreateASTTypeFor(ctx, ty);
+  }
+  uint32_t WidthOf(const sem::Type* ty) const {
+    if (auto* v = ty->As<sem::Vector>()) {
+      return v->Width();
+    }
+    return 1;
+  }
 };
 
 BuiltinPolyfill::BuiltinPolyfill() = default;
@@ -206,6 +275,11 @@ bool BuiltinPolyfill::ShouldRun(const Program* program,
               break;
             case sem::BuiltinType::kCountTrailingZeros:
               if (builtins.count_trailing_zeros) {
+                return true;
+              }
+              break;
+            case sem::BuiltinType::kFirstTrailingBit:
+              if (builtins.first_trailing_bit) {
                 return true;
               }
               break;
@@ -249,6 +323,13 @@ void BuiltinPolyfill::Run(CloneContext& ctx,
                 if (builtins.count_trailing_zeros) {
                   polyfill = utils::GetOrCreate(polyfills, builtin, [&] {
                     return s.countTrailingZeros(builtin->ReturnType());
+                  });
+                }
+                break;
+              case sem::BuiltinType::kFirstTrailingBit:
+                if (builtins.first_trailing_bit) {
+                  polyfill = utils::GetOrCreate(polyfills, builtin, [&] {
+                    return s.firstTrailingBit(builtin->ReturnType());
                   });
                 }
                 break;
