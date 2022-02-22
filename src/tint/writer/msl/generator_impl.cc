@@ -1373,6 +1373,9 @@ std::string GeneratorImpl::generate_builtin_name(const sem::Builtin* builtin) {
     case sem::BuiltinType::kDpdyFine:
       out += "dfdy";
       break;
+    case sem::BuiltinType::kExtractBits:
+      out += "extract_bits";
+      break;
     case sem::BuiltinType::kFwidth:
     case sem::BuiltinType::kFwidthCoarse:
     case sem::BuiltinType::kFwidthFine:
