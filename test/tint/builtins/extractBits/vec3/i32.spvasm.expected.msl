@@ -1,0 +1,19 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void f_1() {
+  int3 v = int3();
+  uint offset_1 = 0u;
+  uint count = 0u;
+  int3 const x_17 = v;
+  uint const x_18 = offset_1;
+  uint const x_19 = count;
+  int3 const x_15 = extract_bits(x_17, x_18, x_19);
+  return;
+}
+
+kernel void f() {
+  f_1();
+  return;
+}
+

@@ -1,0 +1,50 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 0
+; Bound: 30
+; Schema: 0
+               OpCapability Shader
+         %20 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %f "f"
+               OpExecutionMode %f LocalSize 1 1 1
+               OpName %f_1 "f_1"
+               OpName %v "v"
+               OpName %offset_1 "offset_1"
+               OpName %count "count"
+               OpName %f "f"
+       %void = OpTypeVoid
+          %1 = OpTypeFunction %void
+        %int = OpTypeInt 32 1
+      %v3int = OpTypeVector %int 3
+          %7 = OpConstantNull %v3int
+%_ptr_Function_v3int = OpTypePointer Function %v3int
+       %uint = OpTypeInt 32 0
+     %uint_0 = OpConstant %uint 0
+%_ptr_Function_uint = OpTypePointer Function %uint
+         %14 = OpConstantNull %uint
+    %uint_31 = OpConstant %uint 31
+    %uint_32 = OpConstant %uint 32
+        %f_1 = OpFunction %void None %1
+          %4 = OpLabel
+          %v = OpVariable %_ptr_Function_v3int Function %7
+   %offset_1 = OpVariable %_ptr_Function_uint Function %14
+      %count = OpVariable %_ptr_Function_uint Function %14
+               OpStore %v %7
+               OpStore %offset_1 %uint_0
+               OpStore %count %uint_0
+         %16 = OpLoad %v3int %v
+         %17 = OpLoad %uint %offset_1
+         %18 = OpLoad %uint %count
+         %23 = OpExtInst %uint %20 UMin %17 %uint_31
+         %24 = OpIAdd %uint %17 %18
+         %25 = OpExtInst %uint %20 UMin %24 %uint_32
+         %26 = OpISub %uint %25 %23
+         %19 = OpBitFieldSExtract %v3int %16 %23 %26
+               OpReturn
+               OpFunctionEnd
+          %f = OpFunction %void None %1
+         %28 = OpLabel
+         %29 = OpFunctionCall %void %f_1
+               OpReturn
+               OpFunctionEnd
