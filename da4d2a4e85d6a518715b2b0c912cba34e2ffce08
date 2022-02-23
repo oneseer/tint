@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cad4217_7a88493d",
+        "filename": "src/tint/writer/glsl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-23T17:15:25Z",
+      "side": 1,
+      "message": "Great spot. Done.",
+      "parentUuid": "f42b47dd_067c8c28",
+      "revId": "da4d2a4e85d6a518715b2b0c912cba34e2ffce08",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d3c38f0_26bc0df2",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-02-23T14:54:40Z",
       "side": 1,
       "message": "Need to clamp the offset and count, or the result is undefined.",
+      "revId": "da4d2a4e85d6a518715b2b0c912cba34e2ffce08",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17bee0a_b4997ec5",
+        "filename": "src/tint/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-23T17:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d3c38f0_26bc0df2",
       "revId": "da4d2a4e85d6a518715b2b0c912cba34e2ffce08",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
