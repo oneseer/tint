@@ -22,6 +22,30 @@
       },
       "revId": "32c74a22a3bd04289570451981b91ebf3c07000f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b030c442_069fb777",
+        "filename": "test/bug/tint/913.wgsl.expected.spvasm",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-23T03:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "231dd527_15124d56",
+      "range": {
+        "startLine": 235,
+        "startChar": 15,
+        "endLine": 237,
+        "endChar": 42
+      },
+      "revId": "32c74a22a3bd04289570451981b91ebf3c07000f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
