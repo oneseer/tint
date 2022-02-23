@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0619b093_359b4aa9",
+        "filename": "src/tint/transform/builtin_polyfill.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-23T14:29:02Z",
+      "side": 1,
+      "message": "nit: I would have avoided the negation on the condition and swapped the then and else clauses.",
+      "revId": "95cb6df40aeb26b7934c2ff9d8bc5eb173a9807a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
