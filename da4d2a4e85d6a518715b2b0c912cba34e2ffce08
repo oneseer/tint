@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d105cb_f5cc1dec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-23T14:54:40Z",
+      "side": 1,
+      "message": "I think GLSL and MSL need the clamping logic for offset and count.",
+      "revId": "da4d2a4e85d6a518715b2b0c912cba34e2ffce08",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f42b47dd_067c8c28",
+        "filename": "src/tint/writer/glsl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-23T14:54:40Z",
+      "side": 1,
+      "message": "I think clamping is necessary here, like in SPIR-V?\nGLSL has various undefined cases with negative and overflow offsets and counts.",
+      "revId": "da4d2a4e85d6a518715b2b0c912cba34e2ffce08",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3c38f0_26bc0df2",
+        "filename": "src/tint/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-23T14:54:40Z",
+      "side": 1,
+      "message": "Need to clamp the offset and count, or the result is undefined.",
+      "revId": "da4d2a4e85d6a518715b2b0c912cba34e2ffce08",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
