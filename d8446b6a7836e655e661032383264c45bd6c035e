@@ -33,6 +33,24 @@
       "message": "CTS tests now failing.... debugging.",
       "revId": "d8446b6a7836e655e661032383264c45bd6c035e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28452d53_d8f438c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-23T17:23:02Z",
+      "side": 1,
+      "message": "False alarm. Stale files in the CTS build directory.",
+      "parentUuid": "08a482b7_58b41db5",
+      "revId": "d8446b6a7836e655e661032383264c45bd6c035e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
