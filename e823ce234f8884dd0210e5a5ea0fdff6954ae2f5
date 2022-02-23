@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417f5a5b_ab9da75c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-02-23T17:13:15Z",
+      "side": 1,
+      "message": "Moved the SPIR-V clamping to the transform, so that this can also be shared by the other backends.",
+      "revId": "e823ce234f8884dd0210e5a5ea0fdff6954ae2f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
