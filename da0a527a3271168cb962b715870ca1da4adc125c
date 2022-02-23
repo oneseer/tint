@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeea42b4_f07577db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-23T14:43:38Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "da0a527a3271168cb962b715870ca1da4adc125c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5addf8af_de0de34f",
+        "filename": "src/tint/transform/builtin_polyfill.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-23T14:43:38Z",
+      "side": 1,
+      "message": "I just realized this might be confusing.\nIt\u0027s a component count, not a bit width.\nNo request to change, just noted.",
+      "range": {
+        "startLine": 178,
+        "startChar": 13,
+        "endLine": 178,
+        "endChar": 33
+      },
+      "revId": "da0a527a3271168cb962b715870ca1da4adc125c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
