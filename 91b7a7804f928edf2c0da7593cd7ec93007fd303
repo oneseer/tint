@@ -103,6 +103,30 @@
       },
       "revId": "91b7a7804f928edf2c0da7593cd7ec93007fd303",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e35696_b9f5bb1f",
+        "filename": "src/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-23T03:30:34Z",
+      "side": 1,
+      "message": "I rewrote the algorithm to go from left-to-right, children before parents, as we normally do. This is a lot clearer, and I did indeed implement something like you said here: each expression node returns whether to hoist, not hoist, or maybe hoist, and the parent node decides what to do (hoist or bubble up).",
+      "parentUuid": "d00095ff_b253d7e5",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 490,
+        "endChar": 10
+      },
+      "revId": "91b7a7804f928edf2c0da7593cd7ec93007fd303",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
