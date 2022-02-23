@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5272b1a2_c60fbe3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-23T20:55:41Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "ee0021e9d0d8ac5b0888bbe0e6a5a7b6c85126c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "574dc07f_8c30b1c7",
+        "filename": "src/tint/transform/builtin_polyfill.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-02-23T20:55:41Z",
+      "side": 1,
+      "message": "insertBits(v, n, s, count)\nAn edge case in the spec: if s is 32, then the result should be   v.\n\nIn this case, s \u003d 32, the e \u003d 0.\n (1\u003c\u003c32) \u003d  (1 \u003c\u003c (32 % 32) ) \u003d (1\u003c\u003c0) \u003d 1.\n \n (1\u003c\u003c32)-1 \u003d 0\n \n And (1\u003c\u003ce)-1 \u003d 1 - 1 \u003d 0\n \n So mask is 0.\n \n Ok, this works.",
+      "range": {
+        "startLine": 409,
+        "startChar": 22,
+        "endLine": 409,
+        "endChar": 36
+      },
+      "revId": "ee0021e9d0d8ac5b0888bbe0e6a5a7b6c85126c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
