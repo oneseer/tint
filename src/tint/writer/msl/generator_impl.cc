@@ -132,6 +132,7 @@ SanitizedResult Sanitize(
     transform::BuiltinPolyfill::Builtins polyfills;
     polyfills.first_leading_bit = true;
     polyfills.first_trailing_bit = true;
+    polyfills.insert_bits = true;  // TEMP
     data.Add<transform::BuiltinPolyfill::Config>(polyfills);
     manager.Add<transform::BuiltinPolyfill>();
   }

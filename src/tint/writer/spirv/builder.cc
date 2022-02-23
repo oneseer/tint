@@ -265,6 +265,7 @@ SanitizedResult Sanitize(const Program* in,
     polyfills.count_trailing_zeros = true;
     polyfills.first_leading_bit = true;
     polyfills.first_trailing_bit = true;
+    polyfills.insert_bits = true;  // TEMP
     data.Add<transform::BuiltinPolyfill::Config>(polyfills);
     manager.Add<transform::BuiltinPolyfill>();
   }

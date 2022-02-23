@@ -40,6 +40,8 @@ class BuiltinPolyfill : public Castable<BuiltinPolyfill, Transform> {
     bool first_leading_bit = false;
     /// Should `firstTrailingBit()` be polyfilled?
     bool first_trailing_bit = false;
+    /// Should `insertBits()` be polyfilled?
+    bool insert_bits = false;
   };
 
   /// Config is consumed by the BuiltinPolyfill transform.

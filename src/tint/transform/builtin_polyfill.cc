@@ -356,6 +356,44 @@ struct BuiltinPolyfill::State {
     return name;
   }
 
+  /// Builds the polyfill function for the `insertBits` builtin
+  /// @param ty the parameter and return type for the function
+  /// @return the polyfill function name
+  Symbol insertBits(const sem::Type* ty) {
+    auto name = b.Symbols().New("tint_insert_bits");
+    uint32_t width = WidthOf(ty);
+
+    constexpr uint32_t W = 32u;  // 32-bit
+
+    auto vecN_u32 =
+        [&](const ast::Expression* value) -> const ast::Expression* {
+      if (width == 1) {
+        return value;
+      }
+      return b.Construct(b.ty.vec<ProgramBuilder::u32>(width), value);
+    };
+
+    b.Func(name,
+           {
+               b.Param("v", T(ty)),
+               b.Param("n", T(ty)),
+               b.Param("offset", b.ty.u32()),
+               b.Param("count", b.ty.u32()),
+           },
+           T(ty),
+           {
+               b.Decl(b.Const("s", nullptr, b.Call("min", "offset", W))),
+               b.Decl(b.Const("e", nullptr,
+                              b.Call("min", W, b.Add("s", "count")))),
+               b.Decl(b.Const("shl", nullptr, b.Sub(W, "e"))),
+               b.Decl(b.Const("shr", nullptr, b.Add("shl", "s"))),
+               b.Return(b.Shr(b.Shl("v", vecN_u32(b.Expr("shl"))),
+                              vecN_u32(b.Expr("shr")))),
+           });
+
+    return name;
+  }
+
  private:
   const ast::Type* T(const sem::Type* ty) const {
     return CreateASTTypeFor(ctx, ty);
@@ -410,6 +448,11 @@ bool BuiltinPolyfill::ShouldRun(const Program* program,
               break;
             case sem::BuiltinType::kFirstTrailingBit:
               if (builtins.first_trailing_bit) {
+                return true;
+              }
+              break;
+            case sem::BuiltinType::kInsertBits:
+              if (builtins.insert_bits) {
                 return true;
               }
               break;
@@ -474,6 +517,13 @@ void BuiltinPolyfill::Run(CloneContext& ctx,
                 if (builtins.first_trailing_bit) {
                   polyfill = utils::GetOrCreate(polyfills, builtin, [&] {
                     return s.firstTrailingBit(builtin->ReturnType());
+                  });
+                }
+                break;
+              case sem::BuiltinType::kInsertBits:
+                if (builtins.insert_bits) {
+                  polyfill = utils::GetOrCreate(polyfills, builtin, [&] {
+                    return s.insertBits(builtin->ReturnType());
                   });
                 }
                 break;
