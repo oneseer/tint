@@ -39,6 +39,30 @@
       },
       "revId": "da0a527a3271168cb962b715870ca1da4adc125c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb75430_6efadcac",
+        "filename": "src/tint/transform/builtin_polyfill.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-23T14:46:36Z",
+      "side": 1,
+      "message": "There\u0027a `Width()` method on the vector type: `sem::Vector::Width()`\n\nI called it that, because `Size()` was even more confusing 😄\nI\u0027ll have a think about better names.",
+      "parentUuid": "5addf8af_de0de34f",
+      "range": {
+        "startLine": 178,
+        "startChar": 13,
+        "endLine": 178,
+        "endChar": 33
+      },
+      "revId": "da0a527a3271168cb962b715870ca1da4adc125c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
