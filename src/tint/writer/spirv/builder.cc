@@ -2479,6 +2479,42 @@ uint32_t Builder::GenerateBuiltinCall(const sem::Call* call,
       }
       return result_id;
     }
+    case BuiltinType::kInsertBits: {
+      auto std450 = Operand::Int(GetGLSLstd450Import());
+      auto value_ty =
+          Operand::Int(GenerateTypeIfNeeded(builtin->Parameters()[0]->Type()));
+      auto u32_ty =
+          Operand::Int(GenerateTypeIfNeeded(builtin->Parameters()[2]->Type()));
+      auto value = Operand::Int(get_arg_as_value_id(0));
+      auto insert = Operand::Int(get_arg_as_value_id(1));
+      auto offset = Operand::Int(get_arg_as_value_id(2));
+      auto count = Operand::Int(get_arg_as_value_id(3));
+      auto c_31 =
+          Operand::Int(GenerateConstantIfNeeded(ScalarConstant::U32(31)));
+      auto c_32 =
+          Operand::Int(GenerateConstantIfNeeded(ScalarConstant::U32(32)));
+      auto clamped_offset = result_op();
+      auto unclamped_end = result_op();
+      auto clamped_end = result_op();
+      auto clamped_count = result_op();
+
+      if (!push_function_inst(spv::Op::OpExtInst,
+                              {u32_ty, clamped_offset, std450,
+                               Operand::Int(GLSLstd450UMin), offset, c_31}) ||
+          !push_function_inst(spv::Op::OpIAdd,
+                              {u32_ty, unclamped_end, offset, count}) ||
+          !push_function_inst(spv::Op::OpExtInst, {u32_ty, clamped_end, std450,
+                                                   Operand::Int(GLSLstd450UMin),
+                                                   unclamped_end, c_32}) ||
+          !push_function_inst(spv::Op::OpISub, {u32_ty, clamped_count,
+                                                clamped_end, clamped_offset}) ||
+          !push_function_inst(spv::Op::OpBitFieldInsert,
+                              {value_ty, Operand::Int(result_id), value, insert,
+                               clamped_offset, clamped_count})) {
+        return 0;
+      }
+      return result_id;
+    }
     case BuiltinType::kCountOneBits:
       op = spv::Op::OpBitCount;
       break;
