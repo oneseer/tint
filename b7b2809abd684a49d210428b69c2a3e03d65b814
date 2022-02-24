@@ -34,6 +34,24 @@
       "parentUuid": "aff40c91_bf04e3d4",
       "revId": "b7b2809abd684a49d210428b69c2a3e03d65b814",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b021e2_66904c51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-24T17:25:36Z",
+      "side": 1,
+      "message": "One more thing. I put together a patch this morning that avoids over-hoisting the last side-effecting expression. For example:\n\n  let r \u003d a() + b();\n  \nWith the current patch, becomes:\n\n  let tint_symbol \u003d a();\n  let tint_symbol_1 \u003d b();\n  let r \u003d (tint_symbol + tint_symbol_1);\n \nBut with the other patch, becomes:\n\n  let tint_symbol \u003d a();\n  let r \u003d (tint_symbol + b());\n\nObviously this is nicer, but I find it makes the code more difficult to understand. Take a look at the diffs on top of this CL here: https://dawn-review.googlesource.com/c/tint/+/81880",
+      "parentUuid": "73b4f628_8f2d2225",
+      "revId": "b7b2809abd684a49d210428b69c2a3e03d65b814",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
