@@ -427,6 +427,25 @@ class DecomposeSideEffects::State : public StateBase {
     maybe_hoist.clear();
   }
 
+  void FlushIfNeeded(MaybeHoistList& maybe_hoist, size_t min_size) {
+    if (maybe_hoist.size() >= min_size && HasSideEffects(maybe_hoist.back())) {
+      Flush(maybe_hoist);
+    }
+  }
+
+  // Decomposes `e`; if it returns true (maybe hoist), we flush any pending
+  // hoists in `maybe_hoist` if the last expression to hoist has side-effects,
+  // and append `e` to it. We do this to allow the last side-effecting
+  // expression to not be hoisted unnecessarily
+  // (e.g. let r = hoisted_let + a());
+  void DefaultDecompose(const ast::Expression* e, MaybeHoistList& maybe_hoist) {
+    auto maybe = DecomposeExpression(e, maybe_hoist);
+    if (maybe) {
+      FlushIfNeeded(maybe_hoist, 1);
+      maybe_hoist.emplace_back(e);
+    }
+  }
+
   // Recursive function that decomposes expressions for side-effects. It
   // traverses the expression tree child before parent, left-to-right. Each call
   // returns whether the input expression should maybe be hoisted, allowing the
@@ -444,14 +463,7 @@ class DecomposeSideEffects::State : public StateBase {
     };
 
     auto default_decompose = [&](const ast::Expression* e) {
-      auto maybe = decompose(e);
-      if (maybe) {
-        maybe_hoist.emplace_back(e);
-      }
-      if (HasSideEffects(e)) {
-        Flush(maybe_hoist);
-      }
-      return false;
+      DefaultDecompose(e, maybe_hoist);
     };
 
     auto accessor_decompose = [&](auto* lhs, auto* rhs) {
@@ -466,22 +478,22 @@ class DecomposeSideEffects::State : public StateBase {
         maybe = false;
       }
       default_decompose(rhs);
+      // Eagerly flush in case the rhs was a side-effecting expression,
+      // otherwise the lhs will be hoisted in a parent accessor because this
+      // expression will be considered side-effecting.
+      FlushIfNeeded(maybe_hoist, 1);
       return maybe;
     };
 
     return Switch(
         expr,
         [&](const ast::CallExpression* e) -> bool {
-          // We eagerly flush any variables in maybe_hoist for the current
-          // call expression. Then we scope maybe_hoist to the processing of
-          // the call args. This ensures that given: g(c, a(0), d) we hoist
-          // 'c' because of 'a(0)', but not 'd' because there's no need, since
-          // the call to g() will be hoisted if necessary.
           Flush(maybe_hoist);
           TINT_SCOPED_ASSIGNMENT(maybe_hoist, {});
           for (auto* a : e->args) {
             default_decompose(a);
           }
+          FlushIfNeeded(maybe_hoist, 1);
 
           // Hoist this call if it has side-effects, or if any of its args need
           // to be hoisted.
@@ -537,14 +549,14 @@ class DecomposeSideEffects::State : public StateBase {
 
   // Starts the recursive decomposition of a statement's expression(s) to hoist
   // side-effects to lets.
-  bool DecomposeStatement(const ast::Expression* expr) {
+  void DecomposeStatement(const ast::Expression* expr) {
     if (!expr) {
-      return false;
+      return;
     }
 
     MaybeHoistList maybe_hoist;
-    auto r = DecomposeExpression(expr, maybe_hoist);
-    return r;
+    DefaultDecompose(expr, maybe_hoist);
+    FlushIfNeeded(maybe_hoist, 2);
   }
 
   // Special case for decomposing assignment statement expressions, as we must
@@ -553,19 +565,17 @@ class DecomposeSideEffects::State : public StateBase {
                            const ast::Expression* rhs) {
     // Evaluate rhs before lhs
     MaybeHoistList maybe_hoist;
-    DecomposeExpression(rhs, maybe_hoist);
+    DefaultDecompose(rhs, maybe_hoist);
 
-    // If the rhs has side-effects, it may affect the lhs, so hoist it.
-    if (HasSideEffects(rhs)) {
-      // Technically, we can always hoist rhs, but don't bother doing so when
-      // the lhs is just a variable or phony.
-      if (!lhs->IsAnyOf<ast::IdentifierExpression, ast::PhonyExpression>()) {
-        Hoist(rhs);
-      }
+    // If the lhs is not a variable or phony, hoist the rhs if it's more than
+    // just a single side-effecting expression to make sure the rhs executes
+    // first.
+    if (!lhs->IsAnyOf<ast::IdentifierExpression, ast::PhonyExpression>()) {
+      FlushIfNeeded(maybe_hoist, 1);
     }
 
     maybe_hoist.clear();
-    DecomposeExpression(lhs, maybe_hoist);
+    DefaultDecompose(lhs, maybe_hoist);
   }
 
   void Run() {

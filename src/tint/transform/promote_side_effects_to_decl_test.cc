@@ -77,8 +77,7 @@ fn b() -> i32 {
 
 fn f() {
   let tint_symbol = a();
-  let tint_symbol_1 = b();
-  let r = (tint_symbol + tint_symbol_1);
+  let r = (tint_symbol + b());
 }
 )";
 
@@ -138,8 +137,7 @@ fn a() -> i32 {
 fn f() {
   var b = 1;
   let tint_symbol = b;
-  let tint_symbol_1 = a();
-  let r = (tint_symbol + tint_symbol_1);
+  let r = (tint_symbol + a());
 }
 )";
 
@@ -209,8 +207,7 @@ fn f() {
   let tint_symbol = b;
   let tint_symbol_1 = c;
   let tint_symbol_2 = d;
-  let tint_symbol_3 = a();
-  let r = (((tint_symbol + tint_symbol_1) + tint_symbol_2) + tint_symbol_3);
+  let r = (((tint_symbol + tint_symbol_1) + tint_symbol_2) + a());
 }
 )";
 
@@ -277,8 +274,7 @@ fn a(v : i32) -> i32 {
 fn f() {
   let tint_symbol = a(0);
   let tint_symbol_1 = a(1);
-  let tint_symbol_2 = a(2);
-  let r = ((tint_symbol + tint_symbol_1) + tint_symbol_2);
+  let r = ((tint_symbol + tint_symbol_1) + a(2));
 }
 )";
 
@@ -305,8 +301,7 @@ fn a(i : i32) -> i32 {
 }
 
 fn f() {
-  let tint_symbol = a(0);
-  let r = ((((1 + tint_symbol) - 2) + 3) - 4);
+  let r = ((((1 + a(0)) - 2) + 3) - 4);
 }
 )";
 
@@ -337,8 +332,7 @@ fn f() {
   var b = 1;
   let tint_symbol = a(0);
   let tint_symbol_1 = b;
-  let tint_symbol_2 = a(1);
-  let r = ((((tint_symbol + 1) + tint_symbol_1) + tint_symbol_2) + 2);
+  let r = ((((tint_symbol + 1) + tint_symbol_1) + a(1)) + 2);
 }
 )";
 
@@ -400,8 +394,7 @@ fn a(i : i32) -> i32 {
 fn main() {
   var b = 1;
   let tint_symbol = b;
-  let tint_symbol_1 = a(0);
-  let r = ((tint_symbol + tint_symbol_1) + 1);
+  let r = ((tint_symbol + a(0)) + 1);
 }
 )";
 
@@ -532,8 +525,7 @@ fn a(i : i32) -> i32 {
 fn f() {
   var b = 0;
   let tint_symbol = atomicLoad(&(sb.a));
-  let tint_symbol_1 = a(0);
-  let r = (tint_symbol + tint_symbol_1);
+  let r = (tint_symbol + a(0));
 }
 )";
 
@@ -566,8 +558,7 @@ fn f() {
   var c : i32;
   let tint_symbol = c;
   let tint_symbol_1 = b[tint_symbol];
-  let tint_symbol_2 = a();
-  let r = (tint_symbol_1 + tint_symbol_2);
+  let r = (tint_symbol_1 + a());
 }
 )";
 
@@ -608,8 +599,7 @@ fn f() {
   let tint_symbol_1 = g(tint_symbol);
   let tint_symbol_2 = b;
   let tint_symbol_3 = a(1);
-  let tint_symbol_4 = g((tint_symbol_2 + tint_symbol_3));
-  let r = (tint_symbol_1 - tint_symbol_4);
+  let r = (tint_symbol_1 - g((tint_symbol_2 + tint_symbol_3)));
 }
 )";
 
@@ -645,8 +635,7 @@ fn f() {
   let tint_symbol_3 = i32((tint_symbol_2 + b));
   let tint_symbol_4 = a(2);
   let tint_symbol_5 = a(3);
-  let tint_symbol_6 = i32((tint_symbol_4 - tint_symbol_5));
-  let r = ((tint_symbol_1 + tint_symbol_3) - tint_symbol_6);
+  let r = ((tint_symbol_1 + tint_symbol_3) - i32((tint_symbol_4 - tint_symbol_5)));
 }
 )";
 
@@ -716,8 +705,7 @@ fn f() {
   let tint_symbol_3 = abs((tint_symbol_2 + b));
   let tint_symbol_4 = a(2);
   let tint_symbol_5 = a(3);
-  let tint_symbol_6 = abs((tint_symbol_4 + tint_symbol_5));
-  let r = ((tint_symbol_1 + tint_symbol_3) - tint_symbol_6);
+  let r = ((tint_symbol_1 + tint_symbol_3) - abs((tint_symbol_4 + tint_symbol_5)));
 }
 )";
 
@@ -789,8 +777,7 @@ fn f() {
   var b = 1;
   let tint_symbol = -(a(0));
   let tint_symbol_1 = b;
-  let tint_symbol_2 = a(1);
-  let r = (tint_symbol + -((tint_symbol_1 + tint_symbol_2)));
+  let r = (tint_symbol + -((tint_symbol_1 + a(1))));
 }
 )";
 
@@ -820,8 +807,7 @@ fn a(i : i32) -> i32 {
 fn f() {
   var b = 1;
   let tint_symbol = a(0);
-  let tint_symbol_1 = a(1);
-  let r = bitcast<u32>((tint_symbol + tint_symbol_1));
+  let r = bitcast<u32>((tint_symbol + a(1)));
 }
 )";
 
@@ -1085,8 +1071,7 @@ fn f() {
       var marker = 2;
     } else {
       let tint_symbol_1 = a(1);
-      let tint_symbol_2 = a(2);
-      if (((tint_symbol_1 + tint_symbol_2) > 0)) {
+      if (((tint_symbol_1 + a(2)) > 0)) {
         var marker = 3;
       } else if (true) {
         var marker = 4;
@@ -2538,8 +2523,7 @@ fn f() {
   let tint_symbol_1 = c;
   let tint_symbol_2 = a(0);
   let tint_symbol_3 = g(tint_symbol_1, tint_symbol_2, d);
-  let tint_symbol_4 = a(1);
-  let r = ((tint_symbol + tint_symbol_3) + tint_symbol_4);
+  let r = ((tint_symbol + tint_symbol_3) + a(1));
 }
 )";
 
@@ -3122,8 +3106,7 @@ fn a(i : i32) -> i32 {
 fn f() {
   var v = array<i32, 10>();
   let tint_symbol = v[0];
-  let tint_symbol_1 = a(0);
-  let r = (tint_symbol + tint_symbol_1);
+  let r = (tint_symbol + a(0));
 }
 )";
 
@@ -3311,8 +3294,7 @@ fn f() {
   var b = 0;
   let tint_symbol = b;
   let tint_symbol_1 = v[tint_symbol];
-  let tint_symbol_2 = a(0);
-  let r = (tint_symbol_1 + tint_symbol_2);
+  let r = (tint_symbol_1 + a(0));
 }
 )";
 
@@ -3517,8 +3499,7 @@ fn b() -> array<i32, 10> {
 
 fn f() {
   let tint_symbol = b();
-  let tint_symbol_1 = a(0);
-  let r = (tint_symbol[0] + tint_symbol_1);
+  let r = (tint_symbol[0] + a(0));
 }
 )";
 
@@ -3553,44 +3534,7 @@ fn modify_vec(p : ptr<function, vec4<i32>>) -> i32 {
 fn f() {
   var v = vec4<i32>();
   let tint_symbol = v.x;
-  let tint_symbol_1 = modify_vec(&(v));
-  let l = (tint_symbol + tint_symbol_1);
-}
-)";
-
-  DataMap data;
-  auto got = Run<PromoteSideEffectsToDecl>(src, data);
-
-  EXPECT_EQ(expect, str(got));
-}
-
-TEST_F(PromoteSideEffectsToDeclTest, Call_ReadOnlyArgAndSE) {
-  // Make sure that read-only args don't get hoisted (tex and samp)
-  auto* src = R"(
-@group(1) @binding(1) var tex: texture_2d_array<u32>;
-@group(1) @binding(2) var samp: sampler; 
-
-fn get_uv() -> vec2<f32> {
-  return vec2<f32>(1.0, 2.0);
-}
-
-fn f() {
-  let r = textureGather(1, tex, samp, get_uv(), 1); 
-}
-)";
-
-  auto* expect = R"(
-@group(1) @binding(1) var tex : texture_2d_array<u32>;
-
-@group(1) @binding(2) var samp : sampler;
-
-fn get_uv() -> vec2<f32> {
-  return vec2<f32>(1.0, 2.0);
-}
-
-fn f() {
-  let tint_symbol = get_uv();
-  let r = textureGather(1, tex, samp, tint_symbol, 1);
+  let l = (tint_symbol + modify_vec(&(v)));
 }
 )";
 
