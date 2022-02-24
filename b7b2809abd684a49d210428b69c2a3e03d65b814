@@ -16,6 +16,24 @@
       "message": "I got rid of the enum, now only return a bool for \"maybe hoist\" (true) or not (false). My unit tests passed without any changes, so that\u0027s good.\n\nNote that to make this work, I did indeed have to write a HasSideEffects(ast::Expression*) function that does the memoizing thing I talked to you about. The reason is for cases like:\n\nlet r \u003d (((a() + b) + c) + d);\n\nWhen a() is hoisted out, we don\u0027t want to hoist b, c, and d. Now that the code checks if expressions have side effects to determine whether to flush (rather than doing so when CallExpression returned \"Yes\"), we need HasSideEffects() to return false for (temp1 + b), and ((temp1 + b) + c), etc.\n\nAlso, a divergence from what we spoke of is that when a call expression returns \u0027true\u0027 to be maybe hoisted, we don\u0027t flush and _then_ add the call exprssion to the list; but rather, add it to the list, and then flush. This is more eager in terms of flushing the call, but not doing so had me running into problems like the following not being transformed:\n\nlet r \u003d b + a();\n\nThere were other similar problems, and I didn\u0027t see an easy way to fix them, so I went with adding the call to the list, and then flushing. This is why my unit tests didn\u0027t change. But the code is clearer, and I think easier to modify in the future if we decide to add more info about exactly what variables receive side-effects from specific calls.\n\nAnyway, we can discuss this again in person tomorrow.",
       "revId": "b7b2809abd684a49d210428b69c2a3e03d65b814",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b4f628_8f2d2225",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-24T17:06:29Z",
+      "side": 1,
+      "message": "Uploaded patchset 13 to fix 2 things I realized:\n1. Don\u0027t hoist read-only vars (e.g. textures)\n2. Need to hoist non-side-effecting functions if they have args that may receive side-effects.\nSee added/changed tests.",
+      "parentUuid": "aff40c91_bf04e3d4",
+      "revId": "b7b2809abd684a49d210428b69c2a3e03d65b814",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
