@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3def0c_609a63cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-02-25T18:15:37Z",
+      "side": 1,
+      "message": "Rebased the change on top of the path renames, and generated the new requires skips for the e2e tests. If this passes Kokoro, it should be good to go.",
+      "revId": "2782b8ee1bbedf1ba2b5ac01a75353d6e2e1a040",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
