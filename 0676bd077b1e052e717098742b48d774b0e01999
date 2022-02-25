@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb61346_94f55794",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-25T17:14:11Z",
+      "side": 1,
+      "message": "Overall, this looks pretty sound. I do however have a concern about cases where a statement contains a mix of short-circuiting and non-short-circuiting expressions, and I wonder whether splitting the transform into multiple passes is really the right approach here.\n\nFor example:\n```\nlet x \u003d a() + select(1, 2, b() \u0026\u0026 c());\n```\n\nThis should evaluate a() -\u003e b() -\u003e c(), but the transform produces this (HLSL):\n```\nbool tint_symbol \u003d b();\nif (tint_symbol) {\n  tint_symbol \u003d c();\n}\nconst int tint_symbol_1 \u003d a();\n```",
+      "revId": "0676bd077b1e052e717098742b48d774b0e01999",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8acff4f_84340598",
+        "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-02-25T17:14:11Z",
+      "side": 1,
+      "message": "Nit: Unused import.",
+      "revId": "0676bd077b1e052e717098742b48d774b0e01999",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
