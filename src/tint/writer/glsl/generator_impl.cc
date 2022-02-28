@@ -1619,7 +1619,7 @@ std::string GeneratorImpl::generate_builtin_name(const sem::Builtin* builtin) {
     case sem::BuiltinType::kFract:
       return "fract";
     case sem::BuiltinType::kFma:
-      return "mad";
+      return "fma";
     case sem::BuiltinType::kFwidth:
     case sem::BuiltinType::kFwidthCoarse:
     case sem::BuiltinType::kFwidthFine:

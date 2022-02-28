@@ -25,7 +25,7 @@ void main_1() {
   vec3 v3f2 = vec3(60.0f, 70.0f, 50.0f);
   vec4 v4f1 = vec4(50.0f, 50.0f, 50.0f, 50.0f);
   vec4 v4f2 = v4f1;
-  vec2 x_1 = mad(v2f1, v2f2, v2f3);
+  vec2 x_1 = fma(v2f1, v2f2, v2f3);
   return;
 }
 
@@ -39,10 +39,11 @@ void main() {
   return;
 }
 Error parsing GLSL shader:
-ERROR: 0:26: 'mad' : no matching overloaded function found 
-ERROR: 0:26: '=' :  cannot convert from ' const float' to ' temp highp 2-component vector of float'
+ERROR: 0:26: 'fma' : required extension not requested: Possible extensions include:
+GL_EXT_gpu_shader5
+GL_OES_gpu_shader5
 ERROR: 0:26: '' : compilation terminated 
-ERROR: 3 compilation errors.  No code generated.
+ERROR: 2 compilation errors.  No code generated.
 
 
 
