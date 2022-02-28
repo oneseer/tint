@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc73d71f_b0a8ad15",
+        "filename": "src/tint/writer/glsl/generator_impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-28T20:41:29Z",
+      "side": 1,
+      "message": "Nicely done.",
+      "revId": "8c7f8d0b7cd958a85ed9bcc48f71c7b4a66e6267",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
