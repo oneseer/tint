@@ -79,7 +79,7 @@ layout(binding = 2, std430) buffer GlobalLights_1 {
 } globalLights;
 const uvec3 tileCount = uvec3(32u, 18u, 48u);
 float linearDepth(float depthSample) {
-  return ((camera.zFar * camera.zNear) / mad(depthSample, (camera.zNear - camera.zFar), camera.zFar));
+  return ((camera.zFar * camera.zNear) / fma(depthSample, (camera.zNear - camera.zFar), camera.zFar));
 }
 
 uvec3 getTile(vec4 fragCoord) {
@@ -371,7 +371,9 @@ void main() {
   return;
 }
 Error parsing GLSL shader:
-ERROR: 0:76: 'mad' : no matching overloaded function found 
+ERROR: 0:76: 'fma' : required extension not requested: Possible extensions include:
+GL_EXT_gpu_shader5
+GL_OES_gpu_shader5
 ERROR: 0:76: '' : compilation terminated 
 ERROR: 2 compilation errors.  No code generated.
 
