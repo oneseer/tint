@@ -416,6 +416,25 @@ bool GeneratorImpl::EmitBinary(std::ostream& out,
     return EmitBitwiseBoolOp(out, expr);
   }
 
+  if (expr->op == ast::BinaryOp::kModulo &&
+      (TypeOf(expr->lhs)->UnwrapRef()->is_float_scalar_or_vector() ||
+       TypeOf(expr->rhs)->UnwrapRef()->is_float_scalar_or_vector())) {
+    std::stringstream lhs, rhs;
+    lhs << "(";
+    if (!EmitExpression(lhs, expr->lhs)) {
+      return false;
+    }
+    lhs << ")";
+    rhs << "(";
+    if (!EmitExpression(rhs, expr->rhs)) {
+      return false;
+    }
+    rhs << ")";
+    out << "(" << lhs.str() << " - " << rhs.str() << " * trunc(" << lhs.str()
+        << " / " << rhs.str() << "))";
+    return true;
+  }
+
   out << "(";
   if (!EmitExpression(out, expr->lhs)) {
     return false;
