@@ -1643,7 +1643,7 @@ std::string GeneratorImpl::generate_builtin_name(const sem::Builtin* builtin) {
     case sem::BuiltinType::kMix:
       return "mix";
     case sem::BuiltinType::kReverseBits:
-      return "reversebits";
+      return "bitfieldReverse";
     case sem::BuiltinType::kSmoothStep:
       return "smoothstep";
     default:
