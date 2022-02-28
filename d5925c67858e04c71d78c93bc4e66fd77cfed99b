@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d9802a_16663494",
+        "filename": "src/tint/writer/glsl/generator_impl_binary_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-02-28T20:41:05Z",
+      "side": 1,
+      "message": "Would be nice to see the actual function implementation in these tests. Could be achieved by",
+      "range": {
+        "startLine": 276,
+        "startChar": 24,
+        "endLine": 276,
+        "endChar": 41
+      },
+      "revId": "d5925c67858e04c71d78c93bc4e66fd77cfed99b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
