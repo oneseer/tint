@@ -1357,6 +1357,7 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& out,
   }
 
   uint32_t glsl_ret_width = 4u;
+  bool append_depth_ref_to_coords = true;
   bool is_depth = texture_type->Is<sem::DepthTexture>();
 
   switch (builtin->Type()) {
@@ -1376,6 +1377,7 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& out,
     case sem::BuiltinType::kTextureGather:
     case sem::BuiltinType::kTextureGatherCompare:
       out << "textureGather";
+      append_depth_ref_to_coords = false;
       break;
     case sem::BuiltinType::kTextureSampleGrad:
       out << "textureGrad";
@@ -1426,12 +1428,11 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& out,
   // GLSL requires Dref to be appended to the coordinates, *unless* it's
   // samplerCubeArrayShadow, in which case it will be handled as a separate
   // parameter [1].
-  if (is_depth && !is_cube_array) {
+  if (is_depth && !is_cube_array && append_depth_ref_to_coords) {
     if (auto* depth_ref = arg(Usage::kDepthRef)) {
       param_coords =
           AppendVector(&builder_, param_coords, depth_ref)->Declaration();
-    } else if (builtin->Type() == sem::BuiltinType::kTextureSample ||
-               builtin->Type() == sem::BuiltinType::kTextureSampleLevel) {
+    } else {
       // Sampling a depth texture in GLSL always requires a depth reference, so
       // append zero here.
       auto* f32 = builder_.create<sem::F32>();
@@ -1448,9 +1449,12 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& out,
     return false;
   }
 
-  for (auto usage : {Usage::kLevel, Usage::kDdx, Usage::kDdy,
+  for (auto usage : {Usage::kLevel, Usage::kDdx, Usage::kDdy, Usage::kDepthRef,
                      Usage::kSampleIndex, Usage::kValue}) {
     if (auto* e = arg(usage)) {
+      if (usage == Usage::kDepthRef && append_depth_ref_to_coords) {
+        continue;
+      }
       out << ", ";
       if (usage == Usage::kLevel && is_depth) {
         // WGSL's textureSampleLevel() "level" param is i32 for depth textures,
