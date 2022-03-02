@@ -16,6 +16,24 @@
       "message": "I had to check whether this needed wrapping in parentheses. I don\u0027t think it does.\n`abs(1u + 2u) * 3u` is emitted as `((1u + 2u) * 3u)`, so we\u0027re good.",
       "revId": "b41f193e67a4033f89321181764ba0fe6a5f037e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a0935f_bc3c0304",
+        "filename": "src/tint/writer/glsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2022-03-02T14:32:11Z",
+      "side": 1,
+      "message": "Hmm, good point. I do wonder if more stuff like this should be done at the AST level via transforms.",
+      "parentUuid": "e1bb5230_f963028e",
+      "revId": "b41f193e67a4033f89321181764ba0fe6a5f037e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
