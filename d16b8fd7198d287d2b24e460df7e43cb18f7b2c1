@@ -33,6 +33,58 @@
       "message": "I couldn\u0027t view the online Kokoro error log, and I got the below error messages when I tried to run Kokoro (running kokoro/windows/build.bat):\n\nunicode\\identifiers.wgsl wgsl FAIL\n    test timed out after 30s\nunicode\\identifiers.wgsl spvasm FAIL\n    test timed out after 30s\nunicode\\identifiers.wgsl msl FAIL\n    test timed out after 30s\nunicode\\identifiers.wgsl hlsl FAIL\n    test timed out after 30s\nunicode\\identifiers.wgsl glsl FAIL\n    test timed out after 30s\n\n18240 tests run, 17766 tests pass, 469 tests skipped, 5 tests failed",
       "revId": "d16b8fd7198d287d2b24e460df7e43cb18f7b2c1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54535903_d3b4925b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-03T11:10:27Z",
+      "side": 1,
+      "message": "Interesting about the unicode tests timing out. Maybe the file encoding has changed in the git checkout, or via the docker image?\n\nYou should be able to run these tests with:\n`\u003ctint\u003e/test/tint/test-all.sh \u003cpath-to-tint-exe\u003e`",
+      "parentUuid": "2e784cde_4d10acf6",
+      "revId": "d16b8fd7198d287d2b24e460df7e43cb18f7b2c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e68c6b6_ca175b3b",
+        "filename": "src/tint/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-03T11:10:27Z",
+      "side": 1,
+      "message": "Please add:\n\n```\n      // If we\u0027re a Workgroup variable, and the\n      // VK_KHR_zero_initialize_workgroup_memory extension is enabled, the also \n      // zero-initialize.\n```",
+      "revId": "d16b8fd7198d287d2b24e460df7e43cb18f7b2c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8ded4a_466322a2",
+        "filename": "src/tint/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-03T11:10:27Z",
+      "side": 1,
+      "message": "Please add:\n\n```\n@param zero_initialize_workgroup_memory if true, then variables in the Workgroup storage class will be initialized with OpConstantNull.\n```\n\nThe lack of doxygen here caused (at least part) of the Kokoro failures.",
+      "revId": "d16b8fd7198d287d2b24e460df7e43cb18f7b2c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
