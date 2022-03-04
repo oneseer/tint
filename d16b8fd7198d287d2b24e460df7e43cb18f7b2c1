@@ -70,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f5e6e45_d71d6562",
+        "filename": "src/tint/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2022-03-04T05:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e68c6b6_ca175b3b",
+      "revId": "d16b8fd7198d287d2b24e460df7e43cb18f7b2c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f8ded4a_466322a2",
@@ -83,6 +101,24 @@
       "writtenOn": "2022-03-03T11:10:27Z",
       "side": 1,
       "message": "Please add:\n\n```\n@param zero_initialize_workgroup_memory if true, then variables in the Workgroup storage class will be initialized with OpConstantNull.\n```\n\nThe lack of doxygen here caused (at least part) of the Kokoro failures.",
+      "revId": "d16b8fd7198d287d2b24e460df7e43cb18f7b2c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9d6b66_3cef9467",
+        "filename": "src/tint/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2022-03-04T05:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f8ded4a_466322a2",
       "revId": "d16b8fd7198d287d2b24e460df7e43cb18f7b2c1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
