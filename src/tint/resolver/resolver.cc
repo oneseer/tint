@@ -441,8 +441,11 @@ sem::Variable* Resolver::Variable(const ast::Variable* var,
       return local;
     }
     case VariableKind::kParameter: {
+      sem::uniformity::Info uniformity_info{};
+      uniformity_info.parameters[index] = true;
       auto* param = builder_->create<sem::FunctionParameter>(
-          var, index, var_ty, storage_class, access);
+          var, index, var_ty, storage_class, access,
+          Uniformity(uniformity_info));
       builder_->Sem().Add(var, param);
       return param;
     }
@@ -1104,31 +1107,17 @@ sem::Expression* Resolver::Expression(const ast::Expression* root) {
   for (auto* expr : utils::Reverse(sorted)) {
     auto* sem_expr = Switch(
         expr,
-        [&](const ast::IndexAccessorExpression* array) -> sem::Expression* {
-          return IndexAccessor(array);
+        [&](const ast::IndexAccessorExpression* e) { return IndexAccessor(e); },
+        [&](const ast::BinaryExpression* e) { return Binary(e); },
+        [&](const ast::BitcastExpression* e) { return Bitcast(e); },
+        [&](const ast::CallExpression* e) { return Call(e); },
+        [&](const ast::IdentifierExpression* e) { return Identifier(e); },
+        [&](const ast::LiteralExpression* e) { return Literal(e); },
+        [&](const ast::MemberAccessorExpression* e) {
+          return MemberAccessor(e);
         },
-        [&](const ast::BinaryExpression* bin_op) -> sem::Expression* {
-          return Binary(bin_op);
-        },
-        [&](const ast::BitcastExpression* bitcast) -> sem::Expression* {
-          return Bitcast(bitcast);
-        },
-        [&](const ast::CallExpression* call) -> sem::Expression* {
-          return Call(call);
-        },
-        [&](const ast::IdentifierExpression* ident) -> sem::Expression* {
-          return Identifier(ident);
-        },
-        [&](const ast::LiteralExpression* literal) -> sem::Expression* {
-          return Literal(literal);
-        },
-        [&](const ast::MemberAccessorExpression* member) -> sem::Expression* {
-          return MemberAccessor(member);
-        },
-        [&](const ast::UnaryOpExpression* unary) -> sem::Expression* {
-          return UnaryOp(unary);
-        },
-        [&](const ast::PhonyExpression*) -> sem::Expression* {
+        [&](const ast::UnaryOpExpression* e) { return UnaryOp(e); },
+        [&](const ast::PhonyExpression*) {
           return builder_->create<sem::Expression>(
               expr, builder_->create<sem::Void>(), current_statement_,
               sem::Constant{}, /* has_side_effects */ false);
@@ -2839,6 +2828,11 @@ const ast::Statement* Resolver::ClosestContinuing(bool stop_at_loop) const {
     }
   }
   return nullptr;
+}
+
+const sem::uniformity::Info* Resolver::Uniformity(
+    const sem::uniformity::Info& info) {
+  return uniformity_infos_.Get(info);
 }
 
 ////////////////////////////////////////////////////////////////////////////////

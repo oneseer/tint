@@ -15,9 +15,13 @@
 #ifndef SRC_TINT_SEM_UNIFORMITY_H_
 #define SRC_TINT_SEM_UNIFORMITY_H_
 
-namespace tint::sem {
+#include <bitset>
 
-enum class Uniformity {
+#include "src/tint/sem/limits.h"
+
+namespace tint::sem::uniformity {
+
+enum class Level {
   kInvocation,  // No uniformity
   kQuad,        // Same as kSubgroup for some backends
   kSubgroup,    // Broadcast uniformity
@@ -25,6 +29,19 @@ enum class Uniformity {
   kConstant,    // Absolute uniformity
 };
 
-}  // namespace tint::sem
+/// Info describes control flow or value uniformity.
+struct Info {
+  /// Each i'th set bit indicates that function's i'th parameter influences the
+  /// uniformity of this node.
+  std::bitset<limits::kMaxParameters> parameters;
+
+  /// The maximum guaranteed uniformity of the node.
+  /// The actual uniformity can be calculated by taking the minimum of this
+  /// value and the uniformity of all function arguments that have a bit set
+  /// in #parameters.
+  Level level;
+};
+
+}  // namespace tint::sem::uniformity
 
 #endif  // SRC_TINT_SEM_UNIFORMITY_H_
