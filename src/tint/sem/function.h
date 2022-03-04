@@ -41,25 +41,6 @@ class FunctionParameter;
 
 namespace tint::sem {
 
-/// Holds information about the uniformity characteristics of a function.
-struct FunctionUniformity {
-  /// The minimum control-flow uniformity requirements for invoking the
-  /// function.
-  Uniformity call_requirement = Uniformity::kConstant;
-
-  /// The maximum guaranteed uniformity of the function's return value.
-  /// The actual uniformity can be calculated by taking the minimum of this
-  /// value and the uniformity of all arguments that are supplied to a parameter
-  /// with Parameter::AffectsReturnValueUniformity().
-  Uniformity return_value = Uniformity::kConstant;
-
-  /// The maximum guaranteed uniformity of the function's returned control flow.
-  /// The actual uniformity can be calculated by taking the minimum of this
-  /// value and the uniformity of all arguments that are supplied to a parameter
-  /// with Parameter::AffectsReturnControlFlowUniformity().
-  Uniformity return_control_flow = Uniformity::kConstant;
-};
-
 /// WorkgroupDimension describes the size of a single dimension of an entry
 /// point's workgroup size.
 struct WorkgroupDimension {
@@ -72,6 +53,18 @@ struct WorkgroupDimension {
 
 /// WorkgroupSize is a three-dimensional array of WorkgroupDimensions.
 using WorkgroupSize = std::array<WorkgroupDimension, 3>;
+
+/// Holds information about the uniformity information of a function.
+struct FunctionUniformity {
+  /// The minimum control-flow uniformity requirement for invoking the function.
+  uniformity::Level call_requirement = uniformity::Level::kConstant;
+
+  /// The uniformity information of the function's return value.
+  const uniformity::Info* return_value = nullptr;
+
+  /// The uniformity information of the function's returned control flow.
+  const uniformity::Info* return_control_flow = nullptr;
+};
 
 /// Function holds the semantic information for function nodes.
 class Function final : public Castable<Function, CallTarget> {
@@ -284,6 +277,12 @@ class Function final : public Castable<Function, CallTarget> {
   /// @return the behaviors of this function
   sem::Behaviors& Behaviors() { return behaviors_; }
 
+  /// @return the uniformity information of this function
+  const FunctionUniformity& Uniformity() const { return uniformity_; }
+
+  /// @return the uniformity information of this function
+  FunctionUniformity& Uniformity() { return uniformity_; }
+
  private:
   VariableBindings TransitivelyReferencedSamplerVariablesImpl(
       ast::SamplerKind kind) const;
@@ -303,6 +302,7 @@ class Function final : public Castable<Function, CallTarget> {
   std::vector<const Function*> ancestor_entry_points_;
   bool has_discard_ = false;
   sem::Behaviors behaviors_{sem::Behavior::kNext};
+  FunctionUniformity uniformity_;
 };
 
 /// FunctionParameter is a function parameter
@@ -332,42 +332,8 @@ class FunctionParameter final : public Castable<FunctionParameter, Parameter> {
   /// @param shadows the Type, Function or Variable that this variable shadows
   void SetShadows(const sem::Node* shadows) { shadows_ = shadows; }
 
-  /// @return the required value uniformity of an argument to this parameter.
-  Uniformity RequiredUniformity() const { return required_uniformity_; }
-
-  /// @param value the required value uniformity of an argument to this
-  /// parameter.
-  void SetRequiredUniformity(Uniformity value) { required_uniformity_ = value; }
-
-  /// @return true if this parameter influences the uniformity of the function's
-  /// return value.
-  bool AffectsReturnValueUniformity() const {
-    return affects_return_value_uniformity_;
-  }
-
-  /// @param value if true, then this parameter influences the uniformity of the
-  /// function's return value.
-  void SetAffectsReturnValueUniformity(bool value = true) {
-    affects_return_value_uniformity_ = value;
-  }
-
-  /// @return true if this parameter influences the uniformity of the function's
-  /// returned control flow.
-  bool AffectsReturnControlFlowUniformity() const {
-    return affects_return_control_flow_uniformity_;
-  }
-
-  /// @param value if true, then this parameter influences the uniformity of the
-  /// function's returned control flow.
-  void SetAffectsReturnControlFlowUniformity(bool value = true) {
-    affects_return_control_flow_uniformity_ = value;
-  }
-
  private:
   const sem::Node* shadows_ = nullptr;
-  Uniformity required_uniformity_ = Uniformity::kConstant;
-  bool affects_return_value_uniformity_ = false;
-  bool affects_return_control_flow_uniformity_ = false;
 };
 
 }  // namespace tint::sem
