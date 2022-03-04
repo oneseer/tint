@@ -93,6 +93,30 @@
       },
       "revId": "b781d7c4249b697852b5648a6cc91fd4a1cf5944",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e9894b9_6ed06843",
+        "filename": "src/tint/utils/unique_allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-04T21:09:47Z",
+      "side": 1,
+      "message": "Or rather the stack pointer is dereferenced when the lookup occurs, for the equality test. The stack object is only temporary though, not persisted.",
+      "parentUuid": "2c36de61_bd47fe9b",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "b781d7c4249b697852b5648a6cc91fd4a1cf5944",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
