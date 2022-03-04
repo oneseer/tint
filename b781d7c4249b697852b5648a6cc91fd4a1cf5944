@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "987ce329_8bac16fd",
+        "filename": "src/tint/utils/unique_allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-04T21:08:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a75837ee_913673d2",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 71
+      },
+      "revId": "b781d7c4249b697852b5648a6cc91fd4a1cf5944",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1ea578e_5fa893dd",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-04T19:48:03Z",
       "side": 1,
       "message": "So this allocates an object of type T on the stack solely for the purpose of getting its hash, and then discards it? And the \u0026key here could just be `nullptr`?\n\nNothing needs to change here, but I just want to make sure I understand what\u0027s going on because I had to re-read this a few times.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "b781d7c4249b697852b5648a6cc91fd4a1cf5944",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c36de61_bd47fe9b",
+        "filename": "src/tint/utils/unique_allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-04T21:08:51Z",
+      "side": 1,
+      "message": "Not quite. The stack pointer is used for the set lookup, but is not inserted.\nAdded more comments.",
+      "parentUuid": "e1ea578e_5fa893dd",
       "range": {
         "startLine": 39,
         "startChar": 0,
