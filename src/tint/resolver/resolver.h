@@ -431,6 +431,8 @@ class Resolver {
   /// Adds the given note message to the diagnostics
   void AddNote(const std::string& msg, const Source& source) const;
 
+  const sem::uniformity::Info* Uniformity(const sem::uniformity::Info& info);
+
   //////////////////////////////////////////////////////////////////////////////
   /// Constant value evaluation methods
   //////////////////////////////////////////////////////////////////////////////
@@ -532,6 +534,7 @@ class Resolver {
                      sem::CallTarget*,
                      TypeConstructorSig::Hasher>
       type_ctors_;
+  utils::UniqueAllocator<sem::uniformity::Info> uniformity_infos_;
 
   sem::Function* current_function_ = nullptr;
   sem::Statement* current_statement_ = nullptr;
