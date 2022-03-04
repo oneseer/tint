@@ -795,6 +795,7 @@ if(TINT_BUILD_TESTS)
     utils/scoped_assignment_test.cc
     utils/string_test.cc
     utils/transform_test.cc
+    utils/unique_allocator_test.cc
     utils/unique_vector_test.cc
     writer/append_vector_test.cc
     writer/float_to_string_test.cc
