@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d483b04_6a7436eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-03-07T17:06:21Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "b2cf89130aac694ba639f829accac40246b7794c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b42c9a1_24f2b8c9",
+        "filename": "src/tint/sem/matrix_type_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-03-07T17:06:21Z",
+      "side": 1,
+      "message": "nit: Slight preference to make the \"correct\" case based on an f32 component type.\nBut these tests are operating at a lower level than the resolver, so this is fine.",
+      "range": {
+        "startLine": 25,
+        "startChar": 49,
+        "endLine": 25,
+        "endChar": 52
+      },
+      "revId": "b2cf89130aac694ba639f829accac40246b7794c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
