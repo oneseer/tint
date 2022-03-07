@@ -39,6 +39,30 @@
       },
       "revId": "b2cf89130aac694ba639f829accac40246b7794c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0705590c_9fa27814",
+        "filename": "src/tint/sem/matrix_type_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-07T17:11:04Z",
+      "side": 1,
+      "message": "I could change the common type to F32, but there is one case where we are checking that a non-f32 type results in a different type / hash / equals, so I\u0027m not going to fully be able to do this.",
+      "parentUuid": "8b42c9a1_24f2b8c9",
+      "range": {
+        "startLine": 25,
+        "startChar": 49,
+        "endLine": 25,
+        "endChar": 52
+      },
+      "revId": "b2cf89130aac694ba639f829accac40246b7794c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
