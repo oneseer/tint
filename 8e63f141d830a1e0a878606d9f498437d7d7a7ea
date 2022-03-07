@@ -33,6 +33,24 @@
       "message": "nit:  I wonder if there is any savings by doing the element-type comparison last. That way you avoid recursing in the  common case.",
       "revId": "8e63f141d830a1e0a878606d9f498437d7d7a7ea",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78fbb91_2f6eced3",
+        "filename": "src/tint/sem/array.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-07T17:03:49Z",
+      "side": 1,
+      "message": "This is a raw pointer comparison. The Equality() check is shallow.",
+      "parentUuid": "98e331b1_7d6cce23",
+      "revId": "8e63f141d830a1e0a878606d9f498437d7d7a7ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
