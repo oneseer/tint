@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "8c79350c89fda3b778cd122c44af060fe78c509e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b438bf53_a4e16728",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2022-03-07T13:12:40Z",
+      "side": 1,
+      "message": "Good spot. Thanks!",
+      "revId": "8c79350c89fda3b778cd122c44af060fe78c509e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
