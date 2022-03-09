@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5406bf33_d467b7da",
+        "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-09T18:33:56Z",
+      "side": 1,
+      "message": "Agreed, will use ast::ExpressionList.",
+      "parentUuid": "3a964612_bbb3805e",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 22
+      },
+      "revId": "4e611b9f166dd5b35a2b28ddec227fa42e07259e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f90ec59_bb79e664",
         "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
         "patchSetId": 17
@@ -77,6 +101,30 @@
       "writtenOn": "2022-03-09T17:39:47Z",
       "side": 1,
       "message": "Do you really want this `std::move`? Doesn\u0027t it kill NRVO?",
+      "range": {
+        "startLine": 417,
+        "startChar": 11,
+        "endLine": 417,
+        "endChar": 31
+      },
+      "revId": "4e611b9f166dd5b35a2b28ddec227fa42e07259e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0377876a_a5654cb3",
+        "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-09T18:33:56Z",
+      "side": 1,
+      "message": "In this case, I do want to `std::move` it because `to_hoist` is a data member, not a local variable, so (N)RVO will not kick in. Without `std::move`, the compiler must generate a copy on return.",
+      "parentUuid": "4e6b2393_ebfe0e66",
       "range": {
         "startLine": 417,
         "startChar": 11,
