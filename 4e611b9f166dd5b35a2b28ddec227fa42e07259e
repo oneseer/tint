@@ -65,6 +65,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "962b6888_b64bf935",
+        "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-09T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5406bf33_d467b7da",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 22
+      },
+      "revId": "4e611b9f166dd5b35a2b28ddec227fa42e07259e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f90ec59_bb79e664",
@@ -78,6 +102,30 @@
       "writtenOn": "2022-03-09T17:39:47Z",
       "side": 1,
       "message": "More room for optimization if you drop the empty Default case.",
+      "range": {
+        "startLine": 411,
+        "startChar": 11,
+        "endLine": 414,
+        "endChar": 11
+      },
+      "revId": "4e611b9f166dd5b35a2b28ddec227fa42e07259e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0673cd1a_d0d87862",
+        "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-09T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f90ec59_bb79e664",
       "range": {
         "startLine": 411,
         "startChar": 11,
@@ -148,6 +196,30 @@
       "writtenOn": "2022-03-09T17:39:47Z",
       "side": 1,
       "message": "Could this be promoted up to a method?",
+      "range": {
+        "startLine": 586,
+        "startChar": 0,
+        "endLine": 597,
+        "endChar": 6
+      },
+      "revId": "4e611b9f166dd5b35a2b28ddec227fa42e07259e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c306527e_1aeb1a65",
+        "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-09T18:59:20Z",
+      "side": 1,
+      "message": "I did better. I hoisted a simpler function, `InsertBefore(const ast::StatementList\u0026 stmts, const ast::Statement* stmt)` and didn\u0027t bother passing in `new_stmt` just to return it. Note that this function was once more complex when I was doing InsertAfters, but it no longer needs to be. Thanks for pointing this out.",
+      "parentUuid": "062a8e14_4dcdda23",
       "range": {
         "startLine": 586,
         "startChar": 0,
