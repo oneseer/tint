@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93ba0971_2327755e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-09T14:52:07Z",
+      "side": 1,
+      "message": "Fix this. Reworked the transform entirely. The first pass simplifies the AST by converting side-effecting for-loops to loops and else-ifs to else {if}s so that the next pass can hoist these expressions.\n\nThe next transform, DecomposeSideEffects, is broken down into two steps:\n1. Similar to the former DecomposeSideEffects, now CollectHoistsState (not a transform) collects all the expressions that should be hoisted, rather than hoisting them right away. This excludes logical binary expressions, which are handled next.\n2. Similar to the former DecomposeForShortCircuitEval, now DecomposeState not only decomposes logical binary expressions to ensure short-circuit evaluation order, but when cloning expressions, it in-place hoists expressions if they\u0027re in the list from CollectHoistsState.\n\nUltimately, I\u0027ve combined the actual AST modifications into one place, while keeping the complex logic separate.",
+      "parentUuid": "5c4dade8_8f9e16c3",
+      "revId": "0676bd077b1e052e717098742b48d774b0e01999",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8acff4f_84340598",
         "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
         "patchSetId": 14
@@ -49,6 +67,24 @@
       "writtenOn": "2022-02-25T17:14:11Z",
       "side": 1,
       "message": "Nit: Unused import.",
+      "revId": "0676bd077b1e052e717098742b48d774b0e01999",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "355615ae_dd18d214",
+        "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-09T14:52:07Z",
+      "side": 1,
+      "message": "Missed this. Will fix soon enough.",
+      "parentUuid": "e8acff4f_84340598",
       "revId": "0676bd077b1e052e717098742b48d774b0e01999",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
