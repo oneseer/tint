@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f287ee69_4c736648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-09T17:39:47Z",
+      "side": 1,
+      "message": "Initial skim is looking good. Will try and work through the logic tomorrow. James is probably in a better state of mind for thinking though the edge cases.",
+      "revId": "4e611b9f166dd5b35a2b28ddec227fa42e07259e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a964612_bbb3805e",
+        "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-09T17:39:47Z",
+      "side": 1,
+      "message": "There\u0027s `ast::ExpressionList`. I\u0027m not sure you\u0027re gaining much by declaring this type given that the variable name conveys the same information. If anything you\u0027re just losing the clear information about what the container is.",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 22
+      },
+      "revId": "4e611b9f166dd5b35a2b28ddec227fa42e07259e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f90ec59_bb79e664",
+        "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-09T17:39:47Z",
+      "side": 1,
+      "message": "More room for optimization if you drop the empty Default case.",
+      "range": {
+        "startLine": 411,
+        "startChar": 11,
+        "endLine": 414,
+        "endChar": 11
+      },
+      "revId": "4e611b9f166dd5b35a2b28ddec227fa42e07259e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6b2393_ebfe0e66",
+        "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-09T17:39:47Z",
+      "side": 1,
+      "message": "Do you really want this `std::move`? Doesn\u0027t it kill NRVO?",
+      "range": {
+        "startLine": 417,
+        "startChar": 11,
+        "endLine": 417,
+        "endChar": 31
+      },
+      "revId": "4e611b9f166dd5b35a2b28ddec227fa42e07259e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "062a8e14_4dcdda23",
+        "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-09T17:39:47Z",
+      "side": 1,
+      "message": "Could this be promoted up to a method?",
+      "range": {
+        "startLine": 586,
+        "startChar": 0,
+        "endLine": 597,
+        "endChar": 6
+      },
+      "revId": "4e611b9f166dd5b35a2b28ddec227fa42e07259e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
