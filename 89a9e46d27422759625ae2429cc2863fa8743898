@@ -33,6 +33,24 @@
       "message": "If the LHS has side-effects, I think you need to make sure that you hoist the RHS first in cases where it hasn\u0027t already been hoisted. Consider this:\n```\nv[foo()] \u003d x;\n```\nSince x doesn\u0027t *cause* side-effects, it wasn\u0027t hoisted when you processed the RHS, but then you hoist `foo()` for the LHS and get this:\n```\nlet tmp \u003d foo();\nv[tmp] \u003d x;\n```\nand now you\u0027re evaluating `foo()` before `x`, which is wrong.",
       "revId": "89a9e46d27422759625ae2429cc2863fa8743898",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ae9688_b552509a",
+        "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-11T15:08:36Z",
+      "side": 1,
+      "message": "Turns out I had actually already addressed this in an earlier version of this code, but it broke with refactoring. PTAL.",
+      "parentUuid": "313849c1_813b2acd",
+      "revId": "89a9e46d27422759625ae2429cc2863fa8743898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
