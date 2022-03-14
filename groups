@@ -8,6 +8,7 @@ cria:project-tint-committers            	cria/project-tint-committers
 cria:project-tint-tryjobs-access        	cria/project-tint-tryjobs-access
 e8a7a6ec5578b7b3fb664b063b34b1278f7409e2	tint-scoped@luci-project-accounts.iam.gserviceaccount.com
 global:Change-Owner                     	Change Owner
+mdb:chrome-git-admins                   	mdb/chrome-git-admins
+mdb:copybara-git-readers                	mdb/copybara-git-readers
 mdb:kokoro                              	mdb/kokoro
 mdb:kokoro-dedicated                    	mdb/kokoro-dedicated
-mdb:copybara-git-readers                 	mdb/copybara-git-readers
