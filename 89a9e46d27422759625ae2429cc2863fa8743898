@@ -51,6 +51,24 @@
       "parentUuid": "313849c1_813b2acd",
       "revId": "89a9e46d27422759625ae2429cc2863fa8743898",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bec46db_58e703c1",
+        "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-14T14:39:44Z",
+      "side": 1,
+      "message": "LGTM!",
+      "parentUuid": "26ae9688_b552509a",
+      "revId": "89a9e46d27422759625ae2429cc2863fa8743898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
