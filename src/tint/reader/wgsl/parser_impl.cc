@@ -303,8 +303,9 @@ Token ParserImpl::next() {
 }
 
 Token ParserImpl::peek(size_t idx) {
-  while (token_queue_.size() < (idx + 1))
+  while (token_queue_.size() < (idx + 1)) {
     token_queue_.push_back(lexer_->next());
+  }
   return token_queue_[idx];
 }
 
@@ -3165,6 +3166,11 @@ bool ParserImpl::expect(std::string_view use, Token::Type tok) {
     return true;
   }
 
+  if (t.IsError()) {
+    next();  // Consume it.
+    return add_error(t.source(), t.to_str());
+  }
+
   std::stringstream err;
   err << "expected '" << Token::TypeToName(tok) << "'";
   if (!use.empty()) {
@@ -3219,6 +3225,10 @@ Expect<std::string> ParserImpl::expect_ident(std::string_view use) {
     }
 
     return {t.to_str(), t.source()};
+  }
+  if (t.IsError()) {
+    next();  // Consume it.
+    return add_error(t.source(), t.to_str());
   }
   synchronized_ = false;
   return add_error(t.source(), "expected identifier", use);
