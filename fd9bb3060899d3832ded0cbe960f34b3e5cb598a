@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8043a1a1_94a8242d",
+        "filename": "src/tint/transform/utils/hoist_to_decl_before.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-14T17:12:14Z",
+      "side": 1,
+      "message": "Yep, will do.",
+      "parentUuid": "c336f541_b62bf544",
+      "range": {
+        "startLine": 63,
+        "startChar": 59,
+        "endLine": 64,
+        "endChar": 78
+      },
+      "revId": "fd9bb3060899d3832ded0cbe960f34b3e5cb598a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21624386_3375174b",
         "filename": "src/tint/transform/utils/hoist_to_decl_before.cc",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-14T17:06:36Z",
       "side": 1,
       "message": "`Hoist`?",
+      "range": {
+        "startLine": 279,
+        "startChar": 7,
+        "endLine": 279,
+        "endChar": 10
+      },
+      "revId": "fd9bb3060899d3832ded0cbe960f34b3e5cb598a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31654edd_76af314b",
+        "filename": "src/tint/transform/utils/hoist_to_decl_before.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-14T17:12:14Z",
+      "side": 1,
+      "message": "I renamed this because this is a PIMPL class, and the function that calls this is `HoistToDeclBefore::Add` (see bottom of file). This adds without actually doing the hoist. You have to call `HoistToDeclBefore::Apply` to actually perform the hoisting.",
+      "parentUuid": "21624386_3375174b",
       "range": {
         "startLine": 279,
         "startChar": 7,
