@@ -183,6 +183,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c7867df_7e26f030",
+        "filename": "src/tint/transform/promote_side_effects_to_decl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-15T14:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0377876a_a5654cb3",
+      "range": {
+        "startLine": 417,
+        "startChar": 11,
+        "endLine": 417,
+        "endChar": 31
+      },
+      "revId": "4e611b9f166dd5b35a2b28ddec227fa42e07259e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "062a8e14_4dcdda23",
