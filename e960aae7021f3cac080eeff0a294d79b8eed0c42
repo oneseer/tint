@@ -22,6 +22,30 @@
       },
       "revId": "e960aae7021f3cac080eeff0a294d79b8eed0c42",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e08ac5_8bb91300",
+        "filename": "src/tint/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-16T20:39:23Z",
+      "side": 1,
+      "message": "I wondered this too. I\u0027ve changed it to only check the characters listed in the WGSL spec.",
+      "parentUuid": "61f4072e_1b81311d",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "e960aae7021f3cac080eeff0a294d79b8eed0c42",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
