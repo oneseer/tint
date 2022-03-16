@@ -34,12 +34,15 @@ enum class MemoryLayout { kUniformBuffer, kStorageBuffer };
 /// Base class for a type in the system
 class Type : public Castable<Type, Node> {
  public:
+  // Type of the hash code returned by Hash()
+  using HashCode = uint64_t;
+
   /// Move constructor
   Type(Type&&);
   ~Type() override;
 
   /// @returns a hash of the type.
-  virtual size_t Hash() const = 0;
+  virtual HashCode Hash() const = 0;
 
   /// @returns true if the this type is equal to the given type
   virtual bool Equals(const Type&) const = 0;
