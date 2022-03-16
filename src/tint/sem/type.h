@@ -39,7 +39,7 @@ class Type : public Castable<Type, Node> {
   ~Type() override;
 
   /// @returns a hash of the type.
-  virtual size_t Hash() const = 0;
+  virtual HashCode Hash() const = 0;
 
   /// @returns true if the this type is equal to the given type
   virtual bool Equals(const Type&) const = 0;
