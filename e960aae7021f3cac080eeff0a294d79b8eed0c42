@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f4072e_1b81311d",
+        "filename": "src/tint/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-16T20:28:04Z",
+      "side": 1,
+      "message": "Not sure if we should be using this:\n\n\u003e Checks if the given character is whitespace character `as classified by the currently installed C locale`\n\nLooks like this may not always match [the definition of `blankspace` in the WGSL spec](https://www.w3.org/TR/WGSL/#textual-structure).",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "e960aae7021f3cac080eeff0a294d79b8eed0c42",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
