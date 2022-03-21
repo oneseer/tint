@@ -644,6 +644,8 @@ sem::Function* Resolver::Function(const ast::Function* decl) {
   auto* func = builder_->create<sem::Function>(decl, return_type, parameters);
   builder_->Sem().Add(decl, func);
 
+  auto parent_function = current_function_;
+
   TINT_SCOPED_ASSIGNMENT(current_function_, func);
 
   if (!WorkgroupSize(decl)) {
@@ -702,6 +704,10 @@ sem::Function* Resolver::Function(const ast::Function* decl) {
     for (auto* f : func->TransitivelyCalledFunctions()) {
       const_cast<sem::Function*>(f)->AddAncestorEntryPoint(func);
     }
+  }
+
+  if (parent_function && func->MayDiscard()) {
+    parent_function->SetMayDiscard();
   }
 
   return func;
@@ -2630,6 +2636,7 @@ sem::Statement* Resolver::DiscardStatement(const ast::DiscardStatement* stmt) {
   return StatementScope(stmt, sem, [&] {
     sem->Behaviors() = sem::Behavior::kDiscard;
     current_function_->SetHasDiscard();
+    current_function_->SetMayDiscard();
 
     return ValidateDiscardStatement(sem);
   });

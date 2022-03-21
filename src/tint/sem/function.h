@@ -250,11 +250,15 @@ class Function final : public Castable<Function, CallTarget> {
   bool HasAncestorEntryPoint(Symbol sym) const;
 
   /// Sets that this function has a discard statement
+  //TODO: rename to HasDiscardStatement?
   void SetHasDiscard() { has_discard_ = true; }
 
   /// Returns true if this function has a discard statement
   /// @returns true if this function has a discard statement
   bool HasDiscard() const { return has_discard_; }
+
+  void SetMayDiscard() { may_discard_ = true; }
+  bool MayDiscard() const { return may_discard_; }
 
   /// @return the behaviors of this function
   const sem::Behaviors& Behaviors() const { return behaviors_; }
@@ -280,6 +284,7 @@ class Function final : public Castable<Function, CallTarget> {
   std::vector<const Call*> callsites_;
   std::vector<const Function*> ancestor_entry_points_;
   bool has_discard_ = false;
+  bool may_discard_ = false;
   sem::Behaviors behaviors_{sem::Behavior::kNext};
 };
 
