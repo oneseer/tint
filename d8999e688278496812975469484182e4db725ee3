@@ -16,6 +16,24 @@
       "message": "previous change is getting reverted due to an incorrect path, which will cause this to break if submitted, hold off until the previous patch is properly relanded",
       "revId": "d8999e688278496812975469484182e4db725ee3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2be97ad_f53123ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001246
+      },
+      "writtenOn": "2022-03-21T17:50:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09885313_02991cbf",
+      "revId": "d8999e688278496812975469484182e4db725ee3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
