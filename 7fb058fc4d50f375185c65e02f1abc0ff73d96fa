@@ -22,6 +22,30 @@
       },
       "revId": "7fb058fc4d50f375185c65e02f1abc0ff73d96fa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd14fd3f_997383b5",
+        "filename": "src/tint/resolver/type_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-22T12:42:20Z",
+      "side": 1,
+      "message": "Good spot. Pre-coffee code \u003d\u003d bad.",
+      "parentUuid": "11dcc704_e67c7afe",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 32
+      },
+      "revId": "7fb058fc4d50f375185c65e02f1abc0ff73d96fa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
