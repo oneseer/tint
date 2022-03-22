@@ -1,0 +1,18 @@
+#include <metal_stdlib>
+
+using namespace metal;
+constant float myconst [[function_constant(0)]];
+
+float x_100() {
+  return (myconst + myconst);
+}
+
+void main_1() {
+  return;
+}
+
+fragment void tint_symbol() {
+  main_1();
+  return;
+}
+

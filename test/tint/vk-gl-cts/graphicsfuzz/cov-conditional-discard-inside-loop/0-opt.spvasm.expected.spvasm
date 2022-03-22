@@ -1,0 +1,171 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 0
+; Bound: 93
+; Schema: 0
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %x_GLF_color_1_1
+               OpExecutionMode %main OriginUpperLeft
+               OpName %x_GLF_color_1_1 "x_GLF_color_1_1"
+               OpName %x_GLF_color "x_GLF_color"
+               OpName %buf0 "buf0"
+               OpMemberName %buf0 0 "x_GLF_uniform_int_values"
+               OpName %strided_arr "strided_arr"
+               OpMemberName %strided_arr 0 "el"
+               OpName %x_6 "x_6"
+               OpName %buf2 "buf2"
+               OpMemberName %buf2 0 "injectionSwitch"
+               OpName %x_9 "x_9"
+               OpName %buf1 "buf1"
+               OpMemberName %buf1 0 "x_GLF_uniform_float_values"
+               OpName %strided_arr_1 "strided_arr_1"
+               OpMemberName %strided_arr_1 0 "el"
+               OpName %x_11 "x_11"
+               OpName %main_1 "main_1"
+               OpName %a "a"
+               OpName %i "i"
+               OpName %main_out "main_out"
+               OpMemberName %main_out 0 "x_GLF_color_1"
+               OpName %main_inner "main_inner"
+               OpName %main "main"
+               OpDecorate %x_GLF_color_1_1 Location 0
+               OpDecorate %buf0 Block
+               OpMemberDecorate %buf0 0 Offset 0
+               OpMemberDecorate %strided_arr 0 Offset 0
+               OpDecorate %_arr_strided_arr_uint_3 ArrayStride 16
+               OpDecorate %x_6 NonWritable
+               OpDecorate %x_6 DescriptorSet 0
+               OpDecorate %x_6 Binding 0
+               OpDecorate %buf2 Block
+               OpMemberDecorate %buf2 0 Offset 0
+               OpDecorate %x_9 NonWritable
+               OpDecorate %x_9 DescriptorSet 0
+               OpDecorate %x_9 Binding 2
+               OpDecorate %buf1 Block
+               OpMemberDecorate %buf1 0 Offset 0
+               OpMemberDecorate %strided_arr_1 0 Offset 0
+               OpDecorate %_arr_strided_arr_1_uint_1 ArrayStride 16
+               OpDecorate %x_11 NonWritable
+               OpDecorate %x_11 DescriptorSet 0
+               OpDecorate %x_11 Binding 1
+               OpMemberDecorate %main_out 0 Offset 0
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+%_ptr_Output_v4float = OpTypePointer Output %v4float
+          %5 = OpConstantNull %v4float
+%x_GLF_color_1_1 = OpVariable %_ptr_Output_v4float Output %5
+%_ptr_Private_v4float = OpTypePointer Private %v4float
+%x_GLF_color = OpVariable %_ptr_Private_v4float Private %5
+        %int = OpTypeInt 32 1
+%strided_arr = OpTypeStruct %int
+       %uint = OpTypeInt 32 0
+     %uint_3 = OpConstant %uint 3
+%_arr_strided_arr_uint_3 = OpTypeArray %strided_arr %uint_3
+       %buf0 = OpTypeStruct %_arr_strided_arr_uint_3
+%_ptr_Uniform_buf0 = OpTypePointer Uniform %buf0
+        %x_6 = OpVariable %_ptr_Uniform_buf0 Uniform
+    %v2float = OpTypeVector %float 2
+       %buf2 = OpTypeStruct %v2float
+%_ptr_Uniform_buf2 = OpTypePointer Uniform %buf2
+        %x_9 = OpVariable %_ptr_Uniform_buf2 Uniform
+%strided_arr_1 = OpTypeStruct %float
+     %uint_1 = OpConstant %uint 1
+%_arr_strided_arr_1_uint_1 = OpTypeArray %strided_arr_1 %uint_1
+       %buf1 = OpTypeStruct %_arr_strided_arr_1_uint_1
+%_ptr_Uniform_buf1 = OpTypePointer Uniform %buf1
+       %x_11 = OpVariable %_ptr_Uniform_buf1 Uniform
+       %void = OpTypeVoid
+         %26 = OpTypeFunction %void
+%_ptr_Function_int = OpTypePointer Function %int
+         %32 = OpConstantNull %int
+      %int_1 = OpConstant %int 1
+     %uint_0 = OpConstant %uint 0
+      %int_0 = OpConstant %int 0
+%_ptr_Uniform_int = OpTypePointer Uniform %int
+      %int_2 = OpConstant %int 2
+       %bool = OpTypeBool
+      %int_3 = OpConstant %int 3
+%_ptr_Uniform_float = OpTypePointer Uniform %float
+   %main_out = OpTypeStruct %v4float
+         %82 = OpTypeFunction %main_out
+     %main_1 = OpFunction %void None %26
+         %29 = OpLabel
+          %a = OpVariable %_ptr_Function_int Function %32
+          %i = OpVariable %_ptr_Function_int Function %32
+               OpStore %a %int_1
+         %38 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_0 %uint_0
+         %39 = OpLoad %int %38
+         %40 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_1 %uint_0
+         %41 = OpLoad %int %40
+         %42 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_1 %uint_0
+         %43 = OpLoad %int %42
+         %44 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_0 %uint_0
+         %45 = OpLoad %int %44
+         %46 = OpConvertSToF %float %39
+         %47 = OpConvertSToF %float %41
+         %48 = OpConvertSToF %float %43
+         %49 = OpConvertSToF %float %45
+         %50 = OpCompositeConstruct %v4float %46 %47 %48 %49
+               OpStore %x_GLF_color %50
+         %51 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_1 %uint_0
+         %52 = OpLoad %int %51
+               OpStore %i %52
+               OpBranch %53
+         %53 = OpLabel
+               OpLoopMerge %54 %55 None
+               OpBranch %56
+         %56 = OpLabel
+         %57 = OpLoad %int %i
+         %59 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_2 %uint_0
+         %60 = OpLoad %int %59
+         %61 = OpSLessThan %bool %57 %60
+               OpSelectionMerge %63 None
+               OpBranchConditional %61 %64 %65
+         %64 = OpLabel
+               OpBranch %63
+         %65 = OpLabel
+               OpBranch %54
+         %63 = OpLabel
+         %66 = OpLoad %int %a
+         %67 = OpIAdd %int %66 %int_1
+               OpStore %a %67
+         %69 = OpSGreaterThan %bool %66 %int_3
+               OpSelectionMerge %70 None
+               OpBranchConditional %69 %71 %70
+         %71 = OpLabel
+               OpBranch %54
+         %70 = OpLabel
+         %73 = OpAccessChain %_ptr_Uniform_float %x_9 %uint_0 %uint_0
+         %74 = OpLoad %float %73
+         %75 = OpAccessChain %_ptr_Uniform_float %x_11 %uint_0 %int_0 %uint_0
+         %76 = OpLoad %float %75
+         %77 = OpFOrdGreaterThan %bool %74 %76
+               OpSelectionMerge %78 None
+               OpBranchConditional %77 %79 %78
+         %79 = OpLabel
+               OpKill
+         %78 = OpLabel
+               OpBranch %55
+         %55 = OpLabel
+         %80 = OpLoad %int %i
+         %81 = OpIAdd %int %80 %int_1
+               OpStore %i %81
+               OpBranch %53
+         %54 = OpLabel
+               OpReturn
+               OpFunctionEnd
+ %main_inner = OpFunction %main_out None %82
+         %85 = OpLabel
+         %86 = OpFunctionCall %void %main_1
+         %87 = OpLoad %v4float %x_GLF_color
+         %88 = OpCompositeConstruct %main_out %87
+               OpReturnValue %88
+               OpFunctionEnd
+       %main = OpFunction %void None %26
+         %90 = OpLabel
+         %91 = OpFunctionCall %main_out %main_inner
+         %92 = OpCompositeExtract %v4float %91 0
+               OpStore %x_GLF_color_1_1 %92
+               OpReturn
+               OpFunctionEnd

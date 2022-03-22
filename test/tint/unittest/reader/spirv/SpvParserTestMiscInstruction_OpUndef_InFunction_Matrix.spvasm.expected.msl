@@ -1,0 +1,13 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void main_1() {
+  float2x2 const x_11 = float2x2();
+  return;
+}
+
+fragment void tint_symbol() {
+  main_1();
+  return;
+}
+

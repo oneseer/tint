@@ -1,0 +1,39 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 0
+; Bound: 19
+; Schema: 0
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main"
+               OpExecutionMode %main OriginUpperLeft
+               OpName %main_1 "main_1"
+               OpName %strided_arr "strided_arr"
+               OpMemberName %strided_arr 0 "el"
+               OpName %x_200 "x_200"
+               OpName %main "main"
+               OpMemberDecorate %strided_arr 0 Offset 0
+               OpDecorate %_arr_strided_arr_uint_2 ArrayStride 16
+       %void = OpTypeVoid
+          %1 = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+%strided_arr = OpTypeStruct %uint
+     %uint_2 = OpConstant %uint 2
+%_arr_strided_arr_uint_2 = OpTypeArray %strided_arr %uint_2
+     %uint_1 = OpConstant %uint 1
+         %10 = OpConstantComposite %strided_arr %uint_1
+         %11 = OpConstantComposite %strided_arr %uint_2
+         %12 = OpConstantComposite %_arr_strided_arr_uint_2 %10 %11
+%_ptr_Function__arr_strided_arr_uint_2 = OpTypePointer Function %_arr_strided_arr_uint_2
+         %15 = OpConstantNull %_arr_strided_arr_uint_2
+     %main_1 = OpFunction %void None %1
+          %4 = OpLabel
+      %x_200 = OpVariable %_ptr_Function__arr_strided_arr_uint_2 Function %15
+               OpStore %x_200 %12
+               OpReturn
+               OpFunctionEnd
+       %main = OpFunction %void None %1
+         %17 = OpLabel
+         %18 = OpFunctionCall %void %main_1
+               OpReturn
+               OpFunctionEnd

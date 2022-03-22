@@ -1,0 +1,34 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 0
+; Bound: 14
+; Schema: 0
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 1 1 1
+               OpName %main_1 "main_1"
+               OpName %S_1 "S_1"
+               OpMemberName %S_1 0 "field0"
+               OpName %S_2 "S_2"
+               OpMemberName %S_2 0 "field0"
+               OpName %main "main"
+               OpMemberDecorate %S_1 0 Offset 0
+               OpMemberDecorate %S_2 0 Offset 0
+       %void = OpTypeVoid
+          %1 = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+        %S_1 = OpTypeStruct %uint
+    %uint_10 = OpConstant %uint 10
+          %8 = OpConstantComposite %S_1 %uint_10
+        %S_2 = OpTypeStruct %uint
+         %10 = OpConstantComposite %S_2 %uint_10
+     %main_1 = OpFunction %void None %1
+          %4 = OpLabel
+               OpReturn
+               OpFunctionEnd
+       %main = OpFunction %void None %1
+         %12 = OpLabel
+         %13 = OpFunctionCall %void %main_1
+               OpReturn
+               OpFunctionEnd

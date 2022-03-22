@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct tint_symbol_1 {
+  /* 0x0000 */ uint4 buffer_size[1];
+};
+
+struct S {
+  uint first;
+  uint rtarr[1];
+};
+
+void main_1(const constant tint_symbol_1* const tint_symbol_3) {
+  uint const x_1 = (((*(tint_symbol_3)).buffer_size[0u][0u] - 4u) / 4u);
+  return;
+}
+
+fragment void tint_symbol(const constant tint_symbol_1* tint_symbol_4 [[buffer(30)]]) {
+  main_1(tint_symbol_4);
+  return;
+}
+

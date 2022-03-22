@@ -1,0 +1,54 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct buf0 {
+  /* 0x0000 */ float two;
+};
+
+float func_vf2_(thread float2* const v, const constant buf0* const tint_symbol_3) {
+  float const x_42 = (*(tint_symbol_3)).two;
+  (*(v))[0] = x_42;
+  float const x_45 = (*(v))[1];
+  if ((x_45 < 1.0f)) {
+    return 1.0f;
+  }
+  return 5.0f;
+}
+
+void main_1(const constant buf0* const tint_symbol_4, thread float4* const tint_symbol_5) {
+  float f = 0.0f;
+  float2 param = 0.0f;
+  param = float2(1.0f, 1.0f);
+  float const x_34 = func_vf2_(&(param), tint_symbol_4);
+  f = x_34;
+  float const x_35 = f;
+  if ((x_35 == 5.0f)) {
+    *(tint_symbol_5) = float4(1.0f, 0.0f, 0.0f, 1.0f);
+  } else {
+    *(tint_symbol_5) = float4(0.0f, 0.0f, 0.0f, 0.0f);
+  }
+  return;
+}
+
+struct main_out {
+  float4 x_GLF_color_1;
+};
+
+struct tint_symbol_1 {
+  float4 x_GLF_color_1 [[color(0)]];
+};
+
+main_out tint_symbol_inner(const constant buf0* const tint_symbol_6, thread float4* const tint_symbol_7) {
+  main_1(tint_symbol_6, tint_symbol_7);
+  main_out const tint_symbol_2 = {.x_GLF_color_1=*(tint_symbol_7)};
+  return tint_symbol_2;
+}
+
+fragment tint_symbol_1 tint_symbol(const constant buf0* tint_symbol_8 [[buffer(0)]]) {
+  thread float4 tint_symbol_9 = 0.0f;
+  main_out const inner_result = tint_symbol_inner(tint_symbol_8, &(tint_symbol_9));
+  tint_symbol_1 wrapper_result = {};
+  wrapper_result.x_GLF_color_1 = inner_result.x_GLF_color_1;
+  return wrapper_result;
+}
+

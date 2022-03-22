@@ -1,0 +1,118 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct buf0 {
+  /* 0x0000 */ float2 injectionSwitch;
+};
+
+float func_(thread float4* const tint_symbol_3, const constant buf0* const tint_symbol_4) {
+  bool alwaysFalse = false;
+  float4 value = 0.0f;
+  float2 a = 0.0f;
+  int i = 0;
+  bool x_121 = false;
+  bool x_122_phi = false;
+  float const x_71 = (*(tint_symbol_3))[0];
+  alwaysFalse = (x_71 < -1.0f);
+  bool const x_73 = alwaysFalse;
+  if (x_73) {
+    float2 const x_76 = a;
+    float4 const x_77 = value;
+    value = float4(x_76[0], x_76[1], x_77[2], x_77[3]);
+  }
+  bool const x_79 = alwaysFalse;
+  if (!(x_79)) {
+    float2 const x_84 = (*(tint_symbol_4)).injectionSwitch;
+    float4 const x_85 = value;
+    value = float4(x_84[0], x_84[1], x_85[2], x_85[3]);
+  }
+  float4 const x_87 = *(tint_symbol_3);
+  float4 const x_89 = value;
+  float4 const x_93 = value;
+  float2 const x_95 = (((float2(x_87[0], x_87[1]) * float2(x_89[0], x_89[1])) * float2(2.0f, 2.0f)) + float2(x_93[0], x_93[1]));
+  float4 const x_96 = value;
+  value = float4(x_96[0], x_96[1], x_95[0], x_95[1]);
+  i = 0;
+  while (true) {
+    int const x_102 = i;
+    float const x_104 = (*(tint_symbol_4)).injectionSwitch[1];
+    if ((x_102 < as_type<int>((as_type<uint>(int(x_104)) + as_type<uint>(1))))) {
+    } else {
+      break;
+    }
+    int const x_109 = i;
+    value[0] = float(x_109);
+    {
+      int const x_112 = i;
+      i = as_type<int>((as_type<uint>(x_112) + as_type<uint>(1)));
+    }
+  }
+  float const x_115 = value[0];
+  bool const x_116 = (x_115 == 1.0f);
+  x_122_phi = x_116;
+  if (x_116) {
+    float const x_120 = value[1];
+    x_121 = (x_120 == 1.0f);
+    x_122_phi = x_121;
+  }
+  bool const x_122 = x_122_phi;
+  if (x_122) {
+    return 1.0f;
+  } else {
+    return 0.0f;
+  }
+}
+
+void main_1(const constant buf0* const tint_symbol_5, thread float4* const tint_symbol_6, thread float4* const tint_symbol_7) {
+  int count = 0;
+  int i_1 = 0;
+  count = 0;
+  i_1 = 0;
+  while (true) {
+    int const x_51 = i_1;
+    float const x_53 = (*(tint_symbol_5)).injectionSwitch[1];
+    if ((x_51 < as_type<int>((as_type<uint>(int(x_53)) + as_type<uint>(1))))) {
+    } else {
+      break;
+    }
+    float const x_58 = func_(tint_symbol_6, tint_symbol_5);
+    int const x_60 = count;
+    count = as_type<int>((as_type<uint>(x_60) + as_type<uint>(int(x_58))));
+    {
+      int const x_62 = i_1;
+      i_1 = as_type<int>((as_type<uint>(x_62) + as_type<uint>(1)));
+    }
+  }
+  int const x_64 = count;
+  if ((x_64 == 2)) {
+    *(tint_symbol_7) = float4(1.0f, 0.0f, 0.0f, 1.0f);
+  } else {
+    *(tint_symbol_7) = float4(0.0f, 0.0f, 0.0f, 1.0f);
+  }
+  return;
+}
+
+struct main_out {
+  float4 x_GLF_color_1;
+};
+
+struct tint_symbol_1 {
+  float4 x_GLF_color_1 [[color(0)]];
+};
+
+main_out tint_symbol_inner(float4 gl_FragCoord_param, thread float4* const tint_symbol_8, const constant buf0* const tint_symbol_9, thread float4* const tint_symbol_10) {
+  *(tint_symbol_8) = gl_FragCoord_param;
+  main_1(tint_symbol_9, tint_symbol_8, tint_symbol_10);
+  main_out const tint_symbol_2 = {.x_GLF_color_1=*(tint_symbol_10)};
+  return tint_symbol_2;
+}
+
+fragment tint_symbol_1 tint_symbol(const constant buf0* tint_symbol_12 [[buffer(0)]], float4 gl_FragCoord_param [[position]]) {
+  thread float4 tint_symbol_11 = 0.0f;
+  thread float4 tint_symbol_13 = 0.0f;
+  main_out const inner_result = tint_symbol_inner(gl_FragCoord_param, &(tint_symbol_11), tint_symbol_12, &(tint_symbol_13));
+  tint_symbol_1 wrapper_result = {};
+  wrapper_result.x_GLF_color_1 = inner_result.x_GLF_color_1;
+  return wrapper_result;
+}
+

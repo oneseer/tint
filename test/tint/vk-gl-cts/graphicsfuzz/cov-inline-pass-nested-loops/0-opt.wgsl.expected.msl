@@ -1,0 +1,88 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct buf0 {
+  /* 0x0000 */ int zero;
+};
+
+float4 returnRed_(const constant buf0* const tint_symbol_3) {
+  bool x_33 = false;
+  float4 x_34 = 0.0f;
+  float4 x_48 = 0.0f;
+  bool x_36_phi = false;
+  float4 x_51_phi = 0.0f;
+  x_36_phi = false;
+  while (true) {
+    float4 x_48_phi = 0.0f;
+    bool x_49_phi = false;
+    bool const x_36 = x_36_phi;
+    while (true) {
+      int const x_44 = (*(tint_symbol_3)).zero;
+      if ((x_44 == 1)) {
+        x_33 = true;
+        x_34 = float4(1.0f, 0.0f, 0.0f, 1.0f);
+        x_48_phi = float4(1.0f, 0.0f, 0.0f, 1.0f);
+        x_49_phi = true;
+        break;
+      }
+      {
+        x_48_phi = float4();
+        x_49_phi = false;
+        if (false) {
+        } else {
+          break;
+        }
+      }
+    }
+    x_48 = x_48_phi;
+    bool const x_49 = x_49_phi;
+    x_51_phi = x_48;
+    if (x_49) {
+      break;
+    }
+    x_33 = true;
+    x_34 = float4(1.0f, 0.0f, 0.0f, 1.0f);
+    x_51_phi = float4(1.0f, 0.0f, 0.0f, 1.0f);
+    break;
+    {
+      x_36_phi = false;
+    }
+  }
+  float4 const x_51 = x_51_phi;
+  return x_51;
+}
+
+void main_1(const constant buf0* const tint_symbol_4, thread float4* const tint_symbol_5) {
+  while (true) {
+    float4 const x_30 = returnRed_(tint_symbol_4);
+    *(tint_symbol_5) = x_30;
+    if (false) {
+    } else {
+      break;
+    }
+  }
+  return;
+}
+
+struct main_out {
+  float4 x_GLF_color_1;
+};
+
+struct tint_symbol_1 {
+  float4 x_GLF_color_1 [[color(0)]];
+};
+
+main_out tint_symbol_inner(const constant buf0* const tint_symbol_6, thread float4* const tint_symbol_7) {
+  main_1(tint_symbol_6, tint_symbol_7);
+  main_out const tint_symbol_2 = {.x_GLF_color_1=*(tint_symbol_7)};
+  return tint_symbol_2;
+}
+
+fragment tint_symbol_1 tint_symbol(const constant buf0* tint_symbol_8 [[buffer(0)]]) {
+  thread float4 tint_symbol_9 = 0.0f;
+  main_out const inner_result = tint_symbol_inner(tint_symbol_8, &(tint_symbol_9));
+  tint_symbol_1 wrapper_result = {};
+  wrapper_result.x_GLF_color_1 = inner_result.x_GLF_color_1;
+  return wrapper_result;
+}
+

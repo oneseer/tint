@@ -1,0 +1,72 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct buf0 {
+  /* 0x0000 */ float2 injectionSwitch;
+};
+
+float fx_(thread float4* const tint_symbol_3, const constant buf0* const tint_symbol_4, thread float4* const tint_symbol_5) {
+  float const x_50 = (*(tint_symbol_3))[1];
+  if ((x_50 >= 0.0f)) {
+    float const x_55 = (*(tint_symbol_4)).injectionSwitch[1];
+    return x_55;
+  }
+  while (true) {
+    if (true) {
+    } else {
+      break;
+    }
+    *(tint_symbol_5) = float4(1.0f, 1.0f, 1.0f, 1.0f);
+  }
+  return 0.0f;
+}
+
+void main_1(thread float4* const tint_symbol_6, const constant buf0* const tint_symbol_7, thread float4* const tint_symbol_8) {
+  float x2 = 0.0f;
+  float B = 0.0f;
+  float k0 = 0.0f;
+  x2 = 1.0f;
+  B = 1.0f;
+  float const x_34 = fx_(tint_symbol_6, tint_symbol_7, tint_symbol_8);
+  *(tint_symbol_8) = float4(x_34, 0.0f, 0.0f, 1.0f);
+  while (true) {
+    float const x_40 = x2;
+    if ((x_40 > 2.0f)) {
+    } else {
+      break;
+    }
+    float const x_43 = fx_(tint_symbol_6, tint_symbol_7, tint_symbol_8);
+    float const x_44 = fx_(tint_symbol_6, tint_symbol_7, tint_symbol_8);
+    k0 = (x_43 - x_44);
+    float const x_46 = k0;
+    B = x_46;
+    float const x_47 = B;
+    x2 = x_47;
+  }
+  return;
+}
+
+struct main_out {
+  float4 x_GLF_color_1;
+};
+
+struct tint_symbol_1 {
+  float4 x_GLF_color_1 [[color(0)]];
+};
+
+main_out tint_symbol_inner(float4 gl_FragCoord_param, thread float4* const tint_symbol_9, const constant buf0* const tint_symbol_10, thread float4* const tint_symbol_11) {
+  *(tint_symbol_9) = gl_FragCoord_param;
+  main_1(tint_symbol_9, tint_symbol_10, tint_symbol_11);
+  main_out const tint_symbol_2 = {.x_GLF_color_1=*(tint_symbol_11)};
+  return tint_symbol_2;
+}
+
+fragment tint_symbol_1 tint_symbol(const constant buf0* tint_symbol_13 [[buffer(0)]], float4 gl_FragCoord_param [[position]]) {
+  thread float4 tint_symbol_12 = 0.0f;
+  thread float4 tint_symbol_14 = 0.0f;
+  main_out const inner_result = tint_symbol_inner(gl_FragCoord_param, &(tint_symbol_12), tint_symbol_13, &(tint_symbol_14));
+  tint_symbol_1 wrapper_result = {};
+  wrapper_result.x_GLF_color_1 = inner_result.x_GLF_color_1;
+  return wrapper_result;
+}
+

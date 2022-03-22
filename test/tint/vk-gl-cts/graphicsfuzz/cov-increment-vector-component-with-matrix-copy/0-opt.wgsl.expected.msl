@@ -1,0 +1,90 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct strided_arr {
+  /* 0x0000 */ int el;
+  /* 0x0004 */ int8_t tint_pad[12];
+};
+
+struct tint_array_wrapper {
+  /* 0x0000 */ strided_arr arr[2];
+};
+
+struct buf0 {
+  /* 0x0000 */ tint_array_wrapper x_GLF_uniform_int_values;
+};
+
+struct strided_arr_1 {
+  /* 0x0000 */ float el;
+  /* 0x0004 */ int8_t tint_pad_1[12];
+};
+
+struct tint_array_wrapper_1 {
+  /* 0x0000 */ strided_arr_1 arr[4];
+};
+
+struct buf1 {
+  /* 0x0000 */ tint_array_wrapper_1 x_GLF_uniform_float_values;
+};
+
+void main_1(const constant buf0* const tint_symbol_3, const constant buf1* const tint_symbol_4, thread float4* const tint_symbol_5) {
+  int a = 0;
+  float4 v = 0.0f;
+  float3x4 m = float3x4(0.0f);
+  float4x4 indexable = float4x4(0.0f);
+  int const x_44 = (*(tint_symbol_3)).x_GLF_uniform_int_values.arr[0].el;
+  a = x_44;
+  float const x_46 = (*(tint_symbol_4)).x_GLF_uniform_float_values.arr[2].el;
+  v = float4(x_46, x_46, x_46, x_46);
+  float const x_49 = (*(tint_symbol_4)).x_GLF_uniform_float_values.arr[3].el;
+  m = float3x4(float4(x_49, 0.0f, 0.0f, 0.0f), float4(0.0f, x_49, 0.0f, 0.0f), float4(0.0f, 0.0f, x_49, 0.0f));
+  int const x_54 = a;
+  int const x_55 = a;
+  float const x_57 = (*(tint_symbol_4)).x_GLF_uniform_float_values.arr[0].el;
+  m[x_54][x_55] = x_57;
+  int const x_59 = a;
+  float3x4 const x_60 = m;
+  int const x_78 = a;
+  int const x_79 = a;
+  indexable = float4x4(float4(x_60[0u][0], x_60[0u][1], x_60[0u][2], x_60[0u][3]), float4(x_60[1u][0], x_60[1u][1], x_60[1u][2], x_60[1u][3]), float4(x_60[2u][0], x_60[2u][1], x_60[2u][2], x_60[2u][3]), float4(0.0f, 0.0f, 0.0f, 1.0f));
+  float const x_81 = indexable[x_78][x_79];
+  float const x_83 = v[x_59];
+  v[x_59] = (x_83 + x_81);
+  float const x_87 = v[1];
+  float const x_89 = (*(tint_symbol_4)).x_GLF_uniform_float_values.arr[1].el;
+  if ((x_87 == x_89)) {
+    int const x_95 = (*(tint_symbol_3)).x_GLF_uniform_int_values.arr[0].el;
+    int const x_98 = (*(tint_symbol_3)).x_GLF_uniform_int_values.arr[1].el;
+    int const x_101 = (*(tint_symbol_3)).x_GLF_uniform_int_values.arr[1].el;
+    int const x_104 = (*(tint_symbol_3)).x_GLF_uniform_int_values.arr[0].el;
+    *(tint_symbol_5) = float4(float(x_95), float(x_98), float(x_101), float(x_104));
+  } else {
+    int const x_108 = (*(tint_symbol_3)).x_GLF_uniform_int_values.arr[1].el;
+    float const x_109 = float(x_108);
+    *(tint_symbol_5) = float4(x_109, x_109, x_109, x_109);
+  }
+  return;
+}
+
+struct main_out {
+  float4 x_GLF_color_1;
+};
+
+struct tint_symbol_1 {
+  float4 x_GLF_color_1 [[color(0)]];
+};
+
+main_out tint_symbol_inner(const constant buf0* const tint_symbol_6, const constant buf1* const tint_symbol_7, thread float4* const tint_symbol_8) {
+  main_1(tint_symbol_6, tint_symbol_7, tint_symbol_8);
+  main_out const tint_symbol_2 = {.x_GLF_color_1=*(tint_symbol_8)};
+  return tint_symbol_2;
+}
+
+fragment tint_symbol_1 tint_symbol(const constant buf0* tint_symbol_9 [[buffer(0)]], const constant buf1* tint_symbol_10 [[buffer(1)]]) {
+  thread float4 tint_symbol_11 = 0.0f;
+  main_out const inner_result = tint_symbol_inner(tint_symbol_9, tint_symbol_10, &(tint_symbol_11));
+  tint_symbol_1 wrapper_result = {};
+  wrapper_result.x_GLF_color_1 = inner_result.x_GLF_color_1;
+  return wrapper_result;
+}
+

@@ -1,0 +1,103 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct theSSBO {
+  /* 0x0000 */ int out_data;
+};
+
+struct buf1 {
+  /* 0x0000 */ float2 injectionSwitch;
+};
+
+void main_1(device theSSBO* const tint_symbol_1, const constant buf1* const tint_symbol_2) {
+  int i = 0;
+  float GLF_live3s = 0.0f;
+  int i_1 = 0;
+  int z = 0;
+  (*(tint_symbol_1)).out_data = 42;
+  float const x_37 = (*(tint_symbol_2)).injectionSwitch[0];
+  float const x_39 = (*(tint_symbol_2)).injectionSwitch[1];
+  if ((x_37 > x_39)) {
+    threadgroup_barrier(mem_flags::mem_threadgroup);
+  }
+  float const x_44 = (*(tint_symbol_2)).injectionSwitch[0];
+  float const x_46 = (*(tint_symbol_2)).injectionSwitch[1];
+  if ((x_44 > x_46)) {
+    threadgroup_barrier(mem_flags::mem_threadgroup);
+  }
+  float const x_51 = (*(tint_symbol_2)).injectionSwitch[1];
+  i = int(x_51);
+  while (true) {
+    int const x_57 = i;
+    if ((x_57 > 0)) {
+    } else {
+      break;
+    }
+    threadgroup_barrier(mem_flags::mem_threadgroup);
+    {
+      int const x_60 = i;
+      i = as_type<int>((as_type<uint>(x_60) - as_type<uint>(1)));
+    }
+  }
+  GLF_live3s = 0.0f;
+  while (true) {
+    i_1 = 1;
+    while (true) {
+      int const x_70 = i_1;
+      if ((x_70 < 2)) {
+      } else {
+        break;
+      }
+      float const x_74 = (*(tint_symbol_2)).injectionSwitch[0];
+      if ((x_74 > 1.0f)) {
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+      }
+      float const x_79 = (*(tint_symbol_2)).injectionSwitch[0];
+      float const x_81 = (*(tint_symbol_2)).injectionSwitch[1];
+      if ((x_79 > x_81)) {
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+      }
+      float const x_86 = (*(tint_symbol_2)).injectionSwitch[1];
+      z = int(x_86);
+      while (true) {
+        int const x_92 = z;
+        if ((x_92 > 0)) {
+        } else {
+          break;
+        }
+        float const x_95 = GLF_live3s;
+        GLF_live3s = (x_95 + 1.0f);
+        {
+          int const x_97 = z;
+          z = as_type<int>((as_type<uint>(x_97) - as_type<uint>(1)));
+        }
+      }
+      int const x_99 = i_1;
+      if ((x_99 >= 1)) {
+        float const x_104 = (*(tint_symbol_2)).injectionSwitch[0];
+        if ((x_104 > 1.0f)) {
+          threadgroup_barrier(mem_flags::mem_threadgroup);
+        }
+      }
+      {
+        int const x_108 = i_1;
+        i_1 = as_type<int>((as_type<uint>(x_108) + as_type<uint>(1)));
+      }
+    }
+    {
+      float const x_111 = (*(tint_symbol_2)).injectionSwitch[0];
+      float const x_113 = (*(tint_symbol_2)).injectionSwitch[1];
+      if ((x_111 > x_113)) {
+      } else {
+        break;
+      }
+    }
+  }
+  return;
+}
+
+kernel void tint_symbol(device theSSBO* tint_symbol_3 [[buffer(1)]], const constant buf1* tint_symbol_4 [[buffer(0)]]) {
+  main_1(tint_symbol_3, tint_symbol_4);
+  return;
+}
+

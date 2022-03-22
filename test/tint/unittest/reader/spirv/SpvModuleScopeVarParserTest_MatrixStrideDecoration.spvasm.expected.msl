@@ -1,0 +1,24 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct strided_arr {
+  float2 el;
+};
+
+struct tint_array_wrapper {
+  strided_arr arr[3];
+};
+
+struct S {
+  tint_array_wrapper field0;
+};
+
+void main_1() {
+  return;
+}
+
+fragment void tint_symbol() {
+  main_1();
+  return;
+}
+

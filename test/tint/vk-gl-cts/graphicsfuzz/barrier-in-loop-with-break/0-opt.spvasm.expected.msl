@@ -1,0 +1,62 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct doesNotMatter {
+  /* 0x0000 */ int global_seed;
+  /* 0x0004 */ int data[1];
+};
+
+struct buf1 {
+  /* 0x0000 */ float2 injectionSwitch;
+};
+
+void main_1(thread uint3* const tint_symbol_1, device doesNotMatter* const tint_symbol_2, const constant buf1* const tint_symbol_3) {
+  int lid = 0;
+  int val = 0;
+  int i = 0;
+  uint const x_40 = (*(tint_symbol_1))[0];
+  lid = as_type<int>(x_40);
+  int const x_43 = (*(tint_symbol_2)).global_seed;
+  val = x_43;
+  i = 0;
+  while (true) {
+    int const x_48 = i;
+    if ((x_48 < 2)) {
+    } else {
+      break;
+    }
+    int const x_51 = lid;
+    if ((x_51 > 0)) {
+      int const x_55 = lid;
+      int const x_58 = (*(tint_symbol_2)).data[as_type<int>((as_type<uint>(x_55) - as_type<uint>(1)))];
+      int const x_59 = val;
+      val = as_type<int>((as_type<uint>(x_59) + as_type<uint>(x_58)));
+      float const x_62 = (*(tint_symbol_3)).injectionSwitch[0];
+      if ((x_62 > 100.0f)) {
+        break;
+      }
+    }
+    threadgroup_barrier(mem_flags::mem_threadgroup);
+    {
+      int const x_66 = i;
+      i = as_type<int>((as_type<uint>(x_66) + as_type<uint>(1)));
+    }
+  }
+  int const x_68 = lid;
+  if ((x_68 == 0)) {
+    (*(tint_symbol_2)).data[0] = 42;
+  }
+  return;
+}
+
+void tint_symbol_inner(uint3 gl_LocalInvocationID_param, thread uint3* const tint_symbol_4, device doesNotMatter* const tint_symbol_5, const constant buf1* const tint_symbol_6) {
+  *(tint_symbol_4) = gl_LocalInvocationID_param;
+  main_1(tint_symbol_4, tint_symbol_5, tint_symbol_6);
+}
+
+kernel void tint_symbol(device doesNotMatter* tint_symbol_8 [[buffer(1)]], const constant buf1* tint_symbol_9 [[buffer(0)]], uint3 gl_LocalInvocationID_param [[thread_position_in_threadgroup]]) {
+  thread uint3 tint_symbol_7 = 0u;
+  tint_symbol_inner(gl_LocalInvocationID_param, &(tint_symbol_7), tint_symbol_8, tint_symbol_9);
+  return;
+}
+

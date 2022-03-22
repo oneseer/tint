@@ -1,0 +1,15 @@
+void main_1() {
+  const uint2 x_1 = uint2(3u, 4u);
+  const uint x_2 = 3u;
+  const int x_3 = 1;
+  uint2 x_10_1 = x_1;
+  x_10_1[x_3] = x_2;
+  const uint2 x_10 = x_10_1;
+  return;
+}
+
+[numthreads(1, 1, 1)]
+void main() {
+  main_1();
+  return;
+}

@@ -1,0 +1,188 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 0
+; Bound: 123
+; Schema: 0
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %x_GLF_color_1_1
+               OpExecutionMode %main OriginUpperLeft
+               OpName %x_GLF_color_1_1 "x_GLF_color_1_1"
+               OpName %buf0 "buf0"
+               OpMemberName %buf0 0 "x_GLF_uniform_int_values"
+               OpName %strided_arr "strided_arr"
+               OpMemberName %strided_arr 0 "el"
+               OpName %x_6 "x_6"
+               OpName %buf1 "buf1"
+               OpMemberName %buf1 0 "x_GLF_uniform_float_values"
+               OpName %strided_arr_1 "strided_arr_1"
+               OpMemberName %strided_arr_1 0 "el"
+               OpName %x_9 "x_9"
+               OpName %x_GLF_color "x_GLF_color"
+               OpName %main_1 "main_1"
+               OpName %m "m"
+               OpName %a "a"
+               OpName %arr "arr"
+               OpName %v "v"
+               OpName %main_out "main_out"
+               OpMemberName %main_out 0 "x_GLF_color_1"
+               OpName %main_inner "main_inner"
+               OpName %main "main"
+               OpDecorate %x_GLF_color_1_1 Location 0
+               OpDecorate %buf0 Block
+               OpMemberDecorate %buf0 0 Offset 0
+               OpMemberDecorate %strided_arr 0 Offset 0
+               OpDecorate %_arr_strided_arr_uint_4 ArrayStride 16
+               OpDecorate %x_6 NonWritable
+               OpDecorate %x_6 DescriptorSet 0
+               OpDecorate %x_6 Binding 0
+               OpDecorate %buf1 Block
+               OpMemberDecorate %buf1 0 Offset 0
+               OpMemberDecorate %strided_arr_1 0 Offset 0
+               OpDecorate %_arr_strided_arr_1_uint_2 ArrayStride 16
+               OpDecorate %x_9 NonWritable
+               OpDecorate %x_9 DescriptorSet 0
+               OpDecorate %x_9 Binding 1
+               OpDecorate %_arr_v3float_uint_2 ArrayStride 16
+               OpMemberDecorate %main_out 0 Offset 0
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+%_ptr_Output_v4float = OpTypePointer Output %v4float
+          %5 = OpConstantNull %v4float
+%x_GLF_color_1_1 = OpVariable %_ptr_Output_v4float Output %5
+        %int = OpTypeInt 32 1
+%strided_arr = OpTypeStruct %int
+       %uint = OpTypeInt 32 0
+     %uint_4 = OpConstant %uint 4
+%_arr_strided_arr_uint_4 = OpTypeArray %strided_arr %uint_4
+       %buf0 = OpTypeStruct %_arr_strided_arr_uint_4
+%_ptr_Uniform_buf0 = OpTypePointer Uniform %buf0
+        %x_6 = OpVariable %_ptr_Uniform_buf0 Uniform
+%strided_arr_1 = OpTypeStruct %float
+     %uint_2 = OpConstant %uint 2
+%_arr_strided_arr_1_uint_2 = OpTypeArray %strided_arr_1 %uint_2
+       %buf1 = OpTypeStruct %_arr_strided_arr_1_uint_2
+%_ptr_Uniform_buf1 = OpTypePointer Uniform %buf1
+        %x_9 = OpVariable %_ptr_Uniform_buf1 Uniform
+%_ptr_Private_v4float = OpTypePointer Private %v4float
+%x_GLF_color = OpVariable %_ptr_Private_v4float Private %5
+       %void = OpTypeVoid
+         %22 = OpTypeFunction %void
+    %v3float = OpTypeVector %float 3
+%mat3v3float = OpTypeMatrix %v3float 3
+%_ptr_Function_mat3v3float = OpTypePointer Function %mat3v3float
+         %30 = OpConstantNull %mat3v3float
+%_ptr_Function_int = OpTypePointer Function %int
+         %33 = OpConstantNull %int
+%_arr_v3float_uint_2 = OpTypeArray %v3float %uint_2
+%_ptr_Function__arr_v3float_uint_2 = OpTypePointer Function %_arr_v3float_uint_2
+         %37 = OpConstantNull %_arr_v3float_uint_2
+%_ptr_Function_v3float = OpTypePointer Function %v3float
+         %40 = OpConstantNull %v3float
+     %uint_0 = OpConstant %uint 0
+      %int_0 = OpConstant %int 0
+%_ptr_Uniform_int = OpTypePointer Uniform %int
+    %float_0 = OpConstant %float 0
+%_ptr_Uniform_float = OpTypePointer Uniform %float
+%_ptr_Function_float = OpTypePointer Function %float
+      %int_1 = OpConstant %int 1
+      %int_2 = OpConstant %int 2
+       %bool = OpTypeBool
+     %v3bool = OpTypeVector %bool 3
+      %int_3 = OpConstant %int 3
+   %main_out = OpTypeStruct %v4float
+        %112 = OpTypeFunction %main_out
+     %main_1 = OpFunction %void None %22
+         %25 = OpLabel
+          %m = OpVariable %_ptr_Function_mat3v3float Function %30
+          %a = OpVariable %_ptr_Function_int Function %33
+        %arr = OpVariable %_ptr_Function__arr_v3float_uint_2 Function %37
+          %v = OpVariable %_ptr_Function_v3float Function %40
+         %44 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_0 %uint_0
+         %45 = OpLoad %int %44
+         %46 = OpConvertSToF %float %45
+         %48 = OpCompositeConstruct %v3float %46 %float_0 %float_0
+         %49 = OpCompositeConstruct %v3float %float_0 %46 %float_0
+         %50 = OpCompositeConstruct %v3float %float_0 %float_0 %46
+         %51 = OpCompositeConstruct %mat3v3float %48 %49 %50
+               OpStore %m %51
+         %52 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_0 %uint_0
+         %53 = OpLoad %int %52
+               OpStore %a %53
+         %54 = OpLoad %int %a
+         %55 = OpLoad %int %a
+         %57 = OpAccessChain %_ptr_Uniform_float %x_9 %uint_0 %int_0 %uint_0
+         %58 = OpLoad %float %57
+         %60 = OpAccessChain %_ptr_Function_float %m %54 %55
+               OpStore %60 %58
+         %62 = OpAccessChain %_ptr_Function_v3float %m %int_1
+         %63 = OpLoad %v3float %62
+         %64 = OpAccessChain %_ptr_Function_v3float %m %int_1
+         %65 = OpLoad %v3float %64
+         %66 = OpCompositeConstruct %_arr_v3float_uint_2 %63 %65
+               OpStore %arr %66
+         %67 = OpAccessChain %_ptr_Uniform_float %x_9 %uint_0 %int_1 %uint_0
+         %68 = OpLoad %float %67
+         %69 = OpCompositeConstruct %v3float %68 %68 %68
+               OpStore %v %69
+         %70 = OpLoad %int %a
+         %71 = OpAccessChain %_ptr_Function_v3float %arr %70
+         %72 = OpLoad %v3float %71
+         %73 = OpLoad %v3float %v
+         %74 = OpFAdd %v3float %73 %72
+               OpStore %v %74
+         %75 = OpLoad %v3float %v
+         %76 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_1 %uint_0
+         %77 = OpLoad %int %76
+         %79 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_2 %uint_0
+         %80 = OpLoad %int %79
+         %81 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_1 %uint_0
+         %82 = OpLoad %int %81
+         %85 = OpConvertSToF %float %77
+         %86 = OpConvertSToF %float %80
+         %87 = OpConvertSToF %float %82
+         %88 = OpCompositeConstruct %v3float %85 %86 %87
+         %89 = OpFOrdEqual %v3bool %75 %88
+         %83 = OpAll %bool %89
+               OpSelectionMerge %91 None
+               OpBranchConditional %83 %92 %93
+         %92 = OpLabel
+         %94 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_0 %uint_0
+         %95 = OpLoad %int %94
+         %97 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_3 %uint_0
+         %98 = OpLoad %int %97
+         %99 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_3 %uint_0
+        %100 = OpLoad %int %99
+        %101 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_0 %uint_0
+        %102 = OpLoad %int %101
+        %103 = OpConvertSToF %float %95
+        %104 = OpConvertSToF %float %98
+        %105 = OpConvertSToF %float %100
+        %106 = OpConvertSToF %float %102
+        %107 = OpCompositeConstruct %v4float %103 %104 %105 %106
+               OpStore %x_GLF_color %107
+               OpBranch %91
+         %93 = OpLabel
+        %108 = OpAccessChain %_ptr_Uniform_int %x_6 %uint_0 %int_3 %uint_0
+        %109 = OpLoad %int %108
+        %110 = OpConvertSToF %float %109
+        %111 = OpCompositeConstruct %v4float %110 %110 %110 %110
+               OpStore %x_GLF_color %111
+               OpBranch %91
+         %91 = OpLabel
+               OpReturn
+               OpFunctionEnd
+ %main_inner = OpFunction %main_out None %112
+        %115 = OpLabel
+        %116 = OpFunctionCall %void %main_1
+        %117 = OpLoad %v4float %x_GLF_color
+        %118 = OpCompositeConstruct %main_out %117
+               OpReturnValue %118
+               OpFunctionEnd
+       %main = OpFunction %void None %22
+        %120 = OpLabel
+        %121 = OpFunctionCall %main_out %main_inner
+        %122 = OpCompositeExtract %v4float %121 0
+               OpStore %x_GLF_color_1_1 %122
+               OpReturn
+               OpFunctionEnd

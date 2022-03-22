@@ -1,0 +1,20 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct strided_arr {
+  uint el;
+};
+
+struct tint_array_wrapper {
+  strided_arr arr[5];
+};
+
+void x_100_1() {
+  return;
+}
+
+fragment void x_100() {
+  x_100_1();
+  return;
+}
+

@@ -1,9 +1,3 @@
-SKIP: FAILED
-
-vk-gl-cts/graphicsfuzz/color-set-in-for-loop/0-opt.wgsl:15:5 warning: code is unreachable
-    return;
-    ^^^^^^
-
 cbuffer cbuffer_x_5 : register(b0, space0) {
   uint4 x_5[1];
 };
@@ -14,6 +8,7 @@ void main_1() {
   if ((x_26 > 1.0f)) {
     [loop] while (true) {
       x_GLF_color = float4(0.0f, 0.0f, 0.0f, 1.0f);
+      break;
     }
     return;
   }
@@ -40,9 +35,3 @@ tint_symbol main() {
   wrapper_result.x_GLF_color_1 = inner_result.x_GLF_color_1;
   return wrapper_result;
 }
-error: validation errors
-C:\src\temp\u1hm0.0:31: error: Loop must have break.
-Validation failed.
-
-
-

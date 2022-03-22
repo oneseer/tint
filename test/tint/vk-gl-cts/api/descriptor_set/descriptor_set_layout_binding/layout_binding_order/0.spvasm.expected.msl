@@ -1,0 +1,36 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct result {
+  /* 0x0000 */ int res0;
+  /* 0x0004 */ int res1;
+  /* 0x0008 */ int res2;
+};
+
+struct block0 {
+  /* 0x0000 */ int data0;
+};
+
+struct block1 {
+  /* 0x0000 */ int data1;
+};
+
+struct block2 {
+  /* 0x0000 */ int data2;
+};
+
+void main_1(const constant block0* const tint_symbol_1, device result* const tint_symbol_2, const constant block1* const tint_symbol_3, const constant block2* const tint_symbol_4) {
+  int const x_25 = (*(tint_symbol_1)).data0;
+  (*(tint_symbol_2)).res0 = x_25;
+  int const x_28 = (*(tint_symbol_3)).data1;
+  (*(tint_symbol_2)).res1 = x_28;
+  int const x_31 = (*(tint_symbol_4)).data2;
+  (*(tint_symbol_2)).res2 = x_31;
+  return;
+}
+
+kernel void tint_symbol(const constant block0* tint_symbol_5 [[buffer(0)]], device result* tint_symbol_6 [[buffer(3)]], const constant block1* tint_symbol_7 [[buffer(1)]], const constant block2* tint_symbol_8 [[buffer(2)]]) {
+  main_1(tint_symbol_5, tint_symbol_6, tint_symbol_7, tint_symbol_8);
+  return;
+}
+
