@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11dcc704_e67c7afe",
+        "filename": "src/tint/resolver/type_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-22T11:55:45Z",
+      "side": 1,
+      "message": "Nit: The comment doesn\u0027t match the test, and this `Func()` is not needed.",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 32
+      },
+      "revId": "7fb058fc4d50f375185c65e02f1abc0ff73d96fa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
