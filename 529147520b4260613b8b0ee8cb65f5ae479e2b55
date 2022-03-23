@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d681aa0_237201fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-23T14:00:55Z",
+      "side": 1,
+      "message": "Adding this now as the hlsl skip will be fixed by my discard semantics implementation.",
+      "revId": "529147520b4260613b8b0ee8cb65f5ae479e2b55",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
