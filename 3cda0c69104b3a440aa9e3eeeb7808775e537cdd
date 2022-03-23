@@ -33,6 +33,24 @@
       "message": "These three directories are excluded from expectations checks, since we don\u0027t care about modifications to the code that is generated (just that we generate valid code). See `dirsWithNoPassExpectations` in test-runner/main.go.\n\nMaybe the test runner should avoid generating expectations files for these directories? Generating SKIP expectations is still necessary sometimes though.",
       "revId": "3cda0c69104b3a440aa9e3eeeb7808775e537cdd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03069191_0f949f95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-23T13:18:05Z",
+      "side": 1,
+      "message": "Yeah, I thought we had made a change to allow generating these folders wrt Stephen\u0027s GL backend. But, actually, what happened is that as part of the tint into Dawn changes, the tests were moved into a new \u0027tint\u0027 subdirectory, but the paths in `dirsWithNoPassExpectations` were not updated. Will put up a CL with that fix shortly.",
+      "parentUuid": "9a45dad4_0ae10d06",
+      "revId": "3cda0c69104b3a440aa9e3eeeb7808775e537cdd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
