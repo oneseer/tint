@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ccfc520_3928568a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-24T19:28:15Z",
+      "side": 1,
+      "message": "(not a complete review yet, will resume tomorrow)",
+      "revId": "d24ef89d20f8d3d6ccaea229c93418d87336340c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42cc5c1a_8be8c0f1",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-24T19:28:15Z",
+      "side": 1,
+      "message": "The behavior analysis should capture transitive use of discard, so I think you can actually replace this whole function with:\n```\nreturn sem_expr \u0026\u0026 sem_expr-\u003eBehaviors().Contains(sem::Behavior::kDiscard);\n```",
+      "revId": "d24ef89d20f8d3d6ccaea229c93418d87336340c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
