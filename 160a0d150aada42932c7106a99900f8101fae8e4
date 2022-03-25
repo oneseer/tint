@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6d6033_cb73ebbe",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-25T16:12:01Z",
+      "side": 1,
+      "message": "This would clash with a user-defined `tint_discard` symbol if present. Use `b.Symbols().New(\"tint_discard\")` instead to automatically add prefixes.\n\nPlease add a test for this case too.",
+      "revId": "160a0d150aada42932c7106a99900f8101fae8e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "374af875_607bbea0",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-25T16:12:01Z",
+      "side": 1,
+      "message": "Likewise, this could clash. Please change and add a test.",
+      "revId": "160a0d150aada42932c7106a99900f8101fae8e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93dcf0f6_48c42207",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-25T16:12:01Z",
+      "side": 1,
+      "message": "Nit: remove second \"is\"",
+      "revId": "160a0d150aada42932c7106a99900f8101fae8e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d5ffcac_c3326733",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-25T16:12:01Z",
+      "side": 1,
+      "message": "Can you help me understand why we need to wrap the discard statement in a function? Why can\u0027t this just use `discard` directly?",
+      "revId": "160a0d150aada42932c7106a99900f8101fae8e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9608ebed_67dfc719",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-25T16:12:01Z",
+      "side": 1,
+      "message": "Nit: Remove commented code",
+      "revId": "160a0d150aada42932c7106a99900f8101fae8e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
