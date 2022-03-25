@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "9a664e20094ee306dee42a634852bed6850d074a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2bcf10_10debf71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-03-25T20:01:35Z",
+      "side": 1,
+      "message": "It\u0027s great to see there\u0027s only one source of truth for SPIRV-Tools and headers.",
+      "revId": "9a664e20094ee306dee42a634852bed6850d074a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
