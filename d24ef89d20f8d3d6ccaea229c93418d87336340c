@@ -33,6 +33,24 @@
       "message": "The behavior analysis should capture transitive use of discard, so I think you can actually replace this whole function with:\n```\nreturn sem_expr \u0026\u0026 sem_expr-\u003eBehaviors().Contains(sem::Behavior::kDiscard);\n```",
       "revId": "d24ef89d20f8d3d6ccaea229c93418d87336340c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b6c0df0_1e9168db",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-25T14:26:10Z",
+      "side": 1,
+      "message": "Awesome! Done.",
+      "parentUuid": "42cc5c1a_8be8c0f1",
+      "revId": "d24ef89d20f8d3d6ccaea229c93418d87336340c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
