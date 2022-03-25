@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7cf513f_1406aa3b",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-25T18:32:49Z",
+      "side": 1,
+      "message": "This is not the first time I make this mistake, but in my defense, our API on `ProgramBuilder` is confusing: `Sym()` returns a new symbol, but `Sym(string)` does not. We should probably rename one of these -- the latter should be `RegisterSym` I think.",
+      "parentUuid": "0e6d6033_cb73ebbe",
+      "revId": "160a0d150aada42932c7106a99900f8101fae8e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "374af875_607bbea0",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c5ed86_c2dca072",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-25T18:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "374af875_607bbea0",
+      "revId": "160a0d150aada42932c7106a99900f8101fae8e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93dcf0f6_48c42207",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-03-25T16:12:01Z",
       "side": 1,
       "message": "Nit: remove second \"is\"",
+      "revId": "160a0d150aada42932c7106a99900f8101fae8e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98538a5f_f0657371",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-25T18:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93dcf0f6_48c42207",
       "revId": "160a0d150aada42932c7106a99900f8101fae8e4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2091271_e6aaac2a",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-25T18:32:49Z",
+      "side": 1,
+      "message": "Yep, see my comment above on line 96: https://dawn-review.googlesource.com/c/tint/+/84221/7/src/tint/transform/unwind_discard_functions.cc#96\n\nBasically, FXC fails sometimes when there are multiple discard statements in a single function. This is a workaround that shouldn\u0027t really hurt on other backends.",
+      "parentUuid": "4d5ffcac_c3326733",
+      "revId": "160a0d150aada42932c7106a99900f8101fae8e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9608ebed_67dfc719",
         "filename": "src/tint/transform/unwind_discard_functions.cc",
         "patchSetId": 7
@@ -82,6 +154,24 @@
       "writtenOn": "2022-03-25T16:12:01Z",
       "side": 1,
       "message": "Nit: Remove commented code",
+      "revId": "160a0d150aada42932c7106a99900f8101fae8e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ba597d_26258627",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-25T18:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9608ebed_67dfc719",
       "revId": "160a0d150aada42932c7106a99900f8101fae8e4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
