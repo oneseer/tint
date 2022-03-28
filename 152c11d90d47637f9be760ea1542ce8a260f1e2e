@@ -296,6 +296,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f200d2b_0f39e7b0",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-28T17:44:35Z",
+      "side": 1,
+      "message": "heh, this now isn\u0027t quite right. This will return true for functions that are not entry points, but are just not called by anything.\nYou want to call `ast::Function::IsEntryPoint()`",
+      "parentUuid": "2f50ce38_41f89434",
+      "range": {
+        "startLine": 121,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 23
+      },
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a633864_e73b27ce",
         "filename": "src/tint/transform/unwind_discard_functions.cc",
         "patchSetId": 8
