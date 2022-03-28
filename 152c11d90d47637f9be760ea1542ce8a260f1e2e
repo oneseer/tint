@@ -16,6 +16,247 @@
       "message": "LGTM. Nice work!",
       "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c597fb_3a846a57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-28T13:13:04Z",
+      "side": 1,
+      "message": "Nicely done. Just a bunch of nits over style.",
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f5c0674_dc651c74",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-28T13:13:04Z",
+      "side": 1,
+      "message": "nit: `if (auto* sem_stmt \u003d sem.Get(stmt)) {`",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac413fa_fcbbd27d",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-28T13:13:04Z",
+      "side": 1,
+      "message": "Use `Switch`, and ICE if none of the types match.",
+      "range": {
+        "startLine": 52,
+        "startChar": 24,
+        "endLine": 52,
+        "endChar": 34
+      },
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c723c5a_6b2f4cf1",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-28T13:13:04Z",
+      "side": 1,
+      "message": "`return As\u003cTO\u003e(sem_block-\u003eParent());`",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac55136c_4926db58",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-28T13:13:04Z",
+      "side": 1,
+      "message": "```\n      ctx.dst-\u003eGlobal(module_discard_var_name, b.ty.bool_(), b.Expr(false),\n                ast::StorageClass::kPrivate);\n```",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 46
+      },
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "594691e6_34c5ee42",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-28T13:13:04Z",
+      "side": 1,
+      "message": "Was expecting this to be `IsEntryPoint()` - but I guess this works.",
+      "range": {
+        "startLine": 121,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 23
+      },
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a633864_e73b27ce",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-28T13:13:04Z",
+      "side": 1,
+      "message": "Missing closing brace.",
+      "range": {
+        "startLine": 166,
+        "startChar": 26,
+        "endLine": 166,
+        "endChar": 27
+      },
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43bd5689_5a624146",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-28T13:13:04Z",
+      "side": 1,
+      "message": "nit: `if (auto* sem_stmt \u003d sem.Get(stmt)) {`",
+      "range": {
+        "startLine": 199,
+        "startChar": 4,
+        "endLine": 199,
+        "endChar": 19
+      },
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "895ad97c_7fc585a0",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-28T13:13:04Z",
+      "side": 1,
+      "message": "```\nif (auto* sem_fl \u003d As\u003csem::ForLoopStatement\u003e(sem_stmt-\u003eParent())) {\n  return sem_fl-\u003eDeclaration()-\u003einitializer \u003d\u003d stmt;\n}\n```",
+      "range": {
+        "startLine": 200,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 7
+      },
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0ae175_da32ef4a",
+        "filename": "src/tint/transform/unwind_discard_functions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-28T13:13:04Z",
+      "side": 1,
+      "message": "Can be done as a follow-up: Add a `ShouldRun()`, which only returns true if `discard` is used.",
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "591a6e4d_dad07449",
+        "filename": "src/tint/transform/unwind_discard_functions_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-28T13:13:04Z",
+      "side": 1,
+      "message": "Little confused by the naming here. The transform is not defining multiple discard functions. You have two functions that discard, but no other test uses the `Define` prefix?",
+      "range": {
+        "startLine": 58,
+        "startChar": 35,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
