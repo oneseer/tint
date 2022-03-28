@@ -342,6 +342,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79886dce_d3937b32",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-28T18:58:36Z",
+      "side": 1,
+      "message": "Done. Modified tests to declare proper fragment shader entry points.",
+      "parentUuid": "8fbb79e8_1de4254e",
+      "range": {
+        "startLine": 121,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 23
+      },
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a633864_e73b27ce",
@@ -550,6 +574,24 @@
       "side": 1,
       "message": "I\u0027m not seeing this.",
       "parentUuid": "14d5b555_872dbfd5",
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cdd244_6a6bf2f8",
+        "filename": "src/tint/transform/unwind_discard_functions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-28T18:58:36Z",
+      "side": 1,
+      "message": "Sorry, accidental click on Done. Actually done now.",
+      "parentUuid": "009e03f4_4c82910c",
       "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
