@@ -152,6 +152,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4b01e37_f19ebaa0",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-28T14:49:15Z",
+      "side": 1,
+      "message": "I like that better, will do that.",
+      "parentUuid": "594691e6_34c5ee42",
+      "range": {
+        "startLine": 121,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 23
+      },
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a633864_e73b27ce",
         "filename": "src/tint/transform/unwind_discard_functions.cc",
         "patchSetId": 8
@@ -238,6 +262,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c148274_b828ee83",
+        "filename": "src/tint/transform/unwind_discard_functions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-28T14:49:15Z",
+      "side": 1,
+      "message": "I\u0027ll do this right away.",
+      "parentUuid": "ab0ae175_da32ef4a",
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "591a6e4d_dad07449",
         "filename": "src/tint/transform/unwind_discard_functions_test.cc",
         "patchSetId": 8
@@ -249,6 +291,30 @@
       "writtenOn": "2022-03-28T13:13:04Z",
       "side": 1,
       "message": "Little confused by the naming here. The transform is not defining multiple discard functions. You have two functions that discard, but no other test uses the `Define` prefix?",
+      "range": {
+        "startLine": 58,
+        "startChar": 35,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c697ebea_723b5e57",
+        "filename": "src/tint/transform/unwind_discard_functions_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-28T14:49:15Z",
+      "side": 1,
+      "message": "The names I give to the tests is not what the transform does, but what the test tests. In this case, I\u0027m testing what happens when we have functions defined with discard, but no functions calling them. I\u0027ll rename to `MultipleDiscardFuncs_NoCallees`",
+      "parentUuid": "591a6e4d_dad07449",
       "range": {
         "startLine": 58,
         "startChar": 35,
