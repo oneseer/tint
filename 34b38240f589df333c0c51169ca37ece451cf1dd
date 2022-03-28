@@ -22,6 +22,30 @@
       },
       "revId": "34b38240f589df333c0c51169ca37ece451cf1dd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e63ae5a_854bcc75",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-28T19:05:56Z",
+      "side": 1,
+      "message": "No, these are wrapping at whatever clang-format says to wrap at.",
+      "parentUuid": "c32b6848_b04247dc",
+      "range": {
+        "startLine": 70,
+        "startChar": 76,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "34b38240f589df333c0c51169ca37ece451cf1dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
