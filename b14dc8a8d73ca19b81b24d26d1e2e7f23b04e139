@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb774360_9827d04e",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-28T17:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d7d1950_039302b3",
+      "range": {
+        "startLine": 509,
+        "startChar": 33,
+        "endLine": 509,
+        "endChar": 52
+      },
+      "revId": "b14dc8a8d73ca19b81b24d26d1e2e7f23b04e139",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0dbffb3_2a281e2e",
@@ -47,6 +71,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "713d0380_34545e84",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-28T17:59:17Z",
+      "side": 1,
+      "message": "Looks like append can\u0027t take a mix of non-slice and slice args.",
+      "parentUuid": "e0dbffb3_2a281e2e",
+      "range": {
+        "startLine": 567,
+        "startChar": 4,
+        "endLine": 568,
+        "endChar": 43
+      },
+      "revId": "b14dc8a8d73ca19b81b24d26d1e2e7f23b04e139",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d6ed5d9_79e28c19",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-28T17:35:31Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 574,
+        "startChar": 16,
+        "endLine": 576,
+        "endChar": 0
+      },
+      "revId": "b14dc8a8d73ca19b81b24d26d1e2e7f23b04e139",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34819324_dd46e29c",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-28T17:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d6ed5d9_79e28c19",
       "range": {
         "startLine": 574,
         "startChar": 16,
