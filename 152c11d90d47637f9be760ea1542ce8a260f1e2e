@@ -323,6 +323,23 @@
       },
       "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5291117a_550b7e79",
+        "filename": "src/tint/transform/unwind_discard_functions_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-28T14:58:27Z",
+      "side": 1,
+      "message": "Nit: Struct members should now be separated with commas.\n\nI\u0027ve just landed the change for that, so you\u0027ll have to rebase to get it.",
+      "revId": "152c11d90d47637f9be760ea1542ce8a260f1e2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
