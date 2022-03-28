@@ -46,6 +46,30 @@
       },
       "revId": "34b38240f589df333c0c51169ca37ece451cf1dd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74e42cb_8fe801c0",
+        "filename": "src/tint/transform/unwind_discard_functions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-03-28T19:13:37Z",
+      "side": 1,
+      "message": "Ah, sorry. I thought Gerrit\u0027s columns were 80, but they appear to be 120. Odd.",
+      "parentUuid": "6e63ae5a_854bcc75",
+      "range": {
+        "startLine": 70,
+        "startChar": 76,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "34b38240f589df333c0c51169ca37ece451cf1dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
