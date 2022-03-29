@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af47c495_6af9ba21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2022-03-29T08:22:24Z",
+      "side": 1,
+      "message": "This adds functionality for limiting the extent to which the AST fuzzer blows up expressions. It\u0027s fairly simple, but I\u0027d appreciate a bit of scrutiny on the ExpressionSize class.",
+      "revId": "6262abbccc5ee195fa72bc1f08cf6d733f547c4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
