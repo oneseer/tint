@@ -147,6 +147,8 @@ class Token {
     kElse,
     /// A 'elseif'
     kElseIf,
+    /// A 'elseif'
+    kEnable,
     /// A 'f32'
     kF32,
     /// A 'fallthrough'

@@ -22,6 +22,7 @@
 #include "src/tint/ast/continue_statement.h"
 #include "src/tint/ast/discard_statement.h"
 #include "src/tint/ast/external_texture.h"
+// #include "src/tint/ast/extension.h"
 #include "src/tint/ast/fallthrough_statement.h"
 #include "src/tint/ast/id_attribute.h"
 #include "src/tint/ast/if_statement.h"
@@ -322,8 +323,24 @@ bool ParserImpl::Parse() {
 }
 
 // translation_unit
-//  : global_decl* EOF
+//  : enable_directive* global_decl* EOF
 void ParserImpl::translation_unit() {
+  while (continue_parsing()) {
+    auto p = peek();
+    if (p.IsEof()) {
+      break;
+    }
+    auto ed = enable_directive();
+    if (!ed.matched) {
+      break;
+    }
+    if (builder_.Diagnostics().error_count() >= max_errors_) {
+      add_error(Source{{}, p.source().file},
+                "stopping after " + std::to_string(max_errors_) + " errors");
+      break;
+    }
+  }
+
   while (continue_parsing()) {
     auto p = peek();
     if (p.IsEof()) {
@@ -336,6 +353,57 @@ void ParserImpl::translation_unit() {
       break;
     }
   }
+}
+
+// enable_directive
+//  : SEMICLON
+//  | enable name SEMICLON
+Maybe<bool> ParserImpl::enable_directive() {
+  if (match(Token::Type::kSemicolon) || match(Token::Type::kEOF))
+    return true;
+
+  bool errored = false;
+
+  auto decl = sync(Token::Type::kSemicolon, [&]() -> Maybe<bool> {
+    if (!match(Token::Type::kEnable))
+      return Failure::kNoMatch;
+
+    auto extension = expect_extension_ident();
+    if (extension.errored) {
+      return Failure::kErrored;
+    }
+
+    if (!expect("enable directive", Token::Type::kSemicolon))
+      return Failure::kErrored;
+
+    if (ast::Extension::NameToType(extension.value) !=
+        ast::Extension::ExtensionType::kNotAnExtension) {
+      const ast::Extension* extensionNode =
+          create<ast::Extension>(extension.source, extension.value);
+      builder_.AST().AddExtension(extensionNode);
+    } else {
+      builder_.Diagnostics().add_warning(
+          diag::System::Reader,
+          "unsupported extension identifier: '" + extension.value + "'",
+          extension.source);
+    }
+
+    return true;
+  });
+
+  if (decl.errored) {
+    errored = true;
+  }
+  if (decl.matched) {
+    return true;
+  }
+
+  if (errored) {
+    auto t = peek();
+    return add_error(t, "unexpected token");
+  }
+
+  return Failure::kNoMatch;
 }
 
 // global_decl
@@ -1346,8 +1414,6 @@ Maybe<ParserImpl::FunctionHeader> ParserImpl::function_header() {
       type_attributes.emplace_back(*itr);
       return_attributes.erase(itr);
     }
-
-    auto tok = peek();
 
     auto type = type_decl(type_attributes);
     if (type.errored) {
@@ -3222,6 +3288,27 @@ Expect<std::string> ParserImpl::expect_ident(std::string_view use) {
   }
   synchronized_ = false;
   return add_error(t.source(), "expected identifier", use);
+}
+
+Expect<std::string> ParserImpl::expect_extension_ident() {
+  auto t = peek();
+  if (t.IsIdentifier()) {
+    synchronized_ = true;
+    next();
+    return {t.to_str(), t.source()};
+  }
+  /*
+  TODO(Zhaoming): After `f16` keyword is added, the following code should
+  be added here to deal with the "f16" extension identifier.
+
+      if (t.Is(Token::Type::kF16)) {
+        synchronized_ = true;
+        next();
+        return {"f16", t.source()};
+      }
+  */
+  synchronized_ = false;
+  return add_error(t.source(), "expect a valid extension identifier");
 }
 
 template <typename F, typename T>
