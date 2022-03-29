@@ -16,6 +16,132 @@
       "message": "This adds functionality for limiting the extent to which the AST fuzzer blows up expressions. It\u0027s fairly simple, but I\u0027d appreciate a bit of scrutiny on the ExpressionSize class.",
       "revId": "6262abbccc5ee195fa72bc1f08cf6d733f547c4f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be4740e_789c281c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-29T13:35:35Z",
+      "side": 1,
+      "message": "This looks great, just some style comments to address before I +2.",
+      "revId": "6262abbccc5ee195fa72bc1f08cf6d733f547c4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78b589e_aca24582",
+        "filename": "src/tint/fuzzers/tint_ast_fuzzer/expression_size.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-29T13:35:35Z",
+      "side": 1,
+      "message": "Now that we\u0027re officially on C++17, you can replace with `namespace tint::fuzzers::ast_fuzzers {`",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "6262abbccc5ee195fa72bc1f08cf6d733f547c4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f74cfa3_7e5923f3",
+        "filename": "src/tint/fuzzers/tint_ast_fuzzer/expression_size.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-29T13:35:35Z",
+      "side": 1,
+      "message": "I would include a small comment about the fact that this algorithm works because we traverse ast nodes in child before parent order.",
+      "revId": "6262abbccc5ee195fa72bc1f08cf6d733f547c4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d4eac4_f5c20100",
+        "filename": "src/tint/fuzzers/tint_ast_fuzzer/expression_size.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-29T13:35:35Z",
+      "side": 1,
+      "message": "The `tint` namespace qualifier shouldn\u0027t be necessary here. However, I would also say you could use the `As` member function here since none of the nodes in `Objects()` will be nullptr (so: `node-\u003eAs\u003cast::Expression\u003e()`).",
+      "range": {
+        "startLine": 25,
+        "startChar": 32,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "6262abbccc5ee195fa72bc1f08cf6d733f547c4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23a1bef_40911cd4",
+        "filename": "src/tint/fuzzers/tint_ast_fuzzer/expression_size.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-29T13:35:35Z",
+      "side": 1,
+      "message": "The Google standard is to just capture all with `\u0026`. See https://google.github.io/styleguide/cppguide.html#Lambda_expressions.",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "6262abbccc5ee195fa72bc1f08cf6d733f547c4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed67f07f_046d3f59",
+        "filename": "src/tint/fuzzers/tint_ast_fuzzer/expression_size.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-29T13:35:35Z",
+      "side": 1,
+      "message": "nit: I would consider either renaming to simply `Get`, or perhaps replacing with the call `operator()` since this class acts more like a function object.",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "6262abbccc5ee195fa72bc1f08cf6d733f547c4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
