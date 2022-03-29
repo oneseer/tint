@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802e6bd6_46e76418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002536
+      },
+      "writtenOn": "2022-03-29T08:16:57Z",
+      "side": 1,
+      "message": "Hi, this is a draft CL for enable directive in Tint. I haven\u0027t wrote unittests for them right now, but I hope to have your comments on current design and some detail, so that I can improve the code before uploading a complete CL. On this CL I have locally test the path from WGSL code with `enable` to all 4 backends.\nPlease take a look, thanks!",
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
