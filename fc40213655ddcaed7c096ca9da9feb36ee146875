@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d476ff42_1dbd2806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-30T20:39:20Z",
+      "side": 1,
+      "message": "See the new transform in https://dawn-review.googlesource.com/c/tint/+/85282 for usages of this method.",
+      "revId": "fc40213655ddcaed7c096ca9da9feb36ee146875",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
