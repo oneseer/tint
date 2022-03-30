@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc28ce80_0c97248b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-30T21:26:54Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b9404ab1b8340103ae33000f124008ea15425f2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc4cd7f3_2b53a1bf",
+        "filename": "src/tint/transform/remove_continue_in_switch.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-30T21:26:54Z",
+      "side": 1,
+      "message": "Nit: I think `-\u003eBlock()` is unnecessary here?",
+      "revId": "b9404ab1b8340103ae33000f124008ea15425f2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
