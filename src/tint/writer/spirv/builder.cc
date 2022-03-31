@@ -3950,9 +3950,9 @@ bool Builder::GenerateTextureType(const sem::Texture* texture,
   }
 
   uint32_t depth_literal = 0u;
-  if (texture->IsAnyOf<sem::DepthTexture, sem::DepthMultisampledTexture>()) {
-    depth_literal = 1u;
-  }
+  // The Vulkan spec says: The "Depth" operand of OpTypeImage is ignored.
+  // In SPIRV, 0 means not depth, 1 means depth, and 2 means unknown.
+  // Using anything other than 0 is problematic on various Vulkan drivers.
 
   uint32_t sampled_literal = 2u;
   if (texture->IsAnyOf<sem::MultisampledTexture, sem::SampledTexture,
