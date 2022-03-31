@@ -64,6 +64,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65e35ef_fda2aeff",
+        "filename": "src/tint/transform/expand_compound_assignment.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-31T19:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71b51957_68fc0652",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 24
+      },
+      "revId": "3a3838d68b3d07f3e29a937fa234814893cd6137",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "950af63a_bf952124",
@@ -77,6 +101,30 @@
       "writtenOn": "2022-03-31T18:30:01Z",
       "side": 1,
       "message": "Nothing to change here, but I think it\u0027s worth mentioning that this is yet another transform that creates pointers. Luckily, this one can be inserted in a place where a SimplifyPointers transform follows. I say this because I had to introduce a duplicate SimplifyPointers transform, and bclayton@ wasn\u0027t too keen on it - see https://bugs.chromium.org/p/tint/issues/detail?id\u003d1340. This is yet another reason for a SSA IR form, or something like it.",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 56
+      },
+      "revId": "3a3838d68b3d07f3e29a937fa234814893cd6137",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35062f40_dc933af5",
+        "filename": "src/tint/transform/expand_compound_assignment.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-31T19:54:43Z",
+      "side": 1,
+      "message": "Ack - yes I quite agree :-)",
+      "parentUuid": "950af63a_bf952124",
       "range": {
         "startLine": 63,
         "startChar": 8,
@@ -106,6 +154,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b64a25b_264e926f",
+        "filename": "src/tint/transform/expand_compound_assignment.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-31T19:54:43Z",
+      "side": 1,
+      "message": "We certainly can do, but these simple pointer cases should be cleared up by the `SimplifyPointers` transform later on anyway.\n\nThere\u0027s certainly more cases that we can add to this check to avoid generating unnecessary pointers (e.g. `a[1] +\u003d rhs`), but I wanted to keep things simple to start with.",
+      "parentUuid": "1f42eca6_7167655b",
+      "revId": "3a3838d68b3d07f3e29a937fa234814893cd6137",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3042341_54d730ec",
         "filename": "src/tint/transform/expand_compound_assignment.cc",
         "patchSetId": 4
@@ -117,6 +183,30 @@
       "writtenOn": "2022-03-31T18:30:01Z",
       "side": 1,
       "message": "I think all this can be replaced with `hoist_to_decl_before.Add(assign, index_accessor-\u003eindex)`",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 66
+      },
+      "revId": "3a3838d68b3d07f3e29a937fa234814893cd6137",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9353847c_284645bf",
+        "filename": "src/tint/transform/expand_compound_assignment.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-31T19:54:43Z",
+      "side": 1,
+      "message": "I tried this, but it doesn\u0027t quite work because `Add()` also replaces the original expression with the hoisted one. This leaves a dangling AST node because we then discard the original statement.",
+      "parentUuid": "b3042341_54d730ec",
       "range": {
         "startLine": 100,
         "startChar": 8,
