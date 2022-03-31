@@ -16,6 +16,24 @@
       "message": "Please can we have a test that increments a matrix element?",
       "revId": "efb7e38ef3a2807aafde8e9645bae05d8693a94b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3bda736_573e878d",
+        "filename": "src/tint/transform/expand_compound_assignment_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-03-31T16:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "540a5586_65d8d483",
+      "revId": "efb7e38ef3a2807aafde8e9645bae05d8693a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
