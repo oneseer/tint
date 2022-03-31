@@ -33,6 +33,24 @@
       "message": "Nit: I think `-\u003eBlock()` is unnecessary here?",
       "revId": "b9404ab1b8340103ae33000f124008ea15425f2e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c18deb8_1985872e",
+        "filename": "src/tint/transform/remove_continue_in_switch.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-31T14:07:41Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "cc4cd7f3_2b53a1bf",
+      "revId": "b9404ab1b8340103ae33000f124008ea15425f2e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
