@@ -16,6 +16,115 @@
       "message": "LGTM, but I\u0027d like Antonio to take a look, as this draws a lot of parallels to what he\u0027s been focusing on for the past few weeks.",
       "revId": "3a3838d68b3d07f3e29a937fa234814893cd6137",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af2ebc2_212a3c7a",
+        "filename": "src/tint/transform/expand_compound_assignment.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-31T18:30:01Z",
+      "side": 1,
+      "message": "I like the way you approached this!",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 50
+      },
+      "revId": "3a3838d68b3d07f3e29a937fa234814893cd6137",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b51957_68fc0652",
+        "filename": "src/tint/transform/expand_compound_assignment.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-31T18:30:01Z",
+      "side": 1,
+      "message": "Suggest renaming to `hoist_pointer_to` or something that indicates that it\u0027s inserting the decl before the assignment.",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 24
+      },
+      "revId": "3a3838d68b3d07f3e29a937fa234814893cd6137",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "950af63a_bf952124",
+        "filename": "src/tint/transform/expand_compound_assignment.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-31T18:30:01Z",
+      "side": 1,
+      "message": "Nothing to change here, but I think it\u0027s worth mentioning that this is yet another transform that creates pointers. Luckily, this one can be inserted in a place where a SimplifyPointers transform follows. I say this because I had to introduce a duplicate SimplifyPointers transform, and bclayton@ wasn\u0027t too keen on it - see https://bugs.chromium.org/p/tint/issues/detail?id\u003d1340. This is yet another reason for a SSA IR form, or something like it.",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 56
+      },
+      "revId": "3a3838d68b3d07f3e29a937fa234814893cd6137",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f42eca6_7167655b",
+        "filename": "src/tint/transform/expand_compound_assignment.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-31T18:30:01Z",
+      "side": 1,
+      "message": "Can you also detect if lhs is a pointer here? That would avoid creating a pointer to the de-ref\u0027d pointer as is done in the `ExpandCompoundAssignmentTest.LhsPointer` test.",
+      "revId": "3a3838d68b3d07f3e29a937fa234814893cd6137",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3042341_54d730ec",
+        "filename": "src/tint/transform/expand_compound_assignment.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-03-31T18:30:01Z",
+      "side": 1,
+      "message": "I think all this can be replaced with `hoist_to_decl_before.Add(assign, index_accessor-\u003eindex)`",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 66
+      },
+      "revId": "3a3838d68b3d07f3e29a937fa234814893cd6137",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
