@@ -22,6 +22,30 @@
       },
       "revId": "d8f10598e465eba9f1e52ebadecc98a7e5eabf5c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92fb70d5_4adcdb7a",
+        "filename": "src/tint/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-04-01T17:11:15Z",
+      "side": 1,
+      "message": "I agree. I briefly looked at doing this but it turned out to be non-trivial. It\u0027s not just one special case, you actually need to put that special case everywhere that such an expression might be used (assignment RHS, if condition, switch condition, etc...).\n\nMaybe we could just to it for the one or two most common places that we expect users to do it though.",
+      "parentUuid": "757d9b0b_758c0d71",
+      "range": {
+        "startLine": 1123,
+        "startChar": 33,
+        "endLine": 1123,
+        "endChar": 71
+      },
+      "revId": "d8f10598e465eba9f1e52ebadecc98a7e5eabf5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
