@@ -81,7 +81,7 @@ TEST_F(ResolverIncrementDecrementValidationTest, ThroughArray) {
 }
 
 TEST_F(ResolverIncrementDecrementValidationTest, ThroughVector_Index) {
-  // var a : vec4<i32;
+  // var a : vec4<i32>;
   // a.y++;
   auto* var_a = Var("a", ty.vec4(ty.i32()), ast::StorageClass::kNone);
   WrapInFunction(var_a, Increment(Source{{12, 34}}, IndexAccessor("a", 1)));
