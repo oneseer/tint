@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cce5fdf_62c499f2",
+        "filename": "src/tint/resolver/increment_decrement_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-04-01T17:08:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3aab797_04789f8e",
+      "range": {
+        "startLine": 84,
+        "startChar": 21,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "3964fae004b1f528866d9d6a263694f2a1a3c25e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c751e91_e312d009",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-01T16:15:29Z",
       "side": 1,
       "message": "ubernit: This is only used in one place, where we already know it\u0027s an error.\nI\u0027d suggest moving it to inside the `if` to avoid the heap allocation for the non-error case.",
+      "range": {
+        "startLine": 2359,
+        "startChar": 2,
+        "endLine": 2359,
+        "endChar": 70
+      },
+      "revId": "3964fae004b1f528866d9d6a263694f2a1a3c25e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f436fba0_0a7926c4",
+        "filename": "src/tint/resolver/resolver_validation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-04-01T17:08:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c751e91_e312d009",
       "range": {
         "startLine": 2359,
         "startChar": 2,
