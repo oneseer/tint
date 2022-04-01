@@ -50,6 +50,24 @@
       "message": "Please run:\n\n`./test/tint/test-all.sh \u003cpath-to-tint\u003e --generate-expected --format spvasm`\n\nI tried this locally and `benchmark/skinned-shadowed-pbr-fragment.wgsl` and `bug/tint/959.wgsl` appear to fail validation with this change.\n",
       "revId": "60417a7f9564c0b6fbfd9d37efa55974fa654e13",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda3cb68_1b739021",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2022-04-01T11:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66e24ab1_1af009a3",
+      "revId": "60417a7f9564c0b6fbfd9d37efa55974fa654e13",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
