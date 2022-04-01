@@ -33,6 +33,431 @@
       "message": "Please take a look on the overall design, thanks\n(Although Kokoro has failed)",
       "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9defbd55_50167989",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "Great start!",
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b5b0d70_d10cf12f",
+        "filename": "src/tint/ast/extension.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "nit: no need for parentheses here.",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0205574_b68fc787",
+        "filename": "src/tint/ast/extension.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "nit: I believe doxygen can either use `\u003ccode\u003e` ... `\u003c/code\u003e` or markdown style three-backticks ``` for starting and ending a code block.",
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c58a05a_c17b8d00",
+        "filename": "src/tint/ast/extension.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "Already nested inside `Extension`, so this could be called `Type`.",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b506e91_df5b9f19",
+        "filename": "src/tint/ast/extension.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "Doxygen comment, please.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0c6b20_0219be14",
+        "filename": "src/tint/ast/module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "Looks like they are?",
+      "range": {
+        "startLine": 129,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 42
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3cbc9d9_c7993cb5",
+        "filename": "src/tint/inspector/inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "No need to assert here. If the program did not validate and you\u0027re still using the Validator on the program, then we\u0027re in UB territory anyway.",
+      "range": {
+        "startLine": 602,
+        "startChar": 4,
+        "endLine": 602,
+        "endChar": 42
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97dc8a5c_02b77e14",
+        "filename": "src/tint/inspector/inspector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "Please use `allowlist`",
+      "range": {
+        "startLine": 147,
+        "startChar": 33,
+        "endLine": 147,
+        "endChar": 42
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ac9720_babbe533",
+        "filename": "src/tint/inspector/inspector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "Validation belongs in the `Resolver`",
+      "range": {
+        "startLine": 150,
+        "startChar": 7,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4742c4fd_51247a95",
+        "filename": "src/tint/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "931dbf19_70e56cfb",
+        "filename": "src/tint/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "Maybe join these loops again, detect when an `enable_directive` is used after a global decl, and produce an error message explaining that all enable directives need to come first?",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 328,
+        "endChar": 30
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fd4f82_c92b6f03",
+        "filename": "src/tint/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "If you do as suggested, then this becomes `maybe_global_decl`",
+      "range": {
+        "startLine": 333,
+        "startChar": 4,
+        "endLine": 333,
+        "endChar": 22
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "304e0d14_fbde9d52",
+        "filename": "src/tint/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "Please use brackets `{` `}`, even for single line blocks.",
+      "range": {
+        "startLine": 352,
+        "startChar": 36,
+        "endLine": 352,
+        "endChar": 37
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e31a47b_950a8e0d",
+        "filename": "src/tint/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3185,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "I\u0027d suggest `unknown extension \u0027blah\u0027`. What\u0027s considered \u0027valid\u0027 is going to expand over time.",
+      "range": {
+        "startLine": 3185,
+        "startChar": 32,
+        "endLine": 3185,
+        "endChar": 67
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b81cc36_ee49d777",
+        "filename": "src/tint/resolver/dependency_graph.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "not",
+      "range": {
+        "startLine": 167,
+        "startChar": 36,
+        "endLine": 167,
+        "endChar": 38
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ff9c60_f2ecc569",
+        "filename": "src/tint/resolver/dependency_graph.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "This is a good question. I think currently we\u0027re in a slight odd middle ground here.\nThe WGSL parser ensures that directives are processed before other globals, but then ends up binning them all together in the `Module::GlobalVariables` list.\n\nI\u0027m thinking that we should either:\n(a) keep module declarations out of the `Module::GlobalVariables` list, so they can\u0027t come after other globals, or\n(b) Just parse all globals and directives in any order, but then validate that enable directives come first in the `resolver`.\n\nIf we did either of these, then we don\u0027t have to worry about transforms violating the enable-directives-come-first property.",
+      "range": {
+        "startLine": 596,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 6
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "214022a2_83e29b54",
+        "filename": "src/tint/sem/extension.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "2",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88fa3391_77299f98",
+        "filename": "src/tint/sem/extension.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "2",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a90f0b_d8200fb5",
+        "filename": "src/tint/sem/extension.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-01T12:35:58Z",
+      "side": 1,
+      "message": "nit: feel free to use `namespace tint::sem {`",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
