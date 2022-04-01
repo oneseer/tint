@@ -18,6 +18,46 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ad9a7c_0ac9a60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-04-01T18:36:08Z",
+      "side": 1,
+      "message": "LGTM.  I filed a Vulkan CTS issue to track adding test coverage for Depth !\u003d0 \n\nBut this seems the pragmatic fix.",
+      "revId": "e07945d3c1b0d2a17e89ecf08e28ee448293a494",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b60422_37813ba8",
+        "filename": "src/tint/writer/spirv/builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3351,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-04-01T18:36:08Z",
+      "side": 1,
+      "message": "I found the rule in Vulkan 1.0\nhttps://www.khronos.org/registry/vulkan/specs/1.0/html/vkspec.html#_image_operations_overview \n\"The “Depth” operand of OpTypeImage is ignored.\"\n\nThose drivers have bugs, and apparently Vulkan CTS is not testing this.\n\nI filed https://gitlab.khronos.org/Tracker/vk-gl-cts/-/issues/3603 to track adding that coverage",
+      "range": {
+        "startLine": 3351,
+        "startChar": 0,
+        "endLine": 3351,
+        "endChar": 73
+      },
+      "revId": "e07945d3c1b0d2a17e89ecf08e28ee448293a494",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c21e66c9_c022e076",
