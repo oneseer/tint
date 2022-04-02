@@ -393,6 +393,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "673427bd_bfd807ba",
+        "filename": "src/tint/inspector/inspector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002536
+      },
+      "writtenOn": "2022-04-02T08:16:27Z",
+      "side": 1,
+      "message": "Maybe call this function `CheckExtensionWhitelist`?",
+      "parentUuid": "0634d621_2504a37b",
+      "range": {
+        "startLine": 150,
+        "startChar": 7,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4742c4fd_51247a95",
         "filename": "src/tint/reader/wgsl/parser_impl.cc",
         "patchSetId": 2
