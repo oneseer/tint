@@ -79,6 +79,30 @@
       },
       "revId": "e07945d3c1b0d2a17e89ecf08e28ee448293a494",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a9f452d_332eeb96",
+        "filename": "src/tint/writer/spirv/builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3823,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2022-04-02T03:14:49Z",
+      "side": 1,
+      "message": "Oh I find the below error will occur when running the end2end test `benchmark\\skinned-shadowed-pbr-fragment.wgsl` after we move this piece of code from here into `GenerateTextureType()`:\n\n```\n1:1: Duplicate non-aggregate type declarations are not allowed. Opcode: TypeImage id: 94\n      %94 \u003d OpTypeImage %float 2D 0 0 0 1 Unknown\n```\n      \nIt is because in `benchmark\\skinned-shadowed-pbr-fragment.wgsl` there is a `texture_depth_2d` and `texture_2d\u003cf32\u003e`, and when handling the second declaration in `utils::GetOrCreate()` the returned type id should be the one already in the `type_to_id_` map, or we will generate another `OpTypeImage %float 2D 0 0 0 1 Unknown`.",
+      "parentUuid": "c21e66c9_c022e076",
+      "range": {
+        "startLine": 3815,
+        "startChar": 0,
+        "endLine": 3823,
+        "endChar": 0
+      },
+      "revId": "e07945d3c1b0d2a17e89ecf08e28ee448293a494",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
