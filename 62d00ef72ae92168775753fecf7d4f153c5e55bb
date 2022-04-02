@@ -52,6 +52,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8741f64_7d3262fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002536
+      },
+      "writtenOn": "2022-04-02T07:55:45Z",
+      "side": 1,
+      "message": "Thanks for your comments, I have a question about the `ValidateExtensionAllowlist` (renamed) in the inspector",
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b5b0d70_d10cf12f",
@@ -65,6 +82,30 @@
       "writtenOn": "2022-04-01T12:35:58Z",
       "side": 1,
       "message": "nit: no need for parentheses here.",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a218f0_50d939a8",
+        "filename": "src/tint/ast/extension.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002536
+      },
+      "writtenOn": "2022-04-02T07:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b5b0d70_d10cf12f",
       "range": {
         "startLine": 46,
         "startChar": 9,
@@ -115,6 +156,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb527b0c_e48ade79",
+        "filename": "src/tint/ast/extension.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002536
+      },
+      "writtenOn": "2022-04-02T07:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c58a05a_c17b8d00",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b506e91_df5b9f19",
@@ -128,6 +193,30 @@
       "writtenOn": "2022-04-01T12:35:58Z",
       "side": 1,
       "message": "Doxygen comment, please.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce4a25b_d26829ba",
+        "filename": "src/tint/ast/extension.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002536
+      },
+      "writtenOn": "2022-04-02T07:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b506e91_df5b9f19",
       "range": {
         "startLine": 86,
         "startChar": 0,
@@ -161,6 +250,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "584d8fbe_08008175",
+        "filename": "src/tint/ast/module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002536
+      },
+      "writtenOn": "2022-04-02T07:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a0c6b20_0219be14",
+      "range": {
+        "startLine": 129,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 42
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3cbc9d9_c7993cb5",
@@ -174,6 +287,30 @@
       "writtenOn": "2022-04-01T12:35:58Z",
       "side": 1,
       "message": "No need to assert here. If the program did not validate and you\u0027re still using the Validator on the program, then we\u0027re in UB territory anyway.",
+      "range": {
+        "startLine": 602,
+        "startChar": 4,
+        "endLine": 602,
+        "endChar": 42
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e597ac34_d405a2b4",
+        "filename": "src/tint/inspector/inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1002536
+      },
+      "writtenOn": "2022-04-02T07:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3cbc9d9_c7993cb5",
       "range": {
         "startLine": 602,
         "startChar": 4,
@@ -232,6 +369,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0634d621_2504a37b",
+        "filename": "src/tint/inspector/inspector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002536
+      },
+      "writtenOn": "2022-04-02T07:55:45Z",
+      "side": 1,
+      "message": "I am not sure whether this allow list checking should be take place in resolver or inspector, because we may allow or disallow a known WGSL extension, based on the corresponding WebGPU feature is required or not, so currently I think a valid WGSL program using known WGSL extension shall always pass validation, and WebGPU API will check the allow list of extension using inspector to make sure no unsupported WGSL extension for the current device is used, or raise a validation error. This `ValidateExtensionWhitelist` (renamed to `ValidateExtensionAllowlist`) in the inspector is used for this proposal. If we do the validation in resolver, I think we will have to get this allow list (device dependent) together with program code?",
+      "parentUuid": "23ac9720_babbe533",
+      "range": {
+        "startLine": 150,
+        "startChar": 7,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4742c4fd_51247a95",
         "filename": "src/tint/reader/wgsl/parser_impl.cc",
         "patchSetId": 2
@@ -243,6 +404,30 @@
       "writtenOn": "2022-04-01T12:35:58Z",
       "side": 1,
       "message": "Remove?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92fb9337_ea0291e8",
+        "filename": "src/tint/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002536
+      },
+      "writtenOn": "2022-04-02T07:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4742c4fd_51247a95",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -322,6 +507,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0078aaef_4e209903",
+        "filename": "src/tint/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002536
+      },
+      "writtenOn": "2022-04-02T07:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "304e0d14_fbde9d52",
+      "range": {
+        "startLine": 352,
+        "startChar": 36,
+        "endLine": 352,
+        "endChar": 37
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e31a47b_950a8e0d",
@@ -358,6 +567,30 @@
       "writtenOn": "2022-04-01T12:35:58Z",
       "side": 1,
       "message": "not",
+      "range": {
+        "startLine": 167,
+        "startChar": 36,
+        "endLine": 167,
+        "endChar": 38
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79611455_9e2c2b0a",
+        "filename": "src/tint/resolver/dependency_graph.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002536
+      },
+      "writtenOn": "2022-04-02T07:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b81cc36_ee49d777",
       "range": {
         "startLine": 167,
         "startChar": 36,
