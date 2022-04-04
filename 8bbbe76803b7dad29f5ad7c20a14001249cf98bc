@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "862fe803_ee477a67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2022-04-04T16:02:15Z",
+      "side": 1,
+      "message": "Thanks, I can only +1, tho, since I\u0027m not a member of the org (I think that is the reason but not sure).",
+      "parentUuid": "096d484d_7f7593cc",
+      "revId": "8bbbe76803b7dad29f5ad7c20a14001249cf98bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a73e1a8_9adcf387",
