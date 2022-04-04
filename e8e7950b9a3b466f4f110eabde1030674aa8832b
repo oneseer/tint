@@ -16,6 +16,23 @@
       "message": "This is a minor tweak that should lead to less time wasted trying unreasonably large programs.",
       "revId": "e8e7950b9a3b466f4f110eabde1030674aa8832b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f1d2b8_e28b62aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-04-04T15:26:01Z",
+      "side": 1,
+      "message": "The functional change lgtm.\n\nI am not sure about the changes to how namespaces are specified. The Google \u0026 Chromium style guides are silent on this issue. My immediate reaction is to not make the change to how the namespace is specified, since it would take this code out of conformance with the style of the rest of the repo.\n\nI am adding Antonio since he is more of an expert on modern C++ and will probably have opinions on coding style.\n\nIt might make sense to break the namespace and functional changes into 2 CLs, so that debating namespace style doesn\u0027t block your functional patch.",
+      "revId": "e8e7950b9a3b466f4f110eabde1030674aa8832b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
