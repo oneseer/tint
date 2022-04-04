@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "096d484d_7f7593cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-04-04T15:34:16Z",
+      "side": 1,
+      "message": "lgtm other then my style comments. I will let Vasyl +2, since he had function comments.",
+      "revId": "8bbbe76803b7dad29f5ad7c20a14001249cf98bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a73e1a8_9adcf387",
+        "filename": "src/tint/fuzzers/tint_ast_fuzzer/mutation_finders/change_unary_operators.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-04-04T15:34:16Z",
+      "side": 1,
+      "message": "see my comment namespace style",
+      "revId": "8bbbe76803b7dad29f5ad7c20a14001249cf98bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace84d4f_8aebf821",
+        "filename": "src/tint/fuzzers/tint_ast_fuzzer/mutation_finders/change_unary_operators.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-04-04T15:34:16Z",
+      "side": 1,
+      "message": "fyi (https://dawn-review.googlesource.com/c/tint/+/85580) I am unsure if we want to use this style vs\nnamespace tint {\nnamespace fuzzers {\n...\n}  // namespace fuzzers\n}  // namespace tint\n\nThis may need to be revised, but I wouldn\u0027t block landing on just this style issue",
+      "revId": "8bbbe76803b7dad29f5ad7c20a14001249cf98bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d53b2bd_735da1ee",
@@ -14,6 +65,23 @@
       "writtenOn": "2022-04-04T09:00:49Z",
       "side": 1,
       "message": "Hard for me to recall right now how it was meant to work but should we use the `new_node_id_map` here to remember the new node:\n```\nnew_node_id_map-\u003eAdd(cloned_replacement, message_.binary_expr_id());\n```\n\nIf it\u0027s not necessary, then it might be better to leave a comment why.",
+      "revId": "8bbbe76803b7dad29f5ad7c20a14001249cf98bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc5378b_fad3949d",
+        "filename": "src/tint/fuzzers/tint_ast_fuzzer/mutations/change_unary_operator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-04-04T15:34:16Z",
+      "side": 1,
+      "message": "See my comment about namespace style",
       "revId": "8bbbe76803b7dad29f5ad7c20a14001249cf98bc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
