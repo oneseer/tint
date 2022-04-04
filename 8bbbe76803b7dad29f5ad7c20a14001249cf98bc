@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d53b2bd_735da1ee",
+        "filename": "src/tint/fuzzers/tint_ast_fuzzer/mutations/change_unary_operator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2022-04-04T09:00:49Z",
+      "side": 1,
+      "message": "Hard for me to recall right now how it was meant to work but should we use the `new_node_id_map` here to remember the new node:\n```\nnew_node_id_map-\u003eAdd(cloned_replacement, message_.binary_expr_id());\n```\n\nIf it\u0027s not necessary, then it might be better to leave a comment why.",
+      "revId": "8bbbe76803b7dad29f5ad7c20a14001249cf98bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2405ee9_733b19bf",
+        "filename": "src/tint/fuzzers/tint_ast_fuzzer/mutations/change_unary_operator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2022-04-04T09:00:49Z",
+      "side": 1,
+      "message": "The comment is a bit ambiguous. AFAIK the function doesn\u0027t return a list but a single operator instead.",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 50
+      },
+      "revId": "8bbbe76803b7dad29f5ad7c20a14001249cf98bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
