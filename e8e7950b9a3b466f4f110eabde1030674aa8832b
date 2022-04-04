@@ -33,6 +33,24 @@
       "message": "The functional change lgtm.\n\nI am not sure about the changes to how namespaces are specified. The Google \u0026 Chromium style guides are silent on this issue. My immediate reaction is to not make the change to how the namespace is specified, since it would take this code out of conformance with the style of the rest of the repo.\n\nI am adding Antonio since he is more of an expert on modern C++ and will probably have opinions on coding style.\n\nIt might make sense to break the namespace and functional changes into 2 CLs, so that debating namespace style doesn\u0027t block your functional patch.",
       "revId": "e8e7950b9a3b466f4f110eabde1030674aa8832b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a11d83_cb452f6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-04-04T15:39:32Z",
+      "side": 1,
+      "message": "We have been opportunistically replacing nested namespaces with this C++17 style in Tint, so it\u0027s fine to do so in the fuzzer codebase IMHO.\n\n\u003e It might make sense to break the namespace and functional changes into 2 CLs, so that debating namespace style doesn\u0027t block your functional patch.\n\nI agree with Ryan here. Splitting the change also helps to make the signal to noise ratio higher.",
+      "parentUuid": "d7f1d2b8_e28b62aa",
+      "revId": "e8e7950b9a3b466f4f110eabde1030674aa8832b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
