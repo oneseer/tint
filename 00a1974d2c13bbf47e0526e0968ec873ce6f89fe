@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d71ece_d471e1ef",
+        "filename": "src/tint/resolver/resolver_validation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-04T11:37:17Z",
+      "side": 1,
+      "message": "Just as a reminder (no action needed), you can use the free-function `As` for this, which handles nulls:\n\n```\nif (auto* inc \u003d As\u003cast::IncrementDecrementStatement\u003e(stmt-\u003eDeclaration()-\u003einitializer)) {\n```",
+      "range": {
+        "startLine": 1407,
+        "startChar": 0,
+        "endLine": 1408,
+        "endChar": 67
+      },
+      "revId": "00a1974d2c13bbf47e0526e0968ec873ce6f89fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
