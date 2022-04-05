@@ -1906,7 +1906,8 @@ bool GeneratorImpl::EmitHandleVariable(const sem::Variable* var) {
     out << "layout(" << convert_texel_format_to_glsl(storage->texel_format())
         << ") ";
   }
-  if (!EmitTypeAndName(out, type, var->StorageClass(), var->Access(), name)) {
+  if (!EmitTypeAndName(out, type, ast::StorageClass::kUniform, var->Access(),
+                       name)) {
     return false;
   }
 
@@ -2552,7 +2553,7 @@ bool GeneratorImpl::EmitType(std::ostream& out,
     auto* depth_ms = tex->As<sem::DepthMultisampledTexture>();
     auto* sampled = tex->As<sem::SampledTexture>();
 
-    out << "uniform highp ";
+    out << "highp ";
 
     if (storage && storage->access() != ast::Access::kRead) {
       out << "writeonly ";
