@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af566e0f_f71c20bd",
+        "filename": "src/tint/transform/expand_compound_assignment.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-05T15:42:51Z",
+      "side": 1,
+      "message": "`IsAnyOf` is faster",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "1025317d299132ba6f02db531aef6e5a38c522af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
