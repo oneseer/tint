@@ -22,6 +22,30 @@
       },
       "revId": "ce94b1f7057cc950131a0e9dcc5935c5a27af54d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e6606d_b69af8bb",
+        "filename": "src/tint/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-04-05T18:23:24Z",
+      "side": 1,
+      "message": "Actually the if-statement isn\u0027t needed at all, as the `{` check is handled by the `expect_brace_block` below.",
+      "parentUuid": "f7ec1116_3774907b",
+      "range": {
+        "startLine": 1790,
+        "startChar": 2,
+        "endLine": 1795,
+        "endChar": 3
+      },
+      "revId": "ce94b1f7057cc950131a0e9dcc5935c5a27af54d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
