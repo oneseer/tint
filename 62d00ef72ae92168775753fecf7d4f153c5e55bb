@@ -417,6 +417,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "940f57a6_b56bbaac",
+        "filename": "src/tint/inspector/inspector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-05T14:13:35Z",
+      "side": 1,
+      "message": "If this is just to check that the API has enabled the given list of extensions, then this logic should probably be in Dawn, not Tint.\n\n\u003e Maybe call this function `CheckExtensionWhitelist` ?\n\nPlease use `Allowlist` instead of `Whitelist`.",
+      "parentUuid": "673427bd_bfd807ba",
+      "range": {
+        "startLine": 150,
+        "startChar": 7,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4742c4fd_51247a95",
         "filename": "src/tint/reader/wgsl/parser_impl.cc",
         "patchSetId": 2
