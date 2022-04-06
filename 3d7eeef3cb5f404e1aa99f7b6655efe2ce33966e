@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b573d573_8202fc28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-04-06T16:22:35Z",
+      "side": 1,
+      "message": "Kokoro flaked on one builder, manually adding tag.",
+      "revId": "3d7eeef3cb5f404e1aa99f7b6655efe2ce33966e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
