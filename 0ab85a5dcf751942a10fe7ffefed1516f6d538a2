@@ -76,6 +76,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c139966_d4c1eb9e",
+        "filename": "src/tint/writer/msl/generator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-04-06T02:06:42Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b871c94f_cad513a0",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 51
+      },
+      "revId": "0ab85a5dcf751942a10fe7ffefed1516f6d538a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8b459fa_2c938e16",
@@ -89,6 +113,30 @@
       "writtenOn": "2022-04-04T19:11:15Z",
       "side": 1,
       "message": "Lacking actual use / tests?",
+      "range": {
+        "startLine": 69,
+        "startChar": 25,
+        "endLine": 69,
+        "endChar": 72
+      },
+      "revId": "0ab85a5dcf751942a10fe7ffefed1516f6d538a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ef4c9b_e64ecb72",
+        "filename": "src/tint/writer/spirv/builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-04-06T02:06:42Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b8b459fa_2c938e16",
       "range": {
         "startLine": 69,
         "startChar": 25,
