@@ -22,6 +22,30 @@
       },
       "revId": "00a1974d2c13bbf47e0526e0968ec873ce6f89fe",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85f4e5f_21fba8b3",
+        "filename": "src/tint/resolver/resolver_validation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2022-04-06T13:49:56Z",
+      "side": 1,
+      "message": "I\u0027ve removed this code block now anyway, since these statements are now allowed in for-loop initializers.",
+      "parentUuid": "39d71ece_d471e1ef",
+      "range": {
+        "startLine": 1407,
+        "startChar": 0,
+        "endLine": 1408,
+        "endChar": 67
+      },
+      "revId": "00a1974d2c13bbf47e0526e0968ec873ce6f89fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
