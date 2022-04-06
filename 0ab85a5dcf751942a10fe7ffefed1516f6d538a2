@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbdc592_11c6c2bb",
+        "filename": "src/tint/writer/generate_external_texture_bindings.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-04-06T02:06:20Z",
+      "side": 1,
+      "message": "Yes, but I think it\u0027s worth doing that when refactoring the MSL binding code to see exactly what is reusable or not.",
+      "parentUuid": "fd5d328e_b9ba8f78",
+      "revId": "0ab85a5dcf751942a10fe7ffefed1516f6d538a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b871c94f_cad513a0",
