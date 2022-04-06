@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b466928_0caa378e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-04-06T17:47:57Z",
+      "side": 1,
+      "message": "Nice work! One minor suggestion, but good to land.",
+      "revId": "5eda45711ed6f6b5725808f55674f105089b61b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23f3363_a0d618af",
+        "filename": "src/tint/transform/expand_compound_assignment.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2022-04-06T17:47:57Z",
+      "side": 1,
+      "message": "suggestion: a good number of our transforms declare a member named \u0027b\u0027 (builder) that is a reference to ctx.dst. Will improve readability some.",
+      "range": {
+        "startLine": 82,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "5eda45711ed6f6b5725808f55674f105089b61b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
