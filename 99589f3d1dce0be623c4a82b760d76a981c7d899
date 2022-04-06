@@ -16,6 +16,23 @@
       "message": "Should be good now.",
       "revId": "99589f3d1dce0be623c4a82b760d76a981c7d899",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed81892_325b3c72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-06T11:53:16Z",
+      "side": 1,
+      "message": "Looking at this again, I\u0027m left a little confused about the direction we\u0027re heading in.\n\nAs I understand:\n* Dawn currently manually runs the `MultiplanarExternalTexture` transform.\n* This CL adds a new boolean flag for each of the backends to automatically generate multiplaner bindings. This CL uses this new bool field for the tint executable and fuzzers.\n* The long term goal is to migrate Dawn to using a writer option for these bindings, instead of manually running the `MultiplanarExternalTexture` transform.\n\nThis CL doesn\u0027t really get us any closer to Dawn\u0027s usage, as Dawn can\u0027t use this boolean. Instead Dawn needs to specify a full binding map for each writer.\n\nGiven that the end goal needs to be a binding map, why don\u0027t we add that to each writer\u0027s `Options`? We can then pull your binding allocator helper out to something that populates this map, and passes that into each of the `Options` for the fuzzer and tint exe.",
+      "revId": "99589f3d1dce0be623c4a82b760d76a981c7d899",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
