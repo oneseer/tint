@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ec72c2_319a9e59",
+        "filename": "src/tint/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3955,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2022-04-07T15:33:05Z",
+      "side": 1,
+      "message": "I found the rule in Vulkan 1.0\nhttps://www.khronos.org/registry/vulkan/specs/1.0/html/vkspec.html#_image_operations_overview \n\"The “Depth” operand of OpTypeImage is ignored.\"\n\nThose drivers have bugs, and apparently Vulkan CTS is not testing this.\n\nI filed Vulkan CTS coverage issue https://gitlab.khronos.org/Tracker/vk-gl-cts/-/issues/3603",
+      "range": {
+        "startLine": 3955,
+        "startChar": 0,
+        "endLine": 3955,
+        "endChar": 74
+      },
+      "revId": "72f81a6591e396e6e2c42ec8e8d1b25959b373cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
