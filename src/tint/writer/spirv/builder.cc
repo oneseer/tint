@@ -62,9 +62,7 @@
 #include "src/tint/writer/append_vector.h"
 #include "src/tint/writer/generate_external_texture_bindings.h"
 
-namespace tint {
-namespace writer {
-namespace spirv {
+namespace tint::writer::spirv {
 namespace {
 
 using BuiltinType = sem::BuiltinType;
@@ -3828,6 +3826,10 @@ uint32_t Builder::GenerateTypeIfNeeded(const sem::Type* type) {
   if (auto* depthTextureType = type->As<sem::DepthTexture>()) {
     type = builder_.create<sem::SampledTexture>(depthTextureType->dim(),
                                                 builder_.create<sem::F32>());
+  } else if (auto* multisampledDepthTextureType =
+                 type->As<sem::DepthMultisampledTexture>()) {
+    type = builder_.create<sem::MultisampledTexture>(
+        multisampledDepthTextureType->dim(), builder_.create<sem::F32>());
   }
 
   // Pointers and references with differing accesses should not result in a
@@ -4398,6 +4400,4 @@ Builder::Backedge& Builder::Backedge::operator=(
     const Builder::Backedge& other) = default;
 Builder::Backedge::~Backedge() = default;
 
-}  // namespace spirv
-}  // namespace writer
-}  // namespace tint
+}  // namespace tint::writer::spirv
