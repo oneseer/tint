@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36d9332_09e4e579",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-04-11T20:06:31Z",
+      "side": 1,
+      "message": "To confirm, this is just pulling previously reviewed CLs from Dawn-\u003eTint how an autoroller/etc would?",
+      "revId": "8e67265562c3ca98e97be5527b0ff02d876bb518",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
