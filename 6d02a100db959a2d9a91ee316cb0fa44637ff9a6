@@ -16,6 +16,24 @@
       "message": "Are these files needed for the testing story for changes coming from Dawn to Tint? I understand that the majority of the testing will be done in Dawn, but I assume there is going to be some level testing in Tint to make sure things still build, etc. I just want to confirm that these files are not needed for that.\n\nAlso is there going to need to be a matching Copybara config change to keep it from just re-importing these files?\n",
       "revId": "6d02a100db959a2d9a91ee316cb0fa44637ff9a6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7a0500_8ca6c287",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-04-12T14:50:14Z",
+      "side": 1,
+      "message": "Good questions\n\n\u003e Are these files needed for the testing story for changes coming from Dawn to Tint?\n\nI\u0027m assuming for now that the Dawn Kokoro bots will adequately test in Dawn. All `src/tint` is mirrored, so DEPS and build rules _could_ break things.\nIf we find that this becomes an issue, we can easily get the Tint kokoro bots to checkout Dawn, so we can still perform these tests.\n\n\u003e Also is there going to need to be a matching Copybara config change to keep it from just re-importing these files?\n\nCopybara is currently only configured to mirror `src/tint`, so nothing needs to change here.",
+      "parentUuid": "e68b4a64_dd4ed26c",
+      "revId": "6d02a100db959a2d9a91ee316cb0fa44637ff9a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
