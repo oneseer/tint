@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e68b4a64_dd4ed26c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-04-12T14:32:18Z",
+      "side": 1,
+      "message": "Are these files needed for the testing story for changes coming from Dawn to Tint? I understand that the majority of the testing will be done in Dawn, but I assume there is going to be some level testing in Tint to make sure things still build, etc. I just want to confirm that these files are not needed for that.\n\nAlso is there going to need to be a matching Copybara config change to keep it from just re-importing these files?\n",
+      "revId": "6d02a100db959a2d9a91ee316cb0fa44637ff9a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
