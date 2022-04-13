@@ -10,5 +10,6 @@ e8a7a6ec5578b7b3fb664b063b34b1278f7409e2	tint-scoped@luci-project-accounts.iam.g
 global:Change-Owner                     	Change Owner
 mdb:chrome-git-admins                   	mdb/chrome-git-admins
 mdb:copybara-git-readers                	mdb/copybara-git-readers
+mdb:copybara-git-writers                	mdb/copybara-git-writers
 mdb:kokoro                              	mdb/kokoro
 mdb:kokoro-dedicated                    	mdb/kokoro-dedicated
