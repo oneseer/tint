@@ -16,6 +16,24 @@
       "message": "Just to let you know that Tint development has been moved to the Dawn repo. Tint is now a read-only mirror of the Tint parts of Dawn.\n\nFortunately, it should be fairly easy to move this change over. I believe you can click the `DOWNLOAD` button in the Gerrit UI, then press `3` on your keyboard to copy the cherry-pick command to the clipboard. In a Dawn checkout, paste this and hit enter.\n\nPlease shout if you have issues.",
       "revId": "67d0ede3f7bc0ae4a94db7b8977273dad3d8ead1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec659f5a_3b7f3bd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002536
+      },
+      "writtenOn": "2022-04-14T00:29:31Z",
+      "side": 1,
+      "message": "Thanks, I have tried moving to Dawn repo, and the new CL (WIP) is https://dawn-review.googlesource.com/c/dawn/+/86623.",
+      "parentUuid": "322b39e4_0921ff49",
+      "revId": "67d0ede3f7bc0ae4a94db7b8977273dad3d8ead1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

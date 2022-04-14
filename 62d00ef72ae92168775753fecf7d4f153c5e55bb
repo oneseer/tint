@@ -344,6 +344,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20060cb_680f8982",
+        "filename": "src/tint/inspector/inspector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002536
+      },
+      "writtenOn": "2022-04-14T00:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97dc8a5c_02b77e14",
+      "range": {
+        "startLine": 147,
+        "startChar": 33,
+        "endLine": 147,
+        "endChar": 42
+      },
+      "revId": "62d00ef72ae92168775753fecf7d4f153c5e55bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23ac9720_babbe533",
