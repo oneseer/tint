@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d558e5_f863a499",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2022-04-25T15:37:07Z",
+      "side": 1,
+      "message": "PTAL\nThis isn\u0027t part of the files imported from Dawn, since it is a Tint CQ config file, so needs to be directly modified, instead of landing upstream and rolling in.",
+      "revId": "5105c8e45cb5534006b609b069db377a81c2ae98",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
