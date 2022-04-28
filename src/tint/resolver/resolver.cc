@@ -51,23 +51,23 @@
 #include "src/tint/ast/vector.h"
 #include "src/tint/ast/workgroup_attribute.h"
 #include "src/tint/sem/array.h"
-#include "src/tint/sem/atomic_type.h"
+#include "src/tint/sem/atomic.h"
 #include "src/tint/sem/call.h"
-#include "src/tint/sem/depth_multisampled_texture_type.h"
-#include "src/tint/sem/depth_texture_type.h"
+#include "src/tint/sem/depth_multisampled_texture.h"
+#include "src/tint/sem/depth_texture.h"
 #include "src/tint/sem/for_loop_statement.h"
 #include "src/tint/sem/function.h"
 #include "src/tint/sem/if_statement.h"
 #include "src/tint/sem/loop_statement.h"
 #include "src/tint/sem/member_accessor_expression.h"
 #include "src/tint/sem/module.h"
-#include "src/tint/sem/multisampled_texture_type.h"
-#include "src/tint/sem/pointer_type.h"
-#include "src/tint/sem/reference_type.h"
-#include "src/tint/sem/sampled_texture_type.h"
-#include "src/tint/sem/sampler_type.h"
+#include "src/tint/sem/multisampled_texture.h"
+#include "src/tint/sem/pointer.h"
+#include "src/tint/sem/reference.h"
+#include "src/tint/sem/sampled_texture.h"
+#include "src/tint/sem/sampler.h"
 #include "src/tint/sem/statement.h"
-#include "src/tint/sem/storage_texture_type.h"
+#include "src/tint/sem/storage_texture.h"
 #include "src/tint/sem/struct.h"
 #include "src/tint/sem/switch_statement.h"
 #include "src/tint/sem/type_constructor.h"
@@ -85,7 +85,8 @@ Resolver::Resolver(ProgramBuilder* builder)
     : builder_(builder),
       diagnostics_(builder->Diagnostics()),
       builtin_table_(BuiltinTable::Create(*builder)),
-      sem_(builder) {}
+      sem_(builder, dependencies_),
+      validator_(builder, sem_) {}
 
 Resolver::~Resolver() = default;
 
@@ -120,6 +121,10 @@ bool Resolver::ResolveInternal() {
   // Process all module-scope declarations in dependency order.
   for (auto* decl : dependencies_.ordered_globals) {
     Mark(decl);
+    // Enable directives don't have sem node.
+    if (decl->Is<ast::Enable>()) {
+      continue;
+    }
     if (!Switch(
             decl,  //
             [&](const ast::TypeDecl* td) { return TypeDecl(td); },
@@ -138,7 +143,7 @@ bool Resolver::ResolveInternal() {
 
   SetShadows();
 
-  if (!ValidatePipelineStages()) {
+  if (!validator_.PipelineStages(entry_points_)) {
     return false;
   }
 
@@ -172,7 +177,7 @@ sem::Type* Resolver::Type(const ast::Type* ty) {
         }
         if (auto* el = Type(t->type)) {
           if (auto* vector = builder_->create<sem::Vector>(el, t->width)) {
-            if (ValidateVector(vector, t->source)) {
+            if (validator_.Vector(vector, t->source)) {
               return vector;
             }
           }
@@ -188,7 +193,7 @@ sem::Type* Resolver::Type(const ast::Type* ty) {
           if (auto* column_type = builder_->create<sem::Vector>(el, t->rows)) {
             if (auto* matrix =
                     builder_->create<sem::Matrix>(column_type, t->columns)) {
-              if (ValidateMatrix(matrix, t->source)) {
+              if (validator_.Matrix(matrix, t->source)) {
                 return matrix;
               }
             }
@@ -200,7 +205,7 @@ sem::Type* Resolver::Type(const ast::Type* ty) {
       [&](const ast::Atomic* t) -> sem::Atomic* {
         if (auto* el = Type(t->type)) {
           auto* a = builder_->create<sem::Atomic>(el);
-          if (!ValidateAtomic(t, a)) {
+          if (!validator_.Atomic(t, a)) {
             return nullptr;
           }
           return a;
@@ -240,7 +245,7 @@ sem::Type* Resolver::Type(const ast::Type* ty) {
       },
       [&](const ast::StorageTexture* t) -> sem::StorageTexture* {
         if (auto* el = Type(t->type)) {
-          if (!ValidateStorageTexture(t)) {
+          if (!validator_.StorageTexture(t)) {
             return nullptr;
           }
           return builder_->create<sem::StorageTexture>(t->dim, t->format,
@@ -252,7 +257,7 @@ sem::Type* Resolver::Type(const ast::Type* ty) {
         return builder_->create<sem::ExternalTexture>();
       },
       [&](Default) {
-        auto* resolved = ResolvedSymbol(ty);
+        auto* resolved = sem_.ResolvedSymbol(ty);
         return Switch(
             resolved,  //
             [&](sem::Type* type) { return type; },
@@ -360,14 +365,14 @@ sem::Variable* Resolver::Variable(const ast::Variable* var,
       // If the store type is a texture type or a sampler type, then the
       // variable declaration must not have a storage class attribute. The
       // storage class will always be handle.
-      storage_class = ast::StorageClass::kUniformConstant;
+      storage_class = ast::StorageClass::kHandle;
     }
   }
 
   if (kind == VariableKind::kLocal && !var->is_const &&
       storage_class != ast::StorageClass::kFunction &&
-      IsValidationEnabled(var->attributes,
-                          ast::DisabledValidation::kIgnoreStorageClass)) {
+      validator_.IsValidationEnabled(
+          var->attributes, ast::DisabledValidation::kIgnoreStorageClass)) {
     AddError("function variable has a non-function storage class", var->source);
     return nullptr;
   }
@@ -385,8 +390,8 @@ sem::Variable* Resolver::Variable(const ast::Variable* var,
         builder_->create<sem::Reference>(storage_ty, storage_class, access);
   }
 
-  if (rhs && !ValidateVariableConstructorOrCast(var, storage_class, storage_ty,
-                                                rhs->Type())) {
+  if (rhs && !validator_.VariableConstructorOrCast(var, storage_class,
+                                                   storage_ty, rhs->Type())) {
     return nullptr;
   }
 
@@ -467,7 +472,7 @@ ast::Access Resolver::DefaultAccessForStorageClass(
   switch (storage_class) {
     case ast::StorageClass::kStorage:
     case ast::StorageClass::kUniform:
-    case ast::StorageClass::kUniformConstant:
+    case ast::StorageClass::kHandle:
       return ast::Access::kRead;
     default:
       break;
@@ -547,17 +552,17 @@ sem::GlobalVariable* Resolver::GlobalVariable(const ast::Variable* var) {
     }
   }
 
-  if (!ValidateNoDuplicateAttributes(var->attributes)) {
+  if (!validator_.NoDuplicateAttributes(var->attributes)) {
     return nullptr;
   }
 
-  if (!ValidateGlobalVariable(sem)) {
+  if (!validator_.GlobalVariable(sem, constant_ids_, atomic_composite_info_)) {
     return nullptr;
   }
 
   // TODO(bclayton): Call this at the end of resolve on all uniform and storage
   // referenced structs
-  if (!ValidateStorageClassLayout(sem, valid_type_storage_layouts_)) {
+  if (!validator_.StorageClassLayout(sem, valid_type_storage_layouts_)) {
     return nullptr;
   }
 
@@ -592,7 +597,7 @@ sem::Function* Resolver::Function(const ast::Function* decl) {
     for (auto* attr : param->attributes) {
       Mark(attr);
     }
-    if (!ValidateNoDuplicateAttributes(param->attributes)) {
+    if (!validator_.NoDuplicateAttributes(param->attributes)) {
       return nullptr;
     }
 
@@ -691,21 +696,21 @@ sem::Function* Resolver::Function(const ast::Function* decl) {
   for (auto* attr : decl->attributes) {
     Mark(attr);
   }
-  if (!ValidateNoDuplicateAttributes(decl->attributes)) {
+  if (!validator_.NoDuplicateAttributes(decl->attributes)) {
     return nullptr;
   }
 
   for (auto* attr : decl->return_type_attributes) {
     Mark(attr);
   }
-  if (!ValidateNoDuplicateAttributes(decl->return_type_attributes)) {
+  if (!validator_.NoDuplicateAttributes(decl->return_type_attributes)) {
     return nullptr;
   }
 
   auto stage = current_function_
                    ? current_function_->Declaration()->PipelineStage()
                    : ast::PipelineStage::kNone;
-  if (!ValidateFunction(func, stage)) {
+  if (!validator_.Function(func, stage)) {
     return nullptr;
   }
 
@@ -809,7 +814,7 @@ bool Resolver::WorkgroupSize(const ast::Function* func) {
           << "could not resolve constant workgroup_size constant value";
       continue;
     }
-    // Validate and set the default value for this dimension.
+    // validator_.Validate and set the default value for this dimension.
     if (is_i32 ? value.Elements()[0].i32 < 1 : value.Elements()[0].u32 < 1) {
       AddError("workgroup_size argument must be at least 1", values[i]->source);
       return false;
@@ -843,7 +848,7 @@ bool Resolver::Statements(const ast::StatementList& stmts) {
 
   current_statement_->Behaviors() = behaviors;
 
-  if (!ValidateStatements(stmts)) {
+  if (!validator_.Statements(stmts)) {
     return false;
   }
 
@@ -958,7 +963,7 @@ sem::IfStatement* Resolver::IfStatement(const ast::IfStatement* stmt) {
       sem->Behaviors().Add(sem::Behavior::kNext);
     }
 
-    return ValidateIfStatement(sem);
+    return validator_.IfStatement(sem);
   });
 }
 
@@ -989,7 +994,7 @@ sem::ElseStatement* Resolver::ElseStatement(const ast::ElseStatement* stmt) {
     }
     sem->Behaviors().Add(body->Behaviors());
 
-    return ValidateElseStatement(sem);
+    return validator_.ElseStatement(sem);
   });
 }
 
@@ -1039,7 +1044,7 @@ sem::LoopStatement* Resolver::LoopStatement(const ast::LoopStatement* stmt) {
       }
       behaviors.Remove(sem::Behavior::kBreak, sem::Behavior::kContinue);
 
-      return ValidateLoopStatement(sem);
+      return validator_.LoopStatement(sem);
     });
   });
 }
@@ -1095,7 +1100,7 @@ sem::ForLoopStatement* Resolver::ForLoopStatement(
     }
     behaviors.Remove(sem::Behavior::kBreak, sem::Behavior::kContinue);
 
-    return ValidateForLoopStatement(sem);
+    return validator_.ForLoopStatement(sem);
   });
 }
 
@@ -1208,7 +1213,8 @@ sem::Expression* Resolver::IndexAccessor(
   auto val = EvaluateConstantValue(expr, ty);
   bool has_side_effects = idx->HasSideEffects() || obj->HasSideEffects();
   auto* sem = builder_->create<sem::Expression>(expr, ty, current_statement_,
-                                                val, has_side_effects);
+                                                val, has_side_effects,
+                                                obj->SourceVariable());
   sem->Behaviors() = idx->Behaviors() + obj->Behaviors();
   return sem;
 }
@@ -1226,7 +1232,7 @@ sem::Expression* Resolver::Bitcast(const ast::BitcastExpression* expr) {
 
   sem->Behaviors() = inner->Behaviors();
 
-  if (!ValidateBitcast(expr, ty)) {
+  if (!validator_.Bitcast(expr, ty)) {
     return nullptr;
   }
 
@@ -1316,7 +1322,7 @@ sem::Call* Resolver::Call(const ast::CallExpression* expr) {
           Mark(vec);
           auto* v = builder_->create<sem::Vector>(
               arg_el_ty, static_cast<uint32_t>(vec->width));
-          if (!ValidateVector(v, vec->source)) {
+          if (!validator_.Vector(v, vec->source)) {
             return nullptr;
           }
           builder_->Sem().Add(vec, v);
@@ -1337,7 +1343,7 @@ sem::Call* Resolver::Call(const ast::CallExpression* expr) {
           auto* column_type =
               builder_->create<sem::Vector>(arg_el_ty, mat->rows);
           auto* m = builder_->create<sem::Matrix>(column_type, mat->columns);
-          if (!ValidateMatrix(m, mat->source)) {
+          if (!validator_.Matrix(m, mat->source)) {
             return nullptr;
           }
           builder_->Sem().Add(mat, m);
@@ -1359,7 +1365,7 @@ sem::Call* Resolver::Call(const ast::CallExpression* expr) {
   auto* ident = expr->target.name;
   Mark(ident);
 
-  auto* resolved = ResolvedSymbol(ident);
+  auto* resolved = sem_.ResolvedSymbol(ident);
   return Switch(
       resolved,  //
       [&](sem::Type* type) { return type_ctor_or_conv(type); },
@@ -1414,7 +1420,7 @@ sem::Call* Resolver::BuiltinCall(const ast::CallExpression* expr,
   current_function_->AddDirectlyCalledBuiltin(builtin);
 
   if (IsTextureBuiltin(builtin_type)) {
-    if (!ValidateTextureBuiltinFunction(call)) {
+    if (!validator_.TextureBuiltinFunction(call)) {
       return nullptr;
     }
     // Collect a texture/sampler pair for this builtin.
@@ -1436,7 +1442,7 @@ sem::Call* Resolver::BuiltinCall(const ast::CallExpression* expr,
     }
   }
 
-  if (!ValidateBuiltinCall(call)) {
+  if (!validator_.BuiltinCall(call)) {
     return nullptr;
   }
 
@@ -1500,7 +1506,7 @@ sem::Call* Resolver::FunctionCall(
 
   call->Behaviors() = arg_behaviors + target->Behaviors();
 
-  if (!ValidateFunctionCall(call)) {
+  if (!validator_.FunctionCall(call, current_statement_)) {
     return nullptr;
   }
 
@@ -1527,23 +1533,23 @@ sem::Call* Resolver::TypeConversion(const ast::CallExpression* expr,
         bool ok = Switch(
             target,
             [&](const sem::Vector* vec_type) {
-              return ValidateVectorConstructorOrCast(expr, vec_type);
+              return validator_.VectorConstructorOrCast(expr, vec_type);
             },
             [&](const sem::Matrix* mat_type) {
               // Note: Matrix types currently cannot be converted (the element
               // type must only be f32). We implement this for the day we
               // support other matrix element types.
-              return ValidateMatrixConstructorOrCast(expr, mat_type);
+              return validator_.MatrixConstructorOrCast(expr, mat_type);
             },
             [&](const sem::Array* arr_type) {
-              return ValidateArrayConstructorOrCast(expr, arr_type);
+              return validator_.ArrayConstructorOrCast(expr, arr_type);
             },
             [&](const sem::Struct* struct_type) {
-              return ValidateStructureConstructorOrCast(expr, struct_type);
+              return validator_.StructureConstructorOrCast(expr, struct_type);
             },
             [&](Default) {
               if (target->is_scalar()) {
-                return ValidateScalarConstructorOrCast(expr, target);
+                return validator_.ScalarConstructorOrCast(expr, target);
               }
               AddError("type is not constructible", expr->source);
               return false;
@@ -1593,20 +1599,20 @@ sem::Call* Resolver::TypeConstructor(
         bool ok = Switch(
             ty,
             [&](const sem::Vector* vec_type) {
-              return ValidateVectorConstructorOrCast(expr, vec_type);
+              return validator_.VectorConstructorOrCast(expr, vec_type);
             },
             [&](const sem::Matrix* mat_type) {
-              return ValidateMatrixConstructorOrCast(expr, mat_type);
+              return validator_.MatrixConstructorOrCast(expr, mat_type);
             },
             [&](const sem::Array* arr_type) {
-              return ValidateArrayConstructorOrCast(expr, arr_type);
+              return validator_.ArrayConstructorOrCast(expr, arr_type);
             },
             [&](const sem::Struct* struct_type) {
-              return ValidateStructureConstructorOrCast(expr, struct_type);
+              return validator_.StructureConstructorOrCast(expr, struct_type);
             },
             [&](Default) {
               if (ty->is_scalar()) {
-                return ValidateScalarConstructorOrCast(expr, ty);
+                return validator_.ScalarConstructorOrCast(expr, ty);
               }
               AddError("type is not constructible", expr->source);
               return false;
@@ -1652,7 +1658,7 @@ sem::Expression* Resolver::Literal(const ast::LiteralExpression* literal) {
 
 sem::Expression* Resolver::Identifier(const ast::IdentifierExpression* expr) {
   auto symbol = expr->symbol;
-  auto* resolved = ResolvedSymbol(expr);
+  auto* resolved = sem_.ResolvedSymbol(expr);
   if (auto* var = As<sem::Variable>(resolved)) {
     auto* user =
         builder_->create<sem::VariableUser>(expr, current_statement_, var);
@@ -1730,6 +1736,7 @@ sem::Expression* Resolver::MemberAccessor(
     const ast::MemberAccessorExpression* expr) {
   auto* structure = sem_.TypeOf(expr->structure);
   auto* storage_ty = structure->UnwrapRef();
+  auto* source_var = sem_.Get(expr->structure)->SourceVariable();
 
   const sem::Type* ret = nullptr;
   std::vector<uint32_t> swizzle;
@@ -1765,7 +1772,7 @@ sem::Expression* Resolver::MemberAccessor(
     }
 
     return builder_->create<sem::StructMemberAccess>(
-        expr, ret, current_statement_, member, has_side_effects);
+        expr, ret, current_statement_, member, has_side_effects, source_var);
   }
 
   if (auto* vec = storage_ty->As<sem::Vector>()) {
@@ -1838,7 +1845,8 @@ sem::Expression* Resolver::MemberAccessor(
                                           static_cast<uint32_t>(size));
     }
     return builder_->create<sem::Swizzle>(expr, ret, current_statement_,
-                                          std::move(swizzle), has_side_effects);
+                                          std::move(swizzle), has_side_effects,
+                                          source_var);
   }
 
   AddError(
@@ -2046,6 +2054,7 @@ sem::Expression* Resolver::UnaryOp(const ast::UnaryOpExpression* unary) {
   }
 
   const sem::Type* ty = nullptr;
+  const sem::Variable* source_var = nullptr;
 
   switch (unary->op) {
     case ast::UnaryOp::kNot:
@@ -2104,6 +2113,8 @@ sem::Expression* Resolver::UnaryOp(const ast::UnaryOpExpression* unary) {
 
         ty = builder_->create<sem::Pointer>(ref->StoreType(),
                                             ref->StorageClass(), ref->Access());
+
+        source_var = expr->SourceVariable();
       } else {
         AddError("cannot take the address of expression", unary->expr->source);
         return nullptr;
@@ -2114,6 +2125,7 @@ sem::Expression* Resolver::UnaryOp(const ast::UnaryOpExpression* unary) {
       if (auto* ptr = expr_ty->As<sem::Pointer>()) {
         ty = builder_->create<sem::Reference>(
             ptr->StoreType(), ptr->StorageClass(), ptr->Access());
+        source_var = expr->SourceVariable();
       } else {
         AddError("cannot dereference expression of type '" +
                      sem_.TypeNameOf(expr_ty) + "'",
@@ -2124,8 +2136,8 @@ sem::Expression* Resolver::UnaryOp(const ast::UnaryOpExpression* unary) {
   }
 
   auto val = EvaluateConstantValue(unary, ty);
-  auto* sem = builder_->create<sem::Expression>(unary, ty, current_statement_,
-                                                val, expr->HasSideEffects());
+  auto* sem = builder_->create<sem::Expression>(
+      unary, ty, current_statement_, val, expr->HasSideEffects(), source_var);
   sem->Behaviors() = expr->Behaviors();
   return sem;
 }
@@ -2156,7 +2168,8 @@ sem::Array* Resolver::Array(const ast::Array* arr) {
     return nullptr;
   }
 
-  if (!IsPlain(elem_type)) {  // Check must come before GetDefaultAlignAndSize()
+  if (!validator_.IsPlain(
+          elem_type)) {  // Check must come before GetDefaultAlignAndSize()
     AddError(sem_.TypeNameOf(elem_type) +
                  " cannot be used as an element type of an array",
              source);
@@ -2166,7 +2179,7 @@ sem::Array* Resolver::Array(const ast::Array* arr) {
   uint32_t el_align = elem_type->Align();
   uint32_t el_size = elem_type->Size();
 
-  if (!ValidateNoDuplicateAttributes(arr->attributes)) {
+  if (!validator_.NoDuplicateAttributes(arr->attributes)) {
     return nullptr;
   }
 
@@ -2176,7 +2189,7 @@ sem::Array* Resolver::Array(const ast::Array* arr) {
     Mark(attr);
     if (auto* sd = attr->As<ast::StrideAttribute>()) {
       explicit_stride = sd->stride;
-      if (!ValidateArrayStrideAttribute(sd, el_size, el_align, source)) {
+      if (!validator_.ArrayStrideAttribute(sd, el_size, el_align, source)) {
         return nullptr;
       }
       continue;
@@ -2210,7 +2223,7 @@ sem::Array* Resolver::Array(const ast::Array* arr) {
 
     if (auto* ident = count_expr->As<ast::IdentifierExpression>()) {
       // Make sure the identifier is a non-overridable module-scope constant.
-      auto* var = ResolvedSymbol<sem::GlobalVariable>(ident);
+      auto* var = sem_.ResolvedSymbol<sem::GlobalVariable>(ident);
       if (!var || !var->Declaration()->is_const) {
         AddError("array size identifier must be a module-scope constant",
                  size_source);
@@ -2266,7 +2279,7 @@ sem::Array* Resolver::Array(const ast::Array* arr) {
       elem_type, count, el_align, static_cast<uint32_t>(size),
       static_cast<uint32_t>(stride), static_cast<uint32_t>(implicit_stride));
 
-  if (!ValidateArray(out, source)) {
+  if (!validator_.Array(out, source)) {
     return nullptr;
   }
 
@@ -2287,14 +2300,14 @@ sem::Type* Resolver::Alias(const ast::Alias* alias) {
   if (!ty) {
     return nullptr;
   }
-  if (!ValidateAlias(alias)) {
+  if (!validator_.Alias(alias)) {
     return nullptr;
   }
   return ty;
 }
 
 sem::Struct* Resolver::Structure(const ast::Struct* str) {
-  if (!ValidateNoDuplicateAttributes(str->attributes)) {
+  if (!validator_.NoDuplicateAttributes(str->attributes)) {
     return nullptr;
   }
   for (auto* attr : str->attributes) {
@@ -2335,8 +2348,8 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
       return nullptr;
     }
 
-    // Validate member type
-    if (!IsPlain(type)) {
+    // validator_.Validate member type
+    if (!validator_.IsPlain(type)) {
       AddError(sem_.TypeNameOf(type) +
                    " cannot be used as the type of a structure member",
                member->source);
@@ -2347,7 +2360,7 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
     uint64_t align = type->Align();
     uint64_t size = type->Size();
 
-    if (!ValidateNoDuplicateAttributes(member->attributes)) {
+    if (!validator_.NoDuplicateAttributes(member->attributes)) {
       return nullptr;
     }
 
@@ -2453,7 +2466,7 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
   auto stage = current_function_
                    ? current_function_->Declaration()->PipelineStage()
                    : ast::PipelineStage::kNone;
-  if (!ValidateStructure(out, stage)) {
+  if (!validator_.Structure(out, stage)) {
     return nullptr;
   }
 
@@ -2479,7 +2492,8 @@ sem::Statement* Resolver::ReturnStatement(const ast::ReturnStatement* stmt) {
     // is available for validation.
     auto* ret_type = stmt->value ? sem_.TypeOf(stmt->value)->UnwrapRef()
                                  : builder_->create<sem::Void>();
-    return ValidateReturn(stmt, current_function_->ReturnType(), ret_type);
+    return validator_.Return(stmt, current_function_->ReturnType(), ret_type,
+                             current_statement_);
   });
 }
 
@@ -2510,7 +2524,7 @@ sem::SwitchStatement* Resolver::SwitchStatement(
     }
     behaviors.Remove(sem::Behavior::kBreak, sem::Behavior::kFallthrough);
 
-    return ValidateSwitch(stmt);
+    return validator_.SwitchStatement(stmt);
   });
 }
 
@@ -2542,7 +2556,7 @@ sem::Statement* Resolver::VariableDeclStatement(
       sem->Behaviors() = ctor->Behaviors();
     }
 
-    return ValidateVariable(var);
+    return validator_.Variable(var);
   });
 }
 
@@ -2567,7 +2581,7 @@ sem::Statement* Resolver::AssignmentStatement(
       behaviors.Add(lhs->Behaviors());
     }
 
-    return ValidateAssignment(stmt, sem_.TypeOf(stmt->rhs));
+    return validator_.Assignment(stmt, sem_.TypeOf(stmt->rhs));
   });
 }
 
@@ -2577,7 +2591,7 @@ sem::Statement* Resolver::BreakStatement(const ast::BreakStatement* stmt) {
   return StatementScope(stmt, sem, [&] {
     sem->Behaviors() = sem::Behavior::kBreak;
 
-    return ValidateBreakStatement(sem);
+    return validator_.BreakStatement(sem, current_statement_);
   });
 }
 
@@ -2620,7 +2634,7 @@ sem::Statement* Resolver::CompoundAssignmentStatement(
                stmt->source);
       return false;
     }
-    return ValidateAssignment(stmt, ty);
+    return validator_.Assignment(stmt, ty);
   });
 }
 
@@ -2639,7 +2653,7 @@ sem::Statement* Resolver::ContinueStatement(
       }
     }
 
-    return ValidateContinueStatement(sem);
+    return validator_.ContinueStatement(sem, current_statement_);
   });
 }
 
@@ -2650,7 +2664,7 @@ sem::Statement* Resolver::DiscardStatement(const ast::DiscardStatement* stmt) {
     sem->Behaviors() = sem::Behavior::kDiscard;
     current_function_->SetHasDiscard();
 
-    return ValidateDiscardStatement(sem);
+    return validator_.DiscardStatement(sem, current_statement_);
   });
 }
 
@@ -2661,7 +2675,7 @@ sem::Statement* Resolver::FallthroughStatement(
   return StatementScope(stmt, sem, [&] {
     sem->Behaviors() = sem::Behavior::kFallthrough;
 
-    return ValidateFallthroughStatement(sem);
+    return validator_.FallthroughStatement(sem);
   });
 }
 
@@ -2676,7 +2690,7 @@ sem::Statement* Resolver::IncrementDecrementStatement(
     }
     sem->Behaviors() = lhs->Behaviors();
 
-    return ValidateIncrementDecrementStatement(stmt);
+    return validator_.IncrementDecrementStatement(stmt);
   });
 }
 
@@ -2718,7 +2732,7 @@ bool Resolver::ApplyStorageClassUsageToType(ast::StorageClass sc,
         sc, const_cast<sem::Type*>(arr->ElemType()), usage);
   }
 
-  if (ast::IsHostShareable(sc) && !IsHostShareable(ty)) {
+  if (ast::IsHostShareable(sc) && !validator_.IsHostShareable(ty)) {
     std::stringstream err;
     err << "Type '" << sem_.TypeNameOf(ty)
         << "' cannot be used in storage class '" << sc
@@ -2782,62 +2796,6 @@ void Resolver::AddNote(const std::string& msg, const Source& source) const {
   diagnostics_.add_note(diag::System::Resolver, msg, source);
 }
 
-// https://gpuweb.github.io/gpuweb/wgsl/#plain-types-section
-bool Resolver::IsPlain(const sem::Type* type) const {
-  return type->is_scalar() ||
-         type->IsAnyOf<sem::Atomic, sem::Vector, sem::Matrix, sem::Array,
-                       sem::Struct>();
-}
-
-// https://gpuweb.github.io/gpuweb/wgsl/#fixed-footprint-types
-bool Resolver::IsFixedFootprint(const sem::Type* type) const {
-  return Switch(
-      type,                                      //
-      [&](const sem::Vector*) { return true; },  //
-      [&](const sem::Matrix*) { return true; },  //
-      [&](const sem::Atomic*) { return true; },
-      [&](const sem::Array* arr) {
-        return !arr->IsRuntimeSized() && IsFixedFootprint(arr->ElemType());
-      },
-      [&](const sem::Struct* str) {
-        for (auto* member : str->Members()) {
-          if (!IsFixedFootprint(member->Type())) {
-            return false;
-          }
-        }
-        return true;
-      },
-      [&](Default) { return type->is_scalar(); });
-}
-
-// https://gpuweb.github.io/gpuweb/wgsl.html#storable-types
-bool Resolver::IsStorable(const sem::Type* type) const {
-  return IsPlain(type) || type->IsAnyOf<sem::Texture, sem::Sampler>();
-}
-
-// https://gpuweb.github.io/gpuweb/wgsl.html#host-shareable-types
-bool Resolver::IsHostShareable(const sem::Type* type) const {
-  if (type->IsAnyOf<sem::I32, sem::U32, sem::F32>()) {
-    return true;
-  }
-  return Switch(
-      type,  //
-      [&](const sem::Vector* vec) { return IsHostShareable(vec->type()); },
-      [&](const sem::Matrix* mat) { return IsHostShareable(mat->type()); },
-      [&](const sem::Array* arr) { return IsHostShareable(arr->ElemType()); },
-      [&](const sem::Struct* str) {
-        for (auto* member : str->Members()) {
-          if (!IsHostShareable(member->Type())) {
-            return false;
-          }
-        }
-        return true;
-      },
-      [&](const sem::Atomic* atomic) {
-        return IsHostShareable(atomic->Type());
-      });
-}
-
 bool Resolver::IsBuiltin(Symbol symbol) const {
   std::string name = builder_->Symbols().NameFor(symbol);
   return sem::ParseBuiltinType(name) != sem::BuiltinType::kNone;
@@ -2847,26 +2805,6 @@ bool Resolver::IsCallStatement(const ast::Expression* expr) const {
   return current_statement_ &&
          Is<ast::CallStatement>(current_statement_->Declaration(),
                                 [&](auto* stmt) { return stmt->expr == expr; });
-}
-
-const ast::Statement* Resolver::ClosestContinuing(bool stop_at_loop) const {
-  for (const auto* s = current_statement_; s != nullptr; s = s->Parent()) {
-    if (stop_at_loop && s->Is<sem::LoopStatement>()) {
-      break;
-    }
-    if (s->Is<sem::LoopContinuingBlockStatement>()) {
-      return s->Declaration();
-    }
-    if (auto* f = As<sem::ForLoopStatement>(s->Parent())) {
-      if (f->Declaration()->continuing == s->Declaration()) {
-        return s->Declaration();
-      }
-      if (stop_at_loop) {
-        break;
-      }
-    }
-  }
-  return nullptr;
 }
 
 ////////////////////////////////////////////////////////////////////////////////

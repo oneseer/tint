@@ -20,7 +20,7 @@
 #include "src/tint/sem/block_statement.h"
 #include "src/tint/sem/for_loop_statement.h"
 #include "src/tint/sem/if_statement.h"
-#include "src/tint/sem/reference_type.h"
+#include "src/tint/sem/reference.h"
 #include "src/tint/sem/variable.h"
 #include "src/tint/utils/reverse.h"
 
@@ -211,7 +211,7 @@ class HoistToDeclBefore::State {
     auto name = b.Symbols().New(decl_name);
 
     // Construct the let/var that holds the hoisted expr
-    auto* v = as_const ? b.Const(name, nullptr, ctx.Clone(expr))
+    auto* v = as_const ? b.Let(name, nullptr, ctx.Clone(expr))
                        : b.Var(name, nullptr, ctx.Clone(expr));
     auto* decl = b.Decl(v);
 

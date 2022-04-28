@@ -29,18 +29,18 @@
 #include "src/tint/ast/variable_decl_statement.h"
 #include "src/tint/debug.h"
 #include "src/tint/sem/array.h"
-#include "src/tint/sem/atomic_type.h"
+#include "src/tint/sem/atomic.h"
 #include "src/tint/sem/block_statement.h"
 #include "src/tint/sem/call.h"
-#include "src/tint/sem/depth_multisampled_texture_type.h"
-#include "src/tint/sem/depth_texture_type.h"
+#include "src/tint/sem/depth_multisampled_texture.h"
+#include "src/tint/sem/depth_texture.h"
 #include "src/tint/sem/function.h"
 #include "src/tint/sem/member_accessor_expression.h"
 #include "src/tint/sem/module.h"
-#include "src/tint/sem/multisampled_texture_type.h"
-#include "src/tint/sem/sampled_texture_type.h"
+#include "src/tint/sem/multisampled_texture.h"
+#include "src/tint/sem/sampled_texture.h"
 #include "src/tint/sem/statement.h"
-#include "src/tint/sem/storage_texture_type.h"
+#include "src/tint/sem/storage_texture.h"
 #include "src/tint/sem/struct.h"
 #include "src/tint/sem/type_constructor.h"
 #include "src/tint/sem/type_conversion.h"
@@ -282,6 +282,11 @@ bool GeneratorImpl::Generate() {
           return false;
         }
       }
+    } else if (auto* ext = decl->As<ast::Enable>()) {
+      // Record the required extension for generating extension directive later
+      if (!RecordExtension(ext)) {
+        return false;
+      }
     } else {
       TINT_ICE(Writer, diagnostics_)
           << "unhandled module-scope declaration: " << decl->TypeInfo().name;
@@ -312,6 +317,21 @@ bool GeneratorImpl::Generate() {
     current_buffer_->Insert(helpers_, helpers_insertion_point, indent);
     helpers_insertion_point += helpers_.lines.size();
   }
+
+  return true;
+}
+
+bool GeneratorImpl::RecordExtension(const ast::Enable*) {
+  /*
+  Deal with extension node here, recording it within the generator for
+  later emition.
+  For example:
+  ```
+    if (ext->kind == ast::Enable::ExtensionKind::kF16) {
+    require_fp16_ = true;
+    }
+  ```
+  */
 
   return true;
 }
@@ -1928,7 +1948,7 @@ bool GeneratorImpl::EmitGlobalVariable(const ast::Variable* global) {
       return EmitUniformVariable(sem);
     case ast::StorageClass::kStorage:
       return EmitStorageVariable(sem);
-    case ast::StorageClass::kUniformConstant:
+    case ast::StorageClass::kHandle:
       return EmitHandleVariable(sem);
     case ast::StorageClass::kPrivate:
       return EmitPrivateVariable(sem);
@@ -2207,6 +2227,9 @@ bool GeneratorImpl::EmitEntryPointFunction(const ast::Function* func) {
   // Emit original entry point function body
   {
     ScopedIndent si(this);
+    if (func->PipelineStage() == ast::PipelineStage::kVertex) {
+      line() << "gl_PointSize = 1.0;";
+    }
 
     if (!EmitStatements(func->body->statements)) {
       return false;
@@ -2587,7 +2610,7 @@ bool GeneratorImpl::EmitType(std::ostream& out,
       break;
     }
     case ast::StorageClass::kUniform:
-    case ast::StorageClass::kUniformConstant: {
+    case ast::StorageClass::kHandle: {
       out << "uniform ";
       break;
     }
@@ -2656,9 +2679,10 @@ bool GeneratorImpl::EmitType(std::ostream& out,
     if (storage && storage->access() != ast::Access::kRead) {
       out << "writeonly ";
     }
-    auto* subtype = sampled
-                        ? sampled->type()
-                        : storage ? storage->type() : ms ? ms->type() : nullptr;
+    auto* subtype = sampled   ? sampled->type()
+                    : storage ? storage->type()
+                    : ms      ? ms->type()
+                              : nullptr;
     if (!subtype || subtype->Is<sem::F32>()) {
     } else if (subtype->Is<sem::I32>()) {
       out << "i";
