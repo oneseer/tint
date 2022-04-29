@@ -22,7 +22,7 @@
 
 #include "src/tint/ast/workgroup_attribute.h"
 #include "src/tint/program_builder.h"
-#include "src/tint/sem/atomic_type.h"
+#include "src/tint/sem/atomic.h"
 #include "src/tint/sem/function.h"
 #include "src/tint/sem/variable.h"
 #include "src/tint/utils/map.h"
@@ -351,7 +351,7 @@ struct ZeroInitWorkgroupMemory::State {
                     ast::BinaryOp::kModulo, iteration(), b.Expr(index.modulo))
               : iteration();
       auto* div = (index.division != 1u) ? b.Div(mod, index.division) : mod;
-      auto* decl = b.Decl(b.Const(name, b.ty.u32(), div));
+      auto* decl = b.Decl(b.Let(name, b.ty.u32(), div));
       stmts.emplace_back(decl);
     }
     return stmts;

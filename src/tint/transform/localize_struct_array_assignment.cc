@@ -22,7 +22,7 @@
 #include "src/tint/program_builder.h"
 #include "src/tint/sem/expression.h"
 #include "src/tint/sem/member_accessor_expression.h"
-#include "src/tint/sem/reference_type.h"
+#include "src/tint/sem/reference.h"
 #include "src/tint/sem/statement.h"
 #include "src/tint/sem/variable.h"
 #include "src/tint/transform/simplify_pointers.h"
@@ -68,40 +68,25 @@ class LocalizeStructArrayAssignment::State {
   std::pair<const sem::Type*, ast::StorageClass>
   GetOriginatingTypeAndStorageClass(
       const ast::AssignmentStatement* assign_stmt) {
-    // Get first IdentifierExpr from lhs of assignment, which should resolve to
-    // the pointer or reference of the originating variable of the assignment.
-    // TraverseExpressions traverses left to right, and this code depends on the
-    // fact that for an assignment statement, the variable will be the left-most
-    // expression.
-    // TODO(crbug.com/tint/1341): do this in the Resolver, setting the
-    // originating variable on sem::Expression.
-    const ast::IdentifierExpression* ident = nullptr;
-    ast::TraverseExpressions(assign_stmt->lhs, b.Diagnostics(),
-                             [&](const ast::IdentifierExpression* id) {
-                               ident = id;
-                               return ast::TraverseAction::Stop;
-                             });
-    auto* sem_var_user = ctx.src->Sem().Get<sem::VariableUser>(ident);
-    if (!sem_var_user) {
+    auto* source_var = ctx.src->Sem().Get(assign_stmt->lhs)->SourceVariable();
+    if (!source_var) {
       TINT_ICE(Transform, b.Diagnostics())
-          << "Expected to find variable of lhs of assignment statement";
+          << "Unable to determine originating variable for lhs of assignment "
+             "statement";
       return {};
     }
 
-    auto* var = sem_var_user->Variable();
-    if (auto* ptr = var->Type()->As<sem::Pointer>()) {
+    auto* type = source_var->Type();
+    if (auto* ref = type->As<sem::Reference>()) {
+      return {ref->StoreType(), ref->StorageClass()};
+    } else if (auto* ptr = type->As<sem::Pointer>()) {
       return {ptr->StoreType(), ptr->StorageClass()};
     }
 
-    auto* ref = var->Type()->As<sem::Reference>();
-    if (!ref) {
-      TINT_ICE(Transform, b.Diagnostics())
-          << "Expecting to find variable of type pointer or reference on lhs "
-             "of assignment statement";
-      return {};
-    }
-
-    return {ref->StoreType(), ref->StorageClass()};
+    TINT_ICE(Transform, b.Diagnostics())
+        << "Expecting to find variable of type pointer or reference on lhs "
+           "of assignment statement";
+    return {};
   }
 
  public:
@@ -177,7 +162,7 @@ class LocalizeStructArrayAssignment::State {
       // the value twice e.g. let tint_symbol = &(s.a1);
       auto mem_access_ptr = b.Sym();
       s.insert_before_stmts.push_back(
-          b.Decl(b.Const(mem_access_ptr, nullptr, b.AddressOf(mem_access))));
+          b.Decl(b.Let(mem_access_ptr, nullptr, b.AddressOf(mem_access))));
 
       // Disable further transforms when cloning
       TINT_SCOPED_ASSIGNMENT(s.process_nested_nodes, false);
