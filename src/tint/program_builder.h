@@ -38,6 +38,7 @@
 #include "src/tint/ast/depth_texture.h"
 #include "src/tint/ast/disable_validation_attribute.h"
 #include "src/tint/ast/discard_statement.h"
+#include "src/tint/ast/enable.h"
 #include "src/tint/ast/external_texture.h"
 #include "src/tint/ast/f32.h"
 #include "src/tint/ast/fallthrough_statement.h"
@@ -79,20 +80,20 @@
 #include "src/tint/program.h"
 #include "src/tint/program_id.h"
 #include "src/tint/sem/array.h"
-#include "src/tint/sem/bool_type.h"
-#include "src/tint/sem/depth_texture_type.h"
-#include "src/tint/sem/external_texture_type.h"
-#include "src/tint/sem/f32_type.h"
-#include "src/tint/sem/i32_type.h"
-#include "src/tint/sem/matrix_type.h"
-#include "src/tint/sem/multisampled_texture_type.h"
-#include "src/tint/sem/pointer_type.h"
-#include "src/tint/sem/sampled_texture_type.h"
-#include "src/tint/sem/storage_texture_type.h"
+#include "src/tint/sem/bool.h"
+#include "src/tint/sem/depth_texture.h"
+#include "src/tint/sem/external_texture.h"
+#include "src/tint/sem/f32.h"
+#include "src/tint/sem/i32.h"
+#include "src/tint/sem/matrix.h"
+#include "src/tint/sem/multisampled_texture.h"
+#include "src/tint/sem/pointer.h"
+#include "src/tint/sem/sampled_texture.h"
+#include "src/tint/sem/storage_texture.h"
 #include "src/tint/sem/struct.h"
-#include "src/tint/sem/u32_type.h"
-#include "src/tint/sem/vector_type.h"
-#include "src/tint/sem/void_type.h"
+#include "src/tint/sem/u32.h"
+#include "src/tint/sem/vector.h"
+#include "src/tint/sem/void.h"
 
 #ifdef INCLUDE_TINT_TINT_H_
 #error "internal tint header being #included from tint.h"
@@ -1367,12 +1368,12 @@ class ProgramBuilder {
   /// @param type the variable type
   /// @param constructor constructor expression
   /// @param attributes optional variable attributes
-  /// @returns a constant `ast::Variable` with the given name and type
+  /// @returns an immutable `ast::Variable` with the given name and type
   template <typename NAME>
-  const ast::Variable* Const(NAME&& name,
-                             const ast::Type* type,
-                             const ast::Expression* constructor,
-                             ast::AttributeList attributes = {}) {
+  const ast::Variable* Let(NAME&& name,
+                           const ast::Type* type,
+                           const ast::Expression* constructor,
+                           ast::AttributeList attributes = {}) {
     return create<ast::Variable>(
         Sym(std::forward<NAME>(name)), ast::StorageClass::kNone,
         ast::Access::kUndefined, type, true /* is_const */,
@@ -1384,13 +1385,13 @@ class ProgramBuilder {
   /// @param type the variable type
   /// @param constructor constructor expression
   /// @param attributes optional variable attributes
-  /// @returns a constant `ast::Variable` with the given name and type
+  /// @returns an immutable `ast::Variable` with the given name and type
   template <typename NAME>
-  const ast::Variable* Const(const Source& source,
-                             NAME&& name,
-                             const ast::Type* type,
-                             const ast::Expression* constructor,
-                             ast::AttributeList attributes = {}) {
+  const ast::Variable* Let(const Source& source,
+                           NAME&& name,
+                           const ast::Type* type,
+                           const ast::Expression* constructor,
+                           ast::AttributeList attributes = {}) {
     return create<ast::Variable>(
         source, Sym(std::forward<NAME>(name)), ast::StorageClass::kNone,
         ast::Access::kUndefined, type, true /* is_const */,
@@ -1400,7 +1401,7 @@ class ProgramBuilder {
   /// @param name the parameter name
   /// @param type the parameter type
   /// @param attributes optional parameter attributes
-  /// @returns a constant `ast::Variable` with the given name and type
+  /// @returns an immutable `ast::Variable` with the given name and type
   template <typename NAME>
   const ast::Variable* Param(NAME&& name,
                              const ast::Type* type,
@@ -1415,7 +1416,7 @@ class ProgramBuilder {
   /// @param name the parameter name
   /// @param type the parameter type
   /// @param attributes optional parameter attributes
-  /// @returns a constant `ast::Variable` with the given name and type
+  /// @returns an immutable `ast::Variable` with the given name and type
   template <typename NAME>
   const ast::Variable* Param(const Source& source,
                              NAME&& name,
@@ -1487,8 +1488,8 @@ class ProgramBuilder {
                                    const ast::Type* type,
                                    const ast::Expression* constructor,
                                    ast::AttributeList attributes = {}) {
-    auto* var = Const(std::forward<NAME>(name), type, constructor,
-                      std::move(attributes));
+    auto* var =
+        Let(std::forward<NAME>(name), type, constructor, std::move(attributes));
     AST().AddGlobalVariable(var);
     return var;
   }
@@ -1507,8 +1508,8 @@ class ProgramBuilder {
                                    const ast::Type* type,
                                    const ast::Expression* constructor,
                                    ast::AttributeList attributes = {}) {
-    auto* var = Const(source, std::forward<NAME>(name), type, constructor,
-                      std::move(attributes));
+    auto* var = Let(source, std::forward<NAME>(name), type, constructor,
+                    std::move(attributes));
     AST().AddGlobalVariable(var);
     return var;
   }
@@ -2189,56 +2190,34 @@ class ProgramBuilder {
         ast::StatementList{std::forward<STATEMENTS>(statements)...});
   }
 
-  /// Creates a ast::ElseStatement with input condition and body
-  /// @param condition the else condition expression
-  /// @param body the else body
-  /// @returns the else statement pointer
-  template <typename CONDITION>
-  const ast::ElseStatement* Else(CONDITION&& condition,
-                                 const ast::BlockStatement* body) {
-    return create<ast::ElseStatement>(Expr(std::forward<CONDITION>(condition)),
-                                      body);
-  }
-
-  /// Creates a ast::ElseStatement with no condition and body
-  /// @param body the else body
-  /// @returns the else statement pointer
-  const ast::ElseStatement* Else(const ast::BlockStatement* body) {
-    return create<ast::ElseStatement>(nullptr, body);
-  }
-
   /// Creates a ast::IfStatement with input condition, body, and optional
-  /// variadic else statements
+  /// else statement
   /// @param source the source information for the if statement
   /// @param condition the if statement condition expression
   /// @param body the if statement body
-  /// @param elseStatements optional variadic else statements
+  /// @param else_stmt optional else statement
   /// @returns the if statement pointer
-  template <typename CONDITION, typename... ELSE_STATEMENTS>
+  template <typename CONDITION>
   const ast::IfStatement* If(const Source& source,
                              CONDITION&& condition,
                              const ast::BlockStatement* body,
-                             ELSE_STATEMENTS&&... elseStatements) {
+                             const ast::Statement* else_stmt = nullptr) {
     return create<ast::IfStatement>(
-        source, Expr(std::forward<CONDITION>(condition)), body,
-        ast::ElseStatementList{
-            std::forward<ELSE_STATEMENTS>(elseStatements)...});
+        source, Expr(std::forward<CONDITION>(condition)), body, else_stmt);
   }
 
   /// Creates a ast::IfStatement with input condition, body, and optional
-  /// variadic else statements
+  /// else statement
   /// @param condition the if statement condition expression
   /// @param body the if statement body
-  /// @param elseStatements optional variadic else statements
+  /// @param else_stmt optional else statement
   /// @returns the if statement pointer
-  template <typename CONDITION, typename... ELSE_STATEMENTS>
+  template <typename CONDITION>
   const ast::IfStatement* If(CONDITION&& condition,
                              const ast::BlockStatement* body,
-                             ELSE_STATEMENTS&&... elseStatements) {
-    return create<ast::IfStatement>(
-        Expr(std::forward<CONDITION>(condition)), body,
-        ast::ElseStatementList{
-            std::forward<ELSE_STATEMENTS>(elseStatements)...});
+                             const ast::Statement* else_stmt = nullptr) {
+    return create<ast::IfStatement>(Expr(std::forward<CONDITION>(condition)),
+                                    body, else_stmt);
   }
 
   /// Creates a ast::AssignmentStatement with input lhs and rhs expressions

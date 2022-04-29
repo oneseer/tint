@@ -162,6 +162,9 @@ class DependencyScanner {
             TraverseExpression(var->constructor);
           }
         },
+        [&](const ast::Enable*) {
+          // Enable directives do not effect the dependency graph.
+        },
         [&](Default) { UnhandledNode(diagnostics_, global->node); });
   }
 
@@ -245,9 +248,8 @@ class DependencyScanner {
         [&](const ast::IfStatement* i) {
           TraverseExpression(i->condition);
           TraverseStatement(i->body);
-          for (auto* e : i->else_statements) {
-            TraverseExpression(e->condition);
-            TraverseStatement(e->body);
+          if (i->else_statement) {
+            TraverseStatement(i->else_statement);
           }
         },
         [&](const ast::ReturnStatement* r) {  //
@@ -523,7 +525,10 @@ struct DependencyAnalysis {
   void GatherGlobals(const ast::Module& module) {
     for (auto* node : module.GlobalDeclarations()) {
       auto* global = allocator_.Create(node);
-      globals_.emplace(SymbolOf(node), global);
+      // Enable directives do not form a symbol. Skip them.
+      if (!node->Is<ast::Enable>()) {
+        globals_.emplace(SymbolOf(node), global);
+      }
       declaration_order_.emplace_back(global);
     }
   }

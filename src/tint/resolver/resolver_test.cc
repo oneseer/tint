@@ -39,8 +39,8 @@
 #include "src/tint/sem/function.h"
 #include "src/tint/sem/member_accessor_expression.h"
 #include "src/tint/sem/module.h"
-#include "src/tint/sem/reference_type.h"
-#include "src/tint/sem/sampled_texture_type.h"
+#include "src/tint/sem/reference.h"
+#include "src/tint/sem/sampled_texture.h"
 #include "src/tint/sem/statement.h"
 #include "src/tint/sem/variable.h"
 
@@ -160,7 +160,7 @@ TEST_F(ResolverTest, Stmt_If) {
   auto* else_body = Block(Assign(else_lhs, else_rhs));
 
   auto* else_cond = Expr(true);
-  auto* else_stmt = create<ast::ElseStatement>(else_cond, else_body);
+  auto* else_stmt = If(else_cond, else_body);
 
   auto* lhs = Expr("v");
   auto* rhs = Expr(2.3f);
@@ -168,8 +168,7 @@ TEST_F(ResolverTest, Stmt_If) {
   auto* assign = Assign(lhs, rhs);
   auto* body = Block(assign);
   auto* cond = Expr(true);
-  auto* stmt =
-      create<ast::IfStatement>(cond, body, ast::ElseStatementList{else_stmt});
+  auto* stmt = If(cond, body, else_stmt);
   WrapInFunction(v, stmt);
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
@@ -635,7 +634,7 @@ TEST_F(ResolverTest, Expr_Identifier_GlobalConstant) {
 
 TEST_F(ResolverTest, Expr_Identifier_FunctionVariable_Const) {
   auto* my_var_a = Expr("my_var");
-  auto* var = Const("my_var", ty.f32(), Construct(ty.f32()));
+  auto* var = Let("my_var", ty.f32(), Construct(ty.f32()));
   auto* decl = Decl(Var("b", ty.f32(), ast::StorageClass::kNone, my_var_a));
 
   Func("my_func", ast::VariableList{}, ty.void_(),
@@ -711,7 +710,7 @@ TEST_F(ResolverTest, Expr_Identifier_Function_Ptr) {
   auto* p = Expr("p");
   auto* v_decl = Decl(Var("v", ty.f32()));
   auto* p_decl = Decl(
-      Const("p", ty.pointer<f32>(ast::StorageClass::kFunction), AddressOf(v)));
+      Let("p", ty.pointer<f32>(ast::StorageClass::kFunction), AddressOf(v)));
   auto* assign = Assign(Deref(p), 1.23f);
   Func("my_func", ast::VariableList{}, ty.void_(),
        {
@@ -868,7 +867,7 @@ TEST_F(ResolverTest, Function_NotRegisterFunctionVariable) {
 TEST_F(ResolverTest, Function_NotRegisterFunctionConstant) {
   auto* func = Func("my_func", ast::VariableList{}, ty.void_(),
                     {
-                        Decl(Const("var", ty.f32(), Construct(ty.f32()))),
+                        Decl(Let("var", ty.f32(), Construct(ty.f32()))),
                     });
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
@@ -881,7 +880,7 @@ TEST_F(ResolverTest, Function_NotRegisterFunctionConstant) {
 }
 
 TEST_F(ResolverTest, Function_NotRegisterFunctionParams) {
-  auto* func = Func("my_func", {Const("var", ty.f32(), Construct(ty.f32()))},
+  auto* func = Func("my_func", {Let("var", ty.f32(), Construct(ty.f32()))},
                     ty.void_(), {});
   EXPECT_TRUE(r()->Resolve()) << r()->error();
 
@@ -1765,8 +1764,7 @@ TEST_F(ResolverTest, StorageClass_SetForSampler) {
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
 
-  EXPECT_EQ(Sem().Get(var)->StorageClass(),
-            ast::StorageClass::kUniformConstant);
+  EXPECT_EQ(Sem().Get(var)->StorageClass(), ast::StorageClass::kHandle);
 }
 
 TEST_F(ResolverTest, StorageClass_SetForTexture) {
@@ -1779,12 +1777,11 @@ TEST_F(ResolverTest, StorageClass_SetForTexture) {
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
 
-  EXPECT_EQ(Sem().Get(var)->StorageClass(),
-            ast::StorageClass::kUniformConstant);
+  EXPECT_EQ(Sem().Get(var)->StorageClass(), ast::StorageClass::kHandle);
 }
 
 TEST_F(ResolverTest, StorageClass_DoesNotSetOnConst) {
-  auto* var = Const("var", ty.i32(), Construct(ty.i32()));
+  auto* var = Let("var", ty.i32(), Construct(ty.i32()));
   auto* stmt = Decl(var);
   Func("func", ast::VariableList{}, ty.void_(), {stmt}, ast::AttributeList{});
 

@@ -393,9 +393,6 @@ class DecomposeSideEffects::CollectHoistsState : public StateBase {
           [&](const ast::CallStatement* s) {  //
             ProcessStatement(s->expr);
           },
-          [&](const ast::ElseStatement* s) {  //
-            ProcessStatement(s->condition);
-          },
           [&](const ast::ForLoopStatement* s) {
             ProcessStatement(s->condition);
           },
@@ -441,7 +438,7 @@ class DecomposeSideEffects::DecomposeState : public StateBase {
         [&](const ast::Expression* e) -> const ast::Expression* {
       if (to_hoist.count(e)) {
         auto name = b.Symbols().New();
-        auto* v = b.Const(name, nullptr, ctx.Clone(e));
+        auto* v = b.Let(name, nullptr, ctx.Clone(e));
         auto* decl = b.Decl(v);
         curr_stmts->push_back(decl);
         return b.Expr(name);
@@ -591,18 +588,6 @@ class DecomposeSideEffects::DecomposeState : public StateBase {
           }
           ast::StatementList stmts;
           ctx.Replace(s->expr, Decompose(s->expr, &stmts));
-          InsertBefore(stmts, s);
-          return ctx.CloneWithoutTransform(s);
-        },
-        [&](const ast::ElseStatement* s) -> const ast::Statement* {
-          if (!s->condition || !sem.Get(s->condition)->HasSideEffects()) {
-            return nullptr;
-          }
-          // NOTE: We shouldn't reach here as else-if with side-effect
-          // conditions are simplified to else { if } by
-          // SimplifySideEffectStatements.
-          ast::StatementList stmts;
-          ctx.Replace(s->condition, Decompose(s->condition, &stmts));
           InsertBefore(stmts, s);
           return ctx.CloneWithoutTransform(s);
         },

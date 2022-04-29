@@ -17,8 +17,8 @@
 #include "src/tint/ast/stage_attribute.h"
 #include "src/tint/resolver/resolver.h"
 #include "src/tint/resolver/resolver_test_helper.h"
-#include "src/tint/sem/multisampled_texture_type.h"
-#include "src/tint/sem/storage_texture_type.h"
+#include "src/tint/sem/multisampled_texture.h"
+#include "src/tint/sem/storage_texture.h"
 
 #include "gmock/gmock.h"
 
@@ -149,9 +149,7 @@ TEST_F(ResolverTypeValidationTest, RedeclaredIdentifierInnerScope_Pass) {
 
   auto* var_a_float = Var("a", ty.f32(), ast::StorageClass::kNone, Expr(3.1f));
 
-  auto* outer_body =
-      Block(create<ast::IfStatement>(cond, body, ast::ElseStatementList{}),
-            Decl(Source{{12, 34}}, var_a_float));
+  auto* outer_body = Block(If(cond, body), Decl(Source{{12, 34}}, var_a_float));
 
   WrapInFunction(outer_body);
 
@@ -371,7 +369,7 @@ TEST_F(ResolverTypeValidationTest, ArraySize_FunctionConstant) {
   //   let size = 10;
   //   var a : array<f32, size>;
   // }
-  auto* size = Const("size", nullptr, Expr(10));
+  auto* size = Let("size", nullptr, Expr(10));
   auto* a = Var("a", ty.array(ty.f32(), Expr(Source{{12, 34}}, "size")));
   WrapInFunction(Block(Decl(size), Decl(a)));
   EXPECT_FALSE(r()->Resolve());
@@ -382,7 +380,7 @@ TEST_F(ResolverTypeValidationTest, ArraySize_FunctionConstant) {
 
 TEST_F(ResolverTypeValidationTest, ArraySize_InvalidExpr) {
   // var a : array<f32, i32(4)>;
-  auto* size = Const("size", nullptr, Expr(10));
+  auto* size = Let("size", nullptr, Expr(10));
   auto* a =
       Var("a", ty.array(ty.f32(), Construct(Source{{12, 34}}, ty.i32(), 4)));
   WrapInFunction(Block(Decl(size), Decl(a)));
