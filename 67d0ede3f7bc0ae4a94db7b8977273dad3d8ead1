@@ -34,6 +34,23 @@
       "parentUuid": "322b39e4_0921ff49",
       "revId": "67d0ede3f7bc0ae4a94db7b8977273dad3d8ead1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a59110a_17ff6c55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-05-03T17:37:44Z",
+      "side": 1,
+      "message": "Given that https://dawn-review.googlesource.com/c/dawn/+/86623 has landed, can this now be closed?",
+      "revId": "67d0ede3f7bc0ae4a94db7b8977273dad3d8ead1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
