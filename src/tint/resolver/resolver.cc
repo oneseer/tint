@@ -319,11 +319,7 @@ sem::Variable* Resolver::Variable(const ast::Variable* var,
 
     // Does the variable have a constructor?
     if (var->constructor) {
-        auto* ctor = Expression(var->constructor);
-        if (!ctor) {
-            return nullptr;
-        }
-        rhs = Materialize(ctor, storage_ty);
+        rhs = Materialize(Expression(var->constructor), storage_ty);
         if (!rhs) {
             return nullptr;
         }
@@ -1107,6 +1103,10 @@ sem::Expression* Resolver::Expression(const ast::Expression* root) {
 
 const sem::Expression* Resolver::Materialize(const sem::Expression* expr,
                                              const sem::Type* target_type /* = nullptr */) {
+    if (!expr) {
+        return nullptr;  // Allow for Materialize(Expression(blah))
+    }
+
     // Helper for actually creating the the materialize node, performing the constant cast, updating
     // the ast -> sem binding, and performing validation.
     auto materialize = [&](const sem::Type* target_ty) -> sem::Materialize* {
@@ -1118,13 +1118,18 @@ const sem::Expression* Resolver::Materialize(const sem::Expression* expr,
         if (!expr_val->IsValid()) {
             TINT_ICE(Resolver, builder_->Diagnostics())
                 << decl->source
-                << " EvaluateConstantValue() returned invalid value for materialized "
-                   "value of type: "
-                << (expr->Type() ? expr->Type()->FriendlyName(builder_->Symbols()) : "<null>");
+                << "EvaluateConstantValue() returned invalid value for materialized value of type: "
+                << builder_->FriendlyName(expr->Type());
             return nullptr;
         }
         auto materialized_val = ConvertValue(expr_val.Get(), target_ty, decl->source);
         if (!materialized_val) {
+            return nullptr;
+        }
+        if (!materialized_val->IsValid()) {
+            TINT_ICE(Resolver, builder_->Diagnostics())
+                << decl->source << "ConvertValue(" << builder_->FriendlyName(expr_val->Type())
+                << " -> " << builder_->FriendlyName(target_ty) << ") returned invalid value";
             return nullptr;
         }
         auto* m =
@@ -1553,6 +1558,14 @@ sem::Call* Resolver::FunctionCall(const ast::CallExpression* expr,
     auto* call = builder_->create<sem::Call>(expr, target, std::move(args), current_statement_,
                                              sem::Constant{}, has_side_effects);
 
+    target->AddCallSite(call);
+
+    call->Behaviors() = arg_behaviors + target->Behaviors();
+
+    if (!validator_.FunctionCall(call, current_statement_)) {
+        return nullptr;
+    }
+
     if (current_function_) {
         // Note: Requires called functions to be resolved first.
         // This is currently guaranteed as functions must be declared before
@@ -1568,15 +1581,8 @@ sem::Call* Resolver::FunctionCall(const ast::CallExpression* expr,
             current_function_->AddTransitivelyReferencedGlobal(var);
         }
 
+        // Note: Validation *must* be performed before calling this method.
         CollectTextureSamplerPairs(target, call->Arguments());
-    }
-
-    target->AddCallSite(call);
-
-    call->Behaviors() = arg_behaviors + target->Behaviors();
-
-    if (!validator_.FunctionCall(call, current_statement_)) {
-        return nullptr;
     }
 
     return call;
@@ -2268,11 +2274,7 @@ sem::Statement* Resolver::ReturnStatement(const ast::ReturnStatement* stmt) {
 
         const sem::Type* value_ty = nullptr;
         if (auto* value = stmt->value) {
-            const auto* expr = Expression(value);
-            if (!expr) {
-                return false;
-            }
-            expr = Materialize(expr, current_function_->ReturnType());
+            const auto* expr = Materialize(Expression(value), current_function_->ReturnType());
             if (!expr) {
                 return false;
             }
