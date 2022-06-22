@@ -67,10 +67,11 @@ bool Constant::AnyZero() const {
     });
 }
 
-bool Constant::AllZero() const {
+bool Constant::AllZero(size_t start, size_t end) const {
     return WithElements([&](auto&& vec) {
         using T = typename std::decay_t<decltype(vec)>::value_type;
-        for (auto el : vec) {
+        for (size_t i = start; i < end; i++) {
+            auto el = vec[i];
             if (el != T(0) || IsNegativeFloat(el.value)) {
                 return false;
             }
@@ -98,7 +99,7 @@ const Type* Constant::CheckElemType(const sem::Type* ty, size_t num_elements) {
     diag::List diag;
     if (ty->is_abstract_or_scalar() || ty->IsAnyOf<Vector, Matrix>()) {
         uint32_t count = 0;
-        auto* el_ty = Type::ElementOf(ty, &count);
+        auto* el_ty = Type::DeepestElementOf(ty, &count);
         if (num_elements != count) {
             TINT_ICE(Semantic, diag) << "sem::Constant() type <-> element mismatch. type: '"
                                      << ty->TypeInfo().name << "' element: " << num_elements;

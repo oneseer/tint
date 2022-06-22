@@ -104,10 +104,10 @@ class Constant {
         return std::visit([](auto&& v) { return v.size(); }, elems_);
     }
 
-    /// @returns the element type of the Constant
+    /// @returns the flattened element type of the Constant
     const sem::Type* ElementType() const { return elem_type_; }
 
-    /// @returns the constant's elements
+    /// @returns the constant's flattened elements
     const Elements& GetElements() const { return elems_; }
 
     /// WithElements calls the function `f` with the vector of elements as either AFloats or AInts
@@ -136,10 +136,15 @@ class Constant {
     bool AnyZero() const;
 
     /// @returns true if all elements are positive zero
-    bool AllZero() const;
+    bool AllZero() const { return AllZero(0, ElementCount()); }
 
     /// @returns true if all elements are the same value, with the same sign-bit.
     bool AllEqual() const { return AllEqual(0, ElementCount()); }
+
+    /// @param start the first element index
+    /// @param end one past the last element index
+    /// @returns true if all elements between `[start, end)` are zero
+    bool AllZero(size_t start, size_t end) const;
 
     /// @param start the first element index
     /// @param end one past the last element index
