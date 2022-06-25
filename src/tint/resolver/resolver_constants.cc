@@ -151,19 +151,16 @@ utils::Result<sem::Constant::Elements> MaterializeElements(const sem::Constant::
 
 }  // namespace
 
-utils::Result<sem::Constant> Resolver::EvaluateConstantValue(const ast::Expression* expr,
-                                                             const sem::Type* type) {
-    if (auto* e = expr->As<ast::LiteralExpression>()) {
-        return EvaluateConstantValue(e, type);
-    }
-    if (auto* e = expr->As<ast::CallExpression>()) {
-        return EvaluateConstantValue(e, type);
-    }
-    return sem::Constant{};
+sem::Constant Resolver::EvaluateConstantValue(const ast::Expression* expr, const sem::Type* type) {
+    return Switch(
+        expr,  //
+        [&](const ast::LiteralExpression* e) { return EvaluateConstantValue(e, type); },
+        [&](const ast::CallExpression* e) { return EvaluateConstantValue(e, type); },
+        [&](const ast::IndexAccessorExpression* e) { return EvaluateConstantValue(e, type); });
 }
 
-utils::Result<sem::Constant> Resolver::EvaluateConstantValue(const ast::LiteralExpression* literal,
-                                                             const sem::Type* type) {
+sem::Constant Resolver::EvaluateConstantValue(const ast::LiteralExpression* literal,
+                                              const sem::Type* type) {
     return Switch(
         literal,
         [&](const ast::BoolLiteralExpression* lit) {
@@ -177,34 +174,33 @@ utils::Result<sem::Constant> Resolver::EvaluateConstantValue(const ast::LiteralE
         });
 }
 
-utils::Result<sem::Constant> Resolver::EvaluateConstantValue(const ast::CallExpression* call,
-                                                             const sem::Type* ty) {
-    uint32_t result_size = 0;
-    auto* el_ty = sem::Type::ElementOf(ty, &result_size);
-    if (!el_ty) {
-        return sem::Constant{};
+sem::Constant Resolver::EvaluateConstantValue(const ast::CallExpression* call,
+                                              const sem::Type* ty) {
+    uint32_t num_elems = 0;
+    auto* el_ty = sem::Type::DeepestElementOf(ty, &num_elems);
+    if (!el_ty || num_elems == 0) {
+        return {};
     }
 
-    // ElementOf() will also return the element type of array, which we do not support.
-    if (ty->Is<sem::Array>()) {
-        return sem::Constant{};
-    }
+    // Note: we are building constant values for array types. The working group as verbally agreed
+    // to support constant expression arrays, but this is not (yet) part of the spec.
+    // See: https://github.com/gpuweb/gpuweb/issues/3056
 
     // For zero value init, return 0s
     if (call->args.empty()) {
         return Switch(
             el_ty,
             [&](const sem::AbstractInt*) {
-                return sem::Constant(ty, std::vector(result_size, AInt(0)));
+                return sem::Constant(ty, std::vector(num_elems, AInt(0)));
             },
             [&](const sem::AbstractFloat*) {
-                return sem::Constant(ty, std::vector(result_size, AFloat(0)));
+                return sem::Constant(ty, std::vector(num_elems, AFloat(0)));
             },
-            [&](const sem::I32*) { return sem::Constant(ty, std::vector(result_size, AInt(0))); },
-            [&](const sem::U32*) { return sem::Constant(ty, std::vector(result_size, AInt(0))); },
-            [&](const sem::F32*) { return sem::Constant(ty, std::vector(result_size, AFloat(0))); },
-            [&](const sem::F16*) { return sem::Constant(ty, std::vector(result_size, AFloat(0))); },
-            [&](const sem::Bool*) { return sem::Constant(ty, std::vector(result_size, AInt(0))); });
+            [&](const sem::I32*) { return sem::Constant(ty, std::vector(num_elems, AInt(0))); },
+            [&](const sem::U32*) { return sem::Constant(ty, std::vector(num_elems, AInt(0))); },
+            [&](const sem::F32*) { return sem::Constant(ty, std::vector(num_elems, AFloat(0))); },
+            [&](const sem::F16*) { return sem::Constant(ty, std::vector(num_elems, AFloat(0))); },
+            [&](const sem::Bool*) { return sem::Constant(ty, std::vector(num_elems, AInt(0))); });
     }
 
     // Build value for type_ctor from each child value by converting to type_ctor's type.
@@ -212,11 +208,11 @@ utils::Result<sem::Constant> Resolver::EvaluateConstantValue(const ast::CallExpr
     for (auto* expr : call->args) {
         auto* arg = builder_->Sem().Get(expr);
         if (!arg) {
-            return sem::Constant{};
+            return {};
         }
         auto value = arg->ConstantValue();
         if (!value) {
-            return sem::Constant{};
+            return {};
         }
 
         // Convert the elements to the desired type.
@@ -236,18 +232,75 @@ utils::Result<sem::Constant> Resolver::EvaluateConstantValue(const ast::CallExpr
         }
     }
 
-    // Splat single-value initializers
-    std::visit(
+    if (!elements) {
+        return {};
+    }
+
+    return std::visit(
         [&](auto&& v) {
-            if (v.size() == 1) {
-                for (uint32_t i = 0; i < result_size - 1; ++i) {
-                    v.emplace_back(v[0]);
+            if (num_elems != v.size()) {
+                if (v.size() == 1) {
+                    // Splat single-value initializers
+                    for (uint32_t i = 0; i < num_elems - 1; ++i) {
+                        v.emplace_back(v[0]);
+                    }
+                } else {
+                    // Provided number of arguments does not match the required number of elements.
+                    // Validation should error here.
+                    return sem::Constant{};
                 }
             }
+            return sem::Constant(ty, std::move(elements.value()));
         },
         elements.value());
+}
 
-    return sem::Constant(ty, std::move(elements.value()));
+sem::Constant Resolver::EvaluateConstantValue(const ast::IndexAccessorExpression* accessor,
+                                              const sem::Type* el_ty) {
+    auto* obj_sem = builder_->Sem().Get(accessor->object);
+    if (!obj_sem) {
+        return {};
+    }
+
+    auto obj_val = obj_sem->ConstantValue();
+    if (!obj_val) {
+        return {};
+    }
+
+    auto* idx_sem = builder_->Sem().Get(accessor->index);
+    if (!idx_sem) {
+        return {};
+    }
+
+    auto idx_val = idx_sem->ConstantValue();
+    if (!idx_val || idx_val.ElementCount() != 1) {
+        return {};
+    }
+
+    AInt idx = idx_val.Element<AInt>(0);
+
+    // The immediate child element count.
+    uint32_t el_count = 0;
+    sem::Type::ElementOf(obj_val.Type(), &el_count);
+
+    // The total number of most-nested elements per child element type.
+    uint32_t step = 0;
+    sem::Type::DeepestElementOf(el_ty, &step);
+
+    if (idx < 0 || idx >= el_count) {
+        auto clamped = std::min<AInt::type>(std::max<AInt::type>(idx, 0), el_count - 1);
+        AddWarning("index " + std::to_string(idx) + " out of bounds [0.." +
+                       std::to_string(el_count - 1) + "]. Clamping index to " +
+                       std::to_string(clamped),
+                   accessor->index->source);
+        idx = clamped;
+    }
+
+    return sem::Constant{el_ty, obj_val.WithElements([&](auto&& v) {
+                             using VEC = std::decay_t<decltype(v)>;
+                             return sem::Constant::Elements(
+                                 VEC(v.begin() + (idx * step), v.begin() + (idx + 1) * step));
+                         })};
 }
 
 utils::Result<sem::Constant> Resolver::ConvertValue(const sem::Constant& value,
@@ -257,7 +310,7 @@ utils::Result<sem::Constant> Resolver::ConvertValue(const sem::Constant& value,
         return value;
     }
 
-    auto* el_ty = sem::Type::ElementOf(ty);
+    auto* el_ty = sem::Type::DeepestElementOf(ty);
     if (el_ty == nullptr) {
         return sem::Constant{};
     }
