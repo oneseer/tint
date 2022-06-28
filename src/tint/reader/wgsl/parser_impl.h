@@ -72,6 +72,11 @@ class ParserImpl {
     };
 
   public:
+    /// A temporary bodge to enable unit-testing of 'const' variable types while still under active
+    /// development.
+    // TODO(crbug.com/tint/1580): Remove when 'const' is fully implemented.
+    static void EnableConst();
+
     /// Expect is the return type of the parser methods that are expected to
     /// return a parsed value of type T, unless there was an parse error.
     /// In the case of a parse error the called method will have called
@@ -536,9 +541,6 @@ class ParserImpl {
     /// Parses a `const_literal` grammar element
     /// @returns the const literal parsed or nullptr if none found
     Maybe<const ast::LiteralExpression*> const_literal();
-    /// Parses a `const_expr` grammar element, erroring on parse failure.
-    /// @returns the parsed constructor expression or nullptr on error
-    Expect<const ast::Expression*> expect_const_expr();
     /// Parses a `primary_expression` grammar element
     /// @returns the parsed expression or nullptr
     Maybe<const ast::Expression*> primary_expression();
