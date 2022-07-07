@@ -33,6 +33,24 @@
       "message": "nit: stray tab.",
       "revId": "fa50427e6cffb052de1ab64d7b38a2f500acf9d8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "397aed5a_9fb878cf",
+        "filename": "infra/config/global/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000255
+      },
+      "writtenOn": "2022-07-07T10:30:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92567f3_06da6caa",
+      "revId": "fa50427e6cffb052de1ab64d7b38a2f500acf9d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
