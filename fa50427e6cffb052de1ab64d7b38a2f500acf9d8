@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "fa50427e6cffb052de1ab64d7b38a2f500acf9d8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92567f3_06da6caa",
+        "filename": "infra/config/global/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2022-07-07T09:56:02Z",
+      "side": 1,
+      "message": "nit: stray tab.",
+      "revId": "fa50427e6cffb052de1ab64d7b38a2f500acf9d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
