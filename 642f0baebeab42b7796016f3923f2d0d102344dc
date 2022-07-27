@@ -16,6 +16,23 @@
       "message": "It seems something\u0027s wrong with your gerrit setup for this CL: I\u0027m seeing some remnants of previous CLs.",
       "revId": "642f0baebeab42b7796016f3923f2d0d102344dc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f85a779_724ce947",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2022-07-27T01:10:27Z",
+      "side": 1,
+      "message": "Is this still in progress or can it be closed?",
+      "revId": "642f0baebeab42b7796016f3923f2d0d102344dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
