@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71628f22_822fd58c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003326
+      },
+      "writtenOn": "2022-09-15T01:45:50Z",
+      "side": 1,
+      "message": "Please review this. It fixes Chinese windows system encoding problem.\nHere\u0027s the related gerrit for dawn.\nhttps://dawn-review.googlesource.com/c/dawn/+/102220\nHere\u0027s the related issue for dawn.\nhttps://bugs.chromium.org/p/dawn/issues/detail?id\u003d1532",
+      "revId": "b96a0dda8f37898bdfef162d9c4c37c1ad9a1993",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
