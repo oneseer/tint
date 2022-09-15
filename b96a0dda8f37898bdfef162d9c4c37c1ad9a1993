@@ -16,6 +16,23 @@
       "message": "Please review this. It fixes Chinese windows system encoding problem.\nHere\u0027s the related gerrit for dawn.\nhttps://dawn-review.googlesource.com/c/dawn/+/102220\nHere\u0027s the related issue for dawn.\nhttps://bugs.chromium.org/p/dawn/issues/detail?id\u003d1532",
       "revId": "b96a0dda8f37898bdfef162d9c4c37c1ad9a1993",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ea3e05_50769f14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2022-09-15T13:05:52Z",
+      "side": 1,
+      "message": "Ben, do we need this in the Tint repo or will it be pulled automatically on the next roll?",
+      "revId": "b96a0dda8f37898bdfef162d9c4c37c1ad9a1993",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
