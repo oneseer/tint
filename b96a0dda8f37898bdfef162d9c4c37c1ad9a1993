@@ -33,6 +33,24 @@
       "message": "Ben, do we need this in the Tint repo or will it be pulled automatically on the next roll?",
       "revId": "b96a0dda8f37898bdfef162d9c4c37c1ad9a1993",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7370c2a_b8e3f805",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-09-15T13:42:11Z",
+      "side": 1,
+      "message": "I think CMakeLists is excluded from copybara due to the Dawn content. Let\u0027s land this.",
+      "parentUuid": "34ea3e05_50769f14",
+      "revId": "b96a0dda8f37898bdfef162d9c4c37c1ad9a1993",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
