@@ -1333,17 +1333,9 @@ fn f() { switch(1) {
 
 TEST_F(ParserImplErrorTest, SwitchStmtInvalidCase) {
     EXPECT("fn f() { switch(1) { case ^: } }",
-           R"(test.wgsl:1:27 error: unable to parse case selectors
+           R"(test.wgsl:1:27 error: expected case selector expression or `default`
 fn f() { switch(1) { case ^: } }
                           ^
-)");
-}
-
-TEST_F(ParserImplErrorTest, SwitchStmtInvalidCase2) {
-    EXPECT("fn f() { switch(1) { case false: } }",
-           R"(test.wgsl:1:27 error: invalid case selector must be an integer value
-fn f() { switch(1) { case false: } }
-                          ^^^^^
 )");
 }
 

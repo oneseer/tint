@@ -2324,40 +2324,50 @@ bool Validator::SwitchStatement(const ast::SwitchStatement* s) {
         return false;
     }
 
-    bool has_default = false;
+    const sem::CaseSelector* default_selector = nullptr;
     std::unordered_map<int64_t, Source> selectors;
 
     for (auto* case_stmt : s->body) {
-        if (case_stmt->IsDefault()) {
-            if (has_default) {
-                // More than one default clause
-                AddError("switch statement must have exactly one default clause",
-                         case_stmt->source);
-                return false;
-            }
-            has_default = true;
-        }
+        auto* case_sem = sem_.Get<sem::CaseStatement>(case_stmt);
+        for (auto* selector : case_sem->Selectors()) {
+            if (selector->IsDefault()) {
+                if (default_selector != nullptr) {
+                    // More than one default clause
+                    AddError("switch statement must have exactly one default clause",
+                             selector->Declaration()->source);
 
-        for (auto* selector : case_stmt->selectors) {
-            if (cond_ty != sem_.TypeOf(selector)) {
+                    AddNote("previous default case", default_selector->Declaration()->source);
+                    return false;
+                }
+                default_selector = selector;
+                continue;
+            }
+
+            auto* decl_ty = selector->Value()->Type();
+            if (cond_ty != decl_ty) {
                 AddError(
                     "the case selector values must have the same type as the selector expression.",
-                    case_stmt->source);
+                    selector->Declaration()->source);
                 return false;
             }
 
-            auto it = selectors.find(selector->value);
+            auto value = selector->Value()->As<uint32_t>();
+            auto it = selectors.find(value);
             if (it != selectors.end()) {
-                auto val = std::to_string(selector->value);
-                AddError("duplicate switch case '" + val + "'", selector->source);
+                AddError("duplicate switch case '" +
+                             (decl_ty->IsAnyOf<sem::I32, sem::AbstractNumeric>()
+                                  ? std::to_string(i32(value))
+                                  : std::to_string(value)) +
+                             "'",
+                         selector->Declaration()->source);
                 AddNote("previous case declared here", it->second);
                 return false;
             }
-            selectors.emplace(selector->value, selector->source);
+            selectors.emplace(value, selector->Declaration()->source);
         }
     }
 
-    if (!has_default) {
+    if (default_selector == nullptr) {
         // No default clause
         AddError("switch statement must have a default clause", s->source);
         return false;
