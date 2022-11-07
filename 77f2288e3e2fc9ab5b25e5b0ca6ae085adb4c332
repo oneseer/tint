@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29447c78_3919d24e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-11-07T13:26:19Z",
+      "side": 1,
+      "message": "Apparently Dan lost his `OWNERS` on the Tint repo. James, please can you rubber stamp while I get him added?",
+      "revId": "77f2288e3e2fc9ab5b25e5b0ca6ae085adb4c332",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
