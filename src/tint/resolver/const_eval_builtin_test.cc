@@ -507,6 +507,33 @@ INSTANTIATE_TEST_SUITE_P(  //
                                               AcosCases<f16, false>()))));
 
 template <typename T, bool finite_only>
+std::vector<Case> AcoshCases() {
+    std::vector<Case> cases = {
+        C({T(1.0)}, T(0.0)),
+        C({T(11.5919532755)}, kPi<T>).FloatComp(),
+
+        // Vector tests
+        C({Vec(T(1.0), T(11.5919532755))}, Vec(T(0), kPi<T>)).FloatComp(),
+    };
+
+    ConcatIntoIf<finite_only>(  //
+        cases, std::vector<Case>{
+                   E({T::Smallest()}, "12:34 error: acosh must be called with a value >= 1.0"),
+                   E({-1.1_a}, "12:34 error: acosh must be called with a value >= 1.0"),
+                   E({0_a}, "12:34 error: acosh must be called with a value >= 1.0"),
+               });
+
+    return cases;
+}
+INSTANTIATE_TEST_SUITE_P(  //
+    Acosh,
+    ResolverConstEvalBuiltinTest,
+    testing::Combine(testing::Values(sem::BuiltinType::kAcosh),
+                     testing::ValuesIn(Concat(AcoshCases<AFloat, true>(),  //
+                                              AcoshCases<f32, false>(),
+                                              AcoshCases<f16, false>()))));
+
+template <typename T, bool finite_only>
 std::vector<Case> AsinCases() {
     std::vector<Case> cases = {
         // If i is +/-0, +/-0 is returned
@@ -1265,6 +1292,25 @@ INSTANTIATE_TEST_SUITE_P(  //
     testing::Combine(testing::Values(sem::BuiltinType::kPack4X8Unorm),
                      testing::ValuesIn(Pack4x8unormCases())));
 
+std::vector<Case> Pack2x16floatCases() {
+    return {
+        C({Vec(f32(f16::Lowest()), f32(f16::Highest()))}, Val(u32(0x7bff'fbff))),
+        C({Vec(f32(1), f32(-1))}, Val(u32(0xbc00'3c00))),
+        C({Vec(f32(0), f32(0))}, Val(u32(0x0000'0000))),
+        C({Vec(f32(10), f32(-10.5))}, Val(u32(0xc940'4900))),
+
+        E({Vec(f32(0), f32::Highest())},
+          "12:34 error: value 3.4028234663852885981e+38 cannot be represented as 'f16'"),
+        E({Vec(f32::Lowest(), f32(0))},
+          "12:34 error: value -3.4028234663852885981e+38 cannot be represented as 'f16'"),
+    };
+}
+INSTANTIATE_TEST_SUITE_P(  //
+    Pack2x16float,
+    ResolverConstEvalBuiltinTest,
+    testing::Combine(testing::Values(sem::BuiltinType::kPack2X16Float),
+                     testing::ValuesIn(Pack2x16floatCases())));
+
 std::vector<Case> Pack2x16snormCases() {
     return {
         C({Vec(f32(0), f32(0))}, Val(u32(0x0000'0000))),
@@ -1507,6 +1553,20 @@ INSTANTIATE_TEST_SUITE_P(  //
     ResolverConstEvalBuiltinTest,
     testing::Combine(testing::Values(sem::BuiltinType::kUnpack4X8Unorm),
                      testing::ValuesIn(Unpack4x8unormCases())));
+
+std::vector<Case> Unpack2x16floatCases() {
+    return {
+        C({Val(u32(0x7bff'fbff))}, Vec(f32(f16::Lowest()), f32(f16::Highest()))),
+        C({Val(u32(0xbc00'3c00))}, Vec(f32(1), f32(-1))),
+        C({Val(u32(0x0000'0000))}, Vec(f32(0), f32(0))),
+        C({Val(u32(0xc940'4900))}, Vec(f32(10), f32(-10.5))),
+    };
+}
+INSTANTIATE_TEST_SUITE_P(  //
+    Unpack2x16float,
+    ResolverConstEvalBuiltinTest,
+    testing::Combine(testing::Values(sem::BuiltinType::kUnpack2X16Float),
+                     testing::ValuesIn(Unpack2x16floatCases())));
 
 std::vector<Case> Unpack2x16snormCases() {
     return {
