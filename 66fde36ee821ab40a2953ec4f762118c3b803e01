@@ -16,6 +16,24 @@
       "message": "Add link to CIPD package in comment?",
       "revId": "66fde36ee821ab40a2953ec4f762118c3b803e01",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb4592c_1f3ad6b7",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1003366
+      },
+      "writtenOn": "2022-11-11T05:59:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15a73074_21c5a409",
+      "revId": "66fde36ee821ab40a2953ec4f762118c3b803e01",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
