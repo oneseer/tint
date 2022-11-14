@@ -33,6 +33,24 @@
       "message": "Thank you, and sorry for the delay in reviewing.",
       "revId": "02325ec0ac8d3d1e7e868e75f7e327109e459eb3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "615e461f_42065472",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003366
+      },
+      "writtenOn": "2022-11-14T18:24:39Z",
+      "side": 1,
+      "message": "No problem. Thank you!",
+      "parentUuid": "25eac6e2_5e2bba56",
+      "revId": "02325ec0ac8d3d1e7e868e75f7e327109e459eb3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ],
   "submitRequirementResults": [
