@@ -16,6 +16,23 @@
       "message": "Ping?",
       "revId": "02325ec0ac8d3d1e7e868e75f7e327109e459eb3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25eac6e2_5e2bba56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2022-11-14T09:43:19Z",
+      "side": 1,
+      "message": "Thank you, and sorry for the delay in reviewing.",
+      "revId": "02325ec0ac8d3d1e7e868e75f7e327109e459eb3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
