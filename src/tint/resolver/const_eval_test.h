@@ -223,13 +223,23 @@ inline std::string OverflowErrorMessage(NumberT lhs, const char* op, NumberT rhs
     return ss.str();
 }
 
-/// Returns the overflow error message for converions
+/// Returns the overflow error message for conversions
 template <typename VALUE_TY>
 std::string OverflowErrorMessage(VALUE_TY value, std::string_view target_ty) {
     std::stringstream ss;
     ss << std::setprecision(20);
     ss << "value " << value << " cannot be represented as "
        << "'" << target_ty << "'";
+    return ss.str();
+}
+
+/// Returns the overflow error message for exponentiation
+template <typename NumberT>
+std::string OverflowExpErrorMessage(std::string_view base, NumberT value) {
+    std::stringstream ss;
+    ss << std::setprecision(20);
+    ss << base << "^" << value << " cannot be represented as "
+       << "'" << FriendlyName<NumberT>() << "'";
     return ss.str();
 }
 
@@ -278,6 +288,16 @@ using Types = std::variant<  //
     Value<builder::mat2x2<f32>>,
     Value<builder::mat2x2<f16>>,
 
+    Value<builder::mat3x3<AInt>>,
+    Value<builder::mat3x3<AFloat>>,
+    Value<builder::mat3x3<f32>>,
+    Value<builder::mat3x3<f16>>,
+
+    Value<builder::mat4x4<AInt>>,
+    Value<builder::mat4x4<AFloat>>,
+    Value<builder::mat4x4<f32>>,
+    Value<builder::mat4x4<f16>>,
+
     Value<builder::mat2x3<AInt>>,
     Value<builder::mat2x3<AFloat>>,
     Value<builder::mat2x3<f32>>,
@@ -286,7 +306,17 @@ using Types = std::variant<  //
     Value<builder::mat3x2<AInt>>,
     Value<builder::mat3x2<AFloat>>,
     Value<builder::mat3x2<f32>>,
-    Value<builder::mat3x2<f16>>
+    Value<builder::mat3x2<f16>>,
+
+    Value<builder::mat2x4<AInt>>,
+    Value<builder::mat2x4<AFloat>>,
+    Value<builder::mat2x4<f32>>,
+    Value<builder::mat2x4<f16>>,
+
+    Value<builder::mat4x2<AInt>>,
+    Value<builder::mat4x2<AFloat>>,
+    Value<builder::mat4x2<f32>>,
+    Value<builder::mat4x2<f16>>
     //
     >;
 
