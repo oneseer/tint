@@ -254,8 +254,14 @@ list(APPEND TINT_LIB_SRCS
   castable.h
   clone_context.cc
   clone_context.h
+  constant/composite.cc
+  constant/composite.h
   constant/constant.cc
   constant/constant.h
+  constant/scalar.cc
+  constant/scalar.h
+  constant/splat.cc
+  constant/splat.h
   constant/node.cc
   constant/node.h
   demangler.cc
@@ -897,6 +903,7 @@ if(TINT_BUILD_TESTS)
     resolver/dependency_graph_test.cc
     resolver/entry_point_validation_test.cc
     resolver/evaluation_stage_test.cc
+    resolver/f16_extension_test.cc
     resolver/function_validation_test.cc
     resolver/host_shareable_validation_test.cc
     resolver/increment_decrement_validation_test.cc

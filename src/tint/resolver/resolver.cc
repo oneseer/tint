@@ -208,12 +208,7 @@ type::Type* Resolver::Type(const ast::Type* ty) {
         [&](const ast::I32*) { return builder_->create<type::I32>(); },
         [&](const ast::U32*) { return builder_->create<type::U32>(); },
         [&](const ast::F16* t) -> type::F16* {
-            // Validate if f16 type is allowed.
-            if (!enabled_extensions_.Contains(ast::Extension::kF16)) {
-                AddError("f16 used without 'f16' extension enabled", t->source);
-                return nullptr;
-            }
-            return builder_->create<type::F16>();
+            return validator_.CheckF16Enabled(t->source) ? builder_->create<type::F16>() : nullptr;
         },
         [&](const ast::F32*) { return builder_->create<type::F32>(); },
         [&](const ast::Vector* t) -> type::Vector* {
@@ -337,9 +332,7 @@ type::Type* Resolver::Type(const ast::Type* ty) {
                             AddError("cannot use builtin '" + name + "' as type", ty->source);
                             return nullptr;
                         }
-                        if (auto* t = BuiltinTypeAlias(tn->name)) {
-                            return t;
-                        }
+                        return ShortName(tn->name, tn->source);
                     }
                     TINT_UNREACHABLE(Resolver, diagnostics_)
                         << "Unhandled resolved type '"
@@ -487,7 +480,7 @@ sem::Variable* Resolver::Override(const ast::Override* v) {
         }
 
         auto const_value = materialized->ConstantValue();
-        auto value = const_value->As<AInt>();
+        auto value = const_value->ValueAs<AInt>();
         if (value < 0) {
             AddError("@id value must be non-negative", id_attr->source);
             return nullptr;
@@ -667,7 +660,7 @@ sem::Variable* Resolver::Var(const ast::Var* var, bool is_global) {
                 }
 
                 auto const_value = materialized->ConstantValue();
-                auto value = const_value->As<AInt>();
+                auto value = const_value->ValueAs<AInt>();
                 if (value < 0) {
                     AddError("@binding value must be non-negative", attr->source);
                     return nullptr;
@@ -691,7 +684,7 @@ sem::Variable* Resolver::Var(const ast::Var* var, bool is_global) {
                 }
 
                 auto const_value = materialized->ConstantValue();
-                auto value = const_value->As<AInt>();
+                auto value = const_value->ValueAs<AInt>();
                 if (value < 0) {
                     AddError("@group value must be non-negative", attr->source);
                     return nullptr;
@@ -769,7 +762,7 @@ sem::Parameter* Resolver::Parameter(const ast::Parameter* param, uint32_t index)
             if (!materialized) {
                 return nullptr;
             }
-            binding_point.binding = materialized->ConstantValue()->As<uint32_t>();
+            binding_point.binding = materialized->ConstantValue()->ValueAs<u32>();
         }
         {
             ExprEvalStageConstraint constraint{sem::EvaluationStage::kConstant, "@group value"};
@@ -780,7 +773,7 @@ sem::Parameter* Resolver::Parameter(const ast::Parameter* param, uint32_t index)
             if (!materialized) {
                 return nullptr;
             }
-            binding_point.group = materialized->ConstantValue()->As<uint32_t>();
+            binding_point.group = materialized->ConstantValue()->ValueAs<u32>();
         }
     }
 
@@ -815,7 +808,7 @@ utils::Result<uint32_t> Resolver::LocationAttribute(const ast::LocationAttribute
     }
 
     auto const_value = materialized->ConstantValue();
-    auto value = const_value->As<AInt>();
+    auto value = const_value->ValueAs<AInt>();
     if (value < 0) {
         AddError("@location value must be non-negative", attr->source);
         return utils::Failure;
@@ -953,7 +946,7 @@ sem::Statement* Resolver::StaticAssert(const ast::StaticAssert* assertion) {
             assertion->condition->source);
         return nullptr;
     }
-    if (!cond->As<bool>()) {
+    if (!cond->ValueAs<bool>()) {
         AddError("static assertion failed", assertion->source);
         return nullptr;
     }
@@ -1188,11 +1181,11 @@ bool Resolver::WorkgroupSize(const ast::Function* func) {
             return false;
         }
         if (auto* value = materialized->ConstantValue()) {
-            if (value->As<AInt>() < 1) {
+            if (value->ValueAs<AInt>() < 1) {
                 AddError("workgroup_size argument must be at least 1", values[i]->source);
                 return false;
             }
-            ws[i] = value->As<uint32_t>();
+            ws[i] = value->ValueAs<u32>();
         } else {
             ws[i] = std::nullopt;
         }
@@ -1578,7 +1571,7 @@ sem::Expression* Resolver::Expression(const ast::Expression* root) {
         // short-circuiting.
         if (sem_expr->ConstantValue()) {
             if (auto binary = logical_binary_lhs_to_parent_.Find(expr)) {
-                const bool lhs_is_true = sem_expr->ConstantValue()->As<bool>();
+                const bool lhs_is_true = sem_expr->ConstantValue()->ValueAs<bool>();
                 if (((*binary)->IsLogicalAnd() && !lhs_is_true) ||
                     ((*binary)->IsLogicalOr() && lhs_is_true)) {
                     // Mark entire expression tree to not const-evaluate
@@ -2048,7 +2041,7 @@ sem::Call* Resolver::Call(const ast::CallExpression* expr) {
             return nullptr;
         }
 
-        auto stage = args_stage;               // The evaluation stage of the call
+        auto stage = args_stage;                    // The evaluation stage of the call
         const constant::Constant* value = nullptr;  // The constant value for the call
         if (stage == sem::EvaluationStage::kConstant) {
             if (auto r = const_eval_.ArrayOrStructInit(ty, args)) {
@@ -2083,7 +2076,11 @@ sem::Call* Resolver::Call(const ast::CallExpression* expr) {
             },
             [&](const type::I32*) { return ct_init_or_conv(InitConvIntrinsic::kI32, nullptr); },
             [&](const type::U32*) { return ct_init_or_conv(InitConvIntrinsic::kU32, nullptr); },
-            [&](const type::F16*) { return ct_init_or_conv(InitConvIntrinsic::kF16, nullptr); },
+            [&](const type::F16*) {
+                return validator_.CheckF16Enabled(expr->source)
+                           ? ct_init_or_conv(InitConvIntrinsic::kF16, nullptr)
+                           : nullptr;
+            },
             [&](const type::F32*) { return ct_init_or_conv(InitConvIntrinsic::kF32, nullptr); },
             [&](const type::Bool*) { return ct_init_or_conv(InitConvIntrinsic::kBool, nullptr); },
             [&](const type::Array* arr) -> sem::Call* {
@@ -2285,17 +2282,13 @@ sem::Call* Resolver::Call(const ast::CallExpression* expr) {
             },
             [&](Default) -> sem::Call* {
                 auto name = builder_->Symbols().NameFor(ident->symbol);
-                if (auto* alias = BuiltinTypeAlias(ident->symbol)) {
-                    return ty_init_or_conv(alias);
-                }
                 if (auto builtin_type = sem::ParseBuiltinType(name);
                     builtin_type != sem::BuiltinType::kNone) {
                     return BuiltinCall(expr, builtin_type, args);
                 }
-                TINT_ICE(Resolver, diagnostics_)
-                    << expr->source << " unhandled CallExpression target:\n"
-                    << "resolved: " << (resolved ? resolved->TypeInfo().name : "<null>") << "\n"
-                    << "name: " << builder_->Symbols().NameFor(ident->symbol);
+                if (auto* alias = ShortName(ident->symbol, ident->source)) {
+                    return ty_init_or_conv(alias);
+                }
                 return nullptr;
             });
     }
@@ -2391,22 +2384,70 @@ sem::Call* Resolver::BuiltinCall(const ast::CallExpression* expr,
     return call;
 }
 
-type::Type* Resolver::BuiltinTypeAlias(Symbol sym) const {
+type::Type* Resolver::ShortName(Symbol sym, const Source& source) const {
     auto name = builder_->Symbols().NameFor(sym);
     auto& b = *builder_;
+    auto vec_f32 = [&](uint32_t n) { return b.create<type::Vector>(b.create<type::F32>(), n); };
+    auto vec_f16 = [&](uint32_t n) { return b.create<type::Vector>(b.create<type::F16>(), n); };
+
     switch (type::ParseShortName(name)) {
+        case type::ShortName::kMat2X2F:
+            return b.create<type::Matrix>(vec_f32(2u), 2u);
+        case type::ShortName::kMat2X3F:
+            return b.create<type::Matrix>(vec_f32(3u), 2u);
+        case type::ShortName::kMat2X4F:
+            return b.create<type::Matrix>(vec_f32(4u), 2u);
+        case type::ShortName::kMat3X2F:
+            return b.create<type::Matrix>(vec_f32(2u), 3u);
+        case type::ShortName::kMat3X3F:
+            return b.create<type::Matrix>(vec_f32(3u), 3u);
+        case type::ShortName::kMat3X4F:
+            return b.create<type::Matrix>(vec_f32(4u), 3u);
+        case type::ShortName::kMat4X2F:
+            return b.create<type::Matrix>(vec_f32(2u), 4u);
+        case type::ShortName::kMat4X3F:
+            return b.create<type::Matrix>(vec_f32(3u), 4u);
+        case type::ShortName::kMat4X4F:
+            return b.create<type::Matrix>(vec_f32(4u), 4u);
+        case type::ShortName::kMat2X2H:
+            return validator_.CheckF16Enabled(source) ? b.create<type::Matrix>(vec_f16(2u), 2u)
+                                                      : nullptr;
+        case type::ShortName::kMat2X3H:
+            return validator_.CheckF16Enabled(source) ? b.create<type::Matrix>(vec_f16(3u), 2u)
+                                                      : nullptr;
+        case type::ShortName::kMat2X4H:
+            return validator_.CheckF16Enabled(source) ? b.create<type::Matrix>(vec_f16(4u), 2u)
+                                                      : nullptr;
+        case type::ShortName::kMat3X2H:
+            return validator_.CheckF16Enabled(source) ? b.create<type::Matrix>(vec_f16(2u), 3u)
+                                                      : nullptr;
+        case type::ShortName::kMat3X3H:
+            return validator_.CheckF16Enabled(source) ? b.create<type::Matrix>(vec_f16(3u), 3u)
+                                                      : nullptr;
+        case type::ShortName::kMat3X4H:
+            return validator_.CheckF16Enabled(source) ? b.create<type::Matrix>(vec_f16(4u), 3u)
+                                                      : nullptr;
+        case type::ShortName::kMat4X2H:
+            return validator_.CheckF16Enabled(source) ? b.create<type::Matrix>(vec_f16(2u), 4u)
+                                                      : nullptr;
+        case type::ShortName::kMat4X3H:
+            return validator_.CheckF16Enabled(source) ? b.create<type::Matrix>(vec_f16(3u), 4u)
+                                                      : nullptr;
+        case type::ShortName::kMat4X4H:
+            return validator_.CheckF16Enabled(source) ? b.create<type::Matrix>(vec_f16(4u), 4u)
+                                                      : nullptr;
         case type::ShortName::kVec2F:
-            return b.create<type::Vector>(b.create<type::F32>(), 2u);
+            return vec_f32(2u);
         case type::ShortName::kVec3F:
-            return b.create<type::Vector>(b.create<type::F32>(), 3u);
+            return vec_f32(3u);
         case type::ShortName::kVec4F:
-            return b.create<type::Vector>(b.create<type::F32>(), 4u);
+            return vec_f32(4u);
         case type::ShortName::kVec2H:
-            return b.create<type::Vector>(b.create<type::F16>(), 2u);
+            return validator_.CheckF16Enabled(source) ? vec_f16(2u) : nullptr;
         case type::ShortName::kVec3H:
-            return b.create<type::Vector>(b.create<type::F16>(), 3u);
+            return validator_.CheckF16Enabled(source) ? vec_f16(3u) : nullptr;
         case type::ShortName::kVec4H:
-            return b.create<type::Vector>(b.create<type::F16>(), 4u);
+            return validator_.CheckF16Enabled(source) ? vec_f16(4u) : nullptr;
         case type::ShortName::kVec2I:
             return b.create<type::Vector>(b.create<type::I32>(), 2u);
         case type::ShortName::kVec3I:
@@ -2422,6 +2463,8 @@ type::Type* Resolver::BuiltinTypeAlias(Symbol sym) const {
         case type::ShortName::kUndefined:
             break;
     }
+
+    TINT_ICE(Resolver, diagnostics_) << source << " unhandled type short name '" << name << "'";
     return nullptr;
 }
 
@@ -2534,6 +2577,8 @@ sem::Expression* Resolver::Literal(const ast::LiteralExpression* literal) {
                 case ast::IntLiteralExpression::Suffix::kU:
                     return builder_->create<type::U32>();
             }
+            TINT_UNREACHABLE(Resolver, builder_->Diagnostics())
+                << "Unhandled integer literal suffix: " << i->suffix;
             return nullptr;
         },
         [&](const ast::FloatLiteralExpression* f) -> type::Type* {
@@ -2543,21 +2588,22 @@ sem::Expression* Resolver::Literal(const ast::LiteralExpression* literal) {
                 case ast::FloatLiteralExpression::Suffix::kF:
                     return builder_->create<type::F32>();
                 case ast::FloatLiteralExpression::Suffix::kH:
-                    return builder_->create<type::F16>();
+                    return validator_.CheckF16Enabled(literal->source)
+                               ? builder_->create<type::F16>()
+                               : nullptr;
             }
+            TINT_UNREACHABLE(Resolver, builder_->Diagnostics())
+                << "Unhandled float literal suffix: " << f->suffix;
             return nullptr;
         },
         [&](const ast::BoolLiteralExpression*) { return builder_->create<type::Bool>(); },
-        [&](Default) { return nullptr; });
+        [&](Default) {
+            TINT_UNREACHABLE(Resolver, builder_->Diagnostics())
+                << "Unhandled literal type: " << literal->TypeInfo().name;
+            return nullptr;
+        });
 
     if (ty == nullptr) {
-        TINT_UNREACHABLE(Resolver, builder_->Diagnostics())
-            << "Unhandled literal type: " << literal->TypeInfo().name;
-        return nullptr;
-    }
-
-    if ((ty->Is<type::F16>()) && (!enabled_extensions_.Contains(tint::ast::Extension::kF16))) {
-        AddError("f16 literal used without 'f16' extension enabled", literal->source);
         return nullptr;
     }
 
@@ -3064,7 +3110,7 @@ const type::ArrayCount* Resolver::ArrayCount(const ast::Expression* count_expr) 
         return nullptr;
     }
 
-    int64_t count = count_val->As<AInt>();
+    int64_t count = count_val->ValueAs<AInt>();
     if (count < 1) {
         AddError("array count (" + std::to_string(count) + ") must be greater than 0",
                  count_expr->source);
@@ -3161,11 +3207,11 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
     sem_members.Reserve(str->members.Length());
 
     // Calculate the effective size and alignment of each field, and the overall size of the
-    // structure. For size, use the size attribute if provided, otherwise use the default size for
-    // the type. For alignment, use the alignment attribute if provided, otherwise use the default
-    // alignment for the member type. Diagnostic errors are raised if a basic rule is violated.
-    // Validation of storage-class rules requires analyzing the actual variable usage of the
-    // structure, and so is performed as part of the variable validation.
+    // structure. For size, use the size attribute if provided, otherwise use the default size
+    // for the type. For alignment, use the alignment attribute if provided, otherwise use the
+    // default alignment for the member type. Diagnostic errors are raised if a basic rule is
+    // violated. Validation of storage-class rules requires analyzing the actual variable usage
+    // of the structure, and so is performed as part of the variable validation.
     uint64_t struct_size = 0;
     uint64_t struct_align = 1;
     utils::Hashmap<Symbol, const ast::StructMember*, 8> member_map;
@@ -3224,7 +3270,7 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
                         AddError("@offset must be constant expression", o->expr->source);
                         return false;
                     }
-                    offset = const_value->As<uint64_t>();
+                    offset = const_value->ValueAs<uint64_t>();
 
                     if (offset < struct_size) {
                         AddError("offsets must be in ascending order", o->source);
@@ -3251,7 +3297,7 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
                         AddError("@align must be constant expression", a->source);
                         return false;
                     }
-                    auto value = const_value->As<AInt>();
+                    auto value = const_value->ValueAs<AInt>();
 
                     if (value <= 0 || !utils::IsPowerOfTwo(value)) {
                         AddError("@align value must be a positive, power-of-two integer",
@@ -3281,13 +3327,13 @@ sem::Struct* Resolver::Structure(const ast::Struct* str) {
                         return false;
                     }
                     {
-                        auto value = const_value->As<AInt>();
+                        auto value = const_value->ValueAs<AInt>();
                         if (value <= 0) {
                             AddError("@size must be a positive integer", s->source);
                             return false;
                         }
                     }
-                    auto value = const_value->As<uint64_t>();
+                    auto value = const_value->ValueAs<uint64_t>();
                     if (value < size) {
                         AddError("@size must be at least as big as the type's size (" +
                                      std::to_string(size) + ")",
