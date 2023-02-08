@@ -39,6 +39,7 @@
 #include "src/tint/ast/for_loop_statement.h"
 #include "src/tint/ast/i32.h"
 #include "src/tint/ast/id_attribute.h"
+#include "src/tint/ast/identifier.h"
 #include "src/tint/ast/if_statement.h"
 #include "src/tint/ast/increment_decrement_statement.h"
 #include "src/tint/ast/internal_attribute.h"
@@ -60,18 +61,18 @@
 #include "src/tint/ast/struct_member_offset_attribute.h"
 #include "src/tint/ast/struct_member_size_attribute.h"
 #include "src/tint/ast/switch_statement.h"
+#include "src/tint/ast/templated_identifier.h"
 #include "src/tint/ast/traverse_expressions.h"
 #include "src/tint/ast/type_name.h"
 #include "src/tint/ast/u32.h"
 #include "src/tint/ast/variable_decl_statement.h"
 #include "src/tint/ast/vector.h"
-#include "src/tint/ast/void.h"
 #include "src/tint/ast/while_statement.h"
 #include "src/tint/ast/workgroup_attribute.h"
 #include "src/tint/scope_stack.h"
 #include "src/tint/sem/builtin.h"
 #include "src/tint/symbol_table.h"
-#include "src/tint/type/short_name.h"
+#include "src/tint/type/builtin.h"
 #include "src/tint/utils/block_allocator.h"
 #include "src/tint/utils/compiler_macros.h"
 #include "src/tint/utils/defer.h"
@@ -205,8 +206,8 @@ class DependencyScanner {
                     TraverseExpression(var->initializer);
                 }
             },
-            [&](const ast::DiagnosticControl*) {
-                // Diagnostic control directives do not affect the dependency graph.
+            [&](const ast::DiagnosticDirective*) {
+                // Diagnostic directives do not affect the dependency graph.
             },
             [&](const ast::Enable*) {
                 // Enable directives do not affect the dependency graph.
@@ -353,7 +354,8 @@ class DependencyScanner {
             Switch(
                 expr,
                 [&](const ast::IdentifierExpression* ident) {
-                    AddDependency(ident, ident->symbol, "identifier", "references");
+                    AddDependency(ident->identifier, ident->identifier->symbol, "identifier",
+                                  "references");
                 },
                 [&](const ast::CallExpression* call) {
                     if (call->target.name) {
@@ -391,7 +393,7 @@ class DependencyScanner {
                 TraverseType(ptr->type);
             },
             [&](const ast::TypeName* tn) {  //
-                AddDependency(tn, tn->name, "type", "references");
+                AddDependency(tn->name, tn->name->symbol, "type", "references");
             },
             [&](const ast::Vector* vec) {  //
                 TraverseType(vec->type);
@@ -403,7 +405,7 @@ class DependencyScanner {
                 TraverseType(tex->type);
             },
             [&](Default) {
-                if (!ty->IsAnyOf<ast::Void, ast::Bool, ast::I32, ast::U32, ast::F16, ast::F32,
+                if (!ty->IsAnyOf<ast::Bool, ast::I32, ast::U32, ast::F16, ast::F32,
                                  ast::DepthTexture, ast::DepthMultisampledTexture,
                                  ast::StorageTexture, ast::ExternalTexture, ast::Sampler>()) {
                     UnhandledNode(diagnostics_, ty);
@@ -467,15 +469,25 @@ class DependencyScanner {
         UnhandledNode(diagnostics_, attr);
     }
 
-    /// Adds the dependency from `from` to `to`, erroring if `to` cannot be
-    /// resolved.
-    void AddDependency(const ast::Node* from, Symbol to, const char* use, const char* action) {
+    /// Adds the dependency from @p from to @p to, erroring if @p to cannot be resolved.
+    void AddDependency(const ast::Identifier* from,
+                       Symbol to,
+                       const char* use,
+                       const char* action) {
         auto* resolved = scope_stack_.Get(to);
         if (!resolved) {
-            if (!IsBuiltin(to)) {
-                UnknownSymbol(to, from->source, use);
+            auto s = symbols_.NameFor(to);
+            if (auto builtin_fn = sem::ParseBuiltinType(s); builtin_fn != sem::BuiltinType::kNone) {
+                graph_.resolved_identifiers.Add(from, ResolvedIdentifier(builtin_fn));
                 return;
             }
+            if (auto builtin_ty = type::ParseBuiltin(s); builtin_ty != type::Builtin::kUndefined) {
+                graph_.resolved_identifiers.Add(from, ResolvedIdentifier(builtin_ty));
+                return;
+            }
+
+            UnknownSymbol(to, from->source, use);
+            return;
         }
 
         if (auto global = globals_.Find(to); global && (*global)->node == resolved) {
@@ -485,17 +497,7 @@ class DependencyScanner {
             }
         }
 
-        graph_.resolved_symbols.Add(from, resolved);
-    }
-
-    /// @returns true if `name` is the name of a builtin function, or builtin type alias
-    bool IsBuiltin(Symbol name) const {
-        auto s = symbols_.NameFor(name);
-        if (sem::ParseBuiltinType(s) != sem::BuiltinType::kNone ||
-            type::ParseShortName(s) != type::ShortName::kUndefined) {
-            return true;
-        }
-        return false;
+        graph_.resolved_identifiers.Add(from, ResolvedIdentifier(resolved));
     }
 
     /// Appends an error to the diagnostics that the given symbol cannot be
@@ -528,7 +530,7 @@ struct DependencyAnalysis {
     /// @returns true if analysis found no errors, otherwise false.
     bool Run(const ast::Module& module) {
         // Reserve container memory
-        graph_.resolved_symbols.Reserve(module.GlobalDeclarations().Length());
+        graph_.resolved_identifiers.Reserve(module.GlobalDeclarations().Length());
         sorted_.Reserve(module.GlobalDeclarations().Length());
 
         // Collect all the named globals from the AST module
@@ -559,7 +561,7 @@ struct DependencyAnalysis {
             [&](const ast::TypeDecl* td) { return td->name; },
             [&](const ast::Function* func) { return func->symbol; },
             [&](const ast::Variable* var) { return var->symbol; },
-            [&](const ast::DiagnosticControl*) { return Symbol(); },
+            [&](const ast::DiagnosticDirective*) { return Symbol(); },
             [&](const ast::Enable*) { return Symbol(); },
             [&](const ast::ConstAssert*) { return Symbol(); },
             [&](Default) {
@@ -670,13 +672,13 @@ struct DependencyAnalysis {
 
         // Make sure all directives go before any other global declarations.
         for (auto* global : declaration_order_) {
-            if (global->node->IsAnyOf<ast::DiagnosticControl, ast::Enable>()) {
+            if (global->node->IsAnyOf<ast::DiagnosticDirective, ast::Enable>()) {
                 sorted_.Add(global->node);
             }
         }
 
         for (auto* global : declaration_order_) {
-            if (global->node->IsAnyOf<ast::DiagnosticControl, ast::Enable>()) {
+            if (global->node->IsAnyOf<ast::DiagnosticDirective, ast::Enable>()) {
                 // Skip directives here, as they are already added.
                 continue;
             }
@@ -818,6 +820,22 @@ bool DependencyGraph::Build(const ast::Module& module,
                             DependencyGraph& output) {
     DependencyAnalysis da{symbols, diagnostics, output};
     return da.Run(module);
+}
+
+std::ostream& operator<<(std::ostream& out, const ResolvedIdentifier& ri) {
+    if (!ri) {
+        return out << "<unresolved symbol>";
+    }
+    if (auto* node = ri.Node()) {
+        return out << "'" << node->TypeInfo().name << "' at " << node->source;
+    }
+    if (auto builtin_fn = ri.BuiltinFunction(); builtin_fn != sem::BuiltinType::kNone) {
+        return out << "builtin function '" << builtin_fn << "'";
+    }
+    if (auto builtin_ty = ri.BuiltinType(); builtin_ty != type::Builtin::kUndefined) {
+        return out << "builtin function '" << builtin_ty << "'";
+    }
+    return out << "<unhandled ResolvedIdentifier value>";
 }
 
 }  // namespace tint::resolver

@@ -14,12 +14,11 @@
 
 #include "src/tint/resolver/sem_helper.h"
 
-#include "src/tint/sem/expression.h"
+#include "src/tint/sem/value_expression.h"
 
 namespace tint::resolver {
 
-SemHelper::SemHelper(ProgramBuilder* builder, DependencyGraph& dependencies)
-    : builder_(builder), dependencies_(dependencies) {}
+SemHelper::SemHelper(ProgramBuilder* builder) : builder_(builder) {}
 
 SemHelper::~SemHelper() = default;
 
@@ -32,7 +31,7 @@ std::string SemHelper::RawTypeNameOf(const type::Type* ty) const {
 }
 
 type::Type* SemHelper::TypeOf(const ast::Expression* expr) const {
-    auto* sem = Get(expr);
+    auto* sem = GetVal(expr);
     return sem ? const_cast<type::Type*>(sem->Type()) : nullptr;
 }
 
