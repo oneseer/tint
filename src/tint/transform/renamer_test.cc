@@ -18,7 +18,7 @@
 
 #include "gmock/gmock.h"
 #include "src/tint/transform/test_helper.h"
-#include "src/tint/type/short_name.h"
+#include "src/tint/type/builtin.h"
 
 namespace tint::transform {
 namespace {
@@ -160,7 +160,7 @@ TEST_F(RenamerTest, PreserveBuiltinTypes) {
 fn entry() {
   var a = modf(1.0).whole;
   var b = modf(1.0).fract;
-  var c = frexp(1.0).sig;
+  var c = frexp(1.0).fract;
   var d = frexp(1.0).exp;
 }
 )";
@@ -170,7 +170,7 @@ fn entry() {
 fn tint_symbol() {
   var tint_symbol_1 = modf(1.0).whole;
   var tint_symbol_2 = modf(1.0).fract;
-  var tint_symbol_3 = frexp(1.0).sig;
+  var tint_symbol_3 = frexp(1.0).fract;
   var tint_symbol_4 = frexp(1.0).exp;
 }
 )";
@@ -185,6 +185,48 @@ fn tint_symbol() {
     Renamer::Data::Remappings expected_remappings = {
         {"entry", "tint_symbol"}, {"a", "tint_symbol_1"}, {"b", "tint_symbol_2"},
         {"c", "tint_symbol_3"},   {"d", "tint_symbol_4"},
+    };
+    EXPECT_THAT(data->remappings, ContainerEq(expected_remappings));
+}
+
+TEST_F(RenamerTest, PreserveDiagnosticControls) {
+    auto* src = R"(
+diagnostic(off, unreachable_code);
+
+@diagnostic(off, derivative_uniformity)
+@fragment
+fn entry(@location(0) value : f32) -> @location(0) f32 {
+  if (value > 0) {
+    return dpdx(value);
+    return 0.0;
+  }
+  return 1.0;
+}
+)";
+
+    auto* expect = R"(
+diagnostic(off, unreachable_code);
+
+@diagnostic(off, derivative_uniformity) @fragment
+fn tint_symbol(@location(0) tint_symbol_1 : f32) -> @location(0) f32 {
+  if ((tint_symbol_1 > 0)) {
+    return dpdx(tint_symbol_1);
+    return 0.0;
+  }
+  return 1.0;
+}
+)";
+
+    auto got = Run<Renamer>(src);
+
+    EXPECT_EQ(expect, str(got));
+
+    auto* data = got.data.Get<Renamer::Data>();
+
+    ASSERT_NE(data, nullptr);
+    Renamer::Data::Remappings expected_remappings = {
+        {"entry", "tint_symbol"},
+        {"value", "tint_symbol_1"},
     };
     EXPECT_THAT(data->remappings, ContainerEq(expected_remappings));
 }
@@ -1458,7 +1500,7 @@ INSTANTIATE_TEST_SUITE_P(
         // "while"  // WGSL reserved keyword
         kUnicodeIdentifier));
 
-const char* ExpandShortName(std::string_view name) {
+const char* ExpandBuiltinType(std::string_view name) {
     if (name == "mat2x2f") {
         return "mat2x2<f32>";
     }
@@ -1549,16 +1591,16 @@ const char* ExpandShortName(std::string_view name) {
     if (name == "vec4u") {
         return "vec4<u32>";
     }
-    ADD_FAILURE() << "unhandled type short-name: " << name;
+    ADD_FAILURE() << "unhandled type: " << name;
     return "<invalid>";
 }
 
-using RenamerTypeShortNamesTest = TransformTestWithParam<const char*>;
+using RenamerTypeBuiltinTypesTest = TransformTestWithParam<const char*>;
 
-TEST_P(RenamerTypeShortNamesTest, PreserveTypeUsage) {
+TEST_P(RenamerTypeBuiltinTypesTest, PreserveTypeUsage) {
     auto expand = [&](const char* source) {
         auto out = utils::ReplaceAll(source, "$name", GetParam());
-        out = utils::ReplaceAll(out, "$type", ExpandShortName(GetParam()));
+        out = utils::ReplaceAll(out, "$type", ExpandBuiltinType(GetParam()));
         return out;
     };
 
@@ -1596,10 +1638,10 @@ struct tint_symbol_5 {
 
     EXPECT_EQ(expect, str(got));
 }
-TEST_P(RenamerTypeShortNamesTest, PreserveTypeInitializer) {
+TEST_P(RenamerTypeBuiltinTypesTest, PreserveTypeInitializer) {
     auto expand = [&](const char* source) {
         auto out = utils::ReplaceAll(source, "$name", GetParam());
-        out = utils::ReplaceAll(out, "$type", ExpandShortName(GetParam()));
+        out = utils::ReplaceAll(out, "$type", ExpandBuiltinType(GetParam()));
         return out;
     };
 
@@ -1626,10 +1668,10 @@ fn tint_symbol() {
     EXPECT_EQ(expect, str(got));
 }
 
-TEST_P(RenamerTypeShortNamesTest, PreserveTypeConversion) {
+TEST_P(RenamerTypeBuiltinTypesTest, PreserveTypeConversion) {
     auto expand = [&](const char* source) {
         auto out = utils::ReplaceAll(source, "$name", GetParam());
-        out = utils::ReplaceAll(out, "$type", ExpandShortName(GetParam()));
+        out = utils::ReplaceAll(out, "$type", ExpandBuiltinType(GetParam()));
         return out;
     };
 
@@ -1656,10 +1698,10 @@ fn tint_symbol() {
     EXPECT_EQ(expect, str(got));
 }
 
-TEST_P(RenamerTypeShortNamesTest, RenameShadowedByAlias) {
+TEST_P(RenamerTypeBuiltinTypesTest, RenameShadowedByAlias) {
     auto expand = [&](const char* source) {
         auto out = utils::ReplaceAll(source, "$name", GetParam());
-        out = utils::ReplaceAll(out, "$type", ExpandShortName(GetParam()));
+        out = utils::ReplaceAll(out, "$type", ExpandBuiltinType(GetParam()));
         return out;
     };
 
@@ -1686,10 +1728,10 @@ fn tint_symbol_1() {
     EXPECT_EQ(expect, str(got));
 }
 
-TEST_P(RenamerTypeShortNamesTest, RenameShadowedByStruct) {
+TEST_P(RenamerTypeBuiltinTypesTest, RenameShadowedByStruct) {
     auto expand = [&](const char* source) {
         auto out = utils::ReplaceAll(source, "$name", GetParam());
-        out = utils::ReplaceAll(out, "$type", ExpandShortName(GetParam()));
+        out = utils::ReplaceAll(out, "$type", ExpandBuiltinType(GetParam()));
         return out;
     };
 
@@ -1722,9 +1764,9 @@ fn tint_symbol_2() {
     EXPECT_EQ(expect, str(got));
 }
 
-INSTANTIATE_TEST_SUITE_P(RenamerTypeShortNamesTest,
-                         RenamerTypeShortNamesTest,
-                         testing::ValuesIn(type::kShortNameStrings));
+INSTANTIATE_TEST_SUITE_P(RenamerTypeBuiltinTypesTest,
+                         RenamerTypeBuiltinTypesTest,
+                         testing::ValuesIn(type::kBuiltinStrings));
 
 }  // namespace
 }  // namespace tint::transform

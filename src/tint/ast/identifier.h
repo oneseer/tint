@@ -1,4 +1,4 @@
-// Copyright 2020 The Tint Authors.
+// Copyright 2023 The Tint Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,38 +12,36 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#ifndef SRC_TINT_AST_VOID_H_
-#define SRC_TINT_AST_VOID_H_
+#ifndef SRC_TINT_AST_IDENTIFIER_H_
+#define SRC_TINT_AST_IDENTIFIER_H_
 
-#include <string>
-
-#include "src/tint/ast/type.h"
+#include "src/tint/ast/node.h"
 
 namespace tint::ast {
 
-/// A void type
-class Void final : public Castable<Void, Type> {
+/// An identifier
+class Identifier : public Castable<Identifier, ast::Node> {
   public:
     /// Constructor
     /// @param pid the identifier of the program that owns this node
     /// @param nid the unique node identifier
     /// @param src the source of this node
-    Void(ProgramID pid, NodeID nid, const Source& src);
+    /// @param sym the symbol for the identifier
+    Identifier(ProgramID pid, NodeID nid, const Source& src, Symbol sym);
     /// Move constructor
-    Void(Void&&);
-    ~Void() override;
+    Identifier(Identifier&&);
+    ~Identifier() override;
 
-    /// @param symbols the program's symbol table
-    /// @returns the name for this type that closely resembles how it would be
-    /// declared in WGSL.
-    std::string FriendlyName(const SymbolTable& symbols) const override;
-
-    /// Clones this type and all transitive types using the `CloneContext` `ctx`.
+    /// Clones this node and all transitive child nodes using the `CloneContext`
+    /// `ctx`.
     /// @param ctx the clone context
-    /// @return the newly cloned type
-    const Void* Clone(CloneContext* ctx) const override;
+    /// @return the newly cloned node
+    const Identifier* Clone(CloneContext* ctx) const override;
+
+    /// The symbol for the identifier
+    const Symbol symbol;
 };
 
 }  // namespace tint::ast
 
-#endif  // SRC_TINT_AST_VOID_H_
+#endif  // SRC_TINT_AST_IDENTIFIER_H_

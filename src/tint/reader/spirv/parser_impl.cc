@@ -1860,8 +1860,8 @@ TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
         auto y = MakeConstantExpression(workgroup_size_builtin_.y_id);
         auto z = MakeConstantExpression(workgroup_size_builtin_.z_id);
         auto* ast_type = ty_.Vector(x.type, 3);
-        return {ast_type, builder_.Construct(Source{}, ast_type->Build(builder_),
-                                             utils::Vector{x.expr, y.expr, z.expr})};
+        return {ast_type, builder_.Call(Source{}, ast_type->Build(builder_),
+                                        utils::Vector{x.expr, y.expr, z.expr})};
     } else if (id == workgroup_size_builtin_.x_id) {
         return MakeConstantExpressionForScalarSpirvConstant(
             Source{}, ConvertType(workgroup_size_builtin_.component_type_id),
@@ -1930,9 +1930,8 @@ TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
                 // We've already emitted a diagnostic.
                 return {};
             }
-            return {original_ast_type,
-                    builder_.Construct(source, original_ast_type->Build(builder_),
-                                       std::move(ast_components))};
+            return {original_ast_type, builder_.Call(source, original_ast_type->Build(builder_),
+                                                     std::move(ast_components))};
         }
         default:
             break;
@@ -1953,11 +1952,19 @@ TypedExpression ParserImpl::MakeConstantExpressionForScalarSpirvConstant(
     // See https://bugs.chromium.org/p/tint/issues/detail?id=34
     return Switch(
         ast_type,
-        [&](const I32*) {
-            return TypedExpression{ty_.I32(),
-                                   create<ast::IntLiteralExpression>(
-                                       source, static_cast<int64_t>(spirv_const->GetS32()),
-                                       ast::IntLiteralExpression::Suffix::kI)};
+        [&](const I32*) -> TypedExpression {
+            const auto value = spirv_const->GetS32();
+            if (value == std::numeric_limits<int32_t>::min()) {
+                // Avoid overflowing i-suffixed literal.
+                return {ty_.I32(), builder_.Call(source, builder_.ty.i32(),
+                                                 create<ast::IntLiteralExpression>(
+                                                     source, value,
+                                                     ast::IntLiteralExpression::Suffix::kNone))};
+            } else {
+                return {ty_.I32(),
+                        create<ast::IntLiteralExpression>(source, static_cast<int64_t>(value),
+                                                          ast::IntLiteralExpression::Suffix::kI)};
+            }
         },
         [&](const U32*) {
             return TypedExpression{ty_.U32(),
@@ -2015,17 +2022,17 @@ const ast::Expression* ParserImpl::MakeNullValue(const Type* type) {
             return create<ast::FloatLiteralExpression>(Source{}, 0,
                                                        ast::FloatLiteralExpression::Suffix::kF);
         },
-        [&](const Vector*) { return builder_.Construct(Source{}, type->Build(builder_)); },
-        [&](const Matrix*) { return builder_.Construct(Source{}, type->Build(builder_)); },
-        [&](const Array*) { return builder_.Construct(Source{}, type->Build(builder_)); },
+        [&](const Vector*) { return builder_.Call(Source{}, type->Build(builder_)); },
+        [&](const Matrix*) { return builder_.Call(Source{}, type->Build(builder_)); },
+        [&](const Array*) { return builder_.Call(Source{}, type->Build(builder_)); },
         [&](const Bool*) { return create<ast::BoolLiteralExpression>(Source{}, false); },
         [&](const Struct* struct_ty) {
             ExpressionList ast_components;
             for (auto* member : struct_ty->members) {
                 ast_components.Push(MakeNullValue(member));
             }
-            return builder_.Construct(Source{}, original_type->Build(builder_),
-                                      std::move(ast_components));
+            return builder_.Call(Source{}, original_type->Build(builder_),
+                                 std::move(ast_components));
         },
         [&](Default) {
             Fail() << "can't make null value for type: " << type->TypeInfo().name;
@@ -2091,14 +2098,13 @@ TypedExpression ParserImpl::RectifyOperandSignedness(const spvtools::opt::Instru
     if (requires_unsigned) {
         if (auto* unsigned_ty = UnsignedTypeFor(type)) {
             // Conversion is required.
-            return {unsigned_ty, create<ast::BitcastExpression>(
-                                     Source{}, unsigned_ty->Build(builder_), expr.expr)};
+            return {unsigned_ty,
+                    builder_.Bitcast(Source{}, unsigned_ty->Build(builder_), expr.expr)};
         }
     } else if (requires_signed) {
         if (auto* signed_ty = SignedTypeFor(type)) {
             // Conversion is required.
-            return {signed_ty, create<ast::BitcastExpression>(Source{}, signed_ty->Build(builder_),
-                                                              expr.expr)};
+            return {signed_ty, builder_.Bitcast(Source{}, signed_ty->Build(builder_), expr.expr)};
         }
     }
     // We should not reach here.
@@ -2112,8 +2118,8 @@ TypedExpression ParserImpl::RectifySecondOperandSignedness(const spvtools::opt::
     if ((target_type != second_operand_expr.type->UnwrapRef()) &&
         AssumesSecondOperandSignednessMatchesFirstOperand(opcode(inst))) {
         // Conversion is required.
-        return {target_type, create<ast::BitcastExpression>(Source{}, target_type->Build(builder_),
-                                                            second_operand_expr.expr)};
+        return {target_type,
+                builder_.Bitcast(Source{}, target_type->Build(builder_), second_operand_expr.expr)};
     }
     // No conversion necessary.
     return std::move(second_operand_expr);
@@ -2171,15 +2177,13 @@ TypedExpression ParserImpl::RectifyForcedResultType(TypedExpression expr,
     if ((!forced_result_ty) || (forced_result_ty == expr.type)) {
         return expr;
     }
-    return {expr.type,
-            create<ast::BitcastExpression>(Source{}, expr.type->Build(builder_), expr.expr)};
+    return {expr.type, builder_.Bitcast(Source{}, expr.type->Build(builder_), expr.expr)};
 }
 
 TypedExpression ParserImpl::AsUnsigned(TypedExpression expr) {
     if (expr.type && expr.type->IsSignedScalarOrVector()) {
         auto* new_type = GetUnsignedIntMatchingShape(expr.type);
-        return {new_type,
-                create<ast::BitcastExpression>(Source{}, new_type->Build(builder_), expr.expr)};
+        return {new_type, builder_.Bitcast(Source{}, new_type->Build(builder_), expr.expr)};
     }
     return expr;
 }
@@ -2187,8 +2191,7 @@ TypedExpression ParserImpl::AsUnsigned(TypedExpression expr) {
 TypedExpression ParserImpl::AsSigned(TypedExpression expr) {
     if (expr.type && expr.type->IsUnsignedScalarOrVector()) {
         auto* new_type = GetSignedIntMatchingShape(expr.type);
-        return {new_type,
-                create<ast::BitcastExpression>(Source{}, new_type->Build(builder_), expr.expr)};
+        return {new_type, builder_.Bitcast(Source{}, new_type->Build(builder_), expr.expr)};
     }
     return expr;
 }
