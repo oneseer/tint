@@ -26,7 +26,6 @@ TEST_F(AstStorageTextureTest, IsTexture) {
     Texture* ty =
         create<StorageTexture>(type::TextureDimension::k2dArray, type::TexelFormat::kRgba32Float,
                                subtype, type::Access::kRead);
-    EXPECT_FALSE(ty->Is<DepthTexture>());
     EXPECT_FALSE(ty->Is<SampledTexture>());
     EXPECT_TRUE(ty->Is<StorageTexture>());
 }
@@ -59,7 +58,9 @@ TEST_F(AstStorageTextureTest, F32) {
 
     ASSERT_TRUE(s->Is<Texture>());
     ASSERT_TRUE(s->Is<StorageTexture>());
-    EXPECT_TRUE(s->As<StorageTexture>()->type->Is<F32>());
+    ASSERT_TRUE(s->As<StorageTexture>()->type->Is<ast::TypeName>());
+    EXPECT_EQ(Symbols().NameFor(s->As<StorageTexture>()->type->As<ast::TypeName>()->name->symbol),
+              "f32");
 }
 
 TEST_F(AstStorageTextureTest, U32) {
@@ -69,7 +70,9 @@ TEST_F(AstStorageTextureTest, U32) {
 
     ASSERT_TRUE(s->Is<Texture>());
     ASSERT_TRUE(s->Is<StorageTexture>());
-    EXPECT_TRUE(s->As<StorageTexture>()->type->Is<U32>());
+    ASSERT_TRUE(s->As<StorageTexture>()->type->Is<ast::TypeName>());
+    EXPECT_EQ(Symbols().NameFor(s->As<StorageTexture>()->type->As<ast::TypeName>()->name->symbol),
+              "u32");
 }
 
 TEST_F(AstStorageTextureTest, I32) {
@@ -79,7 +82,9 @@ TEST_F(AstStorageTextureTest, I32) {
 
     ASSERT_TRUE(s->Is<Texture>());
     ASSERT_TRUE(s->Is<StorageTexture>());
-    EXPECT_TRUE(s->As<StorageTexture>()->type->Is<I32>());
+    ASSERT_TRUE(s->As<StorageTexture>()->type->Is<ast::TypeName>());
+    EXPECT_EQ(Symbols().NameFor(s->As<StorageTexture>()->type->As<ast::TypeName>()->name->symbol),
+              "i32");
 }
 
 }  // namespace
