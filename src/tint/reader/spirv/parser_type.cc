@@ -210,9 +210,17 @@ Array::Array(const Array&) = default;
 
 const ast::Type* Array::Build(ProgramBuilder& b) const {
     if (size > 0) {
-        return b.ty.array(type->Build(b), u32(size), stride);
+        if (stride > 0) {
+            return b.ty.array(type->Build(b), u32(size), utils::Vector{b.Stride(stride)});
+        } else {
+            return b.ty.array(type->Build(b), u32(size));
+        }
     } else {
-        return b.ty.array(type->Build(b), nullptr, stride);
+        if (stride > 0) {
+            return b.ty.array(type->Build(b), nullptr, utils::Vector{b.Stride(stride)});
+        } else {
+            return b.ty.array(type->Build(b), nullptr);
+        }
     }
 }
 
@@ -271,7 +279,7 @@ Alias::Alias(Symbol n, const Type* ty) : Base(n), type(ty) {}
 Alias::Alias(const Alias&) = default;
 
 const ast::Type* Alias::Build(ProgramBuilder& b) const {
-    return b.ty.type_name(name);
+    return b.ty(name);
 }
 
 Struct::Struct(Symbol n, TypeList m) : Base(n), members(std::move(m)) {}
@@ -279,7 +287,7 @@ Struct::Struct(const Struct&) = default;
 Struct::~Struct() = default;
 
 const ast::Type* Struct::Build(ProgramBuilder& b) const {
-    return b.ty.type_name(name);
+    return b.ty(name);
 }
 
 /// The PIMPL state of the Types object.
