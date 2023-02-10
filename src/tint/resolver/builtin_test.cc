@@ -37,6 +37,7 @@
 #include "src/tint/type/sampled_texture.h"
 #include "src/tint/type/test_helper.h"
 #include "src/tint/type/texture_dimension.h"
+#include "src/tint/utils/string.h"
 
 using ::testing::ElementsAre;
 using ::testing::HasSubstr;
@@ -1044,29 +1045,6 @@ TEST_F(ResolverBuiltinFloatTest, FrexpVector_f16) {
 
     EXPECT_EQ(ty->Size(), 32u);
     EXPECT_EQ(ty->SizeNoPadding(), 28u);
-}
-
-// TODO(crbug.com/tint/1757): Remove once deprecation period for `frexp().sig` is over
-TEST_F(ResolverBuiltinFloatTest, FrexpVector_sig) {
-    Enable(ast::Extension::kF16);
-
-    auto* call = Call("frexp", vec3<f16>());
-    auto* expr = MemberAccessor(call, "sig");
-    WrapInFunction(expr);
-
-    EXPECT_TRUE(r()->Resolve()) << r()->error();
-
-    ASSERT_NE(TypeOf(call), nullptr);
-    auto* ty = TypeOf(call)->As<sem::Struct>();
-    ASSERT_NE(ty, nullptr);
-    ASSERT_EQ(ty->Members().Length(), 2u);
-
-    auto* sig = ty->Members()[0];
-    EXPECT_TYPE(sig->Type(), TypeOf(expr));
-
-    auto* access = Sem().Get<sem::StructMemberAccess>(expr);
-    ASSERT_NE(access, nullptr);
-    EXPECT_EQ(access->Member(), sig);
 }
 
 TEST_F(ResolverBuiltinFloatTest, Frexp_Error_FirstParamInt) {
@@ -2137,9 +2115,16 @@ class ResolverBuiltinTest_TextureOperation : public ResolverTestWithParam<Textur
     }
 
     void add_call_param(std::string name, const ast::Type* type, ExpressionList* call_params) {
-        if (type->IsAnyOf<ast::Texture, ast::Sampler>()) {
-            GlobalVar(name, type, Binding(0_a), Group(0_a));
+        if (auto* type_name = type->As<ast::TypeName>()) {
+            auto n = Symbols().NameFor(type_name->name->symbol);
+            if (utils::HasPrefix(n, "texture") || utils::HasPrefix(n, "sampler")) {
+                GlobalVar(name, type, Binding(0_a), Group(0_a));
+                return;
+            }
+        }
 
+        if (type->Is<ast::Texture>()) {
+            GlobalVar(name, type, Binding(0_a), Group(0_a));
         } else {
             GlobalVar(name, type, type::AddressSpace::kPrivate);
         }
