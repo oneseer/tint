@@ -112,6 +112,11 @@ copy standalone.gclient .gclient || goto :error
 call gclient sync || goto :error
 @echo off
 
+call :status "Adding the Ninja from DEPS to the PATH"
+@echo on
+set PATH=%SRC_DIR%\third_party\ninja;%PATH%
+@echo off
+
 call :status "Configuring build system"
 @echo on
 mkdir %BUILD_DIR%
