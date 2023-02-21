@@ -74,16 +74,15 @@ enum extension {
 
 // https://gpuweb.github.io/gpuweb/wgsl/#storage-class
 enum address_space {
-  @internal none
   function
   private
   workgroup
   uniform
   storage
   push_constant
+  __in
+  __out
   @internal handle
-  @internal in
-  @internal out
 }
 
 // https://gpuweb.github.io/gpuweb/wgsl/#memory-access-mode
