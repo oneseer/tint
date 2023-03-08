@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a737b637_fccf553d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2023-03-08T10:15:30Z",
+      "side": 1,
+      "message": "As predicted, the Tint roll needs an absl dependency.",
+      "revId": "fedc5efa2063fcefc3f82742cf2677d2ca756fa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
