@@ -2,6 +2,7 @@
 .DS_Store
 .gclient
 .gclient_entries
+.gclient_previous_sync_commits
 .vs
 .vscode/*
 !.vscode/tasks.json
@@ -14,6 +15,7 @@ lcov.info
 /cmake-build-*/
 /out
 /testing
+/third_party/abseil-cpp
 /third_party/benchmark
 /third_party/binutils
 /third_party/catapult
