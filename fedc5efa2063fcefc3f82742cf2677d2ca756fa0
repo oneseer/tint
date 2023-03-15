@@ -16,6 +16,24 @@
       "message": "As predicted, the Tint roll needs an absl dependency.",
       "revId": "fedc5efa2063fcefc3f82742cf2677d2ca756fa0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9936be47_1496ff13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2023-03-15T04:02:38Z",
+      "side": 1,
+      "message": "Looks like you need the `scripts/dawn_overrides_with_defaults.gni` file which we\u0027re using to get the `dawn_root` variable in GN.",
+      "parentUuid": "a737b637_fccf553d",
+      "revId": "fedc5efa2063fcefc3f82742cf2677d2ca756fa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
