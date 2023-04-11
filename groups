@@ -13,3 +13,4 @@ mdb:copybara-git-readers                	mdb/copybara-git-readers
 mdb:copybara-git-writers                	mdb/copybara-git-writers
 mdb:kokoro                              	mdb/kokoro
 mdb:kokoro-dedicated                    	mdb/kokoro-dedicated
+mdb:kokoro-gob-readers                  	mdb/kokoro-gob-readers
