@@ -28,13 +28,6 @@ Branch::Branch(utils::VectorRef<Value*> args) : args_(std::move(args)) {
     }
 }
 
-Branch::Branch(Block* to, utils::VectorRef<Value*> args) : Branch(args) {
-    to_ = to;
-
-    TINT_ASSERT(IR, to_);
-    to_->AddInboundBranch(this);
-}
-
 Branch::~Branch() = default;
 
 }  // namespace tint::ir

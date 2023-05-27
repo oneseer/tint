@@ -29,14 +29,7 @@ namespace tint::ir {
 /// A branch instruction.
 class Branch : public utils::Castable<Branch, Instruction> {
   public:
-    /// Constructor
-    /// @param to the block to branch too
-    /// @param args the branch arguments
-    explicit Branch(Block* to, utils::VectorRef<Value*> args = {});
     ~Branch() override;
-
-    /// @returns the block being branched too.
-    const Block* To() const { return to_; }
 
     /// @returns the branch arguments
     utils::VectorRef<Value*> Args() const { return args_; }
@@ -47,7 +40,6 @@ class Branch : public utils::Castable<Branch, Instruction> {
     explicit Branch(utils::VectorRef<Value*> args);
 
   private:
-    Block* to_ = nullptr;
     utils::Vector<Value*, 2> args_;
 };
 
