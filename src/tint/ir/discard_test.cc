@@ -14,17 +14,14 @@
 
 #include "src/tint/ir/builder.h"
 #include "src/tint/ir/instruction.h"
-#include "src/tint/ir/test_helper.h"
+#include "src/tint/ir/ir_test_helper.h"
 
 namespace tint::ir {
 namespace {
 
-using IR_DiscardTest = TestHelper;
+using IR_DiscardTest = IRTestHelper;
 
 TEST_F(IR_DiscardTest, Discard) {
-    Module mod;
-    Builder b{mod};
-
     const auto* inst = b.Discard();
     ASSERT_TRUE(inst->Is<ir::Discard>());
 }
