@@ -14,13 +14,32 @@
 
 #include "src/tint/ir/validate.h"
 
+#include <string>
 #include <utility>
 
+#include "src/tint/ir/access.h"
+#include "src/tint/ir/binary.h"
+#include "src/tint/ir/bitcast.h"
+#include "src/tint/ir/break_if.h"
+#include "src/tint/ir/builtin.h"
+#include "src/tint/ir/construct.h"
+#include "src/tint/ir/continue.h"
+#include "src/tint/ir/convert.h"
+#include "src/tint/ir/discard.h"
+#include "src/tint/ir/exit_if.h"
+#include "src/tint/ir/exit_loop.h"
+#include "src/tint/ir/exit_switch.h"
 #include "src/tint/ir/function.h"
 #include "src/tint/ir/if.h"
+#include "src/tint/ir/load.h"
 #include "src/tint/ir/loop.h"
+#include "src/tint/ir/next_iteration.h"
 #include "src/tint/ir/return.h"
+#include "src/tint/ir/store.h"
 #include "src/tint/ir/switch.h"
+#include "src/tint/ir/swizzle.h"
+#include "src/tint/ir/unary.h"
+#include "src/tint/ir/user_call.h"
 #include "src/tint/ir/var.h"
 #include "src/tint/switch.h"
 #include "src/tint/type/pointer.h"
@@ -73,20 +92,7 @@ class Validator {
         }
     }
 
-    void CheckFunction(const Function* func) {
-        for (const auto* param : func->Params()) {
-            if (param == nullptr) {
-                AddError("function '" + Name(func) + "': null parameter");
-                continue;
-            }
-        }
-
-        if (func->StartTarget() == nullptr) {
-            AddError("function '" + Name(func) + "': null start target");
-        } else {
-            CheckBlock(func->StartTarget());
-        }
-    }
+    void CheckFunction(const Function* func) { CheckBlock(func->StartTarget()); }
 
     void CheckBlock(const Block* blk) {
         if (!blk->HasBranchTarget()) {
@@ -105,27 +111,63 @@ class Validator {
 
     void CheckInstruction(const Instruction* inst) {
         tint::Switch(
-            inst,  //
+            inst,                                          //
+            [&](const ir::Access*) {},                     //
+            [&](const ir::Binary*) {},                     //
+            [&](const ir::Branch* b) { CheckBranch(b); },  //
+            [&](const ir::Call* c) { CheckCall(c); },      //
+            [&](const ir::Load*) {},                       //
+            [&](const ir::Store*) {},                      //
+            [&](const ir::Swizzle*) {},                    //
+            [&](const ir::Unary*) {},                      //
+            [&](const ir::Var*) {},                        //
+            [&](Default) {
+                AddError(std::string("missing validation of: ") + inst->TypeInfo().name);
+            });
+    }
+
+    void CheckCall(const ir::Call* call) {
+        tint::Switch(
+            call,                          //
+            [&](const ir::Bitcast*) {},    //
+            [&](const ir::Builtin*) {},    //
+            [&](const ir::Construct*) {},  //
+            [&](const ir::Convert*) {},    //
+            [&](const ir::Discard*) {},    //
+            [&](const ir::UserCall*) {},   //
+            [&](Default) {
+                AddError(std::string("missing validation of call: ") + call->TypeInfo().name);
+            });
+    }
+
+    void CheckBranch(const ir::Branch* b) {
+        tint::Switch(
+            b,                                 //
+            [&](const ir::BreakIf*) {},        //
+            [&](const ir::Continue*) {},       //
+            [&](const ir::ExitIf*) {},         //
+            [&](const ir::ExitLoop*) {},       //
+            [&](const ir::ExitSwitch*) {},     //
+            [&](const ir::If*) {},             //
+            [&](const ir::Loop*) {},           //
+            [&](const ir::NextIteration*) {},  //
             [&](const ir::Return* ret) {
                 if (ret->Func() == nullptr) {
                     AddError("return: null function");
                 }
-            },
+            },                          //
+            [&](const ir::Switch*) {},  //
             [&](Default) {
-                AddError(std::string("missing validation of: ") + inst->TypeInfo().name);
+                AddError(std::string("missing validation of branch: ") + b->TypeInfo().name);
             });
     }
 };
 
 }  // namespace
 
-utils::Result<Success, std::string> Validate(const Module& mod) {
+utils::Result<Success, diag::List> Validate(const Module& mod) {
     Validator v(mod);
-    auto r = v.IsValid();
-    if (!r) {
-        return r.Failure().str();
-    }
-    return Success{};
+    return v.IsValid();
 }
 
 }  // namespace tint::ir
