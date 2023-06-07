@@ -23,10 +23,13 @@ TINT_INSTANTIATE_TYPEINFO(tint::ir::Continue);
 namespace tint::ir {
 
 Continue::Continue(ir::Loop* loop, utils::VectorRef<Value*> args /* = utils::Empty */)
-    : Base(std::move(args)), loop_(loop) {
+    : loop_(loop) {
     TINT_ASSERT(IR, loop_);
-    loop_->AddUsage(this);
-    loop_->Continuing()->AddInboundBranch(this);
+
+    if (loop_) {
+        loop_->Continuing()->AddInboundBranch(this);
+    }
+    AddOperands(std::move(args));
 }
 
 Continue::~Continue() = default;
