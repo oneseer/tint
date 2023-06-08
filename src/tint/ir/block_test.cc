@@ -14,7 +14,6 @@
 
 #include "src/tint/ir/block.h"
 #include "gtest/gtest-spi.h"
-#include "src/tint/ir/block_param.h"
 #include "src/tint/ir/ir_test_helper.h"
 
 namespace tint::ir {
@@ -69,18 +68,6 @@ TEST_F(IR_BlockTest, HasBranchTarget_ExitSwitch) {
     EXPECT_TRUE(blk->HasBranchTarget());
 }
 
-TEST_F(IR_BlockTest, HasBranchTarget_If) {
-    auto* blk = b.CreateBlock();
-    blk->Append(b.CreateIf(b.Constant(true)));
-    EXPECT_TRUE(blk->HasBranchTarget());
-}
-
-TEST_F(IR_BlockTest, HasBranchTarget_Loop) {
-    auto* blk = b.CreateBlock();
-    blk->Append(b.CreateLoop());
-    EXPECT_TRUE(blk->HasBranchTarget());
-}
-
 TEST_F(IR_BlockTest, HasBranchTarget_NextIteration) {
     auto* blk = b.CreateBlock();
     auto* loop = b.CreateLoop();
@@ -93,12 +80,6 @@ TEST_F(IR_BlockTest, HasBranchTarget_Return) {
 
     auto* blk = b.CreateBlock();
     blk->Append(b.Return(f));
-    EXPECT_TRUE(blk->HasBranchTarget());
-}
-
-TEST_F(IR_BlockTest, HasBranchTarget_Switch) {
-    auto* blk = b.CreateBlock();
-    blk->Append(b.CreateSwitch(b.Constant(true)));
     EXPECT_TRUE(blk->HasBranchTarget());
 }
 
@@ -137,9 +118,9 @@ TEST_F(IR_BlockTest, Append) {
     auto* inst3 = b.CreateLoop();
 
     auto* blk = b.CreateBlock();
-    blk->Append(inst1);
-    blk->Append(inst2);
-    blk->Append(inst3);
+    EXPECT_EQ(blk->Append(inst1), inst1);
+    EXPECT_EQ(blk->Append(inst2), inst2);
+    EXPECT_EQ(blk->Append(inst3), inst3);
 
     ASSERT_EQ(inst1->Block(), blk);
     ASSERT_EQ(inst2->Block(), blk);
@@ -168,9 +149,9 @@ TEST_F(IR_BlockTest, Prepend) {
     auto* inst3 = b.CreateLoop();
 
     auto* blk = b.CreateBlock();
-    blk->Prepend(inst3);
-    blk->Prepend(inst2);
-    blk->Prepend(inst1);
+    EXPECT_EQ(blk->Prepend(inst3), inst3);
+    EXPECT_EQ(blk->Prepend(inst2), inst2);
+    EXPECT_EQ(blk->Prepend(inst1), inst1);
 
     ASSERT_EQ(inst1->Block(), blk);
     ASSERT_EQ(inst2->Block(), blk);
@@ -737,30 +718,6 @@ TEST_F(IR_BlockTest, Fail_RemoveDifferentBlock) {
             blk1->Remove(inst1);
         },
         "internal compiler error");
-}
-
-TEST_F(IR_BlockTest, Fail_NullBlockParam) {
-    EXPECT_FATAL_FAILURE(
-        {
-            Module mod;
-            Builder b{mod};
-
-            auto* blk = b.CreateBlock();
-            blk->SetParams(utils::Vector<const BlockParam*, 1>{nullptr});
-        },
-        "");
-}
-
-TEST_F(IR_BlockTest, Fail_NullInboundBranch) {
-    EXPECT_FATAL_FAILURE(
-        {
-            Module mod;
-            Builder b{mod};
-
-            auto* blk = b.CreateBlock();
-            blk->AddInboundBranch(nullptr);
-        },
-        "");
 }
 
 }  // namespace

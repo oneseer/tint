@@ -47,7 +47,7 @@ TEST_F(IR_SwitchTest, Fail_NullCondition) {
         "");
 }
 
-TEST_F(IR_SwitchTest, Fail_NullMergeBlock) {
+TEST_F(IR_SwitchTest, Fail_NullMultiInBlock) {
     EXPECT_FATAL_FAILURE(
         {
             Module mod;
