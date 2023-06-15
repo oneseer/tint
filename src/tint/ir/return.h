@@ -35,15 +35,18 @@ class Return : public utils::Castable<Return, Branch> {
     /// Constructor
     /// @param func the function being returned
     /// @param arg the return value
-    Return(Function* func, Value* arg);
+    Return(Function* func, ir::Value* arg);
 
     ~Return() override;
 
     /// @returns the function being returned
-    Function* Func() { return func_; }
+    Function* Func() { return operands_[0]->As<Function>(); }
 
-  private:
-    Function* func_ = nullptr;
+    /// @returns the return value, or nullptr
+    ir::Value* Value() const { return operands_.Length() > 1 ? operands_[1] : nullptr; }
+
+    /// @returns the branch arguments
+    utils::Slice<ir::Value* const> Args() override { return operands_.Slice().Offset(1); }
 };
 
 }  // namespace tint::ir
