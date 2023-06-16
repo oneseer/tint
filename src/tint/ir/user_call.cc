@@ -24,10 +24,10 @@ namespace tint::ir {
 
 UserCall::UserCall(const type::Type* ty, Function* func, utils::VectorRef<Value*> arguments)
     : Base(ty) {
-    TINT_ASSERT(IR, func);
+    AddOperand(UserCall::kFunctionOperandOffset, func);
+    AddOperands(UserCall::kArgsOperandOffset, std::move(arguments));
 
-    AddOperand(func);
-    AddOperands(std::move(arguments));
+    AddResult(this);
 }
 
 UserCall::~UserCall() = default;

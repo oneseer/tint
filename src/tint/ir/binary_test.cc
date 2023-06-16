@@ -35,24 +35,13 @@ TEST_F(IR_BinaryTest, Fail_NullType) {
         "");
 }
 
-TEST_F(IR_BinaryTest, Fail_NullLHS) {
-    EXPECT_FATAL_FAILURE(
-        {
-            Module mod;
-            Builder b{mod};
-            b.Add(mod.Types().u32(), nullptr, u32(2));
-        },
-        "");
-}
+TEST_F(IR_BinaryTest, Result) {
+    auto* a = b.Add(mod.Types().i32(), 4_i, 2_i);
 
-TEST_F(IR_BinaryTest, Fail_NullRHS) {
-    EXPECT_FATAL_FAILURE(
-        {
-            Module mod;
-            Builder b{mod};
-            b.Add(mod.Types().u32(), u32(1), nullptr);
-        },
-        "");
+    auto results = a->Results();
+    EXPECT_TRUE(a->HasResults());
+    EXPECT_FALSE(a->HasMultiResults());
+    EXPECT_EQ(a, results[0]);
 }
 
 TEST_F(IR_BinaryTest, CreateAnd) {
