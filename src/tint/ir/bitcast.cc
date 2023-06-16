@@ -20,9 +20,9 @@ TINT_INSTANTIATE_TYPEINFO(tint::ir::Bitcast);
 namespace tint::ir {
 
 Bitcast::Bitcast(const type::Type* ty, Value* val) : Base(ty) {
-    TINT_ASSERT(IR, val);
+    AddOperand(Bitcast::kValueOperandOffset, val);
 
-    AddOperand(val);
+    AddResult(this);
 }
 
 Bitcast::~Bitcast() = default;

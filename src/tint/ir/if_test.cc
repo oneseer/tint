@@ -29,22 +29,19 @@ TEST_F(IR_IfTest, Usage) {
     EXPECT_THAT(cond->Usages(), testing::UnorderedElementsAre(Usage{if_, 0u}));
 }
 
+TEST_F(IR_IfTest, Result) {
+    auto* if_ = b.If(b.Constant(true));
+
+    EXPECT_FALSE(if_->HasResults());
+    EXPECT_FALSE(if_->HasMultiResults());
+}
+
 TEST_F(IR_IfTest, Parent) {
     auto* cond = b.Constant(true);
     auto* if_ = b.If(cond);
     EXPECT_EQ(if_->True()->Parent(), if_);
     EXPECT_EQ(if_->False()->Parent(), if_);
     EXPECT_EQ(if_->Merge()->Parent(), if_);
-}
-
-TEST_F(IR_IfTest, Fail_NullCondition) {
-    EXPECT_FATAL_FAILURE(
-        {
-            Module mod;
-            Builder b{mod};
-            b.If(nullptr);
-        },
-        "");
 }
 
 TEST_F(IR_IfTest, Fail_NullTrueBlock) {
