@@ -19,17 +19,20 @@ TINT_INSTANTIATE_TYPEINFO(tint::ir::Var);
 
 namespace tint::ir {
 
-Var::Var(const type::Pointer* ty) : type_(ty) {
-    TINT_ASSERT(IR, type_ != nullptr);
+Var::Var(InstructionResult* result) {
+    if (result && result->Type()) {
+        TINT_ASSERT(IR, result->Type()->Is<type::Pointer>());
+    }
 
     // Default to no initializer.
-    AddOperand(nullptr);
+    AddOperand(Var::kInitializerOperandOffset, nullptr);
+    AddResult(result);
 }
 
 Var::~Var() = default;
 
 void Var::SetInitializer(Value* initializer) {
-    SetOperand(0, initializer);
+    SetOperand(Var::kInitializerOperandOffset, initializer);
 }
 
 }  // namespace tint::ir

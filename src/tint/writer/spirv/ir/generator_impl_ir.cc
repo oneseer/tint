@@ -25,6 +25,7 @@
 #include "src/tint/ir/block_param.h"
 #include "src/tint/ir/break_if.h"
 #include "src/tint/ir/builtin_call.h"
+#include "src/tint/ir/construct.h"
 #include "src/tint/ir/continue.h"
 #include "src/tint/ir/exit_if.h"
 #include "src/tint/ir/exit_loop.h"
@@ -40,7 +41,9 @@
 #include "src/tint/ir/switch.h"
 #include "src/tint/ir/transform/add_empty_entry_point.h"
 #include "src/tint/ir/transform/block_decorated_structs.h"
+#include "src/tint/ir/transform/merge_return.h"
 #include "src/tint/ir/transform/var_for_dynamic_index.h"
+#include "src/tint/ir/unreachable.h"
 #include "src/tint/ir/user_call.h"
 #include "src/tint/ir/validate.h"
 #include "src/tint/ir/var.h"
@@ -71,6 +74,7 @@ void Sanitize(ir::Module* module) {
 
     manager.Add<ir::transform::AddEmptyEntryPoint>();
     manager.Add<ir::transform::BlockDecoratedStructs>();
+    manager.Add<ir::transform::MergeReturn>();
     manager.Add<ir::transform::VarForDynamicIndex>();
 
     transform::DataMap outputs;
@@ -222,6 +226,10 @@ uint32_t GeneratorImplIr::Type(const type::Type* ty) {
                 module_.PushType(spv::Op::OpTypeFloat, {id, 32u});
             },
             [&](const type::F16*) {
+                module_.PushCapability(SpvCapabilityFloat16);
+                module_.PushCapability(SpvCapabilityUniformAndStorageBuffer16BitAccess);
+                module_.PushCapability(SpvCapabilityStorageBuffer16BitAccess);
+                module_.PushCapability(SpvCapabilityStorageInputOutput16);
                 module_.PushType(spv::Op::OpTypeFloat, {id, 16u});
             },
             [&](const type::Vector* vec) {
@@ -254,6 +262,10 @@ uint32_t GeneratorImplIr::Type(const type::Type* ty) {
             });
         return id;
     });
+}
+
+uint32_t GeneratorImplIr::Value(ir::Instruction* inst) {
+    return Value(inst->Result());
 }
 
 uint32_t GeneratorImplIr::Value(ir::Value* value) {
@@ -458,6 +470,7 @@ void GeneratorImplIr::EmitBlockInstructions(ir::Block* block) {
             [&](ir::Access* a) { EmitAccess(a); },            //
             [&](ir::Binary* b) { EmitBinary(b); },            //
             [&](ir::BuiltinCall* b) { EmitBuiltinCall(b); },  //
+            [&](ir::Construct* c) { EmitConstruct(c); },      //
             [&](ir::Load* l) { EmitLoad(l); },                //
             [&](ir::Loop* l) { EmitLoop(l); },                //
             [&](ir::Switch* sw) { EmitSwitch(sw); },          //
@@ -510,6 +523,8 @@ void GeneratorImplIr::EmitBranch(ir::Branch* b) {
         [&](ir::NextIteration* loop) {
             current_function_.push_inst(spv::Op::OpBranch, {Label(loop->Loop()->Body())});
         },
+        [&](ir::Unreachable*) { current_function_.push_inst(spv::Op::OpUnreachable, {}); },
+
         [&](Default) {
             TINT_ICE(Writer, diagnostics_) << "unimplemented branch: " << b->TypeInfo().name;
         });
@@ -556,10 +571,12 @@ void GeneratorImplIr::EmitIf(ir::If* i) {
 }
 
 void GeneratorImplIr::EmitAccess(ir::Access* access) {
-    auto id = Value(access);
-    OperandList operands = {Type(access->Type()), id, Value(access->Object())};
+    auto* ty = access->Result()->Type();
 
-    if (access->Type()->Is<type::Pointer>()) {
+    auto id = Value(access);
+    OperandList operands = {Type(ty), id, Value(access->Object())};
+
+    if (ty->Is<type::Pointer>()) {
         // Use OpAccessChain for accesses into pointer types.
         for (auto* idx : access->Indices()) {
             operands.push_back(Value(idx));
@@ -593,7 +610,7 @@ void GeneratorImplIr::EmitAccess(ir::Access* access) {
             }
 
             // Now emit the OpVectorExtractDynamic instruction.
-            operands = {Type(access->Type()), id, vec_id, Value(idx)};
+            operands = {Type(ty), id, vec_id, Value(idx)};
             current_function_.push_inst(spv::Op::OpVectorExtractDynamic, std::move(operands));
             return;
         }
@@ -603,17 +620,18 @@ void GeneratorImplIr::EmitAccess(ir::Access* access) {
 
 void GeneratorImplIr::EmitBinary(ir::Binary* binary) {
     auto id = Value(binary);
+    auto* ty = binary->Result()->Type();
     auto* lhs_ty = binary->LHS()->Type();
 
     // Determine the opcode.
     spv::Op op = spv::Op::Max;
     switch (binary->Kind()) {
         case ir::Binary::Kind::kAdd: {
-            op = binary->Type()->is_integer_scalar_or_vector() ? spv::Op::OpIAdd : spv::Op::OpFAdd;
+            op = ty->is_integer_scalar_or_vector() ? spv::Op::OpIAdd : spv::Op::OpFAdd;
             break;
         }
         case ir::Binary::Kind::kSubtract: {
-            op = binary->Type()->is_integer_scalar_or_vector() ? spv::Op::OpISub : spv::Op::OpFSub;
+            op = ty->is_integer_scalar_or_vector() ? spv::Op::OpISub : spv::Op::OpFSub;
             break;
         }
 
@@ -698,17 +716,16 @@ void GeneratorImplIr::EmitBinary(ir::Binary* binary) {
     }
 
     // Emit the instruction.
-    current_function_.push_inst(
-        op, {Type(binary->Type()), id, Value(binary->LHS()), Value(binary->RHS())});
+    current_function_.push_inst(op, {Type(ty), id, Value(binary->LHS()), Value(binary->RHS())});
 }
 
 void GeneratorImplIr::EmitBuiltinCall(ir::BuiltinCall* builtin) {
-    auto* result_ty = builtin->Type();
+    auto* result_ty = builtin->Result()->Type();
 
     if (builtin->Func() == builtin::Function::kAbs &&
         result_ty->is_unsigned_integer_scalar_or_vector()) {
         // abs() is a no-op for unsigned integers.
-        values_.Add(builtin, Value(builtin->Args()[0]));
+        values_.Add(builtin->Result(), Value(builtin->Args()[0]));
         return;
     }
 
@@ -771,9 +788,17 @@ void GeneratorImplIr::EmitBuiltinCall(ir::BuiltinCall* builtin) {
     current_function_.push_inst(op, operands);
 }
 
+void GeneratorImplIr::EmitConstruct(ir::Construct* construct) {
+    OperandList operands = {Type(construct->Result()->Type()), Value(construct)};
+    for (auto* arg : construct->Args()) {
+        operands.push_back(Value(arg));
+    }
+    current_function_.push_inst(spv::Op::OpCompositeConstruct, std::move(operands));
+}
+
 void GeneratorImplIr::EmitLoad(ir::Load* load) {
     current_function_.push_inst(spv::Op::OpLoad,
-                                {Type(load->Type()), Value(load), Value(load->From())});
+                                {Type(load->Result()->Type()), Value(load), Value(load->From())});
 }
 
 void GeneratorImplIr::EmitLoop(ir::Loop* loop) {
@@ -862,7 +887,7 @@ void GeneratorImplIr::EmitStore(ir::Store* store) {
 
 void GeneratorImplIr::EmitUserCall(ir::UserCall* call) {
     auto id = Value(call);
-    OperandList operands = {Type(call->Type()), id, Value(call->Func())};
+    OperandList operands = {Type(call->Result()->Type()), id, Value(call->Func())};
     for (auto* arg : call->Args()) {
         operands.push_back(Value(arg));
     }
@@ -871,7 +896,7 @@ void GeneratorImplIr::EmitUserCall(ir::UserCall* call) {
 
 void GeneratorImplIr::EmitVar(ir::Var* var) {
     auto id = Value(var);
-    auto* ptr = var->Type();
+    auto* ptr = var->Result()->Type()->As<type::Pointer>();
     auto ty = Type(ptr);
 
     switch (ptr->AddressSpace()) {

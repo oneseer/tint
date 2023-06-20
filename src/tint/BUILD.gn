@@ -201,8 +201,6 @@ template("libtint_source_set") {
 
 libtint_source_set("libtint_symbols_src") {
   sources = [
-    "number.cc",
-    "number.h",
     "program_id.cc",
     "program_id.h",
     "reflection.h",
@@ -523,6 +521,8 @@ if (tint_build_ir) {
       "ir/transform/add_empty_entry_point.h",
       "ir/transform/block_decorated_structs.cc",
       "ir/transform/block_decorated_structs.h",
+      "ir/transform/merge_return.cc",
+      "ir/transform/merge_return.h",
       "ir/transform/var_for_dynamic_index.cc",
       "ir/transform/var_for_dynamic_index.h",
     ]
@@ -812,6 +812,7 @@ libtint_source_set("libtint_builtins_src") {
     "builtin/diagnostic_severity.h",
     "builtin/extension.cc",
     "builtin/extension.h",
+    "builtin/fluent_types.h",
     "builtin/function.cc",
     "builtin/function.h",
     "builtin/interpolation.h",
@@ -819,6 +820,8 @@ libtint_source_set("libtint_builtins_src") {
     "builtin/interpolation_sampling.h",
     "builtin/interpolation_type.cc",
     "builtin/interpolation_type.h",
+    "builtin/number.cc",
+    "builtin/number.h",
     "builtin/texel_format.cc",
     "builtin/texel_format.h",
   ]
@@ -920,6 +923,7 @@ libtint_source_set("libtint_constant_src") {
     "constant/value.h",
   ]
   deps = [
+    ":libtint_builtins_src",
     ":libtint_symbols_src",
     ":libtint_type_src",
     ":libtint_utils_src",
@@ -1266,6 +1270,8 @@ if (tint_build_ir) {
       "ir/if.h",
       "ir/instruction.cc",
       "ir/instruction.h",
+      "ir/instruction_result.cc",
+      "ir/instruction_result.h",
       "ir/load.cc",
       "ir/load.h",
       "ir/location.h",
@@ -1291,6 +1297,8 @@ if (tint_build_ir) {
       "ir/transform/transform.h",
       "ir/unary.cc",
       "ir/unary.h",
+      "ir/unreachable.cc",
+      "ir/unreachable.h",
       "ir/user_call.cc",
       "ir/user_call.h",
       "ir/validate.cc",
@@ -1604,6 +1612,7 @@ if (tint_build_unittests) {
       "builtin/extension_test.cc",
       "builtin/interpolation_sampling_test.cc",
       "builtin/interpolation_type_test.cc",
+      "builtin/number_test.cc",
       "builtin/texel_format_test.cc",
     ]
     deps = [ ":libtint_builtins_src" ]
@@ -1825,6 +1834,7 @@ if (tint_build_unittests) {
       sources = [
         "ir/transform/add_empty_entry_point_test.cc",
         "ir/transform/block_decorated_structs_test.cc",
+        "ir/transform/merge_return_test.cc",
         "ir/transform/test_helper.h",
         "ir/transform/var_for_dynamic_index_test.cc",
       ]
@@ -1998,6 +2008,7 @@ if (tint_build_unittests) {
         "writer/spirv/ir/generator_impl_ir_binary_test.cc",
         "writer/spirv/ir/generator_impl_ir_builtin_test.cc",
         "writer/spirv/ir/generator_impl_ir_constant_test.cc",
+        "writer/spirv/ir/generator_impl_ir_construct_test.cc",
         "writer/spirv/ir/generator_impl_ir_function_test.cc",
         "writer/spirv/ir/generator_impl_ir_if_test.cc",
         "writer/spirv/ir/generator_impl_ir_loop_test.cc",
@@ -2256,6 +2267,7 @@ if (tint_build_unittests) {
 
     deps = [
       ":libtint_ast_transform_src",
+      ":libtint_builtins_src",
       ":libtint_glsl_writer_src",
       ":libtint_symbols_src",
       ":libtint_transform_manager_src",
@@ -2266,7 +2278,6 @@ if (tint_build_unittests) {
 
   tint_unittests_source_set("tint_unittests_symbols_src") {
     sources = [
-      "number_test.cc",
       "reflection_test.cc",
       "scope_stack_test.cc",
       "symbol_table_test.cc",
@@ -2331,6 +2342,7 @@ if (tint_build_unittests) {
         "ir/function_param_test.cc",
         "ir/function_test.cc",
         "ir/if_test.cc",
+        "ir/instruction_result_test.cc",
         "ir/instruction_test.cc",
         "ir/ir_test_helper.h",
         "ir/load_test.cc",
@@ -2338,6 +2350,7 @@ if (tint_build_unittests) {
         "ir/module_test.cc",
         "ir/multi_in_block_test.cc",
         "ir/next_iteration_test.cc",
+        "ir/operand_instruction_test.cc",
         "ir/program_test_helper.h",
         "ir/return_test.cc",
         "ir/store_test.cc",
@@ -2347,6 +2360,7 @@ if (tint_build_unittests) {
         "ir/unary_test.cc",
         "ir/user_call_test.cc",
         "ir/validate_test.cc",
+        "ir/value_test.cc",
         "ir/var_test.cc",
       ]
 
