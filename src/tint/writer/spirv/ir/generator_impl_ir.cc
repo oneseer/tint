@@ -194,7 +194,14 @@ uint32_t GeneratorImplIr::Builtin(builtin::BuiltinValue builtin, builtin::Addres
 }
 
 uint32_t GeneratorImplIr::Constant(ir::Constant* constant) {
-    return Constant(constant->Value());
+    auto id = Constant(constant->Value());
+
+    // Set the name for the SPIR-V result ID if provided in the module.
+    if (auto name = ir_->NameOf(constant)) {
+        module_.PushDebug(spv::Op::OpName, {id, Operand(name.Name())});
+    }
+
+    return id;
 }
 
 uint32_t GeneratorImplIr::Constant(const constant::Value* constant) {
@@ -263,6 +270,14 @@ uint32_t GeneratorImplIr::ConstantNull(const type::Type* type) {
     return constant_nulls_.GetOrCreate(type, [&] {
         auto id = module_.NextId();
         module_.PushType(spv::Op::OpConstantNull, {Type(type), id});
+        return id;
+    });
+}
+
+uint32_t GeneratorImplIr::Undef(const type::Type* type) {
+    return undef_values_.GetOrCreate(type, [&] {
+        auto id = module_.NextId();
+        module_.PushType(spv::Op::OpUndef, {Type(type), id});
         return id;
     });
 }
@@ -670,7 +685,7 @@ void GeneratorImplIr::EmitTerminator(ir::Terminator* t) {
                                         {
                                             Value(breakif->Condition()),
                                             loop_merge_label_,
-                                            Label(breakif->Loop()->Body()),
+                                            loop_header_label_,
                                         });
         },
         [&](ir::Continue* cont) {
@@ -681,8 +696,8 @@ void GeneratorImplIr::EmitTerminator(ir::Terminator* t) {
         [&](ir::ExitSwitch*) {
             current_function_.push_inst(spv::Op::OpBranch, {switch_merge_label_});
         },
-        [&](ir::NextIteration* loop) {
-            current_function_.push_inst(spv::Op::OpBranch, {Label(loop->Loop()->Body())});
+        [&](ir::NextIteration*) {
+            current_function_.push_inst(spv::Op::OpBranch, {loop_header_label_});
         },
         [&](ir::Unreachable*) { current_function_.push_inst(spv::Op::OpUnreachable, {}); },
 
@@ -967,11 +982,13 @@ void GeneratorImplIr::EmitLoad(ir::Load* load) {
 
 void GeneratorImplIr::EmitLoop(ir::Loop* loop) {
     auto init_label = loop->HasInitializer() ? Label(loop->Initializer()) : 0;
-    auto header_label = Label(loop->Body());  // Back-edge needs to branch to the loop header
-    auto body_label = module_.NextId();
+    auto body_label = Label(loop->Body());
     auto continuing_label = Label(loop->Continuing());
 
-    uint32_t merge_label = module_.NextId();
+    auto header_label = module_.NextId();
+    TINT_SCOPED_ASSIGNMENT(loop_header_label_, header_label);
+
+    auto merge_label = module_.NextId();
     TINT_SCOPED_ASSIGNMENT(loop_merge_label_, merge_label);
 
     if (init_label != 0) {
@@ -1159,7 +1176,11 @@ void GeneratorImplIr::EmitExitPhis(ir::ControlInstruction* inst) {
 
         OperandList ops{Type(ty), Value(result)};
         for (auto& branch : branches) {
-            ops.push_back(Value(branch.value));
+            if (branch.value == nullptr) {
+                ops.push_back(Undef(ty));
+            } else {
+                ops.push_back(Value(branch.value));
+            }
             ops.push_back(branch.label);
         }
         current_function_.push_inst(spv::Op::OpPhi, std::move(ops));
