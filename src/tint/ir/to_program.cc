@@ -35,6 +35,7 @@
 #include "src/tint/ir/exit_switch.h"
 #include "src/tint/ir/if.h"
 #include "src/tint/ir/instruction.h"
+#include "src/tint/ir/let.h"
 #include "src/tint/ir/load.h"
 #include "src/tint/ir/loop.h"
 #include "src/tint/ir/module.h"
@@ -297,6 +298,7 @@ class State {
             [&](ir::Unary* u) { Unary(u); },            //
             [&](ir::Unreachable*) {},                   //
             [&](ir::Var* i) { Var(i); },                //
+            [&](ir::Let* i) { Let(i); },                //
             [&](Default) { UNHANDLED_CASE(inst); });
     }
 
@@ -471,6 +473,12 @@ class State {
         }
     }
 
+    void Let(ir::Let* let) {
+        Symbol name = NameFor(let->Result());
+        Append(b.Decl(b.Let(name, Expr(let->Value(), PtrKind::kPtr))));
+        Bind(let->Result(), name, PtrKind::kPtr);
+    }
+
     void Store(ir::Store* store) {
         auto* dst = Expr(store->To());
         auto* src = Expr(store->From());
@@ -570,7 +578,7 @@ class State {
                         TINT_ASSERT_OR_RETURN(IR, i < s->Members().Length());
                         auto* member = s->Members()[i];
                         obj_ty = member->Type();
-                        expr = b.IndexAccessor(expr, member->Name().NameView());
+                        expr = b.MemberAccessor(expr, member->Name().NameView());
                     } else {
                         TINT_ICE(IR, b.Diagnostics())
                             << "invalid index for struct type: " << index->TypeInfo().name;

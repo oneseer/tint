@@ -586,6 +586,158 @@ fn f(i : i32) -> i32 {
 )");
 }
 
+TEST_F(IRToProgramRoundtripTest, Access_ValueStruct) {
+    Test(R"(
+struct Y {
+  a : i32,
+  b : i32,
+  c : i32,
+}
+
+struct X {
+  a : i32,
+  b : Y,
+  c : i32,
+}
+
+fn f(x : X) -> i32 {
+  return x.b.c;
+}
+)");
+}
+
+TEST_F(IRToProgramRoundtripTest, Access_ReferenceStruct) {
+    Test(R"(
+struct Y {
+  a : i32,
+  b : i32,
+  c : i32,
+}
+
+struct X {
+  a : i32,
+  b : Y,
+  c : i32,
+}
+
+fn f() -> i32 {
+  var x : X;
+  return x.b.c;
+}
+)");
+}
+
+TEST_F(IRToProgramRoundtripTest, Access_ArrayOfArrayOfArray_123) {
+    Test(R"(
+fn a(v : i32) -> i32 {
+  return 1i;
+}
+
+fn f() -> i32 {
+  var v_1 : array<array<array<i32, 3u>, 4u>, 5u>;
+  return v_1[a(1i)][a(2i)][a(3i)];
+}
+)");
+}
+
+TEST_F(IRToProgramRoundtripTest, Access_ArrayOfArrayOfArray_213) {
+    Test(R"(
+fn a(v : i32) -> i32 {
+  return 1i;
+}
+
+fn f() -> i32 {
+  var v_1 : array<array<array<i32, 3u>, 4u>, 5u>;
+  let v_2 = a(2i);
+  return v_1[a(1i)][v_2][a(3i)];
+}
+)");
+}
+
+TEST_F(IRToProgramRoundtripTest, Access_ArrayOfArrayOfArray_312) {
+    Test(R"(
+fn a(v : i32) -> i32 {
+  return 1i;
+}
+
+fn f() -> i32 {
+  var v_1 : array<array<array<i32, 3u>, 4u>, 5u>;
+  let v_2 = a(3i);
+  return v_1[a(1i)][a(2i)][v_2];
+}
+)");
+}
+
+TEST_F(IRToProgramRoundtripTest, Access_ArrayOfArrayOfArray_321) {
+    Test(R"(
+fn a(v : i32) -> i32 {
+  return 1i;
+}
+
+fn f() -> i32 {
+  var v_1 : array<array<array<i32, 3u>, 4u>, 5u>;
+  let v_2 = a(3i);
+  let v_3 = a(2i);
+  return v_1[a(1i)][v_3][v_2];
+}
+)");
+}
+
+TEST_F(IRToProgramRoundtripTest, Access_ArrayOfMat3x4f_123) {
+    Test(R"(
+fn a(v : i32) -> i32 {
+  return 1i;
+}
+
+fn f() -> f32 {
+  return array<mat3x4<f32>, 5u>()[a(1i)][a(2i)][a(3i)];
+}
+)");
+}
+
+TEST_F(IRToProgramRoundtripTest, Access_ArrayOfMat3x4f_213) {
+    Test(R"(
+fn a(v : i32) -> i32 {
+  return 1i;
+}
+
+fn f() -> f32 {
+  let v_1 = array<mat3x4<f32>, 5u>();
+  let v_2 = a(2i);
+  return v_1[a(1i)][v_2][a(3i)];
+}
+)");
+}
+
+TEST_F(IRToProgramRoundtripTest, Access_ArrayOfMat3x4f_312) {
+    Test(R"(
+fn a(v : i32) -> i32 {
+  return 1i;
+}
+
+fn f() -> f32 {
+  let v_1 = array<mat3x4<f32>, 5u>();
+  let v_2 = a(3i);
+  return v_1[a(1i)][a(2i)][v_2];
+}
+)");
+}
+
+TEST_F(IRToProgramRoundtripTest, Access_ArrayOfMat3x4f_321) {
+    Test(R"(
+fn a(v : i32) -> i32 {
+  return 1i;
+}
+
+fn f() -> f32 {
+  let v_1 = array<mat3x4<f32>, 5u>();
+  let v_2 = a(3i);
+  let v_3 = a(2i);
+  return v_1[a(1i)][v_3][v_2];
+}
+)");
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 // Unary ops
 ////////////////////////////////////////////////////////////////////////////////
@@ -1086,6 +1238,87 @@ fn f() {
 )");
 }
 
+TEST_F(IRToProgramRoundtripTest, CompoundAssign_ArrayOfArrayOfArrayAccess_123456) {
+    Test(R"(
+fn e(i : i32) -> i32 {
+  return i;
+}
+
+fn f() {
+  var v : array<array<array<i32, 5u>, 5u>, 5u>;
+  v[e(1i)][e(2i)][e(3i)] += v[e(4i)][e(5i)][e(6i)];
+}
+)",
+         R"(fn e(i : i32) -> i32 {
+  return i;
+}
+
+fn f() {
+  var v : array<array<array<i32, 5u>, 5u>, 5u>;
+  let v_1 = &(v[e(1i)][e(2i)][e(3i)]);
+  let v_2 = v[e(4i)][e(5i)][e(6i)];
+  *(v_1) = (*(v_1) + v_2);
+})");
+}
+
+TEST_F(IRToProgramRoundtripTest, CompoundAssign_ArrayOfArrayOfArrayAccess_261345) {
+    Test(R"(
+fn e(i : i32) -> i32 {
+  return i;
+}
+
+fn f() {
+  var v : array<array<array<i32, 5u>, 5u>, 5u>;
+  let v_2 = e(2i);
+  let v_3 = e(6i);
+  v[e(1i)][v_2][e(3i)] += v[e(4i)][e(5i)][v_3];
+}
+)",
+         R"(fn e(i : i32) -> i32 {
+  return i;
+}
+
+fn f() {
+  var v : array<array<array<i32, 5u>, 5u>, 5u>;
+  let v_2 = e(2i);
+  let v_3 = e(6i);
+  let v_1 = &(v[e(1i)][v_2][e(3i)]);
+  let v_4 = v[e(4i)][e(5i)][v_3];
+  *(v_1) = (*(v_1) + v_4);
+})");
+}
+
+TEST_F(IRToProgramRoundtripTest, CompoundAssign_ArrayOfArrayOfArrayAccess_532614) {
+    Test(R"(
+fn e(i : i32) -> i32 {
+  return i;
+}
+
+fn f() {
+  var v : array<array<array<i32, 5u>, 5u>, 5u>;
+  let v_2 = e(5i);
+  let v_3 = e(3i);
+  let v_4 = e(2i);
+  let v_5 = e(6i);
+  v[e(1i)][v_4][v_3] += v[e(4i)][v_2][v_5];
+}
+)",
+         R"(fn e(i : i32) -> i32 {
+  return i;
+}
+
+fn f() {
+  var v : array<array<array<i32, 5u>, 5u>, 5u>;
+  let v_2 = e(5i);
+  let v_3 = e(3i);
+  let v_4 = e(2i);
+  let v_5 = e(6i);
+  let v_1 = &(v[e(1i)][v_4][v_3]);
+  let v_6 = v[e(4i)][v_2][v_5];
+  *(v_1) = (*(v_1) + v_6);
+})");
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 // let
 ////////////////////////////////////////////////////////////////////////////////
@@ -1315,6 +1548,20 @@ fn f() -> i32 {
   let b = &(a[1i]);
   let c = *(b);
   return c;
+}
+)");
+}
+
+TEST_F(IRToProgramRoundtripTest, FunctionScopeLet_NoConstEvalError) {
+    // Tests that 'a' and 'b' are preserved as a let.
+    // If their constant values were inlined, then the initializer for 'c' would be treated as a
+    // constant expression instead of the authored runtime expression. Evaluating '1 / 0' as a
+    // constant expression is a WGSL validation error.
+    Test(R"(
+fn f() {
+  let a = 1i;
+  let b = 0i;
+  let c = (a / b);
 }
 )");
 }
