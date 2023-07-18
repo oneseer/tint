@@ -46,6 +46,8 @@
 #include "src/tint/ir/transform/block_decorated_structs.h"
 #include "src/tint/ir/transform/builtin_polyfill_spirv.h"
 #include "src/tint/ir/transform/demote_to_helper.h"
+#include "src/tint/ir/transform/expand_implicit_splats.h"
+#include "src/tint/ir/transform/handle_matrix_arithmetic.h"
 #include "src/tint/ir/transform/merge_return.h"
 #include "src/tint/ir/transform/shader_io_spirv.h"
 #include "src/tint/ir/transform/var_for_dynamic_index.h"
@@ -94,6 +96,8 @@ void Sanitize(ir::Module* module) {
     manager.Add<ir::transform::BlockDecoratedStructs>();
     manager.Add<ir::transform::BuiltinPolyfillSpirv>();
     manager.Add<ir::transform::DemoteToHelper>();
+    manager.Add<ir::transform::ExpandImplicitSplats>();
+    manager.Add<ir::transform::HandleMatrixArithmetic>();
     manager.Add<ir::transform::MergeReturn>();
     manager.Add<ir::transform::ShaderIOSpirv>();
     manager.Add<ir::transform::VarForDynamicIndex>();
@@ -125,6 +129,38 @@ SpvStorageClass StorageClass(builtin::AddressSpace addrspace) {
         default:
             return SpvStorageClassMax;
     }
+}
+
+const type::Type* DedupType(const type::Type* ty, type::Manager& types) {
+    return Switch(
+        ty,
+
+        // Depth textures are always declared as sampled textures.
+        [&](const type::DepthTexture* depth) {
+            return types.Get<type::SampledTexture>(depth->dim(), types.f32());
+        },
+        [&](const type::DepthMultisampledTexture* depth) {
+            return types.Get<type::MultisampledTexture>(depth->dim(), types.f32());
+        },
+
+        // Both sampler types are the same in SPIR-V.
+        [&](const type::Sampler* s) -> const type::Type* {
+            if (s->IsComparison()) {
+                return types.Get<type::Sampler>(type::SamplerKind::kSampler);
+            }
+            return s;
+        },
+
+        // Dedup a SampledImage if its underlying image will be deduped.
+        [&](const ir::transform::BuiltinPolyfillSpirv::SampledImage* si) -> const type::Type* {
+            auto* img = DedupType(si->Image(), types);
+            if (img != si->Image()) {
+                return types.Get<ir::transform::BuiltinPolyfillSpirv::SampledImage>(img);
+            }
+            return si;
+        },
+
+        [&](Default) { return ty; });
 }
 
 }  // namespace
@@ -213,6 +249,11 @@ uint32_t GeneratorImplIr::Builtin(builtin::BuiltinValue builtin, builtin::Addres
 }
 
 uint32_t GeneratorImplIr::Constant(ir::Constant* constant) {
+    // If it is a literal operand, just return the value.
+    if (auto* literal = constant->As<ir::transform::BuiltinPolyfillSpirv::LiteralOperand>()) {
+        return literal->Value()->ValueAs<uint32_t>();
+    }
+
     auto id = Constant(constant->Value());
 
     // Set the name for the SPIR-V result ID if provided in the module.
@@ -303,7 +344,7 @@ uint32_t GeneratorImplIr::Undef(const type::Type* type) {
 
 uint32_t GeneratorImplIr::Type(const type::Type* ty,
                                builtin::AddressSpace addrspace /* = kUndefined */) {
-    return types_.GetOrCreate(ty, [&] {
+    return types_.GetOrCreate(DedupType(ty, ir_->Types()), [&] {
         auto id = module_.NextId();
         Switch(
             ty,  //
@@ -351,16 +392,9 @@ uint32_t GeneratorImplIr::Type(const type::Type* ty,
             },
             [&](const type::Struct* str) { EmitStructType(id, str, addrspace); },
             [&](const type::Texture* tex) { EmitTextureType(id, tex); },
-            [&](const type::Sampler* s) {
-                module_.PushType(spv::Op::OpTypeSampler, {id});
-
-                // Register both of the sampler types, as they're the same in SPIR-V.
-                if (s->kind() == type::SamplerKind::kSampler) {
-                    types_.Add(
-                        ir_->Types().Get<type::Sampler>(type::SamplerKind::kComparisonSampler), id);
-                } else {
-                    types_.Add(ir_->Types().Get<type::Sampler>(type::SamplerKind::kSampler), id);
-                }
+            [&](const type::Sampler*) { module_.PushType(spv::Op::OpTypeSampler, {id}); },
+            [&](const ir::transform::BuiltinPolyfillSpirv::SampledImage* s) {
+                module_.PushType(spv::Op::OpTypeSampledImage, {id, Type(s->Image())});
             },
             [&](Default) {
                 TINT_ICE(Writer, diagnostics_) << "unhandled type: " << ty->FriendlyName();
@@ -919,7 +953,6 @@ void GeneratorImplIr::EmitBinary(ir::Binary* binary) {
     auto rhs = Value(binary->RHS());
     auto* ty = binary->Result()->Type();
     auto* lhs_ty = binary->LHS()->Type();
-    auto* rhs_ty = binary->RHS()->Type();
 
     // Determine the opcode.
     spv::Op op = spv::Op::Max;
@@ -940,37 +973,9 @@ void GeneratorImplIr::EmitBinary(ir::Binary* binary) {
         }
         case ir::Binary::Kind::kMultiply: {
             if (ty->is_integer_scalar_or_vector()) {
-                // If the result is an integer then we can only use OpIMul.
                 op = spv::Op::OpIMul;
-            } else if (lhs_ty->is_float_scalar() && rhs_ty->is_float_scalar()) {
-                // Two float scalars multiply with OpFMul.
+            } else if (ty->is_float_scalar_or_vector()) {
                 op = spv::Op::OpFMul;
-            } else if (lhs_ty->is_float_vector() && rhs_ty->is_float_vector()) {
-                // Two float vectors multiply with OpFMul.
-                op = spv::Op::OpFMul;
-            } else if (lhs_ty->is_float_scalar() && rhs_ty->is_float_vector()) {
-                // Use OpVectorTimesScalar for scalar * vector, and swap the operand order.
-                std::swap(lhs, rhs);
-                op = spv::Op::OpVectorTimesScalar;
-            } else if (lhs_ty->is_float_vector() && rhs_ty->is_float_scalar()) {
-                // Use OpVectorTimesScalar for scalar * vector.
-                op = spv::Op::OpVectorTimesScalar;
-            } else if (lhs_ty->is_float_scalar() && rhs_ty->is_float_matrix()) {
-                // Use OpMatrixTimesScalar for scalar * matrix, and swap the operand order.
-                std::swap(lhs, rhs);
-                op = spv::Op::OpMatrixTimesScalar;
-            } else if (lhs_ty->is_float_matrix() && rhs_ty->is_float_scalar()) {
-                // Use OpMatrixTimesScalar for scalar * matrix.
-                op = spv::Op::OpMatrixTimesScalar;
-            } else if (lhs_ty->is_float_vector() && rhs_ty->is_float_matrix()) {
-                // Use OpVectorTimesMatrix for vector * matrix.
-                op = spv::Op::OpVectorTimesMatrix;
-            } else if (lhs_ty->is_float_matrix() && rhs_ty->is_float_vector()) {
-                // Use OpMatrixTimesVector for matrix * vector.
-                op = spv::Op::OpMatrixTimesVector;
-            } else if (lhs_ty->is_float_matrix() && rhs_ty->is_float_matrix()) {
-                // Use OpMatrixTimesMatrix for matrix * vector.
-                op = spv::Op::OpMatrixTimesMatrix;
             }
             break;
         }
@@ -990,11 +995,19 @@ void GeneratorImplIr::EmitBinary(ir::Binary* binary) {
         }
 
         case ir::Binary::Kind::kAnd: {
-            op = spv::Op::OpBitwiseAnd;
+            if (ty->is_integer_scalar_or_vector()) {
+                op = spv::Op::OpBitwiseAnd;
+            } else if (ty->is_bool_scalar_or_vector()) {
+                op = spv::Op::OpLogicalAnd;
+            }
             break;
         }
         case ir::Binary::Kind::kOr: {
-            op = spv::Op::OpBitwiseOr;
+            if (ty->is_integer_scalar_or_vector()) {
+                op = spv::Op::OpBitwiseOr;
+            } else if (ty->is_bool_scalar_or_vector()) {
+                op = spv::Op::OpLogicalOr;
+            }
             break;
         }
         case ir::Binary::Kind::kXor: {
@@ -1215,6 +1228,9 @@ void GeneratorImplIr::EmitCoreBuiltinCall(ir::CoreBuiltinCall* builtin) {
         case builtin::Function::kFloor:
             glsl_ext_inst(GLSLstd450Floor);
             break;
+        case builtin::Function::kFma:
+            glsl_ext_inst(GLSLstd450Fma);
+            break;
         case builtin::Function::kFract:
             glsl_ext_inst(GLSLstd450Fract);
             break;
@@ -1251,11 +1267,17 @@ void GeneratorImplIr::EmitCoreBuiltinCall(ir::CoreBuiltinCall* builtin) {
                 glsl_ext_inst(GLSLstd450UMin);
             }
             break;
+        case builtin::Function::kMix:
+            glsl_ext_inst(GLSLstd450FMix);
+            break;
         case builtin::Function::kModf:
             glsl_ext_inst(GLSLstd450ModfStruct);
             break;
         case builtin::Function::kNormalize:
             glsl_ext_inst(GLSLstd450Normalize);
+            break;
+        case builtin::Function::kPow:
+            glsl_ext_inst(GLSLstd450Pow);
             break;
         case builtin::Function::kSin:
             glsl_ext_inst(GLSLstd450Sin);
@@ -1263,8 +1285,23 @@ void GeneratorImplIr::EmitCoreBuiltinCall(ir::CoreBuiltinCall* builtin) {
         case builtin::Function::kSinh:
             glsl_ext_inst(GLSLstd450Sinh);
             break;
+        case builtin::Function::kSmoothstep:
+            glsl_ext_inst(GLSLstd450SmoothStep);
+            break;
         case builtin::Function::kSqrt:
             glsl_ext_inst(GLSLstd450Sqrt);
+            break;
+        case builtin::Function::kStep:
+            glsl_ext_inst(GLSLstd450Step);
+            break;
+        case builtin::Function::kStorageBarrier:
+            op = spv::Op::OpControlBarrier;
+            operands.clear();
+            operands.push_back(Constant(ir_->constant_values.Get(u32(spv::Scope::Workgroup))));
+            operands.push_back(Constant(ir_->constant_values.Get(u32(spv::Scope::Workgroup))));
+            operands.push_back(
+                Constant(ir_->constant_values.Get(u32(spv::MemorySemanticsMask::UniformMemory |
+                                                      spv::MemorySemanticsMask::AcquireRelease))));
             break;
         case builtin::Function::kTan:
             glsl_ext_inst(GLSLstd450Tan);
@@ -1274,6 +1311,15 @@ void GeneratorImplIr::EmitCoreBuiltinCall(ir::CoreBuiltinCall* builtin) {
             break;
         case builtin::Function::kTrunc:
             glsl_ext_inst(GLSLstd450Trunc);
+            break;
+        case builtin::Function::kWorkgroupBarrier:
+            op = spv::Op::OpControlBarrier;
+            operands.clear();
+            operands.push_back(Constant(ir_->constant_values.Get(u32(spv::Scope::Workgroup))));
+            operands.push_back(Constant(ir_->constant_values.Get(u32(spv::Scope::Workgroup))));
+            operands.push_back(
+                Constant(ir_->constant_values.Get(u32(spv::MemorySemanticsMask::WorkgroupMemory |
+                                                      spv::MemorySemanticsMask::AcquireRelease))));
             break;
         default:
             TINT_ICE(Writer, diagnostics_) << "unimplemented builtin function: " << builtin->Func();
@@ -1387,8 +1433,38 @@ void GeneratorImplIr::EmitIntrinsicCall(ir::IntrinsicCall* call) {
         case ir::IntrinsicCall::Kind::kSpirvDot:
             op = spv::Op::OpDot;
             break;
+        case ir::IntrinsicCall::Kind::kSpirvImageSampleImplicitLod:
+            op = spv::Op::OpImageSampleImplicitLod;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvImageSampleExplicitLod:
+            op = spv::Op::OpImageSampleExplicitLod;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvImageSampleDrefImplicitLod:
+            op = spv::Op::OpImageSampleDrefImplicitLod;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvImageSampleDrefExplicitLod:
+            op = spv::Op::OpImageSampleDrefExplicitLod;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvMatrixTimesMatrix:
+            op = spv::Op::OpMatrixTimesMatrix;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvMatrixTimesScalar:
+            op = spv::Op::OpMatrixTimesScalar;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvMatrixTimesVector:
+            op = spv::Op::OpMatrixTimesVector;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvSampledImage:
+            op = spv::Op::OpSampledImage;
+            break;
         case ir::IntrinsicCall::Kind::kSpirvSelect:
             op = spv::Op::OpSelect;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvVectorTimesMatrix:
+            op = spv::Op::OpVectorTimesMatrix;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvVectorTimesScalar:
+            op = spv::Op::OpVectorTimesScalar;
             break;
     }
 
