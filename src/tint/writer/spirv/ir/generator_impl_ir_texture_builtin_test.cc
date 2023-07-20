@@ -15,36 +15,78 @@
 #include "src/tint/writer/spirv/ir/test_helper_ir.h"
 
 #include "src/tint/builtin/function.h"
+#include "src/tint/type/depth_multisampled_texture.h"
 
 using namespace tint::number_suffixes;  // NOLINT
 
 namespace tint::writer::spirv {
 namespace {
 
-/// An additional argument to a texture builtin.
-struct Arg {
-    /// The argument name.
+enum TextureType {
+    kSampledTexture,
+    kMultisampledTexture,
+    kDepthTexture,
+    kDepthMultisampledTexture,
+    kStorageTexture,
+};
+
+enum SamplerUsage {
+    kNoSampler,
+    kSampler,
+    kComparisonSampler,
+};
+
+/// A typed argument or result for a texture builtin.
+struct NameAndType {
+    /// The name.
     const char* name;
-    /// The vector width of the argument (1 means scalar).
+    /// The vector width of the value (1 means scalar).
     uint32_t width;
-    /// The element type of the argument.
+    /// The element type of the value.
     TestElementType type;
 };
 
 /// A parameterized texture builtin function test case.
 struct TextureBuiltinTestCase {
-    /// The builtin function.
-    enum builtin::Function function;
+    /// The texture type.
+    TextureType texture_type;
+    /// The dimensionality of the texture.
+    type::TextureDimension dim;
+    /// The texel type of the texture.
+    TestElementType texel_type;
     /// The builtin function arguments.
-    utils::Vector<Arg, 4> optional_args;
-    /// The expected SPIR-V instruction string for the texture call.
-    const char* texture_call;
+    utils::Vector<NameAndType, 4> args;
+    /// The result type.
+    NameAndType result;
+    /// The expected SPIR-V instruction strings.
+    utils::Vector<const char*, 2> instructions;
 };
+
+inline utils::StringStream& operator<<(utils::StringStream& out, TextureType type) {
+    switch (type) {
+        case kSampledTexture:
+            out << "SampleTexture";
+            break;
+        case kMultisampledTexture:
+            out << "MultisampleTexture";
+            break;
+        case kDepthTexture:
+            out << "DepthTexture";
+            break;
+        case kDepthMultisampledTexture:
+            out << "DepthMultisampledTexture";
+            break;
+        case kStorageTexture:
+            out << "StorageTexture";
+            break;
+    }
+    return out;
+}
 
 std::string PrintCase(testing::TestParamInfo<TextureBuiltinTestCase> cc) {
     utils::StringStream ss;
-    ss << cc.param.function;
-    for (const auto& arg : cc.param.optional_args) {
+    ss << cc.param.texture_type << cc.param.dim << "_" << cc.param.texel_type;
+    for (const auto& arg : cc.param.args) {
         ss << "_" << arg.name;
     }
     return ss.str();
@@ -52,22 +94,84 @@ std::string PrintCase(testing::TestParamInfo<TextureBuiltinTestCase> cc) {
 
 class TextureBuiltinTest : public SpvGeneratorImplTestWithParam<TextureBuiltinTestCase> {
   protected:
-    void Run(const type::Texture* texture_ty,
-             const type::Sampler* sampler_ty,
-             const type::Type* coord_ty,
-             const type::Type* return_ty) {
+    const type::Texture* MakeTextureType(TextureType type,
+                                         type::TextureDimension dim,
+                                         TestElementType texel_type) {
+        switch (type) {
+            case kSampledTexture:
+                return ty.Get<type::SampledTexture>(dim, MakeScalarType(texel_type));
+            case kMultisampledTexture:
+                return ty.Get<type::MultisampledTexture>(dim, MakeScalarType(texel_type));
+            case kDepthTexture:
+                return ty.Get<type::DepthTexture>(dim);
+            case kDepthMultisampledTexture:
+                return ty.Get<type::DepthMultisampledTexture>(dim);
+            case kStorageTexture:
+                builtin::TexelFormat format;
+                switch (texel_type) {
+                    case kF32:
+                        format = builtin::TexelFormat::kR32Float;
+                        break;
+                    case kI32:
+                        format = builtin::TexelFormat::kR32Sint;
+                        break;
+                    case kU32:
+                        format = builtin::TexelFormat::kR32Uint;
+                        break;
+                    default:
+                        return nullptr;
+                }
+                return ty.Get<type::StorageTexture>(dim, format, builtin::Access::kWrite,
+                                                    type::StorageTexture::SubtypeFor(format, ty));
+        }
+        return nullptr;
+    }
+
+    void Run(enum builtin::Function function, SamplerUsage sampler) {
         auto params = GetParam();
 
-        auto* t = b.FunctionParam("t", texture_ty);
-        auto* s = b.FunctionParam("s", sampler_ty);
-        auto* coord = b.FunctionParam("coords", coord_ty);
-        auto* func = b.Function("foo", return_ty);
-        func->SetParams({t, s, coord});
+        auto* result_ty = MakeScalarType(params.result.type);
+        if (function == builtin::Function::kTextureStore) {
+            result_ty = ty.void_();
+        }
+        if (params.result.width > 1) {
+            result_ty = ty.vec(result_ty, params.result.width);
+        }
+
+        utils::Vector<ir::FunctionParam*, 4> func_params;
+
+        auto* t = b.FunctionParam(
+            "t", MakeTextureType(params.texture_type, params.dim, params.texel_type));
+        func_params.Push(t);
+        ir::FunctionParam* s = nullptr;
+        if (sampler == kSampler) {
+            s = b.FunctionParam("s", ty.sampler());
+            func_params.Push(s);
+        } else if (sampler == kComparisonSampler) {
+            s = b.FunctionParam("s", ty.comparison_sampler());
+            func_params.Push(s);
+        }
+
+        auto* func = b.Function("foo", result_ty);
+        func->SetParams(std::move(func_params));
 
         b.With(func->Block(), [&] {
-            utils::Vector<ir::Value*, 4> args = {t, s, coord};
             uint32_t arg_value = 1;
-            for (const auto& arg : params.optional_args) {
+
+            utils::Vector<ir::Value*, 4> args;
+            if (function == builtin::Function::kTextureGather &&
+                params.texture_type != kDepthTexture) {
+                // Special case for textureGather, which has a component argument first.
+                auto* component = MakeScalarValue(kU32, arg_value++);
+                args.Push(component);
+                mod.SetName(component, "component");
+            }
+            args.Push(t);
+            if (s) {
+                args.Push(s);
+            }
+
+            for (const auto& arg : params.args) {
                 auto* value = MakeScalarValue(arg.type, arg_value++);
                 if (arg.width > 1) {
                     value = b.Constant(mod.constant_values.Splat(ty.vec(value->Type(), arg.width),
@@ -76,522 +180,1601 @@ class TextureBuiltinTest : public SpvGeneratorImplTestWithParam<TextureBuiltinTe
                 args.Push(value);
                 mod.SetName(value, arg.name);
             }
-            auto* result = b.Call(return_ty, params.function, std::move(args));
-            b.Return(func, result);
-            mod.SetName(result, "result");
+            auto* result = b.Call(result_ty, function, std::move(args));
+            if (result_ty->Is<type::Void>()) {
+                b.Return(func);
+            } else {
+                b.Return(func, result);
+                mod.SetName(result, "result");
+            }
         });
 
         ASSERT_TRUE(Generate()) << Error() << output_;
-        EXPECT_INST(params.texture_call);
+        for (auto& inst : params.instructions) {
+            EXPECT_INST(inst);
+        }
     }
 };
 
-using Texture1D = TextureBuiltinTest;
-TEST_P(Texture1D, Emit) {
-    Run(ty.Get<type::SampledTexture>(type::TextureDimension::k1d, ty.f32()),
-        ty.sampler(),   // sampler type
-        ty.f32(),       // coord type
-        ty.vec4<f32>()  // return type
-    );
-    EXPECT_INST("%11 = OpSampledImage %12 %t %s");
+////////////////////////////////////////////////////////////////
+//// textureSample
+////////////////////////////////////////////////////////////////
+using TextureSample = TextureBuiltinTest;
+TEST_P(TextureSample, Emit) {
+    Run(builtin::Function::kTextureSample, kSampler);
+}
+INSTANTIATE_TEST_SUITE_P(
+    SpvGeneratorImplTest,
+    TextureSample,
+    testing::Values(
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k1d,
+            /* texel type */ kF32,
+            {{"coord", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleImplicitLod %v4float %10 %coord None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleImplicitLod %v4float %10 %coords None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"offset", 2, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleImplicitLod %v4float %10 %coords ConstOffset %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%16 = OpCompositeConstruct %v3float %coords %12",
+                "OpImageSampleImplicitLod %v4float %10 %16 None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"offset", 2, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%16 = OpCompositeConstruct %v3float %coords %12",
+                "OpImageSampleImplicitLod %v4float %10 %16 ConstOffset %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k3d,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleImplicitLod %v4float %10 %coords None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k3d,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"offset", 3, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleImplicitLod %v4float %10 %coords ConstOffset %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::kCube,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleImplicitLod %v4float %10 %coords None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::kCubeArray,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"array_idx", 1, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v4float %coords %12",
+                "OpImageSampleImplicitLod %v4float %10 %15 None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "OpImageSampleImplicitLod %v4float %9 %coords None",
+                "%result = OpCompositeExtract %float",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"offset", 2, kI32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "OpImageSampleImplicitLod %v4float %9 %coords ConstOffset %offset",
+                "%result = OpCompositeExtract %float",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::kCube,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "OpImageSampleImplicitLod %v4float %9 %coords None",
+                "%result = OpCompositeExtract %float",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v3float %coords %11",
+                "OpImageSampleImplicitLod %v4float %9 %15 None",
+                "%result = OpCompositeExtract %float",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"offset", 2, kI32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v3float %coords %11",
+                "OpImageSampleImplicitLod %v4float %9 %15 ConstOffset %offset",
+                "%result = OpCompositeExtract %float",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::kCubeArray,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"array_idx", 1, kI32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v4float %coords %11",
+                "OpImageSampleImplicitLod %v4float %9 %15 None",
+            },
+        }),
+    PrintCase);
+
+////////////////////////////////////////////////////////////////
+//// textureSampleBias
+////////////////////////////////////////////////////////////////
+using TextureSampleBias = TextureBuiltinTest;
+TEST_P(TextureSampleBias, Emit) {
+    Run(builtin::Function::kTextureSampleBias, kSampler);
+}
+INSTANTIATE_TEST_SUITE_P(
+    SpvGeneratorImplTest,
+    TextureSampleBias,
+    testing::Values(
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"bias", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleImplicitLod %v4float %10 %coords Bias %bias",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"bias", 1, kF32}, {"offset", 2, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleImplicitLod %v4float %10 %coords Bias|ConstOffset %bias %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"bias", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%16 = OpCompositeConstruct %v3float %coords %12",
+                "OpImageSampleImplicitLod %v4float %10 %16 Bias %bias",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"bias", 1, kF32}, {"offset", 2, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%16 = OpCompositeConstruct %v3float %coords %12",
+                "OpImageSampleImplicitLod %v4float %10 %16 Bias|ConstOffset %bias %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k3d,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"bias", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleImplicitLod %v4float %10 %coords Bias %bias",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k3d,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"bias", 1, kF32}, {"offset", 3, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleImplicitLod %v4float %10 %coords Bias|ConstOffset %bias %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::kCube,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"bias", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleImplicitLod %v4float %10 %coords Bias %bias",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::kCubeArray,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"array_idx", 1, kI32}, {"bias", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v4float %coords %12",
+                "OpImageSampleImplicitLod %v4float %10 %15 Bias %bias",
+            },
+        }),
+    PrintCase);
+
+////////////////////////////////////////////////////////////////
+//// textureSampleGrad
+////////////////////////////////////////////////////////////////
+using TextureSampleGrad = TextureBuiltinTest;
+TEST_P(TextureSampleGrad, Emit) {
+    Run(builtin::Function::kTextureSampleGrad, kSampler);
+}
+INSTANTIATE_TEST_SUITE_P(
+    SpvGeneratorImplTest,
+    TextureSampleGrad,
+    testing::Values(
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"ddx", 2, kF32}, {"ddy", 2, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleExplicitLod %v4float %10 %coords Grad %ddx %ddy",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"ddx", 2, kF32}, {"ddy", 2, kF32}, {"offset", 2, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleExplicitLod %v4float %10 %coords Grad|ConstOffset %ddx %ddy %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"ddx", 2, kF32}, {"ddy", 2, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%16 = OpCompositeConstruct %v3float %coords %12",
+                "OpImageSampleExplicitLod %v4float %10 %16 Grad %ddx %ddy",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32},
+             {"array_idx", 1, kI32},
+             {"ddx", 2, kF32},
+             {"ddy", 2, kF32},
+             {"offset", 2, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%16 = OpCompositeConstruct %v3float %coords %12",
+                "OpImageSampleExplicitLod %v4float %10 %16 Grad|ConstOffset %ddx %ddy %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k3d,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"ddx", 3, kF32}, {"ddy", 3, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleExplicitLod %v4float %10 %coords Grad %ddx %ddy",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k3d,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"ddx", 3, kF32}, {"ddy", 3, kF32}, {"offset", 3, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleExplicitLod %v4float %10 %coords Grad|ConstOffset %ddx %ddy %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::kCube,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"ddx", 3, kF32}, {"ddy", 3, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleExplicitLod %v4float %10 %coords Grad %ddx %ddy",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::kCubeArray,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"array_idx", 1, kI32}, {"ddx", 3, kF32}, {"ddy", 3, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v4float %coords %12",
+                "OpImageSampleExplicitLod %v4float %10 %15 Grad %ddx %ddy",
+            },
+        }),
+    PrintCase);
+
+////////////////////////////////////////////////////////////////
+//// textureSampleLevel
+////////////////////////////////////////////////////////////////
+using TextureSampleLevel = TextureBuiltinTest;
+TEST_P(TextureSampleLevel, Emit) {
+    Run(builtin::Function::kTextureSampleLevel, kSampler);
+}
+INSTANTIATE_TEST_SUITE_P(
+    SpvGeneratorImplTest,
+    TextureSampleLevel,
+    testing::Values(
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"lod", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleExplicitLod %v4float %10 %coords Lod %lod",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"lod", 1, kF32}, {"offset", 2, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleExplicitLod %v4float %10 %coords Lod|ConstOffset %lod %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"lod", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%16 = OpCompositeConstruct %v3float %coords %12",
+                "OpImageSampleExplicitLod %v4float %10 %16 Lod %lod",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"lod", 1, kF32}, {"offset", 2, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%16 = OpCompositeConstruct %v3float %coords %12",
+                "OpImageSampleExplicitLod %v4float %10 %16 Lod|ConstOffset %lod %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k3d,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"lod", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleExplicitLod %v4float %10 %coords Lod %lod",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k3d,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"lod", 1, kF32}, {"offset", 3, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleExplicitLod %v4float %10 %coords Lod|ConstOffset %lod %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::kCube,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"lod", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "OpImageSampleExplicitLod %v4float %10 %coords Lod %lod",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::kCubeArray,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"array_idx", 1, kI32}, {"lod", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v4float %coords %12",
+                "OpImageSampleExplicitLod %v4float %10 %15 Lod %lod",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"lod", 1, kI32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %lod",
+                "OpImageSampleExplicitLod %v4float %9 %coords Lod %11",
+                "%result = OpCompositeExtract %float",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"lod", 1, kI32}, {"offset", 2, kI32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %lod",
+                "OpImageSampleExplicitLod %v4float %9 %coords Lod|ConstOffset %11 %offset",
+                "%result = OpCompositeExtract %float",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"lod", 1, kI32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v3float %coords %11",
+                "%19 = OpConvertSToF %float %lod",
+                "OpImageSampleExplicitLod %v4float %9 %15 Lod %19",
+                "%result = OpCompositeExtract %float",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"lod", 1, kI32}, {"offset", 2, kI32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v3float %coords %11",
+                "%19 = OpConvertSToF %float %lod",
+                "OpImageSampleExplicitLod %v4float %9 %15 Lod|ConstOffset %19 %offset",
+                "%result = OpCompositeExtract %float",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::kCube,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"lod", 1, kI32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %lod",
+                "OpImageSampleExplicitLod %v4float %9 %coords Lod %11",
+                "%result = OpCompositeExtract %float",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::kCubeArray,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"array_idx", 1, kI32}, {"lod", 1, kI32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v4float %coords %11",
+                "%19 = OpConvertSToF %float %lod",
+                "OpImageSampleExplicitLod %v4float %9 %15 Lod %19",
+            },
+        }),
+    PrintCase);
+
+////////////////////////////////////////////////////////////////
+//// textureSampleCompare
+////////////////////////////////////////////////////////////////
+using TextureSampleCompare = TextureBuiltinTest;
+TEST_P(TextureSampleCompare, Emit) {
+    Run(builtin::Function::kTextureSampleCompare, kComparisonSampler);
+}
+INSTANTIATE_TEST_SUITE_P(
+    SpvGeneratorImplTest,
+    TextureSampleCompare,
+    testing::Values(
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"depth", 1, kF32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "OpImageSampleDrefImplicitLod %float %9 %coords %depth",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"depth", 1, kF32}, {"offset", 2, kI32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "OpImageSampleDrefImplicitLod %float %9 %coords %depth ConstOffset %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"depth", 1, kF32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v3float %coords %11",
+                "OpImageSampleDrefImplicitLod %float %9 %15 %depth",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"depth", 1, kF32}, {"offset", 2, kI32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v3float %coords %11",
+                "OpImageSampleDrefImplicitLod %float %9 %15 %depth ConstOffset %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::kCube,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"depth", 1, kF32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "OpImageSampleDrefImplicitLod %float %9 %coords %depth",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::kCubeArray,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"array_idx", 1, kI32}, {"depth", 1, kF32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v4float %coords %11",
+                "OpImageSampleDrefImplicitLod %float %9 %15 %depth",
+            },
+        }),
+    PrintCase);
+
+////////////////////////////////////////////////////////////////
+//// textureSampleCompareLevel
+////////////////////////////////////////////////////////////////
+using TextureSampleCompareLevel = TextureBuiltinTest;
+TEST_P(TextureSampleCompareLevel, Emit) {
+    Run(builtin::Function::kTextureSampleCompareLevel, kComparisonSampler);
+}
+INSTANTIATE_TEST_SUITE_P(
+    SpvGeneratorImplTest,
+    TextureSampleCompareLevel,
+    testing::Values(
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"depth_l0", 1, kF32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "OpImageSampleDrefExplicitLod %float %9 %coords %depth_l0 Lod %float_0",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"depth_l0", 1, kF32}, {"offset", 2, kI32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "OpImageSampleDrefExplicitLod %float %9 %coords %depth_l0 Lod|ConstOffset %float_0 "
+                "%offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"depth_l0", 1, kF32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v3float %coords %11",
+                "OpImageSampleDrefExplicitLod %float %9 %15 %depth_l0 Lod %float_0",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32},
+             {"array_idx", 1, kI32},
+             {"depth_l0", 1, kF32},
+             {"offset", 2, kI32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v3float %coords %11",
+                "OpImageSampleDrefExplicitLod %float %9 %15 %depth_l0 Lod|ConstOffset %float_0 "
+                "%offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::kCube,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"depth_l0", 1, kF32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "OpImageSampleDrefExplicitLod %float %9 %coords %depth_l0 Lod %float_0",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::kCubeArray,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"array_idx", 1, kI32}, {"depth_l0", 1, kF32}},
+            {"result", 1, kF32},
+            {
+                "%9 = OpSampledImage %10 %t %s",
+                "%11 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v4float %coords %11",
+                "OpImageSampleDrefExplicitLod %float %9 %15 %depth_l0 Lod %float_0",
+            },
+        }),
+    PrintCase);
+
+////////////////////////////////////////////////////////////////
+//// textureGather
+////////////////////////////////////////////////////////////////
+using TextureGather = TextureBuiltinTest;
+TEST_P(TextureGather, Emit) {
+    Run(builtin::Function::kTextureGather, kSampler);
+}
+INSTANTIATE_TEST_SUITE_P(
+    SpvGeneratorImplTest,
+    TextureGather,
+    testing::Values(
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%result = OpImageGather %v4float %10 %coords %component None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"offset", 2, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%result = OpImageGather %v4float %10 %coords %component ConstOffset %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%16 = OpCompositeConstruct %v3float %coords %12",
+                "%result = OpImageGather %v4float %10 %16 %component None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"offset", 2, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%16 = OpCompositeConstruct %v3float %coords %12",
+                "%result = OpImageGather %v4float %10 %16 %component ConstOffset %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::kCube,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%result = OpImageGather %v4float %10 %coords %component None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::kCubeArray,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"array_idx", 1, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v4float %coords %12",
+                "%result = OpImageGather %v4float %10 %15 %component None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%result = OpImageGather %v4float %10 %coords %uint_0 None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"offset", 2, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%result = OpImageGather %v4float %10 %coords %uint_0 ConstOffset %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::kCube,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%result = OpImageGather %v4float %10 %coords %uint_0 None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%16 = OpCompositeConstruct %v3float %coords %12",
+                "%result = OpImageGather %v4float %10 %16 %uint_0 None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"offset", 2, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%16 = OpCompositeConstruct %v3float %coords %12",
+                "%result = OpImageGather %v4float %10 %16 %uint_0 ConstOffset %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::kCubeArray,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"array_idx", 1, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v4float %coords %12",
+                "%result = OpImageGather %v4float %10 %15 %uint_0 None",
+            },
+        },
+
+        // Test some textures with integer texel types.
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kI32,
+            {{"coords", 2, kF32}},
+            {"result", 4, kI32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%result = OpImageGather %v4int %10 %coords %component None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kSampledTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kU32,
+            {{"coords", 2, kF32}},
+            {"result", 4, kU32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%result = OpImageGather %v4uint %10 %coords %component None",
+            },
+        }),
+    PrintCase);
+
+////////////////////////////////////////////////////////////////
+//// textureGatherCompare
+////////////////////////////////////////////////////////////////
+using TextureGatherCompare = TextureBuiltinTest;
+TEST_P(TextureGatherCompare, Emit) {
+    Run(builtin::Function::kTextureGatherCompare, kComparisonSampler);
+}
+INSTANTIATE_TEST_SUITE_P(
+    SpvGeneratorImplTest,
+    TextureGatherCompare,
+    testing::Values(
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"depth", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%result = OpImageDrefGather %v4float %10 %coords %depth None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2d,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"depth", 1, kF32}, {"offset", 2, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%result = OpImageDrefGather %v4float %10 %coords %depth ConstOffset %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"depth", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%16 = OpCompositeConstruct %v3float %coords %12",
+                "%result = OpImageDrefGather %v4float %10 %16 %depth None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::k2dArray,
+            /* texel type */ kF32,
+            {{"coords", 2, kF32}, {"array_idx", 1, kI32}, {"depth", 1, kF32}, {"offset", 2, kI32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%16 = OpCompositeConstruct %v3float %coords %12",
+                "%result = OpImageDrefGather %v4float %10 %16 %depth ConstOffset %offset",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::kCube,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"depth", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%result = OpImageDrefGather %v4float %10 %coords %depth None",
+            },
+        },
+        TextureBuiltinTestCase{
+            kDepthTexture,
+            type::TextureDimension::kCubeArray,
+            /* texel type */ kF32,
+            {{"coords", 3, kF32}, {"array_idx", 1, kI32}, {"depth", 1, kF32}},
+            {"result", 4, kF32},
+            {
+                "%10 = OpSampledImage %11 %t %s",
+                "%12 = OpConvertSToF %float %array_idx",
+                "%15 = OpCompositeConstruct %v4float %coords %12",
+                "%result = OpImageDrefGather %v4float %10 %15 %depth None",
+            },
+        }),
+    PrintCase);
+
+////////////////////////////////////////////////////////////////
+//// textureLoad
+////////////////////////////////////////////////////////////////
+using TextureLoad = TextureBuiltinTest;
+TEST_P(TextureLoad, Emit) {
+    Run(builtin::Function::kTextureLoad, kNoSampler);
 }
 INSTANTIATE_TEST_SUITE_P(SpvGeneratorImplTest,
-                         Texture1D,
-                         testing::Values(TextureBuiltinTestCase{
-                             builtin::Function::kTextureSample,
-                             {},
-                             "OpImageSampleImplicitLod %v4float %11 %coords None",
-                         }),
-                         PrintCase);
-
-using Texture2D = TextureBuiltinTest;
-TEST_P(Texture2D, Emit) {
-    Run(ty.Get<type::SampledTexture>(type::TextureDimension::k2d, ty.f32()),
-        ty.sampler(),    // sampler type
-        ty.vec2<f32>(),  // coord type
-        ty.vec4<f32>()   // return type
-    );
-    EXPECT_INST("%12 = OpSampledImage %13 %t %s");
-}
-INSTANTIATE_TEST_SUITE_P(
-    SpvGeneratorImplTest,
-    Texture2D,
-    testing::Values(
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSample,
-            {},
-            "OpImageSampleImplicitLod %v4float %12 %coords None",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSample,
-            {{"offset", 2, kI32}},
-            "OpImageSampleImplicitLod %v4float %12 %coords ConstOffset %offset",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleBias,
-            {{"bias", 1, kF32}},
-            "OpImageSampleImplicitLod %v4float %12 %coords Bias %bias",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleBias,
-            {{"bias", 1, kF32}, {"offset", 2, kI32}},
-            "OpImageSampleImplicitLod %v4float %12 %coords Bias|ConstOffset %bias %offset",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleGrad,
-            {{"ddx", 2, kF32}, {"ddy", 2, kF32}},
-            "OpImageSampleExplicitLod %v4float %12 %coords Grad %ddx %ddy",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleGrad,
-            {{"ddx", 2, kF32}, {"ddy", 2, kF32}, {"offset", 2, kI32}},
-            "OpImageSampleExplicitLod %v4float %12 %coords Grad|ConstOffset %ddx %ddy %offset",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleLevel,
-            {{"lod", 1, kF32}},
-            "OpImageSampleExplicitLod %v4float %12 %coords Lod %lod",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleLevel,
-            {{"lod", 1, kF32}, {"offset", 2, kI32}},
-            "OpImageSampleExplicitLod %v4float %12 %coords Lod|ConstOffset %lod %offset",
-        }),
-    PrintCase);
-
-using Texture2DArray = TextureBuiltinTest;
-TEST_P(Texture2DArray, Emit) {
-    Run(ty.Get<type::SampledTexture>(type::TextureDimension::k2dArray, ty.f32()),
-        ty.sampler(),    // sampler type
-        ty.vec2<f32>(),  // coord type
-        ty.vec4<f32>()   // return type
-    );
-    EXPECT_INST("%12 = OpSampledImage %13 %t %s");
-    EXPECT_INST("%14 = OpConvertSToF %float %array_idx");
-    EXPECT_INST("%18 = OpCompositeConstruct %v3float %coords %14");
-}
-INSTANTIATE_TEST_SUITE_P(
-    SpvGeneratorImplTest,
-    Texture2DArray,
-    testing::Values(
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSample,
-            {{"array_idx", 1, kI32}},
-            "OpImageSampleImplicitLod %v4float %12 %18 None",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSample,
-            {{"array_idx", 1, kI32}, {"offset", 2, kI32}},
-            "OpImageSampleImplicitLod %v4float %12 %18 ConstOffset %offset",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleBias,
-            {{"array_idx", 1, kI32}, {"bias", 1, kF32}},
-            "OpImageSampleImplicitLod %v4float %12 %18 Bias %bias",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleBias,
-            {{"array_idx", 1, kI32}, {"bias", 1, kF32}, {"offset", 2, kI32}},
-            "OpImageSampleImplicitLod %v4float %12 %18 Bias|ConstOffset %bias %offset",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleGrad,
-            {{"array_idx", 1, kI32}, {"ddx", 2, kF32}, {"ddy", 2, kF32}},
-            "OpImageSampleExplicitLod %v4float %12 %18 Grad %ddx %ddy",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleGrad,
-            {{"array_idx", 1, kI32}, {"ddx", 2, kF32}, {"ddy", 2, kF32}, {"offset", 2, kI32}},
-            "OpImageSampleExplicitLod %v4float %12 %18 Grad|ConstOffset %ddx %ddy %offset",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleLevel,
-            {{"array_idx", 1, kI32}, {"lod", 1, kF32}},
-            "OpImageSampleExplicitLod %v4float %12 %18 Lod %lod",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleLevel,
-            {{"array_idx", 1, kI32}, {"lod", 1, kF32}, {"offset", 2, kI32}},
-            "OpImageSampleExplicitLod %v4float %12 %18 Lod|ConstOffset %lod %offset",
-        }),
-    PrintCase);
-
-using Texture3D = TextureBuiltinTest;
-TEST_P(Texture3D, Emit) {
-    Run(ty.Get<type::SampledTexture>(type::TextureDimension::k3d, ty.f32()),
-        ty.sampler(),    // sampler type
-        ty.vec3<f32>(),  // coord type
-        ty.vec4<f32>()   // return type
-    );
-    EXPECT_INST("%12 = OpSampledImage %13 %t %s");
-}
-INSTANTIATE_TEST_SUITE_P(
-    SpvGeneratorImplTest,
-    Texture3D,
-    testing::Values(
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSample,
-            {},
-            "OpImageSampleImplicitLod %v4float %12 %coords None",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSample,
-            {{"offset", 3, kI32}},
-            "OpImageSampleImplicitLod %v4float %12 %coords ConstOffset %offset",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleBias,
-            {{"bias", 1, kF32}},
-            "OpImageSampleImplicitLod %v4float %12 %coords Bias %bias",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleBias,
-            {{"bias", 1, kF32}, {"offset", 3, kI32}},
-            "OpImageSampleImplicitLod %v4float %12 %coords Bias|ConstOffset %bias %offset",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleGrad,
-            {{"ddx", 3, kF32}, {"ddy", 3, kF32}},
-            "OpImageSampleExplicitLod %v4float %12 %coords Grad %ddx %ddy",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleGrad,
-            {{"ddx", 3, kF32}, {"ddy", 3, kF32}, {"offset", 3, kI32}},
-            "OpImageSampleExplicitLod %v4float %12 %coords Grad|ConstOffset %ddx %ddy %offset",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleLevel,
-            {{"lod", 1, kF32}},
-            "OpImageSampleExplicitLod %v4float %12 %coords Lod %lod",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleLevel,
-            {{"lod", 1, kF32}, {"offset", 3, kI32}},
-            "OpImageSampleExplicitLod %v4float %12 %coords Lod|ConstOffset %lod %offset",
-        }),
-    PrintCase);
-
-using TextureCube = TextureBuiltinTest;
-TEST_P(TextureCube, Emit) {
-    Run(ty.Get<type::SampledTexture>(type::TextureDimension::kCube, ty.f32()),
-        ty.sampler(),    // sampler type
-        ty.vec3<f32>(),  // coord type
-        ty.vec4<f32>()   // return type
-    );
-    EXPECT_INST("%12 = OpSampledImage %13 %t %s");
-}
-INSTANTIATE_TEST_SUITE_P(SpvGeneratorImplTest,
-                         TextureCube,
+                         TextureLoad,
                          testing::Values(
                              TextureBuiltinTestCase{
-                                 builtin::Function::kTextureSample,
+                                 kSampledTexture,
+                                 type::TextureDimension::k1d,
+                                 /* texel type */ kF32,
+                                 {{"coord", 1, kI32}, {"lod", 1, kI32}},
+                                 {"result", 4, kF32},
+                                 {
+                                     "OpImageFetch %v4float %t %coord Lod %lod",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kF32,
+                                 {{"coords", 2, kI32}, {"lod", 1, kI32}},
+                                 {"result", 4, kF32},
+                                 {
+                                     "OpImageFetch %v4float %t %coords Lod %lod",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k2dArray,
+                                 /* texel type */ kF32,
+                                 {{"coords", 2, kI32}, {"array_idx", 1, kI32}, {"lod", 1, kI32}},
+                                 {"result", 4, kF32},
+                                 {
+                                     "%10 = OpCompositeConstruct %v3int %coords %array_idx",
+                                     "OpImageFetch %v4float %t %10 Lod %lod",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k3d,
+                                 /* texel type */ kF32,
+                                 {{"coords", 3, kI32}, {"lod", 1, kI32}},
+                                 {"result", 4, kF32},
+                                 {
+                                     "OpImageFetch %v4float %t %coords Lod %lod",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kMultisampledTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kF32,
+                                 {{"coords", 2, kI32}, {"sample_idx", 1, kI32}},
+                                 {"result", 4, kF32},
+                                 {
+                                     "OpImageFetch %v4float %t %coords Sample %sample_idx",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kF32,
+                                 {{"coords", 2, kI32}, {"lod", 1, kI32}},
+                                 {"result", 1, kF32},
+                                 {
+                                     "OpImageFetch %v4float %t %coords Lod %lod",
+                                     "%result = OpCompositeExtract %float",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthTexture,
+                                 type::TextureDimension::k2dArray,
+                                 /* texel type */ kF32,
+                                 {{"coords", 2, kI32}, {"array_idx", 1, kI32}, {"lod", 1, kI32}},
+                                 {"result", 1, kF32},
+                                 {
+                                     "%9 = OpCompositeConstruct %v3int %coords %array_idx",
+                                     "OpImageFetch %v4float %t %9 Lod %lod",
+                                     "%result = OpCompositeExtract %float",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthMultisampledTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kF32,
+                                 {{"coords", 3, kI32}, {"sample_idx", 1, kI32}},
+                                 {"result", 1, kF32},
+                                 {
+                                     "OpImageFetch %v4float %t %coords Sample %sample_idx",
+                                     "%result = OpCompositeExtract %float",
+                                 },
+                             },
+
+                             // Test some textures with integer texel types.
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kI32,
+                                 {{"coords", 2, kI32}, {"lod", 1, kI32}},
+                                 {"result", 4, kI32},
+                                 {
+                                     "OpImageFetch %v4int %t %coords Lod %lod",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kU32,
+                                 {{"coords", 2, kI32}, {"lod", 1, kI32}},
+                                 {"result", 4, kU32},
+                                 {
+                                     "OpImageFetch %v4uint %t %coords Lod %lod",
+                                 },
+                             }),
+                         PrintCase);
+
+////////////////////////////////////////////////////////////////
+//// textureStore
+////////////////////////////////////////////////////////////////
+using TextureStore = TextureBuiltinTest;
+TEST_P(TextureStore, Emit) {
+    Run(builtin::Function::kTextureStore, kNoSampler);
+}
+INSTANTIATE_TEST_SUITE_P(SpvGeneratorImplTest,
+                         TextureStore,
+                         testing::Values(
+                             TextureBuiltinTestCase{
+                                 kStorageTexture,
+                                 type::TextureDimension::k1d,
+                                 /* texel type */ kF32,
+                                 {{"coord", 1, kI32}, {"texel", 4, kF32}},
                                  {},
-                                 "OpImageSampleImplicitLod %v4float %12 %coords None",
+                                 {
+                                     "OpImageWrite %t %coord %texel None",
+                                 },
                              },
                              TextureBuiltinTestCase{
-                                 builtin::Function::kTextureSampleBias,
-                                 {{"bias", 1, kF32}},
-                                 "OpImageSampleImplicitLod %v4float %12 %coords Bias %bias",
-                             },
-                             TextureBuiltinTestCase{
-                                 builtin::Function::kTextureSampleGrad,
-                                 {{"ddx", 3, kF32}, {"ddy", 3, kF32}},
-                                 "OpImageSampleExplicitLod %v4float %12 %coords Grad %ddx %ddy",
-                             },
-                             TextureBuiltinTestCase{
-                                 builtin::Function::kTextureSampleLevel,
-                                 {{"lod", 1, kF32}},
-                                 "OpImageSampleExplicitLod %v4float %12 %coords Lod %lod",
-                             }),
-                         PrintCase);
-
-using TextureCubeArray = TextureBuiltinTest;
-TEST_P(TextureCubeArray, Emit) {
-    Run(ty.Get<type::SampledTexture>(type::TextureDimension::kCubeArray, ty.f32()),
-        ty.sampler(),    // sampler type
-        ty.vec3<f32>(),  // coord type
-        ty.vec4<f32>()   // return type
-    );
-    EXPECT_INST("%12 = OpSampledImage %13 %t %s");
-    EXPECT_INST("%14 = OpConvertSToF %float %array_idx");
-    EXPECT_INST("%17 = OpCompositeConstruct %v4float %coords %14");
-}
-INSTANTIATE_TEST_SUITE_P(SpvGeneratorImplTest,
-                         TextureCubeArray,
-                         testing::Values(
-                             TextureBuiltinTestCase{
-                                 builtin::Function::kTextureSample,
-                                 {{"array_idx", 1, kI32}},
-                                 "OpImageSampleImplicitLod %v4float %12 %17 None",
-                             },
-                             TextureBuiltinTestCase{
-                                 builtin::Function::kTextureSampleBias,
-                                 {{"array_idx", 1, kI32}, {"bias", 1, kF32}},
-                                 "OpImageSampleImplicitLod %v4float %12 %17 Bias %bias",
-                             },
-                             TextureBuiltinTestCase{
-                                 builtin::Function::kTextureSampleGrad,
-                                 {{"array_idx", 1, kI32}, {"ddx", 3, kF32}, {"ddy", 3, kF32}},
-                                 "OpImageSampleExplicitLod %v4float %12 %17 Grad %ddx %ddy",
-                             },
-                             TextureBuiltinTestCase{
-                                 builtin::Function::kTextureSampleLevel,
-                                 {{"array_idx", 1, kI32}, {"lod", 1, kF32}},
-                                 "OpImageSampleExplicitLod %v4float %12 %17 Lod %lod",
-                             }),
-                         PrintCase);
-
-using TextureDepth2D = TextureBuiltinTest;
-TEST_P(TextureDepth2D, Emit) {
-    Run(ty.Get<type::DepthTexture>(type::TextureDimension::k2d),
-        ty.sampler(),    // sampler type
-        ty.vec2<f32>(),  // coord type
-        ty.f32()         // return type
-    );
-    EXPECT_INST("%11 = OpSampledImage %12 %t %s");
-    EXPECT_INST("%result = OpCompositeExtract %float");
-}
-INSTANTIATE_TEST_SUITE_P(
-    SpvGeneratorImplTest,
-    TextureDepth2D,
-    testing::Values(
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSample,
-            {},
-            "OpImageSampleImplicitLod %v4float %11 %coords None",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSample,
-            {{"offset", 2, kI32}},
-            "OpImageSampleImplicitLod %v4float %11 %coords ConstOffset %offset",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleLevel,
-            {{"lod", 1, kI32}},
-            "OpImageSampleExplicitLod %v4float %11 %coords Lod %13",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleLevel,
-            {{"lod", 1, kI32}, {"offset", 2, kI32}},
-            "OpImageSampleExplicitLod %v4float %11 %coords Lod|ConstOffset %13 %offset",
-        }),
-    PrintCase);
-
-using TextureDepth2D_DepthComparison = TextureBuiltinTest;
-TEST_P(TextureDepth2D_DepthComparison, Emit) {
-    Run(ty.Get<type::DepthTexture>(type::TextureDimension::k2d),
-        ty.comparison_sampler(),  // sampler type
-        ty.vec2<f32>(),           // coord type
-        ty.f32()                  // return type
-    );
-    EXPECT_INST("%11 = OpSampledImage %12 %t %s");
-}
-INSTANTIATE_TEST_SUITE_P(
-    SpvGeneratorImplTest,
-    TextureDepth2D_DepthComparison,
-    testing::Values(
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleCompare,
-            {{"depth", 1, kF32}},
-            "OpImageSampleDrefImplicitLod %float %11 %coords %depth",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleCompare,
-            {{"depth", 1, kF32}, {"offset", 2, kI32}},
-            "OpImageSampleDrefImplicitLod %float %11 %coords %depth ConstOffset %offset",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleCompareLevel,
-            {{"depth_l0", 1, kF32}},
-            "OpImageSampleDrefExplicitLod %float %11 %coords %depth_l0 Lod %float_0",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleCompareLevel,
-            {{"depth_l0", 1, kF32}, {"offset", 2, kI32}},
-            "OpImageSampleDrefExplicitLod %float %11 %coords %depth_l0 Lod|ConstOffset %float_0 "
-            "%offset",
-        }),
-    PrintCase);
-
-using TextureDepth2DArray = TextureBuiltinTest;
-TEST_P(TextureDepth2DArray, Emit) {
-    Run(ty.Get<type::DepthTexture>(type::TextureDimension::k2dArray),
-        ty.sampler(),    // sampler type
-        ty.vec2<f32>(),  // coord type
-        ty.f32()         // return type
-    );
-    EXPECT_INST("%11 = OpSampledImage %12 %t %s");
-    EXPECT_INST("%13 = OpConvertSToF %float %array_idx");
-    EXPECT_INST("%17 = OpCompositeConstruct %v3float %coords %13");
-    EXPECT_INST("%result = OpCompositeExtract %float");
-}
-INSTANTIATE_TEST_SUITE_P(
-    SpvGeneratorImplTest,
-    TextureDepth2DArray,
-    testing::Values(
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSample,
-            {{"array_idx", 1, kI32}},
-            "OpImageSampleImplicitLod %v4float %11 %17 None",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSample,
-            {{"array_idx", 1, kI32}, {"offset", 2, kI32}},
-            "OpImageSampleImplicitLod %v4float %11 %17 ConstOffset %offset",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleLevel,
-            {{"array_idx", 1, kI32}, {"lod", 1, kI32}},
-            "OpImageSampleExplicitLod %v4float %11 %17 Lod %18",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleLevel,
-            {{"array_idx", 1, kI32}, {"lod", 1, kI32}, {"offset", 2, kI32}},
-            "OpImageSampleExplicitLod %v4float %11 %17 Lod|ConstOffset %18 %offset",
-        }),
-    PrintCase);
-
-using TextureDepth2DArray_DepthComparison = TextureBuiltinTest;
-TEST_P(TextureDepth2DArray_DepthComparison, Emit) {
-    Run(ty.Get<type::DepthTexture>(type::TextureDimension::k2dArray),
-        ty.comparison_sampler(),  // sampler type
-        ty.vec2<f32>(),           // coord type
-        ty.f32()                  // return type
-    );
-    EXPECT_INST("%11 = OpSampledImage %12 %t %s");
-    EXPECT_INST("%13 = OpConvertSToF %float %array_idx");
-    EXPECT_INST("%17 = OpCompositeConstruct %v3float %coords %13");
-}
-INSTANTIATE_TEST_SUITE_P(
-    SpvGeneratorImplTest,
-    TextureDepth2DArray_DepthComparison,
-    testing::Values(
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleCompare,
-            {{"array_idx", 1, kI32}, {"depth", 1, kF32}},
-            "OpImageSampleDrefImplicitLod %float %11 %17 %depth",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleCompare,
-            {{"array_idx", 1, kI32}, {"depth", 1, kF32}, {"offset", 2, kI32}},
-            "OpImageSampleDrefImplicitLod %float %11 %17 %depth ConstOffset %offset",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleCompareLevel,
-            {{"array_idx", 1, kI32}, {"depth_l0", 1, kF32}},
-            "OpImageSampleDrefExplicitLod %float %11 %17 %depth_l0 Lod %float_0",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleCompareLevel,
-            {{"array_idx", 1, kI32}, {"depth_l0", 1, kF32}, {"offset", 2, kI32}},
-            "OpImageSampleDrefExplicitLod %float %11 %17 %depth_l0 Lod|ConstOffset %float_0 "
-            "%offset",
-        }),
-    PrintCase);
-
-using TextureDepthCube = TextureBuiltinTest;
-TEST_P(TextureDepthCube, Emit) {
-    Run(ty.Get<type::DepthTexture>(type::TextureDimension::kCube),
-        ty.sampler(),    // sampler type
-        ty.vec3<f32>(),  // coord type
-        ty.f32()         // return type
-    );
-    EXPECT_INST("%11 = OpSampledImage %12 %t %s");
-    EXPECT_INST("%result = OpCompositeExtract %float");
-}
-INSTANTIATE_TEST_SUITE_P(SpvGeneratorImplTest,
-                         TextureDepthCube,
-                         testing::Values(
-                             TextureBuiltinTestCase{
-                                 builtin::Function::kTextureSample,
+                                 kStorageTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kF32,
+                                 {{"coords", 2, kI32}, {"texel", 4, kF32}},
                                  {},
-                                 "OpImageSampleImplicitLod %v4float %11 %coords None",
+                                 {
+                                     "OpImageWrite %t %coords %texel None",
+                                 },
                              },
                              TextureBuiltinTestCase{
-                                 builtin::Function::kTextureSampleLevel,
-                                 {{"lod", 1, kI32}},
-                                 "OpImageSampleExplicitLod %v4float %11 %coords Lod %13",
+                                 kStorageTexture,
+                                 type::TextureDimension::k2dArray,
+                                 /* texel type */ kF32,
+                                 {{"coords", 2, kI32}, {"array_idx", 1, kI32}, {"texel", 4, kF32}},
+                                 {},
+                                 {
+                                     "%10 = OpCompositeConstruct %v3int %coords %array_idx",
+                                     "OpImageWrite %t %10 %texel None",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kStorageTexture,
+                                 type::TextureDimension::k3d,
+                                 /* texel type */ kF32,
+                                 {{"coords", 3, kI32}, {"texel", 4, kF32}},
+                                 {},
+                                 {
+                                     "OpImageWrite %t %coords %texel None",
+                                 },
+                             },
+
+                             // Test some textures with integer texel types.
+                             TextureBuiltinTestCase{
+                                 kStorageTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kI32,
+                                 {{"coords", 2, kI32}, {"texel", 4, kI32}},
+                                 {},
+                                 {
+                                     "OpImageWrite %t %coords %texel None",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kStorageTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kU32,
+                                 {{"coords", 2, kI32}, {"texel", 4, kU32}},
+                                 {},
+                                 {
+                                     "OpImageWrite %t %coords %texel None",
+                                 },
                              }),
                          PrintCase);
 
-using TextureDepthCube_DepthComparison = TextureBuiltinTest;
-TEST_P(TextureDepthCube_DepthComparison, Emit) {
-    Run(ty.Get<type::DepthTexture>(type::TextureDimension::kCube),
-        ty.comparison_sampler(),  // sampler typea
-        ty.vec3<f32>(),           // coord type
-        ty.f32()                  // return type
-    );
-    EXPECT_INST("%11 = OpSampledImage %12 %t %s");
-}
-INSTANTIATE_TEST_SUITE_P(
-    SpvGeneratorImplTest,
-    TextureDepthCube_DepthComparison,
-    testing::Values(
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleCompare,
-            {{"depth", 1, kF32}},
-            "OpImageSampleDrefImplicitLod %float %11 %coords %depth",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleCompareLevel,
-            {{"depth_l0", 1, kF32}},
-            "OpImageSampleDrefExplicitLod %float %11 %coords %depth_l0 Lod %float_0",
-        }),
-    PrintCase);
-
-using TextureDepthCubeArray = TextureBuiltinTest;
-TEST_P(TextureDepthCubeArray, Emit) {
-    Run(ty.Get<type::DepthTexture>(type::TextureDimension::kCubeArray),
-        ty.sampler(),    // sampler type
-        ty.vec3<f32>(),  // coord type
-        ty.f32()         // return type
-    );
-    EXPECT_INST("%11 = OpSampledImage %12 %t %s");
-    EXPECT_INST("%13 = OpConvertSToF %float %array_idx");
-    EXPECT_INST("%17 = OpCompositeConstruct %v4float %coords %13");
-    EXPECT_INST("%result = OpCompositeExtract %float");
+////////////////////////////////////////////////////////////////
+//// textureDimensions
+////////////////////////////////////////////////////////////////
+using TextureDimensions = TextureBuiltinTest;
+TEST_P(TextureDimensions, Emit) {
+    Run(builtin::Function::kTextureDimensions, kNoSampler);
 }
 INSTANTIATE_TEST_SUITE_P(SpvGeneratorImplTest,
-                         TextureDepthCubeArray,
+                         TextureDimensions,
                          testing::Values(
+                             // 1D implicit Lod.
                              TextureBuiltinTestCase{
-                                 builtin::Function::kTextureSample,
-                                 {{"array_idx", 1, kI32}},
-                                 "OpImageSampleImplicitLod %v4float %11 %17 None",
+                                 kSampledTexture,
+                                 type::TextureDimension::k1d,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 1, kU32},
+                                 {"%result = OpImageQuerySizeLod %uint %t %uint_0"},
                              },
                              TextureBuiltinTestCase{
-                                 builtin::Function::kTextureSampleLevel,
-                                 {{"array_idx", 1, kI32}, {"lod", 1, kI32}},
-                                 "OpImageSampleExplicitLod %v4float %11 %17 Lod %18",
+                                 kStorageTexture,
+                                 type::TextureDimension::k1d,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 1, kU32},
+                                 {"%result = OpImageQuerySize %uint %t"},
+                             },
+
+                             // 1D explicit Lod.
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k1d,
+                                 /* texel type */ kF32,
+                                 {{"lod", 1, kU32}},
+                                 {"result", 1, kU32},
+                                 {"%result = OpImageQuerySizeLod %uint %t %lod"},
+                             },
+
+                             // 2D implicit Lod.
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 2, kU32},
+                                 {"%result = OpImageQuerySizeLod %v2uint %t %uint_0"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k2dArray,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 2, kU32},
+                                 {
+                                     "%9 = OpImageQuerySizeLod %v3uint %t %uint_0",
+                                     "%result = OpVectorShuffle %v2uint %9 %9 0 1",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::kCube,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 2, kU32},
+                                 {"%result = OpImageQuerySizeLod %v2uint %t %uint_0"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::kCubeArray,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 2, kU32},
+                                 {
+                                     "%9 = OpImageQuerySizeLod %v3uint %t %uint_0",
+                                     "%result = OpVectorShuffle %v2uint %9 %9 0 1",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kMultisampledTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 2, kU32},
+                                 {"%result = OpImageQuerySize %v2uint %t"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 2, kU32},
+                                 {"%result = OpImageQuerySizeLod %v2uint %t %uint_0"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthTexture,
+                                 type::TextureDimension::k2dArray,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 2, kU32},
+                                 {
+                                     "%9 = OpImageQuerySizeLod %v3uint %t %uint_0",
+                                     "%result = OpVectorShuffle %v2uint %9 %9 0 1",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthTexture,
+                                 type::TextureDimension::kCube,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 2, kU32},
+                                 {"%result = OpImageQuerySizeLod %v2uint %t %uint_0"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthTexture,
+                                 type::TextureDimension::kCubeArray,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 2, kU32},
+                                 {
+                                     "%9 = OpImageQuerySizeLod %v3uint %t %uint_0",
+                                     "%result = OpVectorShuffle %v2uint %9 %9 0 1",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthMultisampledTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 2, kU32},
+                                 {"%result = OpImageQuerySize %v2uint %t"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kStorageTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 2, kU32},
+                                 {"%result = OpImageQuerySize %v2uint %t"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kStorageTexture,
+                                 type::TextureDimension::k2dArray,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 2, kU32},
+                                 {
+                                     "%9 = OpImageQuerySize %v3uint %t",
+                                     "%result = OpVectorShuffle %v2uint %9 %9 0 1",
+                                 },
+                             },
+
+                             // 2D explicit Lod.
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kF32,
+                                 {{"lod", 1, kU32}},
+                                 {"result", 2, kU32},
+                                 {"%result = OpImageQuerySizeLod %v2uint %t %lod"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k2dArray,
+                                 /* texel type */ kF32,
+                                 {{"lod", 1, kU32}},
+                                 {"result", 2, kU32},
+                                 {
+                                     "%9 = OpImageQuerySizeLod %v3uint %t %lod",
+                                     "%result = OpVectorShuffle %v2uint %9 %9 0 1",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::kCube,
+                                 /* texel type */ kF32,
+                                 {{"lod", 1, kU32}},
+                                 {"result", 2, kU32},
+                                 {"%result = OpImageQuerySizeLod %v2uint %t %lod"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::kCubeArray,
+                                 /* texel type */ kF32,
+                                 {{"lod", 1, kU32}},
+                                 {"result", 2, kU32},
+                                 {
+                                     "%9 = OpImageQuerySizeLod %v3uint %t %lod",
+                                     "%result = OpVectorShuffle %v2uint %9 %9 0 1",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kF32,
+                                 {{"lod", 1, kU32}},
+                                 {"result", 2, kU32},
+                                 {"%result = OpImageQuerySizeLod %v2uint %t %lod"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthTexture,
+                                 type::TextureDimension::k2dArray,
+                                 /* texel type */ kF32,
+                                 {{"lod", 1, kU32}},
+                                 {"result", 2, kU32},
+                                 {
+                                     "%9 = OpImageQuerySizeLod %v3uint %t %lod",
+                                     "%result = OpVectorShuffle %v2uint %9 %9 0 1",
+                                 },
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthTexture,
+                                 type::TextureDimension::kCube,
+                                 /* texel type */ kF32,
+                                 {{"lod", 1, kU32}},
+                                 {"result", 2, kU32},
+                                 {"%result = OpImageQuerySizeLod %v2uint %t %lod"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthTexture,
+                                 type::TextureDimension::kCubeArray,
+                                 /* texel type */ kF32,
+                                 {{"lod", 1, kU32}},
+                                 {"result", 2, kU32},
+                                 {
+                                     "%9 = OpImageQuerySizeLod %v3uint %t %lod",
+                                     "%result = OpVectorShuffle %v2uint %9 %9 0 1",
+                                 },
+                             },
+
+                             // 3D implicit lod.
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k3d,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 3, kU32},
+                                 {"%result = OpImageQuerySizeLod %v3uint %t %uint_0"},
+                             },
+
+                             // 3D explicit lod.
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k3d,
+                                 /* texel type */ kF32,
+                                 {{"lod", 1, kU32}},
+                                 {"result", 3, kU32},
+                                 {"%result = OpImageQuerySizeLod %v3uint %t %lod"},
                              }),
                          PrintCase);
 
-using TextureDepthCubeArray_DepthComparison = TextureBuiltinTest;
-TEST_P(TextureDepthCubeArray_DepthComparison, Emit) {
-    Run(ty.Get<type::DepthTexture>(type::TextureDimension::kCubeArray),
-        ty.comparison_sampler(),  // sampler type
-        ty.vec3<f32>(),           // coord type
-        ty.f32()                  // return type
-    );
-    EXPECT_INST("%11 = OpSampledImage %12 %t %s");
-    EXPECT_INST("%13 = OpConvertSToF %float %array_idx");
-    EXPECT_INST("%17 = OpCompositeConstruct %v4float %coords %13");
+////////////////////////////////////////////////////////////////
+//// textureNumLevels
+////////////////////////////////////////////////////////////////
+using TextureNumLevels = TextureBuiltinTest;
+TEST_P(TextureNumLevels, Emit) {
+    Run(builtin::Function::kTextureNumLevels, kNoSampler);
 }
-INSTANTIATE_TEST_SUITE_P(
-    SpvGeneratorImplTest,
-    TextureDepthCubeArray_DepthComparison,
-    testing::Values(
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleCompare,
-            {{"array_idx", 1, kI32}, {"depth", 1, kF32}},
-            "OpImageSampleDrefImplicitLod %float %11 %17 %depth",
-        },
-        TextureBuiltinTestCase{
-            builtin::Function::kTextureSampleCompareLevel,
-            {{"array_idx", 1, kI32}, {"depth_l0", 1, kF32}},
-            "OpImageSampleDrefExplicitLod %float %11 %17 %depth_l0 Lod %float_0",
-        }),
-    PrintCase);
+INSTANTIATE_TEST_SUITE_P(SpvGeneratorImplTest,
+                         TextureNumLevels,
+                         testing::Values(
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k1d,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 1, kI32},
+                                 {"%result = OpImageQueryLevels %int %t"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 1, kI32},
+                                 {"%result = OpImageQueryLevels %int %t"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k2dArray,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 1, kI32},
+                                 {"%result = OpImageQueryLevels %int %t"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::k3d,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 1, kI32},
+                                 {"%result = OpImageQueryLevels %int %t"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::kCube,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 1, kI32},
+                                 {"%result = OpImageQueryLevels %int %t"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kSampledTexture,
+                                 type::TextureDimension::kCubeArray,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 1, kI32},
+                                 {"%result = OpImageQueryLevels %int %t"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthTexture,
+                                 type::TextureDimension::k2d,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 1, kI32},
+                                 {"%result = OpImageQueryLevels %int %t"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthTexture,
+                                 type::TextureDimension::k2dArray,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 1, kI32},
+                                 {"%result = OpImageQueryLevels %int %t"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthTexture,
+                                 type::TextureDimension::kCube,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 1, kI32},
+                                 {"%result = OpImageQueryLevels %int %t"},
+                             },
+                             TextureBuiltinTestCase{
+                                 kDepthTexture,
+                                 type::TextureDimension::kCubeArray,
+                                 /* texel type */ kF32,
+                                 {},
+                                 {"result", 1, kI32},
+                                 {"%result = OpImageQueryLevels %int %t"},
+                             }),
+                         PrintCase);
 
 }  // namespace
 }  // namespace tint::writer::spirv

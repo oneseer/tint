@@ -58,6 +58,7 @@
 #include "src/tint/switch.h"
 #include "src/tint/transform/manager.h"
 #include "src/tint/type/array.h"
+#include "src/tint/type/atomic.h"
 #include "src/tint/type/bool.h"
 #include "src/tint/type/depth_multisampled_texture.h"
 #include "src/tint/type/depth_texture.h"
@@ -134,6 +135,9 @@ SpvStorageClass StorageClass(builtin::AddressSpace addrspace) {
 const type::Type* DedupType(const type::Type* ty, type::Manager& types) {
     return Switch(
         ty,
+
+        // Atomics are not a distinct type in SPIR-V.
+        [&](const type::Atomic* atomic) { return atomic->Type(); },
 
         // Depth textures are always declared as sampled textures.
         [&](const type::DepthTexture* depth) {
@@ -1191,6 +1195,9 @@ void GeneratorImplIr::EmitCoreBuiltinCall(ir::CoreBuiltinCall* builtin) {
         case builtin::Function::kCosh:
             glsl_ext_inst(GLSLstd450Cosh);
             break;
+        case builtin::Function::kCountOneBits:
+            op = spv::Op::OpBitCount;
+            break;
         case builtin::Function::kCross:
             glsl_ext_inst(GLSLstd450Cross);
             break;
@@ -1227,6 +1234,10 @@ void GeneratorImplIr::EmitCoreBuiltinCall(ir::CoreBuiltinCall* builtin) {
         case builtin::Function::kExp2:
             glsl_ext_inst(GLSLstd450Exp2);
             break;
+        case builtin::Function::kExtractBits:
+            op = result_ty->is_signed_integer_scalar_or_vector() ? spv::Op::OpBitFieldSExtract
+                                                                 : spv::Op::OpBitFieldUExtract;
+            break;
         case builtin::Function::kFloor:
             glsl_ext_inst(GLSLstd450Floor);
             break;
@@ -1238,6 +1249,9 @@ void GeneratorImplIr::EmitCoreBuiltinCall(ir::CoreBuiltinCall* builtin) {
             break;
         case builtin::Function::kFrexp:
             glsl_ext_inst(GLSLstd450FrexpStruct);
+            break;
+        case builtin::Function::kInsertBits:
+            op = spv::Op::OpBitFieldInsert;
             break;
         case builtin::Function::kInverseSqrt:
             glsl_ext_inst(GLSLstd450InverseSqrt);
@@ -1281,6 +1295,12 @@ void GeneratorImplIr::EmitCoreBuiltinCall(ir::CoreBuiltinCall* builtin) {
         case builtin::Function::kPow:
             glsl_ext_inst(GLSLstd450Pow);
             break;
+        case builtin::Function::kReverseBits:
+            op = spv::Op::OpBitReverse;
+            break;
+        case builtin::Function::kRound:
+            glsl_ext_inst(GLSLstd450RoundEven);
+            break;
         case builtin::Function::kSin:
             glsl_ext_inst(GLSLstd450Sin);
             break;
@@ -1311,6 +1331,13 @@ void GeneratorImplIr::EmitCoreBuiltinCall(ir::CoreBuiltinCall* builtin) {
         case builtin::Function::kTanh:
             glsl_ext_inst(GLSLstd450Tanh);
             break;
+        case builtin::Function::kTextureNumLevels:
+            module_.PushCapability(SpvCapabilityImageQuery);
+            op = spv::Op::OpImageQueryLevels;
+            break;
+        case builtin::Function::kTranspose:
+            op = spv::Op::OpTranspose;
+            break;
         case builtin::Function::kTrunc:
             glsl_ext_inst(GLSLstd450Trunc);
             break;
@@ -1338,6 +1365,14 @@ void GeneratorImplIr::EmitCoreBuiltinCall(ir::CoreBuiltinCall* builtin) {
 }
 
 void GeneratorImplIr::EmitConstruct(ir::Construct* construct) {
+    // If there is just a single argument with the same type as the result, this is an identity
+    // constructor and we can just pass through the ID of the argument.
+    if (construct->Args().Length() == 1 &&
+        construct->Result()->Type() == construct->Args()[0]->Type()) {
+        values_.Add(construct->Result(), Value(construct->Args()[0]));
+        return;
+    }
+
     OperandList operands = {Type(construct->Result()->Type()), Value(construct)};
     for (auto* arg : construct->Args()) {
         operands.push_back(Value(arg));
@@ -1432,8 +1467,64 @@ void GeneratorImplIr::EmitIntrinsicCall(ir::IntrinsicCall* call) {
 
     spv::Op op = spv::Op::Max;
     switch (call->Kind()) {
+        case ir::IntrinsicCall::Kind::kSpirvAtomicIAdd:
+            op = spv::Op::OpAtomicIAdd;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvAtomicISub:
+            op = spv::Op::OpAtomicISub;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvAtomicAnd:
+            op = spv::Op::OpAtomicAnd;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvAtomicCompareExchange:
+            op = spv::Op::OpAtomicCompareExchange;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvAtomicExchange:
+            op = spv::Op::OpAtomicExchange;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvAtomicLoad:
+            op = spv::Op::OpAtomicLoad;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvAtomicOr:
+            op = spv::Op::OpAtomicOr;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvAtomicSMax:
+            op = spv::Op::OpAtomicSMax;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvAtomicSMin:
+            op = spv::Op::OpAtomicSMin;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvAtomicStore:
+            op = spv::Op::OpAtomicStore;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvAtomicUMax:
+            op = spv::Op::OpAtomicUMax;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvAtomicUMin:
+            op = spv::Op::OpAtomicUMin;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvAtomicXor:
+            op = spv::Op::OpAtomicXor;
+            break;
         case ir::IntrinsicCall::Kind::kSpirvDot:
             op = spv::Op::OpDot;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvImageFetch:
+            op = spv::Op::OpImageFetch;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvImageGather:
+            op = spv::Op::OpImageGather;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvImageDrefGather:
+            op = spv::Op::OpImageDrefGather;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvImageQuerySize:
+            module_.PushCapability(SpvCapabilityImageQuery);
+            op = spv::Op::OpImageQuerySize;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvImageQuerySizeLod:
+            module_.PushCapability(SpvCapabilityImageQuery);
+            op = spv::Op::OpImageQuerySizeLod;
             break;
         case ir::IntrinsicCall::Kind::kSpirvImageSampleImplicitLod:
             op = spv::Op::OpImageSampleImplicitLod;
@@ -1446,6 +1537,9 @@ void GeneratorImplIr::EmitIntrinsicCall(ir::IntrinsicCall* call) {
             break;
         case ir::IntrinsicCall::Kind::kSpirvImageSampleDrefExplicitLod:
             op = spv::Op::OpImageSampleDrefExplicitLod;
+            break;
+        case ir::IntrinsicCall::Kind::kSpirvImageWrite:
+            op = spv::Op::OpImageWrite;
             break;
         case ir::IntrinsicCall::Kind::kSpirvMatrixTimesMatrix:
             op = spv::Op::OpMatrixTimesMatrix;
@@ -1470,7 +1564,10 @@ void GeneratorImplIr::EmitIntrinsicCall(ir::IntrinsicCall* call) {
             break;
     }
 
-    OperandList operands = {Type(call->Result()->Type()), id};
+    OperandList operands;
+    if (!call->Result()->Type()->Is<type::Void>()) {
+        operands = {Type(call->Result()->Type()), id};
+    }
     for (auto* arg : call->Args()) {
         operands.push_back(Value(arg));
     }

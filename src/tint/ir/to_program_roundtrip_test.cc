@@ -15,9 +15,9 @@
 #include "src/tint/ir/from_program.h"
 #include "src/tint/ir/program_test_helper.h"
 #include "src/tint/ir/to_program.h"
-#include "src/tint/reader/wgsl/parser.h"
+#include "src/tint/lang/wgsl/ast_writer/generator.h"
+#include "src/tint/lang/wgsl/reader/parser.h"
 #include "src/tint/utils/string.h"
-#include "src/tint/writer/wgsl/generator.h"
 
 #if !TINT_BUILD_WGSL_READER || !TINT_BUILD_WGSL_WRITER
 #error "to_program_roundtrip_test.cc requires both the WGSL reader and writer to be enabled"
@@ -898,6 +898,22 @@ fn f() -> f32 {
   let v_2 = a(3i);
   let v_3 = a(2i);
   return v_1[a(1i)][v_3][v_2];
+}
+)");
+}
+
+TEST_F(IRToProgramRoundtripTest, Access_UsePartialChains) {
+    Test(R"(
+var<private> a : array<array<array<i32, 4u>, 5u>, 6u>;
+
+fn f(i : i32) -> i32 {
+  let p1 = &(a[i]);
+  let p2 = &((*(p1))[i]);
+  let p3 = &((*(p2))[i]);
+  let v1 = *(p1);
+  let v2 = *(p2);
+  let v3 = *(p3);
+  return v3;
 }
 )");
 }
