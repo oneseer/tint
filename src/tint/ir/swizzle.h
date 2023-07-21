@@ -16,7 +16,7 @@
 #define SRC_TINT_IR_SWIZZLE_H_
 
 #include "src/tint/ir/operand_instruction.h"
-#include "src/tint/utils/castable.h"
+#include "src/tint/utils/rtti/castable.h"
 
 namespace tint::ir {
 

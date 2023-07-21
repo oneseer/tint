@@ -17,7 +17,7 @@
 
 #include "src/tint/ir/call.h"
 #include "src/tint/ir/function.h"
-#include "src/tint/utils/castable.h"
+#include "src/tint/utils/rtti/castable.h"
 
 namespace tint::ir {
 

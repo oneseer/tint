@@ -15,9 +15,9 @@
 #ifndef SRC_TINT_IR_CORE_BUILTIN_CALL_H_
 #define SRC_TINT_IR_CORE_BUILTIN_CALL_H_
 
-#include "src/tint/builtin/function.h"
 #include "src/tint/ir/builtin_call.h"
-#include "src/tint/utils/castable.h"
+#include "src/tint/lang/core/builtin/function.h"
+#include "src/tint/utils/rtti/castable.h"
 
 namespace tint::ir {
 
