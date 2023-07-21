@@ -16,7 +16,7 @@
 #define SRC_TINT_IR_EXIT_SWITCH_H_
 
 #include "src/tint/ir/exit.h"
-#include "src/tint/utils/castable.h"
+#include "src/tint/utils/rtti/castable.h"
 
 // Forward declarations
 namespace tint::ir {
