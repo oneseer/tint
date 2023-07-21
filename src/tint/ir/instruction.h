@@ -17,8 +17,8 @@
 
 #include "src/tint/ir/instruction_result.h"
 #include "src/tint/ir/value.h"
-#include "src/tint/utils/castable.h"
-#include "src/tint/utils/enum_set.h"
+#include "src/tint/utils/containers/enum_set.h"
+#include "src/tint/utils/rtti/castable.h"
 
 // Forward declarations
 namespace tint::ir {

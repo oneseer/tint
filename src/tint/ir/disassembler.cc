@@ -15,9 +15,6 @@
 #include "src/tint/ir/disassembler.h"
 
 #include "src//tint/ir/unary.h"
-#include "src/tint/constant/composite.h"
-#include "src/tint/constant/scalar.h"
-#include "src/tint/constant/splat.h"
 #include "src/tint/ir/access.h"
 #include "src/tint/ir/binary.h"
 #include "src/tint/ir/bitcast.h"
@@ -50,11 +47,14 @@
 #include "src/tint/ir/unreachable.h"
 #include "src/tint/ir/user_call.h"
 #include "src/tint/ir/var.h"
-#include "src/tint/switch.h"
-#include "src/tint/type/struct.h"
-#include "src/tint/type/type.h"
-#include "src/tint/utils/scoped_assignment.h"
-#include "src/tint/utils/string.h"
+#include "src/tint/lang/core/constant/composite.h"
+#include "src/tint/lang/core/constant/scalar.h"
+#include "src/tint/lang/core/constant/splat.h"
+#include "src/tint/lang/core/type/struct.h"
+#include "src/tint/lang/core/type/type.h"
+#include "src/tint/utils/macros/scoped_assignment.h"
+#include "src/tint/utils/rtti/switch.h"
+#include "src/tint/utils/text/string.h"
 
 namespace tint::ir {
 namespace {
