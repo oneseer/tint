@@ -16,7 +16,7 @@
 #define SRC_TINT_IR_RETURN_H_
 
 #include "src/tint/ir/terminator.h"
-#include "src/tint/utils/castable.h"
+#include "src/tint/utils/rtti/castable.h"
 
 // Forward declarations
 namespace tint::ir {

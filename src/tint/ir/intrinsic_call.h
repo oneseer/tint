@@ -16,7 +16,7 @@
 #define SRC_TINT_IR_INTRINSIC_CALL_H_
 
 #include "src/tint/ir/call.h"
-#include "src/tint/utils/castable.h"
+#include "src/tint/utils/rtti/castable.h"
 
 namespace tint::ir {
 
@@ -29,11 +29,30 @@ class IntrinsicCall : public utils::Castable<IntrinsicCall, Call> {
     /// The kind of instruction.
     enum class Kind {
         // SPIR-V backend intrinsics.
+        kSpirvAtomicAnd,
+        kSpirvAtomicCompareExchange,
+        kSpirvAtomicExchange,
+        kSpirvAtomicIAdd,
+        kSpirvAtomicISub,
+        kSpirvAtomicLoad,
+        kSpirvAtomicOr,
+        kSpirvAtomicSMax,
+        kSpirvAtomicSMin,
+        kSpirvAtomicStore,
+        kSpirvAtomicUMax,
+        kSpirvAtomicUMin,
+        kSpirvAtomicXor,
         kSpirvDot,
+        kSpirvImageFetch,
+        kSpirvImageGather,
+        kSpirvImageDrefGather,
+        kSpirvImageQuerySize,
+        kSpirvImageQuerySizeLod,
         kSpirvImageSampleImplicitLod,
         kSpirvImageSampleExplicitLod,
         kSpirvImageSampleDrefImplicitLod,
         kSpirvImageSampleDrefExplicitLod,
+        kSpirvImageWrite,
         kSpirvMatrixTimesMatrix,
         kSpirvMatrixTimesScalar,
         kSpirvMatrixTimesVector,

@@ -50,12 +50,12 @@
 #include "src/tint/ir/unreachable.h"
 #include "src/tint/ir/user_call.h"
 #include "src/tint/ir/var.h"
-#include "src/tint/switch.h"
-#include "src/tint/type/bool.h"
-#include "src/tint/type/pointer.h"
-#include "src/tint/type/vector.h"
-#include "src/tint/utils/reverse.h"
-#include "src/tint/utils/scoped_assignment.h"
+#include "src/tint/lang/core/type/bool.h"
+#include "src/tint/lang/core/type/pointer.h"
+#include "src/tint/lang/core/type/vector.h"
+#include "src/tint/utils/containers/reverse.h"
+#include "src/tint/utils/macros/scoped_assignment.h"
+#include "src/tint/utils/rtti/switch.h"
 
 namespace tint::ir {
 
