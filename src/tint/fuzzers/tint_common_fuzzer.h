@@ -41,7 +41,7 @@ void GenerateWgslOptions(DataBuilder* b, writer::wgsl::Options* options);
 void GenerateHlslOptions(DataBuilder* b, writer::hlsl::Options* options);
 
 /// Generates random set of options for MSL generation
-void GenerateMslOptions(DataBuilder* b, writer::msl::Options* options);
+void GenerateMslOptions(DataBuilder* b, msl::writer::Options* options);
 
 /// Shader language the fuzzer is reading
 enum class InputFormat { kWGSL, kSpv };
@@ -63,7 +63,7 @@ class CommonFuzzer {
 
     /// @param tm manager for transforms to run
     /// @param inputs data for transforms to run
-    void SetTransformManager(transform::Manager* tm, transform::DataMap* inputs) {
+    void SetTransformManager(ast::transform::Manager* tm, ast::transform::DataMap* inputs) {
         assert((!tm || inputs) && "DataMap must be !nullptr if Manager !nullptr");
         transform_manager_ = tm;
         transform_inputs_ = inputs;
@@ -115,13 +115,13 @@ class CommonFuzzer {
     void SetOptionsHlsl(const writer::hlsl::Options& options) { options_hlsl_ = options; }
 
     /// @param options MSL emission options
-    void SetOptionsMsl(const writer::msl::Options& options) { options_msl_ = options; }
+    void SetOptionsMsl(const msl::writer::Options& options) { options_msl_ = options; }
 
   private:
     InputFormat input_;
     OutputFormat output_;
-    transform::Manager* transform_manager_ = nullptr;
-    transform::DataMap* transform_inputs_ = nullptr;
+    ast::transform::Manager* transform_manager_ = nullptr;
+    ast::transform::DataMap* transform_inputs_ = nullptr;
     bool dump_input_ = false;
     tint::diag::List diagnostics_;
     bool enforce_validity = false;
@@ -134,7 +134,7 @@ class CommonFuzzer {
     writer::spirv::Options options_spirv_;
     writer::wgsl::Options options_wgsl_;
     writer::hlsl::Options options_hlsl_;
-    writer::msl::Options options_msl_;
+    msl::writer::Options options_msl_;
 
 #if TINT_BUILD_WGSL_READER
     /// The source file needs to live at least as long as #diagnostics_

@@ -20,15 +20,15 @@
 #include <thread>
 
 #include "src/tint/fuzzers/apply_substitute_overrides.h"
-#include "src/tint/inspector/inspector.h"
-#include "src/tint/reader/wgsl/parser.h"
-#include "src/tint/utils/hash.h"
-#include "src/tint/writer/flatten_bindings.h"
-#include "src/tint/writer/glsl/generator.h"
-#include "src/tint/writer/hlsl/generator.h"
-#include "src/tint/writer/msl/generator.h"
-#include "src/tint/writer/spirv/generator.h"
-#include "src/tint/writer/wgsl/generator.h"
+#include "src/tint/lang/glsl/ast_writer/generator.h"
+#include "src/tint/lang/hlsl/ast_writer/generator.h"
+#include "src/tint/lang/msl/writer/writer.h"
+#include "src/tint/lang/spirv/ast_writer/generator.h"
+#include "src/tint/lang/wgsl/ast_writer/generator.h"
+#include "src/tint/lang/wgsl/helpers/flatten_bindings.h"
+#include "src/tint/lang/wgsl/inspector/inspector.h"
+#include "src/tint/lang/wgsl/reader/parser.h"
+#include "src/tint/utils/math/hash.h"
 
 static constexpr size_t kNumThreads = 8;
 
@@ -112,7 +112,7 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
                 case Writer::kMSL: {
                     // Remap resource numbers to a flat namespace.
                     if (auto flattened = tint::writer::FlattenBindings(&program)) {
-                        tint::writer::msl::Generate(&flattened.value(), {});
+                        tint::msl::writer::Generate(&flattened.value(), {});
                     }
                     break;
                 }
