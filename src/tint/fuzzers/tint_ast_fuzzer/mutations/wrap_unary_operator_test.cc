@@ -20,9 +20,9 @@
 #include "src/tint/fuzzers/tint_ast_fuzzer/mutator.h"
 #include "src/tint/fuzzers/tint_ast_fuzzer/node_id_map.h"
 #include "src/tint/fuzzers/tint_ast_fuzzer/probability_context.h"
-#include "src/tint/program_builder.h"
-#include "src/tint/reader/wgsl/parser.h"
-#include "src/tint/writer/wgsl/generator.h"
+#include "src/tint/lang/wgsl/program/program_builder.h"
+#include "src/tint/lang/wgsl/reader/reader.h"
+#include "src/tint/lang/wgsl/writer/writer.h"
 
 namespace tint::fuzzers::ast_fuzzer {
 namespace {
@@ -37,7 +37,7 @@ TEST(WrapUnaryOperatorTest, Applicable1) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
@@ -54,9 +54,9 @@ TEST(WrapUnaryOperatorTest, Applicable1) {
         node_id_map, &program, &node_id_map, nullptr));
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
-    writer::wgsl::Options options;
-    auto result = writer::wgsl::Generate(&program, options);
-    ASSERT_TRUE(result.success) << result.error;
+    wgsl::writer::Options options;
+    auto result = wgsl::writer::Generate(&program, options);
+    ASSERT_TRUE(result) << result.Failure();
 
     std::string expected_shader = R"(fn main() {
   var a = 5;
@@ -65,7 +65,7 @@ TEST(WrapUnaryOperatorTest, Applicable1) {
   }
 }
 )";
-    ASSERT_EQ(expected_shader, result.wgsl);
+    ASSERT_EQ(expected_shader, result->wgsl);
 }
 
 TEST(WrapUnaryOperatorTest, Applicable2) {
@@ -75,7 +75,7 @@ TEST(WrapUnaryOperatorTest, Applicable2) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
@@ -95,15 +95,15 @@ TEST(WrapUnaryOperatorTest, Applicable2) {
         node_id_map, &program, &node_id_map, nullptr));
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
-    writer::wgsl::Options options;
-    auto result = writer::wgsl::Generate(&program, options);
-    ASSERT_TRUE(result.success) << result.error;
+    wgsl::writer::Options options;
+    auto result = wgsl::writer::Generate(&program, options);
+    ASSERT_TRUE(result) << result.Failure();
 
     std::string expected_shader = R"(fn main() {
   let a = !(vec3<bool>(true, false, true));
 }
 )";
-    ASSERT_EQ(expected_shader, result.wgsl);
+    ASSERT_EQ(expected_shader, result->wgsl);
 }
 
 TEST(WrapUnaryOperatorTest, Applicable3) {
@@ -114,7 +114,7 @@ TEST(WrapUnaryOperatorTest, Applicable3) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
@@ -133,16 +133,16 @@ TEST(WrapUnaryOperatorTest, Applicable3) {
                            node_id_map, &program, &node_id_map, nullptr));
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
-    writer::wgsl::Options options;
-    auto result = writer::wgsl::Generate(&program, options);
-    ASSERT_TRUE(result.success) << result.error;
+    wgsl::writer::Options options;
+    auto result = wgsl::writer::Generate(&program, options);
+    ASSERT_TRUE(result) << result.Failure();
 
     std::string expected_shader = R"(fn main() {
   var a : u32;
   a = ~(6u);
 }
 )";
-    ASSERT_EQ(expected_shader, result.wgsl);
+    ASSERT_EQ(expected_shader, result->wgsl);
 }
 
 TEST(WrapUnaryOperatorTest, Applicable4) {
@@ -153,7 +153,7 @@ TEST(WrapUnaryOperatorTest, Applicable4) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
@@ -175,16 +175,16 @@ TEST(WrapUnaryOperatorTest, Applicable4) {
                            node_id_map, &program, &node_id_map, nullptr));
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
-    writer::wgsl::Options options;
-    auto result = writer::wgsl::Generate(&program, options);
-    ASSERT_TRUE(result.success) << result.error;
+    wgsl::writer::Options options;
+    auto result = wgsl::writer::Generate(&program, options);
+    ASSERT_TRUE(result) << result.Failure();
 
     std::string expected_shader = R"(fn main() -> vec2<bool> {
   var a = (~(vec2<u32>(1u, 2u)) == vec2<u32>(1u, 2u));
   return a;
 }
 )";
-    ASSERT_EQ(expected_shader, result.wgsl);
+    ASSERT_EQ(expected_shader, result->wgsl);
 }
 
 TEST(WrapUnaryOperatorTest, Applicable5) {
@@ -194,7 +194,7 @@ TEST(WrapUnaryOperatorTest, Applicable5) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
@@ -216,15 +216,15 @@ TEST(WrapUnaryOperatorTest, Applicable5) {
                            node_id_map, &program, &node_id_map, nullptr));
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
-    writer::wgsl::Options options;
-    auto result = writer::wgsl::Generate(&program, options);
-    ASSERT_TRUE(result.success) << result.error;
+    wgsl::writer::Options options;
+    auto result = wgsl::writer::Generate(&program, options);
+    ASSERT_TRUE(result) << result.Failure();
 
     std::string expected_shader = R"(fn main() {
   let a : f32 = -(-(1.0));
 }
 )";
-    ASSERT_EQ(expected_shader, result.wgsl);
+    ASSERT_EQ(expected_shader, result->wgsl);
 }
 
 TEST(WrapUnaryOperatorTest, Applicable6) {
@@ -234,7 +234,7 @@ TEST(WrapUnaryOperatorTest, Applicable6) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
@@ -255,15 +255,15 @@ TEST(WrapUnaryOperatorTest, Applicable6) {
                            node_id_map, &program, &node_id_map, nullptr));
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
-    writer::wgsl::Options options;
-    auto result = writer::wgsl::Generate(&program, options);
-    ASSERT_TRUE(result.success) << result.error;
+    wgsl::writer::Options options;
+    auto result = wgsl::writer::Generate(&program, options);
+    ASSERT_TRUE(result) << result.Failure();
 
     std::string expected_shader = R"(fn main() {
   var a : vec4<f32> = -(vec4<f32>(-(1.0), -(1.0), -(1.0), -(1.0)));
 }
 )";
-    ASSERT_EQ(expected_shader, result.wgsl);
+    ASSERT_EQ(expected_shader, result->wgsl);
 }
 
 TEST(WrapUnaryOperatorTest, Applicable7) {
@@ -276,7 +276,7 @@ TEST(WrapUnaryOperatorTest, Applicable7) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
@@ -298,9 +298,9 @@ TEST(WrapUnaryOperatorTest, Applicable7) {
                            node_id_map, &program, &node_id_map, nullptr));
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
-    writer::wgsl::Options options;
-    auto result = writer::wgsl::Generate(&program, options);
-    ASSERT_TRUE(result.success) << result.error;
+    wgsl::writer::Options options;
+    auto result = wgsl::writer::Generate(&program, options);
+    ASSERT_TRUE(result) << result.Failure();
 
     std::string expected_shader = R"(fn main() {
   var a = 1;
@@ -309,7 +309,7 @@ TEST(WrapUnaryOperatorTest, Applicable7) {
   }
 }
 )";
-    ASSERT_EQ(expected_shader, result.wgsl);
+    ASSERT_EQ(expected_shader, result->wgsl);
 }
 
 TEST(WrapUnaryOperatorTest, Applicable8) {
@@ -319,7 +319,7 @@ TEST(WrapUnaryOperatorTest, Applicable8) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
@@ -340,15 +340,15 @@ TEST(WrapUnaryOperatorTest, Applicable8) {
                            node_id_map, &program, &node_id_map, nullptr));
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
-    writer::wgsl::Options options;
-    auto result = writer::wgsl::Generate(&program, options);
-    ASSERT_TRUE(result.success) << result.error;
+    wgsl::writer::Options options;
+    auto result = wgsl::writer::Generate(&program, options);
+    ASSERT_TRUE(result) << result.Failure();
 
     std::string expected_shader = R"(fn main() {
   var a : vec4<i32> = ~(vec4<i32>(1, 0, -(1), 0));
 }
 )";
-    ASSERT_EQ(expected_shader, result.wgsl);
+    ASSERT_EQ(expected_shader, result->wgsl);
 }
 
 TEST(WrapUnaryOperatorTest, NotApplicable1) {
@@ -358,7 +358,7 @@ TEST(WrapUnaryOperatorTest, NotApplicable1) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
@@ -387,7 +387,7 @@ TEST(WrapUnaryOperatorTest, NotApplicable2) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
@@ -415,7 +415,7 @@ TEST(WrapUnaryOperatorTest, NotApplicable3) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
@@ -444,7 +444,7 @@ TEST(WrapUnaryOperatorTest, NotApplicable4) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
@@ -473,7 +473,7 @@ TEST(WrapUnaryOperatorTest, NotApplicable5) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
@@ -500,7 +500,7 @@ TEST(WrapUnaryOperatorTest, NotApplicable6) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
@@ -529,7 +529,7 @@ TEST(WrapUnaryOperatorTest, NotApplicable_CallStmt) {
     }
   )";
     Source::File file("test.wgsl", content);
-    auto program = reader::wgsl::Parse(&file);
+    auto program = wgsl::reader::Parse(&file);
     ASSERT_TRUE(program.IsValid()) << program.Diagnostics().str();
 
     NodeIdMap node_id_map(program);
