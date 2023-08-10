@@ -19,13 +19,12 @@
 #include "spirv-tools/libspirv.hpp"
 #endif  // TINT_BUILD_SPV_READER
 
-#include "src/tint/ast/module.h"
 #include "src/tint/cmd/helper.h"
-#include "src/tint/type/struct.h"
-#include "src/tint/utils/io/command.h"
-#include "src/tint/utils/string.h"
-#include "src/tint/utils/transform.h"
-#include "src/tint/val/val.h"
+#include "src/tint/lang/core/type/struct.h"
+#include "src/tint/lang/wgsl/ast/module.h"
+#include "src/tint/utils/command/command.h"
+#include "src/tint/utils/containers/transform.h"
+#include "src/tint/utils/text/string.h"
 #include "tint/tint.h"
 
 namespace {
@@ -34,7 +33,7 @@ struct Options {
     bool show_help = false;
 
 #if TINT_BUILD_SPV_READER
-    tint::reader::spirv::Options spirv_reader_options;
+    tint::spirv::reader::Options spirv_reader_options;
 #endif
 
     std::string input_filename;
@@ -225,10 +224,10 @@ void EmitJson(const tint::Program* program) {
 
     bool struct_first = true;
     for (const auto* ty : program->Types()) {
-        if (!ty->Is<tint::type::Struct>()) {
+        if (!ty->Is<tint::core::type::Struct>()) {
             continue;
         }
-        const auto* s = ty->As<tint::type::Struct>();
+        const auto* s = ty->As<tint::core::type::Struct>();
 
         if (!struct_first) {
             std::cout << ",";
@@ -292,7 +291,7 @@ void EmitText(const tint::Program* program) {
 
     bool has_struct = false;
     for (const auto* ty : program->Types()) {
-        if (!ty->Is<tint::type::Struct>()) {
+        if (!ty->Is<tint::core::type::Struct>()) {
             continue;
         }
         has_struct = true;
@@ -302,10 +301,10 @@ void EmitText(const tint::Program* program) {
     if (has_struct) {
         std::cout << "Structures" << std::endl;
         for (const auto* ty : program->Types()) {
-            if (!ty->Is<tint::type::Struct>()) {
+            if (!ty->Is<tint::core::type::Struct>()) {
                 continue;
             }
-            const auto* s = ty->As<tint::type::Struct>();
+            const auto* s = ty->As<tint::core::type::Struct>();
             std::cout << s->Layout() << std::endl << std::endl;
         }
     }
@@ -328,9 +327,6 @@ int main(int argc, const char** argv) {
         std::cout << kUsage << std::endl;
         return 0;
     }
-
-    auto diag_printer = tint::diag::Printer::create(stderr, true);
-    tint::diag::Formatter diag_formatter;
 
     std::unique_ptr<tint::Program> program;
     std::unique_ptr<tint::Source::File> source_file;
