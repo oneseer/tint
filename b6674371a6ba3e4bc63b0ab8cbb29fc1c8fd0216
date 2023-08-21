@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006aa59b_ee8f8c2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2023-08-21T09:31:12Z",
+      "side": 1,
+      "message": "LGTM, but is the CQ even used in this repo?",
+      "revId": "b6674371a6ba3e4bc63b0ab8cbb29fc1c8fd0216",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
