@@ -133,6 +133,8 @@ tint_target_add_dependencies(tint_lang_core_ir lib
   tint_api_common
   tint_lang_core
   tint_lang_core_constant
+  tint_lang_core_intrinsic
+  tint_lang_core_intrinsic_data
   tint_lang_core_type
   tint_utils_containers
   tint_utils_diagnostic
@@ -177,7 +179,6 @@ tint_add_target(tint_lang_core_ir_test test
   lang/core/ir/if_test.cc
   lang/core/ir/instruction_result_test.cc
   lang/core/ir/instruction_test.cc
-  lang/core/ir/intrinsic_call_test.cc
   lang/core/ir/ir_helper_test.h
   lang/core/ir/let_test.cc
   lang/core/ir/load_test.cc

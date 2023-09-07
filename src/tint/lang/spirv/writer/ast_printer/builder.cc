@@ -1,4 +1,4 @@
-// Copyright 2020 The Tint Authors.  //
+// Copyright 2020 The Tint Authors.
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
@@ -1931,12 +1931,16 @@ uint32_t Builder::GenerateMatrixAddOrSub(uint32_t lhs_id,
     }
 
     // Create the result matrix from the added/subtracted column vectors
+    TINT_BEGIN_DISABLE_WARNING(MAYBE_UNINITIALIZED);  // GCC false-positive
+
     auto result_mat_id = result_op();
     ops.insert(ops.begin(), result_mat_id);
     ops.insert(ops.begin(), Operand(GenerateTypeIfNeeded(type)));
     if (!push_function_inst(spv::Op::OpCompositeConstruct, ops)) {
         return 0;
     }
+
+    TINT_END_DISABLE_WARNING(MAYBE_UNINITIALIZED);  // GCC false-positive
 
     return std::get<uint32_t>(result_mat_id);
 }
@@ -3964,8 +3968,8 @@ bool Builder::GenerateVectorType(const core::type::Vector* vec, const Operand& r
     return true;
 }
 
-SpvStorageClass Builder::ConvertAddressSpace(core::AddressSpace klass) const {
-    switch (klass) {
+SpvStorageClass Builder::ConvertAddressSpace(core::AddressSpace address_space) const {
+    switch (address_space) {
         case core::AddressSpace::kIn:
             return SpvStorageClassInput;
         case core::AddressSpace::kOut:
@@ -3984,9 +3988,12 @@ SpvStorageClass Builder::ConvertAddressSpace(core::AddressSpace klass) const {
             return SpvStorageClassPrivate;
         case core::AddressSpace::kFunction:
             return SpvStorageClassFunction;
+
+        case core::AddressSpace::kPixelLocal:
         case core::AddressSpace::kUndefined:
             break;
     }
+    TINT_UNREACHABLE() << "unhandled address space '" << address_space << "'";
     return SpvStorageClassMax;
 }
 
