@@ -12,20 +12,24 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#ifndef SRC_TINT_FUZZERS_APPLY_SUBSTITUTE_OVERRIDES_H_
-#define SRC_TINT_FUZZERS_APPLY_SUBSTITUTE_OVERRIDES_H_
+#include "src/tint/utils/macros/static_init.h"
 
-// Forward declarations
+#include "gtest/gtest.h"
+
 namespace tint {
-class Program;
+namespace {
+
+int global_var = 0;
+
+void SetGlobalVar(int i) {
+    global_var = i;
 }
 
-namespace tint::fuzzers {
+TINT_STATIC_INIT(SetGlobalVar(42));
 
-/// @returns a new program with all overrides subsituted with const variables
-/// @param program the input program
-Program ApplySubstituteOverrides(Program&& program);
+TEST(TestStaticInit, Global) {
+    EXPECT_EQ(global_var, 42);
+}
 
-}  // namespace tint::fuzzers
-
-#endif  // SRC_TINT_FUZZERS_APPLY_SUBSTITUTE_OVERRIDES_H_
+}  // namespace
+}  // namespace tint
