@@ -71,7 +71,7 @@ class Module {
 
     /// @param inst the instruction
     /// @return the name of the given instruction, or an invalid symbol if the instruction is not
-    /// named. Requires that the instruction only has a single return value.
+    /// named or does not have a single return value.
     Symbol NameOf(Instruction* inst);
 
     /// @param value the value
@@ -117,9 +117,6 @@ class Module {
 
     /// The map of core::constant::Value to their ir::Constant.
     Hashmap<const core::constant::Value*, ir::Constant*, 16> constants;
-
-    /// If the module generated a validation error, will store the file for the disassembly text.
-    std::unique_ptr<Source::File> disassembly_file;
 };
 
 }  // namespace tint::core::ir
