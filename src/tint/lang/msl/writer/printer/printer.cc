@@ -34,16 +34,32 @@
 #include "src/tint/lang/core/constant/composite.h"
 #include "src/tint/lang/core/constant/splat.h"
 #include "src/tint/lang/core/fluent_types.h"
+#include "src/tint/lang/core/ir/access.h"
 #include "src/tint/lang/core/ir/binary.h"
+#include "src/tint/lang/core/ir/bitcast.h"
+#include "src/tint/lang/core/ir/break_if.h"
 #include "src/tint/lang/core/ir/constant.h"
+#include "src/tint/lang/core/ir/construct.h"
+#include "src/tint/lang/core/ir/continue.h"
+#include "src/tint/lang/core/ir/discard.h"
 #include "src/tint/lang/core/ir/exit_if.h"
+#include "src/tint/lang/core/ir/exit_loop.h"
+#include "src/tint/lang/core/ir/exit_switch.h"
+#include "src/tint/lang/core/ir/ice.h"
 #include "src/tint/lang/core/ir/if.h"
 #include "src/tint/lang/core/ir/let.h"
 #include "src/tint/lang/core/ir/load.h"
+#include "src/tint/lang/core/ir/load_vector_element.h"
 #include "src/tint/lang/core/ir/module.h"
 #include "src/tint/lang/core/ir/multi_in_block.h"
+#include "src/tint/lang/core/ir/next_iteration.h"
 #include "src/tint/lang/core/ir/return.h"
+#include "src/tint/lang/core/ir/store.h"
+#include "src/tint/lang/core/ir/store_vector_element.h"
+#include "src/tint/lang/core/ir/switch.h"
+#include "src/tint/lang/core/ir/swizzle.h"
 #include "src/tint/lang/core/ir/unreachable.h"
+#include "src/tint/lang/core/ir/user_call.h"
 #include "src/tint/lang/core/ir/validator.h"
 #include "src/tint/lang/core/ir/var.h"
 #include "src/tint/lang/core/type/array.h"
@@ -100,7 +116,7 @@ class Printer : public tint::TextGenerator {
         EmitBlockInstructions(ir_.root_block);
 
         // Emit functions.
-        for (auto* func : ir_.functions) {
+        for (auto& func : ir_.functions) {
             EmitFunction(func);
         }
 
@@ -164,6 +180,9 @@ class Printer : public tint::TextGenerator {
     /// Values that can be inlined.
     Hashset<core::ir::Value*, 64> can_inline_;
 
+    /// Block to emit for a continuing
+    std::function<void()> emit_continuing_;
+
     /// @returns the name of the templated `tint_array` helper type, generating it if needed
     const std::string& ArrayTemplateName() {
         if (!array_template_name_.empty()) {
@@ -202,13 +221,39 @@ class Printer : public tint::TextGenerator {
         {
             auto out = Line();
 
-            // TODO(dsinclair): Emit function stage if any
+            switch (func->Stage()) {
+                case core::ir::Function::PipelineStage::kCompute:
+                    out << "kernel ";
+                    break;
+                case core::ir::Function::PipelineStage::kFragment:
+                    out << "fragment ";
+                    break;
+                case core::ir::Function::PipelineStage::kVertex:
+                    out << "vertex ";
+                    break;
+                case core::ir::Function::PipelineStage::kUndefined:
+                    break;
+            }
+
             // TODO(dsinclair): Handle return type attributes
 
             EmitType(out, func->ReturnType());
-            out << " " << ir_.NameOf(func).Name() << "() {";
+            out << " " << ir_.NameOf(func).Name() << "(";
 
-            // TODO(dsinclair): Emit Function parameters
+            size_t i = 0;
+            for (auto* param : func->Params()) {
+                if (i > 0) {
+                    out << ", ";
+                }
+                ++i;
+
+                // TODO(dsinclair): Handle parameter attributes
+                EmitType(out, param->Type());
+                out << " ";
+                EmitFunctionParam(out, param);
+            }
+
+            out << ") {";
         }
         {
             ScopedIndent si(current_buffer_);
@@ -220,11 +265,7 @@ class Printer : public tint::TextGenerator {
 
     /// Emit a block
     /// @param block the block to emit
-    void EmitBlock(core::ir::Block* block) {
-        MarkInlinable(block);
-
-        EmitBlockInstructions(block);
-    }
+    void EmitBlock(core::ir::Block* block) { EmitBlockInstructions(block); }
 
     /// Emit the instructions in a block
     /// @param block the block with the instructions to emit
@@ -233,28 +274,116 @@ class Printer : public tint::TextGenerator {
 
         for (auto* inst : *block) {
             Switch(
-                inst,                                                //
-                [&](core::ir::Binary* b) { EmitBinary(b); },         //
-                [&](core::ir::ExitIf* e) { EmitExitIf(e); },         //
-                [&](core::ir::If* if_) { EmitIf(if_); },             //
-                [&](core::ir::Let* l) { EmitLet(l); },               //
-                [&](core::ir::Load* l) { EmitLoad(l); },             //
-                [&](core::ir::Return* r) { EmitReturn(r); },         //
-                [&](core::ir::Unreachable*) { EmitUnreachable(); },  //
-                [&](core::ir::Var* v) { EmitVar(v); },               //
+                inst,                                                                 //
+                [&](core::ir::ExitIf* e) { EmitExitIf(e); },                          //
+                [&](core::ir::If* if_) { EmitIf(if_); },                              //
+                [&](core::ir::Loop* l) { EmitLoop(l); },                              //
+                [&](core::ir::Return* r) { EmitReturn(r); },                          //
+                [&](core::ir::Unreachable*) { EmitUnreachable(); },                   //
+                [&](core::ir::Var* v) { EmitVar(v); },                                //
+                [&](core::ir::Discard*) { EmitDiscard(); },                           //
+                [&](core::ir::Store* s) { EmitStore(s); },                            //
+                [&](core::ir::Continue*) { EmitContinue(); },                         //
+                [&](core::ir::NextIteration*) { /* do nothing */ },                   //
+                [&](core::ir::BreakIf* b) { EmitBreakIf(b); },                        //
+                [&](core::ir::ExitLoop*) { EmitExitLoop(); },                         //
+                [&](core::ir::ExitSwitch*) { EmitExitSwitch(); },                     //
+                [&](core::ir::Switch* s) { EmitSwitch(s); },                          //
+                                                                                      //
+                [&](core::ir::LoadVectorElement* e) { MaybeEmitInstruction(e); },     //
+                [&](core::ir::StoreVectorElement* e) { EmitStoreVectorElement(e); },  //
+                [&](core::ir::Swizzle* s) { MaybeEmitInstruction(s); },               //
+                [&](core::ir::Bitcast*) { MaybeEmitInstruction(inst); },              //
+                [&](core::ir::Unary*) { MaybeEmitInstruction(inst); },                //
+                [&](core::ir::Binary*) { MaybeEmitInstruction(inst); },               //
+                [&](core::ir::Let* l) { EmitLet(l); },                                //
+                [&](core::ir::Load*) { MaybeEmitInstruction(inst); },                 //
+                [&](core::ir::Construct*) { MaybeEmitInstruction(inst); },            //
+                [&](core::ir::Access*) { MaybeEmitInstruction(inst); },               //
+                [&](core::ir::UserCall* c) {                                          //
+                    if (c->Result()->Type()->Is<core::type::Void>()) {
+                        auto out = Line();
+                        EmitValue(out, c->Result());
+                        out << ";";
+                    } else {
+                        MaybeEmitInstruction(inst);
+                    }
+                },  //
                 TINT_ICE_ON_NO_MATCH);
         }
     }
 
+    // If the instruction is named, we need to emit it. If it is un-named, then we'll use it
+    // and inline it later.
+    void MaybeEmitInstruction(const core::ir::Instruction* inst) {
+        auto name = ir_.NameOf(inst->Result());
+        if (!name.IsValid()) {
+            return;
+        }
+
+        auto out = Line();
+        EmitType(out, inst->Result()->Type());
+        out << " const " << name.Name() << " = ";
+        EmitValue(out, inst->Result());
+        out << ";";
+    }
+
+    void EmitValue(StringStream& out, const core::ir::Value* v) {
+        Switch(
+            v,                                                           //
+            [&](const core::ir::Constant* c) { EmitConstant(out, c); },  //
+            // [&](core::ir::FunctionParam* fp) {},                   //
+            [&](const core::ir::InstructionResult* r) {
+                Switch(
+                    r->Instruction(),                                        //
+                    [&](const core::ir::Unary* u) { EmitUnary(out, u); },    //
+                    [&](const core::ir::Binary* b) { EmitBinary(out, b); },  //
+                    [&](const core::ir::Let* l) {
+                        auto name = ir_.NameOf(l->Result());
+                        TINT_ASSERT(name.IsValid());
+                        out << name.Name();
+                    },                                                             //
+                    [&](const core::ir::Load* l) { EmitValue(out, l->From()); },   //
+                    [&](const core::ir::Construct* c) { EmitConstruct(out, c); },  //
+                    [&](const core::ir::Var* var) { EmitVarName(out, var); },      //
+                    [&](const core::ir::Bitcast* b) { EmitBitcast(out, b); },      //
+                    [&](const core::ir::Access* a) { EmitAccess(out, a); },        //
+                    [&](const core::ir::UserCall* c) { EmitUserCall(out, c); },    //
+                    [&](const core::ir::LoadVectorElement* e) {
+                        EmitLoadVectorElement(out, e);
+                    },                                                         //
+                    [&](const core::ir::Swizzle* s) { EmitSwizzle(out, s); },  //
+                    TINT_ICE_ON_NO_MATCH);
+            },                                                                     //
+            [&](const core::ir::FunctionParam* p) { EmitFunctionParam(out, p); },  //
+            TINT_ICE_ON_NO_MATCH);
+    }
+
+    void EmitUnary(StringStream& out, const core::ir::Unary* u) {
+        switch (u->Op()) {
+            case core::ir::UnaryOp::kNegation:
+                out << "-";
+                break;
+            case core::ir::UnaryOp::kComplement:
+                out << "~";
+                break;
+        }
+        out << "(";
+        EmitValue(out, u->Val());
+        out << ")";
+    }
+
     /// Emit a binary instruction
     /// @param b the binary instruction
-    void EmitBinary(core::ir::Binary* b) {
+    void EmitBinary(StringStream& out, const core::ir::Binary* b) {
         if (b->Op() == core::ir::BinaryOp::kEqual) {
             auto* rhs = b->RHS()->As<core::ir::Constant>();
             if (rhs && rhs->Type()->Is<core::type::Bool>() &&
                 rhs->Value()->ValueAs<bool>() == false) {
                 // expr == false
-                Bind(b->Result(), "!(" + Expr(b->LHS()) + ")");
+                out << "!(";
+                EmitValue(out, b->LHS());
+                out << ")";
                 return;
             }
         }
@@ -297,18 +426,14 @@ class Printer : public tint::TextGenerator {
             return "<error>";
         };
 
-        StringStream str;
-        str << "(" << Expr(b->LHS()) << " " << kind() << " " + Expr(b->RHS()) << ")";
-
-        Bind(b->Result(), str.str());
+        out << "(";
+        EmitValue(out, b->LHS());
+        out << " " << kind() << " ";
+        EmitValue(out, b->RHS());
+        out << ")";
     }
 
-    /// Emit a load instruction
-    /// @param l the load instruction
-    void EmitLoad(core::ir::Load* l) {
-        // Force loads to be bound as inlines
-        bindings_.Add(l->Result(), InlinedValue{Expr(l->From()), PtrKind::kRef});
-    }
+    void EmitVarName(StringStream& out, const core::ir::Var* v) { out << ir_.NameOf(v).Name(); }
 
     /// Emit a var instruction
     /// @param v the var instruction
@@ -330,7 +455,7 @@ class Printer : public tint::TextGenerator {
                 out << "threadgroup ";
                 break;
             default:
-                TINT_ICE() << "unhandled variable address space";
+                TINT_IR_ICE(ir_) << "unhandled variable address space";
                 return;
         }
 
@@ -340,7 +465,8 @@ class Printer : public tint::TextGenerator {
         out << " " << name.Name();
 
         if (v->Initializer()) {
-            out << " = " << Expr(v->Initializer());
+            out << " = ";
+            EmitValue(out, v->Initializer());
         } else if (space == core::AddressSpace::kPrivate ||
                    space == core::AddressSpace::kFunction ||
                    space == core::AddressSpace::kUndefined) {
@@ -348,35 +474,149 @@ class Printer : public tint::TextGenerator {
             EmitZeroValue(out, ptr->UnwrapPtr());
         }
         out << ";";
-
-        Bind(v->Result(), name, PtrKind::kRef);
     }
 
     /// Emit a let instruction
     /// @param l the let instruction
     void EmitLet(core::ir::Let* l) {
-        Bind(l->Result(), Expr(l->Value(), PtrKind::kPtr), PtrKind::kPtr);
+        auto name = ir_.NameOf(l->Result());
+        TINT_ASSERT(name.IsValid());
+
+        auto out = Line();
+        EmitType(out, l->Result()->Type());
+        out << " const " << name.Name() << " = ";
+        EmitValue(out, l->Value());
+        out << ";";
+    }
+
+    void EmitExitLoop() { Line() << "break;"; }
+
+    void EmitBreakIf(core::ir::BreakIf* b) {
+        auto out = Line();
+        out << "if ";
+        EmitValue(out, b->Condition());
+        out << " { break; }";
+    }
+
+    void EmitContinue() {
+        if (emit_continuing_) {
+            emit_continuing_();
+        }
+        Line() << "continue;";
+    }
+
+    void EmitLoop(core::ir::Loop* l) {
+        // Note, we can't just emit the continuing inside a conditional at the top of the loop
+        // because any variable declared in the block must be visible to the continuing.
+        //
+        // loop {
+        //   var a = 3;
+        //   continue {
+        //     let y = a;
+        //   }
+        // }
+
+        auto emit_continuing = [&] { EmitBlock(l->Continuing()); };
+        TINT_SCOPED_ASSIGNMENT(emit_continuing_, emit_continuing);
+
+        Line() << "{";
+        {
+            ScopedIndent init(current_buffer_);
+            EmitBlock(l->Initializer());
+
+            Line() << "while(true) {";
+            {
+                ScopedIndent si(current_buffer_);
+                EmitBlock(l->Body());
+            }
+            Line() << "}";
+        }
+        Line() << "}";
+    }
+
+    void EmitExitSwitch() { Line() << "break;"; }
+
+    void EmitSwitch(core::ir::Switch* s) {
+        {
+            auto out = Line();
+            out << "switch(";
+            EmitValue(out, s->Condition());
+            out << ") {";
+        }
+        {
+            ScopedIndent blk(current_buffer_);
+            for (auto& case_ : s->Cases()) {
+                for (auto& sel : case_.selectors) {
+                    if (sel.IsDefault()) {
+                        Line() << "default:";
+                    } else {
+                        auto out = Line();
+                        out << "case ";
+                        EmitValue(out, sel.val);
+                        out << ":";
+                    }
+                }
+                Line() << "{";
+                {
+                    ScopedIndent ci(current_buffer_);
+                    EmitBlock(case_.block);
+                }
+                Line() << "}";
+            }
+        }
+        Line() << "}";
+    }
+
+    void EmitSwizzle(StringStream& out, const core::ir::Swizzle* swizzle) {
+        EmitValue(out, swizzle->Object());
+        out << ".";
+        for (const auto i : swizzle->Indices()) {
+            switch (i) {
+                case 0:
+                    out << "x";
+                    break;
+                case 1:
+                    out << "y";
+                    break;
+                case 2:
+                    out << "z";
+                    break;
+                case 3:
+                    out << "w";
+                    break;
+                default:
+                    TINT_UNREACHABLE();
+            }
+        }
+    }
+
+    void EmitStoreVectorElement(const core::ir::StoreVectorElement* l) {
+        auto out = Line();
+
+        EmitValue(out, l->To());
+        out << "[";
+        EmitValue(out, l->Index());
+        out << "] = ";
+        EmitValue(out, l->Value());
+        out << ";";
+    }
+
+    void EmitLoadVectorElement(StringStream& out, const core::ir::LoadVectorElement* l) {
+        EmitValue(out, l->From());
+        out << "[";
+        EmitValue(out, l->Index());
+        out << "]";
     }
 
     /// Emit an if instruction
     /// @param if_ the if instruction
     void EmitIf(core::ir::If* if_) {
-        // Emit any nodes that need to be used as PHI nodes
-        for (auto* phi : if_->Results()) {
-            if (!ir_.NameOf(phi).IsValid()) {
-                ir_.SetName(phi, ir_.symbols.New());
-            }
-
-            auto name = ir_.NameOf(phi);
-
+        {
             auto out = Line();
-            EmitType(out, phi->Type());
-            out << " " << name.Name() << ";";
-
-            Bind(phi, name);
+            out << "if (";
+            EmitValue(out, if_->Condition());
+            out << ") {";
         }
-
-        Line() << "if (" << Expr(if_->Condition()) << ") {";
 
         {
             ScopedIndent si(current_buffer_);
@@ -402,7 +642,10 @@ class Printer : public tint::TextGenerator {
             auto* phi = results[i];
             auto* val = args[i];
 
-            Line() << ir_.NameOf(phi).Name() << " = " << Expr(val) << ";";
+            auto out = Line();
+            out << ir_.NameOf(phi).Name() << " = ";
+            EmitValue(out, val);
+            out << ";";
         }
     }
 
@@ -418,13 +661,129 @@ class Printer : public tint::TextGenerator {
         auto out = Line();
         out << "return";
         if (!r->Args().IsEmpty()) {
-            out << " " << Expr(r->Args().Front());
+            out << " ";
+            EmitValue(out, r->Args().Front());
         }
         out << ";";
     }
 
     /// Emit an unreachable instruction
     void EmitUnreachable() { Line() << "/* unreachable */"; }
+
+    /// Emit a discard instruction
+    void EmitDiscard() { Line() << "discard_fragment();"; }
+
+    /// Emit a store
+    void EmitStore(core::ir::Store* s) {
+        auto out = Line();
+
+        EmitValue(out, s->To());
+        out << " = ";
+        EmitValue(out, s->From());
+        out << ";";
+    }
+
+    /// Emit a bitcast instruction
+    void EmitBitcast(StringStream& out, const core::ir::Bitcast* b) {
+        out << "as_type<";
+        EmitType(out, b->Result()->Type());
+        out << ">(";
+        EmitValue(out, b->Val());
+        out << ")";
+    }
+
+    /// Emit an accessor
+    void EmitAccess(StringStream& out, const core::ir::Access* a) {
+        EmitValue(out, a->Object());
+
+        auto* current_type = a->Object()->Type();
+        for (auto* index : a->Indices()) {
+            TINT_ASSERT(current_type);
+
+            current_type = current_type->UnwrapPtr();
+            Switch(
+                current_type,  //
+                [&](const core::type::Struct* s) {
+                    auto* c = index->As<core::ir::Constant>();
+                    auto* member = s->Members()[c->Value()->ValueAs<uint32_t>()];
+                    out << "." << member->Name().Name();
+                    current_type = member->Type();
+                },
+                [&](Default) {
+                    out << "[";
+                    EmitValue(out, index);
+                    out << "]";
+                    current_type = current_type->Element(0);
+                });
+        }
+    }
+
+    /// Emits a user call instruction
+    void EmitUserCall(StringStream& out, const core::ir::UserCall* c) {
+        out << ir_.NameOf(c->Target()).Name() << "(";
+        size_t i = 0;
+        for (const auto* arg : c->Args()) {
+            if (i > 0) {
+                out << ", ";
+            }
+            ++i;
+
+            EmitValue(out, arg);
+        }
+        out << ")";
+    }
+
+    /// Emit a function parameter
+    void EmitFunctionParam(StringStream& out, const core::ir::FunctionParam* p) {
+        out << ir_.NameOf(p).Name();
+    }
+
+    /// Emit a constructor
+    void EmitConstruct(StringStream& out, const core::ir::Construct* c) {
+        Switch(
+            c->Result()->Type(),
+            [&](const core::type::Array*) {
+                EmitType(out, c->Result()->Type());
+                out << "{";
+                size_t i = 0;
+                for (auto* arg : c->Args()) {
+                    if (i > 0) {
+                        out << ", ";
+                    }
+                    EmitValue(out, arg);
+                    i++;
+                }
+                out << "}";
+            },
+            [&](const core::type::Struct* struct_ty) {
+                out << "{";
+                size_t i = 0;
+                for (auto* arg : c->Args()) {
+                    if (i > 0) {
+                        out << ", ";
+                    }
+                    // Emit field designators for structures to account for padding members.
+                    auto name = struct_ty->Members()[i]->Name().Name();
+                    out << "." << name << "=";
+                    EmitValue(out, arg);
+                    i++;
+                }
+                out << "}";
+            },
+            [&](Default) {
+                EmitType(out, c->Result()->Type());
+                out << "(";
+                size_t i = 0;
+                for (auto* arg : c->Args()) {
+                    if (i > 0) {
+                        out << ", ";
+                    }
+                    EmitValue(out, arg);
+                    i++;
+                }
+                out << ")";
+            });
+    }
 
     /// Handles generating a address space
     /// @param out the output of the type stream
@@ -446,7 +805,7 @@ class Printer : public tint::TextGenerator {
                 out << "constant";
                 break;
             default:
-                TINT_ICE() << "unhandled address space: " << sc;
+                TINT_IR_ICE(ir_) << "unhandled address space: " << sc;
                 break;
         }
     }
@@ -519,7 +878,7 @@ class Printer : public tint::TextGenerator {
         } else {
             auto count = arr->ConstantCount();
             if (!count) {
-                TINT_ICE() << core::type::Array::kErrExpectedConstantCount;
+                TINT_IR_ICE(ir_) << core::type::Array::kErrExpectedConstantCount;
                 return;
             }
             out << count.value();
@@ -551,7 +910,7 @@ class Printer : public tint::TextGenerator {
     /// @param tex the texture to emit
     void EmitTextureType(StringStream& out, const core::type::Texture* tex) {
         if (TINT_UNLIKELY(tex->Is<core::type::ExternalTexture>())) {
-            TINT_ICE() << "Multiplanar external texture transform was not run.";
+            TINT_IR_ICE(ir_) << "Multiplanar external texture transform was not run.";
             return;
         }
 
@@ -581,7 +940,7 @@ class Printer : public tint::TextGenerator {
                 out << "cube_array";
                 break;
             default:
-                TINT_ICE() << "invalid texture dimensions";
+                TINT_IR_ICE(ir_) << "invalid texture dimensions";
                 return;
         }
         if (tex->IsAnyOf<core::type::MultisampledTexture, core::type::DepthMultisampledTexture>()) {
@@ -604,7 +963,7 @@ class Printer : public tint::TextGenerator {
                 } else if (storage->access() == core::Access::kWrite) {
                     out << "access::write";
                 } else {
-                    TINT_ICE() << "invalid access control for storage texture";
+                    TINT_IR_ICE(ir_) << "invalid access control for storage texture";
                     return;
                 }
             },
@@ -666,8 +1025,8 @@ class Printer : public tint::TextGenerator {
             if (is_host_shareable) {
                 if (TINT_UNLIKELY(ir_offset < msl_offset)) {
                     // Unimplementable layout
-                    TINT_ICE() << "Structure member offset (" << ir_offset
-                               << ") is behind MSL offset (" << msl_offset << ")";
+                    TINT_IR_ICE(ir_) << "Structure member offset (" << ir_offset
+                                     << ") is behind MSL offset (" << msl_offset << ")";
                     return;
                 }
 
@@ -691,7 +1050,7 @@ class Printer : public tint::TextGenerator {
             if (auto builtin = attributes.builtin) {
                 auto name = BuiltinToAttribute(builtin.value());
                 if (name.empty()) {
-                    TINT_ICE() << "unknown builtin";
+                    TINT_IR_ICE(ir_) << "unknown builtin";
                     return;
                 }
                 out << " [[" << name << "]]";
@@ -700,7 +1059,7 @@ class Printer : public tint::TextGenerator {
             if (auto location = attributes.location) {
                 auto& pipeline_stage_uses = str->PipelineStageUses();
                 if (TINT_UNLIKELY(pipeline_stage_uses.size() != 1)) {
-                    TINT_ICE() << "invalid entry point IO struct uses";
+                    TINT_IR_ICE(ir_) << "invalid entry point IO struct uses";
                     return;
                 }
 
@@ -716,7 +1075,7 @@ class Printer : public tint::TextGenerator {
                                core::type::PipelineStageUsage::kFragmentOutput))) {
                     out << " [[color(" + std::to_string(location.value()) + ")]]";
                 } else {
-                    TINT_ICE() << "invalid use of location decoration";
+                    TINT_IR_ICE(ir_) << "invalid use of location decoration";
                     return;
                 }
             }
@@ -724,7 +1083,7 @@ class Printer : public tint::TextGenerator {
             if (auto interpolation = attributes.interpolation) {
                 auto name = InterpolationToAttribute(interpolation->type, interpolation->sampling);
                 if (name.empty()) {
-                    TINT_ICE() << "unknown interpolation attribute";
+                    TINT_IR_ICE(ir_) << "unknown interpolation attribute";
                     return;
                 }
                 out << " [[" << name << "]]";
@@ -741,9 +1100,9 @@ class Printer : public tint::TextGenerator {
                 // Calculate new MSL offset
                 auto size_align = MslPackedTypeSizeAndAlign(ty);
                 if (TINT_UNLIKELY(msl_offset % size_align.align)) {
-                    TINT_ICE() << "Misaligned MSL structure member " << mem_name << " : "
-                               << ty->FriendlyName() << " offset: " << msl_offset
-                               << " align: " << size_align.align;
+                    TINT_IR_ICE(ir_) << "Misaligned MSL structure member " << mem_name << " : "
+                                     << ty->FriendlyName() << " offset: " << msl_offset
+                                     << " align: " << size_align.align;
                     return;
                 }
                 msl_offset += size_align.size;
@@ -763,7 +1122,9 @@ class Printer : public tint::TextGenerator {
     /// Handles core::ir::Constant values
     /// @param out the stream to write the constant too
     /// @param c the constant to emit
-    void EmitConstant(StringStream& out, core::ir::Constant* c) { EmitConstant(out, c->Value()); }
+    void EmitConstant(StringStream& out, const core::ir::Constant* c) {
+        EmitConstant(out, c->Value());
+    }
 
     /// Handles core::constant::Value values
     /// @param out the stream to write the constant too
@@ -811,7 +1172,7 @@ class Printer : public tint::TextGenerator {
 
                 auto count = a->ConstantCount();
                 if (!count) {
-                    TINT_ICE() << core::type::Array::kErrExpectedConstantCount;
+                    TINT_IR_ICE(ir_) << core::type::Array::kErrExpectedConstantCount;
                     return;
                 }
                 emit_values(*count);
@@ -873,176 +1234,13 @@ class Printer : public tint::TextGenerator {
     }
 
     /// @return a new, unique identifier with the given prefix.
-    /// @param prefix optional prefix to apply to the generated identifier. If empty "tint_symbol"
-    /// will be used.
+    /// @param prefix optional prefix to apply to the generated identifier. If empty
+    /// "tint_symbol" will be used.
     std::string UniqueIdentifier(const std::string& prefix /* = "" */) {
         return ir_.symbols.New(prefix).Name();
     }
-
-    TINT_BEGIN_DISABLE_WARNING(UNREACHABLE_CODE);
-
-    /// Returns the expression for the given value
-    /// @param value the value to lookup
-    /// @param want_ptr_kind the pointer information for the return
-    /// @returns the string expression
-    std::string Expr(core::ir::Value* value, PtrKind want_ptr_kind = PtrKind::kRef) {
-        using ExprAndPtrKind = std::pair<std::string, PtrKind>;
-
-        auto [expr, got_ptr_kind] = tint::Switch(
-            value,
-            [&](core::ir::Constant* c) -> ExprAndPtrKind {
-                StringStream str;
-                EmitConstant(str, c);
-                return {str.str(), PtrKind::kRef};
-            },
-            [&](Default) -> ExprAndPtrKind {
-                auto lookup = bindings_.Find(value);
-                if (TINT_UNLIKELY(!lookup)) {
-                    TINT_ICE() << "Expr(" << (value ? value->TypeInfo().name : "null")
-                               << ") value has no expression";
-                    return {};
-                }
-
-                return std::visit(
-                    [&](auto&& got) -> ExprAndPtrKind {
-                        using T = std::decay_t<decltype(got)>;
-
-                        if constexpr (std::is_same_v<T, VariableValue>) {
-                            return {got.name.Name(), got.ptr_kind};
-                        }
-
-                        if constexpr (std::is_same_v<T, InlinedValue>) {
-                            auto result = ExprAndPtrKind{got.expr, got.ptr_kind};
-
-                            // Single use (inlined) expression.
-                            // Mark the bindings_ map entry as consumed.
-                            *lookup = ConsumedValue{};
-                            return result;
-                        }
-
-                        if constexpr (std::is_same_v<T, ConsumedValue>) {
-                            TINT_ICE() << "Expr(" << value->TypeInfo().name
-                                       << ") called twice on the same value";
-                        } else {
-                            TINT_ICE()
-                                << "Expr(" << value->TypeInfo().name << ") has unhandled value";
-                        }
-                        return {};
-                    },
-                    *lookup);
-            });
-        if (expr.empty()) {
-            return "<error>";
-        }
-
-        if (value->Type()->Is<core::type::Pointer>()) {
-            return ToPtrKind(expr, got_ptr_kind, want_ptr_kind);
-        }
-
-        return expr;
-    }
-
-    TINT_END_DISABLE_WARNING(UNREACHABLE_CODE);
-
-    /// Returns the given expression converted to the given pointer kind
-    /// @param in the input expression
-    /// @param got the pointer kind we have
-    /// @param want the pointer kind we want
-    std::string ToPtrKind(const std::string& in, PtrKind got, PtrKind want) {
-        if (want == PtrKind::kRef && got == PtrKind::kPtr) {
-            return "*(" + in + ")";
-        }
-        if (want == PtrKind::kPtr && got == PtrKind::kRef) {
-            return "&(" + in + ")";
-        }
-        return in;
-    }
-
-    /// Associates an IR value with a result expression
-    /// @param value the IR value
-    /// @param expr the result expression
-    /// @param ptr_kind defines how pointer values are represented by the expression
-    void Bind(core::ir::Value* value, const std::string& expr, PtrKind ptr_kind = PtrKind::kRef) {
-        TINT_ASSERT(value);
-
-        if (can_inline_.Remove(value)) {
-            // Value will be inlined at its place of usage.
-            if (TINT_LIKELY(bindings_.Add(value, InlinedValue{expr, ptr_kind}))) {
-                return;
-            }
-        } else {
-            auto mod_name = ir_.NameOf(value);
-            if (value->Usages().IsEmpty() && !mod_name.IsValid()) {
-                // Drop phonies.
-            } else {
-                if (mod_name.Name().empty()) {
-                    mod_name = ir_.symbols.New("v");
-                }
-
-                auto out = Line();
-                EmitType(out, value->Type());
-                out << " const " << mod_name.Name() << " = ";
-                if (value->Type()->Is<core::type::Pointer>()) {
-                    out << ToPtrKind(expr, ptr_kind, PtrKind::kPtr);
-                } else {
-                    out << expr;
-                }
-                out << ";";
-
-                Bind(value, mod_name, PtrKind::kPtr);
-            }
-            return;
-        }
-
-        TINT_ICE() << "Bind(" << value->TypeInfo().name << ") called twice for same value";
-    }
-
-    /// Associates an IR value the 'var', 'let' or parameter of the given name
-    /// @param value the IR value
-    /// @param name the name for the value
-    /// @param ptr_kind defines how pointer values are represented by @p expr.
-    void Bind(core::ir::Value* value, Symbol name, PtrKind ptr_kind = PtrKind::kRef) {
-        TINT_ASSERT(value);
-
-        bool added = bindings_.Add(value, VariableValue{name, ptr_kind});
-        if (TINT_UNLIKELY(!added)) {
-            TINT_ICE() << "Bind(" << value->TypeInfo().name << ") called twice for same value";
-        }
-    }
-
-    /// Marks instructions in a block for inlineability
-    /// @param block the block
-    void MarkInlinable(core::ir::Block* block) {
-        // An ordered list of possibly-inlinable values returned by sequenced instructions that have
-        // not yet been marked-for or ruled-out-for inlining.
-        UniqueVector<core::ir::Value*, 32> pending_resolution;
-
-        // Walk the instructions of the block starting with the first.
-        for (auto* inst : *block) {
-            // Is the instruction sequenced?
-            bool sequenced = inst->Sequenced();
-
-            if (inst->Results().Length() != 1) {
-                continue;
-            }
-
-            // Instruction has a single result value.
-            // Check to see if the result of this instruction is a candidate for inlining.
-            auto* result = inst->Result();
-            // Only values with a single usage can be inlined.
-            // Named values are not inlined, as we want to emit the name for a let.
-            if (result->Usages().Count() == 1 && !ir_.NameOf(result).IsValid()) {
-                if (sequenced) {
-                    // The value comes from a sequenced instruction.  Don't inline.
-                } else {
-                    // The value comes from an unsequenced instruction. Just inline.
-                    can_inline_.Add(result);
-                }
-                continue;
-            }
-        }
-    }
 };
+
 }  // namespace
 
 Result<std::string> Print(core::ir::Module& module) {
