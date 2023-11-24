@@ -51,6 +51,7 @@ if (tint_build_msl_writer) {
       "${tint_src_dir}/api/common",
       "${tint_src_dir}/lang/core",
       "${tint_src_dir}/lang/core/constant",
+      "${tint_src_dir}/lang/core/intrinsic",
       "${tint_src_dir}/lang/core/ir",
       "${tint_src_dir}/lang/core/type",
       "${tint_src_dir}/utils/containers",
@@ -80,6 +81,7 @@ if (tint_build_unittests) {
       sources = [
         "binary_test.cc",
         "constant_test.cc",
+        "discard_test.cc",
         "function_test.cc",
         "helper_test.h",
         "if_test.cc",
