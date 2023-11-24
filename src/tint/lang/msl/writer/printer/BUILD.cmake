@@ -49,6 +49,7 @@ tint_target_add_dependencies(tint_lang_msl_writer_printer lib
   tint_api_common
   tint_lang_core
   tint_lang_core_constant
+  tint_lang_core_intrinsic
   tint_lang_core_ir
   tint_lang_core_type
   tint_utils_containers
@@ -83,6 +84,7 @@ if(TINT_BUILD_MSL_WRITER)
 tint_add_target(tint_lang_msl_writer_printer_test test
   lang/msl/writer/printer/binary_test.cc
   lang/msl/writer/printer/constant_test.cc
+  lang/msl/writer/printer/discard_test.cc
   lang/msl/writer/printer/function_test.cc
   lang/msl/writer/printer/helper_test.h
   lang/msl/writer/printer/if_test.cc
