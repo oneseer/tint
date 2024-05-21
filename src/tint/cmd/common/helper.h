@@ -40,6 +40,7 @@
 #include "src/tint/lang/spirv/reader/common/options.h"
 #endif
 
+// No-op
 // Forward declarations
 namespace tint {
 class Program;
