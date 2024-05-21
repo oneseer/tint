@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "898fb292_96abb73b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2024-05-21T20:52:24Z",
+      "side": 1,
+      "message": "PTAL\n\nThe [CI](https://ci.chromium.org/ui/p/tint/builders/ci/linux-clang-rel-x64) and [try](https://ci.chromium.org/ui/p/tint/builders/try/linux-clang-rel-x64) builders seem to run very infrequently, so I think we can get away with submitting this without verifying via LED and reverting if the CI builder becomes unhappy.",
+      "revId": "fc681dff215c25462423070a8ec9cec6c277379f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
