@@ -25,17 +25,23 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#include "src/tint/api/options/external_texture.h"
+#ifndef SRC_TINT_LANG_GLSL_WRITER_HELPERS_GENERATE_BINDINGS_H_
+#define SRC_TINT_LANG_GLSL_WRITER_HELPERS_GENERATE_BINDINGS_H_
 
-#include <gtest/gtest.h>
+#include "src/tint/lang/glsl/writer/common/options.h"
 
+// Forward declarations
 namespace tint {
-namespace {
-
-TEST(TintCheckAllFieldsReflected, ApiOptionsExternalTextureTest) {
-    TINT_ASSERT_ALL_FIELDS_REFLECTED(ExternalTextureOptions::BindingPoints);
-    TINT_ASSERT_ALL_FIELDS_REFLECTED(ExternalTextureOptions);
+class Program;
 }
 
-}  // namespace
-}  // namespace tint
+namespace tint::glsl::writer {
+
+/// Generate the resource bindings
+/// @param program the program to generate from
+/// @returns the bindings
+Bindings GenerateBindings(const Program& program);
+
+}  // namespace tint::glsl::writer
+
+#endif  // SRC_TINT_LANG_GLSL_WRITER_HELPERS_GENERATE_BINDINGS_H_

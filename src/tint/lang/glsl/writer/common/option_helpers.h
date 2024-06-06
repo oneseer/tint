@@ -1,4 +1,4 @@
-// Copyright 2023 The Dawn & Tint Authors
+// Copyright 2024 The Dawn & Tint Authors
 //
 // Redistribution and use in source and binary forms, with or without
 // modification, are permitted provided that the following conditions are met:
@@ -25,43 +25,35 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#ifndef SRC_TINT_API_OPTIONS_EXTERNAL_TEXTURE_H_
-#define SRC_TINT_API_OPTIONS_EXTERNAL_TEXTURE_H_
+#ifndef SRC_TINT_LANG_GLSL_WRITER_COMMON_OPTION_HELPERS_H_
+#define SRC_TINT_LANG_GLSL_WRITER_COMMON_OPTION_HELPERS_H_
 
 #include <unordered_map>
 
 #include "src/tint/api/common/binding_point.h"
+#include "src/tint/lang/core/common/multiplanar_options.h"
+#include "src/tint/lang/glsl/writer/common/options.h"
+#include "src/tint/utils/diagnostic/diagnostic.h"
+#include "src/tint/utils/result/result.h"
 
-namespace tint {
+namespace tint::glsl::writer {
+/// The remapper data
+using RemapperData = std::unordered_map<BindingPoint, BindingPoint>;
 
-/// Options used to specify mappings of binding points for external textures.
-struct ExternalTextureOptions {
-    /// This struct identifies the binding groups and locations for new bindings to
-    /// use when transforming a texture_external instance.
-    struct BindingPoints {
-        /// The desired binding location of the texture_2d representing plane #1 when
-        /// a texture_external binding is expanded.
-        BindingPoint plane_1;
-        /// The desired binding location of the ExternalTextureParams uniform when a
-        /// texture_external binding is expanded.
-        BindingPoint params;
+/// @param options the options
+/// @returns success or failure
+Result<SuccessType> ValidateBindingOptions(const Options& options);
 
-        /// Reflect the fields of this class so that it can be used by tint::ForeachField()
-        TINT_REFLECT(BindingPoints, plane_1, params);
-    };
+/// Populates data from the writer options for the remapper and external texture.
+/// @param options the writer options
+/// @param remapper_data where to put the remapper data
+/// @param multiplanar_map where to store the multiplanar texture options
+/// Note, these are populated together because there are dependencies between the two types
+/// of data.
+void PopulateBindingInfo(const Options& options,
+                         RemapperData& remapper_data,
+                         tint::transform::multiplanar::BindingsMap& multiplanar_map);
 
-    /// BindingsMap is a map where the key is the binding location of a
-    /// texture_external and the value is a struct containing the desired
-    /// locations for new bindings expanded from the texture_external instance.
-    using BindingsMap = std::unordered_map<BindingPoint, BindingPoints>;
+}  // namespace tint::glsl::writer
 
-    /// A map of new binding points to use.
-    BindingsMap bindings_map;
-
-    /// Reflect the fields of this class so that it can be used by tint::ForeachField()
-    TINT_REFLECT(ExternalTextureOptions, bindings_map);
-};
-
-}  // namespace tint
-
-#endif  // SRC_TINT_API_OPTIONS_EXTERNAL_TEXTURE_H_
+#endif  // SRC_TINT_LANG_GLSL_WRITER_COMMON_OPTION_HELPERS_H_
