@@ -25,16 +25,17 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#include "src/tint/api/options/texture_builtins_from_uniform.h"
+#include "src/tint/lang/msl/ir/memory_order.h"
 
-#include <gtest/gtest.h>
+#include "src/tint/lang/core/constant/value.h"
+#include "src/tint/utils/rtti/castable.h"
 
-namespace tint {
-namespace {
+TINT_INSTANTIATE_TYPEINFO(tint::msl::ir::MemoryOrder);
 
-TEST(TintCheckAllFieldsReflected, ApiOptionsTextureBuiltinsFromUniformTest) {
-    TINT_ASSERT_ALL_FIELDS_REFLECTED(tint::TextureBuiltinsFromUniformOptions);
-}
+namespace tint::msl::ir {
 
-}  // namespace
-}  // namespace tint
+MemoryOrder::MemoryOrder(const core::constant::Value* value) : Base(value) {}
+
+MemoryOrder::~MemoryOrder() = default;
+
+}  // namespace tint::msl::ir

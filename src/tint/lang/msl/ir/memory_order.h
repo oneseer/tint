@@ -1,4 +1,4 @@
-// Copyright 2022 The Dawn & Tint Authors
+// Copyright 2024 The Dawn & Tint Authors
 //
 // Redistribution and use in source and binary forms, with or without
 // modification, are permitted provided that the following conditions are met:
@@ -25,20 +25,25 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#ifndef SRC_TINT_CMD_COMMON_GENERATE_EXTERNAL_TEXTURE_BINDINGS_H_
-#define SRC_TINT_CMD_COMMON_GENERATE_EXTERNAL_TEXTURE_BINDINGS_H_
+#ifndef SRC_TINT_LANG_MSL_IR_MEMORY_ORDER_H_
+#define SRC_TINT_LANG_MSL_IR_MEMORY_ORDER_H_
 
-#include "src/tint/api/options/external_texture.h"
+#include "src/tint/lang/core/ir/constant.h"
+#include "src/tint/utils/rtti/castable.h"
 
-// Forward declarations
-namespace tint {
-class Program;
-}
+namespace tint::msl::ir {
 
-namespace tint::cmd {
+/// MemoryOrder is a type of constant value that is intended to be emitted as a memory_order enum
+/// value by the MSL printer.
+class MemoryOrder final : public Castable<MemoryOrder, core::ir::Constant> {
+  public:
+    /// Constructor
+    /// @param value the operand value
+    explicit MemoryOrder(const core::constant::Value* value);
+    /// Destructor
+    ~MemoryOrder() override;
+};
 
-ExternalTextureOptions::BindingsMap GenerateExternalTextureBindings(const Program& program);
+}  // namespace tint::msl::ir
 
-}  // namespace tint::cmd
-
-#endif  // SRC_TINT_CMD_COMMON_GENERATE_EXTERNAL_TEXTURE_BINDINGS_H_
+#endif  // SRC_TINT_LANG_MSL_IR_MEMORY_ORDER_H_
