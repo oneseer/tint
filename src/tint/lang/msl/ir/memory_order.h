@@ -25,26 +25,25 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#ifndef SRC_TINT_API_OPTIONS_DEPTH_RANGE_OFFSETS_H_
-#define SRC_TINT_API_OPTIONS_DEPTH_RANGE_OFFSETS_H_
+#ifndef SRC_TINT_LANG_MSL_IR_MEMORY_ORDER_H_
+#define SRC_TINT_LANG_MSL_IR_MEMORY_ORDER_H_
 
-#include <unordered_map>
+#include "src/tint/lang/core/ir/constant.h"
+#include "src/tint/utils/rtti/castable.h"
 
-#include "src/tint/api/common/binding_point.h"
-#include "src/tint/utils/reflection/reflection.h"
+namespace tint::msl::ir {
 
-namespace tint {
-
-/// Options used to specify the offsets of the min_depth and max_depth push constants.
-struct DepthRangeOffsets {
-    /// A map of old binding point to new binding point
-    uint32_t min = 0;
-    uint32_t max = 0;
-
-    /// Reflect the fields of this class so that it can be used by tint::ForeachField()
-    TINT_REFLECT(DepthRangeOffsets, min, max);
+/// MemoryOrder is a type of constant value that is intended to be emitted as a memory_order enum
+/// value by the MSL printer.
+class MemoryOrder final : public Castable<MemoryOrder, core::ir::Constant> {
+  public:
+    /// Constructor
+    /// @param value the operand value
+    explicit MemoryOrder(const core::constant::Value* value);
+    /// Destructor
+    ~MemoryOrder() override;
 };
 
-}  // namespace tint
+}  // namespace tint::msl::ir
 
-#endif  // SRC_TINT_API_OPTIONS_DEPTH_RANGE_OFFSETS_H_
+#endif  // SRC_TINT_LANG_MSL_IR_MEMORY_ORDER_H_
