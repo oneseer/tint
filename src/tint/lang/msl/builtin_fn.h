@@ -47,6 +47,24 @@ namespace tint::msl {
 
 /// Enumerator of all builtin functions
 enum class BuiltinFn : uint8_t {
+    kAtomicCompareExchangeWeakExplicit,
+    kAtomicExchangeExplicit,
+    kAtomicFetchAddExplicit,
+    kAtomicFetchAndExplicit,
+    kAtomicFetchMaxExplicit,
+    kAtomicFetchMinExplicit,
+    kAtomicFetchOrExplicit,
+    kAtomicFetchSubExplicit,
+    kAtomicFetchXorExplicit,
+    kAtomicLoadExplicit,
+    kAtomicStoreExplicit,
+    kFence,
+    kGetWidth,
+    kGetHeight,
+    kGetDepth,
+    kRead,
+    kSample,
+    kWrite,
     kThreadgroupBarrier,
     kNone,
 };

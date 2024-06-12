@@ -1,4 +1,4 @@
-// Copyright 2023 The Dawn & Tint Authors
+// Copyright 2024 The Dawn & Tint Authors
 //
 // Redistribution and use in source and binary forms, with or without
 // modification, are permitted provided that the following conditions are met:
@@ -25,41 +25,25 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#ifndef SRC_TINT_API_OPTIONS_PIXEL_LOCAL_H_
-#define SRC_TINT_API_OPTIONS_PIXEL_LOCAL_H_
+#ifndef SRC_TINT_LANG_HLSL_WRITER_RAISE_RAISE_H_
+#define SRC_TINT_LANG_HLSL_WRITER_RAISE_RAISE_H_
 
-#include <cstdint>
-#include <unordered_map>
+#include "src/tint/lang/hlsl/writer/common/options.h"
+#include "src/tint/utils/result/result.h"
 
-#include "src/tint/utils/reflection/reflection.h"
+// Forward declarations
+namespace tint::core::ir {
+class Module;
+}  // namespace tint::core::ir
 
-namespace tint {
+namespace tint::hlsl::writer {
 
-/// Options used to specify pixel local mappings
-struct PixelLocalOptions {
-    /// Index of pixel_local structure member index to attachment index
-    std::unordered_map<uint32_t, uint32_t> attachments;
+/// Raise a core IR module to the HLSL dialect of the IR.
+/// @param module the core IR module to raise to HLSL dialect
+/// @param options the printer options
+/// @returns success or failure
+Result<SuccessType> Raise(core::ir::Module& module, const Options& options);
 
-    /// The supported pixel local storage attachment format
-    enum class TexelFormat : uint8_t {
-        kR32Sint,
-        kR32Uint,
-        kR32Float,
-        kUndefined,
-    };
-    /// Index of pixel_local structure member index to pixel local storage attachment format
-    std::unordered_map<uint32_t, TexelFormat> attachment_formats;
+}  // namespace tint::hlsl::writer
 
-    /// The bind group index of all pixel local storage attachments
-    uint32_t pixel_local_group_index = 0;
-
-    /// Reflect the fields of this class so that it can be used by tint::ForeachField()
-    TINT_REFLECT(PixelLocalOptions, attachments, attachment_formats, pixel_local_group_index);
-};
-
-/// Reflect valid value ranges for the PixelLocalOptions::TexelFormat enum.
-TINT_REFLECT_ENUM_RANGE(PixelLocalOptions::TexelFormat, kR32Sint, kR32Float);
-
-}  // namespace tint
-
-#endif  // SRC_TINT_API_OPTIONS_PIXEL_LOCAL_H_
+#endif  // SRC_TINT_LANG_HLSL_WRITER_RAISE_RAISE_H_

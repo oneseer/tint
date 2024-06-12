@@ -1,4 +1,4 @@
-// Copyright 2023 The Dawn & Tint Authors
+// Copyright 2024 The Dawn & Tint Authors
 //
 // Redistribution and use in source and binary forms, with or without
 // modification, are permitted provided that the following conditions are met:
@@ -25,31 +25,32 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#ifndef SRC_TINT_API_OPTIONS_TEXTURE_BUILTINS_FROM_UNIFORM_H_
-#define SRC_TINT_API_OPTIONS_TEXTURE_BUILTINS_FROM_UNIFORM_H_
+#include "src/tint/lang/core/ir/member_builtin_call.h"
 
-#include <vector>
+#include <utility>
 
-#include "src/tint/api/common/binding_point.h"
-#include "src/tint/utils/reflection/reflection.h"
+#include "src/tint/lang/core/ir/instruction_result.h"
+#include "src/tint/lang/core/ir/value.h"
+#include "src/tint/utils/containers/vector.h"
+#include "src/tint/utils/rtti/castable.h"
 
-namespace tint {
+TINT_INSTANTIATE_TYPEINFO(tint::core::ir::MemberBuiltinCall);
 
-/// Options used to specify a mapping of binding points to indices into a UBO
-/// from which to load buffer sizes.
-struct TextureBuiltinsFromUniformOptions {
-    /// The binding point to use to generate a uniform buffer from which to read
-    /// buffer sizes.
-    BindingPoint ubo_binding = {};
+namespace tint::core::ir {
 
-    /// Ordered list of binding points in the uniform buffer for polyfilling `textureNumSamples` and
-    /// `textureNumLevels`
-    std::vector<BindingPoint> ubo_bindingpoint_ordering = {};
+MemberBuiltinCall::MemberBuiltinCall() {
+    flags_.Add(Flag::kSequenced);
+}
 
-    /// Reflect the fields of this class so that it can be used by tint::ForeachField()
-    TINT_REFLECT(TextureBuiltinsFromUniformOptions, ubo_binding, ubo_bindingpoint_ordering);
-};
+MemberBuiltinCall::MemberBuiltinCall(InstructionResult* result,
+                                     Value* object,
+                                     VectorRef<Value*> arguments) {
+    flags_.Add(Flag::kSequenced);
+    AddOperand(MemberBuiltinCall::kObjectOperandOffset, object);
+    AddOperands(MemberBuiltinCall::kArgsOperandOffset, std::move(arguments));
+    AddResult(result);
+}
 
-}  // namespace tint
+MemberBuiltinCall::~MemberBuiltinCall() = default;
 
-#endif  // SRC_TINT_API_OPTIONS_TEXTURE_BUILTINS_FROM_UNIFORM_H_
+}  // namespace tint::core::ir

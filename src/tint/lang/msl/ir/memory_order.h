@@ -25,17 +25,25 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#include "src/tint/api/options/external_texture.h"
+#ifndef SRC_TINT_LANG_MSL_IR_MEMORY_ORDER_H_
+#define SRC_TINT_LANG_MSL_IR_MEMORY_ORDER_H_
 
-#include <gtest/gtest.h>
+#include "src/tint/lang/core/ir/constant.h"
+#include "src/tint/utils/rtti/castable.h"
 
-namespace tint {
-namespace {
+namespace tint::msl::ir {
 
-TEST(TintCheckAllFieldsReflected, ApiOptionsExternalTextureTest) {
-    TINT_ASSERT_ALL_FIELDS_REFLECTED(ExternalTextureOptions::BindingPoints);
-    TINT_ASSERT_ALL_FIELDS_REFLECTED(ExternalTextureOptions);
-}
+/// MemoryOrder is a type of constant value that is intended to be emitted as a memory_order enum
+/// value by the MSL printer.
+class MemoryOrder final : public Castable<MemoryOrder, core::ir::Constant> {
+  public:
+    /// Constructor
+    /// @param value the operand value
+    explicit MemoryOrder(const core::constant::Value* value);
+    /// Destructor
+    ~MemoryOrder() override;
+};
 
-}  // namespace
-}  // namespace tint
+}  // namespace tint::msl::ir
+
+#endif  // SRC_TINT_LANG_MSL_IR_MEMORY_ORDER_H_

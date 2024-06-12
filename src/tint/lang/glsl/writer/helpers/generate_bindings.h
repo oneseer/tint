@@ -25,26 +25,23 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#ifndef SRC_TINT_API_OPTIONS_DEPTH_RANGE_OFFSETS_H_
-#define SRC_TINT_API_OPTIONS_DEPTH_RANGE_OFFSETS_H_
+#ifndef SRC_TINT_LANG_GLSL_WRITER_HELPERS_GENERATE_BINDINGS_H_
+#define SRC_TINT_LANG_GLSL_WRITER_HELPERS_GENERATE_BINDINGS_H_
 
-#include <unordered_map>
+#include "src/tint/lang/glsl/writer/common/options.h"
 
-#include "src/tint/api/common/binding_point.h"
-#include "src/tint/utils/reflection/reflection.h"
-
+// Forward declarations
 namespace tint {
+class Program;
+}
 
-/// Options used to specify the offsets of the min_depth and max_depth push constants.
-struct DepthRangeOffsets {
-    /// A map of old binding point to new binding point
-    uint32_t min = 0;
-    uint32_t max = 0;
+namespace tint::glsl::writer {
 
-    /// Reflect the fields of this class so that it can be used by tint::ForeachField()
-    TINT_REFLECT(DepthRangeOffsets, min, max);
-};
+/// Generate the resource bindings
+/// @param program the program to generate from
+/// @returns the bindings
+Bindings GenerateBindings(const Program& program);
 
-}  // namespace tint
+}  // namespace tint::glsl::writer
 
-#endif  // SRC_TINT_API_OPTIONS_DEPTH_RANGE_OFFSETS_H_
+#endif  // SRC_TINT_LANG_GLSL_WRITER_HELPERS_GENERATE_BINDINGS_H_

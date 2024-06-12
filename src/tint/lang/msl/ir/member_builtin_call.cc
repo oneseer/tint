@@ -25,16 +25,39 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#include "src/tint/api/options/binding_remapper.h"
+#include "src/tint/lang/msl/ir/member_builtin_call.h"
 
-#include <gtest/gtest.h>
+#include <utility>
 
-namespace tint {
-namespace {
+#include "src/tint/lang/core/ir/clone_context.h"
+#include "src/tint/lang/core/ir/instruction_result.h"
+#include "src/tint/lang/core/ir/module.h"
+#include "src/tint/lang/core/ir/value.h"
+#include "src/tint/lang/msl/builtin_fn.h"
+#include "src/tint/utils/containers/vector.h"
+#include "src/tint/utils/ice/ice.h"
+#include "src/tint/utils/rtti/castable.h"
 
-TEST(TintCheckAllFieldsReflected, SrcTintApiOptionsBindingRemapperTest) {
-    TINT_ASSERT_ALL_FIELDS_REFLECTED(BindingRemapperOptions);
+TINT_INSTANTIATE_TYPEINFO(tint::msl::ir::MemberBuiltinCall);
+
+namespace tint::msl::ir {
+
+MemberBuiltinCall::MemberBuiltinCall(core::ir::InstructionResult* result,
+                                     BuiltinFn func,
+                                     core::ir::Value* object,
+                                     VectorRef<core::ir::Value*> arguments)
+    : Base(result, object, arguments), func_(func) {
+    TINT_ASSERT(func != BuiltinFn::kNone);
 }
 
-}  // namespace
-}  // namespace tint
+MemberBuiltinCall::~MemberBuiltinCall() = default;
+
+MemberBuiltinCall* MemberBuiltinCall::Clone(core::ir::CloneContext& ctx) {
+    auto* new_result = ctx.Clone(Result(0));
+    auto* new_object = ctx.Clone(Object());
+    auto new_args = ctx.Clone<MemberBuiltinCall::kDefaultNumOperands>(Args());
+    return ctx.ir.allocators.instructions.Create<MemberBuiltinCall>(new_result, func_, new_object,
+                                                                    std::move(new_args));
+}
+
+}  // namespace tint::msl::ir
