@@ -50,6 +50,7 @@
 #include "src/tint/lang/glsl/writer/ast_raise/pad_structs.h"
 #include "src/tint/lang/glsl/writer/ast_raise/texture_1d_to_2d.h"
 #include "src/tint/lang/glsl/writer/ast_raise/texture_builtins_from_uniform.h"
+#include "src/tint/lang/glsl/writer/common/option_helpers.h"
 #include "src/tint/lang/glsl/writer/common/options.h"
 #include "src/tint/lang/glsl/writer/common/printer_support.h"
 #include "src/tint/lang/wgsl/ast/call_statement.h"
@@ -183,13 +184,22 @@ SanitizedResult Sanitize(const Program& in,
     // comes before BindingRemapper so the binding point info it reflects is before remapping.
     manager.Add<TextureBuiltinsFromUniform>();
     data.Add<TextureBuiltinsFromUniform::Config>(
-        options.texture_builtins_from_uniform.ubo_binding,
-        options.texture_builtins_from_uniform.ubo_bindingpoint_ordering);
+        options.bindings.texture_builtins_from_uniform.ubo_binding,
+        options.bindings.texture_builtins_from_uniform.ubo_bindingpoint_ordering);
+
+    tint::transform::multiplanar::BindingsMap multiplanar_map{};
+    RemapperData remapper_data{};
+    PopulateBindingInfo(options, remapper_data, multiplanar_map);
+
+    data.Add<ast::transform::BindingRemapper::Remappings>(
+        remapper_data, std::unordered_map<BindingPoint, core::Access>{},
+        /* allow_collisions */ true);
+    manager.Add<ast::transform::BindingRemapper>();
 
     // Note: it is more efficient for MultiplanarExternalTexture to come after Robustness
     // Must come before builtin polyfills
     data.Add<ast::transform::MultiplanarExternalTexture::NewBindingPoints>(
-        options.external_texture_options.bindings_map);
+        multiplanar_map, /* allow collisions */ true);
     manager.Add<ast::transform::MultiplanarExternalTexture>();
 
     // Must be after multiplanar and must be before OffsetFirstindex
@@ -205,7 +215,11 @@ SanitizedResult Sanitize(const Program& in,
     // ClampFragDepth must come before CanonicalizeEntryPointIO, or the assignments to FragDepth are
     // lost
     manager.Add<ast::transform::ClampFragDepth>();
-    data.Add<ast::transform::ClampFragDepth::Config>(options.depth_range_offsets);
+    std::optional<ast::transform::ClampFragDepth::RangeOffsets> range_offsets;
+    if (options.depth_range_offsets.has_value()) {
+        range_offsets = {options.depth_range_offsets->min, options.depth_range_offsets->max};
+    }
+    data.Add<ast::transform::ClampFragDepth::Config>(range_offsets);
 
     // CanonicalizeEntryPointIO must come after Robustness
     manager.Add<ast::transform::CanonicalizeEntryPointIO>();
@@ -242,15 +256,8 @@ SanitizedResult Sanitize(const Program& in,
     manager.Add<ast::transform::DirectVariableAccess>();
 
     // Must come after builtin polyfills (specifically texture_sample_base_clamp_to_edge_2d_f32)
-    data.Add<CombineSamplersInfo>(options.combined_samplers_info);
+    data.Add<Bindings>(options.bindings);
     manager.Add<CombineSamplers>();
-
-    // Must come after CombineSamplers
-    data.Add<ast::transform::BindingRemapper::Remappings>(
-        options.binding_remapper_options.binding_points,
-        std::unordered_map<BindingPoint, core::Access>{},
-        /* allow_collisions */ true);
-    manager.Add<ast::transform::BindingRemapper>();
 
     // PadStructs must come after CanonicalizeEntryPointIO and CombineSamplers
     manager.Add<PadStructs>();
@@ -284,7 +291,6 @@ bool ASTPrinter::Generate() {
             Vector{
                 wgsl::Extension::kChromiumDisableUniformityAnalysis,
                 wgsl::Extension::kChromiumExperimentalPushConstant,
-                wgsl::Extension::kChromiumInternalDualSourceBlending,
                 wgsl::Extension::kChromiumInternalGraphite,
                 wgsl::Extension::kF16,
                 wgsl::Extension::kDualSourceBlending,
@@ -386,8 +392,7 @@ void ASTPrinter::RecordExtension(const ast::Enable* enable) {
         requires_f16_extension_ = true;
     }
 
-    if (enable->HasExtension(wgsl::Extension::kChromiumInternalDualSourceBlending) ||
-        enable->HasExtension(wgsl::Extension::kDualSourceBlending)) {
+    if (enable->HasExtension(wgsl::Extension::kDualSourceBlending)) {
         requires_dual_source_blending_extension_ = true;
     }
 }
@@ -2161,8 +2166,8 @@ void ASTPrinter::EmitAttributes(StringStream& out, const sem::GlobalVariable* va
         out << "location = " << std::to_string(attrs.location.value());
         first = false;
     }
-    if (attrs.index.has_value()) {
-        out << ", index = " << std::to_string(attrs.index.value());
+    if (attrs.blend_src.has_value()) {
+        out << ", index = " << std::to_string(attrs.blend_src.value());
     }
     if (!first) {
         out << ") ";
