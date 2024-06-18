@@ -46,6 +46,30 @@
       },
       "revId": "80e4802ec159bac003ac1243799dfe754ca54d77",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a388fddc_9b7e5e4c",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2024-06-18T18:28:01Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "09172363_8813c1ee",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "80e4802ec159bac003ac1243799dfe754ca54d77",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
