@@ -132,7 +132,9 @@ constexpr size_t kMaxNestDepthOfCompositeType = 255;
 
 }  // namespace
 
-Resolver::Resolver(ProgramBuilder* builder, const wgsl::AllowedFeatures& allowed_features)
+Resolver::Resolver(ProgramBuilder* builder,
+                   const wgsl::AllowedFeatures& allowed_features,
+                   wgsl::ValidationMode mode)
     : b(*builder),
       diagnostics_(builder->Diagnostics()),
       const_eval_(builder->constants, diagnostics_),
@@ -142,6 +144,7 @@ Resolver::Resolver(ProgramBuilder* builder, const wgsl::AllowedFeatures& allowed
                  sem_,
                  enabled_extensions_,
                  allowed_features_,
+                 mode,
                  atomic_composite_info_,
                  valid_type_storage_layouts_),
       allowed_features_(allowed_features) {}
@@ -664,7 +667,7 @@ sem::Variable* Resolver::Var(const ast::Var* var, bool is_global) {
                     if (value != Success) {
                         return kErrored;
                     }
-                    global->Attributes().index = value.Get();
+                    global->Attributes().blend_src = value.Get();
                     return kSuccess;
                 },
                 [&](const ast::ColorAttribute* attr) {
@@ -1109,6 +1112,9 @@ sem::Function* Resolver::Function(const ast::Function* decl) {
                     return kSuccess;
                 },
                 [&](const ast::BlendSrcAttribute* attr) {
+                    if (!permissive) {
+                        return kInvalid;
+                    }
                     auto value = BlendSrcAttribute(attr);
                     if (value != Success) {
                         return kErrored;
@@ -3834,8 +3840,8 @@ tint::Result<uint32_t> Resolver::BlendSrcAttribute(const ast::BlendSrcAttribute*
     }
 
     if (!materialized->Type()->IsAnyOf<core::type::I32, core::type::U32>()) {
-        AddError(attr->source) << style::Attribute("@blend_src") << style::Type("i32") << " or "
-                               << style::Type("u32") << " value";
+        AddError(attr->source) << style::Attribute("@blend_src") << " value must be "
+                               << style::Type("i32") << " or " << style::Type("u32");
         return Failure{};
     }
 
