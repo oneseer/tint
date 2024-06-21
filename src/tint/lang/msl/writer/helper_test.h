@@ -45,7 +45,8 @@ using namespace metal;
 )";
 
 /// Metal array declaration
-constexpr auto kMetalArray = R"(template<typename T, size_t N>
+constexpr auto kMetalArray = R"(
+template<typename T, size_t N>
 struct tint_array {
   const constant T& operator[](size_t i) const constant { return elements[i]; }
   device T& operator[](size_t i) device { return elements[i]; }
@@ -56,7 +57,6 @@ struct tint_array {
   const threadgroup T& operator[](size_t i) const threadgroup { return elements[i]; }
   T elements[N];
 };
-
 )";
 
 /// Base helper class for testing the MSL writer implementation.
@@ -78,9 +78,9 @@ class MslWriterTestHelperBase : public BASE {
     Output output_;
 
     /// Run the writer on the IR module and validate the result.
+    /// @param options the writer options
     /// @returns true if generation and validation succeeded
-    bool Generate() {
-        Options options;
+    bool Generate(Options options = {}) {
         auto result = writer::Generate(mod, options);
         if (result != Success) {
             err_ = result.Failure().reason.Str();

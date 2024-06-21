@@ -28,6 +28,7 @@
 #include "src/tint/lang/wgsl/resolver/validator.h"
 
 #include <algorithm>
+#include <bitset>
 #include <limits>
 #include <string_view>
 #include <tuple>
@@ -162,6 +163,7 @@ Validator::Validator(
     SemHelper& sem,
     const wgsl::Extensions& enabled_extensions,
     const wgsl::AllowedFeatures& allowed_features,
+    const wgsl::ValidationMode mode,
     const Hashmap<const core::type::Type*, const Source*, 8>& atomic_composite_info,
     Hashset<TypeAndAddressSpace, 8>& valid_type_storage_layouts)
     : symbols_(builder->Symbols()),
@@ -169,6 +171,7 @@ Validator::Validator(
       sem_(sem),
       enabled_extensions_(enabled_extensions),
       allowed_features_(allowed_features),
+      mode_(mode),
       atomic_composite_info_(atomic_composite_info),
       valid_type_storage_layouts_(valid_type_storage_layouts) {
     // Set default severities for filterable diagnostic rules.
@@ -1026,6 +1029,12 @@ bool Validator::BuiltinAttribute(const ast::BuiltinAttribute* attr,
             }
             break;
         case core::BuiltinValue::kSampleMask:
+            if (mode_ == wgsl::ValidationMode::kCompat) {
+                AddError(attr->builtin->source) << "use of " << style::Attribute("@builtin")
+                                                << style::Code("(", style::Enum(builtin), ")")
+                                                << " is not allowed in compatibility mode";
+                return false;
+            }
             if (stage != ast::PipelineStage::kNone && !(stage == ast::PipelineStage::kFragment)) {
                 is_stage_mismatch = true;
             }
@@ -1035,6 +1044,12 @@ bool Validator::BuiltinAttribute(const ast::BuiltinAttribute* attr,
             }
             break;
         case core::BuiltinValue::kSampleIndex:
+            if (mode_ == wgsl::ValidationMode::kCompat) {
+                AddError(attr->builtin->source) << "use of " << style::Attribute("@builtin")
+                                                << style::Code("(", style::Enum(builtin), ")")
+                                                << " is not allowed in compatibility mode";
+                return false;
+            }
             if (stage != ast::PipelineStage::kNone &&
                 !(stage == ast::PipelineStage::kFragment && is_input)) {
                 is_stage_mismatch = true;
@@ -1106,6 +1121,22 @@ bool Validator::InterpolateAttribute(const ast::InterpolateAttribute* attr,
         return false;
     }
 
+    if (mode_ == wgsl::ValidationMode::kCompat) {
+        if (i_type->Value() == core::InterpolationType::kLinear) {
+            AddError(attr->source)
+                << "use of '@interpolate(linear)' is not allowed in compatibility mode";
+            return false;
+        }
+
+        if (attr->sampling) {
+            auto s_type = sem_.AsInterpolationSampling(sem_.Get(attr->sampling));
+            if (s_type->Value() == core::InterpolationSampling::kSample) {
+                AddError(attr->source)
+                    << "use of '@interpolate(..., sample)' is not allowed in compatibility mode";
+                return false;
+            }
+        }
+    }
     return true;
 }
 
@@ -1205,9 +1236,6 @@ bool Validator::EntryPoint(const sem::Function* func, ast::PipelineStage stage) 
     // sem::Function since it would be useful there too.
     Hashset<core::BuiltinValue, 4> builtins;
     Hashset<std::pair<uint32_t, uint32_t>, 8> locations_and_blend_srcs;
-    const ast::LocationAttribute* first_nonzero_location = nullptr;
-    const ast::BlendSrcAttribute* first_blend_src = nullptr;
-    const ast::LocationAttribute* first_location_without_blend_src = nullptr;
     Hashset<uint32_t, 4> colors;
     enum class ParamOrRetType {
         kParameter,
@@ -1286,7 +1314,8 @@ bool Validator::EntryPoint(const sem::Function* func, ast::PipelineStage stage) 
                         TINT_ICE() << "@blend_src has no value";
                     }
 
-                    return BlendSrcAttribute(blend_src_attr, stage);
+                    bool is_input = param_or_ret == ParamOrRetType::kParameter;
+                    return BlendSrcAttribute(blend_src_attr, stage, is_input);
                 },
                 [&](const ast::ColorAttribute* col_attr) {
                     color_attribute = col_attr;
@@ -1358,49 +1387,7 @@ bool Validator::EntryPoint(const sem::Function* func, ast::PipelineStage stage) 
                 }
             }
 
-            if (blend_src_attribute) {
-                // Because HLSL specifies dual source blending targets with SV_Target0 and 1, we
-                // should restrict targets with @blend_src to location 0 for easy translation
-                // in the backend writers.
-                if (location.value_or(1) != 0) {
-                    AddError(blend_src_attribute->source)
-                        << style::Attribute("@blend_src") << " can only be used with "
-                        << style::Attribute("@location")
-                        << style::Code("(", style::Literal("0"), ")");
-                    return false;
-                }
-            }
-
-            if (blend_src_attribute) {
-                first_blend_src = blend_src_attribute;
-            } else if (location_attribute) {
-                first_location_without_blend_src = location_attribute;
-            }
-
-            if (first_blend_src && first_location_without_blend_src) {
-                AddError(first_location_without_blend_src->source)
-                    << "use of " << style::Attribute("@blend_src") << " requires all the output "
-                    << style::Attribute("@location")
-                    << " attributes of the entry point to be paired with a "
-                    << style::Attribute("@blend_src") << " attribute";
-                AddNote(first_blend_src->source)
-                    << "use of " << style::Attribute("@blend_src") << " here";
-                return false;
-            }
-
             if (location_attribute) {
-                if (!first_nonzero_location && location > 0u) {
-                    first_nonzero_location = location_attribute;
-                }
-                if (first_nonzero_location && first_blend_src) {
-                    AddError(first_blend_src->source)
-                        << "pipeline cannot use both a " << style::Attribute("@blend_src")
-                        << " and non-zero " << style::Attribute("@location");
-                    AddNote(first_nonzero_location->source)
-                        << "non-zero " << style::Attribute("@location") << " declared here";
-                    return false;
-                }
-
                 std::pair<uint32_t, uint32_t> location_and_blend_src(location.value(),
                                                                      blend_src.value_or(0));
                 if (!locations_and_blend_srcs.Add(location_and_blend_src)) {
@@ -1458,10 +1445,10 @@ bool Validator::EntryPoint(const sem::Function* func, ast::PipelineStage stage) 
     auto validate_entry_point_attributes =
         [&](VectorRef<const ast::Attribute*> attrs, const core::type::Type* ty, Source source,
             ParamOrRetType param_or_ret, std::optional<uint32_t> location,
-            std::optional<uint32_t> index, std::optional<uint32_t> color) {
+            std::optional<uint32_t> blend_src, std::optional<uint32_t> color) {
             if (!validate_entry_point_attributes_inner(attrs, ty, source, param_or_ret,
-                                                       /*is_struct_member*/ false, location, index,
-                                                       color)) {
+                                                       /*is_struct_member*/ false, location,
+                                                       blend_src, color)) {
                 return false;
             }
 
@@ -1487,7 +1474,7 @@ bool Validator::EntryPoint(const sem::Function* func, ast::PipelineStage stage) 
         auto& attrs = param->Attributes();
         if (!validate_entry_point_attributes(param_decl->attributes, param->Type(),
                                              param_decl->source, ParamOrRetType::kParameter,
-                                             attrs.location, attrs.index, attrs.color)) {
+                                             attrs.location, attrs.blend_src, attrs.color)) {
             return false;
         }
     }
@@ -1496,9 +1483,6 @@ bool Validator::EntryPoint(const sem::Function* func, ast::PipelineStage stage) 
     // should be validated independently from those used in parameters.
     builtins.Clear();
     locations_and_blend_srcs.Clear();
-    first_nonzero_location = nullptr;
-    first_blend_src = nullptr;
-    first_location_without_blend_src = nullptr;
 
     if (!func->ReturnType()->Is<core::type::Void>()) {
         if (!validate_entry_point_attributes(decl->return_type_attributes, func->ReturnType(),
@@ -2285,6 +2269,10 @@ bool Validator::Structure(const sem::Struct* str, ast::PipelineStage stage) cons
         return false;
     }
 
+    std::bitset<2> blend_src_appearance_mask;
+    const ast::BlendSrcAttribute* first_blend_src = nullptr;
+    const core::type::Type* first_blend_src_type = nullptr;
+    const ast::LocationAttribute* first_location_without_blend_src = nullptr;
     Hashset<std::pair<uint32_t, std::optional<uint32_t>>, 8> locations_and_blend_srcs;
     Hashset<uint32_t, 4> colors;
     for (auto* member : str->Members()) {
@@ -2373,15 +2361,38 @@ bool Validator::Structure(const sem::Struct* str, ast::PipelineStage stage) cons
         }
 
         if (blend_src_attribute) {
-            // Because HLSL specifies dual source blending targets with SV_Target0 and 1, we should
-            // restrict targets with index attributes to location 0 for easy translation in the
-            // backend writers.
             if (member->Attributes().location.value_or(1) != 0) {
                 AddError(blend_src_attribute->source)
                     << style::Attribute("@blend_src") << " can only be used with "
                     << style::Attribute("@location") << style::Code("(", style::Literal("0"), ")");
                 return false;
             }
+
+            if (first_blend_src == nullptr) {
+                first_blend_src = blend_src_attribute;
+                first_blend_src_type = member->Type();
+            } else if (!first_blend_src_type->Equals(*member->Type())) {
+                AddError(blend_src_attribute->source)
+                    << "All the outputs with " << style::Attribute("@blend_src")
+                    << " must have same type";
+                return false;
+            }
+
+            TINT_ASSERT(member->Attributes().blend_src.has_value() &&
+                        *member->Attributes().blend_src <= 1u);
+            uint32_t blend_src = *member->Attributes().blend_src;
+            blend_src_appearance_mask.set(blend_src);
+        } else if (location_attribute) {
+            first_location_without_blend_src = location_attribute;
+        }
+
+        if (first_blend_src && first_location_without_blend_src) {
+            AddError(member->Declaration()->source)
+                << style::Attribute("@blend_src") << " and " << style::Attribute("@location")
+                << " are used on one member while another member with "
+                << style::Attribute("@location") << " doesn't use "
+                << style::Attribute("@blend_src");
+            return false;
         }
 
         if (interpolate_attribute && !location_attribute) {
@@ -2418,6 +2429,17 @@ bool Validator::Structure(const sem::Struct* str, ast::PipelineStage stage) cons
                 return false;
             }
         }
+    }
+
+    if (first_blend_src != nullptr && !blend_src_appearance_mask.all()) {
+        for (uint32_t i = 0; i < blend_src_appearance_mask.size(); ++i) {
+            if (!blend_src_appearance_mask.test(i)) {
+                AddError(first_blend_src->source)
+                    << style::Attribute("@blend_src") << style::Code("(", style::Literal(i), ")")
+                    << " is missing when " << style::Attribute("@blend_src") << " is used";
+            }
+        }
+        return false;
     }
 
     return true;
@@ -2483,8 +2505,7 @@ bool Validator::ColorAttribute(const ast::ColorAttribute* attr,
 bool Validator::BlendSrcAttribute(const ast::BlendSrcAttribute* attr,
                                   ast::PipelineStage stage,
                                   const std::optional<bool> is_input) const {
-    if (!enabled_extensions_.Contains(wgsl::Extension::kChromiumInternalDualSourceBlending) &&
-        !enabled_extensions_.Contains(wgsl::Extension::kDualSourceBlending)) {
+    if (!enabled_extensions_.Contains(wgsl::Extension::kDualSourceBlending)) {
         AddError(attr->source) << "use of " << style::Attribute("@blend_src")
                                << " requires enabling extension "
                                << style::Code("dual_source_blending");
@@ -2493,8 +2514,8 @@ bool Validator::BlendSrcAttribute(const ast::BlendSrcAttribute* attr,
 
     bool is_stage_non_fragment =
         stage != ast::PipelineStage::kNone && stage != ast::PipelineStage::kFragment;
-    bool is_output = is_input.value_or(false);
-    if (is_stage_non_fragment || is_output) {
+    bool is_input_param = is_input.value_or(false);
+    if (is_stage_non_fragment || is_input_param) {
         AddError(attr->source) << style::Attribute("@", attr->Name())
                                << " can only be used for fragment shader output";
         return false;
