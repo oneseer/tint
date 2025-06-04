@@ -52,6 +52,24 @@
       "parentUuid": "70697400_fc8c1856",
       "revId": "944f78a942c315b7c4b6394c33b811a8709e6790",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092aa0ac_b8ef087b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002571
+      },
+      "writtenOn": "2025-06-04T22:07:53Z",
+      "side": 1,
+      "message": "If the repo is no longer active, I think it\u0027s fine. The only downside is that if there is ever CL for this repo, it will experience very high latency in CQ. I\u0027ll abandon the change then.",
+      "parentUuid": "e3938484_624dcf7d",
+      "revId": "944f78a942c315b7c4b6394c33b811a8709e6790",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
