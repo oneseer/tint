@@ -16,6 +16,24 @@
       "message": "Is this different from https://dawn-review.googlesource.com/c/dawn/+/245536?",
       "revId": "944f78a942c315b7c4b6394c33b811a8709e6790",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70697400_fc8c1856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002571
+      },
+      "writtenOn": "2025-06-04T20:11:54Z",
+      "side": 1,
+      "message": "I think it\u0027s for 2 different LUCI Projects. One for https://config.luci.app/config_set/projects/dawn and this one is for https://config.luci.app/config_set/projects/tint",
+      "parentUuid": "42dccc19_429d7942",
+      "revId": "944f78a942c315b7c4b6394c33b811a8709e6790",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
