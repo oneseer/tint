@@ -34,6 +34,24 @@
       "parentUuid": "42dccc19_429d7942",
       "revId": "944f78a942c315b7c4b6394c33b811a8709e6790",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3938484_624dcf7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2025-06-04T20:14:36Z",
+      "side": 1,
+      "message": "The `tint` repo was deprecated last June, so I\u0027m not sure if it\u0027s worth changing? (The bots won\u0027t work I don\u0027t think)",
+      "parentUuid": "70697400_fc8c1856",
+      "revId": "944f78a942c315b7c4b6394c33b811a8709e6790",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
